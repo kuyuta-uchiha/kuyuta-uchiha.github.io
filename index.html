@@ -42,7 +42,7 @@ nav a:hover{color:var(--sage);}
 
 .hero-r{position:relative;display:flex;align-items:center;justify-content:center;}
 .hero-r::before{content:'';position:absolute;width:85%;height:85%;border-radius:50%;background:radial-gradient(circle,rgba(58,122,104,.14) 0%,transparent 68%);}
-#yukataWrap{position:relative;width:min(480px,62vw);}
+#yukataWrap{position:relative;width:min(320px,42vw);}
 #news{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(26,40,32,.06);}
 .news-in{max-width:1100px;margin:0 auto;}
 .news-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(26,40,32,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
@@ -192,18 +192,18 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   </div>
   <div class="hero-r">
     <div id="yukataWrap">
-      <svg id="yukataSvg" viewBox="0 0 400 440" fill="none" style="width:100%;display:block;">
-        <!-- 体：Vカット衿付き -->
-        <path id="yBody" d="M108 120 L175 120 L200 104 L225 120 L292 120 L280 420 L120 420 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
+      <svg id="yukataSvg" viewBox="0 0 400 580" fill="none" style="width:100%;display:block;">
+        <!-- 体：Vカット衿付き・裾を長く -->
+        <path id="yBody" d="M108 120 L175 120 L200 104 L225 120 L292 120 L278 558 L122 558 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
         <!-- 衿：右前の2枚が体のV内に収まる -->
         <g id="yEri">
           <path d="M200 104 L246 120 L226 258 L200 258 Z" stroke="#3a7a68" stroke-width="1.8" stroke-linejoin="round" fill="rgba(237,244,241,.85)"/>
           <path d="M200 104 L154 120 L174 258 L200 258 Z" stroke="#3a7a68" stroke-width="1.8" stroke-linejoin="round" fill="rgba(237,244,241,.95)"/>
         </g>
-        <!-- 袖 左 -->
-        <path id="ySlL" d="M10 100 L108 120 L106 260 L6 250 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
+        <!-- 袖 左：外側下げて垂れ下がる -->
+        <path id="ySlL" d="M6 152 L108 120 L106 272 L2 304 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
         <!-- 袖 右 -->
-        <path id="ySlR" d="M390 100 L292 120 L294 260 L394 250 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
+        <path id="ySlR" d="M394 152 L292 120 L294 272 L398 304 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
         <!-- 帯 -->
         <rect id="yObi" x="118" y="258" width="164" height="44" rx="1" stroke="#3a7a68" stroke-width="2.2" fill="rgba(58,122,104,.1)"/>
         <g id="yPattern">
@@ -211,8 +211,8 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
           <rect x="186" y="265" width="28" height="17" rx="2" stroke="#3a7a68" stroke-width="1.5" fill="rgba(237,244,241,.8)"/>
           <line x1="195" y1="269" x2="195" y2="277" stroke="#3a7a68" stroke-width="1.5"/>
           <line x1="205" y1="269" x2="205" y2="277" stroke="#3a7a68" stroke-width="1.5"/>
-          <line x1="174" y1="304" x2="172" y2="420" stroke="#3a7a68" stroke-width="1.5" opacity=".6"/>
-          <line x1="226" y1="304" x2="228" y2="420" stroke="#3a7a68" stroke-width="1.5" opacity=".6"/>
+          <line x1="174" y1="304" x2="172" y2="558" stroke="#3a7a68" stroke-width="1.5" opacity=".6"/>
+          <line x1="226" y1="304" x2="228" y2="558" stroke="#3a7a68" stroke-width="1.5" opacity=".6"/>
         </g>
       </svg>
     </div>
