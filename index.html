@@ -24,14 +24,14 @@ body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--i
 .logo-name{font-size:13px;letter-spacing:4px;font-weight:500;}
 nav a{padding:20px 18px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;transition:color .2s;}
 nav a:hover{color:var(--sage);}
-#hero{min-height:100vh;display:grid;grid-template-columns:45% 55%;position:relative;overflow:hidden;background:#edf4f1;}
+#hero{min-height:100vh;display:grid;grid-template-columns:42% 58%;position:relative;overflow:hidden;background:#edf4f1;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
 .hero-en{font-size:8px;letter-spacing:6px;color:var(--sage-l);margin-bottom:28px;font-weight:400;opacity:0;transform:translateY(16px);}
-.hero-title{font-size:clamp(44px,5.5vw,80px);font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);}
-.hero-sub{font-size:clamp(20px,2.0vw,26px);color:var(--mist);line-height:2.2;font-weight:500;margin-bottom:40px;opacity:0;transform:translateY(16px);}
+.hero-title{font-size:clamp(56px,7vw,96px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);}
+.hero-sub{font-size:clamp(22px,2.2vw,30px);color:var(--mist);line-height:1.75;font-weight:500;margin-bottom:44px;opacity:0;transform:translateY(16px);}
 .hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:var(--cream);text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
 .hero-cta-label{font-size:9px;letter-spacing:4px;color:var(--sage-l);margin-bottom:10px;}
-.hero-cta-q{font-size:clamp(18px,2.6vw,26px);color:var(--ink);font-weight:700;line-height:1.5;margin-bottom:20px;}
+.hero-cta-q{font-size:clamp(22px,2.8vw,30px);color:var(--ink);font-weight:700;line-height:1.5;margin-bottom:22px;}
 .hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:24px 64px;background:var(--sage);color:var(--cream);border-radius:60px;font-size:20px;letter-spacing:.08em;font-weight:700;transition:all .25s;animation:ctaPulse 2.4s ease-in-out infinite;box-shadow:0 8px 36px rgba(58,122,104,.4);}
 .hero-cta-btn:hover{background:var(--deep);transform:translateY(-3px);box-shadow:0 12px 32px rgba(58,122,104,.4);animation:none;}
 @keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(58,122,104,.4)}50%{box-shadow:0 0 0 12px rgba(58,122,104,0)}}
@@ -41,8 +41,8 @@ nav a:hover{color:var(--sage);}
 
 
 .hero-r{position:relative;display:flex;align-items:center;justify-content:center;}
-.hero-r::before{content:'';position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(58,122,104,.12) 0%,transparent 70%);}
-#yukataWrap{position:relative;width:min(360px,55vw);}
+.hero-r::before{content:'';position:absolute;width:85%;height:85%;border-radius:50%;background:radial-gradient(circle,rgba(58,122,104,.14) 0%,transparent 68%);}
+#yukataWrap{position:relative;width:min(480px,62vw);transform:rotate(-6deg);}
 #news{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(26,40,32,.06);}
 .news-in{max-width:1100px;margin:0 auto;}
 .news-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(26,40,32,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
@@ -147,7 +147,7 @@ nav a:hover{color:var(--sage);}
 .mt-map-preview{position:relative;opacity:0;}
 .mt-map-preview svg{width:100%;max-width:320px;display:block;margin:0 auto;}
 .mt-text{opacity:0;transform:translateY(24px);}
-.mt-count{font-size:clamp(48px,8vw,80px);font-weight:700;color:rgba(26,40,32,.06);line-height:1;margin-bottom:-12px;}
+.mt-count{display:none;}
 .mt-cta{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:16px 36px;border:1px solid rgba(26,40,32,.2);border-radius:60px;text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:2px;transition:all .2s;}
 .mt-cta:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.05);}
 footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(244,249,247,.06);}
@@ -365,7 +365,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
     <div class="mt-text" id="mtText">
       <div class="mt-count">10+</div>
       <h2 class="sec-sh" style="margin-bottom:16px;">地図から<br>温泉地を探す</h2>
-      <p style="font-size:18px;line-height:2.4;color:var(--mist);margin-bottom:0;">硫黄泉・炭酸泉・美人の湯——泉質で色分けした地図から、行きたい温泉地を見つけよう。</p>
+      <p style="font-size:20px;line-height:2.2;color:var(--mist);margin-bottom:0;">泉質で色分けした地図から、<br>行きたい温泉地を見つけよう。</p>
       <a class="mt-cta" href="onsen-list.html">地図を開く →</a>
     </div>
   </div>
