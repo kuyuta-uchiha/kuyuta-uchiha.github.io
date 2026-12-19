@@ -380,34 +380,37 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <script>
 gsap.registerPlugin(ScrollTrigger);
 gsap.set(['#hEn','#hTitle','#hSub','#hCta','#hScroll'],{opacity:0,y:20});
-gsap.set('#yukataSvg',{opacity:0});  // set initial before load
+gsap.set('#yukataSvg',{opacity:0}); // 初期は非表示、load後にアニメで出現
 gsap.set('#yPattern',{opacity:0});
-// 浴衣：スクロールで線が描き出される
+// 浴衣：ロード時に全線表示→スクロールでバラバラに散る
 (function(){
-  const paths=['#yBody','#yEri','#ySlL','#ySlR','#yObi'];
+  const pathIds=['#yBody','#yEri','#ySlL','#ySlR','#yObi'];
   window.addEventListener('load',()=>{
-    paths.forEach(id=>{
+    // 全パスを最初から描いた状態に（strokeDashoffset=0）
+    pathIds.forEach(id=>{
       const el=document.querySelector(id);
       if(!el)return;
       const len=el.getTotalLength?el.getTotalLength():800;
       el.style.strokeDasharray=len;
-      el.style.strokeDashoffset=len;
+      el.style.strokeDashoffset=0;
     });
-    gsap.set('#yukataSvg',{opacity:1});
-    gsap.set('#yPattern',{opacity:0});
-    // スクロールで線を描き出す
-    paths.forEach((id,i)=>{
-      gsap.to(id,{
-        strokeDashoffset:0,
-        ease:'none',
-        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=700',scrub:0.8}
+    // ロード時にふわっと浮かび上がる
+    gsap.to('#yukataSvg',{opacity:1,duration:1.4,ease:'power2.out',delay:.3});
+    gsap.to('#yPattern',{opacity:1,duration:1,ease:'power2.out',delay:.9});
+
+    // スクロールでそれぞれ違う方向へバラバラに飛んでいく
+    const scatter=[
+      {id:'#yBody',    x:0,   y:-30, rotation:0,   opacity:0},
+      {id:'#yEri',     x:30,  y:-60, rotation:10,  opacity:0},
+      {id:'#ySlL',     x:-80, y:-10, rotation:-15, opacity:0},
+      {id:'#ySlR',     x:80,  y:-10, rotation:15,  opacity:0},
+      {id:'#yObi',     x:0,   y:40,  rotation:0,   opacity:0},
+      {id:'#yPattern', x:0,   y:0,   rotation:0,   opacity:0},
+    ];
+    scatter.forEach(({id,x,y,rotation,opacity})=>{
+      gsap.to(id,{x,y,rotation,opacity,ease:'power2.in',
+        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=520',scrub:1.2}
       });
-    });
-    // パターンはスクロール中盤で出現→その後フェードアウト
-    gsap.to('#yPattern',{
-      opacity:0.9,
-      ease:'none',
-      scrollTrigger:{trigger:'#hero',start:'+=200',end:'+=500',scrub:1}
     });
   });
 })();
@@ -418,7 +421,7 @@ htl.to('#hEn',{opacity:1,y:0,duration:.8,ease:'power3.out'})
    .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
    .to('#hScroll',{opacity:1,duration:.6},'<.4');
 // pattern handled in scroll draw above
-gsap.to('#yukataSvg',{opacity:0,y:-30,scrollTrigger:{trigger:'#hero',start:'top top',end:'+=600',scrub:1.2}});
+// yukata scatter handled above
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 ['#hs0','#hs1','#hs2','#hs3'].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:'top 82%',once:true,onEnter:()=>gsap.to(id,{opacity:1,x:0,duration:.9,ease:'power3.out',delay:i*.1})}));
