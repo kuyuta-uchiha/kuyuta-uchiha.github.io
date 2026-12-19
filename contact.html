@@ -73,15 +73,16 @@ select{cursor:pointer;appearance:none;}
       <div class="ct-card"><div class="ct-title">💡 その他のご意見</div><div class="ct-desc">改善ご提案・ご感想など、なんでもお気軽に</div></div>
     </div>
     <form id="contactForm" onsubmit="submitForm(event)">
+      <input type="hidden" name="_subject" value="ゆずかんへのお問い合わせ">
       <div class="form-row">
-        <div class="form-group"><label>お名前<span class="required">*</span></label><input type="text" required placeholder="山田 花子"></div>
-        <div class="form-group"><label>メールアドレス<span class="required">*</span></label><input type="email" required placeholder="example@email.com"></div>
+        <div class="form-group"><label>お名前<span class="required">*</span></label><input type="text" name="name" required placeholder="山田 花子"></div>
+        <div class="form-group"><label>メールアドレス<span class="required">*</span></label><input type="email" name="email" required placeholder="example@email.com"></div>
       </div>
       <div class="form-group"><label>お問い合わせの種類<span class="required">*</span></label>
-        <select required><option value="">選択してください</option><option>記事の誤り・情報更新</option><option>施設・旅館からの連絡</option><option>プレス・取材依頼</option><option>改善ご提案</option><option>その他</option></select>
+        <select name="type" required><option value="">選択してください</option><option>記事の誤り・情報更新</option><option>施設・旅館からの連絡</option><option>プレス・取材依頼</option><option>改善ご提案</option><option>その他</option></select>
       </div>
-      <div class="form-group"><label>件名</label><input type="text" placeholder="（任意）"></div>
-      <div class="form-group"><label>メッセージ<span class="required">*</span></label><textarea required placeholder="お問い合わせ内容をご記入ください。"></textarea></div>
+      <div class="form-group"><label>件名</label><input type="text" name="subject" placeholder="（任意）"></div>
+      <div class="form-group"><label>メッセージ<span class="required">*</span></label><textarea name="message" required placeholder="お問い合わせ内容をご記入ください。"></textarea></div>
       <div class="form-group">
         <label class="checkbox-group"><input type="checkbox" required><span><a href="privacy.html">プライバシーポリシー</a>に同意する</span></label>
       </div>
@@ -94,6 +95,28 @@ select{cursor:pointer;appearance:none;}
     <a class="done-back" href="index.html">← トップへ戻る</a>
   </div>
 </div>
-<script>function submitForm(e){e.preventDefault();document.getElementById('formArea').style.display='none';document.getElementById('doneArea').classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}</script>
+<script>
+/* Formspree連携 — 公開後にFORMSPREE_IDを実IDに置換してください */
+const FORMSPREE_ENDPOINT='https://formspree.io/f/FORMSPREE_ID';
+async function submitForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]');
+  btn.disabled=true;btn.textContent='送信中…';
+  try{
+    const res=await fetch(FORMSPREE_ENDPOINT,{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}});
+    if(res.ok){
+      document.getElementById('formArea').style.display='none';
+      document.getElementById('doneArea').classList.add('show');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }else{
+      btn.disabled=false;btn.textContent='送信する →';
+      alert('送信に失敗しました。しばらくしてから再度お試しください。');
+    }
+  }catch(err){
+    btn.disabled=false;btn.textContent='送信する →';
+    alert('通信エラーが発生しました。ネットワークをご確認ください。');
+  }
+}
+</script>
 </body>
 </html>
