@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>草津温泉のトリセツ — 肌がピリっとする本当の理由</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;}
+.bread{padding:20px 48px;font-size:11px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.art-wrap{max-width:1100px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(26,40,32,.06);}
+.art-main h3{font-size:19px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
+.art-main p{font-size:16px;line-height:2.6;margin-bottom:24px;color:#2a3a30;}
+.art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:14px;}
+.art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
+.art-main td{padding:12px 16px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main td:first-child{color:var(--mist);font-size:12px;white-space:nowrap;}
+.art-main td:last-child{font-weight:500;}
+.sidebar{position:sticky;top:80px;}
+.toc{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.toc-title{font-size:10px;letter-spacing:3px;color:var(--sage);margin-bottom:16px;}
+.toc a{display:block;font-size:13px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(26,40,32,.06);}
+.toc a:hover{color:var(--sage);}
+.booking-box{background:var(--deep);border-radius:12px;padding:24px;}
+.booking-title{font-size:10px;letter-spacing:3px;color:var(--sage-l);margin-bottom:16px;}
+.booking-primary{display:block;padding:14px 20px;background:var(--sage);border-radius:10px;text-decoration:none;color:var(--cream);font-size:13px;font-weight:500;text-align:center;margin-bottom:10px;transition:background .2s;}
+.booking-primary:hover{background:#2d6555;}
+.booking-link{display:block;padding:10px 16px;border:1px solid rgba(244,249,247,.14);border-radius:8px;text-decoration:none;color:var(--sage-l);font-size:12px;text-align:center;margin-bottom:8px;transition:all .2s;}
+.booking-link:hover{border-color:var(--sage-l);background:rgba(138,170,150,.1);}
+.booking-link--gold{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
+.hint-box{background:rgba(58,122,104,.06);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:14px;line-height:2.2;color:var(--mist);}
+.faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(26,40,32,.08);}
+.faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+summary{padding:18px 20px;cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:14px;line-height:2.4;color:var(--mist);}
+.ref-section{margin-top:60px;font-size:12px;color:var(--mist);line-height:2.4;}
+.ref-section h3{font-size:14px;font-weight:500;margin-bottom:16px;color:var(--ink);}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">温泉のトリセツ</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
+</header>
+<div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>草津温泉</div>
+
+<div class="art-wrap">
+  <main class="art-main">
+    <h1>草津温泉のトリセツ</h1>
+    <p class="art-lead">pH 1.6——日本の主要温泉の中でも最強クラスの酸性。草津の「ピリっ」は偶然じゃない。泉質が皮膚の表面層に直接作用する、化学的な必然だ。</p>
+
+    <h2 id="s2">なぜ肌がピリっとするのか</h2>
+    <h3 id="s2-1">強酸性が角質層に触れる</h3>
+    <p>草津温泉のpH 1.6は、レモン汁（pH 2）よりも酸性が強い。この酸性の湯が皮膚の角質層（タンパク質で構成）に触れると、タンパク変性が起こる。これが「ピリっ」の正体だ。</p>
+    <p>強酸性は同時に強力な殺菌作用をもたらす。水虫（白癬菌）・皮膚炎・湿疹への効果が知られるのはこのため。入浴後に「しみる」感覚があるのも、傷口や炎症部位へのpHの影響だ。</p>
+    <div class="hint-box">入浴時間は3分程度から様子を見て。長浴しすぎると逆に皮膚ダメージになることがある。草津の「時間湯」（1分3セット）は、強酸性でも安全に楽しむための古来の知恵だ。</div>
+
+    <h3 id="s2-2">白濁の仕組み</h3>
+    <p>草津の白濁は、硫黄成分がコロイド粒子（超微粒子）になって光を散乱させるため。これを「チンダル現象」という。乳白色に見えるのは、粒子のサイズが可視光の波長と同程度のとき。朝汲みたての湯が最も白く、時間が経つと黄みがかってくるのは酸化が進むから。</p>
+
+    <h2 id="s1">草津温泉の泉質データ</h2>
+    <table>
+      <tr><th>項目</th><th>値</th><th>備考</th></tr>
+      <tr><td>泉質</td><td>酸性・含硫黄-アルミニウム-硫酸塩・塩化物泉</td><td>強酸性硫黄泉</td></tr>
+      <tr><td>pH</td><td>1.6〜2.1</td><td>日本最強クラスの酸性</td></tr>
+      <tr><td>泉温</td><td>52〜95℃</td><td>源泉による</td></tr>
+      <tr><td>主成分</td><td>硫酸イオン、塩化物イオン、アルミニウムイオン</td><td></td></tr>
+      <tr><td>適応症</td><td>皮膚病（湿疹・水虫）、慢性婦人病、動脈硬化</td><td></td></tr>
+    </table>
+
+    <h2 id="s3">効能と注意点</h2>
+    <p>強酸性の湯は殺菌力が高く、皮膚病への効果が特に顕著だ。ただし、刺激が強いため、敏感肌や乾燥肌の人は入浴後に保湿ケアを忘れずに。目に入ると痛いので、顔への湯はかけないこと。</p>
+
+    <div class="faq-section">
+      <h2>よくある質問</h2>
+      <details><summary>草津温泉はなぜ入浴後に肌がすべすべするの？</summary><div class="faq-body">強酸性の湯が古い角質層を溶かし、はだ表面を整えるため。ただし、乾燥もしやすいので保湿は必須です。</div></details>
+      <details><summary>どのくらいの時間入浴するのが良い？</summary><div class="faq-body">初回は3分程度から。草津温泉では伝統的に「時間湯」（3分×3回）が行われています。長時間の入浴は皮膚への刺激が強くなります。</div></details>
+      <details><summary>子どもや妊婦さんでも入れる？</summary><div class="faq-body">強酸性のため、3歳未満のお子さんや妊婦さんは医師にご相談ください。刺激が強いため、敏感な方は薄め湯や足湯から試すことをお勧めします。</div></details>
+      <details><summary>白い湯と黄色い湯、どちらが新鮮？</summary><div class="faq-body">白い湯（白濁）のほうが新鮮です。酸化が進むと黄色や茶色になります。朝一番の湯が最も白く、硫黄成分も新鮮です。</div></details>
+    </div>
+
+    <div class="ref-section">
+      <h3>参考文献</h3>
+      <ul>
+        <li>環境省自然環境局「温泉のラジウム含有量等の実態調査」2019年</li>
+        <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+        <li>草津温泉観光協会「草津温泉の泉質と効能」</li>
+        <li>Kitamura K et al. "Effects of bathing in hot spring water on skin surface lipids" J Dermatol Sci. 2014</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s2">なぜ肌がピリっとするのか</a>
+      <a href="#s2-1">　強酸性が角質層に触れる</a>
+      <a href="#s2-2">　白濁の仕組み</a>
+      <a href="#s1">草津温泉の泉質データ</a>
+      <a href="#s3">効能と注意点</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">草津温泉の宿を探す</div>
+      <a class="booking-primary" href="https://www.jalan.net/onsen/OSN_15001/" target="_blank" rel="noopener">じゃらんで探す →</a>
+      <a class="booking-link" href="https://travel.rakuten.co.jp/HOTEL/area/kusatsu/" target="_blank" rel="noopener">楽天トラベル</a>
+      <a class="booking-link" href="https://www.ikyu.com/area/kusatsu/" target="_blank" rel="noopener">一休.com</a>
+      <a class="booking-link booking-link--gold" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
+    </div>
+  </aside>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"草津温泉はなぜ肌がピリっとするの？","acceptedAnswer":{"@type":"Answer","text":"pH 1.6という強酸性の湯が皮膚の角質層（タンパク質）に触れ、タンパク変性を起こすためです。同時に強力な殺菌作用があり、皮膚病への効果が知られています。"}},{"@type":"Question","name":"草津温泉の白濁はなぜ起こる？","acceptedAnswer":{"@type":"Answer","text":"硫黄成分がコロイド粒子（超微粒子）になって光を散乱させるためです（チンダル現象）。朝汲みたての湯が最も白く、酸化が進むと黄みがかってきます。"}}]}
+</script>
+</body>
+</html>

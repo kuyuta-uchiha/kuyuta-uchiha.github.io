@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温泉のトリセツ</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:400;}
+#hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;display:flex;align-items:center;justify-content:space-between;transform:translateY(-100%);background:rgba(237,244,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,40,32,.06);}
+.logo{display:flex;align-items:center;gap:14px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:32px;height:32px;}
+.logo-name{font-size:13px;letter-spacing:4px;font-weight:500;}
+nav a{padding:20px 18px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;transition:color .2s;}
+nav a:hover{color:var(--sage);}
+#hero{min-height:100vh;display:grid;grid-template-columns:45% 55%;position:relative;overflow:hidden;}
+.hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
+.hero-en{font-size:8px;letter-spacing:6px;color:var(--sage-l);margin-bottom:28px;font-weight:400;opacity:0;transform:translateY(16px);}
+.hero-title{font-size:clamp(60px,9vw,120px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);}
+.hero-sub{font-size:17px;color:var(--mist);line-height:2.4;font-weight:400;margin-bottom:40px;opacity:0;transform:translateY(16px);}
+.hero-cta{display:inline-flex;align-items:center;gap:14px;padding:20px 44px;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:60px;font-size:15px;letter-spacing:3px;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);}
+.hero-cta:hover{background:var(--deep);transform:translateY(-3px);box-shadow:0 12px 32px rgba(58,122,104,.3);}
+.hero-cta-arrow{font-size:18px;transition:transform .2s;}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(6px);}
+.hero-scroll{display:flex;align-items:center;gap:14px;font-size:9px;letter-spacing:4px;color:var(--sage-l);opacity:0;}
+.hero-scroll-line{width:48px;height:1px;background:var(--sage-l);}
+.hero-r{position:relative;display:flex;align-items:center;justify-content:center;}
+.hero-r::before{content:'';position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(58,122,104,.12) 0%,transparent 70%);}
+#yukataWrap{position:relative;width:min(360px,55vw);}
+#news{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(26,40,32,.06);}
+.news-in{max-width:1100px;margin:0 auto;}
+.news-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(26,40,32,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
+.news-row:hover{opacity:.7;}
+.news-date{font-size:10px;color:var(--mist);flex-shrink:0;}
+.news-tag{font-size:9px;padding:3px 10px;border-radius:20px;background:rgba(58,122,104,.1);color:var(--sage);white-space:nowrap;flex-shrink:0;}
+.news-title{font-size:13px;line-height:1.6;}
+.news-src{font-size:10px;color:var(--mist);flex-shrink:0;margin-left:auto;}
+#shindan{background:var(--deep);padding:16vh 10vw;}
+.sh-in{max-width:800px;margin:0 auto;}
+.sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--cream);margin-bottom:72px;opacity:0;transform:translateY(24px);}
+.sh-lead em{color:var(--sage-l);font-style:normal;}
+.quiz{opacity:0;transform:translateY(24px);}
+.qprog{display:flex;gap:6px;margin-bottom:40px;}
+.qd{height:2px;flex:1;background:rgba(244,249,247,.1);transition:background .5s;}
+.qd.on{background:var(--sage-l);}
+.qstep{display:none;}
+.qstep.active{display:block;animation:qin .4s ease;}
+@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.qn{font-size:8px;letter-spacing:4px;color:var(--sage-l);margin-bottom:20px;}
+.qt{font-size:clamp(18px,3vw,26px);color:var(--cream);line-height:1.9;margin-bottom:40px;font-weight:400;}
+.qopts{display:flex;flex-direction:column;gap:12px;}
+.qb{background:none;border:1px solid rgba(244,249,247,.14);border-radius:60px;padding:18px 32px;text-align:left;font-family:inherit;font-size:16px;color:var(--cream);cursor:pointer;transition:all .2s;font-weight:400;}
+.qb:hover{border-color:var(--sage-l);background:rgba(138,170,150,.12);padding-left:44px;}
+.res{display:none;animation:qin .5s ease;}
+.res.show{display:block;}
+.rl{font-size:8px;letter-spacing:4px;color:var(--sage-l);margin-bottom:16px;}
+.rn{font-size:clamp(32px,6vw,64px);font-weight:700;color:var(--cream);margin-bottom:24px;line-height:1.2;}
+.rsense{font-size:18px;color:var(--cream);line-height:2.4;margin-bottom:16px;}
+.rwhy{font-size:14px;color:var(--mist);line-height:2.4;margin-bottom:32px;}
+.rplaces{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+.rplace{font-size:12px;padding:8px 20px;border:1px solid rgba(244,249,247,.18);border-radius:40px;color:var(--sage-l);}
+.res-share{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.share-x{background:#0f1a2e;border:1px solid rgba(244,249,247,.2);border-radius:30px;padding:11px 22px;font-family:inherit;font-size:12px;color:var(--cream);cursor:pointer;transition:all .2s;font-weight:400;}
+.share-x:hover{background:#1a2a4e;}
+.share-line{background:#06c755;border:none;border-radius:30px;padding:11px 22px;font-family:inherit;font-size:12px;color:#fff;cursor:pointer;transition:opacity .2s;font-weight:400;}
+.share-line:hover{opacity:.85;}
+.booking-label{font-size:9px;letter-spacing:3px;color:var(--sage-l);margin-bottom:12px;}
+.booking-primary-btn{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--sage);border-radius:12px;text-decoration:none;color:var(--cream);font-size:14px;font-weight:500;transition:all .2s;margin-bottom:10px;}
+.booking-primary-btn:hover{background:#2d6555;}
+.booking-more-toggle{background:none;border:1px solid rgba(244,249,247,.14);border-radius:30px;padding:9px 20px;font-family:inherit;font-size:11px;color:var(--mist);cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.booking-more-toggle:hover{border-color:var(--sage-l);color:var(--sage-l);}
+.booking-more-panel{display:none;flex-wrap:wrap;gap:8px;margin-top:12px;margin-bottom:16px;}
+.booking-more-panel.open{display:flex;}
+.booking-btn{font-size:12px;padding:9px 20px;border-radius:30px;text-decoration:none;border:1px solid rgba(244,249,247,.18);color:var(--cream);transition:all .18s;white-space:nowrap;}
+.booking-btn:hover{border-color:var(--sage-l);background:rgba(138,170,150,.12);}
+.booking-btn--hito{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
+.booking-btn--hito:hover{border-color:rgba(220,180,100,.7);background:rgba(180,140,80,.12);}
+.retry{background:none;border:1px solid rgba(244,249,247,.3);border-radius:40px;padding:14px 32px;font-family:inherit;font-size:12px;letter-spacing:3px;cursor:pointer;color:var(--cream);transition:all .22s;margin-top:8px;}
+.retry:hover{background:var(--sage);border-color:var(--sage);}
+#haku{padding:16vh 10vw;background:var(--bg2);}
+.haku-in{max-width:1100px;margin:0 auto;}
+.sec-ey{font-size:8px;letter-spacing:6px;color:var(--sage);margin-bottom:16px;font-weight:400;}
+.sec-sh{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.4;margin-bottom:80px;}
+.haku-g{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.hstep{display:flex;gap:24px;margin-bottom:52px;opacity:0;transform:translateX(-24px);}
+.hnum{font-size:9px;letter-spacing:3px;color:var(--sage);flex-shrink:0;padding-top:4px;}
+.hbody h4{font-size:18px;font-weight:500;margin-bottom:12px;}
+.hbody p{font-size:15px;line-height:2.4;color:var(--mist);}
+#types{background:var(--bg);}
+.types-nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 10vw 6vh;}
+.types-nav a{font-size:11px;padding:7px 18px;border:1px solid rgba(26,40,32,.15);border-radius:30px;text-decoration:none;color:var(--mist);transition:all .18s;}
+.types-nav a:hover{border-color:var(--sage);color:var(--sage);}
+.type-ch{padding:14vh 10vw;border-top:1px solid rgba(26,40,32,.07);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;min-height:80vh;}
+.type-ch:nth-child(even){direction:rtl;}
+.type-ch:nth-child(even) .tc-l,.type-ch:nth-child(even) .tc-r{direction:ltr;}
+.tc-l{opacity:0;transform:translateY(32px);}
+.tc-num{font-size:clamp(100px,16vw,180px);font-weight:700;color:rgba(26,40,32,.06);line-height:1;margin-bottom:-20px;}
+.tc-sense{font-size:clamp(16px,2.2vw,24px);color:var(--sage);line-height:1.8;margin-bottom:20px;font-weight:500;}
+.tc-name{font-size:clamp(32px,5vw,56px);font-weight:700;margin-bottom:24px;line-height:1.2;}
+.tc-body{font-size:16px;line-height:2.6;color:var(--mist);margin-bottom:28px;}
+.tc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.tc-tag{font-size:11px;padding:6px 18px;border-radius:30px;border:1px solid rgba(58,122,104,.35);color:var(--sage);}
+.tc-next a{font-size:13px;color:var(--sage);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,122,104,.3);padding-bottom:3px;transition:gap .2s;}
+.tc-next a:hover{gap:14px;}
+.tc-r{display:flex;align-items:center;justify-content:center;opacity:0;}
+#seibun{background:var(--deep);padding:16vh 10vw;}
+.sb-in{max-width:900px;margin:0 auto;}
+.ph-track{margin-top:60px;}
+.ph-bar-bg{height:10px;background:rgba(244,249,247,.08);border-radius:6px;overflow:hidden;margin-bottom:60px;}
+.ph-bar-fill{height:10px;width:0;border-radius:6px;background:linear-gradient(90deg,#d05030,#c8a040,#60b870,#4a8aaa,#3860a0);}
+.ph-items{display:flex;flex-direction:column;gap:40px;}
+.ph-item{display:grid;grid-template-columns:1fr 60px;gap:20px;align-items:center;opacity:0;transform:translateX(-20px);}
+.ph-sense{font-size:16px;color:var(--cream);line-height:1.8;}
+.ph-sense small{font-size:12px;color:var(--mist);display:block;margin-top:4px;}
+.ph-num{font-size:28px;font-weight:700;color:var(--sage-l);text-align:right;line-height:1;}
+.ph-line{height:1px;background:rgba(244,249,247,.08);}
+#map-teaser{background:var(--bg2);padding:12vh 10vw;border-top:1px solid rgba(26,40,32,.07);}
+.mt-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.mt-map-preview{position:relative;opacity:0;}
+.mt-map-preview svg{width:100%;max-width:320px;display:block;margin:0 auto;}
+.mt-text{opacity:0;transform:translateY(24px);}
+.mt-count{font-size:clamp(48px,8vw,80px);font-weight:700;color:rgba(26,40,32,.06);line-height:1;margin-bottom:-12px;}
+.mt-cta{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:16px 36px;border:1px solid rgba(26,40,32,.2);border-radius:60px;text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:2px;transition:all .2s;}
+.mt-cta:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.05);}
+footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(244,249,247,.06);}
+.ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
+.ft-logo{display:flex;align-items:center;gap:14px;}
+.ft-logo-name{font-size:16px;letter-spacing:4px;color:var(--cream);opacity:.6;}
+.ft-nav{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center;}
+.ft-nav a{font-size:11px;color:var(--mist);text-decoration:none;letter-spacing:1px;transition:color .18s;padding:4px 0;}
+.ft-nav a:hover{color:var(--sage-l);}
+.ft-copy{font-size:11px;color:var(--mist);letter-spacing:2px;white-space:nowrap;padding-top:4px;}
+@media(max-width:800px){
+  #hero{grid-template-columns:1fr;padding-top:80px;}
+  .hero-r{padding:48px 20px;order:-1;}
+  .hero-l{padding:40px 24px 60px;}
+  #yukataWrap{width:min(240px,70vw);}
+  .haku-g,.type-ch,.mt-in{grid-template-columns:1fr;gap:48px;}
+  .type-ch:nth-child(even){direction:ltr;}
+  #hdr{padding:0 20px;}
+  #shindan,#haku,#seibun,#map-teaser,footer{padding-left:6vw;padding-right:6vw;}
+  #news{padding-left:6vw;padding-right:6vw;}
+  .ph-item{grid-template-columns:1fr 48px;}
+  .ft-in{grid-template-columns:1fr;gap:28px;text-align:center;}
+  .ft-nav{justify-content:center;}
+}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">温泉のトリセツ</span>
+  </a>
+  <nav><a href="#shindan">診断</a><a href="#haku">白濁</a><a href="#types">泉質</a><a href="#seibun">成分</a></nav>
+</header>
+
+<section id="hero">
+  <div class="hero-l">
+    <p class="hero-en" id="hEn">THE ENCYCLOPAEDIA OF HOT SPRINGS</p>
+    <h1 class="hero-title" id="hTitle">温泉の<br>トリセツ</h1>
+    <p class="hero-sub" id="hSub">ゆっくり、からだのことを。<br>泉質が、わかる。</p>
+    <a class="hero-cta" id="hCta" href="#shindan">泉質を診断する<span class="hero-cta-arrow">→</span></a>
+    <div class="hero-scroll" id="hScroll"><div class="hero-scroll-line"></div><span>SCROLL</span></div>
+  </div>
+  <div class="hero-r">
+    <div id="yukataWrap">
+      <svg id="yukataSvg" viewBox="0 0 300 400" fill="none" style="width:100%;display:block;">
+        <path id="yBody" d="M150 20 L60 92 L26 104 L30 196 L70 184 L70 374 L230 374 L230 184 L270 196 L274 104 L240 92 Z" stroke="#3a7a68" stroke-width="2" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
+        <path id="yEri" d="M150 20 L126 96 L150 128 L174 96 Z" stroke="#3a7a68" stroke-width="1.8" fill="rgba(58,122,104,.08)"/>
+        <path id="ySlL" d="M60 92 L18 108 L14 208 L62 202 L70 184" stroke="#3a7a68" stroke-width="1.8" stroke-linejoin="round"/>
+        <path id="ySlR" d="M240 92 L282 108 L286 208 L238 202 L230 184" stroke="#3a7a68" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect id="yObi" x="70" y="186" width="160" height="28" rx="3" stroke="#3a7a68" stroke-width="1.6" fill="rgba(58,122,104,.1)"/>
+        <path d="M70 186 Q150 178 230 186" stroke="#3a7a68" stroke-width="1.2" fill="none"/>
+        <path d="M70 328 Q150 322 230 328" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".4"/>
+        <g id="yPattern">
+          <g><path d="M94 142 Q93 138 94 134" stroke="#3a7a68" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M99 142 Q98 137 99 132" stroke="#3a7a68" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M104 142 Q103 138 104 134" stroke="#3a7a68" stroke-width="1" fill="none" stroke-linecap="round"/><line x1="92" y1="143.5" x2="106" y2="143.5" stroke="#3a7a68" stroke-width=".9"/></g>
+          <g><path d="M182 165 Q181 161 182 157" stroke="#3a7a68" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M187 165 Q186 160 187 155" stroke="#3a7a68" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M192 165 Q191 161 192 157" stroke="#3a7a68" stroke-width="1" fill="none" stroke-linecap="round"/><line x1="180" y1="166.5" x2="194" y2="166.5" stroke="#3a7a68" stroke-width=".9"/></g>
+          <circle cx="112" cy="244" r="4" stroke="#3a7a68" stroke-width="1" fill="none"/>
+          <line x1="112" y1="238" x2="112" y2="232" stroke="#3a7a68" stroke-width=".9"/><line x1="112" y1="250" x2="112" y2="256" stroke="#3a7a68" stroke-width=".9"/><line x1="106" y1="244" x2="100" y2="244" stroke="#3a7a68" stroke-width=".9"/><line x1="118" y1="244" x2="124" y2="244" stroke="#3a7a68" stroke-width=".9"/>
+          <circle cx="176" cy="278" r="3.5" stroke="#3a7a68" stroke-width=".9" fill="none"/>
+          <circle cx="38" cy="150" r="3" stroke="#3a7a68" stroke-width=".8" fill="none"/>
+          <circle cx="258" cy="155" r="3" stroke="#3a7a68" stroke-width=".8" fill="none"/>
+          <circle cx="152" cy="218" r="3" stroke="#3a7a68" stroke-width=".8" fill="none"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="news-in">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <span style="font-size:9px;letter-spacing:4px;color:var(--sage-l);">LATEST</span>
+      <a href="onsen-list.html" style="font-size:11px;color:var(--mist);text-decoration:none;">すべて見る →</a>
+    </div>
+    <div id="newsList"></div>
+  </div>
+</section>
+
+<section id="shindan">
+  <div class="sh-in">
+    <p class="sh-lead" id="shLead">今日の疲れに、<em>合う温泉</em>がある。<br>3つ答えるだけ。</p>
+    <div class="quiz" id="quiz">
+      <div class="qprog"><div class="qd on" id="d0"></div><div class="qd" id="d1"></div><div class="qd" id="d2"></div></div>
+      <div class="qstep active" id="q0">
+        <div class="qn">01 / 03</div>
+        <div class="qt">今日のからだ、どんな感じ？</div>
+        <div class="qopts">
+          <button class="qb" onclick="ans(0,0)">からだがだるくて、なんとなく重い</button>
+          <button class="qb" onclick="ans(0,1)">はだがごわついて、かわいている感じ</button>
+          <button class="qb" onclick="ans(0,2)">冷えている。しんから温まりたい</button>
+          <button class="qb" onclick="ans(0,3)">気持ちが張り詰めてる、ぼーっとしたい</button>
+        </div>
+      </div>
+      <div class="qstep" id="q1">
+        <div class="qn">02 / 03</div>
+        <div class="qt">すきなお湯の感触は？</div>
+        <div class="qopts">
+          <button class="qb" onclick="ans(1,0)">とろっとして、ぬるっとした感じ</button>
+          <button class="qb" onclick="ans(1,1)">シュワシュワと泡がからだにつく感じ</button>
+          <button class="qb" onclick="ans(1,2)">じわっとしんから温まる、熱が逃げない感じ</button>
+          <button class="qb" onclick="ans(1,3)">刺激が少なく、ただ包まれる感じ</button>
+        </div>
+      </div>
+      <div class="qstep" id="q2">
+        <div class="qn">03 / 03</div>
+        <div class="qt">においの好みは？</div>
+        <div class="qopts">
+          <button class="qb" onclick="ans(2,0)">硫黄のあの独特なにおい、すき</button>
+          <button class="qb" onclick="ans(2,1)">においなし、ほんのりした程度がいい</button>
+          <button class="qb" onclick="ans(2,2)">からだに合えばなんでもいい</button>
+        </div>
+      </div>
+      <div class="res" id="res">
+        <div class="rl">あなたに合う泉質</div>
+        <div class="rn" id="rN"></div>
+        <div class="rsense" id="rS"></div>
+        <div class="rwhy" id="rW"></div>
+        <div class="rplaces" id="rP"></div>
+        <div class="res-share">
+          <button class="share-x" onclick="shareX()">X でシェア</button>
+          <button class="share-line" onclick="shareLINE()">LINE で送る</button>
+        </div>
+        <div class="booking-label">この泉質の温泉を探す</div>
+        <a class="booking-primary-btn" id="bJalan" href="https://www.jalan.net/onsen/" target="_blank" rel="noopener">
+          <span>じゃらんで宿を探す</span><span>→</span>
+        </a>
+        <button class="booking-more-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▼')?'他のサイトを閉じる ▲':'他のサイトでも探す ▼'">他のサイトでも探す ▼</button>
+        <div class="booking-more-panel" id="bookingMore">
+          <a class="booking-btn" id="bRakuten" href="https://travel.rakuten.co.jp/" target="_blank" rel="noopener">楽天トラベル</a>
+          <a class="booking-btn" id="bIkkyu" href="https://www.ikyu.com/" target="_blank" rel="noopener">一休.com</a>
+          <a class="booking-btn" id="bRurubu" href="https://rurubu.travel/" target="_blank" rel="noopener">るるぶトラベル</a>
+          <a class="booking-btn booking-btn--hito" id="bHito" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
+          <a class="booking-btn" href="https://onsen.nifty.com/" target="_blank" rel="noopener">ニフティ温泉</a>
+        </div>
+        <button class="retry" onclick="restart()">もう一度</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="haku">
+  <div class="haku-in">
+    <div class="sec-ey">WHY SO WHITE</div>
+    <h2 class="sec-sh">なぜ、<br>白くなるの？</h2>
+    <div class="haku-g">
+      <div>
+        <div class="hstep" id="hs0"><div class="hnum">01</div><div class="hbody"><h4>硫黄が地中で溶け込む</h4><p>高温の地下水が硫黄成分と混ざる。このときはまだ透明。</p></div></div>
+        <div class="hstep" id="hs1"><div class="hnum">02</div><div class="hbody"><h4>地上に出て空気に触れる</h4><p>源泉が出た瞬間、酸化が始まる。硫黄イオンが超微粒子になる。</p></div></div>
+        <div class="hstep" id="hs2"><div class="hnum">03</div><div class="hbody"><h4>その粒子が光を散乱させる</h4><p>霧が白く見えるのとおなじ仕組み。粒子が光を四方八方にはじく。</p></div></div>
+        <div class="hstep" id="hs3"><div class="hnum">04</div><div class="hbody"><h4>時間が経つと色が変わることも</h4><p>汲みたての白濁は新鮮さの証拠。酸化が進むと黄色や茶色になる。</p></div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;"><svg id="pSvg" viewBox="0 0 300 300" width="280" height="280"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div style="padding:10vh 10vw 4vh;">
+    <div class="sec-ey">SPRING TYPES</div>
+    <h2 class="sec-sh" style="margin-bottom:40px;">からだへの感触で<br>知る、泉質</h2>
+  </div>
+  <div class="types-nav">
+    <a href="#tc0">単純温泉</a><a href="#tc1">炭酸水素塩泉</a><a href="#tc2">塩化物泉</a><a href="#tc3">硫黄泉</a><a href="#tc4">アルカリ性単純温泉</a><a href="#tc5">酸性泉</a>
+  </div>
+  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、誰でも入りやすい。温熱効果だけで、からだがじんわりほぐれていく。</div><div class="tc-tags"><span class="tc-tag">疲労回復</span><span class="tc-tag">万人向け</span></div><div class="tc-next"><a href="#tc1">次：炭酸水素塩泉 →</a></div></div><div class="tc-r" id="tcv0"><svg viewBox="0 0 200 200" width="180"><circle cx="100" cy="100" r="70" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".3"/><circle cx="100" cy="100" r="45" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".2"/><circle cx="100" cy="100" r="20" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.06)"/></svg></div></div>
+  <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-num">02</div><div class="tc-sense">「上がった後、鏡を見たくなる湯」</div><div class="tc-name">炭酸水素塩泉</div><div class="tc-body">重曹成分がはだの古い角質をするりと溶かし流す。これが「美人の湯」と呼ばれる理由。</div><div class="tc-tags"><span class="tc-tag">美肌</span><span class="tc-tag">pH 8〜9</span></div><div class="tc-next"><a href="#tc2">次：塩化物泉 →</a></div></div><div class="tc-r" id="tcv1"><svg viewBox="0 0 200 200" width="180"><path d="M100 20 Q160 60 160 100 Q160 160 100 180 Q40 160 40 100 Q40 60 100 20Z" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.05)" opacity=".6"/></svg></div></div>
+  <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-num">03</div><div class="tc-sense">「湯冷めしない、熱が逃げない湯」</div><div class="tc-name">塩化物泉</div><div class="tc-body">塩分が皮膚に膜を張り、熱を閉じ込める。冷え性には最適。冬の温泉に行くならここ。</div><div class="tc-tags"><span class="tc-tag">冷え性</span><span class="tc-tag">保温</span></div><div class="tc-next"><a href="#tc3">次：硫黄泉 →</a></div></div><div class="tc-r" id="tcv2"><svg viewBox="0 0 200 200" width="180"><polygon points="100,20 180,160 20,160" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.04)" opacity=".5"/></svg></div></div>
+  <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-num">04</div><div class="tc-sense">「あの白濁と、あのにおい」</div><div class="tc-name">硫黄泉</div><div class="tc-body">独特のにおいと白濁が特徴。強い殺菌力で皮膚病に効果大。入浴後もからだに成分が残る。</div><div class="tc-tags"><span class="tc-tag">皮膚病</span><span class="tc-tag">強効</span></div><div class="tc-next"><a href="#tc4">次：アルカリ性単純温泉 →</a></div></div><div class="tc-r" id="tcv3"><svg viewBox="0 0 200 200" width="180"><path d="M60 170 Q55 120 70 90 Q85 50 100 30 Q115 50 130 90 Q145 120 140 170" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.07)" opacity=".6"/></svg></div></div>
+  <div class="type-ch" id="tc4"><div class="tc-l"><div class="tc-num">05</div><div class="tc-sense">「シルクみたいにとろっとした湯」</div><div class="tc-name">アルカリ性<br>単純温泉</div><div class="tc-body">pH9以上になるとぬるっとした感触になる。石鹸とおなじ原理で皮脂が乳化するから。</div><div class="tc-tags"><span class="tc-tag">美肌</span><span class="tc-tag">pH 9以上</span></div><div class="tc-next"><a href="#tc5">次：酸性泉 →</a></div></div><div class="tc-r" id="tcv4"><svg viewBox="0 0 200 200" width="180"><path d="M30 100 Q60 40 100 60 Q140 80 170 100 Q140 120 100 140 Q60 160 30 100Z" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.05)" opacity=".5"/></svg></div></div>
+  <div class="type-ch" id="tc5"><div class="tc-l"><div class="tc-num">06</div><div class="tc-sense">「肌がピリっとくる、そこにいる感じ」</div><div class="tc-name">酸性泉</div><div class="tc-body">pH3未満の強酸性。強い殺菌力で水虫・皮膚病に効果大。ただし刺激が強め。</div><div class="tc-tags"><span class="tc-tag">皮膚病</span><span class="tc-tag">pH 3未満</span></div></div><div class="tc-r" id="tcv5"><svg viewBox="0 0 200 200" width="180"><g opacity=".5"><line x1="100" y1="20" x2="100" y2="180" stroke="#3a7a68" stroke-width="1"/><line x1="20" y1="100" x2="180" y2="100" stroke="#3a7a68" stroke-width="1"/><circle cx="100" cy="100" r="30" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.05)"/></g></svg></div></div>
+</section>
+
+<section id="seibun">
+  <div class="sb-in">
+    <div class="sec-ey" style="color:var(--sage-l)">FOR THE CURIOUS</div>
+    <h2 class="sec-sh" style="color:var(--cream)">pHって、<br>感覚で言うと？</h2>
+    <div class="ph-track">
+      <div class="ph-bar-bg"><div class="ph-bar-fill" id="phFill"></div></div>
+      <div class="ph-items" id="phItems">
+        <div class="ph-item"><div class="ph-sense">肌がピリっとくる<small>草津・玉川など</small></div><div class="ph-num" data-val="2">0</div></div>
+        <div class="ph-line"></div>
+        <div class="ph-item"><div class="ph-sense">少し刺激を感じる</div><div class="ph-num" data-val="4">0</div></div>
+        <div class="ph-line"></div>
+        <div class="ph-item"><div class="ph-sense">なにも感じない（中性）</div><div class="ph-num" data-val="7">0</div></div>
+        <div class="ph-line"></div>
+        <div class="ph-item"><div class="ph-sense">上がった後しっとりする<small>美人の湯</small></div><div class="ph-num" data-val="8">0</div></div>
+        <div class="ph-line"></div>
+        <div class="ph-item"><div class="ph-sense">シルクみたいにとろっとする<small>強アルカリ</small></div><div class="ph-num" data-val="10">0</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map-teaser">
+  <div class="mt-in">
+    <div class="mt-map-preview" id="mtMap">
+      <svg viewBox="0 0 400 500" fill="none" style="max-width:280px;margin:0 auto;display:block;opacity:.7;">
+        <path d="M290 20 L340 18 L360 30 L365 55 L350 72 L330 80 L310 78 L295 65 L285 45 Z" fill="rgba(58,122,104,.15)" stroke="rgba(58,122,104,.4)" stroke-width="1"/>
+        <path d="M270 88 L290 82 L305 90 L302 108 L285 115 L268 108 Z" fill="rgba(58,122,104,.12)" stroke="rgba(58,122,104,.35)" stroke-width="1"/>
+        <path d="M258 112 L275 108 L278 130 L270 150 L252 148 L245 130 Z" fill="rgba(58,122,104,.2)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
+        <path d="M252 150 L270 148 L272 168 L258 178 L242 170 L242 155 Z" fill="rgba(58,122,104,.2)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
+        <path d="M240 205 L258 202 L258 220 L242 225 L232 218 Z" fill="rgba(58,122,104,.25)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
+        <path d="M215 215 L238 212 L240 238 L225 248 L208 240 L205 225 Z" fill="rgba(58,122,104,.18)" stroke="rgba(58,122,104,.4)" stroke-width="1"/>
+        <path d="M205 250 L228 245 L230 268 L212 275 L198 268 L198 255 Z" fill="rgba(58,122,104,.22)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
+        <path d="M148 358 L168 352 L172 370 L158 378 L142 372 Z" fill="rgba(58,122,104,.25)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
+        <circle cx="265" cy="130" r="5" fill="#3a7a68" opacity=".7"/>
+        <circle cx="260" cy="160" r="4" fill="#8a7040" opacity=".8"/>
+        <circle cx="245" cy="212" r="5" fill="#8a7040" opacity=".8"/>
+        <circle cx="216" cy="252" r="4" fill="#5a8aaa" opacity=".7"/>
+        <circle cx="158" cy="362" r="5" fill="#6a9a60" opacity=".8"/>
+        <circle cx="180" cy="292" r="4" fill="#3a7a68" opacity=".7"/>
+        <circle cx="145" cy="412" r="4" fill="#3a7a68" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="mt-text" id="mtText">
+      <div class="sec-ey">ONSEN MAP</div>
+      <div class="mt-count">10+</div>
+      <h2 class="sec-sh" style="margin-bottom:16px;">地図から<br>温泉地を探す</h2>
+      <p style="font-size:16px;line-height:2.4;color:var(--mist);margin-bottom:0;">硫黄泉・炭酸泉・美人の湯——泉質で色分けした地図から、行きたい温泉地を見つけよう。</p>
+      <a class="mt-cta" href="onsen-list.html">地図を開く →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-in">
+    <div class="ft-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="rgba(244,249,247,.3)" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="rgba(138,170,150,.6)" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="rgba(138,170,150,.6)" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="rgba(138,170,150,.6)" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="rgba(138,170,150,.4)" stroke-width="1"/></svg>
+      <span class="ft-logo-name">温泉のトリセツ</span>
+    </div>
+    <nav class="ft-nav">
+      <a href="onsen-list.html">温泉地一覧</a>
+      <a href="faq.html">よくある質問</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約</a>
+    </nav>
+    <div class="ft-copy">© 2025 温泉のトリセツ</div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.set(['#hEn','#hTitle','#hSub','#hCta','#hScroll'],{opacity:0,y:20});
+gsap.set('#yukataSvg',{opacity:0});
+gsap.set('#yPattern',{opacity:0});
+window.addEventListener('load',()=>{
+  const paths=['#yBody','#yEri','#ySlL','#ySlR','#yObi'];
+  paths.forEach(id=>{const el=document.querySelector(id);if(!el)return;const len=el.getTotalLength?el.getTotalLength():800;el.style.strokeDasharray=len;el.style.strokeDashoffset=len;});
+  gsap.to('#yukataSvg',{opacity:1,duration:.3,delay:.3});
+  paths.forEach((id,i)=>gsap.to(id,{strokeDashoffset:0,duration:2.2,delay:.5+i*.3,ease:'power2.inOut'}));
+  gsap.to('#yPattern',{opacity:1,duration:1,delay:2.4,ease:'power2.out'});
+});
+const htl=gsap.timeline({delay:.4});
+htl.to('#hEn',{opacity:1,y:0,duration:.8,ease:'power3.out'})
+   .to('#hTitle',{opacity:1,y:0,duration:1,ease:'power3.out'},'<.3')
+   .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
+   .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
+   .to('#hScroll',{opacity:1,duration:.6},'<.4');
+gsap.to('#yPattern',{opacity:0,scrollTrigger:{trigger:'#hero',start:'top top',end:'+=350',scrub:1}});
+gsap.to('#yukataSvg',{opacity:0,y:-30,scrollTrigger:{trigger:'#hero',start:'top top',end:'+=600',scrub:1.2}});
+ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
+ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
+['#hs0','#hs1','#hs2','#hs3'].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:'top 82%',once:true,onEnter:()=>gsap.to(id,{opacity:1,x:0,duration:.9,ease:'power3.out',delay:i*.1})}));
+const pSvg=document.getElementById('pSvg');
+const pts=[];
+for(let i=0;i<70;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',gsap.utils.random(1.5,6));c.setAttribute('cx',gsap.utils.random(30,270));c.setAttribute('cy',gsap.utils.random(30,270));c.setAttribute('fill','#3a7a68');c.setAttribute('opacity','0');pSvg.appendChild(c);pts.push(c);}
+ScrollTrigger.create({trigger:'#haku',start:'top 55%',once:true,onEnter:()=>{pts.forEach((p,i)=>gsap.to(p,{opacity:gsap.utils.random(.15,.55),duration:.5,delay:i*.012,ease:'power2.out'}));setTimeout(()=>pts.forEach((p,i)=>{const a=(i/70)*Math.PI*2,d=gsap.utils.random(20,100);gsap.to(p,{attr:{cx:150+Math.cos(a)*d,cy:150+Math.sin(a)*d},opacity:.5,duration:2,delay:i*.015,ease:'power2.inOut'});}),800);}});
+document.querySelectorAll('.type-ch').forEach(el=>{const l=el.querySelector('.tc-l'),r=el.querySelector('.tc-r');if(l)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(l,{opacity:1,y:0,duration:.9,ease:'power3.out'})});if(r)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(r,{opacity:1,duration:1,delay:.2,ease:'power2.out'})});});
+ScrollTrigger.create({trigger:'#seibun',start:'top 60%',once:true,onEnter:()=>{gsap.to('#phFill',{width:'100%',duration:1.8,ease:'power2.inOut'});document.querySelectorAll('.ph-item').forEach((el,i)=>{gsap.to(el,{opacity:1,x:0,duration:.7,ease:'power3.out',delay:i*.15+.3});const num=el.querySelector('.ph-num');if(num){const to=+num.dataset.val;gsap.to({v:0},{v:to,duration:1.5,delay:i*.15+.5,ease:'power2.out',onUpdate(){num.textContent=Math.round(this.targets()[0].v);}});}});}});
+ScrollTrigger.create({trigger:'#map-teaser',start:'top 70%',once:true,onEnter:()=>{gsap.to('#mtMap',{opacity:1,duration:1,ease:'power2.out'});gsap.to('#mtText',{opacity:1,y:0,duration:.9,delay:.2,ease:'power3.out'});}});
+const NEWS=[
+  {date:'2025-01-18',tag:'新着情報',title:'乳頭温泉郷・鶴の湯が2025年2月より混浴廃止へ',src:'秋田県観光連盟',url:'#'},
+  {date:'2025-01-15',tag:'温泉研究',title:'炭酸泉の血流促進効果、国内最大規模の臨床試験で確認 — 長湯温泉×大分大学',src:'J-STAGE',url:'#'},
+  {date:'2025-01-12',tag:'開業・閉業',title:'草津温泉に新設の公共浴場「西の河原新湯」3月オープン予定',src:'草津温泉観光協会',url:'#'},
+  {date:'2025-01-08',tag:'温泉研究',title:'硫化水素の血管拡張機序に関する新知見 — 温泉浴と動脈硬化予防',src:'日本温泉気候物理医学会',url:'#'},
+  {date:'2025-01-05',tag:'記事更新',title:'登別温泉 地獄谷エリアの遊歩道が全面リニューアル完了',src:'登別市観光振興課',url:'#'},
+];
+const tagColors={'温泉研究':'rgba(58,122,104,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#5a8aaa;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(26,40,32,.06);color:var(--mist);'};
+const nl=document.getElementById('newsList');
+if(nl)NEWS.slice(0,5).forEach(n=>{const el=document.createElement('a');el.href=n.url;el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
+const typeKeys=['bijin','tansan','shio','simple','sulfur'];
+let currentResultIdx=-1;
+const A=[];
+const jalanUrls={'炭酸水素塩泉':'https://www.jalan.net/onsen/list/?onsenTheme=11','炭酸泉':'https://www.jalan.net/onsen/list/?onsenTheme=15','塩化物泉':'https://www.jalan.net/onsen/list/?onsenTheme=13','単純温泉':'https://www.jalan.net/onsen/','硫黄泉':'https://www.jalan.net/onsen/list/?onsenTheme=14'};
+const rakutenUrls={'炭酸水素塩泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-bijin/','炭酸泉':'https://travel.rakuten.co.jp/','塩化物泉':'https://travel.rakuten.co.jp/','単純温泉':'https://travel.rakuten.co.jp/','硫黄泉':'https://travel.rakuten.co.jp/'};
+const hitoUrls={'硫黄泉':'https://www.hto.co.jp/spa_type/sulfur/','炭酸水素塩泉':'https://www.hto.co.jp/','炭酸泉':'https://www.hto.co.jp/','塩化物泉':'https://www.hto.co.jp/','単純温泉':'https://www.hto.co.jp/'};
+const RES=[
+  {n:'炭酸水素塩泉',s:'上がった後、鏡を見たくなる湯。',w:'重曹成分がはだの古い角質をするりと溶かし流す。これが「美人の湯」と呼ばれる理由。',p:['奥飛騨温泉郷（岐阜）','十津川温泉（奈良）','川湯温泉（北海道）']},
+  {n:'炭酸泉',s:'からだにシュワシュワと泡がつく、あの感じ。',w:'炭酸ガスが皮膚から吸収されて血管を広げ、血行を促進する。',p:['長湯温泉（大分）','七里田温泉（大分）','増富温泉（山梨）']},
+  {n:'塩化物泉',s:'湯冷めしない、しんから温まる湯。',w:'塩分が皮膚に膜を張り、熱を閉じ込める。冷え性・婦人病に古くから使われてきた。',p:['草津温泉（群馬）','飛騨高山（岐阜）','松之山温泉（新潟）']},
+  {n:'単純温泉',s:'刺激がなく、ただ包まれる感じ。心が静かになる湯。',w:'成分がおだやかで誰でも入れる。温熱効果だけで、からだがじんわりほぐれていく。',p:['由布院温泉（大分）','伊香保温泉（群馬）','湯河原温泉（神奈川）']},
+  {n:'硫黄泉',s:'あの白濁と、あのにおい。入った証拠がからだに残る湯。',w:'コロイド硫黄がはだに付着し、入浴後も殺菌・保護効果が続く。',p:['蔵王温泉（山形）','登別温泉（北海道）','乳頭温泉（秋田）']},
+];
+function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
+function shareX(){const n=document.getElementById('rN').textContent;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿 温泉のトリセツで診断してみて`)}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
+function shareLINE(){const n=document.getElementById('rN').textContent;window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(getShareUrl())}&text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿`)}`,'_blank');}
+function displayResult(i){const r=RES[i];currentResultIdx=i;document.getElementById('rN').textContent=r.n;document.getElementById('rS').textContent=r.s;document.getElementById('rW').textContent=r.w;document.getElementById('rP').innerHTML=r.p.map(p=>`<span class="rplace">${p}</span>`).join('');const bj=document.getElementById('bJalan');if(bj)bj.href=jalanUrls[r.n]||'https://www.jalan.net/onsen/';const br=document.getElementById('bRakuten');if(br)br.href=rakutenUrls[r.n]||'https://travel.rakuten.co.jp/';const bh=document.getElementById('bHito');if(bh)bh.href=hitoUrls[r.n]||'https://www.hto.co.jp/';document.getElementById('res').classList.add('show');const url=new URL(location.href);url.searchParams.set('type',typeKeys[i]);history.replaceState({},'',url);}
+function ans(q,v){A[q]=v;document.getElementById('q'+q).classList.remove('active');document.getElementById('d'+q).classList.add('on');if(q<2){document.getElementById('q'+(q+1)).classList.add('active');document.getElementById('d'+(q+1)).classList.add('on');}else{let i=3;if(A[1]===0)i=0;else if(A[1]===1)i=1;else if(A[0]===2||A[1]===2)i=2;else if(A[2]===0)i=4;displayResult(i);}}
+function restart(){currentResultIdx=-1;A.length=0;document.getElementById('res').classList.remove('show');const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));document.getElementById('bookingMore').classList.remove('open');}
+(()=>{const p=new URLSearchParams(location.search);const t=p.get('type');const idx=typeKeys.indexOf(t);if(idx>=0){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(idx),400);},600);}})();
+</script>
+</body>
+</html>

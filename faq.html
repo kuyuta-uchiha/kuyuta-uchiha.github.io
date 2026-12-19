@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よくある質問 — 温泉のトリセツ</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉と普通のお風呂（銭湯）の違いは？","acceptedAnswer":{"@type":"Answer","text":"温泉は地下から湧出する天然の温水・鉱水・水蒸気で、一定量以上の特定成分を含むもの（温泉法で定義）。溶存物質・温度・成分量のいずれかが基準を超えれば温泉と認定されます。"}},{"@type":"Question","name":"温泉のpHって何のことですか？","acceptedAnswer":{"@type":"Answer","text":"pH（ペーハー）は水の酸性・アルカリ性の強さを示す指標。7が中性で、低いほど酸性（草津pH1.6）、高いほどアルカリ性（由布院pH8.3〜9.2）。pH値が肌への刺激の強さや美肌効果と密接に関係します。"}},{"@type":"Question","name":"白濁した温泉はなぜ白い？","acceptedAnswer":{"@type":"Answer","text":"硫黄成分がコロイド状の微粒子（元素硫黄）になって光を散乱させるためです（チンダル現象）。粒子のサイズが可視光の波長と同程度のとき、光が散乱して白く見えます。霧や牛乳が白い原理と同じです。"}},{"@type":"Question","name":"温泉は毎日入っても良い？","acceptedAnswer":{"@type":"Answer","text":"一般的な単純温泉・塩化物泉は毎日入浴しても問題ありません。ただし、強酸性泉（pH3未満）や強アルカリ性泉は皮膚への刺激が強いため、連日入浴する場合は入浴時間を短めにするのが安全です。"}},{"@type":"Question","name":"子どもは何歳から温泉に入れる？","acceptedAnswer":{"@type":"Answer","text":"3歳以上であれば一般的な温泉は問題ありません。ただし、強酸性・強アルカリ性・高温の温泉は子どもには刺激が強すぎる場合があります。草津などの酸性泉では3歳未満の入浴を避けることをお勧めします。"}}]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;}
+.bread{padding:16px 48px;font-size:11px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.faq-wrap{max-width:1100px;margin:0 auto;padding:40px 48px 100px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:start;}
+.faq-main h1{font-size:clamp(28px,5vw,48px);font-weight:700;margin-bottom:8px;}
+.faq-sub{font-size:16px;color:var(--mist);line-height:2.2;margin-bottom:40px;}
+.search-wrap{margin-bottom:32px;}
+.search-input{width:100%;padding:12px 20px;border:1px solid rgba(26,40,32,.15);border-radius:30px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg2);outline:none;}
+.search-input:focus{border-color:var(--sage);}
+.cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+.cat-btn{font-size:11px;padding:7px 18px;border:1px solid rgba(26,40,32,.15);border-radius:30px;background:none;font-family:inherit;color:var(--mist);cursor:pointer;transition:all .18s;}
+.cat-btn.active,.cat-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.06);}
+.faq-section{margin-bottom:48px;}
+.faq-section-title{font-size:14px;font-weight:500;letter-spacing:2px;color:var(--sage);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(58,122,104,.2);}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:all .2s;}
+details[open]{border-color:rgba(58,122,104,.3);}
+summary{padding:18px 20px;cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:14px;line-height:2.4;color:var(--mist);}
+.faq-hidden{display:none;}
+.sidebar{position:sticky;top:80px;}
+.popular-box{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.popular-title{font-size:10px;letter-spacing:3px;color:var(--sage);margin-bottom:16px;}
+.popular-link{display:block;font-size:13px;color:var(--mist);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(26,40,32,.06);transition:color .2s;}
+.popular-link:hover{color:var(--sage);}
+.booking-box{background:var(--deep);border-radius:12px;padding:24px;}
+.booking-title{font-size:10px;letter-spacing:3px;color:var(--sage-l);margin-bottom:16px;}
+.booking-primary{display:block;padding:14px 20px;background:var(--sage);border-radius:10px;text-decoration:none;color:var(--cream);font-size:13px;font-weight:500;text-align:center;transition:background .2s;}
+.booking-primary:hover{background:#2d6555;}
+footer{background:var(--deep);padding:48px;text-align:center;}
+.ft-copy{font-size:11px;color:var(--mist);}
+@media(max-width:900px){.faq-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}header{padding:0 20px;}.bread{padding:16px 20px;}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">温泉のトリセツ</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a><a href="index.html">トップ</a></nav>
+</header>
+<div class="bread"><a href="index.html">トップ</a><span>/</span>よくある質問</div>
+
+<div class="faq-wrap">
+  <main class="faq-main">
+    <h1>よくある質問</h1>
+    <p class="faq-sub">泉質・効能・入浴方法・温泉地選びまで。よくある疑問にデータで答えます。</p>
+
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="faqSearch" placeholder="質問を検索…">
+    </div>
+
+    <div class="cat-filters">
+      <button class="cat-btn active" data-cat="all">すべて</button>
+      <button class="cat-btn" data-cat="basics">泉質の基礎</button>
+      <button class="cat-btn" data-cat="health">効能・健康</button>
+      <button class="cat-btn" data-cat="manner">入浴方法・マナー</button>
+      <button class="cat-btn" data-cat="family">子連れ・妊婦</button>
+      <button class="cat-btn" data-cat="choose">温泉地・宿選び</button>
+    </div>
+
+    <div id="faqList">
+      <div class="faq-section" data-cat="basics">
+        <div class="faq-section-title">泉質の基礎</div>
+        <details><summary>温泉と普通のお風呂（銭湯）の違いは？</summary><div class="faq-body">温泉は地下から湧出する天然の温水・鉱水・水蒸気で、溶存物質・温度・成分量のいずれかが温泉法の基準を超えたもの。銭湯は水道水を沸かしたもの（人工温泉は添加物入り）。成分の種類と量が根本的に異なります。</div></details>
+        <details><summary>温泉のpHって何のこと？</summary><div class="faq-body">pH（ペーハー）は水の酸性・アルカリ性の強さを示す指標（0〜14）。7が中性、7未満が酸性、7超がアルカリ性。草津温泉はpH1.6（強酸性）、由布院温泉はpH8.3〜9.2（弱アルカリ性）。pH値が肌への刺激や美肌効果に直結します。</div></details>
+        <details><summary>白濁した温泉はなぜ白いの？</summary><div class="faq-body">硫黄成分がコロイド状の微粒子（元素硫黄）になって光を散乱させるためです（チンダル現象）。霧や牛乳が白い原理と同じ。朝汲みたての湯が最も白く、酸化が進むと黄色や茶色になります。</div></details>
+        <details><summary>「美人の湯」とはどんな泉質？</summary><div class="faq-body">主にアルカリ性の炭酸水素塩泉（重曹泉）を指します。アルカリ成分が皮膚の古い皮脂をけん化（石鹸化）して除去し、肌がすべすべになります。pH8〜9の単純温泉もこの効果があります。</div></details>
+        <details><summary>硫黄の匂いはなぜする？</summary><div class="faq-body">地下の高温・高圧環境で硫酸塩が還元され、硫化水素（H₂S）が生成されるためです。硫化水素は腐卵臭（ゆで卵の匂い）の原因物質。温泉地特有のあの匂いは、硫黄泉の目印です。</div></details>
+        <details><summary>温泉の色はなぜ違う？</summary><div class="faq-body">溶け込んでいる成分によって異なります。白濁＝硫黄コロイド、赤褐色＝酸化鉄、青緑＝銅イオン、茶色＝フミン酸・マンガン、無色透明＝塩化物泉・単純温泉。</div></details>
+        <details><summary>源泉かけ流しと循環式の違いは？</summary><div class="faq-body">源泉かけ流しは温泉水をそのまま浴槽に注ぎ、溢れた分を排水する方式。循環式はろ過・消毒して再利用。かけ流しのほうが成分が新鮮ですが、循環式でも適切に管理されていれば安全です。</div></details>
+        <details><summary>飲泉（温泉を飲む）は効果がある？</summary><div class="faq-body">飲泉が認められている温泉では、胃腸疾患・慢性便秘・糖尿病などへの効果が研究されています。ただし全ての温泉が飲用できるわけではなく、飲泉許可のある温泉のみ。草津のような強酸性泉の飲用は少量に限ります。</div></details>
+        <details><summary>温泉と鉱泉の違いは？</summary><div class="faq-body">温泉は25℃以上の泉温または規定量以上の特定成分を含むもの。鉱泉は25℃未満の冷たい温泉で、特定成分を含むもの（炭酸水素塩泉・硫黄泉など）。長湯温泉の「ラムネ温泉」は炭酸鉱泉として有名です。</div></details>
+        <details><summary>温泉の「適応症」って何？</summary><div class="faq-body">温泉が効果を発揮しやすいとされる疾患・症状のこと。環境省が泉質ごとに定めています。ただし医療行為ではなく、補完的な療養法として位置づけられています。</div></details>
+      </div>
+
+      <div class="faq-section" data-cat="health">
+        <div class="faq-section-title">効能・健康</div>
+        <details><summary>温泉は毎日入っても良い？</summary><div class="faq-body">単純温泉・塩化物泉は毎日入浴しても問題ありません。ただし強酸性泉（pH3未満）・強アルカリ性泉は皮膚への刺激が強いため、入浴時間を短くするか1日おきにするのが安全です。</div></details>
+        <details><summary>温泉で血行が良くなるのはなぜ？</summary><div class="faq-body">主に温熱効果によるものです。温熱が皮膚の血管を広げ（血管拡張）、血流量が増加します。炭酸泉は炭酸ガスが皮膚から吸収され、より強力に血管を拡張します。ぬるめの温泉（38〜40℃）でも効果があります。</div></details>
+        <details><summary>疲労回復に最も効く泉質は？</summary><div class="faq-body">疲労回復に最も幅広く効果があるのは、温熱効果の高い塩化物泉と、炭酸ガスによる血行促進効果が特に強い炭酸水素塩泉です。ストレス由来の疲れには、単純温泉のおだやかな湯もお勧めです。</div></details>
+        <details><summary>温泉は風邪に効く？</summary><div class="faq-body">発熱中の入浴は体に負担をかけるため避けるべきです。快復期（微熱以下）には、血行促進・免疫機能向上の観点から温泉浴が良い場合もあります。硫黄泉の殺菌作用が皮膚の清潔を保ちます。ただし医師への相談を推奨します。</div></details>
+        <details><summary>アトピー性皮膚炎に温泉は効く？</summary><div class="faq-body">硫黄泉・炭酸水素塩泉に改善効果があるとする研究があります。ただし個人差が大きく、強酸性泉は症状を悪化させることもあります。入浴後は保湿を念入りに。初回は短時間から試し、反応を見ながら入浴時間を調整してください。</div></details>
+        <details><summary>糖尿病でも温泉に入れる？</summary><div class="faq-body">軽症〜中等症の糖尿病では温泉浴が血糖値改善に効果があるとする報告があります。特に炭酸水素塩泉・二酸化炭素泉が研究されています。ただし末梢神経障害がある場合は温度感覚が鈍るため、やけどに注意。入浴前後の血糖測定を推奨します。</div></details>
+        <details><summary>高血圧でも温泉に入れる？</summary><div class="faq-body">軽症高血圧では問題ないケースがほとんどです。ただし熱い湯（42℃以上）は血圧を急上昇させるため避けること。ぬるめ（38〜40℃）の温泉がおすすめ。食後1時間は入浴を避け、入浴前後に水分補給を。重症の場合は医師に相談を。</div></details>
+        <details><summary>温泉でのぼせるのはなぜ？</summary><div class="faq-body">高温の湯が血管を拡張し、血液が末梢に集中して脳への血流が一時的に低下するためです。対策は「ぬるめ（38〜41℃）の湯に短時間（5〜15分）」「途中で休憩を挟む」「水分補給をこまめに行う」の3点です。</div></details>
+        <details><summary>温泉浴後にかゆくなることがある、なぜ？</summary><div class="faq-body">温熱効果で血行が促進されると、一時的にかゆみが生じることがあります（温浴反応）。特に乾燥肌や敏感肌の場合、湯が皮脂を落としすぎてかゆみが出ることも。入浴後はすぐに保湿クリームを塗ることで改善できます。</div></details>
+        <details><summary>温泉と薬を一緒に使っても問題ない？</summary><div class="faq-body">外用薬（ステロイドクリームなど）を塗った状態での入浴は、成分が流れ落ちたり、逆に浸透が変わったりすることがあります。内服薬との干渉は基本的に少ないですが、心臓病・血圧の薬を服用中の方は入浴方法について医師に確認を。</div></details>
+      </div>
+
+      <div class="faq-section" data-cat="manner">
+        <div class="faq-section-title">入浴方法・マナー</div>
+        <details><summary>温泉に入る前に「かけ湯」をするのはなぜ？</summary><div class="faq-body">①汚れを落として浴槽を清潔に保つ ②体を湯の温度に慣らして急激な血圧変動を防ぐ——この2つが目的です。心臓から遠い部位（足→腰→肩）から順にかけるのが理想的です。</div></details>
+        <details><summary>温泉で長時間入浴するのはなぜ良くない？</summary><div class="faq-body">脱水・低血圧・のぼせのリスクがあります。目安は38〜40℃で10〜15分、41〜42℃で5〜10分。長湯したい場合は途中で出て休憩（インターバル入浴）をはさみましょう。草津の「時間湯」（3分×3回）は古来の知恵です。</div></details>
+        <details><summary>食後すぐ温泉に入ってはいけない理由は？</summary><div class="faq-body">食後は消化のために胃腸に血液が集まっています。入浴すると皮膚に血流が移動し、消化が妨げられます。また血圧変動が起きやすく、体への負担が大きくなります。食後は最低30分〜1時間あけましょう。</div></details>
+        <details><summary>飲酒後に温泉に入ってはいけない理由は？</summary><div class="faq-body">アルコールは血管拡張作用があり、温泉の温熱効果との相乗で急激な血圧低下・脱水・転倒のリスクが高まります。入浴前後のアルコール摂取は最低でも1〜2時間あけることを推奨します。</div></details>
+        <details><summary>タトゥー（刺青）があっても温泉に入れる？</summary><div class="faq-body">法的な制限はありませんが、多くの温泉施設が独自のルールでお断りしています（他の利用者への配慮・施設の判断による）。個室・貸切風呂であれば入れる施設が多いです。予約前に各施設に確認を。</div></details>
+        <details><summary>タオルを湯に入れてはいけないのはなぜ？</summary><div class="faq-body">タオルについた石鹸・洗剤・汚れが溶け出して浴槽を汚すためです。硫黄泉では泉質に影響することも。頭にタオルを乗せるのはOK。浴槽の縁に置く場合も湯に浸からないようにします。</div></details>
+        <details><summary>温泉でシャンプーしても良い？</summary><div class="faq-body">洗い場が設けられている浴場では問題ありません。ただし、シャワーを使える洗い場で行い、石鹸・シャンプーが浴槽に入らないよう注意が必要です。野湯（露天の自然湧出）では環境への影響から洗剤の使用を控えましょう。</div></details>
+        <details><summary>正しい入浴の順番は？</summary><div class="faq-body">①かけ湯→②浴槽に入る（3〜5分）→③出て休憩→④再度入浴（繰り返す）が基本。長湯したい場合はインターバル入浴（3分入浴→3分休憩を繰り返す）が体への負担が少ない方法です。</div></details>
+      </div>
+
+      <div class="faq-section" data-cat="family">
+        <div class="faq-section-title">子連れ・妊婦</div>
+        <details><summary>子どもは何歳から温泉に入れる？</summary><div class="faq-body">3歳以上であれば一般的な単純温泉・塩化物泉は問題ありません。ただし強酸性泉（草津など）・強アルカリ性泉は刺激が強く、3歳未満は避けることを推奨します。子どもは体温調節機能が未発達なため、入浴時間は大人より短く（5分程度）し、こまめに休憩を。</div></details>
+        <details><summary>妊娠中でも温泉に入れる？</summary><div class="faq-body">妊娠初期（特に12週まで）と妊娠後期は入浴に注意が必要です。高温の湯（42℃以上）は胎児の神経管形成に影響するリスクがあります。入浴可能な場合でも38〜40℃のぬるめの湯に短時間（5〜10分）に留め、必ず産婦人科医に相談を。硫黄泉・酸性泉は妊婦には禁忌とされています。</div></details>
+        <details><summary>赤ちゃんと一緒に温泉に入れる？</summary><div class="faq-body">生後3ヶ月以降であれば、単純温泉・塩化物泉の家族風呂（貸切）であれば可能なケースが多いです。ただし38〜39℃のぬるめの湯で、入浴時間は3〜5分程度まで。強酸性泉・硫黄泉は乳幼児には避けること。施設によっては乳幼児の入浴をお断りしているところもあります。</div></details>
+        <details><summary>生理中の温泉入浴は可能？</summary><div class="faq-body">公衆浴場での入浴は衛生上お控えいただくのが一般的なマナーです（他の利用者への配慮）。貸切・家族風呂であれば問題ありません。生理痛軽減に温泉の温熱効果は有効です。</div></details>
+        <details><summary>高齢者が温泉に入る際の注意点は？</summary><div class="faq-body">ヒートショック（急激な温度変化による血圧変動）が最大のリスクです。入浴前に脱衣所を温め、かけ湯で体を慣らしてから入浴を。41〜42℃の熱い湯は避け、39〜40℃が目安。心臓病・高血圧の薬を服用中の方は医師に確認を。一人での入浴はなるべく避けましょう。</div></details>
+        <details><summary>心臓病があっても温泉に入れる？</summary><div class="faq-body">軽症〜中等症の安定した状態であれば、ぬるめ（38〜40℃）の温泉に短時間であれば可能な場合があります。ただし必ず担当医に事前相談を。半身浴（みぞおち下まで）を選ぶと心臓への負担が軽減されます。急性期・不安定狭心症・重症の場合は入浴を避けてください。</div></details>
+        <details><summary>手術後の傷口があっても温泉に入れる？</summary><div class="faq-body">傷口が完全に閉じていない状態での温泉入浴は感染リスクがあります。傷が完全に治癒した後（目安：縫合後2〜4週間以上）であれば一般的には可能ですが、担当医の許可を得てから入浴してください。</div></details>
+      </div>
+
+      <div class="faq-section" data-cat="choose">
+        <div class="faq-section-title">温泉地・宿選び</div>
+        <details><summary>美肌に最も効くのはどの泉質？</summary><div class="faq-body">美肌効果が最も広く研究されているのは①炭酸水素塩泉（重曹泉）：古い角質を除去、②アルカリ性単純温泉（pH9以上）：皮脂を乳化、③硫黄泉：殺菌・角質軟化——の3種です。由布院・嬉野・下呂温泉は「美人の湯」として有名です。</div></details>
+        <details><summary>冷え性には何泉質がおすすめ？</summary><div class="faq-body">塩化物泉が最も効果的です。塩分が皮膚に膜を形成して保温効果が高く、「湯冷めしない」と言われます。草津温泉（塩化物泉も含む）・松之山温泉（日本三大薬湯）などが有名です。</div></details>
+        <details><summary>神経痛・関節痛には何泉質がおすすめ？</summary><div class="faq-body">硫酸塩泉（特に硫酸ナトリウム泉・硫酸カルシウム泉）が神経痛・筋肉痛・関節痛への効果が高いとされています。箱根湯本・有馬温泉などが代表的。塩化物泉の保温効果も慢性的な痛みに有効です。</div></details>
+        <details><summary>秘湯と普通の温泉地の違いは？</summary><div class="faq-body">「秘湯」に法的な定義はありませんが、「日本秘湯を守る会」（1975年設立）の会員宿が一つの基準です。山奥・アクセスが不便・旅館規模が小さい・自家源泉——が目安。商業化が進んでいない分、源泉かけ流しが多く、温泉本来の成分を楽しめます。</div></details>
+        <details><summary>日帰り温泉と宿泊の温泉、どちらが良い？</summary><div class="faq-body">温泉浴の効果は「湯治（複数日の継続入浴）」で高まるという考え方があります。宿泊してゆっくり数回入浴するほうが疲労回復・温泉療養の効果が高い傾向。ただし日帰りでも適切な入浴をすれば十分な効果が得られます。</div></details>
+        <details><summary>温泉地選びで失敗しないためのポイントは？</summary><div class="faq-body">①目的を明確に（美肌・疲労回復・皮膚病など）→泉質で絞る ②源泉かけ流しか循環式かを確認 ③混浴・貸切風呂などの設備 ④アクセスと予算 ⑤旅行時期（紅葉・雪見など）——の順に検討すると失敗が少ないです。口コミサイトでの実際の体験談も参考に。</div></details>
+        <details><summary>日本三大名湯って何？</summary><div class="faq-body">草津温泉（群馬）・有馬温泉（兵庫）・下呂温泉（岐阜）が「日本三名湯」とされています（江戸時代の俳人・林羅山が選定したとされる）。また日本三大薬湯は草津・有馬・松之山（新潟）とされます。</div></details>
+        <details><summary>連休中の温泉地は混んでいる？避けるべき時期は？</summary><div class="faq-body">GW・お盆・年末年始は特に混雑します。国内旅行需要が高い時期です。平日・連休を外すのが最も効果的。紅葉シーズン（10〜11月）は美しいですが混雑もピーク。冬（12〜2月、スキーシーズン除く）の平日が比較的ゆっくり楽しめます。</div></details>
+        <details><summary>温泉旅行の持ち物で必須なものは？</summary><div class="faq-body">①保湿クリーム（強酸性・強アルカリ性泉は肌が乾燥しやすい）②水分補給用の飲み物③着替え④（必要な場合）タオル——が最低限。薬を服用中の方は飲み忘れに注意。乾燥肌・敏感肌の方は自分専用の洗顔料・ボディソープを持参することをお勧めします。</div></details>
+        <details><summary>温泉の成分表示はどこで確認できる？</summary><div class="faq-body">法律上、公共浴場は「温泉分析書」を掲示する義務があります。浴場の壁や受付に掲示されています。泉質名・pH・主要成分・分析日が記載されています。最近分析されていない古い掲示もあるので、分析日も確認しましょう。</div></details>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="popular-box">
+      <div class="popular-title">人気の質問</div>
+      <a class="popular-link" href="#" onclick="openFaq(0)">温泉のpHって何のこと？</a>
+      <a class="popular-link" href="#" onclick="openFaq(1)">白濁した温泉はなぜ白い？</a>
+      <a class="popular-link" href="#" onclick="openFaq(2)">美肌に最も効くのはどの泉質？</a>
+      <a class="popular-link" href="#" onclick="openFaq(3)">子どもは何歳から温泉に入れる？</a>
+      <a class="popular-link" href="#" onclick="openFaq(4)">源泉かけ流しと循環式の違いは？</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">温泉旅行を探す</div>
+      <a class="booking-primary" href="https://www.jalan.net/onsen/" target="_blank" rel="noopener">じゃらんで温泉地を探す →</a>
+    </div>
+  </aside>
+</div>
+
+<footer><div class="ft-copy">© 2025 温泉のトリセツ</div></footer>
+
+<script>
+let activecat='all';
+function filter(){
+  const q=document.getElementById('faqSearch').value.toLowerCase();
+  document.querySelectorAll('.faq-section').forEach(sec=>{
+    if(activecat!=='all'&&sec.dataset.cat!==activecat){sec.style.display='none';return;}
+    sec.style.display='';
+    sec.querySelectorAll('details').forEach(d=>{
+      const text=d.textContent.toLowerCase();
+      d.classList.toggle('faq-hidden',q&&!text.includes(q));
+    });
+  });
+}
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activecat=btn.dataset.cat;
+    filter();
+  });
+});
+document.getElementById('faqSearch').addEventListener('input',filter);
+function openFaq(idx){
+  const dets=document.querySelectorAll('details');
+  if(dets[idx]){dets[idx].open=true;dets[idx].scrollIntoView({behavior:'smooth',block:'center'});}
+  return false;
+}
+</script>
+</body>
+</html>

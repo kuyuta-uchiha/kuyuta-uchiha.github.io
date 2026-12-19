@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>由布院温泉のトリセツ — 美肌の湯と金鱗湖の霧の正体</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;}
+.bread{padding:20px 48px;font-size:11px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.art-wrap{max-width:1100px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(26,40,32,.06);}
+.art-main h3{font-size:19px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
+.art-main p{font-size:16px;line-height:2.6;margin-bottom:24px;color:#2a3a30;}
+.art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:14px;}
+.art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
+.art-main td{padding:12px 16px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main td:first-child{color:var(--mist);font-size:12px;}
+.hint-box{background:rgba(58,122,104,.06);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:14px;line-height:2.2;color:var(--mist);}
+.ph-compare{display:flex;gap:16px;margin:32px 0;align-items:flex-end;}
+.ph-bar-wrap{flex:1;text-align:center;}
+.ph-bar{background:var(--sage);border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:13px;font-weight:500;min-height:20px;}
+.ph-label{font-size:11px;color:var(--mist);margin-top:6px;}
+.ph-val{font-size:16px;font-weight:700;color:var(--sage);margin-top:4px;}
+.sidebar{position:sticky;top:80px;}
+.toc{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.toc-title{font-size:10px;letter-spacing:3px;color:var(--sage);margin-bottom:16px;}
+.toc a{display:block;font-size:13px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(26,40,32,.06);}
+.toc a:hover{color:var(--sage);}
+.booking-box{background:var(--deep);border-radius:12px;padding:24px;}
+.booking-title{font-size:10px;letter-spacing:3px;color:var(--sage-l);margin-bottom:16px;}
+.booking-primary{display:block;padding:14px 20px;background:var(--sage);border-radius:10px;text-decoration:none;color:var(--cream);font-size:13px;font-weight:500;text-align:center;margin-bottom:10px;transition:background .2s;}
+.booking-primary:hover{background:#2d6555;}
+.booking-link{display:block;padding:10px 16px;border:1px solid rgba(244,249,247,.14);border-radius:8px;text-decoration:none;color:var(--sage-l);font-size:12px;text-align:center;margin-bottom:8px;transition:all .2s;}
+.booking-link:hover{border-color:var(--sage-l);}
+.booking-link--gold{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
+.faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(26,40,32,.08);}
+.faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+summary{padding:18px 20px;cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:14px;line-height:2.4;color:var(--mist);}
+.ref-section{margin-top:60px;font-size:12px;color:var(--mist);line-height:2.4;}
+.ref-section h3{font-size:14px;font-weight:500;margin-bottom:16px;color:var(--ink);}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}header{padding:0 20px;}.bread{padding:16px 20px;}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">温泉のトリセツ</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
+</header>
+<div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>由布院温泉</div>
+
+<div class="art-wrap">
+  <main class="art-main">
+    <h1>由布院温泉のトリセツ</h1>
+    <p class="art-lead">「美肌の湯」と呼ばれる由布院の正体は、アルカリ性の化学反応にある。そして金鱗湖に毎朝立ちのぼる霧は、湖底から湧く温泉と冷たい外気が生み出す自然現象だ。</p>
+
+    <h2 id="s1">アルカリが皮脂を乳化する——美肌の正体</h2>
+    <p>由布院温泉のpHは7.8〜9.2。この「アルカリ性」こそが美肌効果の源だ。</p>
+    <p>アルカリ性の湯は、皮膚の表面にある脂肪酸（皮脂）と反応し、「けん化（鹸化）」を起こす。これは石鹸の製法と同じ化学反応で、古い皮脂が乳化されてするっと落ちる。</p>
+    <p>「上がった後、すべすべになる」という感覚は、この反応のあと。皮脂が取れることで肌表面が滑らかになり、光の反射も均一になる。化粧品の「酵素洗顔」と同じ原理が、自然の湯で起きている。</p>
+
+    <h2 id="s2">由布院の泉質データ</h2>
+    <table>
+      <tr><th>項目</th><th>値</th><th>備考</th></tr>
+      <tr><td>主な泉質</td><td>単純温泉（弱アルカリ性）</td><td>一部炭酸水素塩泉も</td></tr>
+      <tr><td>pH</td><td>7.8〜9.2</td><td>源泉による</td></tr>
+      <tr><td>泉温</td><td>45〜90℃</td><td>源泉による</td></tr>
+      <tr><td>主成分</td><td>炭酸水素ナトリウム、塩化ナトリウム</td><td></td></tr>
+      <tr><td>適応症</td><td>神経痛、筋肉痛、関節痛、疲労回復、美肌</td><td></td></tr>
+    </table>
+
+    <h3 id="s2-ph">pH比較——草津との違い</h3>
+    <div class="ph-compare">
+      <div class="ph-bar-wrap">
+        <div class="ph-bar" style="height:20px;background:#d05030;">1.6</div>
+        <div class="ph-label">草津温泉</div>
+        <div class="ph-val">pH 1.6</div>
+      </div>
+      <div class="ph-bar-wrap">
+        <div class="ph-bar" style="height:70px;background:#5a8060;">7.0</div>
+        <div class="ph-label">水道水</div>
+        <div class="ph-val">pH 7.0</div>
+      </div>
+      <div class="ph-bar-wrap">
+        <div class="ph-bar" style="height:84px;background:var(--sage);">8.3</div>
+        <div class="ph-label">由布院温泉</div>
+        <div class="ph-val">pH 8.3</div>
+      </div>
+    </div>
+    <div class="hint-box">アルカリ性の湯は、皮脂を落としやすい分、乾燥もしやすい。入浴後の保湿ケアをしっかりと。乾燥肌の人は入浴時間を短めに。</div>
+
+    <h2 id="s3">金鱗湖の霧発生メカニズム</h2>
+    <p>由布院の朝の風物詩「金鱗湖の霧」は、蒸気霧（evaporation fog）という気象現象だ。</p>
+    <p>金鱗湖は湖底から29〜40℃の温泉が湧き出している。冬から早春の早朝、外気温が湖の水温よりも大幅に低くなると、湖面から水蒸気が盛んに蒸発する。冷たい空気に触れた水蒸気が凝結し、霧となって立ちのぼる。</p>
+    <p>この現象は、熱いコーヒーカップから湯気が立つのと同じ原理だ。気温差が大きい晴れた無風の朝に特に美しく見られる。</p>
+
+    <div class="faq-section">
+      <h2>よくある質問</h2>
+      <details><summary>「由布院」と「湯布院」どちらが正しい？</summary><div class="faq-body">温泉地・観光地としては「由布院」、自治体（大分県由布市）の旧町名は「湯布院」です。温泉に関しては「由布院温泉」が正式名称。由布院駅や温泉協会は「由布院」を使っています。</div></details>
+      <details><summary>なぜ由布院温泉は「美肌の湯」と呼ばれる？</summary><div class="faq-body">アルカリ性（pH 7.8〜9.2）の湯が皮膚の古い皮脂をけん化（石鹸化）して除去するためです。入浴後にすべすべになる感触はこの化学反応によるものです。</div></details>
+      <details><summary>金鱗湖の霧はいつ見られる？</summary><div class="faq-body">10月〜3月の早朝（日の出前後）が最も見られやすい。気温差の大きい晴れた無風の朝が絶好のタイミングです。湖底から温泉が湧いているため、外気との温度差が生まれます。</div></details>
+      <details><summary>由布院温泉の日帰り入浴はできる？</summary><div class="faq-body">ほとんどの宿で日帰り入浴が可能です（要事前確認）。金鱗湖周辺には日帰り専門の公共浴場もあります。予約なしで入れる施設も多いです。</div></details>
+    </div>
+
+    <div class="ref-section">
+      <h3>参考文献</h3>
+      <ul>
+        <li>環境省「温泉利用状況」2023年度</li>
+        <li>由布院温泉観光協会「由布院温泉の泉質と効能」</li>
+        <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+        <li>気象庁「霧の種類と発生メカニズム」気象観測マニュアル</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s1">アルカリが皮脂を乳化する</a>
+      <a href="#s2">由布院の泉質データ</a>
+      <a href="#s2-ph">　pH比較</a>
+      <a href="#s3">金鱗湖の霧発生メカニズム</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">由布院温泉の宿を探す</div>
+      <a class="booking-primary" href="https://www.jalan.net/onsen/OSN_44005/" target="_blank" rel="noopener">じゃらんで探す →</a>
+      <a class="booking-link" href="https://travel.rakuten.co.jp/HOTEL/area/yufuin/" target="_blank" rel="noopener">楽天トラベル</a>
+      <a class="booking-link" href="https://www.ikyu.com/area/yufuin/" target="_blank" rel="noopener">一休.com</a>
+      <a class="booking-link booking-link--gold" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
+    </div>
+  </aside>
+</div>
+</body>
+</html>
