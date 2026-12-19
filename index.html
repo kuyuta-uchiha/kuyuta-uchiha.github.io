@@ -114,7 +114,7 @@ nav a:hover{color:var(--sage);}
 .tc-num{display:none;}
 .tc-sense{font-size:clamp(18px,2.5vw,28px);color:var(--sage);line-height:1.8;margin-bottom:20px;font-weight:500;}
 .tc-name{font-size:clamp(32px,5vw,56px);font-weight:700;margin-bottom:24px;line-height:1.2;}
-.tc-body{font-size:clamp(16px,1.2vw,18px);line-height:2.0;color:var(--mist);margin-bottom:28px;}
+.tc-body{font-size:clamp(18px,1.5vw,20px);line-height:2.0;color:var(--mist);margin-bottom:28px;}
 .tc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
 .tc-tag{font-size:11px;padding:6px 18px;border-radius:30px;border:1px solid rgba(58,122,104,.35);color:var(--sage);}
 .tc-next a{font-size:13px;color:var(--sage);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,122,104,.3);padding-bottom:3px;transition:gap .2s;}
@@ -124,12 +124,12 @@ nav a:hover{color:var(--sage);}
 .ha-line-bg{display:none;}
 .ha-line-fg{display:none;}
 .ha-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;position:relative;align-items:start;}
-.ha-card{text-align:center;opacity:0;transform:translateY(28px);}.ha-card:nth-child(1){margin-top:0px;}.ha-card:nth-child(2){margin-top:40px;}.ha-card:nth-child(3){margin-top:12px;}.ha-card:nth-child(4){margin-top:56px;}
+.ha-card{text-align:center;opacity:0;transform:translateY(28px);}
 .ha-num{display:none;}
-.ha-water{width:88px;height:88px;margin:0 auto 20px;}
+.ha-water{width:160px;height:160px;margin:0 auto 24px;}
 .ha-water svg{width:100%;height:100%;}
-.ha-card h4{font-size:18px;font-weight:700;margin:0 0 10px;color:var(--ink);line-height:1.4;}
-.ha-card p{font-size:15px;color:var(--mist);line-height:1.85;margin:0;text-align:left;}
+.ha-card h4{font-size:22px;font-weight:700;margin:0 0 12px;color:var(--ink);line-height:1.4;}
+.ha-card p{font-size:17px;color:var(--mist);line-height:1.85;margin:0;text-align:left;}
 @media(max-width:768px){.ha-cards{grid-template-columns:repeat(2,1fr);gap:24px;}.ha-line-bg{display:none;}}
 .tc-r{display:flex;align-items:center;justify-content:center;opacity:0;}
 #seibun{background:var(--deep);padding:16vh 10vw;}
@@ -194,26 +194,28 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="hero-r">
     <div id="yukataWrap">
       <svg id="yukataSvg" viewBox="0 0 400 580" fill="none" style="width:100%;display:block;">
-        <!-- 体：Vカット衿付き・裾を長く -->
-        <path id="yBody" d="M108 120 L175 120 L200 104 L225 120 L292 120 L278 558 L122 558 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
-        <!-- 衿：右前の2枚が体のV内に収まる -->
+        <!-- 衿の白い土台（体のV字の奥に見える） -->
+        <path d="M148 96 L252 96 L252 325 L148 325 Z" fill="rgba(237,244,241,.97)" stroke="none"/>
+        <!-- 体：V字開口・フラット肩 -->
+        <path id="yBody" d="M74 96 L148 96 L200 325 L252 96 L326 96 L342 556 L58 556 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.18)"/>
+        <!-- 衿の折り返し線（V字の左右エッジ） -->
         <g id="yEri">
-          <path d="M200 104 L246 120 L226 258 L200 258 Z" stroke="#3a7a68" stroke-width="1.8" stroke-linejoin="round" fill="rgba(237,244,241,.85)"/>
-          <path d="M200 104 L154 120 L174 258 L200 258 Z" stroke="#3a7a68" stroke-width="1.8" stroke-linejoin="round" fill="rgba(237,244,241,.95)"/>
+          <path d="M148 96 L200 325" stroke="#3a7a68" stroke-width="1.8" fill="none"/>
+          <path d="M252 96 L200 325" stroke="#3a7a68" stroke-width="1.8" fill="none"/>
         </g>
-        <!-- 袖 左：外側下げて垂れ下がる -->
-        <path id="ySlL" d="M6 152 L108 120 L106 272 L2 304 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
+        <!-- 袖 左 -->
+        <path id="ySlL" d="M4 96 L74 96 L74 318 L4 318 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.18)"/>
         <!-- 袖 右 -->
-        <path id="ySlR" d="M394 152 L292 120 L294 272 L398 304 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.05)"/>
+        <path id="ySlR" d="M326 96 L396 96 L396 318 L326 318 Z" stroke="#3a7a68" stroke-width="2.5" stroke-linejoin="round" fill="rgba(58,122,104,.18)"/>
         <!-- 帯 -->
-        <rect id="yObi" x="118" y="258" width="164" height="44" rx="1" stroke="#3a7a68" stroke-width="2.2" fill="rgba(58,122,104,.1)"/>
+        <rect id="yObi" x="74" y="325" width="252" height="54" rx="2" stroke="#3a7a68" stroke-width="2.2" fill="rgba(58,122,104,.24)"/>
         <g id="yPattern">
-          <line x1="118" y1="276" x2="282" y2="276" stroke="#3a7a68" stroke-width="1" opacity=".45"/>
-          <rect x="186" y="265" width="28" height="17" rx="2" stroke="#3a7a68" stroke-width="1.5" fill="rgba(237,244,241,.8)"/>
-          <line x1="195" y1="269" x2="195" y2="277" stroke="#3a7a68" stroke-width="1.5"/>
-          <line x1="205" y1="269" x2="205" y2="277" stroke="#3a7a68" stroke-width="1.5"/>
-          <line x1="174" y1="304" x2="172" y2="558" stroke="#3a7a68" stroke-width="1.5" opacity=".6"/>
-          <line x1="226" y1="304" x2="228" y2="558" stroke="#3a7a68" stroke-width="1.5" opacity=".6"/>
+          <line x1="74" y1="352" x2="326" y2="352" stroke="#3a7a68" stroke-width="1" opacity=".35"/>
+          <rect x="181" y="334" width="38" height="22" rx="3" stroke="#3a7a68" stroke-width="1.5" fill="rgba(237,244,241,.85)"/>
+          <line x1="194" y1="340" x2="194" y2="350" stroke="#3a7a68" stroke-width="1.5"/>
+          <line x1="206" y1="340" x2="206" y2="350" stroke="#3a7a68" stroke-width="1.5"/>
+          <line x1="178" y1="379" x2="174" y2="556" stroke="#3a7a68" stroke-width="1.5" opacity=".55"/>
+          <line x1="222" y1="379" x2="226" y2="556" stroke="#3a7a68" stroke-width="1.5" opacity=".55"/>
         </g>
       </svg>
     </div>
@@ -313,13 +315,13 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="ha-card" id="ha2">
           <div class="ha-num">03</div>
           <div class="ha-water" id="hw2"></div>
-          <h4>その粒子が光を散乱させる</h4>
+          <h4>粒子が光を散乱させる</h4>
           <p>霧が白く見えるのとおなじ仕組み。粒子が光を四方八方にはじく。</p>
         </div>
         <div class="ha-card" id="ha3">
           <div class="ha-num">04</div>
           <div class="ha-water" id="hw3"></div>
-          <h4>時間が経つと色が変わることも</h4>
+          <h4>時間で色が変わることも</h4>
           <p>汲みたての白濁は新鮮さの証拠。酸化が進むと黄色や茶色になる。</p>
         </div>
       </div>
@@ -448,7 +450,7 @@ ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{
 ['#hs0','#hs1','#hs2','#hs3'].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:'top 82%',once:true,onEnter:()=>gsap.to(id,{opacity:1,x:0,duration:.9,ease:'power3.out',delay:i*.1})}));
 // 白濁：粒子アニメーション（canvas）+ スクロール入場
 (function(){
-  var W=100,H=100,CX=50,CY=50,CR=36;
+  var W=160,H=160,CX=80,CY=80,CR=58;
   var cfgs=[
     {lbl:'透明',bg0:'rgba(100,175,235,.2)',bg1:'rgba(60,130,195,.06)',st:'rgba(70,145,210,.25)',
      n:7,mode:'drift',cls:['rgba(80,160,230,.6)','rgba(110,190,255,.5)'],sp:.2,sz:[2,4],
@@ -467,14 +469,14 @@ ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{
     var el=document.getElementById('hw'+idx);
     if(!el)return;
     var cv=document.createElement('canvas');
-    cv.width=100;cv.height=100;
+    cv.width=160;cv.height=160;
     cv.style.cssText='width:100%;height:100%;display:block;';
     el.appendChild(cv);
     var ctx=cv.getContext('2d');
     var pts=[];
     for(var i=0;i<cfg.n;i++){
       var a=Math.random()*Math.PI*2;
-      var d=(CR-8)*Math.sqrt(Math.random());
+      var d=(CR-14)*Math.sqrt(Math.random());
       pts.push({x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d,
         r:cfg.sz[0]+Math.random()*(cfg.sz[1]-cfg.sz[0]),
         vx:(Math.random()-.5)*cfg.sp,
@@ -494,8 +496,8 @@ ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{
         var al=.26+.1*Math.sin(Date.now()/800);
         [-0.3,0,0.3].forEach(function(ang){
           ctx.beginPath();ctx.moveTo(CX,CY-CR+1);
-          ctx.lineTo(CX+Math.sin(ang)*20,CY+13);
-          ctx.strokeStyle='rgba(240,210,65,'+al+')';ctx.lineWidth=2.2;ctx.stroke();
+          ctx.lineTo(CX+Math.sin(ang)*32,CY+21);
+          ctx.strokeStyle='rgba(240,210,65,'+al+')';ctx.lineWidth=3.5;ctx.stroke();
         });
       }
       pts.forEach(function(p){
@@ -507,10 +509,10 @@ ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{
         var maxR=CR-p.r-1;
         if(dist>maxR){
           if(cfg.mode==='bubble'){
-            p.x=CX+(Math.random()-.5)*18;p.y=CY+CR-5;
+            p.x=CX+(Math.random()-.5)*29;p.y=CY+CR-8;
             p.vy=-Math.random()*cfg.sp*.8;
           } else if(cfg.mode==='settle'){
-            p.x=CX+(Math.random()-.5)*18;p.y=CY-CR+5;
+            p.x=CX+(Math.random()-.5)*29;p.y=CY-CR+8;
             p.vy=Math.random()*cfg.sp*.5;
           } else {
             var nx=dx/dist,ny=dy/dist;
@@ -522,8 +524,8 @@ ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{
         ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
         ctx.fillStyle=p.col;ctx.fill();
       });
-      ctx.fillStyle=cfg.lc;ctx.font='bold 8px sans-serif';ctx.textAlign='center';
-      ctx.fillText(cfg.lbl,CX,CY+CR-8);
+      ctx.fillStyle=cfg.lc;ctx.font='bold 15px sans-serif';ctx.textAlign='center';
+      ctx.fillText(cfg.lbl,CX,CY+CR-10);
       requestAnimationFrame(draw);
     })();
   });
