@@ -10,7 +10,7 @@
 <meta property="og:description" content="泉質が、わかる。3問診断で自分に合う温泉がすぐわかる。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://[username].github.io/onsen-torisetsu/">
+<!-- canonical: GitHub Pages公開後に追加 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <style>
@@ -81,7 +81,8 @@ nav a:hover{color:var(--sage);}
 .share-line{background:#06c755;border:none;border-radius:30px;padding:11px 22px;font-family:inherit;font-size:12px;color:#fff;cursor:pointer;transition:opacity .2s;font-weight:400;}
 .share-line:hover{opacity:.85;}
 .booking-label{font-size:9px;letter-spacing:3px;color:var(--sage-l);margin-bottom:12px;}
-.booking-primary-btn{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--sage);border-radius:12px;text-decoration:none;color:var(--cream);font-size:14px;font-weight:500;transition:all .2s;margin-bottom:10px;}
+.booking-primary-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.booking-primary-btn{display:flex;align-items:center;justify-content:center;padding:16px 20px;background:var(--sage);border-radius:12px;text-decoration:none;color:var(--cream);font-size:14px;font-weight:500;transition:all .2s;}
 .booking-primary-btn:hover{background:#2d6555;}
 .booking-more-toggle{background:none;border:1px solid rgba(244,249,247,.14);border-radius:30px;padding:9px 20px;font-family:inherit;font-size:11px;color:var(--mist);cursor:pointer;transition:all .2s;letter-spacing:1px;}
 .booking-more-toggle:hover{border-color:var(--sage-l);color:var(--sage-l);}
@@ -274,12 +275,12 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
           <button class="share-line" onclick="shareLINE()">LINE で送る</button>
         </div>
         <div class="booking-label">この泉質の温泉を探す</div>
-        <a class="booking-primary-btn" id="bJalan" href="https://www.jalan.net/onsen/" target="_blank" rel="noopener">
-          <span>じゃらんで宿を探す</span><span>→</span>
-        </a>
+        <div class="booking-primary-row">
+          <a class="booking-primary-btn" id="bJalan" href="https://www.jalan.net/onsen/" target="_blank" rel="noopener">じゃらん →</a>
+          <a class="booking-primary-btn" id="bRakuten" href="https://travel.rakuten.co.jp/" target="_blank" rel="noopener">楽天トラベル →</a>
+        </div>
         <button class="booking-more-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▼')?'他のサイトを閉じる ▲':'他のサイトでも探す ▼'">他のサイトでも探す ▼</button>
         <div class="booking-more-panel" id="bookingMore">
-          <a class="booking-btn" id="bRakuten" href="https://travel.rakuten.co.jp/" target="_blank" rel="noopener">楽天トラベル</a>
           <a class="booking-btn" id="bIkkyu" href="https://www.ikyu.com/" target="_blank" rel="noopener">一休.com</a>
           <a class="booking-btn" id="bRurubu" href="https://rurubu.travel/" target="_blank" rel="noopener">るるぶトラベル</a>
           <a class="booking-btn booking-btn--hito" id="bHito" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
