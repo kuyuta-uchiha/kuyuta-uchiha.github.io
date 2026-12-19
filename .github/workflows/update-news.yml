@@ -1,0 +1,44 @@
+name: ニュース自動更新（月・木）
+
+on:
+  schedule:
+    - cron: '0 0 * * 1,4'   # 月・木 9:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_tools: "WebSearch,Read,Edit,Bash"
+          prompt: |
+            index.htmlのNEWS配列を最新5件に更新してください。
+
+            ## 手順
+            1. WebSearchで以下を検索（過去2週間）:
+               - 「温泉 研究 新知見 2026」
+               - 「泉質 効能 最新情報」
+               - 「草津温泉 OR 登別温泉 OR 由布院温泉 ニュース 2026」
+               - 「環境省 温泉 告示」
+
+            2. index.htmlを読んでNEWS配列の現在のフォーマットを確認する
+
+            3. 温泉に関連する情報を5件選んでNEWS配列を更新:
+               フォーマット: {date:'YYYY-MM-DD', tag:'タグ', title:'タイトル（60文字以内）', src:'出典名', url:'URL'}
+               - 内部リンク: onsen-kusatsu.html / onsen-noboribetsu.html / onsen-yufuin.html
+               - 外部リンク: 信頼できる公的機関（環境省・学術誌・温泉医学会など）のみ
+               - URLが不明な場合はurl省略
+
+            4. 変更後にcommit & push:
+               git config user.name "ゆずかん自動更新"
+               git config user.email "bot@yuzukan"
+               git add index.html
+               git commit -m "ニュース自動更新 $(date +%Y-%m-%d)"
+               git push

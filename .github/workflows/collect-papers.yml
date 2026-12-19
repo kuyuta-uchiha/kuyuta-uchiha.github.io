@@ -1,0 +1,49 @@
+name: 論文・文献自動収集（月初）
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'   # 毎月1日 9:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-papers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_tools: "WebSearch,WebFetch,Read,Edit,Bash"
+          prompt: |
+            温泉・泉質に関する最新の学術論文・研究情報を収集して、各ページの参考文献に追加してください。
+
+            ## 収集先
+            1. WebSearchで以下を検索:
+               - J-STAGE: 「site:jstage.jst.go.jp 温泉 泉質」
+               - 「温泉 balneotherapy 論文 2026」
+               - 「療養泉 適応症 研究 最新」
+               - CiNii: 「温泉医学 2025 2026」
+
+            2. 各温泉地ページの参考文献リストを読んで重複を確認
+               - onsen-kusatsu.html（草津温泉）
+               - onsen-noboribetsu.html（登別温泉）
+               - onsen-yufuin.html（由布院温泉）
+
+            ## 追加する情報
+            各ページに関連する新しい論文・文献を最大3件追加:
+            フォーマット（既存の参考文献リストに合わせる）:
+            著者名「論文タイトル」雑誌名 巻号（年）. URL
+
+            重複する文献は追加しない。
+
+            ## commit & push
+            変更があった場合のみ:
+            git config user.name "ゆずかん自動更新"
+            git config user.email "bot@yuzukan"
+            git add onsen-kusatsu.html onsen-noboribetsu.html onsen-yufuin.html
+            git commit -m "参考文献自動追加 $(date +%Y-%m)"
+            git push
