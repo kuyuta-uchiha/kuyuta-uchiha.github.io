@@ -17,7 +17,7 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{--bg:#ffffff;--bg2:#f7f7f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
 html{scroll-behavior:smooth;overflow-x:hidden;}
-body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:20px;}
 #hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;display:flex;align-items:center;justify-content:space-between;transform:translateY(-100%);background:rgba(237,244,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,40,32,.06);}
 .logo{display:flex;align-items:center;gap:14px;padding:16px 0;text-decoration:none;color:var(--ink);}
 .logo svg{width:32px;height:32px;}
@@ -49,7 +49,7 @@ nav a:hover{color:var(--sage);}
 .news-row:hover{opacity:.7;}
 .news-date{font-size:12px;color:var(--mist);flex-shrink:0;}
 .news-tag{font-size:9px;padding:3px 10px;border-radius:20px;background:rgba(58,122,104,.1);color:var(--sage);white-space:nowrap;flex-shrink:0;}
-.news-title{font-size:16px;line-height:1.7;font-weight:500;}
+.news-title{font-size:18px;line-height:1.7;font-weight:500;}
 .news-src{font-size:12px;color:var(--mist);flex-shrink:0;margin-left:auto;}
 #shindan{background:var(--deep);padding:16vh 10vw;}
 .sh-in{max-width:800px;margin:0 auto;}
@@ -126,8 +126,8 @@ nav a:hover{color:var(--sage);}
 .ha-card{text-align:center;opacity:0;transform:translateY(28px);}
 .ha-num{font-size:11px;letter-spacing:.18em;color:rgba(58,122,104,.45);margin-bottom:14px;font-weight:600;}
 .ha-water{width:88px;height:88px;margin:0 auto 20px;}
-.ha-water svg{width:100%;height:100%;}
-.ha-card h4{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--dark);line-height:1.45;}
+.ha-water svg{width:100%;height:100%;}.ha-card p{font-size:16px;line-height:1.9;}
+.ha-card h4{font-size:18px;font-weight:600;margin:0 0 8px;color:var(--dark);line-height:1.45;}
 .ha-card p{font-size:13px;color:var(--mid);line-height:1.75;margin:0;}
 @media(max-width:768px){.ha-cards{grid-template-columns:repeat(2,1fr);gap:24px;}.ha-line-bg{display:none;}}
 .tc-r{display:flex;align-items:center;justify-content:center;opacity:0;}
@@ -187,7 +187,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="hero-l">
     <h1 class="hero-title" id="hTitle">ゆずかん</h1>
     <p class="hero-sub" id="hSub">ゆっくり、からだのことを。<br>泉質が、わかる。</p>
-    <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-q">今のあなたに<br>合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
+    <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-q">今のあなたに合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
     <div class="hero-scroll" id="hScroll"><div class="hero-scroll-line"></div><span>SCROLL</span></div>
   </div>
   <div class="hero-r">
@@ -289,7 +289,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="haku">
   <div class="haku-in">
-    <h2 class="sec-sh">なぜ、<br>白くなるの？</h2>
+    <h2 class="sec-sh">なぜ白くなるの？</h2>
     <div class="ha-track">
       <div class="ha-line-bg"><div class="ha-line-fg" id="haLine"></div></div>
       <div class="ha-cards">
@@ -324,7 +324,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="types">
   <div style="padding:10vh 10vw 4vh;">
-    <h2 class="sec-sh" style="margin-bottom:40px;">からだへの感触で<br>知る、泉質</h2>
+    <h2 class="sec-sh" style="margin-bottom:40px;">からだの感触で知る、泉質</h2>
   </div>
   <div class="types-nav">
     <a href="#tc0">単純温泉</a><a href="#tc1">炭酸水素塩泉</a><a href="#tc2">塩化物泉</a><a href="#tc3">硫黄泉</a><a href="#tc4">アルカリ性単純温泉</a><a href="#tc5">酸性泉</a>
