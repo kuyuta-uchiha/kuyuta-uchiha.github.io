@@ -544,21 +544,21 @@ document.querySelectorAll('.type-ch').forEach(el=>{const l=el.querySelector('.tc
 ScrollTrigger.create({trigger:'#seibun',start:'top 60%',once:true,onEnter:()=>{gsap.to('#phFill',{width:'100%',duration:1.8,ease:'power2.inOut'});document.querySelectorAll('.ph-item').forEach((el,i)=>{gsap.to(el,{opacity:1,x:0,duration:.7,ease:'power3.out',delay:i*.15+.3});const num=el.querySelector('.ph-num');if(num){const to=+num.dataset.val;gsap.to({v:0},{v:to,duration:1.5,delay:i*.15+.5,ease:'power2.out',onUpdate(){num.textContent=Math.round(this.targets()[0].v);}});}});}});
 ScrollTrigger.create({trigger:'#map-teaser',start:'top 70%',once:true,onEnter:()=>{gsap.to('#mtMap',{opacity:1,duration:1,ease:'power2.out'});gsap.to('#mtText',{opacity:1,y:0,duration:.9,delay:.2,ease:'power3.out'});}});
 const NEWS=[
-  {date:'2025-01-18',tag:'新着情報',title:'乳頭温泉郷・鶴の湯が2025年2月より混浴廃止へ',src:'秋田県観光連盟',url:'#'},
-  {date:'2025-01-15',tag:'温泉研究',title:'炭酸泉の血流促進効果、国内最大規模の臨床試験で確認 — 長湯温泉×大分大学',src:'J-STAGE',url:'#'},
-  {date:'2025-01-12',tag:'開業・閉業',title:'草津温泉に新設の公共浴場「西の河原新湯」3月オープン予定',src:'草津温泉観光協会',url:'#'},
-  {date:'2025-01-08',tag:'温泉研究',title:'硫化水素の血管拡張機序に関する新知見 — 温泉浴と動脈硬化予防',src:'日本温泉気候物理医学会',url:'#'},
-  {date:'2025-01-05',tag:'記事更新',title:'登別温泉 地獄谷エリアの遊歩道が全面リニューアル完了',src:'登別市観光振興課',url:'#'},
+  {date:'2026-12-10',tag:'記事更新',title:'草津温泉の泉質を化学で読む — pH 1.6の正体',src:'ゆずかん',url:'onsen-kusatsu.html'},
+  {date:'2026-11-28',tag:'記事更新',title:'登別温泉に9種類の泉質が並ぶ理由、地質から解説',src:'ゆずかん',url:'onsen-noboribetsu.html'},
+  {date:'2026-11-15',tag:'記事更新',title:'由布院温泉「美肌の湯」の正体はアルカリのけん化反応',src:'ゆずかん',url:'onsen-yufuin.html'},
+  {date:'2026-10-20',tag:'温泉研究',title:'炭酸泉の血流促進効果に関する臨床知見 — 血管拡張と入浴時間',src:'日本温泉気候物理医学会',url:'https://www.onsen-iken.or.jp/'},
+  {date:'2026-09-05',tag:'新着情報',title:'環境省「療養泉の泉質別適応症」最新改正版を公表',src:'環境省自然環境局',url:'https://www.env.go.jp/nature/onsen/'},
 ];
 const tagColors={'温泉研究':'rgba(58,122,104,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#5a8aaa;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(26,40,32,.06);color:var(--mist);'};
 const nl=document.getElementById('newsList');
-if(nl)NEWS.slice(0,5).forEach(n=>{const el=document.createElement('a');el.href=n.url;el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
+if(nl)NEWS.slice(0,5).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
 const typeKeys=['bijin','tansan','shio','simple','sulfur'];
 let currentResultIdx=-1;
 const A=[];
 const jalanUrls={'炭酸水素塩泉':'https://www.jalan.net/onsen/list/?onsenTheme=11','炭酸泉':'https://www.jalan.net/onsen/list/?onsenTheme=15','塩化物泉':'https://www.jalan.net/onsen/list/?onsenTheme=13','単純温泉':'https://www.jalan.net/onsen/','硫黄泉':'https://www.jalan.net/onsen/list/?onsenTheme=14'};
-const rakutenUrls={'炭酸水素塩泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-bijin/','炭酸泉':'https://travel.rakuten.co.jp/','塩化物泉':'https://travel.rakuten.co.jp/','単純温泉':'https://travel.rakuten.co.jp/','硫黄泉':'https://travel.rakuten.co.jp/'};
-const hitoUrls={'硫黄泉':'https://www.hto.co.jp/spa_type/sulfur/','炭酸水素塩泉':'https://www.hto.co.jp/','炭酸泉':'https://www.hto.co.jp/','塩化物泉':'https://www.hto.co.jp/','単純温泉':'https://www.hto.co.jp/'};
+const rakutenUrls={'炭酸水素塩泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-bijin/','炭酸泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-tansan/','塩化物泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-shiokabutsu/','単純温泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-tanjun/','硫黄泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-nigori/'};
+const hitoUrls={'硫黄泉':'https://www.hto.co.jp/','炭酸水素塩泉':'https://www.hto.co.jp/','炭酸泉':'https://www.hto.co.jp/','塩化物泉':'https://www.hto.co.jp/','単純温泉':'https://www.hto.co.jp/'};
 const RES=[
   {n:'炭酸水素塩泉',s:'上がった後、鏡を見たくなる湯。',w:'重曹成分がはだの古い角質をするりと溶かし流す。これが「美人の湯」と呼ばれる理由。',p:['奥飛騨温泉郷（岐阜）','十津川温泉（奈良）','川湯温泉（北海道）']},
   {n:'炭酸泉',s:'からだにシュワシュワと泡がつく、あの感じ。',w:'炭酸ガスが皮膚から吸収されて血管を広げ、血行を促進する。',p:['長湯温泉（大分）','七里田温泉（大分）','増富温泉（山梨）']},
