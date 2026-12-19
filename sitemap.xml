@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yuzukan-jp.github.io/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/onsen-list.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/faq.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/onsen-kusatsu.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/onsen-noboribetsu.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/onsen-yufuin.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/privacy.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/contact.html</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
-  <url><loc>https://yuzukan-jp.github.io/terms.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/onsen-list.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/faq.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/onsen-kusatsu.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/onsen-noboribetsu.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/onsen-yufuin.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/privacy.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/contact.html</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://kuyuta-uchiha.github.io/terms.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
 </urlset>
