@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kuyuta-uchiha.github.io/onsen-torisetsu/sitemap.xml
+Sitemap: https://kuyuta-uchiha.github.io/sitemap.xml
