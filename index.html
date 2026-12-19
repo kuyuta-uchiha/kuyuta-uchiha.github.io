@@ -118,6 +118,18 @@ nav a:hover{color:var(--sage);}
 .tc-tag{font-size:11px;padding:6px 18px;border-radius:30px;border:1px solid rgba(58,122,104,.35);color:var(--sage);}
 .tc-next a{font-size:13px;color:var(--sage);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,122,104,.3);padding-bottom:3px;transition:gap .2s;}
 .tc-next a:hover{gap:14px;}
+.tc-img{max-width:300px;width:100%;border-radius:16px;box-shadow:0 8px 40px rgba(26,40,32,.1);}
+.ha-track{position:relative;padding-top:56px;}
+.ha-line-bg{position:absolute;top:28px;left:calc(12.5% - 4px);right:calc(12.5% - 4px);height:2px;background:rgba(58,122,104,.12);border-radius:2px;}
+.ha-line-fg{height:100%;width:0;background:linear-gradient(to right,#3a7a68,rgba(138,184,168,.5));border-radius:2px;}
+.ha-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;}
+.ha-card{text-align:center;opacity:0;transform:translateY(28px);}
+.ha-num{font-size:11px;letter-spacing:.18em;color:rgba(58,122,104,.45);margin-bottom:14px;font-weight:600;}
+.ha-water{width:88px;height:88px;margin:0 auto 20px;}
+.ha-water svg{width:100%;height:100%;}
+.ha-card h4{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--dark);line-height:1.45;}
+.ha-card p{font-size:13px;color:var(--mid);line-height:1.75;margin:0;}
+@media(max-width:768px){.ha-cards{grid-template-columns:repeat(2,1fr);gap:24px;}.ha-line-bg{display:none;}}
 .tc-r{display:flex;align-items:center;justify-content:center;opacity:0;}
 #seibun{background:var(--deep);padding:16vh 10vw;}
 .sb-in{max-width:900px;margin:0 auto;}
@@ -280,14 +292,65 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="haku-in">
     <div class="sec-ey">WHY SO WHITE</div>
     <h2 class="sec-sh">なぜ、<br>白くなるの？</h2>
-    <div class="haku-g">
-      <div>
-        <div class="hstep" id="hs0"><div class="hnum">01</div><div class="hbody"><h4>硫黄が地中で溶け込む</h4><p>高温の地下水が硫黄成分と混ざる。このときはまだ透明。</p></div></div>
-        <div class="hstep" id="hs1"><div class="hnum">02</div><div class="hbody"><h4>地上に出て空気に触れる</h4><p>源泉が出た瞬間、酸化が始まる。硫黄イオンが超微粒子になる。</p></div></div>
-        <div class="hstep" id="hs2"><div class="hnum">03</div><div class="hbody"><h4>その粒子が光を散乱させる</h4><p>霧が白く見えるのとおなじ仕組み。粒子が光を四方八方にはじく。</p></div></div>
-        <div class="hstep" id="hs3"><div class="hnum">04</div><div class="hbody"><h4>時間が経つと色が変わることも</h4><p>汲みたての白濁は新鮮さの証拠。酸化が進むと黄色や茶色になる。</p></div></div>
+    <div class="ha-track">
+      <div class="ha-line-bg"><div class="ha-line-fg" id="haLine"></div></div>
+      <div class="ha-cards">
+        <div class="ha-card" id="ha0">
+          <div class="ha-num">01</div>
+          <div class="ha-water">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="rgba(100,180,240,.25)" stroke="rgba(60,140,200,.35)" stroke-width="1.5"/>
+              <circle cx="40" cy="40" r="22" fill="rgba(120,195,250,.2)"/>
+              <text x="40" y="44" text-anchor="middle" font-size="10" fill="rgba(30,100,160,.7)" font-family="sans-serif">透明</text>
+            </svg>
+          </div>
+          <h4>硫黄が地中で溶け込む</h4>
+          <p>高温の地下水が硫黄成分と混ざる。このときはまだ透明。</p>
+        </div>
+        <div class="ha-card" id="ha1">
+          <div class="ha-num">02</div>
+          <div class="ha-water">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="rgba(215,225,215,.6)" stroke="rgba(130,155,130,.35)" stroke-width="1.5"/>
+              <circle cx="31" cy="50" r="3.5" fill="none" stroke="rgba(80,120,80,.5)" stroke-width="1.2"/>
+              <circle cx="44" cy="37" r="2.5" fill="none" stroke="rgba(80,120,80,.4)" stroke-width="1"/>
+              <circle cx="52" cy="52" r="2" fill="none" stroke="rgba(80,120,80,.4)" stroke-width="1"/>
+              <text x="40" y="24" text-anchor="middle" font-size="9" fill="rgba(50,90,50,.7)" font-family="sans-serif">酸化開始</text>
+            </svg>
+          </div>
+          <h4>地上に出て空気に触れる</h4>
+          <p>源泉が出た瞬間、酸化が始まる。硫黄イオンが超微粒子になる。</p>
+        </div>
+        <div class="ha-card" id="ha2">
+          <div class="ha-num">03</div>
+          <div class="ha-water">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="rgba(248,248,245,.95)" stroke="rgba(180,180,175,.5)" stroke-width="1.5"/>
+              <line x1="40" y1="8" x2="18" y2="42" stroke="rgba(240,215,80,.65)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="40" y1="8" x2="40" y2="46" stroke="rgba(240,215,80,.65)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="40" y1="8" x2="60" y2="40" stroke="rgba(240,215,80,.55)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="20" cy="44" r="3" fill="rgba(195,195,190,.9)"/>
+              <circle cx="40" cy="48" r="3.5" fill="rgba(205,205,200,.9)"/>
+              <circle cx="60" cy="42" r="2.5" fill="rgba(195,195,190,.9)"/>
+              <text x="40" y="68" text-anchor="middle" font-size="10" fill="rgba(100,100,95,.7)" font-family="sans-serif">白濁</text>
+            </svg>
+          </div>
+          <h4>その粒子が光を散乱させる</h4>
+          <p>霧が白く見えるのとおなじ仕組み。粒子が光を四方八方にはじく。</p>
+        </div>
+        <div class="ha-card" id="ha3">
+          <div class="ha-num">04</div>
+          <div class="ha-water">
+            <svg viewBox="0 0 80 80">
+              <defs><radialGradient id="gAmber" cx="40%" cy="35%"><stop offset="0%" stop-color="rgba(245,215,100,.85)"/><stop offset="100%" stop-color="rgba(170,105,25,.75)"/></radialGradient></defs>
+              <circle cx="40" cy="40" r="34" fill="url(#gAmber)" stroke="rgba(150,90,20,.4)" stroke-width="1.5"/>
+              <text x="40" y="44" text-anchor="middle" font-size="10" fill="rgba(90,55,10,.75)" font-family="sans-serif">変色</text>
+            </svg>
+          </div>
+          <h4>時間が経つと色が変わることも</h4>
+          <p>汲みたての白濁は新鮮さの証拠。酸化が進むと黄色や茶色になる。</p>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:center;"><svg id="pSvg" viewBox="0 0 300 300" width="280" height="280"></svg></div>
     </div>
   </div>
 </section>
@@ -301,11 +364,11 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
     <a href="#tc0">単純温泉</a><a href="#tc1">炭酸水素塩泉</a><a href="#tc2">塩化物泉</a><a href="#tc3">硫黄泉</a><a href="#tc4">アルカリ性単純温泉</a><a href="#tc5">酸性泉</a>
   </div>
   <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、誰でも入りやすい。温熱効果だけで、からだがじんわりほぐれていく。</div><div class="tc-tags"><span class="tc-tag">疲労回復</span><span class="tc-tag">万人向け</span></div><div class="tc-next"><a href="#tc1">次：炭酸水素塩泉 →</a></div></div><div class="tc-r" id="tcv0"><svg viewBox="0 0 200 200" width="180"><circle cx="100" cy="100" r="70" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".3"/><circle cx="100" cy="100" r="45" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".2"/><circle cx="100" cy="100" r="20" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.06)"/></svg></div></div>
-  <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-num">02</div><div class="tc-sense">「上がった後、鏡を見たくなる湯」</div><div class="tc-name">炭酸水素塩泉</div><div class="tc-body">重曹成分がはだの古い角質をするりと溶かし流す。これが「美人の湯」と呼ばれる理由。</div><div class="tc-tags"><span class="tc-tag">美肌</span><span class="tc-tag">pH 8〜9</span></div><div class="tc-next"><a href="#tc2">次：塩化物泉 →</a></div></div><div class="tc-r" id="tcv1"><svg viewBox="0 0 200 200" width="180"><path d="M100 20 Q160 60 160 100 Q160 160 100 180 Q40 160 40 100 Q40 60 100 20Z" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.05)" opacity=".6"/></svg></div></div>
-  <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-num">03</div><div class="tc-sense">「湯冷めしない、熱が逃げない湯」</div><div class="tc-name">塩化物泉</div><div class="tc-body">塩分が皮膚に膜を張り、熱を閉じ込める。冷え性には最適。冬の温泉に行くならここ。</div><div class="tc-tags"><span class="tc-tag">冷え性</span><span class="tc-tag">保温</span></div><div class="tc-next"><a href="#tc3">次：硫黄泉 →</a></div></div><div class="tc-r" id="tcv2"><svg viewBox="0 0 200 200" width="180"><polygon points="100,20 180,160 20,160" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.04)" opacity=".5"/></svg></div></div>
-  <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-num">04</div><div class="tc-sense">「あの白濁と、あのにおい」</div><div class="tc-name">硫黄泉</div><div class="tc-body">独特のにおいと白濁が特徴。強い殺菌力で皮膚病に効果大。入浴後もからだに成分が残る。</div><div class="tc-tags"><span class="tc-tag">皮膚病</span><span class="tc-tag">強効</span></div><div class="tc-next"><a href="#tc4">次：アルカリ性単純温泉 →</a></div></div><div class="tc-r" id="tcv3"><svg viewBox="0 0 200 200" width="180"><path d="M60 170 Q55 120 70 90 Q85 50 100 30 Q115 50 130 90 Q145 120 140 170" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.07)" opacity=".6"/></svg></div></div>
-  <div class="type-ch" id="tc4"><div class="tc-l"><div class="tc-num">05</div><div class="tc-sense">「シルクみたいにとろっとした湯」</div><div class="tc-name">アルカリ性<br>単純温泉</div><div class="tc-body">pH9以上になるとぬるっとした感触になる。石鹸とおなじ原理で皮脂が乳化するから。</div><div class="tc-tags"><span class="tc-tag">美肌</span><span class="tc-tag">pH 9以上</span></div><div class="tc-next"><a href="#tc5">次：酸性泉 →</a></div></div><div class="tc-r" id="tcv4"><svg viewBox="0 0 200 200" width="180"><path d="M30 100 Q60 40 100 60 Q140 80 170 100 Q140 120 100 140 Q60 160 30 100Z" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.05)" opacity=".5"/></svg></div></div>
-  <div class="type-ch" id="tc5"><div class="tc-l"><div class="tc-num">06</div><div class="tc-sense">「肌がピリっとくる、そこにいる感じ」</div><div class="tc-name">酸性泉</div><div class="tc-body">pH3未満の強酸性。強い殺菌力で水虫・皮膚病に効果大。ただし刺激が強め。</div><div class="tc-tags"><span class="tc-tag">皮膚病</span><span class="tc-tag">pH 3未満</span></div></div><div class="tc-r" id="tcv5"><svg viewBox="0 0 200 200" width="180"><g opacity=".5"><line x1="100" y1="20" x2="100" y2="180" stroke="#3a7a68" stroke-width="1"/><line x1="20" y1="100" x2="180" y2="100" stroke="#3a7a68" stroke-width="1"/><circle cx="100" cy="100" r="30" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.05)"/></g></svg></div></div>
+  <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-num">02</div><div class="tc-sense">「上がった後、鏡を見たくなる湯」</div><div class="tc-name">炭酸水素塩泉</div><div class="tc-body">重曹成分がはだの古い角質をするりと溶かし流す。これが「美人の湯」と呼ばれる理由。</div><div class="tc-tags"><span class="tc-tag">美肌</span><span class="tc-tag">pH 8〜9</span></div><div class="tc-next"><a href="#tc2">次：塩化物泉 →</a></div></div><div class="tc-r" id="tcv1"><img src="img/4.png" alt="炭酸水素塩泉の泡" class="tc-img"></div></div>
+  <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-num">03</div><div class="tc-sense">「湯冷めしない、熱が逃げない湯」</div><div class="tc-name">塩化物泉</div><div class="tc-body">塩分が皮膚に膜を張り、熱を閉じ込める。冷え性には最適。冬の温泉に行くならここ。</div><div class="tc-tags"><span class="tc-tag">冷え性</span><span class="tc-tag">保温</span></div><div class="tc-next"><a href="#tc3">次：硫黄泉 →</a></div></div><div class="tc-r" id="tcv2"><img src="img/5.png" alt="塩化物泉のヒノキ風呂" class="tc-img"></div></div>
+  <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-num">04</div><div class="tc-sense">「あの白濁と、あのにおい」</div><div class="tc-name">硫黄泉</div><div class="tc-body">独特のにおいと白濁が特徴。強い殺菌力で皮膚病に効果大。入浴後もからだに成分が残る。</div><div class="tc-tags"><span class="tc-tag">皮膚病</span><span class="tc-tag">強効</span></div><div class="tc-next"><a href="#tc4">次：アルカリ性単純温泉 →</a></div></div><div class="tc-r" id="tcv3"><img src="img/3.png" alt="硫黄泉の白濁した岩風呂" class="tc-img"></div></div>
+  <div class="type-ch" id="tc4"><div class="tc-l"><div class="tc-num">05</div><div class="tc-sense">「シルクみたいにとろっとした湯」</div><div class="tc-name">アルカリ性<br>単純温泉</div><div class="tc-body">pH9以上になるとぬるっとした感触になる。石鹸とおなじ原理で皮脂が乳化するから。</div><div class="tc-tags"><span class="tc-tag">美肌</span><span class="tc-tag">pH 9以上</span></div><div class="tc-next"><a href="#tc5">次：酸性泉 →</a></div></div><div class="tc-r" id="tcv4"><img src="img/2.png" alt="アルカリ性単純温泉の滑らかな水面" class="tc-img"></div></div>
+  <div class="type-ch" id="tc5"><div class="tc-l"><div class="tc-num">06</div><div class="tc-sense">「肌がピリっとくる、そこにいる感じ」</div><div class="tc-name">酸性泉</div><div class="tc-body">pH3未満の強酸性。強い殺菌力で水虫・皮膚病に効果大。ただし刺激が強め。</div><div class="tc-tags"><span class="tc-tag">皮膚病</span><span class="tc-tag">pH 3未満</span></div></div><div class="tc-r" id="tcv5"><img src="img/6.png" alt="酸性泉のエメラルドグリーンの温泉" class="tc-img"></div></div>
 </section>
 
 <section id="seibun">
@@ -332,23 +395,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <section id="map-teaser">
   <div class="mt-in">
     <div class="mt-map-preview" id="mtMap">
-      <svg viewBox="0 0 400 500" fill="none" style="max-width:280px;margin:0 auto;display:block;opacity:.7;">
-        <path d="M290 20 L340 18 L360 30 L365 55 L350 72 L330 80 L310 78 L295 65 L285 45 Z" fill="rgba(58,122,104,.15)" stroke="rgba(58,122,104,.4)" stroke-width="1"/>
-        <path d="M270 88 L290 82 L305 90 L302 108 L285 115 L268 108 Z" fill="rgba(58,122,104,.12)" stroke="rgba(58,122,104,.35)" stroke-width="1"/>
-        <path d="M258 112 L275 108 L278 130 L270 150 L252 148 L245 130 Z" fill="rgba(58,122,104,.2)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
-        <path d="M252 150 L270 148 L272 168 L258 178 L242 170 L242 155 Z" fill="rgba(58,122,104,.2)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
-        <path d="M240 205 L258 202 L258 220 L242 225 L232 218 Z" fill="rgba(58,122,104,.25)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
-        <path d="M215 215 L238 212 L240 238 L225 248 L208 240 L205 225 Z" fill="rgba(58,122,104,.18)" stroke="rgba(58,122,104,.4)" stroke-width="1"/>
-        <path d="M205 250 L228 245 L230 268 L212 275 L198 268 L198 255 Z" fill="rgba(58,122,104,.22)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
-        <path d="M148 358 L168 352 L172 370 L158 378 L142 372 Z" fill="rgba(58,122,104,.25)" stroke="rgba(58,122,104,.5)" stroke-width="1"/>
-        <circle cx="265" cy="130" r="5" fill="#3a7a68" opacity=".7"/>
-        <circle cx="260" cy="160" r="4" fill="#8a7040" opacity=".8"/>
-        <circle cx="245" cy="212" r="5" fill="#8a7040" opacity=".8"/>
-        <circle cx="216" cy="252" r="4" fill="#5a8aaa" opacity=".7"/>
-        <circle cx="158" cy="362" r="5" fill="#6a9a60" opacity=".8"/>
-        <circle cx="180" cy="292" r="4" fill="#3a7a68" opacity=".7"/>
-        <circle cx="145" cy="412" r="4" fill="#3a7a68" opacity=".6"/>
-      </svg>
+      <img src="img/1.png" alt="日本全国の温泉地図" style="max-width:380px;width:100%;display:block;margin:0 auto;border-radius:12px;">
     </div>
     <div class="mt-text" id="mtText">
       <div class="sec-ey">ONSEN MAP</div>
@@ -382,37 +429,45 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.set(['#hEn','#hTitle','#hSub','#hCta','#hScroll'],{opacity:0,y:20});
 gsap.set('#yukataSvg',{opacity:0}); // 初期は非表示、load後にアニメで出現
 gsap.set('#yPattern',{opacity:0});
-// 浴衣：ロード時に全線表示→スクロールでバラバラに散る
+// 浴衣：ロードで線を描画→スクロールで線がほどける
 (function(){
   const pathIds=['#yBody','#yEri','#ySlL','#ySlR','#yObi'];
+  const lens={};
   window.addEventListener('load',()=>{
-    // 全パスを最初から描いた状態に（strokeDashoffset=0）
     pathIds.forEach(id=>{
       const el=document.querySelector(id);
       if(!el)return;
       const len=el.getTotalLength?el.getTotalLength():800;
       el.style.strokeDasharray=len;
-      el.style.strokeDashoffset=0;
+      el.style.strokeDashoffset=len; // 最初は非表示
+      lens[id]=len;
     });
-    // ロード時にふわっと浮かび上がる
-    gsap.to('#yukataSvg',{opacity:1,duration:1.4,ease:'power2.out',delay:.3});
-    gsap.to('#yPattern',{opacity:1,duration:1,ease:'power2.out',delay:.9});
-
-    // スクロールでそれぞれ違う方向へバラバラに飛んでいく
-    const scatter=[
-      {id:'#yBody',    x:0,   y:-30, rotation:0,   opacity:0},
-      {id:'#yEri',     x:30,  y:-60, rotation:10,  opacity:0},
-      {id:'#ySlL',     x:-80, y:-10, rotation:-15, opacity:0},
-      {id:'#ySlR',     x:80,  y:-10, rotation:15,  opacity:0},
-      {id:'#yObi',     x:0,   y:40,  rotation:0,   opacity:0},
-      {id:'#yPattern', x:0,   y:0,   rotation:0,   opacity:0},
-    ];
-    scatter.forEach(({id,x,y,rotation,opacity})=>{
-      gsap.to(id,{x,y,rotation,opacity,ease:'power2.in',
-        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=520',scrub:1.2}
+    // yukataSvgをフェードイン
+    gsap.to('#yukataSvg',{opacity:1,duration:.4,delay:.2});
+    // 線を描画（時間ベース）
+    pathIds.forEach((id,i)=>{
+      gsap.to(id,{
+        strokeDashoffset:0,
+        duration:1.8,
+        delay:.35+i*.12,
+        ease:'power2.inOut',
+        onComplete: i===pathIds.length-1 ? setupUnravel : null
       });
     });
+    gsap.to('#yPattern',{opacity:1,duration:1,delay:2.2,ease:'power2.out'});
   });
+  function setupUnravel(){
+    pathIds.forEach(id=>{
+      const len=lens[id]||800;
+      gsap.to(id,{
+        strokeDashoffset:len, // 描いた線をほどく
+        ease:'power1.in',
+        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=480',scrub:1.4}
+      });
+    });
+    gsap.to('#yPattern',{opacity:0,scrollTrigger:{trigger:'#hero',start:'top top',end:'+=280',scrub:1}});
+    gsap.to('#yukataSvg',{opacity:0,scrollTrigger:{trigger:'#hero',start:'+=380',end:'+=560',scrub:1}});
+  }
 })();
 const htl=gsap.timeline({delay:.4});
 htl.to('#hEn',{opacity:1,y:0,duration:.8,ease:'power3.out'})
@@ -421,14 +476,15 @@ htl.to('#hEn',{opacity:1,y:0,duration:.8,ease:'power3.out'})
    .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
    .to('#hScroll',{opacity:1,duration:.6},'<.4');
 // pattern handled in scroll draw above
-// yukata scatter handled above
+// yukata unravel handled in IIFE above
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 ['#hs0','#hs1','#hs2','#hs3'].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:'top 82%',once:true,onEnter:()=>gsap.to(id,{opacity:1,x:0,duration:.9,ease:'power3.out',delay:i*.1})}));
-const pSvg=document.getElementById('pSvg');
-const pts=[];
-for(let i=0;i<70;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',gsap.utils.random(1.5,6));c.setAttribute('cx',gsap.utils.random(30,270));c.setAttribute('cy',gsap.utils.random(30,270));c.setAttribute('fill','#3a7a68');c.setAttribute('opacity','0');pSvg.appendChild(c);pts.push(c);}
-ScrollTrigger.create({trigger:'#haku',start:'top 55%',once:true,onEnter:()=>{pts.forEach((p,i)=>gsap.to(p,{opacity:gsap.utils.random(.15,.55),duration:.5,delay:i*.012,ease:'power2.out'}));setTimeout(()=>pts.forEach((p,i)=>{const a=(i/70)*Math.PI*2,d=gsap.utils.random(20,100);gsap.to(p,{attr:{cx:150+Math.cos(a)*d,cy:150+Math.sin(a)*d},opacity:.5,duration:2,delay:i*.015,ease:'power2.inOut'});}),800);}});
+// 白濁：4ステップアニメーション（ライン描画→カード順番にフェードイン）
+ScrollTrigger.create({trigger:'#haku',start:'top 60%',once:true,onEnter:()=>{
+  gsap.to('#haLine',{width:'100%',duration:1.0,ease:'power2.inOut'});
+  gsap.to('.ha-card',{opacity:1,y:0,duration:0.65,stagger:0.22,delay:0.25,ease:'power2.out'});
+}});
 document.querySelectorAll('.type-ch').forEach(el=>{const l=el.querySelector('.tc-l'),r=el.querySelector('.tc-r');if(l)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(l,{opacity:1,y:0,duration:.9,ease:'power3.out'})});if(r)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(r,{opacity:1,duration:1,delay:.2,ease:'power2.out'})});});
 ScrollTrigger.create({trigger:'#seibun',start:'top 60%',once:true,onEnter:()=>{gsap.to('#phFill',{width:'100%',duration:1.8,ease:'power2.inOut'});document.querySelectorAll('.ph-item').forEach((el,i)=>{gsap.to(el,{opacity:1,x:0,duration:.7,ease:'power3.out',delay:i*.15+.3});const num=el.querySelector('.ph-num');if(num){const to=+num.dataset.val;gsap.to({v:0},{v:to,duration:1.5,delay:i*.15+.5,ease:'power2.out',onUpdate(){num.textContent=Math.round(this.targets()[0].v);}});}});}});
 ScrollTrigger.create({trigger:'#map-teaser',start:'top 70%',once:true,onEnter:()=>{gsap.to('#mtMap',{opacity:1,duration:1,ease:'power2.out'});gsap.to('#mtText',{opacity:1,y:0,duration:.9,delay:.2,ease:'power3.out'});}});
