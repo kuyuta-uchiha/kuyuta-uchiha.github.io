@@ -141,14 +141,23 @@ nav a:hover{color:var(--sage);}
 #seibun{background:var(--deep);padding:16vh 10vw;}
 .sb-in{max-width:900px;margin:0 auto;}
 .ph-track{margin-top:60px;}
-.ph-bar-bg{height:10px;background:rgba(244,249,247,.08);border-radius:6px;overflow:hidden;margin-bottom:60px;}
-.ph-bar-fill{height:10px;width:0;border-radius:6px;background:linear-gradient(90deg,#d05030,#c8a040,#60b870,#4a8aaa,#3860a0);}
-.ph-items{display:flex;flex-direction:column;gap:40px;}
-.ph-item{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;opacity:0;transform:translateX(-20px);}
-.ph-sense{font-size:18px;color:var(--cream);line-height:1.9;font-weight:500;}
-.ph-sense small{font-size:12px;color:var(--mist);display:block;margin-top:4px;}
-.ph-num{display:none;}
-.ph-line{height:1px;background:rgba(244,249,247,.08);}
+.ph-bar-bg{height:6px;background:rgba(244,249,247,.08);border-radius:6px;overflow:hidden;margin-bottom:64px;position:relative;}
+.ph-bar-fill{height:6px;width:0;border-radius:6px;background:linear-gradient(90deg,#d05030,#c8a040 35%,#60b870 55%,#4a8aaa 72%,#3860a0);}
+.ph-bar-labels{display:flex;justify-content:space-between;margin-top:-48px;margin-bottom:48px;}
+.ph-bar-labels span{font-size:10px;color:var(--mist);letter-spacing:1px;}
+.ph-items{display:flex;flex-direction:column;gap:0;}
+.ph-item{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:center;opacity:0;transform:translateX(-20px);padding:28px 0;}
+.ph-badge{width:90px;height:90px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:box-shadow .2s;flex-shrink:0;}
+.ph-badge[data-val="2"]{color:#d05030;border:2px solid #d05030;background:rgba(208,80,48,.1);}
+.ph-badge[data-val="4"]{color:#c8a040;border:2px solid #c8a040;background:rgba(200,160,64,.1);}
+.ph-badge[data-val="7"]{color:#60b870;border:2px solid #60b870;background:rgba(96,184,112,.1);}
+.ph-badge[data-val="8"]{color:#4a8aaa;border:2px solid #4a8aaa;background:rgba(74,138,170,.1);}
+.ph-badge[data-val="10"]{color:#3860a0;border:2px solid #3860a0;background:rgba(56,96,160,.1);}
+.ph-badge-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:600;}
+.ph-num{font-size:32px;font-weight:900;line-height:1;font-family:'Zen Maru Gothic',serif;}
+.ph-sense{font-size:19px;color:var(--cream);line-height:1.9;font-weight:500;}
+.ph-sense small{font-size:12px;color:var(--mist);display:block;margin-top:4px;letter-spacing:.5px;}
+.ph-line{height:1px;background:rgba(244,249,247,.06);}
 #map-teaser{background:var(--bg2);padding:12vh 10vw;border-top:1px solid rgba(26,40,32,.07);}
 .mt-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
 .mt-map-preview{position:relative;opacity:0;}
@@ -175,7 +184,10 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   #hdr{padding:0 16px;} nav a{font-size:12px;letter-spacing:1px;padding:16px 10px;} .logo-name{white-space:nowrap;}
   #shindan,#haku,#seibun,#map-teaser,footer{padding-left:6vw;padding-right:6vw;}
   #news{padding-left:6vw;padding-right:6vw;}
-  .ph-item{grid-template-columns:1fr;}
+  .ph-item{grid-template-columns:80px 1fr;gap:20px;}
+  .ph-badge{width:70px;height:70px;}
+  .ph-num{font-size:26px;}
+  .ph-sense{font-size:16px;}
   .ft-in{grid-template-columns:1fr;gap:28px;text-align:center;}
   .ft-nav{justify-content:center;}
 }
@@ -350,7 +362,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="types-nav">
     <a href="#tc0">単純温泉</a><a href="#tc1">炭酸水素塩泉</a><a href="#tc2">塩化物泉</a><a href="#tc3">硫黄泉</a><a href="#tc4">アルカリ性単純温泉</a><a href="#tc5">酸性泉</a>
   </div>
-  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、はじめての方でも入りやすい泉質です。じんわりとからだが温まるお湯として、古くから親しまれてきました。</div><div class="tc-tags"><span class="tc-tag">万人向け</span><span class="tc-tag">温まる</span></div><div class="tc-next"><a href="#tc1">次：炭酸水素塩泉 →</a></div></div><div class="tc-r" id="tcv0"><img src="img/tanjun-photo.jpg" alt="単純温泉の露天風呂" class="tc-img"></div></div>
+  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、はじめての方でも入りやすい泉質です。じんわりとからだが温まるお湯として、古くから親しまれてきました。</div><div class="tc-tags"><span class="tc-tag">万人向け</span><span class="tc-tag">温まる</span></div><div class="tc-next"><a href="#tc1">次：炭酸水素塩泉 →</a></div></div><div class="tc-r" id="tcv0"><img src="img/7.png" alt="単純温泉の露天風呂" class="tc-img"></div></div>
   <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-num">02</div><div class="tc-sense">「上がった後、鏡を見たくなる湯」</div><div class="tc-name">炭酸水素塩泉</div><div class="tc-body">重曹成分がはだをなめらかに整えると言われています。「美人の湯」と呼ばれ、古くから入浴に活用されてきた歴史のある泉質です。</div><div class="tc-tags"><span class="tc-tag">さっぱり感</span><span class="tc-tag">pH 8〜9</span></div><div class="tc-next"><a href="#tc2">次：塩化物泉 →</a></div></div><div class="tc-r" id="tcv1"><img src="img/4.png" alt="炭酸水素塩泉の泡" class="tc-img"></div></div>
   <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-num">03</div><div class="tc-sense">「湯冷めしない、熱が逃げない湯」</div><div class="tc-name">塩化物泉</div><div class="tc-body">塩分がからだをコートするように包み、湯上がり後もぽかぽかが続くと言われています。冬の温泉として昔から選ばれてきたお湯です。</div><div class="tc-tags"><span class="tc-tag">湯冷めしにくい</span><span class="tc-tag">保温感</span></div><div class="tc-next"><a href="#tc3">次：硫黄泉 →</a></div></div><div class="tc-r" id="tcv2"><img src="img/5.png" alt="塩化物泉のヒノキ風呂" class="tc-img"></div></div>
   <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-num">04</div><div class="tc-sense">「あの白濁と、あのにおい」</div><div class="tc-name">硫黄泉</div><div class="tc-body">独特のにおいと白濁が特徴の、個性派のお湯です。古来より湯治の地として知られ、湯上がり後もからだに香りが残ります。</div><div class="tc-tags"><span class="tc-tag">湯治の歴史</span><span class="tc-tag">個性的</span></div><div class="tc-next"><a href="#tc4">次：アルカリ性単純温泉 →</a></div></div><div class="tc-r" id="tcv3"><img src="img/3.png" alt="硫黄泉の白濁した岩風呂" class="tc-img"></div></div>
@@ -363,16 +375,32 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
     <h2 class="sec-sh" style="color:var(--cream)">pHって、<br>感覚で言うと？</h2>
     <div class="ph-track">
       <div class="ph-bar-bg"><div class="ph-bar-fill" id="phFill"></div></div>
+      <div class="ph-bar-labels"><span>酸性</span><span>中性</span><span>アルカリ性</span></div>
       <div class="ph-items" id="phItems">
-        <div class="ph-item"><div class="ph-sense">肌がピリっとくる<small>草津・玉川など</small></div><div class="ph-num" data-val="2">0</div></div>
+        <div class="ph-item">
+          <div class="ph-badge" data-val="2"><span class="ph-badge-label">pH</span><div class="ph-num">2</div></div>
+          <div class="ph-sense">肌がピリっとくる<small>草津・玉川など。強酸性で殺菌力が高い</small></div>
+        </div>
         <div class="ph-line"></div>
-        <div class="ph-item"><div class="ph-sense">少し刺激を感じる</div><div class="ph-num" data-val="4">0</div></div>
+        <div class="ph-item">
+          <div class="ph-badge" data-val="4"><span class="ph-badge-label">pH</span><div class="ph-num">4</div></div>
+          <div class="ph-sense">少し刺激を感じる<small>弱酸性。さっぱりした湯上がり感</small></div>
+        </div>
         <div class="ph-line"></div>
-        <div class="ph-item"><div class="ph-sense">なにも感じない（中性）</div><div class="ph-num" data-val="7">0</div></div>
+        <div class="ph-item">
+          <div class="ph-badge" data-val="7"><span class="ph-badge-label">pH</span><div class="ph-num">7</div></div>
+          <div class="ph-sense">なにも感じない（中性）<small>単純温泉など。誰でも入りやすい</small></div>
+        </div>
         <div class="ph-line"></div>
-        <div class="ph-item"><div class="ph-sense">上がった後しっとりする<small>美人の湯</small></div><div class="ph-num" data-val="8">0</div></div>
+        <div class="ph-item">
+          <div class="ph-badge" data-val="8"><span class="ph-badge-label">pH</span><div class="ph-num">8</div></div>
+          <div class="ph-sense">上がった後しっとりする<small>美人の湯。重曹がはだをなめらかに整える</small></div>
+        </div>
         <div class="ph-line"></div>
-        <div class="ph-item"><div class="ph-sense">シルクみたいにとろっとする<small>強アルカリ</small></div><div class="ph-num" data-val="10">0</div></div>
+        <div class="ph-item">
+          <div class="ph-badge" data-val="10"><span class="ph-badge-label">pH</span><div class="ph-num">10</div></div>
+          <div class="ph-sense">シルクみたいにとろっとする<small>強アルカリ。とろみのある独特の肌感</small></div>
+        </div>
       </div>
     </div>
   </div>
@@ -549,7 +577,7 @@ ScrollTrigger.create({trigger:'#haku',start:'top 62%',once:true,onEnter:()=>{
   gsap.to('.ha-card',{opacity:1,y:0,duration:0.65,stagger:0.22,delay:0.2,ease:'power2.out'});
 }});
 document.querySelectorAll('.type-ch').forEach(el=>{const l=el.querySelector('.tc-l'),r=el.querySelector('.tc-r');if(l)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(l,{opacity:1,y:0,duration:.9,ease:'power3.out'})});if(r)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(r,{opacity:1,duration:1,delay:.2,ease:'power2.out'})});});
-ScrollTrigger.create({trigger:'#seibun',start:'top 60%',once:true,onEnter:()=>{gsap.to('#phFill',{width:'100%',duration:1.8,ease:'power2.inOut'});document.querySelectorAll('.ph-item').forEach((el,i)=>{gsap.to(el,{opacity:1,x:0,duration:.7,ease:'power3.out',delay:i*.15+.3});const num=el.querySelector('.ph-num');if(num){const to=+num.dataset.val;gsap.to({v:0},{v:to,duration:1.5,delay:i*.15+.5,ease:'power2.out',onUpdate(){num.textContent=Math.round(this.targets()[0].v);}});}});}});
+ScrollTrigger.create({trigger:'#seibun',start:'top 60%',once:true,onEnter:()=>{gsap.to('#phFill',{width:'100%',duration:1.8,ease:'power2.inOut'});document.querySelectorAll('.ph-item').forEach((el,i)=>{gsap.to(el,{opacity:1,x:0,duration:.7,ease:'power3.out',delay:i*.15+.3});const badge=el.querySelector('.ph-badge');const num=el.querySelector('.ph-num');if(badge&&num){const to=+badge.dataset.val;num.textContent='0';gsap.to({v:0},{v:to,duration:1.4,delay:i*.15+.5,ease:'power2.out',onUpdate(){num.textContent=Math.round(this.targets()[0].v);}});}});}});
 ScrollTrigger.create({trigger:'#map-teaser',start:'top 70%',once:true,onEnter:()=>{gsap.to('#mtMap',{opacity:1,duration:1,ease:'power2.out'});gsap.to('#mtText',{opacity:1,y:0,duration:.9,delay:.2,ease:'power3.out'});}});
 const NEWS=[
   {date:'2026-12-10',tag:'記事更新',title:'草津温泉の泉質を化学で読む — pH 1.6の正体',src:'ゆずかん',url:'onsen-kusatsu.html'},
