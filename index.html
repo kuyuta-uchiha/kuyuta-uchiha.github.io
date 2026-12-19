@@ -106,14 +106,14 @@ nav a:hover{color:var(--sage);}
 .types-nav{display:flex;flex-wrap:wrap;gap:6px 12px;padding:0 10vw 6vh;}
 .types-nav a{font-size:13px;padding:8px 20px;border:1px solid rgba(26,40,32,.15);border-radius:30px;text-decoration:none;color:var(--mist);transition:all .18s;}
 .types-nav a:hover{border-color:var(--sage);color:var(--sage);}
-.type-ch{padding:14vh 10vw;border-top:1px solid rgba(26,40,32,.07);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;min-height:80vh;}
+.type-ch{padding:10vh 10vw;border-top:1px solid rgba(26,40,32,.07);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;min-height:60vh;}
 .type-ch:nth-child(even){direction:rtl;}
 .type-ch:nth-child(even) .tc-l,.type-ch:nth-child(even) .tc-r{direction:ltr;}
 .tc-l{opacity:0;transform:translateY(32px);}
-.tc-num{font-size:clamp(100px,16vw,180px);font-weight:700;color:rgba(26,40,32,.025);line-height:1;margin-bottom:-20px;}
+.tc-num{display:none;}
 .tc-sense{font-size:clamp(18px,2.5vw,28px);color:var(--sage);line-height:1.8;margin-bottom:20px;font-weight:500;}
 .tc-name{font-size:clamp(32px,5vw,56px);font-weight:700;margin-bottom:24px;line-height:1.2;}
-.tc-body{font-size:clamp(20px,1.9vw,24px);line-height:2.4;color:var(--mist);margin-bottom:28px;}
+.tc-body{font-size:clamp(16px,1.2vw,18px);line-height:2.0;color:var(--mist);margin-bottom:28px;}
 .tc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
 .tc-tag{font-size:11px;padding:6px 18px;border-radius:30px;border:1px solid rgba(58,122,104,.35);color:var(--sage);}
 .tc-next a{font-size:13px;color:var(--sage);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,122,104,.3);padding-bottom:3px;transition:gap .2s;}
@@ -329,7 +329,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="types-nav">
     <a href="#tc0">単純温泉</a><a href="#tc1">炭酸水素塩泉</a><a href="#tc2">塩化物泉</a><a href="#tc3">硫黄泉</a><a href="#tc4">アルカリ性単純温泉</a><a href="#tc5">酸性泉</a>
   </div>
-  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、はじめての方でも入りやすい泉質です。じんわりとからだが温まるお湯として、古くから親しまれてきました。</div><div class="tc-tags"><span class="tc-tag">万人向け</span><span class="tc-tag">温まる</span></div><div class="tc-next"><a href="#tc1">次：炭酸水素塩泉 →</a></div></div><div class="tc-r" id="tcv0"><svg viewBox="0 0 200 200" width="180"><circle cx="100" cy="100" r="70" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".3"/><circle cx="100" cy="100" r="45" stroke="#3a7a68" stroke-width="1" fill="none" opacity=".2"/><circle cx="100" cy="100" r="20" stroke="#3a7a68" stroke-width="1" fill="rgba(58,122,104,.06)"/></svg></div></div>
+  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、はじめての方でも入りやすい泉質です。じんわりとからだが温まるお湯として、古くから親しまれてきました。</div><div class="tc-tags"><span class="tc-tag">万人向け</span><span class="tc-tag">温まる</span></div><div class="tc-next"><a href="#tc1">次：炭酸水素塩泉 →</a></div></div><div class="tc-r" id="tcv0"><img src="img/8.png" alt="単純温泉のやわらかい湯」" class="tc-img"></div></div>
   <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-num">02</div><div class="tc-sense">「上がった後、鏡を見たくなる湯」</div><div class="tc-name">炭酸水素塩泉</div><div class="tc-body">重曹成分がはだをなめらかに整えると言われています。「美人の湯」と呼ばれ、古くから入浴に活用されてきた歴史のある泉質です。</div><div class="tc-tags"><span class="tc-tag">さっぱり感</span><span class="tc-tag">pH 8〜9</span></div><div class="tc-next"><a href="#tc2">次：塩化物泉 →</a></div></div><div class="tc-r" id="tcv1"><img src="img/4.png" alt="炭酸水素塩泉の泡" class="tc-img"></div></div>
   <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-num">03</div><div class="tc-sense">「湯冷めしない、熱が逃げない湯」</div><div class="tc-name">塩化物泉</div><div class="tc-body">塩分がからだをコートするように包み、湯上がり後もぽかぽかが続くと言われています。冬の温泉として昔から選ばれてきたお湯です。</div><div class="tc-tags"><span class="tc-tag">湯冷めしにくい</span><span class="tc-tag">保温感</span></div><div class="tc-next"><a href="#tc3">次：硫黄泉 →</a></div></div><div class="tc-r" id="tcv2"><img src="img/5.png" alt="塩化物泉のヒノキ風呂" class="tc-img"></div></div>
   <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-num">04</div><div class="tc-sense">「あの白濁と、あのにおい」</div><div class="tc-name">硫黄泉</div><div class="tc-body">独特のにおいと白濁が特徴の、個性派のお湯です。古来より湯治の地として知られ、湯上がり後もからだに香りが残ります。</div><div class="tc-tags"><span class="tc-tag">湯治の歴史</span><span class="tc-tag">個性的</span></div><div class="tc-next"><a href="#tc4">次：アルカリ性単純温泉 →</a></div></div><div class="tc-r" id="tcv3"><img src="img/3.png" alt="硫黄泉の白濁した岩風呂" class="tc-img"></div></div>
