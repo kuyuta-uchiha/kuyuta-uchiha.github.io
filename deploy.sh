@@ -1,13 +1,13 @@
 #!/bin/bash
 # ゆずかん GitHub Pages 公開スクリプト
-# 使い方: bash deploy.sh kuyuta-uchiha
+# 使い方: bash deploy.sh yuzukan-jp
 # 実行前に: gh auth login
 
 set -e
 
-USERNAME="${1:-kuyuta-uchiha}"
-REPO="kuyuta-uchiha.github.io"
-SITE_URL="https://kuyuta-uchiha.github.io/"
+USERNAME="${1:-yuzukan-jp}"
+REPO="yuzukan-jp.github.io"
+SITE_URL="https://yuzukan-jp.github.io/"
 
 echo "▶ GitHubユーザー名: $USERNAME"
 echo "▶ 公開URL: $SITE_URL"
