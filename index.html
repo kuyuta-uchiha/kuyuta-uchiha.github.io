@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>温泉のトリセツ</title>
+<title>ゆずかん</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <meta name="description" content="泉質が、わかる。草津・由布院・登別など全国の温泉を泉質データで解説。3問診断で自分に合う温泉がすぐわかる。">
-<meta property="og:title" content="温泉のトリセツ">
+<meta property="og:title" content="ゆずかん">
 <meta property="og:description" content="泉質が、わかる。3問診断で自分に合う温泉がすぐわかる。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@ nav a:hover{color:var(--sage);}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
 .hero-en{font-size:8px;letter-spacing:6px;color:var(--sage-l);margin-bottom:28px;font-weight:400;opacity:0;transform:translateY(16px);}
 .hero-title{font-size:clamp(44px,5.5vw,80px);font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);}
-.hero-sub{font-size:20px;color:var(--mist);line-height:2.4;font-weight:500;margin-bottom:40px;opacity:0;transform:translateY(16px);}
+.hero-sub{font-size:clamp(20px,2.6vw,30px);color:var(--mist);line-height:2.4;font-weight:500;margin-bottom:40px;opacity:0;transform:translateY(16px);}
 .hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:var(--cream);text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
 .hero-cta-label{font-size:9px;letter-spacing:4px;color:var(--sage-l);margin-bottom:10px;}
 .hero-cta-q{font-size:clamp(18px,2.6vw,26px);color:var(--ink);font-weight:700;line-height:1.5;margin-bottom:20px;}
@@ -111,9 +111,9 @@ nav a:hover{color:var(--sage);}
 .type-ch:nth-child(even) .tc-l,.type-ch:nth-child(even) .tc-r{direction:ltr;}
 .tc-l{opacity:0;transform:translateY(32px);}
 .tc-num{font-size:clamp(100px,16vw,180px);font-weight:700;color:rgba(26,40,32,.06);line-height:1;margin-bottom:-20px;}
-.tc-sense{font-size:clamp(16px,2.2vw,24px);color:var(--sage);line-height:1.8;margin-bottom:20px;font-weight:500;}
+.tc-sense{font-size:clamp(18px,2.5vw,28px);color:var(--sage);line-height:1.8;margin-bottom:20px;font-weight:500;}
 .tc-name{font-size:clamp(32px,5vw,56px);font-weight:700;margin-bottom:24px;line-height:1.2;}
-.tc-body{font-size:18px;line-height:2.6;color:var(--mist);margin-bottom:28px;}
+.tc-body{font-size:clamp(18px,1.6vw,22px);line-height:2.6;color:var(--mist);margin-bottom:28px;}
 .tc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
 .tc-tag{font-size:11px;padding:6px 18px;border-radius:30px;border:1px solid rgba(58,122,104,.35);color:var(--sage);}
 .tc-next a{font-size:13px;color:var(--sage);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,122,104,.3);padding-bottom:3px;transition:gap .2s;}
@@ -178,7 +178,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <header id="hdr">
   <a class="logo" href="index.html">
     <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
-    <span class="logo-name">温泉のトリセツ</span>
+    <span class="logo-name">ゆずかん</span>
   </a>
   <nav><a href="#shindan">診断</a><a href="#haku">白濁</a><a href="#types">泉質</a><a href="#seibun">成分</a></nav>
 </header>
@@ -187,7 +187,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="hero-l">
     <h1 class="hero-title" id="hTitle">温泉の<br>トリセツ</h1>
     <p class="hero-sub" id="hSub">ゆっくり、からだのことを。<br>泉質が、わかる。</p>
-    <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-label">▶ 無料 · 3問だけ</span><span class="hero-cta-q">今のあなたに<br>合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
+    <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-q">今のあなたに<br>合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
     <div class="hero-scroll" id="hScroll"><div class="hero-scroll-line"></div><span>SCROLL</span></div>
   </div>
   <div class="hero-r">
@@ -375,7 +375,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="ft-in">
     <div class="ft-logo">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="rgba(244,249,247,.3)" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="rgba(138,170,150,.6)" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="rgba(138,170,150,.6)" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="rgba(138,170,150,.6)" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="rgba(138,170,150,.4)" stroke-width="1"/></svg>
-      <span class="ft-logo-name">温泉のトリセツ</span>
+      <span class="ft-logo-name">ゆずかん</span>
     </div>
     <nav class="ft-nav">
       <a href="onsen-list.html">温泉地一覧</a>
@@ -384,7 +384,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
       <a href="privacy.html">プライバシーポリシー</a>
       <a href="terms.html">利用規約</a>
     </nav>
-    <div class="ft-copy">© 2025 温泉のトリセツ</div>
+    <div class="ft-copy">© 2025 ゆずかん</div>
   </div>
 </footer>
 
@@ -424,10 +424,10 @@ gsap.set('#yPattern',{opacity:0});
       {id:'#yPattern', x:0,    y:-40,  rotation:0,   opacity:0},
     ].forEach(({id,x,y,rotation,opacity})=>{
       gsap.to(id,{x,y,rotation,opacity,ease:'power2.in',
-        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=380',scrub:0.4}});
+        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=200',scrub:0.3}});
     });
     gsap.to('#yukataSvg',{opacity:0,
-      scrollTrigger:{trigger:'#hero',start:'+=280',end:'+=460',scrub:0.8}});
+      scrollTrigger:{trigger:'#hero',start:'+=140',end:'+=260',scrub:0.6}});
   }
 })();
 const htl=gsap.timeline({delay:.4});
@@ -554,7 +554,7 @@ const RES=[
   {n:'硫黄泉',s:'あの白濁と、あのにおい。入った証拠がからだに残る湯。',w:'コロイド硫黄がはだに付着し、入浴後も殺菌・保護効果が続く。',p:['蔵王温泉（山形）','登別温泉（北海道）','乳頭温泉（秋田）']},
 ];
 function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
-function shareX(){const n=document.getElementById('rN').textContent;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿 温泉のトリセツで診断してみて`)}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
+function shareX(){const n=document.getElementById('rN').textContent;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿 ゆずかんで診断してみて`)}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
 function shareLINE(){const n=document.getElementById('rN').textContent;window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(getShareUrl())}&text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿`)}`,'_blank');}
 function displayResult(i){const r=RES[i];currentResultIdx=i;document.getElementById('rN').textContent=r.n;document.getElementById('rS').textContent=r.s;document.getElementById('rW').textContent=r.w;document.getElementById('rP').innerHTML=r.p.map(p=>`<span class="rplace">${p}</span>`).join('');const bj=document.getElementById('bJalan');if(bj)bj.href=jalanUrls[r.n]||'https://www.jalan.net/onsen/';const br=document.getElementById('bRakuten');if(br)br.href=rakutenUrls[r.n]||'https://travel.rakuten.co.jp/';const bh=document.getElementById('bHito');if(bh)bh.href=hitoUrls[r.n]||'https://www.hto.co.jp/';document.getElementById('res').classList.add('show');const url=new URL(location.href);url.searchParams.set('type',typeKeys[i]);history.replaceState({},'',url);}
 function ans(q,v){A[q]=v;document.getElementById('q'+q).classList.remove('active');document.getElementById('d'+q).classList.add('on');if(q<2){document.getElementById('q'+(q+1)).classList.add('active');document.getElementById('d'+(q+1)).classList.add('on');}else{let i=3;if(A[1]===0)i=0;else if(A[1]===1)i=1;else if(A[0]===2||A[1]===2)i=2;else if(A[2]===0)i=4;displayResult(i);}}
