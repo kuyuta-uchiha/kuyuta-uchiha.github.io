@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://[username].github.io/onsen-torisetsu/sitemap.xml
+Sitemap: https://GITHUB_USERNAME.github.io/onsen-torisetsu/sitemap.xml
