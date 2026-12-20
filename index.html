@@ -131,6 +131,8 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rplace-name{font-size:26px;font-weight:700;color:var(--cream);}
 .rplace-link{font-size:14px;padding:14px 28px;background:var(--sage);border-radius:40px;text-decoration:none;color:var(--cream);transition:background .2s;white-space:nowrap;letter-spacing:.5px;}
 .rplace-link:hover{background:#2d6555;}
+.rjal-btn{display:block;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:18px 36px;font-size:15px;letter-spacing:.5px;margin-bottom:20px;opacity:0;transition:background .2s;}
+.rjal-btn:hover{background:#2d6555;}
 .res-share{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;opacity:0;}
 .share-btn{font-family:inherit;font-size:15px;border-radius:40px;padding:16px 32px;cursor:pointer;transition:all .2s;letter-spacing:.5px;}
 .share-x{background:#0f1a2e;border:1.5px solid rgba(244,249,247,.25);color:var(--cream);}
@@ -432,6 +434,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
           </div>
           <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
         </div>
+        <a class="rjal-btn" id="rJalBtn" href="#" target="_blank" rel="noopener">じゃらんで宿を探す →</a>
         <div class="res-share">
           <button class="share-btn share-x" onclick="shareX()">𝕏 でシェア</button>
           <button class="share-btn share-line" onclick="shareLine()">LINE で送る</button>
@@ -1001,6 +1004,7 @@ function displayResult(key){
   document.getElementById('rCopy').textContent=r.copy;
   document.getElementById('rPlaceName').textContent=r.place;
   const pl=document.getElementById('rPlaceLink');if(pl)pl.href=r.placeUrl;
+  const jb=document.getElementById('rJalBtn');if(jb)jb.href=`https://www.jalan.net/hotel/search/?freeWord=${encodeURIComponent(r.place)}`;
   const imgWrap=document.getElementById('rImgWrap');
   const img=document.getElementById('rImg');
   if(r.img){imgWrap.style.display='block';img.src=r.img;img.alt=r.sense;}else{imgWrap.style.display='none';}
@@ -1013,6 +1017,7 @@ function displayResult(key){
     .to('.rsense-badge',{opacity:1,duration:.4,ease:'power2.out'},'-=.3')
     .to('.rcopy',{opacity:1,duration:.5,ease:'power2.out'},'-=.2')
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
+    .to('.rjal-btn',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.retry',{opacity:1,duration:.4,ease:'power2.out'},'-=.1');
   const url=new URL(location.href);url.searchParams.set('type',k);history.replaceState({},'',url);
@@ -1044,6 +1049,7 @@ function restart(){
   currentResultIdx=-1;A.length=0;
   document.getElementById('res').classList.remove('show');
   document.getElementById('resLoading').classList.remove('show');
+  gsap.set('.rjal-btn',{opacity:0});
   const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);
   document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));
   document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));
