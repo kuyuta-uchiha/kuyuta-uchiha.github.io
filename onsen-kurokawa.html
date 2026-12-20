@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黒川温泉ゆずかん — 看板を統一するだけで温泉地が復活した、ブランディングの実例</title>
+<title>黒川温泉の泉質と特徴——里山景観統一で復活した九州屈指の温泉地 | 温泉のトリセツ</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -55,10 +55,19 @@ details[open] summary::after{content:'−';}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+.yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(58,122,104,.2);border-radius:16px;padding:24px 28px;margin:40px 0 48px;}
+.yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.yuzukan-char-name{font-size:11px;letter-spacing:1px;color:var(--sage);font-weight:600;}
+.yuzukan-bubble{flex:1;}
+.yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
+.yuzukan-bubble ul{padding-left:0;list-style:none;}
+.yuzukan-bubble li{font-size:15px;line-height:2.2;color:#2a3a30;padding-left:16px;position:relative;}
+.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:11px;top:6px;}
+@media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 </style>
-<meta name="description" content="黒川温泉（熊本県南小国町）の泉質・pH・特徴を解説。入湯手形で複数の露天風呂をめぐるスタイルが人気の温泉地。旅館が一体となって温泉街…">
-<meta property="og:title" content="黒川温泉ゆずかん — 硫酸塩泉・炭酸水素塩泉の特徴と楽しみ方">
-<meta property="og:description" content="黒川温泉（熊本県南小国町）の泉質・pH・特徴を解説。入湯手形で複数の露天風呂をめぐるスタイルが人気の温泉地。旅館が一体となって温泉街…">
+<meta name="description" content="黒川温泉は硫酸塩泉（pH6.5〜7.5）の里山型温泉地。入湯手形で28旅館の露天風呂を3か所選べる。景観統一で過疎地から年間100万人の温泉地に復活した地域ブランディングの事例。">
+<meta property="og:title" content="黒川温泉の泉質と特徴——里山景観統一で復活した九州屈指の温泉地 | 温泉のトリセツ">
+<meta property="og:description" content="黒川温泉は硫酸塩泉（pH6.5〜7.5）の里山型温泉地。入湯手形で28旅館の露天風呂を3か所選べる。景観統一で過疎地から年間100万人の温泉地に復活した地域ブランディングの事例。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-kurokawa.html">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
@@ -91,6 +100,21 @@ details[open] summary::after{content:'−';}
     <h1>黒川温泉ゆずかん</h1>
     <p class="art-loc">熊本県阿蘇郡南小国町</p>
     <p class="art-lead">看板を統一するだけで、観光客が10倍になった——黒川温泉の復活は「景観デザインのブランディング」が地域を変えた事例として、観光業のケーススタディになっています。</p>
+
+    <div class="yuzukan-summary">
+      <div class="yuzukan-char">
+        <img src="img/yuzu-happy.png" alt="ゆずかんくん" width="60" height="60" style="border-radius:50%;">
+        <div class="yuzukan-char-name">ゆずかんくん</div>
+      </div>
+      <div class="yuzukan-bubble">
+        <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
+        <ul>
+          <li>泉質は硫酸塩泉（pH6.5〜7.5）で、カルシウム・ナトリウムが筋肉痛や慢性疲労に効くとされているんだよ</li>
+          <li>入湯手形（1,300円）1枚で28の旅館のうち3か所の露天風呂を選んで入れる、個人旅行向けの温泉地だよ</li>
+          <li>1980年代に廃れた温泉地が看板統一・景観整備で年間100万人が訪れる温泉地に復活した、地域ブランディングの実例なんだよ</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="s2">なぜ黒川温泉は復活できたのか</h2>
     <h3 id="s2-1">廃れた温泉地が選んだ戦略</h3>
@@ -129,6 +153,14 @@ details[open] summary::after{content:'−';}
         <li>後藤哲也「黒川温泉 観光経営講座」2008年</li>
         <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
         <li><a href="https://www.kurokawaonsen.or.jp/" target="_blank" rel="noopener">黒川温泉観光旅館協同組合</a></li>
+      </ul>
+    </div>
+    <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(26,40,32,.08);">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#3a7a68;">関連する温泉地</h3>
+      <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
+        <li><a href="onsen-jigoku.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">地獄温泉（熊本）</a></li>
+        <li><a href="onsen-hitoyoshi.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">人吉温泉（熊本）</a></li>
+        <li><a href="onsen-yufuin.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">由布院温泉（大分）</a></li>
       </ul>
     </div>
   </main>
