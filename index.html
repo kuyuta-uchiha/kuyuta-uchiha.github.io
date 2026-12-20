@@ -178,14 +178,29 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .ph-sense{font-size:24px;color:var(--cream);line-height:1.8;font-weight:500;}
 .ph-sense small{font-size:16px;color:var(--mist);display:block;margin-top:6px;letter-spacing:.5px;}
 .ph-line{height:1px;background:rgba(244,249,247,.06);}
-#map-teaser{background:var(--bg2);padding:12vh 10vw;border-top:1px solid rgba(26,40,32,.07);}
-.mt-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-.mt-map-preview{position:relative;opacity:0;}
-.mt-map-preview svg{width:100%;max-width:320px;display:block;margin:0 auto;}
-.mt-text{opacity:0;transform:translateY(24px);}
-.mt-count{display:none;}
-.mt-cta{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:16px 36px;border:1px solid rgba(26,40,32,.2);border-radius:60px;text-decoration:none;color:var(--ink);font-size:16px;letter-spacing:1.5px;transition:all .2s;}
-.mt-cta:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.05);}
+#map-teaser{background:#0d1f17;padding:10vh 6vw;border-top:none;position:relative;overflow:hidden;}
+#map-teaser::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(58,122,104,.14) 0%,transparent 68%);pointer-events:none;}
+.jmap-wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:start;position:relative;z-index:1;}
+.jmap-svg-wrap{position:relative;}
+.jmap-svg-wrap svg{width:100%;filter:drop-shadow(0 0 24px rgba(58,122,104,.12));}
+.jmap-region{fill:#1e3d2e;stroke:#0d1f17;stroke-width:2.5;cursor:pointer;transition:fill .22s;stroke-linejoin:round;}
+.jmap-region:hover,.jmap-region.active{fill:#2d5a44;}
+.jmap-panel{color:#c8e8d8;padding-top:8px;}
+.jmap-panel-hint{font-size:12px;letter-spacing:3px;color:rgba(90,170,136,.55);margin-bottom:10px;text-transform:uppercase;}
+.jmap-panel-region{font-size:26px;font-weight:700;letter-spacing:3px;color:#5aaa88;margin-bottom:20px;min-height:38px;transition:opacity .25s;}
+.jmap-card{background:rgba(30,61,46,.65);border:1px solid rgba(58,122,104,.22);border-radius:12px;padding:18px 20px;margin-bottom:12px;text-decoration:none;display:block;transition:all .22s;backdrop-filter:blur(8px);}
+.jmap-card:hover{border-color:rgba(90,170,136,.5);background:rgba(45,90,68,.8);transform:translateX(4px);}
+.jmap-card-name{font-size:16px;font-weight:600;color:#e8f4f0;margin-bottom:3px;letter-spacing:.5px;}
+.jmap-card-pref{font-size:11px;color:rgba(90,170,136,.75);letter-spacing:1.5px;margin-bottom:7px;}
+.jmap-card-type{font-size:12px;color:rgba(190,218,205,.65);line-height:1.6;}
+.jmap-card-link{font-size:12px;color:#5aaa88;margin-top:9px;display:inline-block;letter-spacing:1px;}
+.jmap-panel-empty{font-size:14px;color:rgba(90,170,136,.4);line-height:2.4;letter-spacing:.5px;}
+.jmap-cta-wrap{text-align:center;margin-top:48px;position:relative;z-index:1;}
+.mt-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 36px;border:1px solid rgba(90,170,136,.32);border-radius:60px;text-decoration:none;color:#5aaa88;font-size:15px;letter-spacing:1.5px;transition:all .2s;}
+.mt-cta:hover{border-color:#5aaa88;background:rgba(90,170,136,.08);}
+.pin-core{fill:#5aaa88;cursor:pointer;}
+.pin-wave{fill:none;stroke:#5aaa88;stroke-width:1.2;}
+.onsen-pin{cursor:pointer;}
 footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(244,249,247,.06);}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
 .ft-logo{display:flex;align-items:center;gap:14px;}
@@ -199,7 +214,8 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   .hero-r{padding:48px 20px;order:-1;}
   .hero-l{padding:40px 24px 60px;}
   #yukataWrap{width:min(240px,70vw);}
-  .haku-g,.type-ch,.mt-in{grid-template-columns:1fr;gap:48px;}
+  .haku-g,.type-ch{grid-template-columns:1fr;gap:48px;}
+  .jmap-wrap{grid-template-columns:1fr;gap:28px;}
   .type-ch:nth-child(even){direction:ltr;}
   #hdr{padding:0 16px;flex-wrap:wrap;} .logo-name{white-space:nowrap;}
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
@@ -470,16 +486,94 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 </section>
 
 <section id="map-teaser">
-  <div class="mt-in">
-    <div class="mt-map-preview" id="mtMap">
-      <img src="img/1.png" alt="日本全国の温泉地図" style="max-width:380px;width:100%;display:block;margin:0 auto;border-radius:12px;">
+  <div class="jmap-wrap">
+    <div class="jmap-svg-wrap">
+      <svg id="japanMap" viewBox="0 0 480 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="regionGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+        <!-- 北海道 -->
+        <path id="r-hokkaido" class="jmap-region" data-region="北海道"
+          d="M296,32 L342,22 L408,34 L428,65 L418,96 L388,116 L354,122 L314,112 L284,92 L280,62 Z"/>
+        <!-- 東北 -->
+        <path id="r-tohoku" class="jmap-region" data-region="東北"
+          d="M254,108 L316,102 L356,113 L371,138 L369,183 L358,218 L338,234 L312,238 L282,230 L253,217 L243,186 L248,147 Z"/>
+        <!-- 関東 -->
+        <path id="r-kanto" class="jmap-region" data-region="関東"
+          d="M250,224 L316,228 L346,244 L351,268 L338,290 L311,302 L276,304 L249,293 L239,269 L248,243 Z"/>
+        <!-- 中部 -->
+        <path id="r-chubu" class="jmap-region" data-region="中部"
+          d="M204,258 L252,251 L314,261 L347,282 L341,320 L318,338 L287,345 L253,341 L217,325 L197,301 L193,275 Z"/>
+        <!-- 近畿 -->
+        <path id="r-kinki" class="jmap-region" data-region="近畿"
+          d="M137,320 L204,312 L249,326 L253,352 L238,380 L211,395 L181,398 L149,385 L129,363 L132,339 Z"/>
+        <!-- 中国 -->
+        <path id="r-chugoku" class="jmap-region" data-region="中国"
+          d="M75,352 L138,344 L186,359 L195,382 L172,405 L137,416 L97,414 L71,398 L67,373 Z"/>
+        <!-- 四国 -->
+        <path id="r-shikoku" class="jmap-region" data-region="四国"
+          d="M148,420 L194,412 L241,420 L249,442 L226,460 L194,466 L160,462 L139,447 L137,431 Z"/>
+        <!-- 九州 -->
+        <path id="r-kyushu" class="jmap-region" data-region="九州"
+          d="M65,390 L113,382 L149,396 L156,426 L146,458 L125,481 L97,491 L69,485 L44,461 L39,429 L49,403 Z"/>
+        <!-- 温泉ピン群 -->
+        <g id="onsenPins">
+          <!-- 登別温泉 -->
+          <g class="onsen-pin" data-name="登別温泉" data-pref="北海道" data-type="硫黄泉・塩化物泉" data-url="onsen-noboribetsu.html" data-region="北海道">
+            <circle class="pin-wave" cx="355" cy="70" r="5"/><circle class="pin-wave" cx="355" cy="70" r="5"/><circle class="pin-wave" cx="355" cy="70" r="5"/>
+            <circle class="pin-core" cx="355" cy="70" r="5"/>
+          </g>
+          <!-- 乳頭温泉郷 -->
+          <g class="onsen-pin" data-name="乳頭温泉郷" data-pref="秋田県" data-type="硫黄泉・炭酸水素塩泉など7泉質" data-url="onsen-nyuto.html" data-region="東北">
+            <circle class="pin-wave" cx="268" cy="158" r="5"/><circle class="pin-wave" cx="268" cy="158" r="5"/><circle class="pin-wave" cx="268" cy="158" r="5"/>
+            <circle class="pin-core" cx="268" cy="158" r="5"/>
+          </g>
+          <!-- 蔵王温泉 -->
+          <g class="onsen-pin" data-name="蔵王温泉" data-pref="山形県" data-type="酸性泉 pH1.4" data-url="onsen-zao.html" data-region="東北">
+            <circle class="pin-wave" cx="300" cy="178" r="5"/><circle class="pin-wave" cx="300" cy="178" r="5"/><circle class="pin-wave" cx="300" cy="178" r="5"/>
+            <circle class="pin-core" cx="300" cy="178" r="5"/>
+          </g>
+          <!-- 草津温泉 -->
+          <g class="onsen-pin" data-name="草津温泉" data-pref="群馬県" data-type="酸性泉 pH2.1" data-url="onsen-kusatsu.html" data-region="関東">
+            <circle class="pin-wave" cx="285" cy="252" r="5"/><circle class="pin-wave" cx="285" cy="252" r="5"/><circle class="pin-wave" cx="285" cy="252" r="5"/>
+            <circle class="pin-core" cx="285" cy="252" r="5"/>
+          </g>
+          <!-- 箱根温泉 -->
+          <g class="onsen-pin" data-name="箱根温泉" data-pref="神奈川県" data-type="単純温泉・塩化物泉など" data-url="onsen-hakone.html" data-region="関東">
+            <circle class="pin-wave" cx="300" cy="268" r="5"/><circle class="pin-wave" cx="300" cy="268" r="5"/><circle class="pin-wave" cx="300" cy="268" r="5"/>
+            <circle class="pin-core" cx="300" cy="268" r="5"/>
+          </g>
+          <!-- 有馬温泉 -->
+          <g class="onsen-pin" data-name="有馬温泉" data-pref="兵庫県" data-type="塩化物泉（金泉）・炭酸水素塩泉（銀泉）" data-url="onsen-arima.html" data-region="近畿">
+            <circle class="pin-wave" cx="165" cy="348" r="5"/><circle class="pin-wave" cx="165" cy="348" r="5"/><circle class="pin-wave" cx="165" cy="348" r="5"/>
+            <circle class="pin-core" cx="165" cy="348" r="5"/>
+          </g>
+          <!-- 別府温泉 -->
+          <g class="onsen-pin" data-name="別府温泉" data-pref="大分県" data-type="8種の泉質・源泉数日本一" data-url="onsen-beppu.html" data-region="九州">
+            <circle class="pin-wave" cx="128" cy="425" r="5"/><circle class="pin-wave" cx="128" cy="425" r="5"/><circle class="pin-wave" cx="128" cy="425" r="5"/>
+            <circle class="pin-core" cx="128" cy="425" r="5"/>
+          </g>
+          <!-- 由布院温泉 -->
+          <g class="onsen-pin" data-name="由布院温泉" data-pref="大分県" data-type="単純温泉・炭酸水素塩泉" data-url="onsen-yufuin.html" data-region="九州">
+            <circle class="pin-wave" cx="112" cy="442" r="5"/><circle class="pin-wave" cx="112" cy="442" r="5"/><circle class="pin-wave" cx="112" cy="442" r="5"/>
+            <circle class="pin-core" cx="112" cy="442" r="5"/>
+          </g>
+        </g>
+      </svg>
     </div>
-    <div class="mt-text" id="mtText">
-      <div class="mt-count">10+</div>
-      <h2 class="sec-sh" style="margin-bottom:16px;">全国の<br>温泉地を探す</h2>
-      <p style="font-size:20px;line-height:2.2;color:var(--mist);margin-bottom:0;">泉質・地方で絞り込んで、<br>行きたい温泉地を見つけよう。</p>
-      <a class="mt-cta" href="onsen-list.html">温泉地一覧を見る →</a>
+    <div class="jmap-panel" id="jmapPanel">
+      <div class="jmap-panel-hint">SELECT REGION</div>
+      <div class="jmap-panel-region" id="jmapRegionName">－</div>
+      <div id="jmapCards">
+        <p class="jmap-panel-empty">地図の地域か<br>温泉ピンをクリック</p>
+      </div>
     </div>
+  </div>
+  <div class="jmap-cta-wrap">
+    <a class="mt-cta" href="onsen-list.html">全温泉地一覧 →</a>
   </div>
 </section>
 
@@ -641,7 +735,60 @@ ScrollTrigger.create({trigger:'#haku',start:'top 62%',once:true,onEnter:()=>{
 }});
 document.querySelectorAll('.type-ch').forEach(el=>{const l=el.querySelector('.tc-l'),r=el.querySelector('.tc-r');if(l)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(l,{opacity:1,y:0,duration:.9,ease:'power3.out'})});if(r)ScrollTrigger.create({trigger:el,start:'top 72%',once:true,onEnter:()=>gsap.to(r,{opacity:1,duration:1,delay:.2,ease:'power2.out'})});});
 ScrollTrigger.create({trigger:'#seibun',start:'top 60%',once:true,onEnter:()=>{gsap.to('#phFill',{width:'100%',duration:1.8,ease:'power2.inOut'});document.querySelectorAll('.ph-item').forEach((el,i)=>{gsap.to(el,{opacity:1,x:0,duration:.7,ease:'power3.out',delay:i*.15+.3});const badge=el.querySelector('.ph-badge');const num=el.querySelector('.ph-num');if(badge&&num){const to=+badge.dataset.val;num.textContent='0';gsap.to({v:0},{v:to,duration:1.4,delay:i*.15+.5,ease:'power2.out',onUpdate(){num.textContent=Math.round(this.targets()[0].v);}});}});}});
-ScrollTrigger.create({trigger:'#map-teaser',start:'top 70%',once:true,onEnter:()=>{gsap.to('#mtMap',{opacity:1,duration:1,ease:'power2.out'});gsap.to('#mtText',{opacity:1,y:0,duration:.9,delay:.2,ease:'power3.out'});}});
+// Japan Interactive Map
+const jmapData=[
+  {name:'登別温泉',pref:'北海道',type:'硫黄泉・塩化物泉',url:'onsen-noboribetsu.html',region:'北海道'},
+  {name:'乳頭温泉郷',pref:'秋田県',type:'硫黄泉・炭酸水素塩泉など7泉質',url:'onsen-nyuto.html',region:'東北'},
+  {name:'蔵王温泉',pref:'山形県',type:'酸性泉 pH1.4',url:'onsen-zao.html',region:'東北'},
+  {name:'草津温泉',pref:'群馬県',type:'酸性泉 pH2.1',url:'onsen-kusatsu.html',region:'関東'},
+  {name:'箱根温泉',pref:'神奈川県',type:'単純温泉・塩化物泉など',url:'onsen-hakone.html',region:'関東'},
+  {name:'有馬温泉',pref:'兵庫県',type:'塩化物泉（金泉）・炭酸水素塩泉（銀泉）',url:'onsen-arima.html',region:'近畿'},
+  {name:'別府温泉',pref:'大分県',type:'8種の泉質・源泉数日本一',url:'onsen-beppu.html',region:'九州'},
+  {name:'由布院温泉',pref:'大分県',type:'単純温泉・炭酸水素塩泉',url:'onsen-yufuin.html',region:'九州'},
+];
+function jmapShow(region,pinName){
+  const nameEl=document.getElementById('jmapRegionName');
+  const cardsEl=document.getElementById('jmapCards');
+  const list=region?jmapData.filter(d=>d.region===region):pinName?jmapData.filter(d=>d.name===pinName):[];
+  nameEl.textContent=region||(list[0]&&list[0].region)||'－';
+  if(!list.length){cardsEl.innerHTML='<p class="jmap-panel-empty">地図の地域か<br>温泉ピンをクリック</p>';return;}
+  cardsEl.innerHTML=list.map(d=>`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">📍 ${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`).join('');
+}
+let activeRegionEl=null;
+document.querySelectorAll('.jmap-region').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    if(el!==activeRegionEl){el.style.fill='#2d5a44';el.style.filter='drop-shadow(0 0 10px rgba(90,170,136,.65))';}
+    document.getElementById('jmapRegionName').textContent=el.dataset.region;
+  });
+  el.addEventListener('mouseleave',()=>{
+    if(el!==activeRegionEl){el.style.fill='';el.style.filter='';}
+    if(!activeRegionEl)document.getElementById('jmapRegionName').textContent='－';
+    else document.getElementById('jmapRegionName').textContent=activeRegionEl.dataset.region;
+  });
+  el.addEventListener('click',()=>{
+    if(activeRegionEl){activeRegionEl.style.fill='';activeRegionEl.style.filter='';}
+    activeRegionEl=el;
+    el.style.fill='#2d5a44';
+    el.style.filter='drop-shadow(0 0 14px rgba(90,170,136,.8))';
+    jmapShow(el.dataset.region,null);
+  });
+});
+document.querySelectorAll('.onsen-pin').forEach(pin=>{
+  pin.addEventListener('click',()=>{
+    const d=jmapData.find(x=>x.name===pin.dataset.name);
+    if(!d)return;
+    if(activeRegionEl){activeRegionEl.style.fill='';activeRegionEl.style.filter='';activeRegionEl=null;}
+    document.getElementById('jmapRegionName').textContent=d.region;
+    document.getElementById('jmapCards').innerHTML=`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">📍 ${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`;
+  });
+});
+// Pin wave animations via GSAP
+document.querySelectorAll('.onsen-pin').forEach((pin,i)=>{
+  pin.querySelectorAll('.pin-wave').forEach((w,j)=>{
+    const tl=gsap.timeline({repeat:-1,delay:i*.35+j*.75});
+    tl.set(w,{attr:{r:5},opacity:.75}).to(w,{attr:{r:22},opacity:0,duration:2.2,ease:'power2.out'});
+  });
+});
 /* お知らせ（外部ニュース・自動更新） */
 const NEWS=[
   {date:'2026-10-20',tag:'温泉研究',title:'炭酸泉の血流促進効果に関する臨床知見 — 血管拡張と入浴時間',src:'日本温泉気候物理医学会',url:'https://www.onsen-iken.or.jp/'},
