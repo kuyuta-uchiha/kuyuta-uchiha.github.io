@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洞爺湖温泉ゆずかん — 塩化物泉の特徴と楽しみ方</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:14px;letter-spacing:1.5px;color:var(--mist);text-decoration:none;}
+.bread{padding:20px 48px;font-size:13px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.art-wrap{max-width:1100px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(26,40,32,.06);}
+.art-main h3{font-size:19px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
+.art-main p{font-size:16px;line-height:2.6;margin-bottom:24px;color:#2a3a30;}
+.art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:16px;}
+.art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
+.art-main td{padding:12px 16px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main td:first-child{color:var(--mist);font-size:14px;white-space:nowrap;}
+.art-main td:last-child{font-weight:500;}
+.sidebar{position:sticky;top:80px;}
+.toc{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.toc-title{font-size:13px;letter-spacing:2px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.toc a{display:block;font-size:15px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(26,40,32,.06);}
+.toc a:hover{color:var(--sage);}
+.booking-box{background:#eaf4f0;border:2px solid rgba(58,122,104,.3);border-radius:12px;padding:24px;}
+.booking-title{font-size:14px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.booking-link{display:block;padding:12px 16px;border:1.5px solid rgba(58,122,104,.4);border-radius:8px;text-decoration:none;color:var(--sage);font-size:15px;text-align:center;margin-bottom:8px;transition:all .2s;font-weight:500;}
+.booking-link:hover{border-color:var(--sage-l);background:rgba(138,170,150,.1);}
+.booking-link--gold{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
+.hint-box{background:rgba(58,122,104,.06);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:16px;line-height:2.2;color:var(--mist);}
+.feat-list{list-style:none;margin:24px 0;}
+.feat-list li{padding:12px 16px;border-left:3px solid var(--sage-l);margin-bottom:10px;font-size:16px;line-height:1.8;background:rgba(58,122,104,.04);border-radius:0 8px 8px 0;}
+.faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(26,40,32,.08);}
+.faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+summary{padding:18px 20px;cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:16px;line-height:2.4;color:var(--mist);}
+.ref-section{margin-top:60px;font-size:14px;color:var(--mist);line-height:2.4;}
+.ref-section h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--ink);}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}}
+.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:14px;color:#8a7a5a;line-height:1.6;}
+.disclaimer-bar strong{color:#c05030;}
+@media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
+.art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+</style>
+<meta name="description" content="洞爺湖温泉（北海道洞爺湖町）の泉質・pH・特徴を解説。洞爺湖畔に広がる北海道の名湯。湖と有珠山を一望しながら浸かれる絶景の露天風呂で知…">
+<meta property="og:title" content="洞爺湖温泉ゆずかん — 塩化物泉の特徴と楽しみ方">
+<meta property="og:description" content="洞爺湖温泉（北海道洞爺湖町）の泉質・pH・特徴を解説。洞爺湖畔に広がる北海道の名湯。湖と有珠山を一望しながら浸かれる絶景の露天風呂で知…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-toyako.html">
+<meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/onsen-toyako.html">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RBK9D4LMJ1');
+</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">ゆずかん</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>洞爺湖温泉</div>
+
+<div class="art-wrap">
+  <main class="art-main">
+    <h1>洞爺湖温泉ゆずかん</h1>
+    <p class="art-loc">北海道洞爺湖町</p>
+    <p class="art-lead">洞爺湖畔に広がる北海道の名湯。湖と有珠山を一望しながら浸かれる絶景の露天風呂で知られる温泉リゾートです。</p>
+
+    <h2 id="s1">洞爺湖温泉の泉質データ</h2>
+    <table>
+      <tr><th>項目</th><th>値</th><th>備考</th></tr>
+      <tr><td>所在地</td><td>北海道洞爺湖町</td><td></td></tr>
+      <tr><td>泉質</td><td>塩化物泉</td><td></td></tr>
+      <tr><td>pH</td><td>7〜8</td><td></td></tr>
+      <tr><td>泉温</td><td>50〜80℃</td><td>源泉による</td></tr>
+      <tr><td>主な特徴</td><td>洞爺湖と有珠山の絶景を望む露天風呂</td><td></td></tr>
+    </table>
+
+    <h2 id="s2">洞爺湖温泉の3つの特徴</h2>
+    <ul class="feat-list">
+      <li>洞爺湖と有珠山の絶景を望む露天風呂</li>
+      <li>夏の毎夜開催の花火大会が名物</li>
+      <li>北海道観光の拠点として交通の便もよい</li>
+    </ul>
+
+    <h2 id="s3">洞爺湖温泉について</h2>
+    <p>洞爺湖温泉は洞爺湖の南岸に広がり、湖と有珠山・昭和新山を望む絶景が最大の魅力です。夏は毎晩20時から花火が打ち上がり、温泉に浸かりながら花火を鑑賞できる宿もあります。塩化物泉は保温効果が高く、湯冷めしにくいのが特徴。北海道の自然と絶景の露天風呂を組み合わせた非日常体験が楽しめます。</p>
+
+    <div class="hint-box">入浴前後は水分補給を忘れずに。体調に合わせて無理のない範囲で楽しんでください。</div>
+
+    <div class="faq-section">
+      <h2>よくある質問</h2>
+      <details><summary>洞爺湖温泉の泉質の特徴は？</summary><div class="faq-body">洞爺湖温泉の泉質は塩化物泉です。洞爺湖と有珠山の絶景を望む露天風呂というのが主な特徴です。</div></details>
+      <details><summary>洞爺湖温泉に行くおすすめの季節は？</summary><div class="faq-body">温泉は一年中楽しめますが、紅葉の秋や雪景色の冬は特に情緒があります。宿の予約状況も考慮して計画してみてください。</div></details>
+      <details><summary>洞爺湖温泉周辺の観光スポットは？</summary><div class="faq-body">北海道観光の拠点として交通の便もよい。周辺の自然や文化スポットと組み合わせた旅がおすすめです。</div></details>
+    </div>
+
+    <div class="ref-section">
+      <h3>参考文献</h3>
+      <ul>
+        <li>環境省自然環境局「温泉のラジウム含有量等の実態調査」2019年</li>
+        <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s1">洞爺湖温泉の泉質データ</a>
+      <a href="#s2">3つの特徴</a>
+      <a href="#s3">洞爺湖温泉について</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">洞爺湖温泉の宿を探す</div>
+      <a class="booking-link" href="https://www.jalan.net/kuchikomi/scCondition/?kkwd=洞爺湖温泉" target="_blank" rel="noopener">じゃらん</a>
+      <a class="booking-link" href="https://travel.rakuten.co.jp/HOTEL/area/toyako/" target="_blank" rel="noopener">楽天トラベル</a>
+      <a class="booking-link booking-link--gold" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
+    </div>
+  </aside>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"洞爺湖温泉の泉質の特徴は？","acceptedAnswer":{"@type":"Answer","text":"洞爺湖温泉の泉質は塩化物泉です。洞爺湖と有珠山の絶景を望む露天風呂というのが主な特徴です。"}},{"@type":"Question","name":"洞爺湖温泉に行くおすすめの季節は？","acceptedAnswer":{"@type":"Answer","text":"温泉は一年中楽しめますが、紅葉の秋や雪景色の冬は特に情緒があります。宿の予約状況も考慮して計画してみてください。"}},{"@type":"Question","name":"洞爺湖温泉周辺の観光スポットは？","acceptedAnswer":{"@type":"Answer","text":"北海道観光の拠点として交通の便もよい。周辺の自然や文化スポットと組み合わせた旅がおすすめです。"}}]}
+</script>
+</body>
+</html>
