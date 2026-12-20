@@ -54,9 +54,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
   .art-row-date{font-size:13px;}
   .art-row-tag{font-size:12px;}
 }
-#hero{min-height:100vh;display:grid;grid-template-columns:42% 58%;position:relative;overflow:hidden;background:#edf4f1;}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#edf4f1;}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0;pointer-events:none;}
-#hero .hero-l,#hero .hero-r{position:relative;z-index:1;}
+#hero .hero-l{position:relative;z-index:1;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
 .hero-en{font-size:8px;letter-spacing:6px;color:var(--sage-l);margin-bottom:28px;font-weight:400;opacity:0;transform:translateY(16px);}
 .hero-title{font-size:clamp(48px,5.5vw,80px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);white-space:nowrap;}
@@ -72,9 +72,6 @@ nav a.nav-onsen:hover{color:var(--ink);}
 
 
 
-.hero-r{position:relative;display:flex;align-items:center;justify-content:center;}
-.hero-r::before{content:'';position:absolute;width:85%;height:85%;border-radius:50%;background:radial-gradient(circle,rgba(58,122,104,.14) 0%,transparent 68%);}
-#yukataWrap{position:relative;width:min(320px,42vw);}
 #news{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(26,40,32,.06);}
 .news-in{max-width:1100px;margin:0 auto;}
 .news-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(26,40,32,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
@@ -247,10 +244,8 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 .ft-nav a:hover{color:var(--sage-l);}
 .ft-copy{font-size:13px;color:var(--mist);letter-spacing:1.5px;white-space:nowrap;padding-top:4px;}
 @media(max-width:800px){
-  #hero{grid-template-columns:1fr;padding-top:80px;min-height:auto;}
-  .hero-r{padding:28px 20px 0;order:-1;max-height:38vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  #hero{padding-top:80px;min-height:auto;}
   .hero-l{padding:24px 24px 48px;}
-  #yukataWrap{width:min(170px,45vw);}
   .haku-g,.type-ch{grid-template-columns:1fr;gap:48px;}
   .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
   #map-teaser{padding:4vh 0;}
@@ -329,35 +324,6 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
     <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-q">今のあなたに合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
     <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;letter-spacing:1px;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(90,122,106,.3);padding-bottom:2px;transition:color .2s;" onmouseover="this.style.color='var(--sage)'" onmouseout="this.style.color='var(--mist)'">全国92件の温泉地を見る →</a>
   </div>
-  </div>
-  <div class="hero-r">
-    <div id="yukataWrap">
-      <svg id="yukataSvg" viewBox="0 0 400 580" fill="none" style="width:100%;display:block;">
-        <!-- 衿の白い土台（体のV字の奥に見える） -->
-        <path d="M148 96 L252 96 L252 325 L148 325 Z" fill="rgba(237,244,241,.97)" stroke="none"/>
-        <!-- 体：V字開口・フラット肩 -->
-        <path id="yBody" d="M74 96 L148 96 L200 325 L252 96 L326 96 L342 556 L58 556 Z" stroke="#3a7a68" stroke-width="4" stroke-linejoin="round" fill="rgba(58,122,104,.28)"/>
-        <!-- 衿の折り返し線（V字の左右エッジ） -->
-        <g id="yEri">
-          <path d="M148 96 L200 325" stroke="#3a7a68" stroke-width="2.8" fill="none"/>
-          <path d="M252 96 L200 325" stroke="#3a7a68" stroke-width="2.8" fill="none"/>
-        </g>
-        <!-- 袖 左 -->
-        <path id="ySlL" d="M4 96 L74 96 L74 318 L4 318 Z" stroke="#3a7a68" stroke-width="4" stroke-linejoin="round" fill="rgba(58,122,104,.28)"/>
-        <!-- 袖 右 -->
-        <path id="ySlR" d="M326 96 L396 96 L396 318 L326 318 Z" stroke="#3a7a68" stroke-width="4" stroke-linejoin="round" fill="rgba(58,122,104,.28)"/>
-        <!-- 帯 -->
-        <rect id="yObi" x="74" y="325" width="252" height="54" rx="2" stroke="#3a7a68" stroke-width="3.5" fill="rgba(58,122,104,.34)"/>
-        <g id="yPattern">
-          <line x1="74" y1="352" x2="326" y2="352" stroke="#3a7a68" stroke-width="1" opacity=".35"/>
-          <rect x="181" y="334" width="38" height="22" rx="3" stroke="#3a7a68" stroke-width="1.5" fill="rgba(237,244,241,.85)"/>
-          <line x1="194" y1="340" x2="194" y2="350" stroke="#3a7a68" stroke-width="1.5"/>
-          <line x1="206" y1="340" x2="206" y2="350" stroke="#3a7a68" stroke-width="1.5"/>
-          <line x1="178" y1="379" x2="174" y2="556" stroke="#3a7a68" stroke-width="1.5" opacity=".55"/>
-          <line x1="222" y1="379" x2="226" y2="556" stroke="#3a7a68" stroke-width="1.5" opacity=".55"/>
-        </g>
-      </svg>
-    </div>
   </div>
 </section>
 
@@ -618,51 +584,10 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <script>
 gsap.registerPlugin(ScrollTrigger);
 gsap.set(['#hTitle','#hSub','#hCta'],{opacity:0,y:20});
-gsap.set('#yukataSvg',{opacity:0}); // 初期は非表示、load後にアニメで出現
-gsap.set('#yPattern',{opacity:0});
-// 浴衣：ロードで描画→スクロールでばらばらに散る
-(function(){
-  const pathIds=['#yBody','#yEri','#ySlL','#ySlR','#yObi'];
-  const lens={};
-  window.addEventListener('load',()=>{
-    pathIds.forEach(id=>{
-      const el=document.querySelector(id);
-      if(!el)return;
-      const len=el.getTotalLength?el.getTotalLength():800;
-      el.style.strokeDasharray=len;
-      el.style.strokeDashoffset=len;
-      lens[id]=len;
-    });
-    gsap.to('#yukataSvg',{opacity:1,duration:.4,delay:.2});
-    pathIds.forEach((id,i)=>{
-      gsap.to(id,{strokeDashoffset:0,duration:1.8,delay:.35+i*.12,ease:'power2.inOut',
-        onComplete:i===pathIds.length-1?setupScatter:null});
-    });
-    gsap.to('#yPattern',{opacity:1,duration:1,delay:2.2,ease:'power2.out'});
-  });
-  function setupScatter(){
-    // 各パーツが思い切り違う方向へ吹き飛ぶ
-    [
-      {id:'#yBody',    x:0,    y:-140, rotation:10,  opacity:0},
-      {id:'#yEri',     x:200,  y:-90,  rotation:50,  opacity:0},
-      {id:'#ySlL',     x:-220, y:30,   rotation:-60, opacity:0},
-      {id:'#ySlR',     x:220,  y:-40,  rotation:65,  opacity:0},
-      {id:'#yObi',     x:50,   y:160,  rotation:-25, opacity:0},
-      {id:'#yPattern', x:0,    y:-40,  rotation:0,   opacity:0},
-    ].forEach(({id,x,y,rotation,opacity})=>{
-      gsap.to(id,{x,y,rotation,opacity,ease:'power2.in',
-        scrollTrigger:{trigger:'#hero',start:'top top',end:'+=200',scrub:0.3}});
-    });
-    gsap.to('#yukataSvg',{opacity:0,
-      scrollTrigger:{trigger:'#hero',start:'+=140',end:'+=260',scrub:0.6}});
-  }
-})();
 const htl=gsap.timeline({delay:.4});
 htl.to('#hTitle',{opacity:1,y:0,duration:1,ease:'power3.out'})
    .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
    .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
-// pattern handled in scroll draw above
-// yukata unravel handled in IIFE above
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 // 白濁：粒子アニメーション（canvas）+ スクロール入場
