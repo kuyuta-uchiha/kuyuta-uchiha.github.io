@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>こんぴら温泉 — 単純温泉の特徴と泉質 | ゆずかん</title>
+<title>こんぴら温泉の泉質と特徴——785段を上った後に浸かるアルカリ単純温泉 | 温泉のトリセツ</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -52,10 +52,19 @@ details[open] summary::after{content:'−';}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+.yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(58,122,104,.2);border-radius:16px;padding:24px 28px;margin:40px 0 48px;}
+.yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.yuzukan-char-name{font-size:11px;letter-spacing:1px;color:var(--sage);font-weight:600;}
+.yuzukan-bubble{flex:1;}
+.yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
+.yuzukan-bubble ul{padding-left:0;list-style:none;}
+.yuzukan-bubble li{font-size:15px;line-height:2.2;color:#2a3a30;padding-left:16px;position:relative;}
+.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:11px;top:6px;}
+@media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 </style>
-<meta name="description" content="785段の石段を上った後に浸かるアルカリの湯——金刀比羅宮門前の温泉と「こんぴら参り」という江戸の旅文化の関係を解説。">
-<meta property="og:title" content="こんぴら温泉ゆずかん — 785段の参拝後に浸かる門前の湯">
-<meta property="og:description" content="785段の石段を上った後に浸かるアルカリの湯——金刀比羅宮門前の温泉と「こんぴら参り」という江戸の旅文化の関係を解説。">
+<meta name="description" content="こんぴら温泉はアルカリ性単純温泉（pH7.6〜8.5）。785段の石段参拝後に筋肉の疲労回復を助ける温熱効果を解説。江戸から続く「こんぴら参り」の旅文化と讃岐うどんの聖地。">
+<meta property="og:title" content="こんぴら温泉の泉質と特徴——785段を上った後に浸かるアルカリ単純温泉 | 温泉のトリセツ">
+<meta property="og:description" content="こんぴら温泉はアルカリ性単純温泉（pH7.6〜8.5）。785段の石段参拝後に筋肉の疲労回復を助ける温熱効果を解説。江戸から続く「こんぴら参り」の旅文化と讃岐うどんの聖地。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-konpira.html">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/shindan-bg.jpg">
@@ -82,6 +91,21 @@ details[open] summary::after{content:'−';}
     <h1>こんぴら温泉ゆずかん</h1>
     <p class="art-loc">香川県仲多度郡琴平町</p>
     <p class="art-lead">785段の石段を上った後に浸かる温泉——こんぴら温泉は「こんぴら参り」という一大旅行文化と一体になった温泉地。江戸時代の庶民にとって「お伊勢参り」と並ぶ憧れの旅だった「こんぴら参り」。その門前町に湧く湯は、今も石段を上った人々の足を癒しています。</p>
+
+    <div class="yuzukan-summary">
+      <div class="yuzukan-char">
+        <img src="img/yuzu-happy.png" alt="ゆずかんくん" width="60" height="60" style="border-radius:50%;">
+        <div class="yuzukan-char-name">ゆずかんくん</div>
+      </div>
+      <div class="yuzukan-bubble">
+        <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
+        <ul>
+          <li>泉質はアルカリ性単純温泉（pH7.6〜8.5）で、刺激が少なく785段の石段参拝後の疲れた体にやさしいんだよ</li>
+          <li>江戸時代から「お伊勢参りとこんぴら参り」と並び称された、全国の庶民が憧れた旅の目的地なんだよ</li>
+          <li>「こんぴら参り → 讃岐うどん → 温泉」が香川観光の黄金コースだよ</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="s2">785段の石段と温泉の関係</h2>
     <h3 id="s2-1">参拝後に温泉が必要な理由</h3>
@@ -120,6 +144,14 @@ details[open] summary::after{content:'−';}
         <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
         <li>香川県琴平町観光協会 観光資料</li>
         <li>環境省自然環境局「温泉の泉質の分類と効能」</li>
+      </ul>
+    </div>
+    <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(26,40,32,.08);">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#3a7a68;">関連する温泉地</h3>
+      <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
+        <li><a href="onsen-dogo.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">道後温泉（愛媛）</a></li>
+        <li><a href="onsen-iya.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">祖谷温泉（徳島）</a></li>
+        <li><a href="onsen-yufuin.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">由布院温泉（大分）</a></li>
       </ul>
     </div>
   </main>
