@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記事一覧 | ゆずかん</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="温泉地の泉質・成分・歴史を化学と地質から読み解く記事を集めました。草津・箱根・由布院など各地の解説記事をどうぞ。">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/articles/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#ffffff;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
+a{color:var(--sage);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+.page-hdr{background:var(--deep);padding:24px 10vw;display:flex;align-items:center;justify-content:space-between;}
+.page-hdr-logo{font-size:11px;letter-spacing:5px;color:rgba(248,252,250,.5);text-decoration:none;}
+.page-hdr-logo:hover{color:var(--cream);text-decoration:none;}
+.page-hdr-back{font-size:13px;color:var(--sage-l);letter-spacing:1px;}
+
+.page-hero{background:var(--cream);padding:8vh 10vw 6vh;border-bottom:1px solid rgba(58,122,104,.12);}
+.page-hero-in{max-width:900px;margin:0 auto;}
+.page-hero-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage-l);margin-bottom:16px;}
+.page-hero-title{font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:20px;}
+.page-hero-lead{font-size:16px;color:var(--mist);line-height:2;max-width:600px;}
+
+.art-body{max-width:900px;margin:0 auto;padding:6vh 10vw;}
+.art-item{display:flex;flex-direction:column;gap:8px;padding:28px 0;border-bottom:1px solid rgba(26,40,32,.07);color:inherit;transition:opacity .15s;}
+.art-item:last-child{border-bottom:none;}
+.art-item:hover{opacity:.75;text-decoration:none;}
+.art-item-meta{display:flex;align-items:center;gap:12px;}
+.art-item-date{font-size:13px;color:var(--mist);}
+.art-item-tag{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(58,122,104,.1);color:var(--sage);white-space:nowrap;}
+.art-item-title{font-size:21px;font-weight:700;color:var(--ink);line-height:1.5;}
+.art-item-desc{font-size:15px;color:var(--mist);line-height:1.8;}
+
+.page-footer{background:var(--deep);padding:40px 10vw;text-align:center;}
+.page-footer p{font-size:11px;color:rgba(248,252,250,.3);letter-spacing:2px;}
+
+@media(max-width:800px){
+  .page-hdr{padding:20px 6vw;}
+  .page-hero{padding:6vh 6vw 5vh;}
+  .art-body{padding:4vh 6vw;}
+  .art-item-title{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<header class="page-hdr">
+  <a class="page-hdr-logo" href="../index.html">ゆずかん</a>
+  <a class="page-hdr-back" href="../index.html">← トップへ戻る</a>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-in">
+    <p class="page-hero-eyebrow">ARTICLES</p>
+    <h1 class="page-hero-title">記事一覧</h1>
+    <p class="page-hero-lead">温泉地の泉質・成分・歴史を化学と地質から読み解く記事を集めました。</p>
+  </div>
+</section>
+
+<main class="art-body" id="articleList"></main>
+
+<footer class="page-footer">
+  <p>© 2026 ゆずかん — 久由田 うちは</p>
+</footer>
+
+<script>
+const ARTICLES=[
+  {date:'2026-12-20',tag:'箱根温泉',title:'箱根温泉 — 17の温泉地、多彩な泉質が生まれる理由',desc:'17の源泉地が一堂に集まる理由を、地質と歴史から読み解きます。',url:'onsen-hakone.html'},
+  {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',desc:'金泉の赤とほぼ透明な銀泉、2つの湯の違いを化学で解説します。',url:'onsen-arima.html'},
+  {date:'2026-12-20',tag:'別府温泉',title:'別府温泉 — 源泉数日本一、10種類の泉質が並ぶ聖地',desc:'「地獄めぐり」だけじゃない。日本一の源泉数を誇る聖地の全貌。',url:'onsen-beppu.html'},
+  {date:'2026-12-20',tag:'乳頭温泉',title:'乳頭温泉郷 — 7宿7泉質、硫化水素型の白濁が生まれる理由',desc:'7宿それぞれ異なる泉質。硫化水素が白濁をつくる仕組みとは。',url:'onsen-nyuto.html'},
+  {date:'2026-12-20',tag:'蔵王温泉',title:'蔵王温泉 — pH1.4の強酸性、姫の湯が肌をつるつるにする仕組み',desc:'pH1.4は日本有数の強酸性。なぜこれほど強くなるのかを解説。',url:'onsen-zao.html'},
+  {date:'2026-12-10',tag:'草津温泉',title:'草津温泉の泉質を化学で読む — pH 1.6の正体',desc:'pH1.6の強酸の正体を、成分表から丁寧に読み解きます。',url:'onsen-kusatsu.html'},
+  {date:'2026-11-28',tag:'登別温泉',title:'登別温泉に9種類の泉質が並ぶ理由、地質から解説',desc:'同じ温泉地に9種類の泉質。地球の仕組みが生んだ奇跡の聖地。',url:'onsen-noboribetsu.html'},
+  {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉「美肌の湯」の正体はアルカリのけん化反応',desc:'「美肌の湯」は科学的に説明できます。アルカリが肌に起こすこと。',url:'onsen-yufuin.html'},
+  {date:'2026-12-01',tag:'単純温泉',title:'単純温泉とは — 「単純」は弱さの名前じゃない',desc:'日本で最も多い泉質なのに誤解されがちな「単純温泉」の正体。',url:'tanjun-onsen.html'},
+];
+const list=document.getElementById('articleList');
+ARTICLES.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(a=>{
+  const el=document.createElement('a');
+  el.className='art-item';
+  el.href=a.url;
+  el.innerHTML=`
+    <div class="art-item-meta">
+      <span class="art-item-date">${a.date}</span>
+      <span class="art-item-tag">${a.tag}</span>
+    </div>
+    <p class="art-item-title">${a.title}</p>
+    <p class="art-item-desc">${a.desc}</p>
+  `;
+  list.appendChild(el);
+});
+</script>
+</body>
+</html>

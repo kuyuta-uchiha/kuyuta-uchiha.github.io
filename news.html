@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お知らせ一覧 | ゆずかん</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="温泉に関する研究・行政情報・サイト更新などのお知らせをまとめています。">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/news.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#ffffff;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
+a{color:var(--sage);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+.page-hdr{background:var(--deep);padding:24px 10vw;display:flex;align-items:center;justify-content:space-between;}
+.page-hdr-logo{font-size:11px;letter-spacing:5px;color:rgba(248,252,250,.5);text-decoration:none;}
+.page-hdr-logo:hover{color:var(--cream);text-decoration:none;}
+.page-hdr-back{font-size:13px;color:var(--sage-l);letter-spacing:1px;}
+
+.page-hero{background:var(--cream);padding:8vh 10vw 6vh;border-bottom:1px solid rgba(58,122,104,.12);}
+.page-hero-in{max-width:900px;margin:0 auto;}
+.page-hero-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage-l);margin-bottom:16px;}
+.page-hero-title{font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:20px;}
+.page-hero-lead{font-size:16px;color:var(--mist);line-height:2;max-width:600px;}
+
+.news-body{max-width:900px;margin:0 auto;padding:6vh 10vw;}
+.news-item{display:flex;flex-direction:column;gap:8px;padding:28px 0;border-bottom:1px solid rgba(26,40,32,.07);}
+.news-item:last-child{border-bottom:none;}
+.news-item-meta{display:flex;align-items:center;gap:12px;}
+.news-item-date{font-size:13px;color:var(--mist);}
+.news-item-tag{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap;}
+.news-item-title{font-size:20px;font-weight:700;color:var(--ink);line-height:1.6;}
+.news-item-src{font-size:13px;color:var(--mist);}
+a.news-item:hover .news-item-title{color:var(--sage);}
+a.news-item{color:inherit;}
+
+.page-footer{background:var(--deep);padding:40px 10vw;text-align:center;}
+.page-footer p{font-size:11px;color:rgba(248,252,250,.3);letter-spacing:2px;}
+
+@media(max-width:800px){
+  .page-hdr{padding:20px 6vw;}
+  .page-hero{padding:6vh 6vw 5vh;}
+  .news-body{padding:4vh 6vw;}
+  .news-item-title{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<header class="page-hdr">
+  <a class="page-hdr-logo" href="index.html">ゆずかん</a>
+  <a class="page-hdr-back" href="index.html">← トップへ戻る</a>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-in">
+    <p class="page-hero-eyebrow">NEWS</p>
+    <h1 class="page-hero-title">お知らせ</h1>
+    <p class="page-hero-lead">温泉に関する研究・行政情報・サイト更新などのお知らせをまとめています。</p>
+  </div>
+</section>
+
+<main class="news-body" id="newsList"></main>
+
+<footer class="page-footer">
+  <p>© 2026 ゆずかん — 久由田 うちは</p>
+</footer>
+
+<script>
+const NEWS=[
+  {date:'2026-10-20',tag:'温泉研究',title:'炭酸泉の血流促進効果に関する臨床知見 — 血管拡張と入浴時間',src:'日本温泉気候物理医学会によれば'},
+  {date:'2026-09-05',tag:'新着情報',title:'環境省「療養泉の泉質別適応症」最新改正版を公表',src:'環境省自然環境局',url:'https://www.env.go.jp/nature/onsen/'},
+];
+const tagColors={
+  '温泉研究':'background:rgba(58,122,104,.1);color:#3a7a68;',
+  '新着情報':'background:rgba(80,120,170,.1);color:#5a8aaa;',
+  '開業・閉業':'background:rgba(180,80,60,.08);color:#a05040;',
+  '記事更新':'background:rgba(26,40,32,.06);color:#5a7a6a;',
+};
+const list=document.getElementById('newsList');
+NEWS.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(n=>{
+  const el=document.createElement(n.url?'a':'div');
+  el.className='news-item';
+  if(n.url){el.href=n.url;el.target='_blank';el.rel='noopener';}
+  el.innerHTML=`
+    <div class="news-item-meta">
+      <span class="news-item-date">${n.date}</span>
+      <span class="news-item-tag" style="${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span>
+    </div>
+    <p class="news-item-title">${n.title}</p>
+    ${n.src?`<p class="news-item-src">${n.src}</p>`:''}
+  `;
+  list.appendChild(el);
+});
+</script>
+</body>
+</html>
