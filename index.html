@@ -87,7 +87,8 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg.jpg') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
 #shindan>*{position:relative;z-index:1;}
 .sh-in{max-width:800px;margin:0 auto;}
-.sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--cream);margin-bottom:72px;opacity:0;transform:translateY(24px);word-break:keep-all;overflow-wrap:normal;}
+.sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--cream);margin-bottom:72px;opacity:0;transform:translateY(24px);}
+.sp-br{display:none;}
 .sh-lead em{color:var(--sage-l);font-style:normal;}
 .quiz{opacity:0;transform:translateY(24px);}
 .qprog{display:flex;gap:6px;margin-bottom:40px;}
@@ -141,7 +142,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .share-line:hover{background:#05a848;}
 .retry{background:none;border:1px solid rgba(244,249,247,.25);border-radius:40px;padding:16px 36px;font-family:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;color:var(--mist);transition:all .22s;opacity:0;}
 .retry:hover{color:var(--cream);border-color:rgba(244,249,247,.5);}
-@media(max-width:600px){.qopts{grid-template-columns:1fr;}.rplace-block{flex-direction:column;gap:16px;align-items:flex-start;}}
+@media(max-width:600px){.qopts{grid-template-columns:1fr;}.rplace-block{flex-direction:column;gap:16px;align-items:flex-start;}.sp-br{display:block;}}
 #haku{padding:16vh 10vw;background:var(--bg2);}
 .haku-in{max-width:1100px;margin:0 auto;}
 .sec-ey{font-size:8px;letter-spacing:6px;color:var(--sage);margin-bottom:16px;font-weight:400;}
@@ -369,7 +370,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-lead" id="shLead">4問でわかる、<em>あなたの温泉タイプ</em>。</p>
+    <p class="sh-lead" id="shLead">4問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em>。</p>
     <div class="quiz" id="quiz">
       <div class="qprog">
         <div class="qd on" id="d0"></div>
