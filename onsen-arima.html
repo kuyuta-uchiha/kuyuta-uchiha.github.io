@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有馬ゆずかん — 金泉が赤い理由、銀泉が炭酸な理由</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:14px;letter-spacing:1.5px;color:var(--mist);text-decoration:none;}
+.bread{padding:20px 48px;font-size:13px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.art-wrap{max-width:1100px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(26,40,32,.06);}
+.art-main h3{font-size:19px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
+.art-main p{font-size:16px;line-height:2.6;margin-bottom:24px;color:#2a3a30;}
+.art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:16px;}
+.art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
+.art-main td{padding:12px 16px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main td:first-child{color:var(--mist);font-size:14px;white-space:nowrap;}
+.art-main td:last-child{font-weight:500;}
+.sidebar{position:sticky;top:80px;}
+.toc{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.toc-title{font-size:13px;letter-spacing:2px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.toc a{display:block;font-size:15px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(26,40,32,.06);}
+.toc a:hover{color:var(--sage);}
+.booking-box{background:#eaf4f0;border:2px solid rgba(58,122,104,.3);border-radius:12px;padding:24px;}
+.booking-title{font-size:14px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.booking-link{display:block;padding:12px 16px;border:1.5px solid rgba(58,122,104,.4);border-radius:8px;text-decoration:none;color:var(--sage);font-size:15px;text-align:center;margin-bottom:8px;transition:all .2s;font-weight:500;}
+.booking-link:hover{border-color:var(--sage-l);background:rgba(138,170,150,.1);}
+.hint-box{background:rgba(58,122,104,.06);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:16px;line-height:2.2;color:var(--mist);}
+.faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(26,40,32,.08);}
+.faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+summary{padding:18px 20px;cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:16px;line-height:2.4;color:var(--mist);}
+.ref-section{margin-top:60px;font-size:14px;color:var(--mist);line-height:2.4;}
+.ref-section h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--ink);}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}}
+.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:14px;color:#8a7a5a;line-height:1.6;}
+.disclaimer-bar strong{color:#c05030;}
+@media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
+.art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+</style>
+<meta name="description" content="有馬温泉の金泉はなぜ赤い？銀泉はなぜ炭酸？日本三古湯の泉質の違いを化学で解説。">
+<meta property="og:title" content="有馬ゆずかん — 金泉が赤い理由、銀泉が炭酸な理由">
+<meta property="og:description" content="有馬温泉の金泉はなぜ赤い？銀泉はなぜ炭酸？日本三古湯の泉質の違いを化学で解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-arima.html">
+<meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/onsen-arima.html">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RBK9D4LMJ1');
+</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">ゆずかん</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
+</header>
+<div class="disclaimer-bar">⚠️ 本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>有馬温泉</div>
+
+<div class="art-wrap">
+  <main class="art-main">
+    <h1>有馬ゆずかん</h1>
+    <p class="art-loc">📍 兵庫県神戸市北区有馬町</p>
+    <p class="art-lead">金泉と銀泉——同じ有馬から湧くのに、なぜ色も成分も正反対なのか。日本三古湯に数えられる名湯の、化学的な正体を解説します。</p>
+
+    <h2 id="s1">金泉が赤褐色に染まる理由</h2>
+    <h3 id="s1-1">鉄イオンの酸化反応</h3>
+    <p>有馬の金泉（含鉄ナトリウム-塩化物強塩泉）が赤褐色に色づく仕組みは、登別の鉄泉と同じ原理です。地下では二価鉄イオン（Fe²⁺）として無色透明の状態で溶けていますが、地上に出て大気中の酸素と触れた瞬間に三価鉄イオン（Fe³⁺）に酸化されます。この酸化鉄（鉄さび）が、あの独特の赤褐色の正体です。</p>
+    <p>塩分濃度も非常に高く、海水の約3〜4倍とも言われます。浸透圧の差によって体が温まりやすく、湯上がり後も保温効果が長く続くのはこのためです。</p>
+    <div class="hint-box">金泉は浴槽や壁を赤茶色に染めます。白いタオルや水着への色移りに注意してください。浴後はシャワーで流すことをお勧めします。</div>
+
+    <h3 id="s1-2">銀泉は炭酸と放射能泉</h3>
+    <p>銀泉は透明でさっぱりとした印象ですが、実態は2種類の異なる泉質です。一つは炭酸泉（二酸化炭素泉）で、全身に細かい炭酸の泡がつき、血管を拡張して血流を促す効果があるとされています。もう一つはラジウム泉（放射能泉）で、微量の放射線が血行促進に働くとされる温泉です。</p>
+
+    <h2 id="s2">有馬温泉の泉質データ</h2>
+    <table>
+      <tr><th>項目</th><th>値</th><th>備考</th></tr>
+      <tr><td>所在地</td><td>兵庫県神戸市北区有馬町</td><td></td></tr>
+      <tr><td>金泉の泉質</td><td>含鉄ナトリウム-塩化物強塩泉</td><td>赤褐色・高塩分</td></tr>
+      <tr><td>銀泉の泉質</td><td>炭酸泉・放射能泉</td><td>透明・無臭</td></tr>
+      <tr><td>泉温</td><td>60〜98℃</td><td>源泉による</td></tr>
+      <tr><td>主成分（金泉）</td><td>ナトリウムイオン、塩化物イオン、鉄イオン</td><td></td></tr>
+      <tr><td>適応症</td><td>冷え性、腰痛、筋・関節痛、慢性皮膚炎、疲労回復</td><td></td></tr>
+    </table>
+
+    <h2 id="s3">日本三古湯としての歴史</h2>
+    <p>有馬温泉は道後温泉（愛媛）・白浜温泉（和歌山）とともに「日本三古湯」の一つに数えられています。日本書紀にも記述が残り、奈良時代から湯治場として知られていました。豊臣秀吉が愛した温泉としても有名で、太閤秀吉は幾度も有馬を訪れたと伝えられています。</p>
+    <p>神戸・大阪からのアクセスがよく、六甲山の谷間に旅館が立ち並ぶ風情ある温泉街が今も残っています。</p>
+
+    <div class="faq-section">
+      <h2>よくある質問</h2>
+      <details><summary>金泉と銀泉、どちらに入ればいいですか？</summary><div class="faq-body">目的によって異なります。保温・冷え性改善を重視するなら塩分豊富な金泉、さっぱりした入浴感・血行促進なら銀泉の炭酸泉がおすすめです。両方楽しめる施設では金泉→銀泉の順が一般的です。</div></details>
+      <details><summary>金泉は衣類や浴槽を染めますか？</summary><div class="faq-body">はい、金泉の鉄分は白いタオルや水着を赤茶色に染めることがあります。多くの施設では茶色いタオルの貸し出しがあります。また、浴槽や壁も時間とともに着色されます。</div></details>
+      <details><summary>有馬温泉への交通アクセスは？</summary><div class="faq-body">神戸電鉄有馬線「有馬温泉駅」が最寄り。新神戸駅からタクシーで約30分、三宮からバスや神戸電鉄で約40〜50分です。大阪・京都からも1時間程度でアクセスできます。</div></details>
+      <details><summary>日帰り入浴はできますか？</summary><div class="faq-body">公共の日帰り浴場「金の湯」（金泉）・「銀の湯」（銀泉）があり、リーズナブルに入浴できます。多くの旅館でも日帰りプランを提供しています。</div></details>
+    </div>
+
+    <div class="ref-section">
+      <h3>参考文献</h3>
+      <ul>
+        <li>神戸市「有馬温泉の泉質について」</li>
+        <li>環境省自然環境局「温泉利用状況」2023年度</li>
+        <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s1">金泉が赤褐色に染まる理由</a>
+      <a href="#s1-1">　鉄イオンの酸化反応</a>
+      <a href="#s1-2">　銀泉は炭酸と放射能泉</a>
+      <a href="#s2">泉質データ</a>
+      <a href="#s3">日本三古湯としての歴史</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">有馬温泉の宿を探す</div>
+      <a class="booking-link" href="https://www.jalan.net/onsen/OSN_28101/" target="_blank" rel="noopener">じゃらん</a>
+      <a class="booking-link" href="https://travel.rakuten.co.jp/HOTEL/area/arima/" target="_blank" rel="noopener">楽天トラベル</a>
+      <a class="booking-link" href="https://www.ikyu.com/area/arima/" target="_blank" rel="noopener">一休.com</a>
+    </div>
+  </aside>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"金泉と銀泉、どちらに入ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"保温・冷え性改善を重視するなら塩分豊富な金泉、さっぱりした入浴感・血行促進なら銀泉の炭酸泉がおすすめです。両方楽しめる施設では金泉→銀泉の順が一般的です。"}},{"@type":"Question","name":"金泉はなぜ赤いのですか？","acceptedAnswer":{"@type":"Answer","text":"地下では無色透明の二価鉄イオン（Fe²⁺）として溶けていますが、地上に出て酸素と触れると三価鉄イオン（Fe³⁺）に酸化されます。この酸化鉄が赤褐色の正体です。"}}]}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>別府ゆずかん — 源泉数日本一、10種類の泉質が並ぶ温泉の聖地</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:14px;letter-spacing:1.5px;color:var(--mist);text-decoration:none;}
+.bread{padding:20px 48px;font-size:13px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.art-wrap{max-width:1100px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(26,40,32,.06);}
+.art-main h3{font-size:19px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
+.art-main p{font-size:16px;line-height:2.6;margin-bottom:24px;color:#2a3a30;}
+.art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:16px;}
+.art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
+.art-main td{padding:12px 16px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main td:first-child{color:var(--mist);font-size:14px;white-space:nowrap;}
+.art-main td:last-child{font-weight:500;}
+.sidebar{position:sticky;top:80px;}
+.toc{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.toc-title{font-size:13px;letter-spacing:2px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.toc a{display:block;font-size:15px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(26,40,32,.06);}
+.toc a:hover{color:var(--sage);}
+.booking-box{background:#eaf4f0;border:2px solid rgba(58,122,104,.3);border-radius:12px;padding:24px;}
+.booking-title{font-size:14px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.booking-link{display:block;padding:12px 16px;border:1.5px solid rgba(58,122,104,.4);border-radius:8px;text-decoration:none;color:var(--sage);font-size:15px;text-align:center;margin-bottom:8px;transition:all .2s;font-weight:500;}
+.booking-link:hover{border-color:var(--sage-l);background:rgba(138,170,150,.1);}
+.hint-box{background:rgba(58,122,104,.06);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:16px;line-height:2.2;color:var(--mist);}
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:32px 0;}
+.jigoku-card{background:var(--bg2);border:1px solid rgba(26,40,32,.08);border-radius:10px;padding:16px;}
+.jigoku-card h4{font-size:15px;font-weight:600;margin-bottom:8px;}
+.jigoku-card p{font-size:14px;color:var(--mist);margin:0;line-height:2;}
+.faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(26,40,32,.08);}
+.faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+summary{padding:18px 20px;cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:16px;line-height:2.4;color:var(--mist);}
+.ref-section{margin-top:60px;font-size:14px;color:var(--mist);line-height:2.4;}
+.ref-section h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--ink);}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}.card-grid{grid-template-columns:1fr;}}
+.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:14px;color:#8a7a5a;line-height:1.6;}
+.disclaimer-bar strong{color:#c05030;}
+@media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
+.art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+</style>
+<meta name="description" content="別府温泉は源泉数2847本・湧出量日本一。10種類の泉質が集まる温泉の聖地、地獄めぐりの仕組みを科学で解説。">
+<meta property="og:title" content="別府ゆずかん — 源泉数日本一、10種類の泉質が並ぶ温泉の聖地">
+<meta property="og:description" content="別府温泉は源泉数2847本・湧出量日本一。10種類の泉質が集まる温泉の聖地、地獄めぐりの仕組みを科学で解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-beppu.html">
+<meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/onsen-beppu.html">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RBK9D4LMJ1');
+</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">ゆずかん</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
+</header>
+<div class="disclaimer-bar">⚠️ 本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>別府温泉</div>
+
+<div class="art-wrap">
+  <main class="art-main">
+    <h1>別府ゆずかん</h1>
+    <p class="art-loc">📍 大分県別府市</p>
+    <p class="art-lead">源泉数2847本・湧出量日本一。温泉に存在する11種類の泉質のうち10種類を確認できる地は、世界でも別府だけです。その秘密を、地質と化学から紐解きます。</p>
+
+    <h2 id="s1">なぜ別府にこれほど多様な泉質が集まるのか</h2>
+    <p>別府の地下には、鶴見岳・由布岳を含む九重火山群のマグマ活動による熱源があります。さらに、地表への経路が場所によって異なり、通過する岩石の種類・深さ・温度・混入する成分が変わります。硫黄泉は火山性ガスを多く含むルートで、炭酸水素塩泉は石灰岩層を通るルートで、塩化物泉は海水の影響を受けたルートで——それぞれ異なる条件が重なることで、同じ地域に多種類の泉質が並立しています。</p>
+    <div class="hint-box">源泉数が多いほど良い温泉地とは言えません。ただし別府の場合、多様な地質と火山活動の組み合わせが多様な泉質を生み出しており、それが世界的にも稀有な特徴です。</div>
+
+    <h2 id="s2">地獄めぐりの泉質と色</h2>
+    <p>別府を代表する観光スポット「地獄めぐり」は、各地獄がそれぞれ異なる泉質・色・温度を持つことが見どころです。</p>
+    <div class="card-grid">
+      <div class="jigoku-card"><h4>🔴 海地獄</h4><p>コバルトブルーの湖面が美しい。硫酸鉄（緑礬）が溶解し、青色を呈します。泉温98℃。</p></div>
+      <div class="jigoku-card"><h4>⚪ 白池地獄</h4><p>熱水が湧出時は透明だが、冷却されると白濁。シリカ（ケイ酸）の析出によります。</p></div>
+      <div class="jigoku-card"><h4>🩸 血の池地獄</h4><p>赤い色は酸化鉄と酸化マグネシウムを含む粘土。日本最古の地獄と記録されています。</p></div>
+      <div class="jigoku-card"><h4>🌊 龍巻地獄</h4><p>約30〜40分おきに熱水が噴き上がる間欠泉。地下の狭い岩盤が圧力を高めます。</p></div>
+    </div>
+
+    <h2 id="s3">別府温泉の泉質データ</h2>
+    <table>
+      <tr><th>項目</th><th>値</th><th>備考</th></tr>
+      <tr><td>所在地</td><td>大分県別府市</td><td></td></tr>
+      <tr><td>源泉数</td><td>2,847本</td><td>日本一（環境省2020年調査）</td></tr>
+      <tr><td>湧出量</td><td>約140,000ℓ/分</td><td>日本一</td></tr>
+      <tr><td>確認泉質数</td><td>10種類</td><td>全11種中10種（日本最多）</td></tr>
+      <tr><td>主な泉質</td><td>単純温泉・炭酸水素塩泉・硫黄泉・塩化物泉など</td><td></td></tr>
+      <tr><td>泉温</td><td>25〜100℃</td><td>源泉による</td></tr>
+    </table>
+
+    <h2 id="s4">別府八湯の特徴</h2>
+    <p>別府市内は「別府八湯」と呼ばれる8つの温泉地区に分かれており、それぞれ泉質や雰囲気が異なります。別府温泉・浜脇温泉・観海寺温泉・堀田温泉・明礬温泉・亀川温泉・柴石温泉・鉄輪温泉の8地区で、地元の公衆浴場（市営温泉・共同湯）を巡ることが旅の醍醐味の一つです。</p>
+    <p>特に鉄輪温泉（かんなわ温泉）は温泉蒸気を使った「地獄蒸し」料理で知られ、野菜や肉を蒸気調理できる「地獄蒸し工房」も人気です。</p>
+
+    <div class="faq-section">
+      <h2>よくある質問</h2>
+      <details><summary>別府温泉は日帰り入浴できますか？</summary><div class="faq-body">はい、市内に100以上の公衆浴場・共同湯があり、100〜300円程度で気軽に日帰り入浴ができます。「べっぷ地獄めぐり」（有料）とあわせて楽しむのがおすすめです。</div></details>
+      <details><summary>地獄めぐりの地獄には入浴できますか？</summary><div class="faq-body">地獄めぐりの各地獄は観光用で、実際の入浴はできません（泉温が高すぎます）。血の池地獄・龍巻地獄には足湯があります。</div></details>
+      <details><summary>明礬温泉の「湯の花」とは何ですか？</summary><div class="faq-body">温泉成分が結晶化した入浴剤の原料です。明礬温泉では江戸時代から伝わる伝統製法で、藁葺きの小屋（湯の花小屋）の中で自然結晶させています。国指定の伝統的工芸品です。</div></details>
+      <details><summary>別府温泉への交通アクセスは？</summary><div class="faq-body">JR「別府駅」が最寄り。大分空港からバスで約1時間、大分駅から電車で約15分です。フェリーで大阪・愛媛からもアクセスできます。</div></details>
+    </div>
+
+    <div class="ref-section">
+      <h3>参考文献</h3>
+      <ul>
+        <li>環境省自然環境局「温泉利用状況」2020年度</li>
+        <li>別府市「別府温泉の概要」</li>
+        <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s1">なぜ多様な泉質が集まるのか</a>
+      <a href="#s2">地獄めぐりの泉質と色</a>
+      <a href="#s3">泉質データ</a>
+      <a href="#s4">別府八湯の特徴</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">別府温泉の宿を探す</div>
+      <a class="booking-link" href="https://www.jalan.net/onsen/OSN_44202/" target="_blank" rel="noopener">じゃらん</a>
+      <a class="booking-link" href="https://travel.rakuten.co.jp/HOTEL/area/beppu/" target="_blank" rel="noopener">楽天トラベル</a>
+      <a class="booking-link" href="https://www.ikyu.com/area/beppu/" target="_blank" rel="noopener">一休.com</a>
+    </div>
+  </aside>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"別府温泉は日帰り入浴できますか？","acceptedAnswer":{"@type":"Answer","text":"はい、市内に100以上の公衆浴場・共同湯があり、100〜300円程度で気軽に日帰り入浴ができます。"}},{"@type":"Question","name":"地獄めぐりの地獄には入浴できますか？","acceptedAnswer":{"@type":"Answer","text":"地獄めぐりの各地獄は観光用で、実際の入浴はできません（泉温が高すぎます）。血の池地獄・龍巻地獄には足湯があります。"}},{"@type":"Question","name":"別府温泉はなぜ多くの泉質があるのですか？","acceptedAnswer":{"@type":"Answer","text":"鶴見岳・由布岳を含む九重火山群のマグマ活動を熱源とし、地表への経路が場所によって異なります。通過する岩石の種類・深さ・温度・混入成分が変わることで、同じ地域に多種類の泉質が並立しています。"}}]}
+</script>
+</body>
+</html>
