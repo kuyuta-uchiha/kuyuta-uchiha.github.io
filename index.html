@@ -89,14 +89,25 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .qd.on{background:var(--sage-l);}
 .qstep{display:none;}
 .qstep.active{display:block;animation:qin .4s ease;}
-@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes qin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes qbounce{0%{transform:scale(1)}35%{transform:scale(1.05)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes resin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.qb.selected{background:rgba(58,122,104,.28);border-color:var(--sage-l);animation:qbounce .35s ease;}
+.qb:disabled{pointer-events:none;}
+.res-loading{display:none;text-align:center;padding:56px 0;}
+.res-loading.show{display:block;}
+.res-loading-txt{font-size:17px;letter-spacing:5px;color:var(--sage-l);}
+.res-loading-wave span{display:inline-block;animation:ldot .9s ease-in-out infinite;}
+.res-loading-wave span:nth-child(2){animation-delay:.18s;}
+.res-loading-wave span:nth-child(3){animation-delay:.36s;}
+@keyframes ldot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
 .qn{font-size:14px;letter-spacing:2px;color:var(--sage-l);margin-bottom:20px;}
 .qt{font-size:clamp(18px,3vw,26px);color:var(--cream);line-height:1.9;margin-bottom:40px;font-weight:500;}
 .qopts{display:flex;flex-direction:column;gap:12px;}
 .qb{background:none;border:1px solid rgba(244,249,247,.14);border-radius:60px;padding:20px 36px;text-align:left;font-family:inherit;font-size:18px;color:var(--cream);cursor:pointer;transition:all .2s;font-weight:500;}
 .qb:hover{border-color:var(--sage-l);background:rgba(138,170,150,.12);padding-left:44px;}
 .res{display:none;animation:qin .5s ease;}
-.res.show{display:block;}
+.res.show{display:block;animation:resin .7s ease;}
 .rl{font-size:14px;letter-spacing:2px;color:var(--sage-l);margin-bottom:16px;}
 .rn{font-size:clamp(32px,6vw,64px);font-weight:700;color:var(--cream);margin-bottom:24px;line-height:1.2;}
 .rsense{font-size:20px;color:var(--cream);line-height:1.9;margin-bottom:16px;}
@@ -320,65 +331,42 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   </div>
 </section>
 
-<section id="news">
-  <div class="news-in">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;">
-      <div>
-        <span style="font-size:11px;letter-spacing:4px;color:var(--sage-l);font-weight:600;display:block;margin-bottom:4px;">NEWS</span>
-        <span style="font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;">お知らせ</span>
-      </div>
-      <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;">すべて見る →</a>
-    </div>
-    <div id="newsList"></div>
-  </div>
-</section>
-
-<section id="articles">
-  <div class="art-in">
-    <div class="art-head">
-      <div>
-        <span style="font-size:11px;letter-spacing:4px;color:var(--sage-l);font-weight:600;display:block;margin-bottom:4px;">ARTICLES</span>
-        <span style="font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;">記事</span>
-      </div>
-      <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;">記事一覧 →</a>
-    </div>
-    <div class="art-list" id="articleGrid"></div>
-  </div>
-</section>
-
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-lead" id="shLead">今日の疲れに、<em>合う温泉</em>がある。<br>3つ答えるだけ。</p>
+    <p class="sh-lead" id="shLead">3問でわかる、<em>あなたの温泉タイプ</em>。</p>
     <div class="quiz" id="quiz">
       <div class="qprog"><div class="qd on" id="d0"></div><div class="qd" id="d1"></div><div class="qd" id="d2"></div></div>
       <div class="qstep active" id="q0">
         <div class="qn">01 / 03</div>
         <div class="qt">今日のからだ、どんな感じ？</div>
         <div class="qopts">
-          <button class="qb" onclick="ans(0,0)">からだがだるくて、なんとなく重い</button>
-          <button class="qb" onclick="ans(0,1)">はだがごわついて、かわいている感じ</button>
-          <button class="qb" onclick="ans(0,2)">冷えている。しんから温まりたい</button>
-          <button class="qb" onclick="ans(0,3)">気持ちが張り詰めてる、ぼーっとしたい</button>
+          <button class="qb" onclick="ans(0,0,this)">からだがだるくて、なんとなく重い</button>
+          <button class="qb" onclick="ans(0,1,this)">はだがごわついて、かわいている感じ</button>
+          <button class="qb" onclick="ans(0,2,this)">冷えている。しんから温まりたい</button>
+          <button class="qb" onclick="ans(0,3,this)">気持ちが張り詰めてる、ぼーっとしたい</button>
         </div>
       </div>
       <div class="qstep" id="q1">
         <div class="qn">02 / 03</div>
         <div class="qt">すきなお湯の感触は？</div>
         <div class="qopts">
-          <button class="qb" onclick="ans(1,0)">とろっとして、ぬるっとした感じ</button>
-          <button class="qb" onclick="ans(1,1)">シュワシュワと泡がからだにつく感じ</button>
-          <button class="qb" onclick="ans(1,2)">じわっとしんから温まる、熱が逃げない感じ</button>
-          <button class="qb" onclick="ans(1,3)">刺激が少なく、ただ包まれる感じ</button>
+          <button class="qb" onclick="ans(1,0,this)">とろっとして、ぬるっとした感じ</button>
+          <button class="qb" onclick="ans(1,1,this)">シュワシュワと泡がからだにつく感じ</button>
+          <button class="qb" onclick="ans(1,2,this)">じわっとしんから温まる、熱が逃げない感じ</button>
+          <button class="qb" onclick="ans(1,3,this)">刺激が少なく、ただ包まれる感じ</button>
         </div>
       </div>
       <div class="qstep" id="q2">
         <div class="qn">03 / 03</div>
         <div class="qt">においの好みは？</div>
         <div class="qopts">
-          <button class="qb" onclick="ans(2,0)">硫黄のあの独特なにおい、すき</button>
-          <button class="qb" onclick="ans(2,1)">においなし、ほんのりした程度がいい</button>
-          <button class="qb" onclick="ans(2,2)">からだに合えばなんでもいい</button>
+          <button class="qb" onclick="ans(2,0,this)">硫黄のあの独特なにおい、すき</button>
+          <button class="qb" onclick="ans(2,1,this)">においなし、ほんのりした程度がいい</button>
+          <button class="qb" onclick="ans(2,2,this)">からだに合えばなんでもいい</button>
         </div>
+      </div>
+      <div class="res-loading" id="resLoading">
+        <div class="res-loading-txt">診断中<span class="res-loading-wave"><span>．</span><span>．</span><span>．</span></span></div>
       </div>
       <div class="res" id="res">
         <div class="rl">あなたに合う泉質</div>
@@ -405,6 +393,32 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <button class="retry" onclick="restart()">もう一度</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="news-in">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;">
+      <div>
+        <span style="font-size:11px;letter-spacing:4px;color:var(--sage-l);font-weight:600;display:block;margin-bottom:4px;">NEWS</span>
+        <span style="font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;">お知らせ</span>
+      </div>
+      <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;">すべて見る →</a>
+    </div>
+    <div id="newsList"></div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="art-in">
+    <div class="art-head">
+      <div>
+        <span style="font-size:11px;letter-spacing:4px;color:var(--sage-l);font-weight:600;display:block;margin-bottom:4px;">ARTICLES</span>
+        <span style="font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;">記事</span>
+      </div>
+      <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;">記事一覧 →</a>
+    </div>
+    <div class="art-list" id="articleGrid"></div>
   </div>
 </section>
 
@@ -589,7 +603,7 @@ htl.to('#hEn',{opacity:1,y:0,duration:.8,ease:'power3.out'})
 // pattern handled in scroll draw above
 // yukata unravel handled in IIFE above
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
-ScrollTrigger.create({trigger:'#shindan',start:'top 65%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
+ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 ['#hs0','#hs1','#hs2','#hs3'].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:'top 82%',once:true,onEnter:()=>gsap.to(id,{opacity:1,x:0,duration:.9,ease:'power3.out',delay:i*.1})}));
 // 白濁：粒子アニメーション（canvas）+ スクロール入場
 (function(){
@@ -809,8 +823,8 @@ function getShareUrl(){const base=location.href.split('?')[0];return currentResu
 function shareX(){const n=document.getElementById('rN').textContent;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿 ゆずかんで診断してみて`)}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
 function shareLINE(){const n=document.getElementById('rN').textContent;window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(getShareUrl())}&text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿`)}`,'_blank');}
 function displayResult(i){const r=RES[i];currentResultIdx=i;document.getElementById('rN').textContent=r.n;document.getElementById('rS').textContent=r.s;document.getElementById('rW').textContent=r.w;document.getElementById('rP').innerHTML=r.p.map(p=>`<span class="rplace">${p}</span>`).join('');const bj=document.getElementById('bJalan');if(bj)bj.href=jalanUrls[r.n]||'https://www.jalan.net/onsen/';const br=document.getElementById('bRakuten');if(br)br.href=rakutenUrls[r.n]||'https://travel.rakuten.co.jp/';const bh=document.getElementById('bHito');if(bh)bh.href=hitoUrls[r.n]||'https://www.hto.co.jp/';document.getElementById('res').classList.add('show');const url=new URL(location.href);url.searchParams.set('type',typeKeys[i]);history.replaceState({},'',url);}
-function ans(q,v){A[q]=v;document.getElementById('q'+q).classList.remove('active');document.getElementById('d'+q).classList.add('on');if(q<2){document.getElementById('q'+(q+1)).classList.add('active');document.getElementById('d'+(q+1)).classList.add('on');}else{let i=3;if(A[1]===0)i=0;else if(A[1]===1)i=1;else if(A[0]===2||A[1]===2)i=2;else if(A[2]===0)i=4;displayResult(i);}}
-function restart(){currentResultIdx=-1;A.length=0;document.getElementById('res').classList.remove('show');const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));document.getElementById('bookingMore').classList.remove('open');}
+function ans(q,v,btn){A[q]=v;document.getElementById('d'+q).classList.add('on');const step=document.getElementById('q'+q);step.querySelectorAll('.qb').forEach(b=>b.disabled=true);if(btn){btn.classList.add('selected');}if(q<2){setTimeout(()=>{step.classList.remove('active');const next=document.getElementById('q'+(q+1));document.getElementById('d'+(q+1)).classList.add('on');next.classList.add('active');},380);}else{setTimeout(()=>{step.classList.remove('active');document.getElementById('resLoading').classList.add('show');},380);let i=3;if(A[1]===0)i=0;else if(A[1]===1)i=1;else if(A[0]===2||A[1]===2)i=2;else if(A[2]===0)i=4;setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');displayResult(i);},380+860);}}
+function restart(){currentResultIdx=-1;A.length=0;document.getElementById('res').classList.remove('show');document.getElementById('resLoading').classList.remove('show');const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));document.querySelectorAll('.qb').forEach(b=>{b.disabled=false;b.classList.remove('selected');});document.getElementById('bookingMore').classList.remove('open');}
 (()=>{const p=new URLSearchParams(location.search);const t=p.get('type');const idx=typeKeys.indexOf(t);if(idx>=0){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(idx),400);},600);}})();
 // ハンバーガーメニュー
 const navToggle=document.getElementById('navToggle');
