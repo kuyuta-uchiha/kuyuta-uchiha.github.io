@@ -345,9 +345,10 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="qd" id="d1"></div>
         <div class="qd" id="d2"></div>
         <div class="qd" id="d3"></div>
+        <div class="qd" id="d4"></div>
       </div>
       <div class="qstep active" id="q0">
-        <div class="qn">01 / 04</div>
+        <div class="qn">01 / 05</div>
         <div class="qt">次の温泉旅、どのスタイルで行く？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(0,'solo',this)"><span class="qcard-txt">一人でゆったり、<br>誰とも話さない</span></button>
@@ -357,7 +358,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         </div>
       </div>
       <div class="qstep" id="q1">
-        <div class="qn">02 / 04</div>
+        <div class="qn">02 / 05</div>
         <div class="qt">お湯の見た目、どれが好み？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(1,'clear',this)"><span class="qcard-txt">透明、<br>澄んでいる</span></button>
@@ -367,7 +368,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         </div>
       </div>
       <div class="qstep" id="q2">
-        <div class="qn">03 / 04</div>
+        <div class="qn">03 / 05</div>
         <div class="qt">においの好みは？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(2,'sulfur',this)"><span class="qcard-txt">硫黄のにおい、<br>むしろすき</span></button>
@@ -377,13 +378,23 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         </div>
       </div>
       <div class="qstep" id="q3">
-        <div class="qn">04 / 04</div>
+        <div class="qn">04 / 05</div>
+        <div class="qt">お湯の肌触り、好みはどれ？</div>
+        <div class="qopts">
+          <button class="qcard" onclick="ans(3,'silky',this)"><span class="qcard-txt">ぬるつる、<br>とろっとした感触</span></button>
+          <button class="qcard" onclick="ans(3,'tingly',this)"><span class="qcard-txt">ピリっとした<br>刺激感</span></button>
+          <button class="qcard" onclick="ans(3,'warm',this)"><span class="qcard-txt">じんわり温かさが<br>続く感じ</span></button>
+          <button class="qcard" onclick="ans(3,'fresh',this)"><span class="qcard-txt">さっぱりした<br>後感</span></button>
+        </div>
+      </div>
+      <div class="qstep" id="q4">
+        <div class="qn">05 / 05</div>
         <div class="qt">温泉上がり、まず何したい？</div>
         <div class="qopts">
-          <button class="qcard" onclick="ans(3,'drink',this)"><span class="qcard-txt">ビール（地酒）<br>一択</span></button>
-          <button class="qcard" onclick="ans(3,'sleep',this)"><span class="qcard-txt">すぐ横になる<br>半強制睡眠</span></button>
-          <button class="qcard" onclick="ans(3,'photo',this)"><span class="qcard-txt">縁側でぼんやり、<br>ただ過ごす</span></button>
-          <button class="qcard" onclick="ans(3,'skin',this)"><span class="qcard-txt">肌をさわさわ<br>確かめる</span></button>
+          <button class="qcard" onclick="ans(4,'drink',this)"><span class="qcard-txt">ビール（地酒）<br>一択</span></button>
+          <button class="qcard" onclick="ans(4,'sleep',this)"><span class="qcard-txt">すぐ横になる<br>半強制睡眠</span></button>
+          <button class="qcard" onclick="ans(4,'photo',this)"><span class="qcard-txt">縁側でぼんやり、<br>ただ過ごす</span></button>
+          <button class="qcard" onclick="ans(4,'skin',this)"><span class="qcard-txt">肌をさわさわ<br>確かめる</span></button>
         </div>
       </div>
       <div class="res-loading" id="resLoading">
@@ -916,24 +927,21 @@ const TYPES={
   chloride:{name:'芯から温まり隊',             sense:'塩化物泉',         copy:'湯冷めしない。その夜ずっと、からだがあったかい。',         places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
   simple:  {name:'何でも受け入れる温泉マスター', sense:'単純温泉',         copy:'やさしいお湯が、じんわりからだに沁みてくる。',             places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-simple.jpg'},
   acid:    {name:'刺激を求めるツウ派',          sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:    {name:'鉄分補給・ミネラル通',        sense:'含鉄泉',           copy:'茶褐色の湯に、旅の重みを感じる。',                       places:[{n:'有馬温泉',u:'onsen-arima.html'}],img:'img/result-chloride.jpg'},
-  co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     places:[{n:'長湯温泉',u:'onsen-nagayu.html'}],img:'img/result-simple.jpg'},
+  iron:    {name:'鉄分補給・ミネラル通',        sense:'含鉄泉',           copy:'茶褐色の湯に、旅の重みを感じる。',                       places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'増富温泉',u:'onsen-masutomi.html'},{n:'妙見温泉',u:'onsen-myoken.html'}],img:'img/result-chloride.jpg'},
+  co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'増富温泉',u:'onsen-masutomi.html'},{n:'人吉温泉',u:'onsen-hitoyoshi.html'}],img:'img/result-simple.jpg'},
+  sulfate: {name:'筋肉ほぐれ旅人',             sense:'硫酸塩泉',         copy:'石膏のような白さの奥に、じわりとほぐれる感触がある。',     places:[{n:'野沢温泉',u:'onsen-nozawa.html'},{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
 };
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
 function calcType(){
-  // 各タイプがちょうど2スロット分の1位(+2点)を持つ均等設計
-  // q0: acid(solo), simple(family), sulfur(secret), bicarb(luxury)
-  // q1: co2(clear), alkali(milky), iron(brown), acid(green)
-  // q2: sulfur(sulfur), alkali(mild), co2(none), chloride(earthy)
-  // q3: chloride(drink), simple(sleep), bicarb(photo), iron(skin)
-  const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0,iron:0,co2:0};
-  const q0={solo:['acid','sulfur'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
-  const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['acid','sulfur']};
-  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['chloride','iron']};
-  const q3={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['bicarb','co2'],skin:['iron','bicarb']};
-  [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
+  const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0,iron:0,co2:0,sulfate:0};
+  const q0={solo:['acid','co2'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
+  const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['sulfate','acid']};
+  const q2={sulfur:['sulfur','sulfate'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['chloride','iron']};
+  const q3={silky:['alkali','bicarb'],tingly:['acid','sulfur'],warm:['chloride','sulfate'],fresh:['co2','simple']};
+  const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['bicarb','co2'],skin:['iron','bicarb']};
+  [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
 }
 function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
@@ -979,7 +987,7 @@ function ans(q,v,btn){
   const step=document.getElementById('q'+q);
   step.querySelectorAll('.qcard').forEach(b=>b.disabled=true);
   if(btn){btn.classList.add('selected');addRipple(btn,event);}
-  if(q<3){
+  if(q<4){
     setTimeout(()=>{
       step.classList.remove('active');
       const next=document.getElementById('q'+(q+1));
