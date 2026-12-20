@@ -138,6 +138,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .share-x:hover{background:#1a2a4e;border-color:rgba(244,249,247,.5);}
 .share-line{background:#06c755;border:1.5px solid #06c755;color:#fff;}
 .share-line:hover{background:#05a848;}
+.res-disclaimer{font-size:11px;color:rgba(244,249,247,.35);text-align:center;margin:0 0 20px;line-height:1.6;opacity:0;}
 .retry{background:none;border:1px solid rgba(244,249,247,.25);border-radius:40px;padding:16px 36px;font-family:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;color:var(--mist);transition:all .22s;opacity:0;}
 .retry:hover{color:var(--cream);border-color:rgba(244,249,247,.5);}
 @media(max-width:600px){.qopts{grid-template-columns:1fr;}.rplace-block{flex-direction:column;gap:16px;align-items:flex-start;}.sp-br{display:block;}}
@@ -426,6 +427,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
           <button class="share-btn share-x" onclick="shareX()">𝕏 でシェア</button>
           <button class="share-btn share-line" onclick="shareLine()">LINE で送る</button>
         </div>
+        <p class="res-disclaimer">※この診断は泉質の特徴に基づく参考情報です。医療的効果を保証するものではありません。</p>
         <button class="retry" onclick="restart()">もう一度やってみる</button>
       </div>
     </div>
@@ -924,12 +926,12 @@ const TYPES={
   sulfur:  {name:'白濁の孤高派',              sense:'硫黄泉',           copy:'においも、刺激も、全部ひっくるめて好きになる湯。',         places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
   alkali:  {name:'とろける系センシティブ派',    sense:'アルカリ性単純温泉', copy:'お湯に包まれると、全部どうでもよくなる。',               places:[{n:'由布院温泉',u:'onsen-yufuin.html'},{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'}],img:'img/result-alkali.jpg'},
   bicarb:  {name:'さっぱり美意識派',           sense:'炭酸水素塩泉',     copy:'湯上がりのあの感触が、また来させる。',                   places:[{n:'黒川温泉',u:'onsen-kurokawa.html'},{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'}],img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯から温まり隊',             sense:'塩化物泉',         copy:'湯冷めしない。その夜ずっと、からだがあったかい。',         places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:  {name:'何でも受け入れる温泉マスター', sense:'単純温泉',         copy:'やさしいお湯が、じんわりからだに沁みてくる。',             places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-simple.jpg'},
+  chloride:{name:'芯から温まり隊',             sense:'塩化物泉',         copy:'湯上がりの温もりが、次の朝まで続く感覚。',               places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
+  simple:  {name:'湯のうまさがわかる、旅の達人', sense:'単純温泉',         copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-simple.jpg'},
   acid:    {name:'刺激を求めるツウ派',          sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:    {name:'鉄分補給・ミネラル通',        sense:'含鉄泉',           copy:'茶褐色の湯に、旅の重みを感じる。',                       places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'増富温泉',u:'onsen-masutomi.html'},{n:'妙見温泉',u:'onsen-myoken.html'}],img:'img/result-chloride.jpg'},
+  iron:    {name:'秘境の赤湯マニア',            sense:'含鉄泉',           copy:'秘境の赤湯が、あなたを待っている。',                     places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'増富温泉',u:'onsen-masutomi.html'},{n:'妙見温泉',u:'onsen-myoken.html'}],img:'img/result-chloride.jpg'},
   co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'増富温泉',u:'onsen-masutomi.html'},{n:'鳴子温泉',u:'onsen-naruko.html'}],img:'img/result-simple.jpg'},
-  sulfate: {name:'筋肉ほぐれ旅人',             sense:'硫酸塩泉',         copy:'石膏のような白さの奥に、じわりとほぐれる感触がある。',     places:[{n:'野沢温泉',u:'onsen-nozawa.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
+  sulfate: {name:'旅疲れリセット派',            sense:'硫酸塩泉',         copy:'石膏の白さの奥に、じっくりほどかれる感覚がある。',         places:[{n:'野沢温泉',u:'onsen-nozawa.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
 };
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
@@ -938,15 +940,15 @@ function calcType(){
   const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0,iron:0,co2:0,sulfate:0};
   const q0={solo:['acid','co2'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
   const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['sulfate','acid']};
-  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['chloride','iron']};
+  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['iron','chloride']};
   const q3={silky:['alkali','bicarb'],tingly:['acid','sulfur'],warm:['sulfate','chloride'],fresh:['co2','simple']};
   const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['sulfate','bicarb'],skin:['iron','bicarb']};
   [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
 }
 function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
-function shareX(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('温泉タイプ診断「'+r.name+'」でした。（'+r.sense+'） ゆずかん温泉診断')}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
-function shareLine(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://line.me/R/msg/text/?${encodeURIComponent('温泉タイプ診断「'+r.name+'」でした。あなたは？\n'+getShareUrl())}`,'_blank');}
+function shareX(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('私は「'+r.name+'」でした。（'+r.sense+'） あなたの温泉タイプは？ #ゆずかん温泉診断')}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
+function shareLine(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://line.me/R/msg/text/?${encodeURIComponent('私は「'+r.name+'」でした。あなたの温泉タイプは？\n'+getShareUrl())}`,'_blank');}
 function addRipple(btn,e){const rect=btn.getBoundingClientRect();const rip=document.createElement('span');rip.className='ripple';const size=Math.max(rect.width,rect.height)*1.5;rip.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';btn.appendChild(rip);setTimeout(()=>rip.remove(),700);}
 function displayResult(key){
   const k=typeof key==='number'?typeKeys[key]:key;
@@ -977,6 +979,7 @@ function displayResult(key){
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
     .to('.rbook-row',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
+    .to('.res-disclaimer',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
     .to('#yuzuHappy',{opacity:1,y:0,duration:.5,ease:'back.out(1.4)'},'-=.3')
     .to('.retry',{opacity:1,duration:.4,ease:'power2.out'},'-=.1');
   const url=new URL(location.href);url.searchParams.set('type',k);history.replaceState({},'',url);
