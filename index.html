@@ -425,6 +425,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="steam-txt">診断中…</div>
       </div>
       <div class="res" id="res">
+        <img src="img/yuzu-happy.png" alt="" style="width:120px;display:block;margin:0 auto 16px;opacity:0;" id="yuzuHappy">
         <div class="rimg-wrap" id="rImgWrap"><img id="rImg" src="" alt=""></div>
         <div class="rl">あなたの温泉タイプ</div>
         <div class="rtype-name" id="rTypeName"></div>
@@ -594,6 +595,9 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   </div>
 </section>
 
+<div style="text-align:center;padding:40px 0 0;background:var(--deep);">
+  <img src="img/yuzu-zzz.png" alt="" style="width:80px;opacity:.7;">
+</div>
 <footer>
   <div class="ft-in">
     <div class="ft-logo">
@@ -1019,6 +1023,7 @@ function displayResult(key){
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
     .to('.rjal-btn',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
+    .to('#yuzuHappy',{opacity:1,y:0,duration:.5,ease:'back.out(1.4)'},'-=.3')
     .to('.retry',{opacity:1,duration:.4,ease:'power2.out'},'-=.1');
   const url=new URL(location.href);url.searchParams.set('type',k);history.replaceState({},'',url);
 }
