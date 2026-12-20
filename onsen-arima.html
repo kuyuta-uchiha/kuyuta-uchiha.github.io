@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>有馬ゆずかん — 金泉が赤い理由、銀泉が炭酸な理由</title>
+<title>有馬温泉の泉質と特徴——金泉が赤い理由・銀泉が炭酸な理由 | 温泉のトリセツ</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -52,10 +52,19 @@ details[open] summary::after{content:'−';}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+.yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(58,122,104,.2);border-radius:16px;padding:24px 28px;margin:40px 0 48px;}
+.yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.yuzukan-char-name{font-size:11px;letter-spacing:1px;color:var(--sage);font-weight:600;}
+.yuzukan-bubble{flex:1;}
+.yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
+.yuzukan-bubble ul{padding-left:0;list-style:none;}
+.yuzukan-bubble li{font-size:15px;line-height:2.2;color:#2a3a30;padding-left:16px;position:relative;}
+.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:11px;top:6px;}
+@media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 </style>
-<meta name="description" content="有馬温泉の金泉はなぜ赤い？銀泉はなぜ炭酸？日本三古湯の泉質の違いを化学で解説。">
-<meta property="og:title" content="有馬ゆずかん — 金泉が赤い理由、銀泉が炭酸な理由">
-<meta property="og:description" content="有馬温泉の金泉はなぜ赤い？銀泉はなぜ炭酸？日本三古湯の泉質の違いを化学で解説。">
+<meta name="description" content="有馬温泉の金泉はなぜ赤い？銀泉はなぜ炭酸？含鉄Na-Cl強塩泉と炭酸泉の化学を解説。豊臣秀吉が9回訪れた日本三古湯のpH・成分・歴史を詳しく紹介。">
+<meta property="og:title" content="有馬温泉の泉質と特徴——金泉が赤い理由・銀泉が炭酸な理由 | 温泉のトリセツ">
+<meta property="og:description" content="有馬温泉の金泉はなぜ赤い？銀泉はなぜ炭酸？含鉄Na-Cl強塩泉と炭酸泉の化学を解説。豊臣秀吉が9回訪れた日本三古湯のpH・成分・歴史を詳しく紹介。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-arima.html">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
@@ -88,6 +97,21 @@ details[open] summary::after{content:'−';}
     <h1>有馬ゆずかん</h1>
     <p class="art-loc">兵庫県神戸市北区有馬町</p>
     <p class="art-lead">金泉と銀泉——同じ有馬から湧くのに、なぜ色も成分も正反対なのか。日本三古湯に数えられる名湯の、化学的な正体を解説します。</p>
+
+    <div class="yuzukan-summary">
+      <div class="yuzukan-char">
+        <img src="img/yuzu-happy.png" alt="ゆずかんくん" width="60" height="60" style="border-radius:50%;">
+        <div class="yuzukan-char-name">ゆずかんくん</div>
+      </div>
+      <div class="yuzukan-bubble">
+        <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
+        <ul>
+          <li>金泉の赤褐色の正体は、地下の二価鉄（Fe²⁺）が地上で酸素と反応して酸化鉄に変わるからだよ</li>
+          <li>豊臣秀吉が生涯で9回も湯治に訪れた日本三古湯（道後・白浜・有馬）のひとつだよ</li>
+          <li>近くに火山がないのに湧くのは、600万年前の太平洋の海水がフィリピン海プレートで運ばれてきたからだよ</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="s1">金泉が赤褐色に染まる理由</h2>
     <h3 id="s1-1">鉄イオンの酸化反応</h3>
@@ -132,6 +156,15 @@ details[open] summary::after{content:'−';}
         <li>神戸市「有馬温泉の泉質について」</li>
         <li>環境省自然環境局「温泉利用状況」2023年度</li>
         <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(26,40,32,.08);">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#3a7a68;">関連する温泉地</h3>
+      <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
+        <li><a href="onsen-dogo.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">道後温泉</a></li>
+        <li><a href="onsen-shirahama.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">白浜温泉</a></li>
+        <li><a href="onsen-kinosaki.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">城崎温泉</a></li>
       </ul>
     </div>
   </main>
