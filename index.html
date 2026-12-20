@@ -38,19 +38,19 @@ nav a.nav-onsen{color:var(--sage);font-weight:500;}
 nav a.nav-onsen:hover{color:var(--ink);}
 #articles{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(26,40,32,.06);}
 .art-in{max-width:1100px;margin:0 auto;}
-.art-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
-.art-label{font-size:14px;letter-spacing:3px;color:var(--sage-l);font-weight:600;}
-.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.art-card{display:block;border:1px solid rgba(26,40,32,.1);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s;}
-.art-card:hover{box-shadow:0 8px 32px rgba(26,40,32,.1);transform:translateY(-3px);}
-.art-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
-.art-card-body{padding:16px 20px 20px;}
-.art-card-tag{font-size:13px;letter-spacing:1.5px;color:var(--sage);margin-bottom:8px;font-weight:600;}
-.art-card-title{font-size:20px;font-weight:600;line-height:1.6;margin-bottom:8px;}
-.art-card-date{font-size:13px;color:var(--mist);}
+.art-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.art-list{}
+.art-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(26,40,32,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
+.art-row:hover{opacity:.7;}
+.art-row-date{font-size:14px;color:var(--mist);flex-shrink:0;}
+.art-row-tag{font-size:12px;padding:3px 10px;border-radius:20px;background:rgba(58,122,104,.1);color:var(--sage);white-space:nowrap;flex-shrink:0;}
+.art-row-title{font-size:20px;line-height:1.7;font-weight:500;}
 @media(max-width:800px){
-  .art-grid{grid-template-columns:1fr;}
   #articles{padding-left:6vw;padding-right:6vw;}
+  .art-row{flex-wrap:wrap;align-items:flex-start;gap:6px 10px;}
+  .art-row-title{font-size:17px;width:100%;order:3;line-height:1.6;}
+  .art-row-date{font-size:13px;}
+  .art-row-tag{font-size:12px;}
 }
 #hero{min-height:100vh;display:grid;grid-template-columns:42% 58%;position:relative;overflow:hidden;background:#edf4f1;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
@@ -217,8 +217,9 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   .hero-l{padding:40px 24px 60px;}
   #yukataWrap{width:min(240px,70vw);}
   .haku-g,.type-ch{grid-template-columns:1fr;gap:48px;}
-  .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0 3vw;}
+  .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
   #map-teaser{padding:4vh 0;}
+  .jmap-panel{padding:0 4vw;}
   .type-ch:nth-child(even){direction:ltr;}
   #hdr{padding:0 16px;flex-wrap:wrap;} .logo-name{white-space:nowrap;}
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
@@ -339,8 +340,9 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <span style="font-size:11px;letter-spacing:4px;color:var(--sage-l);font-weight:600;display:block;margin-bottom:4px;">ARTICLES</span>
         <span style="font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;">記事</span>
       </div>
+      <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;">記事一覧 →</a>
     </div>
-    <div class="art-grid" id="articleGrid"></div>
+    <div class="art-list" id="articleGrid"></div>
   </div>
 </section>
 
@@ -787,9 +789,9 @@ const ARTICLES=[
 ];
 const tagColors={'温泉研究':'rgba(58,122,104,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#5a8aaa;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(26,40,32,.06);color:var(--mist);'};
 const nl=document.getElementById('newsList');
-if(nl)NEWS.slice(0,5).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
+if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
 const ag=document.getElementById('articleGrid');
-if(ag)ARTICLES.forEach(a=>{ag.innerHTML+=`<a href="${a.url}" class="art-card"><img src="${a.img}" alt="${a.tag}の画像" loading="lazy"><div class="art-card-body"><div class="art-card-tag">${a.tag}</div><div class="art-card-title">${a.title}</div><div class="art-card-date">${a.date}</div></div></a>`;});
+if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 const typeKeys=['bijin','tansan','shio','simple','sulfur'];
 let currentResultIdx=-1;
 const A=[];
