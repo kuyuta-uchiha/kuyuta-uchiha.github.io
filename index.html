@@ -85,54 +85,46 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .sh-lead em{color:var(--sage-l);font-style:normal;}
 .quiz{opacity:0;transform:translateY(24px);}
 .qprog{display:flex;gap:6px;margin-bottom:40px;}
-.qd{height:2px;flex:1;background:rgba(244,249,247,.1);transition:background .5s;}
+.qd{height:3px;flex:1;background:rgba(244,249,247,.1);border-radius:3px;transition:background .5s;}
 .qd.on{background:var(--sage-l);}
 .qstep{display:none;}
 .qstep.active{display:block;animation:qin .4s ease;}
 @keyframes qin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@keyframes qbounce{0%{transform:scale(1)}35%{transform:scale(1.05)}70%{transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes resin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.qb.selected{background:rgba(58,122,104,.28);border-color:var(--sage-l);animation:qbounce .35s ease;}
-.qb:disabled{pointer-events:none;}
-.res-loading{display:none;text-align:center;padding:56px 0;}
-.res-loading.show{display:block;}
-.res-loading-txt{font-size:17px;letter-spacing:5px;color:var(--sage-l);}
-.res-loading-wave span{display:inline-block;animation:ldot .9s ease-in-out infinite;}
-.res-loading-wave span:nth-child(2){animation-delay:.18s;}
-.res-loading-wave span:nth-child(3){animation-delay:.36s;}
-@keyframes ldot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@keyframes cardpop{0%{transform:scale(1)}40%{transform:scale(1.06)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes rippleani{to{transform:scale(4);opacity:0}}
 .qn{font-size:14px;letter-spacing:2px;color:var(--sage-l);margin-bottom:20px;}
-.qt{font-size:clamp(18px,3vw,26px);color:var(--cream);line-height:1.9;margin-bottom:40px;font-weight:500;}
-.qopts{display:flex;flex-direction:column;gap:12px;}
-.qb{background:none;border:1px solid rgba(244,249,247,.14);border-radius:60px;padding:20px 36px;text-align:left;font-family:inherit;font-size:18px;color:var(--cream);cursor:pointer;transition:all .2s;font-weight:500;}
-.qb:hover{border-color:var(--sage-l);background:rgba(138,170,150,.12);padding-left:44px;}
-.res{display:none;animation:qin .5s ease;}
+.qt{font-size:clamp(20px,3.5vw,30px);color:var(--cream);line-height:1.8;margin-bottom:36px;font-weight:500;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.qcard{background:rgba(244,249,247,.04);border:1.5px solid rgba(244,249,247,.1);border-radius:20px;padding:28px 20px 24px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;}
+.qcard:hover{transform:translateY(-4px);border-color:var(--sage-l);background:rgba(138,170,150,.1);}
+.qcard.selected{border-color:var(--sage);background:rgba(58,122,104,.22);animation:cardpop .35s ease;}
+.qcard:disabled{pointer-events:none;}
+.qcard .ripple{position:absolute;border-radius:50%;background:rgba(138,170,150,.35);transform:scale(0);animation:rippleani .6s ease-out forwards;pointer-events:none;}
+.qcard-emoji{font-size:36px;line-height:1;margin-bottom:14px;display:block;}
+.qcard-txt{font-size:15px;color:var(--cream);line-height:1.6;font-weight:500;}
+.res-loading{display:none;text-align:center;padding:72px 0 48px;}
+.res-loading.show{display:block;}
+.steam-wrap{width:120px;height:120px;margin:0 auto 28px;}
+.steam-wrap svg{width:100%;height:100%;}
+.steam-txt{font-size:15px;letter-spacing:4px;color:var(--sage-l);}
+.res{display:none;}
 .res.show{display:block;animation:resin .7s ease;}
-.rl{font-size:14px;letter-spacing:2px;color:var(--sage-l);margin-bottom:16px;}
-.rn{font-size:clamp(32px,6vw,64px);font-weight:700;color:var(--cream);margin-bottom:24px;line-height:1.2;}
-.rsense{font-size:20px;color:var(--cream);line-height:1.9;margin-bottom:16px;}
-.rwhy{font-size:17px;color:var(--mist);line-height:2.4;margin-bottom:32px;}
-.rplaces{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
-.rplace{font-size:14px;padding:8px 20px;border:1px solid rgba(244,249,247,.18);border-radius:40px;color:var(--sage-l);}
-.res-share{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
-.share-x{background:#0f1a2e;border:1px solid rgba(244,249,247,.2);border-radius:30px;padding:11px 22px;font-family:inherit;font-size:14px;color:var(--cream);cursor:pointer;transition:all .2s;font-weight:400;}
+.rl{font-size:12px;letter-spacing:3px;color:var(--sage-l);margin-bottom:16px;text-transform:uppercase;}
+.rtype-name{font-size:clamp(42px,8vw,88px);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:16px;letter-spacing:-.5px;}
+.rsense-badge{display:inline-block;font-size:13px;padding:6px 18px;border:1px solid rgba(138,170,150,.4);border-radius:40px;color:var(--sage-l);margin-bottom:28px;}
+.rcopy{font-size:clamp(18px,2.5vw,24px);color:var(--cream);line-height:1.8;margin-bottom:40px;opacity:.85;}
+.rplace-block{background:rgba(244,249,247,.05);border:1px solid rgba(244,249,247,.1);border-radius:16px;padding:24px 28px;margin-bottom:36px;display:flex;align-items:center;justify-content:space-between;}
+.rplace-label{font-size:11px;letter-spacing:3px;color:var(--sage-l);margin-bottom:8px;}
+.rplace-name{font-size:22px;font-weight:700;color:var(--cream);}
+.rplace-link{font-size:13px;padding:10px 22px;background:var(--sage);border-radius:30px;text-decoration:none;color:var(--cream);transition:background .2s;white-space:nowrap;}
+.rplace-link:hover{background:#2d6555;}
+.res-share{display:flex;gap:12px;margin-bottom:36px;flex-wrap:wrap;}
+.share-x{background:#0f1a2e;border:1px solid rgba(244,249,247,.2);border-radius:30px;padding:12px 24px;font-family:inherit;font-size:14px;color:var(--cream);cursor:pointer;transition:all .2s;}
 .share-x:hover{background:#1a2a4e;}
-.share-line{background:#06c755;border:none;border-radius:30px;padding:11px 22px;font-family:inherit;font-size:14px;color:#fff;cursor:pointer;transition:opacity .2s;font-weight:400;}
-.share-line:hover{opacity:.85;}
-.booking-label{font-size:13px;letter-spacing:2px;color:var(--sage-l);margin-bottom:12px;}
-.booking-primary-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
-.booking-primary-btn{display:flex;align-items:center;justify-content:center;padding:16px 20px;background:var(--sage);border-radius:12px;text-decoration:none;color:var(--cream);font-size:16px;font-weight:500;transition:all .2s;}
-.booking-primary-btn:hover{background:#2d6555;}
-.booking-more-toggle{background:none;border:1px solid rgba(244,249,247,.14);border-radius:30px;padding:9px 20px;font-family:inherit;font-size:14px;color:var(--mist);cursor:pointer;transition:all .2s;letter-spacing:1px;}
-.booking-more-toggle:hover{border-color:var(--sage-l);color:var(--sage-l);}
-.booking-more-panel{display:none;flex-wrap:wrap;gap:8px;margin-top:12px;margin-bottom:16px;}
-.booking-more-panel.open{display:flex;}
-.booking-btn{font-size:14px;padding:9px 20px;border-radius:30px;text-decoration:none;border:1px solid rgba(244,249,247,.18);color:var(--cream);transition:all .18s;white-space:nowrap;}
-.booking-btn:hover{border-color:var(--sage-l);background:rgba(138,170,150,.12);}
-.booking-btn--hito{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
-.booking-btn--hito:hover{border-color:rgba(220,180,100,.7);background:rgba(180,140,80,.12);}
-.retry{background:none;border:1px solid rgba(244,249,247,.3);border-radius:40px;padding:14px 32px;font-family:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;color:var(--cream);transition:all .22s;margin-top:8px;}
-.retry:hover{background:var(--sage);border-color:var(--sage);}
+.retry{background:none;border:1px solid rgba(244,249,247,.25);border-radius:40px;padding:14px 32px;font-family:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;color:var(--mist);transition:all .22s;}
+.retry:hover{color:var(--cream);border-color:rgba(244,249,247,.5);}
+@media(max-width:600px){.qopts{grid-template-columns:1fr;}.rplace-block{flex-direction:column;gap:16px;align-items:flex-start;}}
 #haku{padding:16vh 10vw;background:var(--bg2);}
 .haku-in{max-width:1100px;margin:0 auto;}
 .sec-ey{font-size:8px;letter-spacing:6px;color:var(--sage);margin-bottom:16px;font-weight:400;}
@@ -356,64 +348,81 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-lead" id="shLead">3問でわかる、<em>あなたの温泉タイプ</em>。</p>
+    <p class="sh-lead" id="shLead">4問でわかる、<em>あなたの温泉タイプ</em>。</p>
     <div class="quiz" id="quiz">
-      <div class="qprog"><div class="qd on" id="d0"></div><div class="qd" id="d1"></div><div class="qd" id="d2"></div></div>
+      <div class="qprog">
+        <div class="qd on" id="d0"></div>
+        <div class="qd" id="d1"></div>
+        <div class="qd" id="d2"></div>
+        <div class="qd" id="d3"></div>
+      </div>
       <div class="qstep active" id="q0">
-        <div class="qn">01 / 03</div>
-        <div class="qt">今日のからだ、どんな感じ？</div>
+        <div class="qn">01 / 04</div>
+        <div class="qt">次の温泉旅、どのスタイルで行く？</div>
         <div class="qopts">
-          <button class="qb" onclick="ans(0,0,this)">からだがだるくて、なんとなく重い</button>
-          <button class="qb" onclick="ans(0,1,this)">はだがごわついて、かわいている感じ</button>
-          <button class="qb" onclick="ans(0,2,this)">冷えている。しんから温まりたい</button>
-          <button class="qb" onclick="ans(0,3,this)">気持ちが張り詰めてる、ぼーっとしたい</button>
+          <button class="qcard" onclick="ans(0,'solo',this)"><span class="qcard-emoji">🧘</span><span class="qcard-txt">一人でゆったり、<br>誰とも話さない</span></button>
+          <button class="qcard" onclick="ans(0,'family',this)"><span class="qcard-emoji">👨‍👩‍👧</span><span class="qcard-txt">家族や仲間と、<br>賑やかに</span></button>
+          <button class="qcard" onclick="ans(0,'secret',this)"><span class="qcard-emoji">🌿</span><span class="qcard-txt">秘境・秘湯を<br>攻める</span></button>
+          <button class="qcard" onclick="ans(0,'luxury',this)"><span class="qcard-emoji">🏨</span><span class="qcard-txt">旅館でとことん<br>豪遊する</span></button>
         </div>
       </div>
       <div class="qstep" id="q1">
-        <div class="qn">02 / 03</div>
-        <div class="qt">すきなお湯の感触は？</div>
+        <div class="qn">02 / 04</div>
+        <div class="qt">お湯の見た目、どれが好み？</div>
         <div class="qopts">
-          <button class="qb" onclick="ans(1,0,this)">とろっとして、ぬるっとした感じ</button>
-          <button class="qb" onclick="ans(1,1,this)">シュワシュワと泡がからだにつく感じ</button>
-          <button class="qb" onclick="ans(1,2,this)">じわっとしんから温まる、熱が逃げない感じ</button>
-          <button class="qb" onclick="ans(1,3,this)">刺激が少なく、ただ包まれる感じ</button>
+          <button class="qcard" onclick="ans(1,'clear',this)"><span class="qcard-emoji">💧</span><span class="qcard-txt">透明、<br>澄んでいる</span></button>
+          <button class="qcard" onclick="ans(1,'milky',this)"><span class="qcard-emoji">🥛</span><span class="qcard-txt">白濁、<br>乳白色</span></button>
+          <button class="qcard" onclick="ans(1,'brown',this)"><span class="qcard-emoji">🍵</span><span class="qcard-txt">茶褐色か<br>黒い湯</span></button>
+          <button class="qcard" onclick="ans(1,'green',this)"><span class="qcard-emoji">💚</span><span class="qcard-txt">緑がかった、<br>不思議な色</span></button>
         </div>
       </div>
       <div class="qstep" id="q2">
-        <div class="qn">03 / 03</div>
+        <div class="qn">03 / 04</div>
         <div class="qt">においの好みは？</div>
         <div class="qopts">
-          <button class="qb" onclick="ans(2,0,this)">硫黄のあの独特なにおい、すき</button>
-          <button class="qb" onclick="ans(2,1,this)">においなし、ほんのりした程度がいい</button>
-          <button class="qb" onclick="ans(2,2,this)">からだに合えばなんでもいい</button>
+          <button class="qcard" onclick="ans(2,'sulfur',this)"><span class="qcard-emoji">♨️</span><span class="qcard-txt">硫黄のにおい、<br>むしろすき</span></button>
+          <button class="qcard" onclick="ans(2,'mild',this)"><span class="qcard-emoji">🌸</span><span class="qcard-txt">ほんのりした<br>香りくらい</span></button>
+          <button class="qcard" onclick="ans(2,'none',this)"><span class="qcard-emoji">✨</span><span class="qcard-txt">においなし<br>すっきり</span></button>
+          <button class="qcard" onclick="ans(2,'earthy',this)"><span class="qcard-emoji">🌍</span><span class="qcard-txt">土っぽい<br>大地の香り</span></button>
+        </div>
+      </div>
+      <div class="qstep" id="q3">
+        <div class="qn">04 / 04</div>
+        <div class="qt">温泉上がり、まず何したい？</div>
+        <div class="qopts">
+          <button class="qcard" onclick="ans(3,'drink',this)"><span class="qcard-emoji">🍺</span><span class="qcard-txt">ビール（地酒）<br>一択</span></button>
+          <button class="qcard" onclick="ans(3,'sleep',this)"><span class="qcard-emoji">💤</span><span class="qcard-txt">すぐ横になる<br>半強制睡眠</span></button>
+          <button class="qcard" onclick="ans(3,'photo',this)"><span class="qcard-emoji">📸</span><span class="qcard-txt">景色や湯けむりを<br>写真に収める</span></button>
+          <button class="qcard" onclick="ans(3,'skin',this)"><span class="qcard-emoji">🧖</span><span class="qcard-txt">肌をさわさわ<br>確かめる</span></button>
         </div>
       </div>
       <div class="res-loading" id="resLoading">
-        <div class="res-loading-txt">診断中<span class="res-loading-wave"><span>．</span><span>．</span><span>．</span></span></div>
+        <div class="steam-wrap">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="80" r="30" fill="rgba(58,122,104,.18)" stroke="rgba(138,170,150,.3)" stroke-width="1.5"/>
+            <path id="steam1" d="M50 70 Q46 60 50 50 Q54 40 50 30" stroke="rgba(138,170,150,.7)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path id="steam2" d="M60 72 Q56 60 60 48 Q64 36 60 24" stroke="rgba(138,170,150,.55)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path id="steam3" d="M70 70 Q74 60 70 50 Q66 40 70 30" stroke="rgba(138,170,150,.7)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="steam-txt">診断中…</div>
       </div>
       <div class="res" id="res">
-        <div class="rl">あなたに合う泉質</div>
-        <div class="rn" id="rN"></div>
-        <div class="rsense" id="rS"></div>
-        <div class="rwhy" id="rW"></div>
-        <div class="rplaces" id="rP"></div>
+        <div class="rl">あなたの温泉タイプ</div>
+        <div class="rtype-name" id="rTypeName"></div>
+        <div class="rsense-badge" id="rSense"></div>
+        <div class="rcopy" id="rCopy"></div>
+        <div class="rplace-block">
+          <div>
+            <div class="rplace-label">いちばん合う一湯</div>
+            <div class="rplace-name" id="rPlaceName"></div>
+          </div>
+          <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
+        </div>
         <div class="res-share">
-          <button class="share-x" onclick="shareX()">X でシェア</button>
-          <button class="share-line" onclick="shareLINE()">LINE で送る</button>
+          <button class="share-x" onclick="shareX()">𝕏 でシェア</button>
         </div>
-        <div class="booking-label">この泉質の温泉を探す</div>
-        <div class="booking-primary-row">
-          <a class="booking-primary-btn" id="bJalan" href="https://www.jalan.net/onsen/" target="_blank" rel="noopener">じゃらん →</a>
-          <a class="booking-primary-btn" id="bRakuten" href="https://travel.rakuten.co.jp/" target="_blank" rel="noopener">楽天トラベル →</a>
-        </div>
-        <button class="booking-more-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▼')?'他のサイトを閉じる ▲':'他のサイトでも探す ▼'">他のサイトでも探す ▼</button>
-        <div class="booking-more-panel" id="bookingMore">
-          <a class="booking-btn" id="bIkkyu" href="https://www.ikyu.com/" target="_blank" rel="noopener">一休.com</a>
-          <a class="booking-btn" id="bRurubu" href="https://rurubu.travel/" target="_blank" rel="noopener">るるぶトラベル</a>
-          <a class="booking-btn booking-btn--hito" id="bHito" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
-          <a class="booking-btn" href="https://onsen.nifty.com/" target="_blank" rel="noopener">ニフティ温泉</a>
-        </div>
-        <button class="retry" onclick="restart()">もう一度</button>
+        <button class="retry" onclick="restart()">もう一度やってみる</button>
       </div>
     </div>
   </div>
@@ -942,26 +951,74 @@ const nl=document.getElementById('newsList');
 if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
 const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
-const typeKeys=['bijin','tansan','shio','simple','sulfur'];
+const TYPES={
+  sulfur:  {name:'白濁の孤高派',           sense:'硫黄泉',              copy:'においも、刺激も、全部ひっくるめて好きになる湯。',       place:'草津温泉', placeUrl:'onsen-kusatsu.html'},
+  alkali:  {name:'とろける系センシティブ派', sense:'アルカリ性単純温泉',  copy:'お湯に包まれると、全部どうでもよくなる。',               place:'由布院温泉',placeUrl:'onsen-yufuin.html'},
+  bicarb:  {name:'さっぱり美意識派',        sense:'炭酸水素塩泉',        copy:'湯上がりのあの感触が、また来させる。',                   place:'黒川温泉', placeUrl:'onsen-kurokawa.html'},
+  chloride:{name:'芯から温まり隊',          sense:'塩化物泉',            copy:'湯冷めしない。その夜ずっと、からだがあったかい。',         place:'登別温泉', placeUrl:'onsen-noboribetsu.html'},
+  simple:  {name:'何でも受け入れる温泉マスター',sense:'単純温泉',         copy:'やさしいお湯が、じんわりからだに沁みてくる。',             place:'道後温泉', placeUrl:'onsen-dogo.html'},
+  acid:    {name:'刺激を求めるツウ派',       sense:'酸性泉',              copy:'あのピリっとした感触が、たまらなく癖になる。',             place:'玉川温泉', placeUrl:'onsen-tamagawa.html'},
+};
+const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
-const jalanUrls={'炭酸水素塩泉':'https://www.jalan.net/onsen/list/?onsenTheme=11','炭酸泉':'https://www.jalan.net/onsen/list/?onsenTheme=15','塩化物泉':'https://www.jalan.net/onsen/list/?onsenTheme=13','単純温泉':'https://www.jalan.net/onsen/','硫黄泉':'https://www.jalan.net/onsen/list/?onsenTheme=14'};
-const rakutenUrls={'炭酸水素塩泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-bijin/','炭酸泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-tansan/','塩化物泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-shiokabutsu/','単純温泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-tanjun/','硫黄泉':'https://travel.rakuten.co.jp/HOTEL/theme/onsen-nigori/'};
-const hitoUrls={'硫黄泉':'https://www.hto.co.jp/','炭酸水素塩泉':'https://www.hto.co.jp/','炭酸泉':'https://www.hto.co.jp/','塩化物泉':'https://www.hto.co.jp/','単純温泉':'https://www.hto.co.jp/'};
-const RES=[
-  {n:'炭酸水素塩泉',s:'上がった後、鏡を見たくなる湯。',w:'重曹成分がはだの古い角質をするりと溶かし流す。これが「美人の湯」と呼ばれる理由。',p:['奥飛騨温泉郷（岐阜）','十津川温泉（奈良）','川湯温泉（北海道）']},
-  {n:'炭酸泉',s:'からだにシュワシュワと泡がつく、あの感じ。',w:'炭酸ガスが皮膚から吸収されて血管を広げ、血行を促進する。',p:['長湯温泉（大分）','七里田温泉（大分）','増富温泉（山梨）']},
-  {n:'塩化物泉',s:'湯冷めしない、しんから温まる湯。',w:'塩分が皮膚に膜を張り、熱を閉じ込める。冷え性・婦人病に古くから使われてきた。',p:['草津温泉（群馬）','飛騨高山（岐阜）','松之山温泉（新潟）']},
-  {n:'単純温泉',s:'刺激がなく、ただ包まれる感じ。心が静かになる湯。',w:'成分がおだやかで誰でも入れる。温熱効果だけで、からだがじんわりほぐれていく。',p:['由布院温泉（大分）','伊香保温泉（群馬）','湯河原温泉（神奈川）']},
-  {n:'硫黄泉',s:'あの白濁と、あのにおい。入った証拠がからだに残る湯。',w:'コロイド硫黄がはだに付着し、入浴後も殺菌・保護効果が続く。',p:['蔵王温泉（山形）','登別温泉（北海道）','乳頭温泉（秋田）']},
-];
+function calcType(){
+  const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0};
+  const q0={solo:['sulfur','alkali'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','simple']};
+  const q1={clear:['bicarb','chloride'],milky:['sulfur','alkali'],brown:['chloride','simple'],green:['acid','sulfur']};
+  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['bicarb','chloride'],earthy:['chloride','simple']};
+  const q3={drink:['chloride','simple'],sleep:['alkali','simple'],photo:['sulfur','bicarb'],skin:['bicarb','alkali']};
+  [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
+  return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
+}
 function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
-function shareX(){const n=document.getElementById('rN').textContent;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿 ゆずかんで診断してみて`)}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
-function shareLINE(){const n=document.getElementById('rN').textContent;window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(getShareUrl())}&text=${encodeURIComponent(`わたしの泉質は「${n}」でした🌿`)}`,'_blank');}
-function displayResult(i){const r=RES[i];currentResultIdx=i;document.getElementById('rN').textContent=r.n;document.getElementById('rS').textContent=r.s;document.getElementById('rW').textContent=r.w;document.getElementById('rP').innerHTML=r.p.map(p=>`<span class="rplace">${p}</span>`).join('');const bj=document.getElementById('bJalan');if(bj)bj.href=jalanUrls[r.n]||'https://www.jalan.net/onsen/';const br=document.getElementById('bRakuten');if(br)br.href=rakutenUrls[r.n]||'https://travel.rakuten.co.jp/';const bh=document.getElementById('bHito');if(bh)bh.href=hitoUrls[r.n]||'https://www.hto.co.jp/';document.getElementById('res').classList.add('show');const url=new URL(location.href);url.searchParams.set('type',typeKeys[i]);history.replaceState({},'',url);}
-function ans(q,v,btn){A[q]=v;document.getElementById('d'+q).classList.add('on');const step=document.getElementById('q'+q);step.querySelectorAll('.qb').forEach(b=>b.disabled=true);if(btn){btn.classList.add('selected');}if(q<2){setTimeout(()=>{step.classList.remove('active');const next=document.getElementById('q'+(q+1));document.getElementById('d'+(q+1)).classList.add('on');next.classList.add('active');},380);}else{setTimeout(()=>{step.classList.remove('active');document.getElementById('resLoading').classList.add('show');},380);let i=3;if(A[1]===0)i=0;else if(A[1]===1)i=1;else if(A[0]===2||A[1]===2)i=2;else if(A[2]===0)i=4;setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');displayResult(i);},380+860);}}
-function restart(){currentResultIdx=-1;A.length=0;document.getElementById('res').classList.remove('show');document.getElementById('resLoading').classList.remove('show');const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));document.querySelectorAll('.qb').forEach(b=>{b.disabled=false;b.classList.remove('selected');});document.getElementById('bookingMore').classList.remove('open');}
-(()=>{const p=new URLSearchParams(location.search);const t=p.get('type');const idx=typeKeys.indexOf(t);if(idx>=0){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(idx),400);},600);}})();
+function shareX(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('わたしは「'+r.name+'」でした！（'+r.sense+'）🌿 ゆずかんの温泉タイプ診断')}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
+function addRipple(btn,e){const rect=btn.getBoundingClientRect();const rip=document.createElement('span');rip.className='ripple';const size=Math.max(rect.width,rect.height)*1.5;rip.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';btn.appendChild(rip);setTimeout(()=>rip.remove(),700);}
+function displayResult(key){
+  const k=typeof key==='number'?typeKeys[key]:key;
+  const r=TYPES[k];if(!r)return;
+  currentResultIdx=typeKeys.indexOf(k);
+  document.getElementById('rTypeName').textContent=r.name;
+  document.getElementById('rSense').textContent=r.sense;
+  document.getElementById('rCopy').textContent=r.copy;
+  document.getElementById('rPlaceName').textContent=r.place;
+  const pl=document.getElementById('rPlaceLink');if(pl)pl.href=r.placeUrl;
+  document.getElementById('res').classList.add('show');
+  const url=new URL(location.href);url.searchParams.set('type',k);history.replaceState({},'',url);
+}
+function ans(q,v,btn){
+  A[q]=v;
+  document.getElementById('d'+q).classList.add('on');
+  const step=document.getElementById('q'+q);
+  step.querySelectorAll('.qcard').forEach(b=>b.disabled=true);
+  if(btn){btn.classList.add('selected');addRipple(btn,event);}
+  if(q<3){
+    setTimeout(()=>{
+      step.classList.remove('active');
+      const next=document.getElementById('q'+(q+1));
+      document.getElementById('d'+(q+1)).classList.add('on');
+      next.classList.add('active');
+    },420);
+  } else {
+    setTimeout(()=>{
+      step.classList.remove('active');
+      const ldr=document.getElementById('resLoading');
+      ldr.classList.add('show');
+      gsap.fromTo(['#steam1','#steam2','#steam3'],{y:0,opacity:0},{y:-12,opacity:1,duration:.8,ease:'power1.inOut',stagger:.15,repeat:1,yoyo:true});
+    },420);
+    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');displayResult(calcType());},420+1800);
+  }
+}
+function restart(){
+  currentResultIdx=-1;A.length=0;
+  document.getElementById('res').classList.remove('show');
+  document.getElementById('resLoading').classList.remove('show');
+  const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);
+  document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));
+  document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));
+  document.querySelectorAll('.qcard').forEach(b=>{b.disabled=false;b.classList.remove('selected');});
+}
+(()=>{const p=new URLSearchParams(location.search);const t=p.get('type');if(typeKeys.includes(t)){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(t),400);},600);}})();
 // ハンバーガーメニュー
 const navToggle=document.getElementById('navToggle');
 const hdrNav=document.getElementById('hdrNav');
