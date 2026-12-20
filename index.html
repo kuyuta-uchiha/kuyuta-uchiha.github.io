@@ -610,7 +610,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <script>
 gsap.registerPlugin(ScrollTrigger);
-gsap.set(['#hEn','#hTitle','#hSub','#hCta','#hScroll'],{opacity:0,y:20});
+gsap.set(['#hTitle','#hSub','#hCta'],{opacity:0,y:20});
 gsap.set('#yukataSvg',{opacity:0}); // 初期は非表示、load後にアニメで出現
 gsap.set('#yPattern',{opacity:0});
 // 浴衣：ロードで描画→スクロールでばらばらに散る
@@ -651,16 +651,13 @@ gsap.set('#yPattern',{opacity:0});
   }
 })();
 const htl=gsap.timeline({delay:.4});
-htl.to('#hEn',{opacity:1,y:0,duration:.8,ease:'power3.out'})
-   .to('#hTitle',{opacity:1,y:0,duration:1,ease:'power3.out'},'<.3')
+htl.to('#hTitle',{opacity:1,y:0,duration:1,ease:'power3.out'})
    .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
-   .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
-   .to('#hScroll',{opacity:1,duration:.6},'<.4');
+   .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
 // pattern handled in scroll draw above
 // yukata unravel handled in IIFE above
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
-['#hs0','#hs1','#hs2','#hs3'].forEach((id,i)=>ScrollTrigger.create({trigger:id,start:'top 82%',once:true,onEnter:()=>gsap.to(id,{opacity:1,x:0,duration:.9,ease:'power3.out',delay:i*.1})}));
 // 白濁：粒子アニメーション（canvas）+ スクロール入場
 (function(){
   var W=160,H=160,CX=80,CY=80,CR=58;
