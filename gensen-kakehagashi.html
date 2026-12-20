@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>源泉掛け流しとは — 循環との違い、加温・加水・湯の花まで | ゆずかん</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="「源泉掛け流し」って何がいいの？循環ろ過と何が違うの？加温・加水・湯の花・白濁まで、温泉の基本キーワードを化学的にやさしく解説します。">
+<meta property="og:title" content="源泉掛け流しとは — 循環との違い、加温・加水・湯の花まで | ゆずかん">
+<meta property="og:description" content="掛け流し・循環・加温・加水・湯の花・白濁。温泉の基本キーワードをやさしく解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kuyuta-uchiha.github.io/gensen-kakehagashi.html">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/gensen-kakehagashi.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"源泉掛け流しとは何ですか？","acceptedAnswer":{"@type":"Answer","text":"源泉から湧き出た温泉水を加水・循環せずに浴槽へ直接供給し、あふれた分をそのまま排水する方式です。常に新鮮な湯が入れ替わり続けるため、成分が薄まりにくい特徴があります。"}},
+    {"@type":"Question","name":"循環ろ過とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"一度使った温泉水をポンプで回収し、フィルターや消毒を通して再び浴槽へ戻す方式です。衛生管理がしやすく、湯量が少ない場所でも安定して運営できる利点があります。"}},
+    {"@type":"Question","name":"加温・加水とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"加温とは源泉温度が低い場合に熱を加えて適温にすること、加水とは源泉温度が高すぎる場合に水を足して温度を下げることです。環境省の表示基準では、これらを行っている場合は必ず浴槽の見えやすい場所に掲示する義務があります。"}},
+    {"@type":"Question","name":"湯の花とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"温泉成分（主に硫黄や炭酸カルシウムなど）が析出してできた結晶・フレーク状の物質です。湯の花が浮いている温泉は成分が豊富な証拠であり、品質の高さを示すことが多いです。"}},
+    {"@type":"Question","name":"入浴剤と本物の温泉は何が違いますか？","acceptedAnswer":{"@type":"Answer","text":"温泉法上の定義では、温泉とは「地中から湧き出た水で、温度または成分が一定の基準を満たすもの」です。入浴剤はこの定義を満たしません。ただし入浴剤の効果そのものを否定するものではなく、あくまで「温泉法上の温泉」かどうかという区分の話です。"}}
+  ]
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#ffffff;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;overflow-x:hidden;}
+a{color:var(--sage);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.hdr{background:var(--cream);padding:20px 10vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(58,122,104,.1);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
+.hdr-logo{font-size:11px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
+.hdr-logo:hover{color:var(--ink);text-decoration:none;}
+.hdr-back{font-size:13px;color:var(--mist);}
+.hero{background:var(--cream);padding:12vh 10vw 10vh;border-bottom:1px solid rgba(58,122,104,.1);}
+.hero-in{max-width:900px;margin:0 auto;}
+.hero-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:20px;opacity:0;transform:translateY(12px);}
+.hero-title{font-size:clamp(36px,6vw,72px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:28px;opacity:0;transform:translateY(16px);}
+.hero-title span{color:var(--sage);}
+.hero-lead{font-size:clamp(16px,2vw,20px);color:var(--mist);line-height:2.1;max-width:640px;opacity:0;transform:translateY(12px);}
+.kw-nav{background:var(--bg);padding:5vh 10vw;border-bottom:1px solid rgba(26,40,32,.06);}
+.kw-nav-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;}
+.kw-chip{padding:8px 20px;border:1.5px solid rgba(58,122,104,.25);border-radius:30px;font-size:14px;color:var(--mist);text-decoration:none;transition:all .2s;}
+.kw-chip:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.04);text-decoration:none;}
+.sec{padding:10vh 10vw;border-bottom:1px solid rgba(26,40,32,.06);}
+.sec:nth-child(even){background:var(--cream);}
+.sec-in{max-width:900px;margin:0 auto;}
+.sec-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;display:block;}
+.sec-title{font-size:clamp(28px,4.5vw,52px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:32px;}
+.sec-lead{font-size:17px;color:var(--mist);line-height:2.2;margin-bottom:40px;max-width:680px;}
+.sec-p{font-size:16px;line-height:2.4;color:var(--ink);margin-bottom:24px;}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0;}
+.compare-card{padding:36px 32px;border-radius:16px;opacity:0;transform:translateY(24px);}
+.compare-card--a{background:rgba(58,122,104,.06);border:2px solid rgba(58,122,104,.2);}
+.compare-card--b{background:rgba(26,40,32,.03);border:2px solid rgba(26,40,32,.1);}
+.compare-label{font-size:9px;letter-spacing:4px;color:var(--sage);margin-bottom:12px;display:block;}
+.compare-title{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px;}
+.compare-icon{font-size:40px;margin-bottom:16px;display:block;}
+.compare-body{font-size:15px;color:var(--mist);line-height:2.2;}
+.analogy{background:linear-gradient(135deg,rgba(58,122,104,.06),rgba(58,122,104,.02));border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:28px 32px;margin:32px 0;opacity:0;transform:translateX(-16px);}
+.analogy-label{font-size:9px;letter-spacing:4px;color:var(--sage);margin-bottom:10px;display:block;}
+.analogy-text{font-size:18px;font-weight:700;color:var(--ink);line-height:1.8;}
+.flow{margin:40px 0;position:relative;padding-left:48px;}
+.flow-line{position:absolute;left:16px;top:24px;bottom:24px;width:2px;background:linear-gradient(to bottom,rgba(58,122,104,.1),rgba(58,122,104,.4),rgba(58,122,104,.1));}
+.flow-step{padding:20px 0;opacity:0;transform:translateY(16px);position:relative;}
+.flow-dot{position:absolute;left:-38px;top:28px;width:14px;height:14px;border-radius:50%;border:2px solid var(--sage);background:var(--cream);}
+.flow-dot.on{background:var(--sage);}
+.flow-title{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.flow-desc{font-size:15px;color:var(--mist);line-height:2.1;}
+.kw-table{width:100%;border-collapse:collapse;margin:32px 0;font-size:15px;}
+.kw-table th{background:var(--deep);color:var(--cream);padding:14px 20px;text-align:left;font-weight:500;}
+.kw-table td{padding:14px 20px;border-bottom:1px solid rgba(26,40,32,.06);}
+.kw-table tr:nth-child(even) td{background:rgba(58,122,104,.03);}
+.kw-table td:first-child{font-weight:700;color:var(--sage);white-space:nowrap;}
+.note-box{background:#fdf9f0;border:1.5px solid rgba(200,160,80,.3);border-radius:12px;padding:24px 28px;margin:32px 0;font-size:15px;line-height:2.1;color:#6a5a30;}
+.note-box strong{color:#a07030;}
+.faq-list{margin-top:40px;}
+.faq-item{border-bottom:1px solid rgba(26,40,32,.08);padding:28px 0;opacity:0;transform:translateY(12px);}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;}
+.faq-q::before{content:'Q';color:var(--sage);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:3px;}
+.faq-a{font-size:16px;color:var(--mist);line-height:2;display:flex;gap:14px;align-items:flex-start;}
+.faq-a::before{content:'A';color:var(--sage-l);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:3px;}
+.related{background:var(--cream);padding:8vh 10vw;border-top:1px solid rgba(58,122,104,.1);}
+.related-in{max-width:900px;margin:0 auto;}
+.related-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;display:block;}
+.related-links{display:flex;flex-direction:column;gap:12px;}
+.related-link{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid rgba(58,122,104,.15);border-radius:10px;color:var(--ink);font-size:16px;transition:border-color .2s,background .2s;}
+.related-link:hover{border-color:var(--sage);background:rgba(58,122,104,.04);text-decoration:none;}
+.related-link-arrow{color:var(--sage-l);margin-left:auto;flex-shrink:0;}
+.ftr{background:var(--deep);padding:40px 10vw;text-align:center;}
+.ftr p{font-size:11px;color:rgba(248,252,250,.3);letter-spacing:2px;}
+@media(max-width:800px){
+  .hdr{padding:16px 6vw;}
+  .hero{padding:10vh 6vw 8vh;}
+  .kw-nav{padding:4vh 6vw;}
+  .sec{padding:8vh 6vw;}
+  .compare{grid-template-columns:1fr;}
+  .related{padding:6vh 6vw;}
+  .kw-table{font-size:13px;}
+  .kw-table th,.kw-table td{padding:10px 12px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr-logo" href="index.html">ゆずかん</a>
+  <a class="hdr-back" href="index.html">← トップへ戻る</a>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="hero-eyebrow">温泉の基本を知る</span>
+    <h1 class="hero-title">「<span>源泉掛け流し</span>」って、<br>何がいいの？</h1>
+    <p class="hero-lead">パンフレットに並ぶ「掛け流し」「循環」「加温」「湯の花」。なんとなく良さそうだけど、どう違うの？ 温泉の基本キーワードを、やさしく解説します。</p>
+  </div>
+</section>
+
+<nav class="kw-nav">
+  <div class="kw-nav-in">
+    <a class="kw-chip" href="#kakehagashi">源泉掛け流し</a>
+    <a class="kw-chip" href="#junkan">循環ろ過</a>
+    <a class="kw-chip" href="#kaon">加温・加水</a>
+    <a class="kw-chip" href="#yunohana">湯の花・白濁</a>
+    <a class="kw-chip" href="#nyuyokuzai">入浴剤との違い</a>
+    <a class="kw-chip" href="#faq">よくある質問</a>
+  </div>
+</nav>
+
+<section class="sec" id="kakehagashi">
+  <div class="sec-in">
+    <span class="sec-eyebrow">01 / 05</span>
+    <h2 class="sec-title">源泉掛け流しとは</h2>
+    <p class="sec-lead">源泉から湧き出たお湯を、そのまま浴槽へ流し込み、あふれた分を排水する方式です。常に新鮮な湯が供給され続けるため、成分が薄まらず、源泉本来の状態を保ちやすいのが特徴です。</p>
+    <div class="analogy" id="an1">
+      <span class="analogy-label">わかりやすく言うと</span>
+      <p class="analogy-text">「蛇口を開けたままにして、<br>常にあふれさせている」状態です。</p>
+    </div>
+    <p class="sec-p">流し込む量が多いほど新鮮なお湯が供給されますが、湯量が豊富な源泉でないと維持が難しく、コストもかかります。日本の温泉地のうち、掛け流しを維持できるのは源泉が豊富な一部の地域に限られます。</p>
+  </div>
+</section>
+
+<section class="sec" id="junkan">
+  <div class="sec-in">
+    <span class="sec-eyebrow">02 / 05</span>
+    <h2 class="sec-title">循環ろ過との違い</h2>
+    <p class="sec-lead">循環ろ過は、一度使ったお湯をポンプで回収し、フィルターや消毒を通して再び浴槽へ戻す方式です。衛生管理がしやすく、湯量が限られる施設でも安定して運営できます。</p>
+    <div class="compare">
+      <div class="compare-card compare-card--a" id="cmpA">
+        <span class="compare-icon">🌿</span>
+        <span class="compare-label">SOURCE FLOW</span>
+        <div class="compare-title">源泉掛け流し</div>
+        <div class="compare-body">常に新鮮な湯が入れ替わる。成分が薄まりにくく、源泉本来の状態を保ちやすい。湯量が豊富な場所でないと難しい。</div>
+      </div>
+      <div class="compare-card compare-card--b" id="cmpB">
+        <span class="compare-icon">🔄</span>
+        <span class="compare-label">CIRCULATION</span>
+        <div class="compare-title">循環ろ過</div>
+        <div class="compare-body">同じ湯を繰り返し使う。フィルターと塩素消毒で衛生を保つ。湯量が少ない地域や大型施設でも維持しやすい。</div>
+      </div>
+    </div>
+    <div class="analogy" id="an2">
+      <span class="analogy-label">わかりやすく言うと</span>
+      <p class="analogy-text">掛け流し＝「蛇口を開けたまま流しっぱなし」<br>循環＝「洗濯機みたいに同じ水をぐるぐる回してまた使う」</p>
+    </div>
+    <p class="sec-p">循環ろ過は「悪い」ということではありません。衛生面で優れた管理をしている施設も多く、どちらが良いかは目的と好みによります。「掛け流し」の表示があれば本物の証拠ですが、ない場合でも良い温泉はたくさんあります。</p>
+  </div>
+</section>
+
+<section class="sec" id="kaon">
+  <div class="sec-in">
+    <span class="sec-eyebrow">03 / 05</span>
+    <h2 class="sec-title">加温・加水って何？</h2>
+    <p class="sec-lead">源泉がそのまま適温（40〜42℃程度）で湧き出ることは、実はあまりありません。温度が低い場合は「加温」、高すぎる場合は「加水」という処理が行われます。</p>
+    <table class="kw-table">
+      <tr><th>用語</th><th>意味</th><th>理由</th></tr>
+      <tr><td>加温</td><td>熱を加えて温度を上げること</td><td>源泉温度が低く、そのままでは入浴に適さない</td></tr>
+      <tr><td>加水</td><td>水を足して温度を下げること</td><td>源泉温度が高すぎて入れない（60℃超など）</td></tr>
+      <tr><td>消毒</td><td>塩素などで殺菌すること</td><td>循環ろ過の場合、レジオネラ菌対策として義務</td></tr>
+    </table>
+    <div class="note-box">
+      <strong>環境省の表示基準（2015年〜）</strong><br>
+      加温・加水・消毒・循環ろ過を行っている場合は、浴場の見えやすい場所に掲示する義務があります。「源泉100%掛け流し」などの表示は、この基準をクリアしている証拠です。
+    </div>
+    <p class="sec-p">「加水」というと成分が薄まるイメージがありますが、源泉が濃すぎる場合は適切な加水によって安全で快適なお湯になります。一概に「加水＝質が低い」とは言えません。</p>
+  </div>
+</section>
+
+<section class="sec" id="yunohana">
+  <div class="sec-in">
+    <span class="sec-eyebrow">04 / 05</span>
+    <h2 class="sec-title">湯の花と白濁の仕組み</h2>
+    <p class="sec-lead">温泉が白く濁っていたり、湯船にフレーク状のものが浮いていたりすることがあります。これが「湯の花」です。成分が豊富な証拠であることが多く、品質を示すサインのひとつです。</p>
+    <div class="flow" id="flowWrap">
+      <div class="flow-line"></div>
+      <div class="flow-step" id="fs0">
+        <div class="flow-dot on"></div>
+        <div class="flow-title">硫黄・カルシウムが地中で溶け込む</div>
+        <div class="flow-desc">高温の地下水が硫黄成分や炭酸カルシウムと混ざります。このときはまだ透明な状態です。</div>
+      </div>
+      <div class="flow-step" id="fs1">
+        <div class="flow-dot"></div>
+        <div class="flow-title">地上に出て空気に触れる</div>
+        <div class="flow-desc">源泉が湧き出た瞬間から酸化が始まります。硫黄イオンが超微粒子に変化し始めます。</div>
+      </div>
+      <div class="flow-step" id="fs2">
+        <div class="flow-dot"></div>
+        <div class="flow-title">粒子が光を散乱させる</div>
+        <div class="flow-desc">霧が白く見えるのとおなじ仕組みです。超微粒子が光を四方八方に散乱させることで、白濁した色に見えます。</div>
+      </div>
+      <div class="flow-step" id="fs3">
+        <div class="flow-dot"></div>
+        <div class="flow-title">「湯の花」として析出する</div>
+        <div class="flow-desc">成分が結晶化・フレーク状になったものが湯の花です。浮いていれば成分が豊富な証拠。時間が経つと黄色や茶色に変色することもあります。</div>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>湯の花の色と成分</strong><br>
+      白：炭酸カルシウムや硫黄の微粒子 ／ 黄〜茶：鉄分の酸化（硫化鉄）／ 緑〜青：銅イオン。色の違いは源泉の成分の違いを表しています。
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nyuyokuzai">
+  <div class="sec-in">
+    <span class="sec-eyebrow">05 / 05</span>
+    <h2 class="sec-title">「本物の温泉」と入浴剤は何が違う？</h2>
+    <p class="sec-lead">「温泉みたいな入浴剤」は身近にありますが、温泉法上の「温泉」とは別のものです。違いを正確に理解しておきましょう。</p>
+    <table class="kw-table">
+      <tr><th>項目</th><th>温泉（温泉法上）</th><th>入浴剤</th></tr>
+      <tr><td>定義</td><td>地中から湧出し、温度または成分が基準を満たす水</td><td>人工的に配合した製品</td></tr>
+      <tr><td>成分</td><td>地質・地熱によって自然形成</td><td>製品によって異なる（炭酸・硫黄風など）</td></tr>
+      <tr><td>法律</td><td>温泉法で規制・保護</td><td>薬機法・景品表示法で管理</td></tr>
+    </table>
+    <div class="note-box">
+      <strong>注意：</strong>「入浴剤には効果がない」という意味ではありません。温泉法上の定義では天然温泉に該当しない、という区分の話です。入浴剤にも炭酸ガスによる血行促進など、各製品に応じた働きがあります。
+    </div>
+    <p class="sec-p">「日帰り入浴施設の湯が白濁しているから本物の硫黄泉」とは限りません。硫黄風呂用の入浴剤を使っている場合もあります。施設の表示や掲示板で「源泉」「泉質」の情報を確認するのがおすすめです。</p>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="background:var(--cream);">
+  <div class="sec-in">
+    <span class="sec-eyebrow">FAQ</span>
+    <h2 class="sec-title">よくある質問</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">掛け流しと循環、体への影響は違いますか？</div>
+        <div class="faq-a">科学的に「掛け流しの方が身体に良い」と断定する研究は現時点では限られています。ただし、成分が薄まりにくい・消毒剤が少ない・常に新鮮、という点で好む方が多いのも事実です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">「源泉100%」と「源泉掛け流し」は同じですか？</div>
+        <div class="faq-a">必ずしも同じではありません。「源泉100%」は加水なしを意味しますが、循環ろ過している場合もあります。「掛け流し」は流し続けて排水する方式を指します。両方が重なる「源泉100%掛け流し」が最も限定的な表現です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">白濁していない温泉は成分が薄いですか？</div>
+        <div class="faq-a">そうとは限りません。単純温泉や塩化物泉は透明でも成分が豊富です。白濁は硫黄成分による現象のため、白濁＝高品質とは一概に言えません。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">湯の花は洗い流した方がいいですか？</div>
+        <div class="faq-a">温泉の種類にもよりますが、基本的には湯上がり後にシャワーで流さず、成分を皮膚に残す方がお湯の特徴を楽しめると言われています。ただし強酸性の温泉（pH3未満）は刺激が強いため、敏感肌の方は流すことも検討してください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related">
+  <div class="related-in">
+    <span class="related-label">RELATED</span>
+    <div class="related-links">
+      <a class="related-link" href="articles/tanjun-onsen.html">
+        <span>「単純温泉」は"地味な温泉"じゃない — 一番多い泉質の正体</span>
+        <span class="related-link-arrow">→</span>
+      </a>
+      <a class="related-link" href="onsen-list.html">
+        <span>全国の温泉地一覧 — 泉質・地域から探す</span>
+        <span class="related-link-arrow">→</span>
+      </a>
+      <a class="related-link" href="index.html#shindan">
+        <span>3問でわかる、あなたに合う泉質診断</span>
+        <span class="related-link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <p>© 2026 ゆずかん</p>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.to('.hero-eyebrow',{opacity:1,y:0,duration:.7,delay:.2});
+gsap.to('.hero-title',{opacity:1,y:0,duration:.8,delay:.35});
+gsap.to('.hero-lead',{opacity:1,y:0,duration:.7,delay:.5});
+document.querySelectorAll('.analogy').forEach(el=>{gsap.to(el,{opacity:1,x:0,duration:.6,scrollTrigger:{trigger:el,start:'top 88%'}});});
+document.querySelectorAll('.compare-card').forEach((el,i)=>{gsap.to(el,{opacity:1,y:0,duration:.6,delay:i*.15,scrollTrigger:{trigger:el,start:'top 88%'}});});
+document.querySelectorAll('.flow-step').forEach((el,i)=>{gsap.to(el,{opacity:1,y:0,duration:.5,delay:i*.12,scrollTrigger:{trigger:el,start:'top 88%'}});});
+document.querySelectorAll('.faq-item').forEach((el,i)=>{gsap.to(el,{opacity:1,y:0,duration:.5,delay:i*.1,scrollTrigger:{trigger:el,start:'top 88%'}});});
+</script>
+</body>
+</html>
