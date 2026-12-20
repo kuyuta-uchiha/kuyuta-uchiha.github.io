@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尻焼温泉ゆずかん — 川底から湧く秘湯の野湯</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
+header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
+.logo svg{width:28px;height:28px;}
+.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+nav a{padding:18px 14px;font-size:14px;letter-spacing:1.5px;color:var(--mist);text-decoration:none;}
+.bread{padding:20px 48px;font-size:13px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.art-wrap{max-width:1100px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;}
+.art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(26,40,32,.06);}
+.art-main h3{font-size:19px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
+.art-main p{font-size:16px;line-height:2.6;margin-bottom:24px;color:#2a3a30;}
+.art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:16px;}
+.art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
+.art-main td{padding:12px 16px;border-bottom:1px solid rgba(26,40,32,.08);}
+.art-main td:first-child{color:var(--mist);font-size:14px;white-space:nowrap;}
+.art-main td:last-child{font-weight:500;}
+.sidebar{position:sticky;top:80px;}
+.toc{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
+.toc-title{font-size:13px;letter-spacing:2px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.toc a{display:block;font-size:15px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(26,40,32,.06);}
+.toc a:hover{color:var(--sage);}
+.booking-box{background:#eaf4f0;border:2px solid rgba(58,122,104,.3);border-radius:12px;padding:24px;}
+.booking-title{font-size:14px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.booking-primary{display:block;padding:14px 20px;background:var(--sage);border-radius:10px;text-decoration:none;color:var(--cream);font-size:15px;font-weight:500;text-align:center;margin-bottom:10px;transition:background .2s;}
+.booking-primary:hover{background:#2d6555;}
+.booking-link{display:block;padding:12px 16px;border:1.5px solid rgba(58,122,104,.4);border-radius:8px;text-decoration:none;color:var(--sage);font-size:15px;text-align:center;margin-bottom:8px;transition:all .2s;font-weight:500;}
+.booking-link:hover{border-color:var(--sage-l);background:rgba(138,170,150,.1);}
+.booking-link--gold{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
+.hint-box{background:rgba(58,122,104,.06);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:16px;line-height:2.2;color:var(--mist);}
+.faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(26,40,32,.08);}
+.faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
+details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+summary{padding:18px 20px;cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+details[open] summary::after{content:'−';}
+.faq-body{padding:0 20px 20px;font-size:16px;line-height:2.4;color:var(--mist);}
+.ref-section{margin-top:60px;font-size:14px;color:var(--mist);line-height:2.4;}
+.ref-section h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--ink);}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}}
+.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:14px;color:#8a7a5a;line-height:1.6;}
+.disclaimer-bar strong{color:#c05030;}
+@media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
+.art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+</style>
+<meta name="description" content="群馬・尻焼温泉は川底から温泉が湧く全国でも珍しい野湯。塩化物泉の泉質データ・入浴時の注意点・アクセスを解説。">
+<meta property="og:title" content="尻焼温泉ゆずかん — 川底から湧く秘湯の野湯">
+<meta property="og:description" content="群馬・尻焼温泉は川底から温泉が湧く全国でも珍しい野湯。塩化物泉の泉質データ・入浴時の注意点・アクセスを解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-shiriaki.html">
+<meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
+<link rel="canonical" href="https://kuyuta-uchiha.github.io/onsen-shiriaki.html">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RBK9D4LMJ1');
+</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <span class="logo-name">ゆずかん</span>
+  </a>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>尻焼温泉</div>
+
+<div class="art-wrap">
+  <main class="art-main">
+    <h1>尻焼温泉ゆずかん</h1>
+    <p class="art-loc">群馬県吾妻郡中之条町赤岩</p>
+    <p class="art-lead">川底から温泉が湧き出る——尻焼温泉はそういう場所です。護岸もない、石の川床に座ると、足の下から熱いお湯がじんわり染み出してくる。これを「野湯」といいます。全国でこれほど大規模な川底湧出の温泉は、ほとんど例がありません。</p>
+
+    <h2 id="s1">なぜ川底から湯が湧くのか</h2>
+    <h3 id="s1-1">地熱と断層の組み合わせ</h3>
+    <p>尻焼温泉がある六合（くに）赤岩地区は、吾妻川の支流・長笹沢川の渓谷にあります。この地域の地下には火山性の地熱帯が通っており、断層沿いに熱水が上昇してくる構造になっています。川底の岩盤に亀裂が多く、そこから湯が自噴する——というわけです。</p>
+    <p>川の水量が少ない季節（特に秋〜初冬）は、湯の占める割合が増えて温度が上がります。反対に雪解けの春〜初夏は川水で希釈されるため温度が下がります。同じ場所でも来る時期によって体感温度は大きく変わります。</p>
+    <div class="hint-box">源泉に近い上流部は50℃以上になることがあります。入る前に手で温度を確認してから入浴してください。川底の岩は滑りやすいため、マリンシューズや沢靴があると安全です。</div>
+
+    <h3 id="s1-2">「尻焼」という名前の由来</h3>
+    <p>その名の通り、川底の石に腰を下ろすと、尻が焼けるように熱い——ということから名付けられました。江戸時代の文献にも記録が残る古湯で、地元の農民が農繁期前後に体を癒す湯治場として使われてきた歴史があります。</p>
+
+    <h2 id="s2">尻焼温泉の泉質データ</h2>
+    <table>
+      <tr><th>項目</th><th>値</th><th>備考</th></tr>
+      <tr><td>所在地</td><td>群馬県吾妻郡中之条町赤岩</td><td>六合地区</td></tr>
+      <tr><td>泉質</td><td>ナトリウム・カルシウム－塩化物泉</td><td>弱アルカリ性</td></tr>
+      <tr><td>pH</td><td>約8.4</td><td>肌への刺激は穏やか</td></tr>
+      <tr><td>泉温</td><td>約55℃（源泉）</td><td>川水で希釈されるため入浴温度は季節による</td></tr>
+      <tr><td>主成分</td><td>塩化ナトリウム、塩化カルシウム</td><td></td></tr>
+      <tr><td>適応症</td><td>神経痛、筋肉痛、関節痛、疲労回復、慢性消化器病</td><td></td></tr>
+      <tr><td>入浴料</td><td>無料</td><td>野湯（管理は中之条町）</td></tr>
+    </table>
+
+    <h2 id="s3">塩化物泉の特徴と効能</h2>
+    <p>塩化物泉は「熱の湯」とも呼ばれます。塩化ナトリウムが皮膚の表面に薄い膜を作り、体から熱が逃げるのを防ぐためです。入浴後にじんわりと体が温まり続けるのはこの膜の働きです。</p>
+    <p>尻焼温泉はpH 8.4の弱アルカリ性で、強酸性の草津温泉と対照的に肌への刺激は穏やかです。塩化物の保温効果と弱アルカリ性の肌なじみの良さが組み合わさり、疲労回復や関節・筋肉の痛みに対して穏やかに働きます。</p>
+
+    <h2 id="s4">野湯の楽しみ方と注意点</h2>
+    <h3 id="s4-1">アクセスと駐車</h3>
+    <p>JR吾妻線「長野原草津口」駅から車で約30分。駐車場（無料）から温泉まで徒歩数分です。夏休み期間中の週末は混雑することがあります。</p>
+    <h3 id="s4-2">入浴時の準備</h3>
+    <p>脱衣場はありますが、あくまで野湯です。水着か湯浴み着での入浴が一般的です（混浴）。川底の石は滑りやすいため、足元の保護ができる履き物を持参することをお勧めします。石鹸・シャンプーの使用は不可です（河川への配慮）。</p>
+    <h3 id="s4-3">冬季は閉鎖</h3>
+    <p>積雪期（概ね11月下旬〜4月上旬）は道路が通行止めになるため入ることができません。最新の道路情報は中之条町観光協会で確認してください。</p>
+
+    <div class="faq-section">
+      <h2>よくある質問</h2>
+      <details><summary>尻焼温泉は水着で入れますか？</summary><div class="faq-body">水着での入浴が可能です。混浴の野湯なので、特に週末や夏休みは水着か湯浴み着を持参することをお勧めします。</div></details>
+      <details><summary>川底のどの場所が一番熱いですか？</summary><div class="faq-body">上流（奥）に行くほど源泉に近く温度が高くなります。初めて来られる方は入口付近（下流側）で温度を確かめてから奥に進むと安全です。</div></details>
+      <details><summary>混雑しますか？</summary><div class="faq-body">夏休みの週末・祝日は混雑します。平日や朝早い時間は比較的空いています。秋（紅葉の時期）も訪れやすいシーズンです。</div></details>
+      <details><summary>草津温泉と尻焼温泉、泉質はどう違う？</summary><div class="faq-body">草津はpH 1.6の強酸性硫黄泉で刺激が強く殺菌力が高い。尻焼はpH 8.4の弱アルカリ性塩化物泉で刺激が穏やかで保温効果が特徴です。泉質は対照的で、両方楽しむと温泉の幅広さを実感できます。</div></details>
+    </div>
+
+    <div class="ref-section">
+      <h3>参考文献</h3>
+      <ul>
+        <li>中之条町観光協会「六合赤岩地区・尻焼温泉案内」</li>
+        <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
+        <li>環境省「温泉利用状況」最新版</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s1">なぜ川底から湯が湧くのか</a>
+      <a href="#s1-1">　地熱と断層の組み合わせ</a>
+      <a href="#s1-2">　「尻焼」という名前の由来</a>
+      <a href="#s2">尻焼温泉の泉質データ</a>
+      <a href="#s3">塩化物泉の特徴と効能</a>
+      <a href="#s4">野湯の楽しみ方と注意点</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">周辺の宿を探す</div>
+      <a class="booking-link" href="https://www.jalan.net/hotel/search/?freeWord=%E4%B8%AD%E4%B9%8B%E6%9D%A1%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">じゃらん（中之条周辺）</a>
+      <a class="booking-link" href="https://travel.rakuten.co.jp/HOTEL/area/gunma/" target="_blank" rel="noopener">楽天トラベル（群馬）</a>
+      <a class="booking-link booking-link--gold" href="https://www.hto.co.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
+    </div>
+  </aside>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"尻焼温泉は水着で入れますか？","acceptedAnswer":{"@type":"Answer","text":"水着での入浴が可能です。混浴の野湯なので、特に週末や夏休みは水着か湯浴み着を持参することをお勧めします。"}},{"@type":"Question","name":"川底のどの場所が一番熱いですか？","acceptedAnswer":{"@type":"Answer","text":"上流（奥）に行くほど源泉に近く温度が高くなります。初めて来られる方は入口付近（下流側）で温度を確かめてから奥に進むと安全です。"}},{"@type":"Question","name":"草津温泉と尻焼温泉、泉質はどう違う？","acceptedAnswer":{"@type":"Answer","text":"草津はpH 1.6の強酸性硫黄泉で刺激が強く殺菌力が高い。尻焼はpH 8.4の弱アルカリ性塩化物泉で刺激が穏やかで保温効果が特徴です。"}}]}
+</script>
+</body>
+</html>
