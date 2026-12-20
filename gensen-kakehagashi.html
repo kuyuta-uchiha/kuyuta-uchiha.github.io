@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>源泉掛け流しとは — 循環との違い、加温・加水・湯の花まで | ゆずかん</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<meta name="description" content="「源泉掛け流し」って何がいいの？循環ろ過と何が違うの？加温・加水・湯の花・白濁まで、温泉の基本キーワードを化学的にやさしく解説します。">
+<meta name="description" content="「源泉掛け流し」って何がいいの？循環ろ過と何が違うの？加温・加水・湯の花・白濁まで、温泉の基本キーワードをやさしく解説します。">
 <meta property="og:title" content="源泉掛け流しとは — 循環との違い、加温・加水・湯の花まで | ゆずかん">
 <meta property="og:description" content="掛け流し・循環・加温・加水・湯の花・白濁。温泉の基本キーワードをやさしく解説。">
 <meta property="og:type" content="article">
@@ -37,7 +37,6 @@ a:hover{text-decoration:underline;}
 .hdr{background:var(--cream);padding:20px 10vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(58,122,104,.1);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
 .hdr-logo{font-size:11px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
 .hdr-logo:hover{color:var(--ink);text-decoration:none;}
-.hdr-back{font-size:13px;color:var(--mist);}
 .hdr-nav{display:flex;gap:4px;}
 .hdr-nav a{padding:10px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;transition:color .2s;}
 .hdr-nav a:hover{color:var(--sage);text-decoration:none;}
@@ -62,42 +61,44 @@ a:hover{text-decoration:underline;}
 .sec:nth-child(even){background:var(--cream);}
 .sec-in{max-width:900px;margin:0 auto;}
 .sec-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;display:block;}
-.sec-title{font-size:clamp(28px,4.5vw,52px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:32px;}
-.sec-lead{font-size:17px;color:var(--mist);line-height:2.2;margin-bottom:40px;max-width:680px;}
-.sec-p{font-size:16px;line-height:2.4;color:var(--ink);margin-bottom:24px;}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0;}
+.sec-title{font-size:clamp(28px,4.5vw,52px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:24px;}
+.sec-lead{font-size:17px;color:var(--mist);line-height:2.0;margin-bottom:32px;max-width:680px;}
+.sec-p{font-size:16px;line-height:2.2;color:var(--ink);margin-bottom:24px;}
+.point-list{margin:24px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+.point-list li{padding:11px 18px;background:rgba(58,122,104,.05);border-left:3px solid var(--sage);border-radius:0 10px 10px 0;font-size:15px;color:var(--ink);line-height:1.7;}
+.point-list li strong{color:var(--sage);}
+.diag-wrap{margin:28px 0;border-radius:16px;overflow:hidden;background:var(--cream);}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0;}
 .compare-card{padding:0;border-radius:16px;opacity:0;transform:translateY(24px);overflow:hidden;}
 .compare-card--a{background:rgba(58,122,104,.06);border:2px solid rgba(58,122,104,.2);}
 .compare-card--b{background:rgba(26,40,32,.03);border:2px solid rgba(26,40,32,.1);}
-.compare-card-img{width:100%;height:200px;object-fit:cover;display:block;}
-.compare-card-body{padding:28px 28px 32px;}
-.compare-label{font-size:9px;letter-spacing:4px;color:var(--sage);margin-bottom:12px;display:block;}
-.compare-title{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px;}
-.compare-body{font-size:15px;color:var(--mist);line-height:2.2;}
-.analogy{background:linear-gradient(135deg,rgba(58,122,104,.06),rgba(58,122,104,.02));border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:28px 32px;margin:32px 0;opacity:0;transform:translateX(-16px);}
+.compare-card-body{padding:22px 24px 28px;}
+.compare-label{font-size:9px;letter-spacing:4px;color:var(--sage);margin-bottom:10px;display:block;}
+.compare-title{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.analogy{background:linear-gradient(135deg,rgba(58,122,104,.06),rgba(58,122,104,.02));border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:24px 28px;margin:28px 0;opacity:0;transform:translateX(-16px);}
 .analogy-label{font-size:9px;letter-spacing:4px;color:var(--sage);margin-bottom:10px;display:block;}
-.analogy-text{font-size:18px;font-weight:700;color:var(--ink);line-height:1.8;}
-.flow{margin:40px 0;position:relative;padding-left:48px;}
+.analogy-text{font-size:17px;font-weight:700;color:var(--ink);line-height:1.9;}
+.flow{margin:36px 0;position:relative;padding-left:48px;}
 .flow-line{position:absolute;left:16px;top:24px;bottom:24px;width:2px;background:linear-gradient(to bottom,rgba(58,122,104,.1),rgba(58,122,104,.4),rgba(58,122,104,.1));}
-.flow-step{padding:20px 0;opacity:0;transform:translateY(16px);position:relative;}
-.flow-dot{position:absolute;left:-38px;top:28px;width:14px;height:14px;border-radius:50%;border:2px solid var(--sage);background:var(--cream);}
+.flow-step{padding:18px 0;opacity:0;transform:translateY(16px);position:relative;}
+.flow-dot{position:absolute;left:-38px;top:26px;width:14px;height:14px;border-radius:50%;border:2px solid var(--sage);background:var(--cream);}
 .flow-dot.on{background:var(--sage);}
-.flow-title{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;}
-.flow-desc{font-size:15px;color:var(--mist);line-height:2.1;}
-.kw-table{width:100%;border-collapse:collapse;margin:32px 0;font-size:15px;}
+.flow-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.flow-desc{font-size:14px;color:var(--mist);line-height:2.0;}
+.kw-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;}
 .kw-table th{background:var(--deep);color:var(--cream);padding:14px 20px;text-align:left;font-weight:500;}
 .kw-table td{padding:14px 20px;border-bottom:1px solid rgba(26,40,32,.06);}
 .kw-table tr:nth-child(even) td{background:rgba(58,122,104,.03);}
 .kw-table td:first-child{font-weight:700;color:var(--sage);white-space:nowrap;}
-.note-box{background:#fdf9f0;border:1.5px solid rgba(200,160,80,.3);border-radius:12px;padding:24px 28px;margin:32px 0;font-size:15px;line-height:2.1;color:#6a5a30;}
+.note-box{background:#fdf9f0;border:1.5px solid rgba(200,160,80,.3);border-radius:12px;padding:20px 24px;margin:28px 0;font-size:15px;line-height:2.0;color:#6a5a30;}
 .note-box strong{color:#a07030;}
-.faq-list{margin-top:40px;}
-.faq-item{border-bottom:1px solid rgba(26,40,32,.08);padding:28px 0;opacity:0;transform:translateY(12px);}
+.faq-list{margin-top:36px;}
+.faq-item{border-bottom:1px solid rgba(26,40,32,.08);padding:24px 0;opacity:0;transform:translateY(12px);}
 .faq-item:last-child{border-bottom:none;}
-.faq-q{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;}
-.faq-q::before{content:'Q';color:var(--sage);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:3px;}
-.faq-a{font-size:16px;color:var(--mist);line-height:2;display:flex;gap:14px;align-items:flex-start;}
-.faq-a::before{content:'A';color:var(--sage-l);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:3px;}
+.faq-q{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;}
+.faq-q::before{content:'Q';color:var(--sage);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:2px;}
+.faq-a{font-size:15px;color:var(--mist);line-height:2;display:flex;gap:14px;align-items:flex-start;}
+.faq-a::before{content:'A';color:var(--sage-l);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:2px;}
 .related{background:var(--cream);padding:8vh 10vw;border-top:1px solid rgba(58,122,104,.1);}
 .related-in{max-width:900px;margin:0 auto;}
 .related-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;display:block;}
@@ -118,12 +119,7 @@ a:hover{text-decoration:underline;}
   .kw-table th,.kw-table td{padding:10px 12px;}
 }
 </style>
-
-<meta property="og:type" content="article">
 <meta property="og:site_name" content="ゆずかん">
-<meta property="og:url" content="https://kuyuta-uchiha.github.io/gensen-kakehagashi.html">
-<meta property="og:title" content="源泉掛け流しとは — 循環との違い、加温・加水・湯の花まで | ゆずかん">
-<meta property="og:description" content="掛け流し・循環・加温・加水・湯の花・白濁。温泉の基本キーワードをやさしく解説。">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -144,7 +140,7 @@ a:hover{text-decoration:underline;}
   <div class="hero-in">
     <span class="hero-eyebrow">温泉の基本を知る</span>
     <h1 class="hero-title">「<span>源泉掛け流し</span>」って、<br>何がいいの？</h1>
-    <p class="hero-lead">パンフレットに並ぶ「掛け流し」「循環」「加温」「湯の花」。なんとなく良さそうだけど、どう違うの？ 温泉の基本キーワードを、やさしく解説します。</p>
+    <p class="hero-lead">パンフレットに並ぶ「掛け流し」「循環」「加温」「湯の花」。温泉の基本キーワードを、やさしく解説します。</p>
   </div>
 </section>
 
@@ -159,108 +155,358 @@ a:hover{text-decoration:underline;}
   </div>
 </nav>
 
+<!-- 01 掛け流し -->
 <section class="sec" id="kakehagashi">
   <div class="sec-in">
     <span class="sec-eyebrow">01 / 05</span>
     <h2 class="sec-title">源泉掛け流しとは</h2>
-    <p class="sec-lead">源泉から湧き出たお湯を、そのまま浴槽へ流し込み、あふれた分を排水する方式です。常に新鮮な湯が供給され続けるため、成分が薄まらず、源泉本来の状態を保ちやすいのが特徴です。</p>
+    <p class="sec-lead">源泉から湧き出た湯をそのまま浴槽へ。あふれた分は排水。</p>
+
+    <!-- アニメーション図解 -->
+    <div class="diag-wrap">
+    <svg viewBox="0 0 600 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+      <rect width="600" height="200" fill="#f8fcfa"/>
+      <defs>
+        <clipPath id="s1-clip">
+          <rect x="192" y="46" width="216" height="110" rx="10"/>
+        </clipPath>
+        <marker id="s1-arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <polygon points="0,2 9,5 0,8" fill="#3a7a68"/>
+        </marker>
+      </defs>
+
+      <!-- 源泉 pulsing ring -->
+      <circle cx="68" cy="100" r="52" fill="none" stroke="#3a7a68" stroke-width="1.2" opacity="0">
+        <animate attributeName="r" values="52;68;52" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.35;0;0.35" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 源泉 node -->
+      <circle cx="68" cy="100" r="52" fill="#e0f5ef" stroke="#3a7a68" stroke-width="2"/>
+      <polygon points="43,117 68,71 93,117" fill="none" stroke="#3a7a68" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="55,117 73,89 91,117" fill="#3a7a68" opacity="0.18"/>
+      <text x="68" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#3a7a68" font-family="'Zen Maru Gothic',sans-serif">源泉</text>
+      <text x="68" y="153" text-anchor="middle" font-size="10" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">（地中）</text>
+
+      <!-- Pipe 1: marching dashes -->
+      <path d="M121,100 L191,100" stroke="#3a7a68" stroke-width="2.5" stroke-dasharray="8 5">
+        <animate attributeName="stroke-dashoffset" from="0" to="-13" dur="0.6s" repeatCount="indefinite"/>
+      </path>
+      <!-- Pipe 1: particles -->
+      <path id="s1-p1" d="M121,100 L191,100" fill="none" visibility="hidden"/>
+      <circle r="5" fill="#3a7a68" opacity="0.85">
+        <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#s1-p1"/></animateMotion>
+      </circle>
+      <circle r="5" fill="#3a7a68" opacity="0.85">
+        <animateMotion dur="1.1s" begin="-0.55s" repeatCount="indefinite"><mpath href="#s1-p1"/></animateMotion>
+      </circle>
+
+      <!-- 浴槽 body -->
+      <rect x="192" y="46" width="216" height="110" rx="10" fill="#e0f5ef" stroke="#3a7a68" stroke-width="2"/>
+      <!-- water fill -->
+      <rect x="197" y="118" width="206" height="33" fill="#3a7a68" opacity="0.2" clip-path="url(#s1-clip)">
+        <animate attributeName="opacity" values="0.18;0.3;0.18" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      <!-- wave -->
+      <path d="M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124 Q400,130 400,124" fill="none" stroke="#3a7a68" stroke-width="1.5" opacity="0.4" clip-path="url(#s1-clip)">
+        <animate attributeName="d" dur="2s" repeatCount="indefinite"
+          values="M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124;
+                  M200,120 Q214,126 228,120 Q242,114 256,120 Q270,126 284,120 Q298,114 312,120 Q326,126 340,120 Q354,114 368,120 Q382,126 396,120;
+                  M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124"/>
+      </path>
+      <!-- 湯口 -->
+      <rect x="289" y="34" width="22" height="16" rx="4" fill="#3a7a68"/>
+      <text x="300" y="46" text-anchor="middle" font-size="8" fill="white" font-weight="700" font-family="'Zen Maru Gothic',sans-serif">湯口</text>
+      <!-- drips -->
+      <path id="s1-drip" d="M300,50 L300,80" fill="none" visibility="hidden"/>
+      <circle r="3.5" fill="#3a7a68" opacity="0">
+        <animateMotion dur="0.75s" repeatCount="indefinite"><mpath href="#s1-drip"/></animateMotion>
+        <animate attributeName="opacity" values="0;0.7;0.7;0" dur="0.75s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="3.5" fill="#3a7a68" opacity="0">
+        <animateMotion dur="0.75s" begin="-0.37s" repeatCount="indefinite"><mpath href="#s1-drip"/></animateMotion>
+        <animate attributeName="opacity" values="0;0.7;0.7;0" dur="0.75s" begin="-0.37s" repeatCount="indefinite"/>
+      </circle>
+      <text x="300" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#3a7a68" font-family="'Zen Maru Gothic',sans-serif">浴槽</text>
+      <text x="300" y="191" text-anchor="middle" font-size="10" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">（あふれ続ける）</text>
+
+      <!-- Pipe 2 overflow: marching dashes + arrowhead -->
+      <path d="M409,100 L479,100" stroke="#3a7a68" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#s1-arr)">
+        <animate attributeName="stroke-dashoffset" from="0" to="-13" dur="0.6s" repeatCount="indefinite"/>
+      </path>
+      <!-- Pipe 2: particle -->
+      <path id="s1-p2" d="M409,100 L479,100" fill="none" visibility="hidden"/>
+      <circle r="5" fill="#8aaa96" opacity="0.85">
+        <animateMotion dur="1.1s" begin="-0.3s" repeatCount="indefinite"><mpath href="#s1-p2"/></animateMotion>
+      </circle>
+
+      <!-- 排水 node -->
+      <circle cx="532" cy="100" r="52" fill="rgba(26,40,32,0.04)" stroke="rgba(26,40,32,0.2)" stroke-width="1.5"/>
+      <circle cx="532" cy="97" r="16" fill="none" stroke="rgba(26,40,32,0.22)" stroke-width="2"/>
+      <circle cx="532" cy="97" r="7" fill="rgba(26,40,32,0.1)"/>
+      <line x1="532" y1="81" x2="532" y2="74" stroke="rgba(26,40,32,0.2)" stroke-width="2"/>
+      <line x1="532" y1="113" x2="532" y2="120" stroke="rgba(26,40,32,0.2)" stroke-width="2"/>
+      <line x1="516" y1="97" x2="509" y2="97" stroke="rgba(26,40,32,0.2)" stroke-width="2"/>
+      <line x1="548" y1="97" x2="555" y2="97" stroke="rgba(26,40,32,0.2)" stroke-width="2"/>
+      <text x="532" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">排水</text>
+      <text x="532" y="153" text-anchor="middle" font-size="10" fill="#8aaa96" font-family="'Zen Maru Gothic',sans-serif">（そのまま捨てる）</text>
+    </svg>
+    </div>
+
+    <ul class="point-list">
+      <li><strong>常に新鮮</strong> — 湯が入れ替わり続け、成分が薄まらない</li>
+      <li><strong>無循環</strong> — 一度使った湯は再利用しない</li>
+      <li><strong>条件あり</strong> — 湯量が豊富な源泉でないと維持できない</li>
+    </ul>
+
     <div class="analogy" id="an1">
       <span class="analogy-label">わかりやすく言うと</span>
-      <p class="analogy-text">「蛇口を開けたままにして、<br>常にあふれさせている」状態です。</p>
+      <p class="analogy-text">「蛇口を開けたままにして、常にあふれさせている」状態です。</p>
     </div>
   </div>
 </section>
 
+<!-- 02 循環との違い -->
 <section class="sec" id="junkan">
   <div class="sec-in">
     <span class="sec-eyebrow">02 / 05</span>
     <h2 class="sec-title">循環ろ過との違い</h2>
-    <p class="sec-lead">循環ろ過は、一度使ったお湯をポンプで回収し、フィルターや消毒を通して再び浴槽へ戻す方式です。衛生管理がしやすく、湯量が限られる施設でも安定して運営できます。</p>
+    <p class="sec-lead">循環ろ過は、一度使った湯をポンプで回収し、ろ過・消毒して再び浴槽へ戻す方式です。</p>
+
     <div class="compare">
+      <!-- Card A: 掛け流し compact -->
       <div class="compare-card compare-card--a" id="cmpA">
-        <img class="compare-card-img" src="img/kakehagashi-flow.gif" alt="源泉掛け流し — ヒノキの湯口から湯が勢いよく注がれる">
+        <svg viewBox="0 0 460 158" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <rect width="460" height="158" fill="#e8f5f0"/>
+          <defs>
+            <clipPath id="ca-clip">
+              <rect x="148" y="36" width="164" height="86" rx="8"/>
+            </clipPath>
+            <marker id="ca-arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <polygon points="0,1.5 8,4.5 0,7.5" fill="#3a7a68"/>
+            </marker>
+          </defs>
+          <!-- 源泉 pulsing -->
+          <circle cx="52" cy="79" r="40" fill="none" stroke="#3a7a68" stroke-width="1" opacity="0">
+            <animate attributeName="r" values="40;52;40" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.3;0;0.3" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="52" cy="79" r="40" fill="#e0f5ef" stroke="#3a7a68" stroke-width="2"/>
+          <polygon points="33,91 52,57 71,91" fill="none" stroke="#3a7a68" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="42,91 55,70 68,91" fill="#3a7a68" opacity="0.18"/>
+          <text x="52" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#3a7a68" font-family="'Zen Maru Gothic',sans-serif">源泉</text>
+          <!-- Pipe 1 -->
+          <path d="M93,79 L147,79" stroke="#3a7a68" stroke-width="2.5" stroke-dasharray="7 5">
+            <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="0.6s" repeatCount="indefinite"/>
+          </path>
+          <path id="ca-p1" d="M93,79 L147,79" fill="none" visibility="hidden"/>
+          <circle r="4.5" fill="#3a7a68" opacity="0.85">
+            <animateMotion dur="1.0s" repeatCount="indefinite"><mpath href="#ca-p1"/></animateMotion>
+          </circle>
+          <circle r="4.5" fill="#3a7a68" opacity="0.85">
+            <animateMotion dur="1.0s" begin="-0.5s" repeatCount="indefinite"><mpath href="#ca-p1"/></animateMotion>
+          </circle>
+          <!-- 浴槽 -->
+          <rect x="148" y="36" width="164" height="86" rx="8" fill="#e0f5ef" stroke="#3a7a68" stroke-width="2"/>
+          <rect x="153" y="92" width="154" height="26" fill="#3a7a68" opacity="0.2" clip-path="url(#ca-clip)">
+            <animate attributeName="opacity" values="0.18;0.3;0.18" dur="2s" repeatCount="indefinite"/>
+          </rect>
+          <path d="M156,97 Q167,92 178,97 Q189,102 200,97 Q211,92 222,97 Q233,102 244,97 Q255,92 266,97 Q277,102 288,97 Q299,92 304,97" fill="none" stroke="#3a7a68" stroke-width="1.3" opacity="0.4" clip-path="url(#ca-clip)">
+            <animate attributeName="d" dur="2s" repeatCount="indefinite"
+              values="M156,97 Q167,92 178,97 Q189,102 200,97 Q211,92 222,97 Q233,102 244,97 Q255,92 266,97 Q277,102 288,97 Q299,92 304,97;
+                      M156,93 Q167,98 178,93 Q189,88 200,93 Q211,98 222,93 Q233,88 244,93 Q255,98 266,93 Q277,88 288,93 Q299,98 304,93;
+                      M156,97 Q167,92 178,97 Q189,102 200,97 Q211,92 222,97 Q233,102 244,97 Q255,92 266,97 Q277,102 288,97 Q299,92 304,97"/>
+          </path>
+          <rect x="221" y="25" width="18" height="13" rx="3" fill="#3a7a68"/>
+          <text x="230" y="35" text-anchor="middle" font-size="7" fill="white" font-weight="700" font-family="'Zen Maru Gothic',sans-serif">湯口</text>
+          <path id="ca-drip" d="M230,38 L230,60" fill="none" visibility="hidden"/>
+          <circle r="3" fill="#3a7a68" opacity="0">
+            <animateMotion dur="0.7s" repeatCount="indefinite"><mpath href="#ca-drip"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.7;0.7;0" dur="0.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3" fill="#3a7a68" opacity="0">
+            <animateMotion dur="0.7s" begin="-0.35s" repeatCount="indefinite"><mpath href="#ca-drip"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.7;0.7;0" dur="0.7s" begin="-0.35s" repeatCount="indefinite"/>
+          </circle>
+          <text x="230" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#3a7a68" font-family="'Zen Maru Gothic',sans-serif">浴槽</text>
+          <!-- Pipe 2 -->
+          <path d="M313,79 L367,79" stroke="#3a7a68" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ca-arr)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="0.6s" repeatCount="indefinite"/>
+          </path>
+          <path id="ca-p2" d="M313,79 L367,79" fill="none" visibility="hidden"/>
+          <circle r="4.5" fill="#8aaa96" opacity="0.85">
+            <animateMotion dur="1.0s" begin="-0.3s" repeatCount="indefinite"><mpath href="#ca-p2"/></animateMotion>
+          </circle>
+          <!-- 排水 -->
+          <circle cx="408" cy="79" r="40" fill="rgba(26,40,32,0.04)" stroke="rgba(26,40,32,0.2)" stroke-width="1.5"/>
+          <circle cx="408" cy="77" r="13" fill="none" stroke="rgba(26,40,32,0.22)" stroke-width="1.8"/>
+          <circle cx="408" cy="77" r="6" fill="rgba(26,40,32,0.1)"/>
+          <text x="408" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">排水</text>
+        </svg>
         <div class="compare-card-body">
           <span class="compare-label">SOURCE FLOW</span>
           <div class="compare-title">源泉掛け流し</div>
-          <div class="compare-body">常に新鮮な湯が入れ替わる。成分が薄まりにくく、源泉本来の状態を保ちやすい。湯量が豊富な場所でないと難しい。</div>
+          <ul class="point-list" style="margin:0;">
+            <li>成分が薄まりにくい</li>
+            <li>消毒なしで使える</li>
+            <li>湯量が豊富な場所に限られる</li>
+          </ul>
         </div>
       </div>
+
+      <!-- Card B: 循環ろ過 circular -->
       <div class="compare-card compare-card--b" id="cmpB">
-        <img class="compare-card-img" src="img/junkan-cycle.jpg" alt="循環ろ過 — 浴槽の下でポンプとフィルターが水を循環させる断面図">
+        <svg viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <rect width="460" height="300" fill="#f0f0ee"/>
+          <defs>
+            <clipPath id="cb-tub-clip">
+              <rect x="165" y="14" width="130" height="52" rx="8"/>
+            </clipPath>
+            <marker id="cb-arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <polygon points="0,1.5 8,4.5 0,7.5" fill="rgba(26,40,32,.45)"/>
+            </marker>
+          </defs>
+
+          <!-- Hidden loop path for animateMotion -->
+          <path id="cb-loop" d="M 230,66 C 150,66 55,105 55,162 C 55,219 108,255 180,261 C 200,263 215,263 230,263 C 245,263 260,263 280,261 C 352,255 405,219 405,162 C 405,105 310,66 230,66 Z" fill="none" visibility="hidden"/>
+
+          <!-- Nodes -->
+          <!-- 浴槽 (top) -->
+          <rect x="165" y="14" width="130" height="52" rx="8" fill="rgba(26,40,32,0.07)" stroke="rgba(26,40,32,0.28)" stroke-width="2"/>
+          <rect x="170" y="40" width="120" height="22" fill="rgba(26,40,32,0.09)" clip-path="url(#cb-tub-clip)">
+            <animate attributeName="opacity" values="1;1.4;1" dur="2s" repeatCount="indefinite"/>
+          </rect>
+          <path d="M173,47 Q183,43 193,47 Q203,51 213,47 Q223,43 233,47 Q243,51 253,47 Q263,43 273,47 Q283,51 288,47" fill="none" stroke="rgba(26,40,32,0.2)" stroke-width="1.2" clip-path="url(#cb-tub-clip)">
+            <animate attributeName="d" dur="2s" repeatCount="indefinite"
+              values="M173,47 Q183,43 193,47 Q203,51 213,47 Q223,43 233,47 Q243,51 253,47 Q263,43 273,47 Q283,51 288,47;
+                      M173,43 Q183,47 193,43 Q203,39 213,43 Q223,47 233,43 Q243,39 253,43 Q263,47 273,43 Q283,39 288,43;
+                      M173,47 Q183,43 193,47 Q203,51 213,47 Q223,43 233,47 Q243,51 253,47 Q263,43 273,47 Q283,51 288,47"/>
+          </path>
+          <text x="230" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#112018" font-family="'Zen Maru Gothic',sans-serif">浴槽</text>
+
+          <!-- 吸水・回収 (left) -->
+          <rect x="18" y="142" width="114" height="40" rx="20" fill="rgba(26,40,32,0.05)" stroke="rgba(26,40,32,0.22)" stroke-width="1.5"/>
+          <text x="75" y="167" text-anchor="middle" font-size="12" fill="#1a2820" font-family="'Zen Maru Gothic',sans-serif">吸水・回収</text>
+
+          <!-- 設備 (bottom) -->
+          <rect x="100" y="238" width="260" height="42" rx="21" fill="rgba(26,40,32,0.07)" stroke="rgba(26,40,32,0.28)" stroke-width="1.5"/>
+          <text x="230" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#112018" font-family="'Zen Maru Gothic',sans-serif">ポンプ → ろ過 → 消毒</text>
+          <text x="230" y="272" text-anchor="middle" font-size="9" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">（レジオネラ菌対策）</text>
+
+          <!-- 戻り口 (right) -->
+          <rect x="328" y="142" width="114" height="40" rx="20" fill="rgba(26,40,32,0.05)" stroke="rgba(26,40,32,0.22)" stroke-width="1.5"/>
+          <text x="385" y="167" text-anchor="middle" font-size="12" fill="#1a2820" font-family="'Zen Maru Gothic',sans-serif">戻し口</text>
+
+          <!-- Curved arrow segments -->
+          <!-- 浴槽 → 吸水 -->
+          <path d="M 190,66 C 130,80 65,108 65,142" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
+          </path>
+          <!-- 吸水 → 設備 -->
+          <path d="M 65,182 C 65,230 102,252 118,258" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
+          </path>
+          <!-- 設備 → 戻り -->
+          <path d="M 342,258 C 365,252 395,228 395,182" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
+          </path>
+          <!-- 戻り → 浴槽 -->
+          <path d="M 395,142 C 395,105 318,70 270,66" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- 3 moving particles around the loop -->
+          <circle r="6" fill="#5a7a6a" opacity="0.9">
+            <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#cb-loop"/></animateMotion>
+          </circle>
+          <circle r="6" fill="#5a7a6a" opacity="0.9">
+            <animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite"><mpath href="#cb-loop"/></animateMotion>
+          </circle>
+          <circle r="6" fill="#5a7a6a" opacity="0.9">
+            <animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite"><mpath href="#cb-loop"/></animateMotion>
+          </circle>
+        </svg>
         <div class="compare-card-body">
           <span class="compare-label">CIRCULATION</span>
           <div class="compare-title">循環ろ過</div>
-          <div class="compare-body">同じ湯を繰り返し使う。フィルターと塩素消毒で衛生を保つ。湯量が少ない地域や大型施設でも維持しやすい。</div>
+          <ul class="point-list" style="margin:0;">
+            <li>衛生管理がしやすい</li>
+            <li>湯量が少なくても運営できる</li>
+            <li>フィルター・塩素消毒が必要</li>
+          </ul>
         </div>
       </div>
     </div>
+
     <div class="analogy" id="an2">
       <span class="analogy-label">わかりやすく言うと</span>
-      <p class="analogy-text">掛け流し＝「蛇口を開けたまま流しっぱなし」<br>循環＝「洗濯機みたいに同じ水をぐるぐる回してまた使う」</p>
+      <p class="analogy-text">掛け流し＝「蛇口を開けたまま流しっぱなし」<br>循環＝「洗濯機みたいに同じ水をぐるぐる回す」</p>
     </div>
   </div>
 </section>
 
+<!-- 03 加温・加水 -->
 <section class="sec" id="kaon">
   <div class="sec-in">
     <span class="sec-eyebrow">03 / 05</span>
     <h2 class="sec-title">加温・加水って何？</h2>
-    <p class="sec-lead">源泉がそのまま適温（40〜42℃程度）で湧き出ることは、実はあまりありません。温度が低い場合は「加温」、高すぎる場合は「加水」という処理が行われます。</p>
+    <p class="sec-lead">源泉の温度はまちまちです。適温（40〜42℃）でないときに行うのが加温・加水。</p>
     <div class="kw-table-wrap"><table class="kw-table">
       <tr><th>用語</th><th>意味</th><th>理由</th></tr>
-      <tr><td>加温</td><td>熱を加えて温度を上げること</td><td>源泉温度が低く、そのままでは入浴に適さない</td></tr>
-      <tr><td>加水</td><td>水を足して温度を下げること</td><td>源泉温度が高すぎて入れない（60℃超など）</td></tr>
+      <tr><td>加温</td><td>熱を加えて温度を上げること</td><td>源泉が低温で入浴に適さない</td></tr>
+      <tr><td>加水</td><td>水を足して温度を下げること</td><td>源泉が高温すぎて入れない（60℃超など）</td></tr>
       <tr><td>消毒</td><td>塩素などで殺菌すること</td><td>循環ろ過の場合、レジオネラ菌対策として義務</td></tr>
     </table></div>
     <div class="note-box">
       <strong>環境省の表示基準（2015年〜）</strong><br>
       加温・加水・消毒・循環ろ過を行っている場合は、浴場の見えやすい場所に掲示する義務があります。「源泉100%掛け流し」などの表示は、この基準をクリアしている証拠です。
     </div>
-    <p class="sec-p">「加水」というと成分が薄まるイメージがありますが、源泉が濃すぎる場合は適切な加水によって安全で快適なお湯になります。一概に「加水＝質が低い」とは言えません。</p>
+    <p class="sec-p">「加水＝質が低い」とは一概に言えません。高温すぎる源泉は適切な加水で初めて安全に入れます。</p>
   </div>
 </section>
 
+<!-- 04 湯の花 -->
 <section class="sec" id="yunohana">
   <div class="sec-in">
     <span class="sec-eyebrow">04 / 05</span>
     <h2 class="sec-title">湯の花と白濁の仕組み</h2>
-    <p class="sec-lead">温泉が白く濁っていたり、湯船にフレーク状のものが浮いていたりすることがあります。これが「湯の花」です。成分が豊富な証拠であることが多く、品質を示すサインのひとつです。</p>
+    <p class="sec-lead">白く濁る温泉、湯船にフレークが浮かぶ温泉——これが「湯の花」です。成分が豊富なサインです。</p>
     <video src="img/yunohana.mp4" autoplay muted loop playsinline style="width:100%;max-height:380px;object-fit:cover;border-radius:16px;margin-bottom:48px;display:block;"></video>
     <div class="flow" id="flowWrap">
       <div class="flow-line"></div>
       <div class="flow-step" id="fs0">
         <div class="flow-dot on"></div>
         <div class="flow-title">硫黄・カルシウムが地中で溶け込む</div>
-        <div class="flow-desc">高温の地下水が硫黄成分や炭酸カルシウムと混ざります。このときはまだ透明な状態です。</div>
+        <div class="flow-desc">高温の地下水に硫黄成分や炭酸カルシウムが混ざります。このときはまだ透明です。</div>
       </div>
       <div class="flow-step" id="fs1">
         <div class="flow-dot"></div>
         <div class="flow-title">地上に出て空気に触れる</div>
-        <div class="flow-desc">源泉が湧き出た瞬間から酸化が始まります。硫黄イオンが超微粒子に変化し始めます。</div>
+        <div class="flow-desc">湧き出た瞬間から酸化が始まり、硫黄イオンが超微粒子に変化します。</div>
       </div>
       <div class="flow-step" id="fs2">
         <div class="flow-dot"></div>
         <div class="flow-title">粒子が光を散乱させる</div>
-        <div class="flow-desc">霧が白く見えるのとおなじ仕組みです。超微粒子が光を四方八方に散乱させることで、白濁した色に見えます。</div>
+        <div class="flow-desc">霧が白く見えるのと同じ仕組みです。超微粒子が光を四方に散乱させ、白濁して見えます。</div>
       </div>
       <div class="flow-step" id="fs3">
         <div class="flow-dot"></div>
         <div class="flow-title">「湯の花」として析出する</div>
-        <div class="flow-desc">成分が結晶化・フレーク状になったものが湯の花です。浮いていれば成分が豊富な証拠。時間が経つと黄色や茶色に変色することもあります。</div>
+        <div class="flow-desc">成分が結晶化・フレーク状になったものが湯の花です。時間が経つと黄色や茶色に変色することも。</div>
       </div>
     </div>
     <div class="note-box">
       <strong>湯の花の色と成分</strong><br>
-      白：炭酸カルシウムや硫黄の微粒子 ／ 黄〜茶：鉄分の酸化（硫化鉄）／ 緑〜青：銅イオン。色の違いは源泉の成分の違いを表しています。
+      白：炭酸カルシウムや硫黄の微粒子 ／ 黄〜茶：鉄分の酸化（硫化鉄）／ 緑〜青：銅イオン
     </div>
   </div>
 </section>
 
+<!-- 05 入浴剤 -->
 <section class="sec" id="nyuyokuzai">
   <div class="sec-in">
     <span class="sec-eyebrow">05 / 05</span>
     <h2 class="sec-title">「本物の温泉」と入浴剤は何が違う？</h2>
-    <p class="sec-lead">「温泉みたいな入浴剤」は身近にありますが、温泉法上の「温泉」とは別のものです。違いを正確に理解しておきましょう。</p>
+    <p class="sec-lead">似ているようで、定義は全く別物です。</p>
     <table class="kw-table">
       <tr><th>項目</th><th>温泉（温泉法上）</th><th>入浴剤</th></tr>
       <tr><td>定義</td><td>地中から湧出し、温度または成分が基準を満たす水</td><td>人工的に配合した製品</td></tr>
@@ -268,11 +514,12 @@ a:hover{text-decoration:underline;}
       <tr><td>法律</td><td>温泉法で規制・保護</td><td>薬機法・景品表示法で管理</td></tr>
     </table>
     <div class="note-box">
-      <strong>注意：</strong>「入浴剤には効果がない」という意味ではありません。温泉法上の定義では天然温泉に該当しない、という区分の話です。入浴剤にも炭酸ガスによる血行促進など、各製品に応じた働きがあります。
+      <strong>注意：</strong>「入浴剤には効果がない」という意味ではありません。入浴剤にも炭酸ガスによる血行促進など、各製品に応じた効果があります。あくまで「温泉法上の温泉かどうか」という区分の話です。
     </div>
   </div>
 </section>
 
+<!-- FAQ -->
 <section class="sec" id="faq" style="background:var(--cream);">
   <div class="sec-in">
     <span class="sec-eyebrow">FAQ</span>
@@ -284,7 +531,7 @@ a:hover{text-decoration:underline;}
       </div>
       <div class="faq-item">
         <div class="faq-q">「源泉100%」と「源泉掛け流し」は同じですか？</div>
-        <div class="faq-a">必ずしも同じではありません。「源泉100%」は加水なしを意味しますが、循環ろ過している場合もあります。「掛け流し」は流し続けて排水する方式を指します。両方が重なる「源泉100%掛け流し」が最も限定的な表現です。</div>
+        <div class="faq-a">必ずしも同じではありません。「源泉100%」は加水なしを意味しますが、循環ろ過している場合もあります。両方が重なる「源泉100%掛け流し」が最も限定的な表現です。</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">白濁していない温泉は成分が薄いですか？</div>
@@ -292,7 +539,7 @@ a:hover{text-decoration:underline;}
       </div>
       <div class="faq-item">
         <div class="faq-q">湯の花は洗い流した方がいいですか？</div>
-        <div class="faq-a">温泉の種類にもよりますが、基本的には湯上がり後にシャワーで流さず、成分を皮膚に残す方がお湯の特徴を楽しめると言われています。ただし強酸性の温泉（pH3未満）は刺激が強いため、敏感肌の方は流すことも検討してください。</div>
+        <div class="faq-a">基本的には流さず、成分を皮膚に残す方がお湯の特徴を楽しめると言われています。ただし強酸性の温泉（pH3未満）は刺激が強いため、敏感肌の方は流すことも検討してください。</div>
       </div>
     </div>
   </div>
