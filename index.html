@@ -961,11 +961,11 @@ const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 const TYPES={
   sulfur:  {name:'白濁の孤高派',           sense:'硫黄泉',              copy:'においも、刺激も、全部ひっくるめて好きになる湯。',       place:'草津温泉', placeUrl:'onsen-kusatsu.html',    img:'img/result-sulfur.jpg'},
-  alkali:  {name:'とろける系センシティブ派', sense:'アルカリ性単純温泉',  copy:'お湯に包まれると、全部どうでもよくなる。',               place:'由布院温泉',placeUrl:'onsen-yufuin.html',    img:''},
-  bicarb:  {name:'さっぱり美意識派',        sense:'炭酸水素塩泉',        copy:'湯上がりのあの感触が、また来させる。',                   place:'黒川温泉', placeUrl:'onsen-kurokawa.html',   img:''},
+  alkali:  {name:'とろける系センシティブ派', sense:'アルカリ性単純温泉',  copy:'お湯に包まれると、全部どうでもよくなる。',               place:'由布院温泉',placeUrl:'onsen-yufuin.html',    img:'img/result-alkali.jpg'},
+  bicarb:  {name:'さっぱり美意識派',        sense:'炭酸水素塩泉',        copy:'湯上がりのあの感触が、また来させる。',                   place:'黒川温泉', placeUrl:'onsen-kurokawa.html',   img:'img/result-bicarb.jpg'},
   chloride:{name:'芯から温まり隊',          sense:'塩化物泉',            copy:'湯冷めしない。その夜ずっと、からだがあったかい。',         place:'登別温泉', placeUrl:'onsen-noboribetsu.html',img:'img/result-chloride.jpg'},
   simple:  {name:'何でも受け入れる温泉マスター',sense:'単純温泉',         copy:'やさしいお湯が、じんわりからだに沁みてくる。',             place:'道後温泉', placeUrl:'onsen-dogo.html',       img:'img/result-simple.jpg'},
-  acid:    {name:'刺激を求めるツウ派',       sense:'酸性泉',              copy:'あのピリっとした感触が、たまらなく癖になる。',             place:'玉川温泉', placeUrl:'onsen-tamagawa.html',   img:''},
+  acid:    {name:'刺激を求めるツウ派',       sense:'酸性泉',              copy:'あのピリっとした感触が、たまらなく癖になる。',             place:'玉川温泉', placeUrl:'onsen-tamagawa.html',   img:'img/result-acid.jpg'},
 };
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
