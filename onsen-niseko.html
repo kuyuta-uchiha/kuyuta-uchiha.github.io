@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ニセコ温泉郷 — 硫黄泉の特徴と泉質 | ゆずかん</title>
+<title>ニセコ温泉郷の泉質と特徴——スキーリゾートの地下に湧く硫黄泉 | 温泉のトリセツ</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -52,10 +52,19 @@ details[open] summary::after{content:'−';}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+.yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(58,122,104,.2);border-radius:16px;padding:24px 28px;margin:40px 0 48px;}
+.yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.yuzukan-char-name{font-size:11px;letter-spacing:1px;color:var(--sage);font-weight:600;}
+.yuzukan-bubble{flex:1;}
+.yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
+.yuzukan-bubble ul{padding-left:0;list-style:none;}
+.yuzukan-bubble li{font-size:15px;line-height:2.2;color:#2a3a30;padding-left:16px;position:relative;}
+.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:11px;top:6px;}
+@media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 </style>
-<meta name="description" content="羊蹄山を望む大地に複数の温泉が点在する北海道屈指の温泉リゾート。">
-<meta property="og:title" content="ニセコ温泉郷 — 硫黄泉の特徴と泉質 | ゆずかん">
-<meta property="og:description" content="羊蹄山を望む大地に複数の温泉が点在する北海道屈指の温泉リゾート。">
+<meta name="description" content="ニセコ温泉郷は含硫黄-ナトリウム-塩化物泉。pH6.5〜7.5、塩化物イオンが体を芯から温める。アイヌの時代から続く温泉地で今は国際スキーリゾート。pH・成分・効能を詳しく解説。">
+<meta property="og:title" content="ニセコ温泉郷の泉質と特徴——スキーリゾートの地下に湧く硫黄泉 | 温泉のトリセツ">
+<meta property="og:description" content="ニセコ温泉郷は含硫黄-ナトリウム-塩化物泉。pH6.5〜7.5、塩化物イオンが体を芯から温める。アイヌの時代から続く温泉地で今は国際スキーリゾート。pH・成分・効能を詳しく解説。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-niseko.html">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/shindan-bg.jpg">
@@ -82,6 +91,21 @@ details[open] summary::after{content:'−';}
     <h1>ニセコ温泉郷ゆずかん</h1>
     <p class="art-loc">北海道虻田郡ニセコ町・倶知安町（羊蹄山麓）</p>
     <p class="art-lead">世界のスキーヤーが「ニセコのパウダーを滑るために日本に来る」——そのスキー場の地下に、火山がつくった温泉がある。</p>
+
+    <div class="yuzukan-summary">
+      <div class="yuzukan-char">
+        <img src="img/yuzu-happy.png" alt="ゆずかんくん" width="60" height="60" style="border-radius:50%;">
+        <div class="yuzukan-char-name">ゆずかんくん</div>
+      </div>
+      <div class="yuzukan-bubble">
+        <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
+        <ul>
+          <li>泉質は含硫黄-ナトリウム-塩化物泉でpH6.5〜7.5、体をじんわり温める塩化物が主成分だよ</li>
+          <li>「ニセコ」はアイヌ語「断崖の上に立ちはだかる山」が由来で、アイヌの時代から温泉が知られていたんだよ</li>
+          <li>2000年代からオーストラリア人スキーヤーが急増して国際リゾートに成長した温泉地だよ</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="s1">なぜニセコのパウダースノーは質が高いのか</h2>
     <h3>気象と地形が生む「世界一の粉雪」</h3>
@@ -118,6 +142,14 @@ details[open] summary::after{content:'−';}
         <li>環境省「温泉利用状況」（温泉法に基づく公示データ）</li>
         <li>北海道温泉協会資料</li>
         <li>ニセコ観光圏公式資料</li>
+      </ul>
+    </div>
+    <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(26,40,32,.08);">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#3a7a68;">関連する温泉地</h3>
+      <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
+        <li><a href="onsen-noboribetsu.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">登別温泉</a></li>
+        <li><a href="onsen-jozankei.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">定山渓温泉</a></li>
+        <li><a href="onsen-akanko.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">阿寒湖温泉</a></li>
       </ul>
     </div>
   </main>
