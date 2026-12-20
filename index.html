@@ -173,6 +173,13 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .tc-r{display:flex;align-items:center;justify-content:center;opacity:0;}
 #seibun{background:var(--deep);padding:16vh 10vw;}
 .sb-in{max-width:900px;margin:0 auto;}
+.tanjun-corner{border:1px solid rgba(138,170,150,.2);border-radius:16px;padding:40px 48px;margin-bottom:80px;background:rgba(58,122,104,.06);}
+.tanjun-corner-label{font-size:9px;letter-spacing:5px;color:var(--sage-l);margin-bottom:20px;}
+.tanjun-corner-head{font-size:clamp(22px,3.2vw,34px);font-weight:700;color:var(--cream);line-height:1.5;margin-bottom:20px;}
+.tanjun-corner-body{font-size:17px;color:var(--mist);line-height:2.1;margin-bottom:28px;}
+.tanjun-corner-link{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--sage-l);text-decoration:none;letter-spacing:1px;border-bottom:1px solid rgba(138,170,150,.3);padding-bottom:3px;transition:color .2s,border-color .2s;}
+.tanjun-corner-link:hover{color:var(--cream);border-color:var(--cream);}
+@media(max-width:800px){.tanjun-corner{padding:28px 24px;}}
 .ph-track{margin-top:60px;}
 .ph-bar-bg{height:6px;background:rgba(244,249,247,.08);border-radius:6px;overflow:hidden;margin-bottom:64px;position:relative;}
 .ph-bar-fill{height:6px;width:0;border-radius:6px;background:linear-gradient(90deg,#d05030,#c8a040 35%,#60b870 55%,#4a8aaa 72%,#3860a0);}
@@ -490,6 +497,12 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="seibun">
   <div class="sb-in">
+    <div class="tanjun-corner">
+      <p class="tanjun-corner-label">泉質の話</p>
+      <h3 class="tanjun-corner-head">「単純」というのは、<br>弱さの名前じゃない。</h3>
+      <p class="tanjun-corner-body">温泉地のパンフレットに「単純温泉」と書いてあると、なんとなく"特徴のない湯"に見えてしまう。でもそれは誤解だ。<br>単純温泉とは「特定の成分が突出していない」という分類名。刺激が少なく、子どもも妊婦も高齢者も、誰でも長く浸かれる万能な湯。日本全国の温泉のうち、実は最も多い泉質がこれだ。</p>
+      <a class="tanjun-corner-link" href="articles/tanjun-onsen.html">単純温泉について、もっと読む →</a>
+    </div>
     <h2 class="sec-sh" style="color:var(--cream)">pHって、<br>感覚で言うと？</h2>
     <div class="ph-track">
       <div class="ph-bar-bg"><div class="ph-bar-fill" id="phFill"></div></div>
