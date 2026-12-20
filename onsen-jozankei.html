@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>定山渓温泉ゆずかん — 塩化物泉の特徴と楽しみ方</title>
+<title>定山渓温泉の泉質と特徴——塩化物泉が湯冷めしにくい理由 | 温泉のトリセツ</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -55,10 +55,19 @@ details[open] summary::after{content:'−';}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+.yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(58,122,104,.2);border-radius:16px;padding:24px 28px;margin:40px 0 48px;}
+.yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.yuzukan-char-name{font-size:11px;letter-spacing:1px;color:var(--sage);font-weight:600;}
+.yuzukan-bubble{flex:1;}
+.yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
+.yuzukan-bubble ul{padding-left:0;list-style:none;}
+.yuzukan-bubble li{font-size:15px;line-height:2.2;color:#2a3a30;padding-left:16px;position:relative;}
+.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:11px;top:6px;}
+@media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 </style>
-<meta name="description" content="定山渓温泉（北海道札幌市南区）の泉質・pH・特徴を解説。札幌市内から車で約1時間の「札幌の奥座敷」。豊平川沿いの渓谷に旅館が立ち並ぶ、道…">
-<meta property="og:title" content="定山渓温泉ゆずかん — 塩化物泉の特徴と楽しみ方">
-<meta property="og:description" content="定山渓温泉（北海道札幌市南区）の泉質・pH・特徴を解説。札幌市内から車で約1時間の「札幌の奥座敷」。豊平川沿いの渓谷に旅館が立ち並ぶ、道…">
+<meta name="description" content="定山渓温泉はナトリウム-塩化物泉（pH7.5〜8.0）。塩分膜が体温放出を緩やかにし湯冷めしにくい。1866年開湯・美泉定山の発見から札幌奥座敷へ。pH・成分・効能を詳しく解説。">
+<meta property="og:title" content="定山渓温泉の泉質と特徴——塩化物泉が湯冷めしにくい理由 | 温泉のトリセツ">
+<meta property="og:description" content="定山渓温泉はナトリウム-塩化物泉（pH7.5〜8.0）。塩分膜が体温放出を緩やかにし湯冷めしにくい。1866年開湯・美泉定山の発見から札幌奥座敷へ。pH・成分・効能を詳しく解説。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-jozankei.html">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
@@ -91,6 +100,21 @@ details[open] summary::after{content:'−';}
     <h1>定山渓温泉ゆずかん</h1>
     <p class="art-loc">北海道札幌市南区（豊平川沿い）</p>
     <p class="art-lead">札幌の「奥座敷」——定山渓温泉は政令指定都市の中に収まる温泉地。市街地から1時間で、豊平川の渓谷と温泉が待っている。</p>
+
+    <div class="yuzukan-summary">
+      <div class="yuzukan-char">
+        <img src="img/yuzu-happy.png" alt="ゆずかんくん" width="60" height="60" style="border-radius:50%;">
+        <div class="yuzukan-char-name">ゆずかんくん</div>
+      </div>
+      <div class="yuzukan-bubble">
+        <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
+        <ul>
+          <li>泉質はナトリウム-塩化物泉（pH7.5〜8.0）で、塩分膜が体温放出を緩やかにするから湯冷めしにくいんだよ</li>
+          <li>1866年（慶応2年）に修行僧・美泉定山が発見した、130年以上の歴史がある温泉地だよ</li>
+          <li>札幌市内から車で約1時間、政令指定都市の中に収まる珍しい温泉地なんだよ</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="s1">修行僧が発見した湯、都市に吸収される</h2>
     <h3>美泉定山と明治の開発</h3>
@@ -132,6 +156,14 @@ details[open] summary::after{content:'−';}
         <li>大塚吉則「温泉の科学」講談社ブルーバックス、2016年</li>
         <li>札幌市南区「定山渓温泉の歴史と美泉定山」（公式資料）</li>
         <li>環境省「温泉利用状況等調査」2022年</li>
+      </ul>
+    </div>
+    <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(26,40,32,.08);">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#3a7a68;">関連する温泉地</h3>
+      <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
+        <li><a href="onsen-noboribetsu.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">登別温泉（北海道）</a></li>
+        <li><a href="onsen-asahidake.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">旭岳温泉（北海道）</a></li>
+        <li><a href="onsen-jozankei.html" style="display:inline-block;padding:6px 14px;background:#edf4f1;border:1px solid rgba(58,122,104,.3);border-radius:20px;text-decoration:none;color:#3a7a68;font-size:14px;">層雲峡温泉（北海道）</a></li>
       </ul>
     </div>
   </main>
