@@ -38,6 +38,16 @@ a:hover{text-decoration:underline;}
 .hdr-logo{font-size:11px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
 .hdr-logo:hover{color:var(--ink);text-decoration:none;}
 .hdr-back{font-size:13px;color:var(--mist);}
+.hdr-nav{display:flex;gap:4px;}
+.hdr-nav a{padding:10px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text-decoration:none;transition:color .2s;}
+.hdr-nav a:hover{color:var(--sage);text-decoration:none;}
+.bread{padding:12px 10vw;font-size:11px;color:var(--mist);}
+.bread a{color:var(--mist);text-decoration:none;}
+.bread span{margin:0 8px;opacity:.4;}
+.kw-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.ftr-links{display:flex;justify-content:center;gap:24px;margin-bottom:20px;flex-wrap:wrap;}
+.ftr-links a{font-size:11px;color:rgba(248,252,250,.5);letter-spacing:2px;text-decoration:none;transition:color .2s;}
+.ftr-links a:hover{color:rgba(248,252,250,.9);text-decoration:none;}
 .hero{background:var(--cream);padding:12vh 10vw 10vh;border-bottom:1px solid rgba(58,122,104,.1);}
 .hero-in{max-width:900px;margin:0 auto;}
 .hero-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:20px;opacity:0;transform:translateY(12px);}
@@ -126,8 +136,9 @@ a:hover{text-decoration:underline;}
 
 <header class="hdr">
   <a class="hdr-logo" href="index.html">ゆずかん</a>
-  <a class="hdr-back" href="index.html">← トップへ戻る</a>
+  <nav class="hdr-nav"><a href="onsen-list.html">温泉地一覧</a><a href="index.html">トップ</a></nav>
 </header>
+<div class="bread"><a href="index.html">トップ</a><span>/</span>源泉掛け流しとは</div>
 
 <section class="hero">
   <div class="hero-in">
@@ -195,12 +206,12 @@ a:hover{text-decoration:underline;}
     <span class="sec-eyebrow">03 / 05</span>
     <h2 class="sec-title">加温・加水って何？</h2>
     <p class="sec-lead">源泉がそのまま適温（40〜42℃程度）で湧き出ることは、実はあまりありません。温度が低い場合は「加温」、高すぎる場合は「加水」という処理が行われます。</p>
-    <table class="kw-table">
+    <div class="kw-table-wrap"><table class="kw-table">
       <tr><th>用語</th><th>意味</th><th>理由</th></tr>
       <tr><td>加温</td><td>熱を加えて温度を上げること</td><td>源泉温度が低く、そのままでは入浴に適さない</td></tr>
       <tr><td>加水</td><td>水を足して温度を下げること</td><td>源泉温度が高すぎて入れない（60℃超など）</td></tr>
       <tr><td>消毒</td><td>塩素などで殺菌すること</td><td>循環ろ過の場合、レジオネラ菌対策として義務</td></tr>
-    </table>
+    </table></div>
     <div class="note-box">
       <strong>環境省の表示基準（2015年〜）</strong><br>
       加温・加水・消毒・循環ろ過を行っている場合は、浴場の見えやすい場所に掲示する義務があります。「源泉100%掛け流し」などの表示は、この基準をクリアしている証拠です。
@@ -308,7 +319,13 @@ a:hover{text-decoration:underline;}
 </section>
 
 <footer class="ftr">
-  <p>© 2026 ゆずかん</p>
+  <div class="ftr-links">
+    <a href="index.html">トップ</a>
+    <a href="onsen-list.html">温泉地一覧</a>
+    <a href="index.html#shindan">泉質診断</a>
+    <a href="about.html">ゆずかんについて</a>
+  </div>
+  <p>© <script>document.write(new Date().getFullYear())</script> ゆずかん</p>
 </footer>
 
 <script>
