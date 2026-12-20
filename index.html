@@ -214,6 +214,15 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .pin-core{fill:#5aaa88;cursor:pointer;}
 .pin-wave{fill:none;stroke:#5aaa88;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
+#trivia{background:var(--cream);padding:40px 10vw;border-top:1px solid rgba(58,122,104,.12);}
+.trivia-in{max-width:1100px;margin:0 auto;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
+.trivia-label{font-size:11px;letter-spacing:4px;color:var(--sage);white-space:nowrap;flex-shrink:0;padding-top:3px;}
+.trivia-body{font-size:18px;color:var(--ink);line-height:1.9;font-weight:500;}
+@media(max-width:800px){
+  #trivia{padding-left:6vw;padding-right:6vw;}
+  .trivia-in{flex-direction:column;gap:8px;}
+  .trivia-body{font-size:16px;}
+}
 footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(244,249,247,.06);}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
 .ft-logo{display:flex;align-items:center;gap:14px;}
@@ -328,6 +337,13 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         </g>
       </svg>
     </div>
+  </div>
+</section>
+
+<section id="trivia">
+  <div class="trivia-in">
+    <span class="trivia-label">今日の温泉豆知識</span>
+    <p class="trivia-body" id="triviaBody"></p>
   </div>
 </section>
 
@@ -784,6 +800,31 @@ let activeRegionEl=null;
     });
   })
   .catch(e=>console.warn('Japan map load failed:',e));
+})();
+/* 温泉豆知識（日付ベースでローテーション） */
+const TRIVIA=[
+  '草津温泉のpHは2.1。胃液とほぼ同じ酸性度で、殺菌力が高くお肌のターンオーバーを促す。',
+  '「湯の花」は硫黄や炭酸カルシウムの結晶。浴槽の白い沈殿物は不純物ではなく、成分が濃い証拠。',
+  '「源泉かけ流し」とは、加水・加温・循環をしていない温泉のこと。全温泉施設の約1割しかない。',
+  '登別温泉には9種類の泉質がある。日本全国の泉質をほぼすべて体験できる、世界でも珍しい温泉地。',
+  '「美人の湯」と呼ばれる重曹泉（炭酸水素塩泉）は、石鹸と同じアルカリ性が肌の汚れをなめらかに落とす。',
+  '温泉の色は成分で変わる。白濁は硫黄、緑は鉄分と重曹、黒は腐植質（モール泉）が原因。',
+  '日本の温泉法では「25℃以上」または「特定の成分を含む」ことが条件。水温だけでは決まらない。',
+  '箱根には17の温泉地があり、エリア内の源泉数は約840本。地区によって泉質がまったく異なる。',
+  '「湯治」の歴史は飛鳥時代から。道後温泉には聖徳太子が訪れたという伝承が残る。',
+  '世界最古の温泉旅館は奈良県の「慶雲館」。705年創業でギネス認定されており、現在も営業している。',
+  '炭酸泉は低温（32〜37℃）でも体が温まる。毛細血管が広がり血流が増加するためで、心臓への負担も少ない。',
+  '「硫黄泉」の独特な匂いの正体は硫化水素ガス。高い殺菌力と皮膚病への効果で古くから知られる。',
+  '由布岳の噴気活動が由布院温泉の源。火山フロントの直上にある温泉地は日本に70か所以上ある。',
+  '温泉に含まれるナトリウムは保温効果を高め、入浴後も体が温かい状態を維持しやすくする。',
+  '別府温泉の源泉数は約2,850本。日本全国の温泉源泉数の約10分の1がこの地に集まっている。',
+  '有馬温泉の「金泉」が茶褐色なのは、鉄分が空気に触れて酸化するため。湧き出た直後は透明。',
+  '「不感温度」は34〜36℃。皮膚が水温をほとんど感じないこの温度帯が、もっとも長湯できる。',
+  '乳頭温泉郷の「鶴の湯」の白濁は、硫化水素が溶け込んだ硫黄泉が冷えて析出したコロイド粒子。',
+];
+(function(){
+  const el=document.getElementById('triviaBody');
+  if(el){const d=Math.floor(Date.now()/86400000);el.textContent=TRIVIA[d%TRIVIA.length];}
 })();
 /* お知らせ（外部ニュース・自動更新） */
 const NEWS=[
