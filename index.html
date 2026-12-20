@@ -902,22 +902,29 @@ if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div
 const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 const TYPES={
-  sulfur:  {name:'白濁の孤高派',           sense:'硫黄泉',              copy:'においも、刺激も、全部ひっくるめて好きになる湯。',       place:'草津温泉', placeUrl:'onsen-kusatsu.html',    img:'img/result-sulfur.jpg'},
-  alkali:  {name:'とろける系センシティブ派', sense:'アルカリ性単純温泉',  copy:'お湯に包まれると、全部どうでもよくなる。',               place:'由布院温泉',placeUrl:'onsen-yufuin.html',    img:'img/result-alkali.jpg'},
-  bicarb:  {name:'さっぱり美意識派',        sense:'炭酸水素塩泉',        copy:'湯上がりのあの感触が、また来させる。',                   place:'黒川温泉', placeUrl:'onsen-kurokawa.html',   img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯から温まり隊',          sense:'塩化物泉',            copy:'湯冷めしない。その夜ずっと、からだがあったかい。',         place:'登別温泉', placeUrl:'onsen-noboribetsu.html',img:'img/result-chloride.jpg'},
-  simple:  {name:'何でも受け入れる温泉マスター',sense:'単純温泉',         copy:'やさしいお湯が、じんわりからだに沁みてくる。',             place:'道後温泉', placeUrl:'onsen-dogo.html',       img:'img/result-simple.jpg'},
-  acid:    {name:'刺激を求めるツウ派',       sense:'酸性泉',              copy:'あのピリっとした感触が、たまらなく癖になる。',             place:'玉川温泉', placeUrl:'onsen-tamagawa.html',   img:'img/result-acid.jpg'},
+  sulfur:  {name:'白濁の孤高派',              sense:'硫黄泉',           copy:'においも、刺激も、全部ひっくるめて好きになる湯。',         place:'草津温泉', placeUrl:'onsen-kusatsu.html',    img:'img/result-sulfur.jpg'},
+  alkali:  {name:'とろける系センシティブ派',    sense:'アルカリ性単純温泉', copy:'お湯に包まれると、全部どうでもよくなる。',               place:'由布院温泉',placeUrl:'onsen-yufuin.html',    img:'img/result-alkali.jpg'},
+  bicarb:  {name:'さっぱり美意識派',           sense:'炭酸水素塩泉',     copy:'湯上がりのあの感触が、また来させる。',                   place:'黒川温泉', placeUrl:'onsen-kurokawa.html',   img:'img/result-bicarb.jpg'},
+  chloride:{name:'芯から温まり隊',             sense:'塩化物泉',         copy:'湯冷めしない。その夜ずっと、からだがあったかい。',         place:'登別温泉', placeUrl:'onsen-noboribetsu.html',img:'img/result-chloride.jpg'},
+  simple:  {name:'何でも受け入れる温泉マスター', sense:'単純温泉',         copy:'やさしいお湯が、じんわりからだに沁みてくる。',             place:'道後温泉', placeUrl:'onsen-dogo.html',       img:'img/result-simple.jpg'},
+  acid:    {name:'刺激を求めるツウ派',          sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             place:'玉川温泉', placeUrl:'onsen-tamagawa.html',   img:'img/result-acid.jpg'},
+  iron:    {name:'鉄分補給・ミネラル通',        sense:'含鉄泉',           copy:'茶褐色の湯に、旅の重みを感じる。',                       place:'有馬温泉', placeUrl:'onsen-arima.html',      img:'img/result-chloride.jpg'},
+  co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     place:'長湯温泉', placeUrl:'onsen-nagayu.html',     img:'img/result-simple.jpg'},
 };
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
 function calcType(){
-  const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0};
-  const q0={solo:['sulfur','alkali'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','simple']};
-  const q1={clear:['bicarb','chloride'],milky:['sulfur','alkali'],brown:['chloride','simple'],green:['acid','sulfur']};
-  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['bicarb','chloride'],earthy:['chloride','simple']};
-  const q3={drink:['chloride','simple'],sleep:['alkali','simple'],photo:['sulfur','bicarb'],skin:['bicarb','alkali']};
+  // 各タイプがちょうど2スロット分の1位(+2点)を持つ均等設計
+  // q0: acid(solo), simple(family), sulfur(secret), bicarb(luxury)
+  // q1: co2(clear), alkali(milky), iron(brown), acid(green)
+  // q2: sulfur(sulfur), alkali(mild), co2(none), chloride(earthy)
+  // q3: chloride(drink), simple(sleep), bicarb(photo), iron(skin)
+  const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0,iron:0,co2:0};
+  const q0={solo:['acid','sulfur'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
+  const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['acid','sulfur']};
+  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['chloride','iron']};
+  const q3={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['bicarb','co2'],skin:['iron','bicarb']};
   [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
 }
