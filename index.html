@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ゆずかん</title>
+<title>ゆずかん | 温泉泉質診断・全国91ヶ所の温泉地を解説</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <meta name="description" content="泉質が、わかる。草津・由布院・登別など全国の温泉を泉質データで解説。3問診断で自分に合う温泉がすぐわかる。">
 <meta property="og:title" content="ゆずかん — 泉質が、わかる。">
@@ -24,6 +24,7 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 :root{--bg:#ffffff;--bg2:#f7f7f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
 html{scroll-behavior:smooth;overflow-x:hidden;}
 body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:22px;}
@@ -58,7 +59,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #hero .hero-l,#hero .hero-r{position:relative;z-index:1;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
 .hero-en{font-size:8px;letter-spacing:6px;color:var(--sage-l);margin-bottom:28px;font-weight:400;opacity:0;transform:translateY(16px);}
-.hero-title{font-size:clamp(56px,7vw,96px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);}
+.hero-title{font-size:clamp(48px,5.5vw,80px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);white-space:nowrap;}
 .hero-sub{font-size:clamp(22px,2.2vw,30px);color:var(--mist);line-height:1.75;font-weight:500;margin-bottom:44px;opacity:0;transform:translateY(16px);}
 .hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:var(--cream);text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
 .hero-cta-label{font-size:9px;letter-spacing:4px;color:var(--sage-l);margin-bottom:10px;}
@@ -245,10 +246,10 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 .ft-nav a:hover{color:var(--sage-l);}
 .ft-copy{font-size:13px;color:var(--mist);letter-spacing:1.5px;white-space:nowrap;padding-top:4px;}
 @media(max-width:800px){
-  #hero{grid-template-columns:1fr;padding-top:80px;}
-  .hero-r{padding:48px 20px;order:-1;}
-  .hero-l{padding:40px 24px 60px;}
-  #yukataWrap{width:min(240px,70vw);}
+  #hero{grid-template-columns:1fr;padding-top:80px;min-height:auto;}
+  .hero-r{padding:28px 20px 0;order:-1;max-height:38vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .hero-l{padding:24px 24px 48px;}
+  #yukataWrap{width:min(170px,45vw);}
   .haku-g,.type-ch{grid-template-columns:1fr;gap:48px;}
   .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
   #map-teaser{padding:4vh 0;}
@@ -318,9 +319,10 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <section id="hero">
   <img class="hero-bg" src="img/hero-bg.gif" alt="">
   <div class="hero-l">
-    <h1 class="hero-title" id="hTitle">ゆずかん</h1>
-    <p class="hero-sub" id="hSub">泉質がわかると、<br>温泉がもっと好きになる。</p>
+    <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
+    <h2 class="hero-sub" id="hSub">泉質がわかると、<br>温泉がもっと好きになる。</h2>
     <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-q">今のあなたに合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
+    <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;letter-spacing:1px;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(90,122,106,.3);padding-bottom:2px;transition:color .2s;" onmouseover="this.style.color='var(--sage)'" onmouseout="this.style.color='var(--mist)'">全国91件の温泉地を見る →</a>
   </div>
   </div>
   <div class="hero-r">
@@ -762,7 +764,7 @@ function jmapShow(region,pinName){
   const list=region?jmapData.filter(d=>d.region===region):pinName?jmapData.filter(d=>d.name===pinName):[];
   nameEl.textContent=region||(list[0]&&list[0].region)||'－';
   if(!list.length){cardsEl.innerHTML='<p class="jmap-panel-empty">地図の地域か<br>温泉ピンをクリック</p>';return;}
-  cardsEl.innerHTML=list.map(d=>`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">📍 ${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`).join('');
+  cardsEl.innerHTML=list.map(d=>`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`).join('');
 }
 let activeRegionEl=null;
 (function initJapanMap(){
@@ -826,7 +828,7 @@ let activeRegionEl=null;
       g.addEventListener('click',()=>{
         if(activeRegionEl){activeRegionEl.style.fill='';activeRegionEl.style.filter='';activeRegionEl=null;}
         document.getElementById('jmapRegionName').textContent=d.region;
-        document.getElementById('jmapCards').innerHTML=`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">📍 ${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`;
+        document.getElementById('jmapCards').innerHTML=`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`;
       });
       g.querySelectorAll('.pin-wave').forEach((w,j)=>{
         const tl=gsap.timeline({repeat:-1,delay:i*.35+j*.75});
@@ -943,10 +945,11 @@ const TRIVIA=[
   const el=document.getElementById('triviaBody');
   if(el){const d=Math.floor(Date.now()/86400000);el.textContent=TRIVIA[d%TRIVIA.length];}
 })();
-/* お知らせ（外部ニュース・自動更新） */
+/* お知らせ（サイト更新情報） */
 const NEWS=[
-  {date:'2026-10-20',tag:'温泉研究',title:'炭酸泉の血流促進効果に関する臨床知見 — 血管拡張と入浴時間',src:'日本温泉気候物理医学会'},
-  {date:'2026-09-05',tag:'新着情報',title:'環境省「療養泉の泉質別適応症」最新改正版を公表',src:'環境省自然環境局',url:'https://www.env.go.jp/nature/onsen/'},
+  {date:'2026-12-20',tag:'記事更新',title:'東北・北海道の秘湯17件を新規追加。全国91件体制になりました',src:'ゆずかん',url:'onsen-list.html'},
+  {date:'2026-12-20',tag:'記事更新',title:'泉質診断をリニューアル。6泉質の結果カードに画像を追加しました',src:'ゆずかん',url:'#shindan'},
+  {date:'2026-12-10',tag:'記事更新',title:'草津・由布院・登別のFAQ構造化データに対応しました',src:'ゆずかん',url:'onsen-kusatsu.html'},
 ];
 /* 記事（サイト内コンテンツ） */
 const ARTICLES=[
