@@ -46,9 +46,9 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 .ft-copy{font-size:11px;color:var(--mist);}
 @media(max-width:600px){header{padding:0 20px;}.bread,.list-wrap{padding-left:20px;padding-right:20px;}.onsen-grid{grid-template-columns:1fr;}}
 </style>
-<meta name="description" content="全国38温泉地を泉質・地方で絞り込み。草津・登別・由布院・箱根・有馬など。pH・泉温・おすすめ効能つき。">
+<meta name="description" content="全国91温泉地を泉質・地方で絞り込み。草津・登別・由布院・秘湯・穴場まで網羅。pH・泉温・おすすめ効能つき。">
 <meta property="og:title" content="温泉地一覧 — ゆずかん">
-<meta property="og:description" content="全国38温泉地を泉質・地方で絞り込み。pH・泉温・おすすめ効能つき。">
+<meta property="og:description" content="全国91温泉地を泉質・地方で絞り込み。pH・泉温・おすすめ効能つき。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/onsen-list.html">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
@@ -87,7 +87,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
       <button class="filter-btn" data-region="tohoku">東北</button>
       <button class="filter-btn" data-region="kanto">関東</button>
       <button class="filter-btn" data-region="chubu">中部</button>
-      <button class="filter-btn" data-region="kansai">関西</button>
+      <button class="filter-btn" data-region="kansai">関西・中国・四国</button>
       <button class="filter-btn" data-region="kyushu">九州</button>
     </div>
     <div class="filter-group">
@@ -150,6 +150,59 @@ const ONSEN = [
   {name:'雲仙温泉',pref:'長崎県',type:'硫黄泉・酸性泉',ph:'2〜4',temp:'60〜90℃',tags:['皮膚病','殺菌'],region:'kyushu',url:'onsen-unzen.html',live:true},
   {name:'地獄温泉',pref:'熊本県',type:'硫黄泉',ph:'4〜6',temp:'60〜80℃',tags:['皮膚病'],region:'kyushu',url:'onsen-jigoku.html',live:true},
   {name:'増富温泉',pref:'山梨県',type:'炭酸水素塩泉（放射能泉）',ph:'5〜6',temp:'30〜40℃',tags:['免疫','疲労回復'],region:'chubu',url:'onsen-masutomi.html',live:true},
+  {name:'旭岳温泉',pref:'北海道',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復','登山'],region:'hokkaido',url:'onsen-asahidake.html',live:true},
+  {name:'十勝岳温泉',pref:'北海道',type:'含鉄泉',ph:'2〜3',temp:'40〜60℃',tags:['皮膚病','保温'],region:'hokkaido',url:'onsen-tokachidake.html',live:true},
+  {name:'ニセコ温泉郷',pref:'北海道',type:'硫黄泉',ph:'2〜4',temp:'50〜80℃',tags:['皮膚病','殺菌'],region:'hokkaido',url:'onsen-niseko.html',live:true},
+  {name:'支笏湖温泉',pref:'北海道',type:'単純温泉',ph:'7〜8',temp:'40〜60℃',tags:['疲労回復','美肌'],region:'hokkaido',url:'onsen-shikotsu.html',live:true},
+  {name:'酸ヶ湯温泉',pref:'青森県',type:'酸性泉',ph:'2〜3',temp:'50〜70℃',tags:['皮膚病','殺菌'],region:'tohoku',url:'onsen-sukayu.html',live:true},
+  {name:'谷地温泉',pref:'青森県',type:'含硫黄泉',ph:'5〜6',temp:'30〜40℃',tags:['神経痛','美肌'],region:'tohoku',url:'onsen-yachi.html',live:true},
+  {name:'不老ふ死温泉',pref:'青森県',type:'含鉄泉',ph:'6〜7',temp:'40〜60℃',tags:['美肌','保温'],region:'tohoku',url:'onsen-furofushi.html',live:true},
+  {name:'須川高原温泉',pref:'岩手県',type:'酸性泉',ph:'2〜3',temp:'50〜70℃',tags:['皮膚病','殺菌'],region:'tohoku',url:'onsen-sukawa.html',live:true},
+  {name:'網張温泉',pref:'岩手県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'tohoku',url:'onsen-amihara.html',live:true},
+  {name:'鉛温泉',pref:'岩手県',type:'単純温泉',ph:'7〜8',temp:'60〜80℃',tags:['疲労回復','神経痛'],region:'tohoku',url:'onsen-namari.html',live:true},
+  {name:'夏瀬温泉',pref:'秋田県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'tohoku',url:'onsen-natsuse.html',live:true},
+  {name:'玉川温泉',pref:'秋田県',type:'酸性泉',ph:'1.2',temp:'80〜90℃',tags:['皮膚病','殺菌'],region:'tohoku',url:'onsen-tamagawa.html',live:true},
+  {name:'肘折温泉',pref:'山形県',type:'炭酸水素塩泉',ph:'6〜7',temp:'50〜70℃',tags:['美肌','胃腸'],region:'tohoku',url:'onsen-hijiori.html',live:true},
+  {name:'銀山温泉',pref:'山形県',type:'塩化物泉',ph:'7〜8',temp:'60〜80℃',tags:['保温','疲労回復'],region:'tohoku',url:'onsen-ginzan.html',live:true},
+  {name:'滑川温泉',pref:'山形県',type:'硫酸塩泉',ph:'6〜7',temp:'40〜60℃',tags:['美肌','疲労回復'],region:'tohoku',url:'onsen-namerikawa.html',live:true},
+  {name:'瀬見温泉',pref:'山形県',type:'塩化物泉',ph:'7〜8',temp:'50〜70℃',tags:['神経痛','保温'],region:'tohoku',url:'onsen-semi.html',live:true},
+  {name:'鳴子温泉郷',pref:'宮城県',type:'硫黄泉・炭酸水素塩泉他',ph:'2〜9',temp:'50〜90℃',tags:['皮膚病','美肌'],region:'tohoku',url:'onsen-naruko.html',live:true},
+  {name:'青根温泉',pref:'宮城県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'tohoku',url:'onsen-aone.html',live:true},
+  {name:'中ノ沢温泉',pref:'福島県',type:'酸性泉',ph:'2〜3',temp:'50〜70℃',tags:['皮膚病','殺菌'],region:'tohoku',url:'onsen-nakanosawa.html',live:true},
+  {name:'檜枝岐温泉',pref:'福島県',type:'単純温泉',ph:'7〜8',temp:'40〜60℃',tags:['疲労回復'],region:'tohoku',url:'onsen-hinoemata.html',live:true},
+  {name:'高湯温泉',pref:'福島県',type:'含硫黄泉',ph:'2〜3',temp:'50〜70℃',tags:['皮膚病','殺菌'],region:'tohoku',url:'onsen-takayu.html',live:true},
+  {name:'四万温泉',pref:'群馬県',type:'塩化物泉',ph:'7〜8',temp:'50〜70℃',tags:['胃腸','美肌'],region:'kanto',url:'onsen-shima.html',live:true},
+  {name:'法師温泉',pref:'群馬県',type:'硫酸塩泉',ph:'7〜8',temp:'40〜50℃',tags:['神経痛','疲労回復'],region:'kanto',url:'onsen-hoshi.html',live:true},
+  {name:'老神温泉',pref:'群馬県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'kanto',url:'onsen-oigami.html',live:true},
+  {name:'奥鬼怒温泉郷',pref:'栃木県',type:'含硫黄泉',ph:'6〜8',temp:'50〜80℃',tags:['皮膚病','美肌'],region:'kanto',url:'onsen-okukinu.html',live:true},
+  {name:'中房温泉',pref:'長野県',type:'単純硫黄泉',ph:'2〜4',temp:'50〜80℃',tags:['皮膚病','殺菌'],region:'chubu',url:'onsen-nakabusa.html',live:true},
+  {name:'渋温泉',pref:'長野県',type:'塩化物泉',ph:'7〜8',temp:'60〜90℃',tags:['神経痛','保温'],region:'chubu',url:'onsen-shibu.html',live:true},
+  {name:'別所温泉',pref:'長野県',type:'単純温泉',ph:'7〜9',temp:'40〜60℃',tags:['美肌','疲労回復'],region:'chubu',url:'onsen-bessho.html',live:true},
+  {name:'関温泉',pref:'新潟県',type:'含鉄泉',ph:'6〜7',temp:'40〜60℃',tags:['皮膚病','保温'],region:'chubu',url:'onsen-seki.html',live:true},
+  {name:'咲花温泉',pref:'新潟県',type:'重曹泉',ph:'9〜10',temp:'50〜70℃',tags:['美肌','疲労回復'],region:'chubu',url:'onsen-sakihana.html',live:true},
+  {name:'山代温泉',pref:'石川県',type:'硫酸塩泉',ph:'7〜8',temp:'60〜80℃',tags:['疲労回復','神経痛'],region:'chubu',url:'onsen-yamashiro.html',live:true},
+  {name:'山中温泉',pref:'石川県',type:'塩化物泉',ph:'7〜8',temp:'50〜70℃',tags:['神経痛','美肌'],region:'chubu',url:'onsen-yamanaka.html',live:true},
+  {name:'和倉温泉',pref:'石川県',type:'塩化物泉',ph:'7〜8',temp:'60〜90℃',tags:['神経痛','保温'],region:'chubu',url:'onsen-wakura.html',live:true},
+  {name:'宇奈月温泉',pref:'富山県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'chubu',url:'onsen-unazuki.html',live:true},
+  {name:'あわら温泉',pref:'福井県',type:'塩化物泉',ph:'7〜8',temp:'50〜70℃',tags:['神経痛','保温'],region:'chubu',url:'onsen-awara.html',live:true},
+  {name:'湯の峰温泉',pref:'和歌山県',type:'炭酸水素塩泉',ph:'7〜8',temp:'60〜80℃',tags:['美肌','疲労回復'],region:'kansai',url:'onsen-yunomi.html',live:true},
+  {name:'川湯温泉',pref:'和歌山県',type:'炭酸水素塩泉',ph:'6〜7',temp:'60〜80℃',tags:['美肌','胃腸'],region:'kansai',url:'onsen-kawayu.html',live:true},
+  {name:'龍神温泉',pref:'和歌山県',type:'炭酸水素塩泉',ph:'8〜9',temp:'40〜60℃',tags:['美肌'],region:'kansai',url:'onsen-ryujin.html',live:true},
+  {name:'温泉津温泉',pref:'島根県',type:'含鉄泉',ph:'6〜7',temp:'40〜60℃',tags:['疲労回復','保温'],region:'kansai',url:'onsen-yunotsu.html',live:true},
+  {name:'長門湯本温泉',pref:'山口県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'kansai',url:'onsen-nagato-yumoto.html',live:true},
+  {name:'湯田温泉',pref:'山口県',type:'単純温泉',ph:'9〜10',temp:'60〜80℃',tags:['美肌','疲労回復'],region:'kansai',url:'onsen-yuda.html',live:true},
+  {name:'祖谷温泉',pref:'徳島県',type:'単純温泉',ph:'7〜8',temp:'40〜60℃',tags:['疲労回復'],region:'kansai',url:'onsen-iya.html',live:true},
+  {name:'奥道後温泉',pref:'愛媛県',type:'単純温泉',ph:'7〜8',temp:'40〜60℃',tags:['疲労回復','美肌'],region:'kansai',url:'onsen-okudogo.html',live:true},
+  {name:'こんぴら温泉',pref:'香川県',type:'単純温泉',ph:'7〜8',temp:'40〜60℃',tags:['疲労回復'],region:'kansai',url:'onsen-konpira.html',live:true},
+  {name:'平山温泉',pref:'熊本県',type:'単純温泉',ph:'9〜10',temp:'40〜60℃',tags:['美肌'],region:'kyushu',url:'onsen-hirayama.html',live:true},
+  {name:'山鹿温泉',pref:'熊本県',type:'単純温泉',ph:'7〜9',temp:'50〜70℃',tags:['美肌','疲労回復'],region:'kyushu',url:'onsen-yamaga.html',live:true},
+  {name:'湯平温泉',pref:'大分県',type:'炭酸水素塩泉',ph:'7〜8',temp:'50〜70℃',tags:['美肌','胃腸'],region:'kyushu',url:'onsen-yuhira.html',live:true},
+  {name:'筋湯温泉',pref:'大分県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['神経痛','疲労回復'],region:'kyushu',url:'onsen-sujiyu.html',live:true},
+  {name:'人吉温泉',pref:'熊本県',type:'炭酸水素塩泉',ph:'7〜8',temp:'40〜60℃',tags:['美肌','疲労回復'],region:'kyushu',url:'onsen-hitoyoshi.html',live:true},
+  {name:'妙見温泉',pref:'鹿児島県',type:'炭酸水素塩泉',ph:'7〜8',temp:'40〜60℃',tags:['美肌','疲労回復'],region:'kyushu',url:'onsen-myoken.html',live:true},
+  {name:'吹上温泉',pref:'鹿児島県',type:'単純温泉',ph:'7〜8',temp:'50〜70℃',tags:['疲労回復'],region:'kyushu',url:'onsen-fukiage.html',live:true},
+  {name:'小浜温泉',pref:'長崎県',type:'塩化物泉',ph:'7〜8',temp:'80〜105℃',tags:['神経痛','保温'],region:'kyushu',url:'onsen-obama.html',live:true},
+  {name:'武雄温泉',pref:'佐賀県',type:'塩化物泉',ph:'7〜8',temp:'50〜70℃',tags:['神経痛','疲労回復'],region:'kyushu',url:'onsen-takeo.html',live:true},
 ];
 
 let activeRegion='all',activeType='all';
