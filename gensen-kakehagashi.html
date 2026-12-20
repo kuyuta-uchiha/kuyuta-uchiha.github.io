@@ -270,7 +270,8 @@ a:hover{text-decoration:underline;}
     <div class="compare">
       <!-- Card A: 掛け流し -->
       <div class="compare-card compare-card--a" id="cmpA">
-        <div class="compare-card-body" style="padding-top:28px;">
+        <video src="img/kakehagashi-flow.mp4" autoplay muted loop playsinline style="width:100%;display:block;border-radius:14px 14px 0 0;aspect-ratio:16/9;object-fit:cover;"></video>
+        <div class="compare-card-body">
           <span class="compare-label">SOURCE FLOW</span>
           <div class="compare-title">源泉掛け流し</div>
           <ul class="point-list" style="margin:0;">
@@ -281,78 +282,9 @@ a:hover{text-decoration:underline;}
         </div>
       </div>
 
-      <!-- Card B: 循環ろ過 circular -->
+      <!-- Card B: 循環ろ過 -->
       <div class="compare-card compare-card--b" id="cmpB">
-        <svg viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
-          <rect width="460" height="300" fill="#f0f0ee"/>
-          <defs>
-            <clipPath id="cb-tub-clip">
-              <rect x="165" y="14" width="130" height="52" rx="8"/>
-            </clipPath>
-            <marker id="cb-arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-              <polygon points="0,1.5 8,4.5 0,7.5" fill="rgba(26,40,32,.45)"/>
-            </marker>
-          </defs>
-
-          <!-- Hidden loop path for animateMotion -->
-          <path id="cb-loop" d="M 230,66 C 150,66 55,105 55,162 C 55,219 108,255 180,261 C 200,263 215,263 230,263 C 245,263 260,263 280,261 C 352,255 405,219 405,162 C 405,105 310,66 230,66 Z" fill="none" visibility="hidden"/>
-
-          <!-- Nodes -->
-          <!-- 浴槽 (top) -->
-          <rect x="165" y="14" width="130" height="52" rx="8" fill="rgba(26,40,32,0.07)" stroke="rgba(26,40,32,0.28)" stroke-width="2"/>
-          <rect x="170" y="40" width="120" height="22" fill="rgba(26,40,32,0.09)" clip-path="url(#cb-tub-clip)">
-            <animate attributeName="opacity" values="1;1.4;1" dur="2s" repeatCount="indefinite"/>
-          </rect>
-          <path d="M173,47 Q183,43 193,47 Q203,51 213,47 Q223,43 233,47 Q243,51 253,47 Q263,43 273,47 Q283,51 288,47" fill="none" stroke="rgba(26,40,32,0.2)" stroke-width="1.2" clip-path="url(#cb-tub-clip)">
-            <animate attributeName="d" dur="2s" repeatCount="indefinite"
-              values="M173,47 Q183,43 193,47 Q203,51 213,47 Q223,43 233,47 Q243,51 253,47 Q263,43 273,47 Q283,51 288,47;
-                      M173,43 Q183,47 193,43 Q203,39 213,43 Q223,47 233,43 Q243,39 253,43 Q263,47 273,43 Q283,39 288,43;
-                      M173,47 Q183,43 193,47 Q203,51 213,47 Q223,43 233,47 Q243,51 253,47 Q263,43 273,47 Q283,51 288,47"/>
-          </path>
-          <text x="230" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#112018" font-family="'Zen Maru Gothic',sans-serif">浴槽</text>
-
-          <!-- 吸水・回収 (left) -->
-          <rect x="18" y="142" width="114" height="40" rx="20" fill="rgba(26,40,32,0.05)" stroke="rgba(26,40,32,0.22)" stroke-width="1.5"/>
-          <text x="75" y="167" text-anchor="middle" font-size="12" fill="#1a2820" font-family="'Zen Maru Gothic',sans-serif">吸水・回収</text>
-
-          <!-- 設備 (bottom) -->
-          <rect x="100" y="238" width="260" height="42" rx="21" fill="rgba(26,40,32,0.07)" stroke="rgba(26,40,32,0.28)" stroke-width="1.5"/>
-          <text x="230" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#112018" font-family="'Zen Maru Gothic',sans-serif">ポンプ → ろ過 → 消毒</text>
-          <text x="230" y="272" text-anchor="middle" font-size="9" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">（レジオネラ菌対策）</text>
-
-          <!-- 戻り口 (right) -->
-          <rect x="328" y="142" width="114" height="40" rx="20" fill="rgba(26,40,32,0.05)" stroke="rgba(26,40,32,0.22)" stroke-width="1.5"/>
-          <text x="385" y="167" text-anchor="middle" font-size="12" fill="#1a2820" font-family="'Zen Maru Gothic',sans-serif">戻し口</text>
-
-          <!-- Curved arrow segments -->
-          <!-- 浴槽 → 吸水 -->
-          <path d="M 190,66 C 130,80 65,108 65,142" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
-            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
-          </path>
-          <!-- 吸水 → 設備 -->
-          <path d="M 65,182 C 65,230 102,252 118,258" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
-            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
-          </path>
-          <!-- 設備 → 戻り -->
-          <path d="M 342,258 C 365,252 395,228 395,182" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
-            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
-          </path>
-          <!-- 戻り → 浴槽 -->
-          <path d="M 395,142 C 395,105 318,70 270,66" stroke="rgba(26,40,32,.4)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#cb-arr)">
-            <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.7s" repeatCount="indefinite"/>
-          </path>
-
-          <!-- 3 moving particles around the loop -->
-          <circle r="6" fill="#5a7a6a" opacity="0.9">
-            <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#cb-loop"/></animateMotion>
-          </circle>
-          <circle r="6" fill="#5a7a6a" opacity="0.9">
-            <animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite"><mpath href="#cb-loop"/></animateMotion>
-          </circle>
-          <circle r="6" fill="#5a7a6a" opacity="0.9">
-            <animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite"><mpath href="#cb-loop"/></animateMotion>
-          </circle>
-        </svg>
+        <video src="img/junkan-roka.mp4" autoplay muted loop playsinline style="width:100%;display:block;border-radius:14px 14px 0 0;aspect-ratio:16/9;object-fit:cover;"></video>
         <div class="compare-card-body">
           <span class="compare-label">CIRCULATION</span>
           <div class="compare-title">循環ろ過</div>
