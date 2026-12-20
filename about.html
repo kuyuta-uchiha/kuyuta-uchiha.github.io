@@ -54,6 +54,16 @@ a:hover{text-decoration:underline;}
 .three-title{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.4;}
 .three-body{font-size:15px;color:var(--mist);line-height:2.1;}
 
+.name-sec{padding:10vh 10vw;border-bottom:1px solid rgba(26,40,32,.06);}
+.name-in{max-width:720px;margin:0 auto;}
+.name-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage);display:block;margin-bottom:36px;opacity:0;transform:translateY(12px);}
+.name-kanji{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;opacity:0;transform:translateY(20px);}
+.name-yu{font-size:clamp(72px,12vw,140px);font-weight:700;color:var(--sage);line-height:1;letter-spacing:-4px;}
+.name-plus{font-size:clamp(28px,4vw,48px);font-weight:400;color:var(--sage-l);align-self:center;padding:0 8px;}
+.name-zukan{font-size:clamp(72px,12vw,140px);font-weight:700;color:var(--deep);line-height:1;letter-spacing:-4px;}
+.name-read{font-size:14px;letter-spacing:8px;color:var(--mist);margin-bottom:36px;opacity:0;transform:translateY(12px);}
+.name-body{font-size:17px;line-height:2.6;color:var(--ink);opacity:0;transform:translateY(16px);}
+
 .cta-wrap{background:var(--cream);padding:8vh 10vw;text-align:center;}
 .cta-in{max-width:600px;margin:0 auto;}
 .cta-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:20px;display:block;}
@@ -114,6 +124,19 @@ a:hover{text-decoration:underline;}
   </div>
 </section>
 
+<section class="name-sec">
+  <div class="name-in">
+    <span class="name-eyebrow" id="ne">NAME</span>
+    <div class="name-kanji" id="nk">
+      <span class="name-yu">湯</span>
+      <span class="name-plus">+</span>
+      <span class="name-zukan">図鑑</span>
+    </div>
+    <div class="name-read" id="nr">ゆずかん</div>
+    <p class="name-body" id="nb">お湯の図鑑。日本中の温泉と、そのお湯が持つ力を、一冊の図鑑のように集めていく。そんな思いを、この名前に込めました。</p>
+  </div>
+</section>
+
 <section class="three-wrap">
   <div class="three-in">
     <span class="three-label">このサイトが大切にしていること</span>
@@ -158,6 +181,12 @@ gsap.to('.hero-lead',{opacity:1,y:0,duration:.7,delay:.5});
   const el=document.getElementById(id);
   if(el) gsap.to(el,{opacity:1,y:0,duration:.7,scrollTrigger:{trigger:el,start:'top 88%'}});
 });
+['ne','nr','nb'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) gsap.to(el,{opacity:1,y:0,duration:.7,scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+const nk=document.getElementById('nk');
+if(nk) gsap.to(nk,{opacity:1,y:0,duration:.9,scrollTrigger:{trigger:nk,start:'top 85%'}});
 gsap.to('#qt',{opacity:1,y:0,duration:.8,scrollTrigger:{trigger:'#qt',start:'top 85%'}});
 gsap.to('#qb',{opacity:1,y:0,duration:.7,delay:.2,scrollTrigger:{trigger:'#qb',start:'top 88%'}});
 document.querySelectorAll('.three-item').forEach((el,i)=>{
