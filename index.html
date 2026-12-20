@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ゆずかん | 温泉泉質診断・全国92ヶ所の温泉地を解説</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<meta name="description" content="泉質が、わかる。草津・由布院・登別など全国の温泉を泉質データで解説。4問診断で自分に合う温泉がすぐわかる。">
+<meta name="description" content="泉質が、わかる。草津・由布院・登別など全国の温泉を泉質データで解説。5問診断で9タイプから自分に合う温泉がすぐわかる。">
 <meta property="og:title" content="ゆずかん — 泉質が、わかる。">
-<meta property="og:description" content="泉質が、わかる。草津・由布院・登別など全国の温泉を泉質データで解説。4問診断で自分に合う温泉がすぐわかる。">
+<meta property="og:description" content="泉質が、わかる。草津・由布院・登別など全国の温泉を泉質データで解説。5問診断で9タイプから自分に合う温泉がすぐわかる。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kuyuta-uchiha.github.io/">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ゆずかん — 泉質が、わかる。">
-<meta name="twitter:description" content="4問診断で自分に合う温泉がすぐわかる。">
+<meta name="twitter:description" content="5問診断で9タイプから自分に合う温泉がすぐわかる。">
 <meta name="twitter:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
 <link rel="canonical" href="https://kuyuta-uchiha.github.io/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -338,7 +338,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-lead" id="shLead">4問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em></p>
+    <p class="sh-lead" id="shLead">5問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em></p>
     <div class="quiz" id="quiz">
       <div class="qprog">
         <div class="qd on" id="d0"></div>
@@ -901,7 +901,7 @@ const TRIVIA=[
 /* お知らせ（サイト更新情報） */
 const NEWS=[
   {date:'2026-12-20',tag:'記事更新',title:'尻焼温泉を追加。群馬・川底から湧く野湯を全国92件目として掲載しました',src:'ゆずかん',url:'onsen-list.html'},
-  {date:'2026-12-20',tag:'記事更新',title:'泉質診断をリニューアル。6泉質の結果カードに画像を追加しました',src:'ゆずかん',url:'#shindan'},
+  {date:'2026-12-21',tag:'記事更新',title:'泉質診断を強化。5問・9タイプで硫酸塩泉など新タイプ追加',src:'ゆずかん',url:'#shindan'},
   {date:'2026-12-10',tag:'記事更新',title:'草津・由布院・登別の記事をリニューアル。よくある質問コーナーを追加しました',src:'ゆずかん',url:'onsen-kusatsu.html'},
 ];
 /* 記事（サイト内コンテンツ） */
@@ -938,9 +938,9 @@ function calcType(){
   const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0,iron:0,co2:0,sulfate:0};
   const q0={solo:['acid','co2'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
   const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['sulfate','acid']};
-  const q2={sulfur:['sulfur','sulfate'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['chloride','iron']};
-  const q3={silky:['alkali','bicarb'],tingly:['acid','sulfur'],warm:['chloride','sulfate'],fresh:['co2','simple']};
-  const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['bicarb','co2'],skin:['iron','bicarb']};
+  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['chloride','iron']};
+  const q3={silky:['alkali','bicarb'],tingly:['acid','sulfur'],warm:['sulfate','chloride'],fresh:['co2','simple']};
+  const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['sulfate','bicarb'],skin:['iron','bicarb']};
   [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
 }
