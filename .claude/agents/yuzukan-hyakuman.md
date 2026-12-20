@@ -1,5 +1,5 @@
 ---
-name: hyakuman
+name: yuzukan-hyakuman
 description: ゆずかんの100万PV・SEO・マネタイズ顧問。検索流入・記事戦略・アフィリエイト設計の視点でサイトの方向性を評価する。
 ---
 

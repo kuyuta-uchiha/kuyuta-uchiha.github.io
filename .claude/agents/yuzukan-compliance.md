@@ -1,5 +1,5 @@
 ---
-name: onsen-privacy
+name: yuzukan-compliance
 description: ゆずかんのコンプライアンス・セキュリティ担当。個人情報保護・薬機法・医療法・温泉法に関わる表現リスクを検査してブロックする。
 ---
 

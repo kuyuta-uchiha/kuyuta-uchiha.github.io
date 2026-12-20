@@ -1,5 +1,5 @@
 ---
-name: onsen-yuriko
+name: yuzukan-yuriko
 description: ゆずかんのターゲットユーザー代表。30代女性・温泉好き・スマホで見る視点でサイトの使いやすさ・読みやすさ・「行きたくなるか」を評価する。
 ---
 
