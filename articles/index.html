@@ -69,15 +69,15 @@ a:hover{text-decoration:underline;}
 
 <script>
 const ARTICLES=[
-  {date:'2026-12-20',tag:'箱根温泉',title:'箱根温泉 — 17の温泉地、多彩な泉質が生まれる理由',desc:'17の源泉地が一堂に集まる理由を、地質と歴史から読み解きます。',url:'onsen-hakone.html'},
-  {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',desc:'金泉の赤とほぼ透明な銀泉、2つの湯の違いを化学で解説します。',url:'onsen-arima.html'},
-  {date:'2026-12-20',tag:'別府温泉',title:'別府温泉 — 源泉数日本一、10種類の泉質が並ぶ聖地',desc:'「地獄めぐり」だけじゃない。日本一の源泉数を誇る聖地の全貌。',url:'onsen-beppu.html'},
-  {date:'2026-12-20',tag:'乳頭温泉',title:'乳頭温泉郷 — 7宿7泉質、硫化水素型の白濁が生まれる理由',desc:'7宿それぞれ異なる泉質。硫化水素が白濁をつくる仕組みとは。',url:'onsen-nyuto.html'},
-  {date:'2026-12-20',tag:'蔵王温泉',title:'蔵王温泉 — pH1.4の強酸性、姫の湯が肌をつるつるにする仕組み',desc:'pH1.4は日本有数の強酸性。なぜこれほど強くなるのかを解説。',url:'onsen-zao.html'},
-  {date:'2026-12-10',tag:'草津温泉',title:'草津温泉の泉質を化学で読む — pH 1.6の正体',desc:'pH1.6の強酸の正体を、成分表から丁寧に読み解きます。',url:'onsen-kusatsu.html'},
-  {date:'2026-11-28',tag:'登別温泉',title:'登別温泉に9種類の泉質が並ぶ理由、地質から解説',desc:'同じ温泉地に9種類の泉質。地球の仕組みが生んだ奇跡の聖地。',url:'onsen-noboribetsu.html'},
-  {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉「美肌の湯」の正体はアルカリのけん化反応',desc:'「美肌の湯」は科学的に説明できます。アルカリが肌に起こすこと。',url:'onsen-yufuin.html'},
-  {date:'2026-12-01',tag:'単純温泉',title:'単純温泉とは — 「単純」は弱さの名前じゃない',desc:'日本で最も多い泉質なのに誤解されがちな「単純温泉」の正体。',url:'tanjun-onsen.html'},
+  {date:'2026-12-20',tag:'箱根温泉',title:'箱根温泉 — 17の温泉地、多彩な泉質が生まれる理由',desc:'17の源泉地が一堂に集まる理由を、地質と歴史から読み解きます。',url:'../onsen-hakone.html'},
+  {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',desc:'金泉の赤とほぼ透明な銀泉、2つの湯の違いを化学で解説します。',url:'../onsen-arima.html'},
+  {date:'2026-12-20',tag:'別府温泉',title:'別府温泉 — 源泉数日本一、10種類の泉質が並ぶ聖地',desc:'「地獄めぐり」だけじゃない。日本一の源泉数を誇る聖地の全貌。',url:'../onsen-beppu.html'},
+  {date:'2026-12-20',tag:'乳頭温泉',title:'乳頭温泉郷 — 7宿7泉質、硫化水素型の白濁が生まれる理由',desc:'7宿それぞれ異なる泉質。硫化水素が白濁をつくる仕組みとは。',url:'../onsen-nyuto.html'},
+  {date:'2026-12-20',tag:'蔵王温泉',title:'蔵王温泉 — pH1.4の強酸性、姫の湯が肌をつるつるにする仕組み',desc:'pH1.4は日本有数の強酸性。なぜこれほど強くなるのかを解説。',url:'../onsen-zao.html'},
+  {date:'2026-12-10',tag:'草津温泉',title:'草津温泉の泉質を化学で読む — pH 1.6の正体',desc:'pH1.6の強酸の正体を、成分表から丁寧に読み解きます。',url:'../onsen-kusatsu.html'},
+  {date:'2026-11-28',tag:'登別温泉',title:'登別温泉に9種類の泉質が並ぶ理由、地質から解説',desc:'同じ温泉地に9種類の泉質。地球の仕組みが生んだ奇跡の聖地。',url:'../onsen-noboribetsu.html'},
+  {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉「美肌の湯」の正体はアルカリのけん化反応',desc:'「美肌の湯」は科学的に説明できます。アルカリが肌に起こすこと。',url:'../onsen-yufuin.html'},
+  {date:'2026-12-01',tag:'単純温泉',title:'単純温泉とは — 「単純」は弱さの名前じゃない',desc:'日本で最も多い泉質なのに誤解されがちな「単純温泉」の正体。',url:'../tanjun-onsen.html'},
 ];
 const list=document.getElementById('articleList');
 ARTICLES.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(a=>{

@@ -87,7 +87,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg.jpg') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
 #shindan>*{position:relative;z-index:1;}
 .sh-in{max-width:800px;margin:0 auto;}
-.sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--cream);margin-bottom:72px;opacity:0;transform:translateY(24px);}
+.sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--cream);margin-bottom:72px;opacity:0;transform:translateY(24px);word-break:keep-all;overflow-wrap:normal;}
 .sh-lead em{color:var(--sage-l);font-style:normal;}
 .quiz{opacity:0;transform:translateY(24px);}
 .qprog{display:flex;gap:6px;margin-bottom:40px;}
@@ -563,7 +563,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
       </svg>
     </div>
     <div class="jmap-panel" id="jmapPanel">
-      <div class="jmap-panel-hint">SELECT REGION</div>
+      <div class="jmap-panel-hint">地域を選んでください</div>
       <div class="jmap-panel-region" id="jmapRegionName">－</div>
       <div id="jmapCards">
         <p class="jmap-panel-empty">地図の地域か<br>温泉ピンをクリック</p>
@@ -824,6 +824,7 @@ let activeRegionEl=null;
       g.setAttribute('data-region',d.region);
       for(let j=0;j<3;j++){const w=document.createElementNS(ns,'circle');w.setAttribute('class','pin-wave');w.setAttribute('cx',String(px));w.setAttribute('cy',String(py));w.setAttribute('r','5');g.appendChild(w);}
       const c=document.createElementNS(ns,'circle');c.setAttribute('class','pin-core');c.setAttribute('cx',String(px));c.setAttribute('cy',String(py));c.setAttribute('r','5');g.appendChild(c);
+      const hit=document.createElementNS(ns,'circle');hit.setAttribute('cx',String(px));hit.setAttribute('cy',String(py));hit.setAttribute('r','18');hit.setAttribute('fill','transparent');hit.setAttribute('style','cursor:pointer;');g.appendChild(hit);
       pinsLayer.appendChild(g);
       g.addEventListener('click',()=>{
         if(activeRegionEl){activeRegionEl.style.fill='';activeRegionEl.style.filter='';activeRegionEl=null;}
