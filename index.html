@@ -941,7 +941,7 @@ function calcType(){
   const q0={solo:['acid','co2'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
   const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['sulfate','acid']};
   const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['iron','chloride']};
-  const q3={silky:['alkali','bicarb'],tingly:['acid','sulfur'],warm:['sulfate','chloride'],fresh:['co2','simple']};
+  const q3={silky:['bicarb','alkali'],tingly:['acid','sulfur'],warm:['sulfate','chloride'],fresh:['co2','simple']};
   const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['sulfate','bicarb'],skin:['iron','bicarb']};
   [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
