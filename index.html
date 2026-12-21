@@ -976,7 +976,7 @@ const TRIVIA=[
 ];
 (function(){
   const el=document.getElementById('triviaBody');
-  if(el){const d=Math.floor(Date.now()/86400000);el.textContent=TRIVIA[d%TRIVIA.length];}
+  if(el){const d=Math.floor((Date.now()+10800000)/86400000);el.textContent=TRIVIA[d%TRIVIA.length];}
 })();
 /* 今日のクイズ */
 const QUIZ=[
@@ -1089,7 +1089,7 @@ const QUIZ=[
   const ex=document.getElementById('qdExplain');
   const yuzu=document.getElementById('qdYuzu');
   if(!q)return;
-  const d=Math.floor(Date.now()/86400000);
+  const d=Math.floor((Date.now()+10800000)/86400000);
   const item=QUIZ[d%QUIZ.length];
   q.textContent=item.q;
   item.c.forEach((c,i)=>{
