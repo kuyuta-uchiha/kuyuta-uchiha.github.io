@@ -13,7 +13,11 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
 .logo svg{width:28px;height:28px;}
 .logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
-nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--ink);text-decoration:none;}
+.nav-toggle{display:none;}
+#hdrNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;}
+#hdrNav a{color:var(--ink);text-decoration:none;font-size:11px;letter-spacing:.05em;padding:4px 0;white-space:nowrap;}
+#hdrNav a:hover{color:var(--sage);}
+.nav-sep{width:1px;height:14px;background:rgba(28,16,8,.2);align-self:center;margin:0 4px;}
 .bread{padding:16px 48px;font-size:11px;color:var(--ink);}
 .bread a{color:var(--ink);text-decoration:none;}
 .bread span{margin:0 8px;opacity:.4;}
@@ -48,7 +52,17 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 .ft-links a{font-size:11px;color:rgba(248,252,250,.5);letter-spacing:2px;text-decoration:none;transition:color .2s;}
 .ft-links a:hover{color:rgba(248,252,250,.9);text-decoration:none;}
 .ft-copy{font-size:11px;color:var(--ink);}
-@media(max-width:600px){header{padding:0 20px;}.bread,.list-wrap{padding-left:20px;padding-right:20px;}.onsen-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){header{padding:0 20px;}.bread,.list-wrap{padding-left:20px;padding-right:20px;}.onsen-grid{grid-template-columns:1fr;}
+  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:#1c1008;border-radius:2px;transition:transform .3s,opacity .3s;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  #hdrNav{order:3;width:100%;flex:none;max-height:0;overflow:hidden;flex-direction:column;align-items:flex-start;transition:max-height .3s ease;}
+  #hdrNav.open{max-height:640px;overflow-y:auto;border-top:1px solid rgba(28,16,8,.06);}
+  #hdrNav a{padding:14px 8px;font-size:16px;border-bottom:1px solid rgba(28,16,8,.05);display:block;width:100%;}
+  .nav-sep{display:none;}
+}
 </style>
 <meta name="description" content="全国91温泉地を泉質・地方で絞り込み。草津・登別・由布院・秘湯・穴場まで網羅。pH・泉温・おすすめ効能つき。">
 <meta property="og:title" content="全国温泉地一覧 — 泉質・地域から探す | ゆずかん">
@@ -75,7 +89,8 @@ footer{background:var(--deep);padding:48px;text-align:center;}
     <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#8a3a1a" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#8a3a1a" stroke-width="1"/></svg>
     <span class="logo-name">ゆずかん</span>
   </a>
-  <nav><a href="faq.html">FAQ</a><a href="index.html">トップ</a></nav>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="index.html#types">泉質</a><a href="index.html#seibun">成分</a><a href="index.html#haku">白濁</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
 </header>
 <div class="bread"><a href="index.html">トップ</a><span>/</span>温泉地一覧</div>
 
@@ -272,5 +287,10 @@ render();
 <div style="text-align:right;padding:16px 0 0;opacity:.7;"><img src="img/yuzu-normal-mono.png" alt="" style="width:72px;"></div>
 <div style="text-align:left;padding:8px 48px 0;opacity:.7;"><img src="img/yuzu-steam-mono.png" alt="" style="width:56px;"></div>
 <div style="text-align:center;padding:16px 0 24px;"><img src="img/yuzu-zzz-mono.png" alt="" style="width:120px;opacity:.85;"></div>
+<script>
+  var t=document.getElementById('navToggle');
+  var n=document.getElementById('hdrNav');
+  if(t&&n){t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});}
+</script>
 </body>
 </html>
