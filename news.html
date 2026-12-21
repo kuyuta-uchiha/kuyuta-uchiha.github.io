@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>お知らせ一覧 | ゆずかん</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="温泉に関する研究・行政情報・サイト更新などのお知らせをまとめています。">
 <link rel="canonical" href="https://kuyuta-uchiha.github.io/news.html">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#ffffff;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+:root{--bg:#ffffff;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
 body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
 a{color:var(--sage);text-decoration:none;}
 a:hover{text-decoration:underline;}
@@ -90,7 +90,7 @@ const tagColors={
   '温泉研究':'background:rgba(58,122,104,.1);color:#3a7a68;',
   '新着情報':'background:rgba(80,120,170,.1);color:#5a8aaa;',
   '開業・閉業':'background:rgba(180,80,60,.08);color:#a05040;',
-  '記事更新':'background:rgba(26,40,32,.06);color:#5a7a6a;',
+  '記事更新':'background:rgba(28,16,8,.06);color:#5a7a6a;',
 };
 const list=document.getElementById('newsList');
 NEWS.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(n=>{

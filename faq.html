@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>よくある質問 — ゆずかん</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉と普通のお風呂（銭湯）の違いは？","acceptedAnswer":{"@type":"Answer","text":"温泉は地下から湧出する天然の温水・鉱水・水蒸気で、一定量以上の特定成分を含むもの（温泉法で定義）。溶存物質・温度・成分量のいずれかが基準を超えれば温泉と認定されます。"}},{"@type":"Question","name":"温泉のpHって何のことですか？","acceptedAnswer":{"@type":"Answer","text":"pH（ペーハー）は水の酸性・アルカリ性の強さを示す指標。7が中性で、低いほど酸性（草津pH1.6）、高いほどアルカリ性（由布院pH8.3〜9.2）。pH値が肌への刺激の強さや美肌効果と密接に関係します。"}},{"@type":"Question","name":"白濁した温泉はなぜ白い？","acceptedAnswer":{"@type":"Answer","text":"硫黄成分がコロイド状の微粒子（元素硫黄）になって光を散乱させるためです（チンダル現象）。粒子のサイズが可視光の波長と同程度のとき、光が散乱して白く見えます。霧や牛乳が白い原理と同じです。"}},{"@type":"Question","name":"温泉は毎日入っても良い？","acceptedAnswer":{"@type":"Answer","text":"一般的な単純温泉・塩化物泉は毎日入浴しても問題ありません。ただし、強酸性泉（pH3未満）や強アルカリ性泉は皮膚への刺激が強いため、連日入浴する場合は入浴時間を短めにするのが安全です。"}},{"@type":"Question","name":"子どもは何歳から温泉に入れる？","acceptedAnswer":{"@type":"Answer","text":"3歳以上であれば一般的な温泉は問題ありません。ただし、強酸性・強アルカリ性・高温の温泉は子どもには刺激が強すぎる場合があります。草津などの酸性泉では3歳未満の入浴を避けることをお勧めします。"}}]}
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+:root{--bg:#f7f1e8;--bg2:#f0ece3;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
 body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
-header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
 .logo svg{width:28px;height:28px;}
 .logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
@@ -28,11 +28,11 @@ nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text
 .search-input:focus{border-color:var(--sage);}
 .cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
 .cat-btn{font-size:11px;padding:7px 18px;border:1px solid rgba(26,40,32,.15);border-radius:30px;background:none;font-family:inherit;color:var(--mist);cursor:pointer;transition:all .18s;}
-.cat-btn.active,.cat-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.06);}
+.cat-btn.active,.cat-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(138,58,26,.05);}
 .faq-section{margin-bottom:48px;}
 .faq-section-title{font-size:14px;font-weight:500;letter-spacing:2px;color:var(--sage);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(58,122,104,.2);}
 details{border:1px solid rgba(26,40,32,.1);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:all .2s;}
-details[open]{border-color:rgba(58,122,104,.3);}
+details[open]{border-color:rgba(138,58,26,.25);}
 summary{padding:18px 20px;cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;}
 summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
 details[open] summary::after{content:'−';}
@@ -41,7 +41,7 @@ details[open] summary::after{content:'−';}
 .sidebar{position:sticky;top:80px;}
 .popular-box{background:var(--bg2);border-radius:12px;padding:24px;margin-bottom:24px;}
 .popular-title{font-size:10px;letter-spacing:3px;color:var(--sage);margin-bottom:16px;}
-.popular-link{display:block;font-size:13px;color:var(--mist);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(26,40,32,.06);transition:color .2s;}
+.popular-link{display:block;font-size:13px;color:var(--mist);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(28,16,8,.06);transition:color .2s;}
 .popular-link:hover{color:var(--sage);}
 .booking-box{background:var(--deep);border-radius:12px;padding:24px;}
 .booking-title{font-size:10px;letter-spacing:3px;color:var(--sage-l);margin-bottom:16px;}

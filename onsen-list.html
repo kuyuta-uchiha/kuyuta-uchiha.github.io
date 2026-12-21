@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全国温泉地一覧 — 泉質・地域から探す | ゆずかん</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#edf4f1;--bg2:#f4f9f7;--ink:#1a2820;--sage:#3a7a68;--sage-l:#8aaa96;--mist:#5a7a6a;--deep:#112018;--cream:#f8fcfa;}
+:root{--bg:#f7f1e8;--bg2:#f0ece3;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
 body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;}
-header{background:rgba(237,244,241,.95);border-bottom:1px solid rgba(26,40,32,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
 .logo svg{width:28px;height:28px;}
 .logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
@@ -24,12 +24,12 @@ nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text
 .filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .filter-label{font-size:10px;letter-spacing:2px;color:var(--mist);margin-right:4px;white-space:nowrap;}
 .filter-btn{font-size:11px;padding:6px 16px;border:1px solid rgba(26,40,32,.15);border-radius:30px;background:none;font-family:inherit;color:var(--mist);cursor:pointer;transition:all .18s;}
-.filter-btn.active,.filter-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(58,122,104,.06);}
+.filter-btn.active,.filter-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(138,58,26,.05);}
 .search-box{margin-bottom:32px;}
 .search-input{width:100%;max-width:400px;padding:12px 20px;border:1px solid rgba(26,40,32,.15);border-radius:30px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg2);outline:none;}
 .search-input:focus{border-color:var(--sage);}
 .onsen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
-.onsen-card{background:var(--bg2);border-radius:12px;border:1px solid rgba(26,40,32,.06);padding:20px;text-decoration:none;color:var(--ink);transition:all .2s;display:block;}
+.onsen-card{background:var(--bg2);border-radius:12px;border:1px solid rgba(28,16,8,.06);padding:20px;text-decoration:none;color:var(--ink);transition:all .2s;display:block;}
 .onsen-card:hover{border-color:var(--sage);transform:translateY(-2px);box-shadow:0 4px 20px rgba(58,122,104,.1);}
 .onsen-card.coming-soon{opacity:.5;pointer-events:none;cursor:default;}
 .card-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;}
@@ -37,7 +37,7 @@ nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--mist);text
 .card-pref{font-size:11px;color:var(--mist);}
 .card-badge{font-size:9px;padding:4px 10px;border-radius:20px;white-space:nowrap;}
 .badge-live{background:rgba(58,122,104,.12);color:var(--sage);}
-.badge-soon{background:rgba(26,40,32,.06);color:var(--mist);}
+.badge-soon{background:rgba(28,16,8,.06);color:var(--mist);}
 .card-type{font-size:12px;color:var(--sage);margin-bottom:8px;}
 .card-data{display:flex;gap:16px;font-size:11px;color:var(--mist);}
 .card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
