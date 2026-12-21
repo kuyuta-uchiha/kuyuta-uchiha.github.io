@@ -244,6 +244,27 @@ nav a.nav-onsen:hover{color:var(--ink);}
   .trivia-in{flex-direction:column;gap:8px;}
   .trivia-body{font-size:16px;}
 }
+/* 今日のクイズ */
+#quiz-daily{background:var(--bg);padding:56px 10vw;border-top:1px solid rgba(138,58,26,.12);}
+.qd-in{max-width:700px;margin:0 auto;}
+.qd-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:20px;}
+.qd-question{font-size:clamp(18px,2.5vw,24px);font-weight:700;color:var(--ink);line-height:1.7;margin-bottom:28px;}
+.qd-choices{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;}
+.qd-btn{background:var(--cream);border:1.5px solid rgba(28,16,8,.15);border-radius:8px;padding:14px 20px;font-size:16px;color:var(--ink);cursor:pointer;text-align:left;font-family:'Zen Maru Gothic',sans-serif;transition:border-color .2s,background .2s;}
+.qd-btn:hover:not(:disabled){border-color:var(--sage);background:rgba(138,58,26,.05);}
+.qd-btn.correct{border-color:#4a8a4a;background:rgba(74,138,74,.08);color:#2a5a2a;}
+.qd-btn.wrong{border-color:rgba(28,16,8,.2);background:rgba(28,16,8,.04);color:var(--mist);opacity:.6;}
+.qd-btn:disabled{cursor:default;}
+.qd-result{display:none;padding:20px 24px;border-radius:8px;font-size:16px;line-height:1.9;}
+.qd-result.show{display:block;}
+.qd-result.ok{background:rgba(74,138,74,.08);border-left:3px solid #4a8a4a;color:#2a5a2a;}
+.qd-result.ng{background:rgba(138,58,26,.06);border-left:3px solid var(--sage);color:var(--ink);}
+.qd-result-head{font-weight:700;font-size:17px;margin-bottom:8px;}
+.qd-yuzu{display:none;width:80px;float:right;margin:0 0 8px 16px;opacity:.85;}
+.qd-yuzu.show{display:block;}
+@media(max-width:800px){
+  #quiz-daily{padding:48px 6vw;}
+}
 footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(247,241,232,.12);}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
 .ft-logo{display:flex;align-items:center;gap:14px;}
@@ -353,6 +374,19 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <img src="img/yuzu-normal-mono.png" alt="" style="width:52px;flex-shrink:0;opacity:.85;">
     <span class="trivia-label">今日の温泉豆知識</span>
     <p class="trivia-body" id="triviaBody"></p>
+  </div>
+</section>
+
+<section id="quiz-daily">
+  <div class="qd-in">
+    <p class="qd-label">今日のクイズ</p>
+    <p class="qd-question" id="qdQuestion"></p>
+    <div class="qd-choices" id="qdChoices"></div>
+    <div class="qd-result" id="qdResult">
+      <img class="qd-yuzu" id="qdYuzu" src="" alt="">
+      <p class="qd-result-head" id="qdResultHead"></p>
+      <p id="qdExplain"></p>
+    </div>
   </div>
 </section>
 
@@ -940,6 +974,64 @@ const TRIVIA=[
 (function(){
   const el=document.getElementById('triviaBody');
   if(el){const d=Math.floor(Date.now()/86400000);el.textContent=TRIVIA[d%TRIVIA.length];}
+})();
+/* 今日のクイズ */
+const QUIZ=[
+  {q:'温泉法で定める「温泉」の最低湯温は何℃以上？',c:['15℃','25℃','30℃','42℃'],a:1,ex:'温泉法では、湧出時の温度が25℃以上、または規定の成分を一定量以上含む水であれば温泉と認められます。'},
+  {q:'草津温泉の「時間湯」は1日に何回行われますか？',c:['1回','3回','6回','10回'],a:1,ex:'かつての湯もみは1日3回が基本でした。強酸性（pH1.6前後）の湯を体に慣らすため、湯もみで温度を下げ、決まった時間で入浴するスタイルが伝統です。'},
+  {q:'日本で源泉数が最も多い都道府県はどこ？',c:['北海道','大分県','静岡県','長野県'],a:1,ex:'大分県（別府・由布院を中心に）は源泉数・湧出量ともに日本一で、「おんせん県」を自称しています。'},
+  {q:'「硫黄泉」の独特な匂いの主成分は何？',c:['硫酸','硫化水素','亜硫酸ガス','メタン'],a:1,ex:'硫化水素（H₂S）が卵が腐ったような特徴的な臭いを生み出します。濃度が高い場所では換気が必要なこともあります。'},
+  {q:'温泉の「源泉かけ流し」とはどういう意味？',c:['源泉を加水せず使用','湯船に常に新鮮な湯が流れ込む方式','毎日湯を総入れ替えすること','地中から直接注ぐこと'],a:1,ex:'循環・ろ過・加水・加温をしない（または最小限にする）方式です。新鮮な温泉がオーバーフローし続けるのが特徴です。'},
+  {q:'「にごり湯」（白濁の温泉）はなぜ白く見える？',c:['石灰成分','硫黄成分の微粒子が光を乱反射','鉄分が酸化','pH変化'],a:1,ex:'硫化水素が酸化して生成される硫黄の微細な粒子（コロイド状）が光を乱反射させるため、乳白色に見えます。'},
+  {q:'日本三名泉として有名な草津・有馬ともう1つはどこ？',c:['別府','下呂','道後','登別'],a:1,ex:'「草津・下呂・有馬」が日本三名泉です。江戸時代の書物にも登場する歴史ある格付けです。'},
+  {q:'炭酸泉（CO₂泉）が心臓や血管に良いとされる理由は？',c:['炭酸が肌から吸収される','CO₂が血管を拡張させる','ミネラルが血液を浄化','pH変化で血流促進'],a:1,ex:'炭酸ガスが皮膚から吸収されて血中CO₂濃度が上がり、体が酸素不足と判断して血管を拡張させます。血圧低下・血流改善効果が期待されます。'},
+  {q:'「湯の花」とは何ですか？',c:['温泉地の桜の別名','温泉成分が析出した結晶や沈殿物','入浴剤の一種','湯面に浮かぶ泡'],a:1,ex:'温泉成分（硫黄・石灰など）が析出・沈殿したものが「湯の花」です。草津では硫黄の湯の花が有名で、土産物としても販売されています。'},
+  {q:'「温泉の掛け流し」と「循環式」の違いとして正しいのは？',c:['温度の差','湯の新鮮さと清潔さの管理方式','水量の差','価格帯の差'],a:1,ex:'かけ流しは常に新鮮な湯、循環式はろ過・消毒して再利用します。どちらが良いかは泉質や施設の管理次第で、循環式でも清潔な施設は多くあります。'},
+  {q:'「道後温泉本館」（愛媛）が世界的に有名なのは主にどの理由？',c:['日本最古の温泉施設','ジブリ映画の参考にした施設の一つ','皇室専用の湯','泉質が世界最高と認定'],a:1,ex:'宮崎駿監督の「千と千尋の神隠し」の油屋のモデルの一つとされており、明治27年築の木造3階建ての建築は国重要文化財です。'},
+  {q:'「療養泉」として認められる条件のうち正しいのは？',c:['源泉温度35℃以上','一定量以上の特定成分を含む','掛け流しであること','源泉から1km以内'],a:1,ex:'環境省が定める19種類の療養成分（硫化水素・ラドン・炭酸ガス等）を規定量以上含むか、温泉温度が25℃以上であることが条件です。'},
+  {q:'「入浴の3大効果」とはどれ？',c:['温熱・水圧・浮力','ミネラル・pH・温度','清潔・保温・保湿','発汗・脱毒・美肌'],a:0,ex:'温熱（血行促進・疲労回復）、水圧（マッサージ効果）、浮力（関節への負担軽減）が入浴の三大効果です。泉質に関わらず全ての温泉・入浴に共通します。'},
+  {q:'日本秘湯を守る会の宿に泊まると押してもらえるスタンプを10個集めると？',c:['無料入浴券がもらえる','1泊無料招待','特製手ぬぐいがもらえる','会員証が発行される'],a:1,ex:'日本秘湯を守る会では、スタンプ帳を集めて10個溜めると会員の宿に1泊無料招待が受けられます（同行者1名まで）。秘湯めぐりの楽しみの一つです。'},
+  {q:'「露天風呂」が一般家庭ではなく旅館・温泉地で多い主な理由は？',c:['法律で家庭用は禁止','湯量が大量に必要','景観・自然との一体感という文化的背景','建築基準法の規制'],a:1,ex:'露天風呂は自然の景色・風・星空を楽しむ文化的な要素が強く、源泉が豊富な温泉地でこそ成立するスタイルです。家庭でも設置は可能ですが温泉地の醍醐味が薄れてしまいます。'},
+  {q:'温泉旅館の浴衣を着るとき「右前」「左前」どちらが正しい？',c:['左前（左襟を上に）','右前（右襟を下に）','男女で逆','決まりはない'],a:1,ex:'和服は「右前」、つまり右の衿を先に体に合わせ（下に）、左の衿をその上（前）に重ねます。左前は「死に装束」とされるため注意が必要です。'},
+  {q:'炭酸水素塩泉（重曹泉）が「美肌の湯」と呼ばれる理由は？',c:['pH低く角質を溶かす','アルカリ性が皮脂・角質をけん化','ナトリウムが肌を保湿','ミネラルが毛穴を引き締める'],a:1,ex:'炭酸水素ナトリウム（重曹）がアルカリ性の湯となり、皮膚の皮脂や古い角質をけん化（石鹸化）して除去します。入浴後にぬるぬるした感触が残るのが特徴です。'},
+  {q:'「湯治」とは一般的に何週間を1クールとしてきた？',c:['1週間','3週間','1ヶ月','3日間'],a:1,ex:'湯治は古来「3週間（21日間）を1クール」として行われてきました。農閑期に温泉地へ移住し、決まったリズムで入浴・食事・休息を繰り返す療養スタイルです。'},
+  {q:'「別府八湯」の中で、黒い湯（炭酸水素塩泉）で有名なのはどこ？',c:['鉄輪（かんなわ）','浜脇','亀川','堀田'],a:0,ex:'鉄輪温泉は「地獄めぐり」でも有名で、高温の泥湯・蒸し湯が並ぶエリアです。地熱を使った「地獄蒸し」料理も名物です。'},
+  {q:'「硫酸塩泉」が「傷の湯」「療養の湯」と呼ばれる理由は？',c:['殺菌力が高い','硫酸イオンが筋肉を修復','皮膚への刺激が少なく傷を守る','石膏成分が炎症を抑える'],a:3,ex:'硫酸塩泉のカルシウムイオン（石膏泉）には皮膚・粘膜の炎症を鎮める作用があり、古くから切り傷・やけど・神経痛への効果が知られています。'},
+];
+(function(){
+  const q=document.getElementById('qdQuestion');
+  const ch=document.getElementById('qdChoices');
+  const res=document.getElementById('qdResult');
+  const rh=document.getElementById('qdResultHead');
+  const ex=document.getElementById('qdExplain');
+  const yuzu=document.getElementById('qdYuzu');
+  if(!q)return;
+  const d=Math.floor(Date.now()/86400000);
+  const item=QUIZ[d%QUIZ.length];
+  q.textContent=item.q;
+  item.c.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qd-btn';btn.textContent=c;
+    btn.addEventListener('click',function(){
+      ch.querySelectorAll('.qd-btn').forEach(b=>b.disabled=true);
+      if(i===item.a){
+        btn.classList.add('correct');
+        res.className='qd-result show ok';
+        rh.textContent='正解です！';
+        yuzu.src='img/yuzu-happy-mono.png';
+      }else{
+        btn.classList.add('wrong');
+        ch.querySelectorAll('.qd-btn')[item.a].classList.add('correct');
+        res.className='qd-result show ng';
+        rh.textContent='不正解…正解は「'+item.c[item.a]+'」';
+        yuzu.src='img/yuzu-sad-mono.png';
+      }
+      yuzu.classList.add('show');
+      ex.textContent=item.ex;
+      res.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    ch.appendChild(btn);
+  });
 })();
 /* お知らせ（サイト更新情報） */
 const NEWS=[
