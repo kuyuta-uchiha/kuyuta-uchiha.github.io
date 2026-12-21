@@ -1041,6 +1041,10 @@ const NEWS=[
 ];
 /* 記事（サイト内コンテンツ） */
 const ARTICLES=[
+  {date:'2026-12-21',tag:'温泉の作法',title:'浴衣の着方 — 右前・帯の結び方・旅館マナー完全ガイド',img:'img/tanjun-onsen.jpeg',url:'articles/yukata-kikata.html'},
+  {date:'2026-12-21',tag:'温泉の作法',title:'入浴マナー — 知らないと恥をかく22のルール',img:'img/3.png',url:'articles/nyuyoku-manner.html'},
+  {date:'2026-12-21',tag:'温泉文化',title:'湯治とは — 江戸時代から続く「温泉で体を治す」文化と現代の実践',img:'img/5.png',url:'articles/toji-toha.html'},
+  {date:'2026-12-21',tag:'温泉文化',title:'秘湯とは — 日本秘湯を守る会・3つの条件・全国の秘湯ゾーン',img:'img/tanjun-onsen.jpeg',url:'articles/hiyu-toha.html'},
   {date:'2026-12-20',tag:'箱根温泉',title:'箱根温泉 — 17の温泉地、多彩な泉質が生まれる理由',img:'img/3.png',url:'onsen-hakone.html'},
   {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',img:'img/5.png',url:'onsen-arima.html'},
   {date:'2026-12-20',tag:'別府温泉',title:'別府温泉 — 源泉数日本一、10種類の泉質が並ぶ聖地',img:'img/tanjun-onsen.jpeg',url:'onsen-beppu.html'},
@@ -1050,7 +1054,7 @@ const ARTICLES=[
   {date:'2026-11-28',tag:'登別温泉',title:'登別温泉に9種類の泉質が並ぶ理由、地質から解説',img:'img/5.png',url:'onsen-noboribetsu.html'},
   {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉「美肌の湯」の正体はアルカリのけん化反応',img:'img/tanjun-onsen.jpeg',url:'onsen-yufuin.html'},
 ];
-const tagColors={'温泉研究':'rgba(138,58,26,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#5a8aaa;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(28,16,8,.06);color:var(--ink);'};
+const tagColors={'温泉研究':'rgba(138,58,26,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#5a8aaa;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(28,16,8,.06);color:var(--ink);','温泉の作法':'rgba(138,58,26,.12);color:var(--sage);','温泉文化':'rgba(160,128,80,.15);color:var(--sage-l);'};
 const nl=document.getElementById('newsList');
 if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
 const ag=document.getElementById('articleGrid');
