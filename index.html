@@ -84,6 +84,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg.jpg') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
 #shindan>*{position:relative;z-index:1;}
 .sh-in{max-width:800px;margin:0 auto;}
+.sh-sub{font-size:12px;letter-spacing:3px;color:rgba(138,170,150,.7);margin-bottom:16px;opacity:0;}
 .sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--cream);margin-bottom:72px;opacity:0;transform:translateY(24px);}
 .sp-br{display:none;}
 .sh-lead em{color:var(--sage-l);font-style:normal;}
@@ -349,6 +350,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <section id="shindan">
   <div class="sh-in">
+    <p class="sh-sub">温泉法が定める9泉質に完全対応。体感・好みから自分の泉質タイプを探せる診断です。</p>
     <p class="sh-lead" id="shLead">5問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em></p>
     <div class="quiz" id="quiz">
       <div class="qprog">
@@ -624,7 +626,7 @@ htl.to('#hTitle',{opacity:1,y:0,duration:1,ease:'power3.out'})
    .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
    .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
-ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
+ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('.sh-sub',{opacity:1,duration:.5,ease:'power2.out'});gsap.to('#shLead',{opacity:1,y:0,duration:.9,delay:.1,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 // 白濁：粒子アニメーション（canvas）+ スクロール入場
 (function(){
   var W=160,H=160,CX=80,CY=80,CR=58;
