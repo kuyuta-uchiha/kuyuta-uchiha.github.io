@@ -62,12 +62,12 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-en{display:none;}
 .hero-title{font-size:clamp(52px,6vw,88px);font-weight:700;line-height:1.05;color:#f7f1e8;margin-bottom:8px;opacity:0;transform:translateY(20px);white-space:nowrap;font-family:'Noto Serif JP',serif;letter-spacing:12px;}
 .hero-title-rule{width:40px;height:1.5px;background:#8a3a1a;margin-bottom:28px;opacity:0;transform:scaleX(0);transform-origin:left;}
-.hero-sub{font-size:clamp(20px,3vw,36px);color:rgba(247,241,232,0.8);line-height:2;font-weight:400;margin-bottom:52px;opacity:0;transform:translateY(16px);font-family:'Noto Serif JP',serif;letter-spacing:3px;}
+.hero-sub{display:none;}
 .hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:#f7f1e8;text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:36px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
 .hero-cta-label{display:none;}
 .hero-cta-q{display:none;font-size:clamp(26px,3vw,40px);color:#f7f1e8;font-weight:400;line-height:1.7;margin-bottom:24px;font-family:'Noto Serif JP',serif;letter-spacing:2px;}
-.hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:20px 56px;background:transparent;color:#f7f1e8;border:1.5px solid rgba(247,241,232,0.65);font-size:18px;letter-spacing:5px;font-weight:400;transition:all .3s;font-family:'Noto Serif JP',serif;}
-.hero-cta-btn:hover{background:rgba(247,241,232,0.15);color:#f7f1e8;transform:translateY(-2px);}
+.hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:22px 64px;background:#8a3a1a;color:#f7f1e8;border:none;font-size:20px;letter-spacing:6px;font-weight:500;transition:all .3s;font-family:'Noto Serif JP',serif;}
+.hero-cta-btn:hover{background:#a04420;transform:translateY(-2px);}
 
 
 .hero-cta-arrow{font-size:22px;transition:transform .2s;}
@@ -187,18 +187,18 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .tc-r{display:flex;align-items:center;justify-content:center;opacity:0;}
 #seibun{background:var(--deep);padding:16vh 10vw;}
 .sb-in{max-width:900px;margin:0 auto;}
-.tanjun-corner{border:1px solid rgba(138,170,150,.2);border-radius:16px;padding:40px 48px;margin-bottom:80px;background:transparent;}
-.tanjun-corner-label{font-size:9px;letter-spacing:5px;color:var(--ink);margin-bottom:20px;}
-.tanjun-corner-head{font-size:clamp(22px,3.2vw,34px);font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:20px;}
-.tanjun-corner-body{font-size:17px;color:var(--ink);line-height:2.1;margin-bottom:28px;}
-.tanjun-corner-link{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:1px;border-bottom:1px solid rgba(28,16,8,.2);padding-bottom:3px;transition:color .2s,border-color .2s;}
+.tanjun-corner{border:1px solid rgba(247,241,232,.2);border-radius:16px;padding:40px 48px;margin-bottom:80px;background:transparent;}
+.tanjun-corner-label{font-size:9px;letter-spacing:5px;color:rgba(247,241,232,.5);margin-bottom:20px;}
+.tanjun-corner-head{font-size:clamp(22px,3.2vw,34px);font-weight:700;color:#f7f1e8;line-height:1.5;margin-bottom:20px;}
+.tanjun-corner-body{font-size:17px;color:rgba(247,241,232,.85);line-height:2.1;margin-bottom:28px;}
+.tanjun-corner-link{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#f7f1e8;text-decoration:none;letter-spacing:1px;border-bottom:1px solid rgba(247,241,232,.3);padding-bottom:3px;transition:color .2s,border-color .2s;}
 .tanjun-corner-link:hover{color:var(--cream);border-color:var(--cream);}
 @media(max-width:800px){.tanjun-corner{padding:28px 24px;}}
 .ph-track{margin-top:60px;}
 .ph-bar-bg{height:6px;background:rgba(244,249,247,.08);border-radius:6px;overflow:hidden;margin-bottom:64px;position:relative;}
 .ph-bar-fill{height:6px;width:0;border-radius:6px;background:linear-gradient(90deg,#d05030,#c8a040 35%,#60b870 55%,#4a8aaa 72%,#3860a0);}
 .ph-bar-labels{display:flex;justify-content:space-between;margin-top:-48px;margin-bottom:48px;}
-.ph-bar-labels span{font-size:10px;color:var(--ink);letter-spacing:1px;}
+.ph-bar-labels span{font-size:10px;color:rgba(247,241,232,.6);letter-spacing:1px;}
 .ph-items{display:flex;flex-direction:column;gap:0;}
 .ph-item{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:center;opacity:0;transform:translateX(-20px);padding:28px 0;}
 .ph-badge{width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:box-shadow .2s;flex-shrink:0;}
@@ -209,9 +209,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .ph-badge[data-val="10"]{color:#3860a0;border:2px solid #3860a0;background:rgba(56,96,160,.1);}
 .ph-badge-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:600;}
 .ph-num{font-size:46px;font-weight:900;line-height:1;font-family:'Zen Maru Gothic',serif;}
-.ph-sense{font-size:24px;color:var(--ink);line-height:1.8;font-weight:500;}
-.ph-sense small{font-size:16px;color:var(--ink);display:block;margin-top:6px;letter-spacing:.5px;}
-.ph-line{height:1px;background:rgba(244,249,247,.06);}
+.ph-sense{font-size:24px;color:#f7f1e8;line-height:1.8;font-weight:500;}
+.ph-sense small{font-size:16px;color:rgba(247,241,232,.7);display:block;margin-top:6px;letter-spacing:.5px;}
+.ph-line{height:1px;background:rgba(247,241,232,.1);}
 #map-teaser{background:var(--bg);border-top:1.5px solid rgba(28,16,8,.1);padding:8vh 4vw;border-top:none;position:relative;overflow:hidden;}
 
 .jmap-wrap{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;position:relative;z-index:1;}
@@ -344,7 +344,6 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       <span class="hero-cta-q">今のあなたに合う泉質は？</span>
       <span class="hero-cta-btn">診断する　→</span>
     </a>
-    <a href="onsen-list.html" style="font-size:15px;color:rgba(247,241,232,0.65);text-decoration:none;letter-spacing:3px;margin-top:0;display:inline-block;font-family:'Noto Serif JP',serif;border-bottom:1px solid rgba(247,241,232,0.3);padding-bottom:2px;">全国92件の温泉地を見る</a>
   </div>
 </section>
 
@@ -608,19 +607,19 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 
 <section style="background:var(--deep);padding:60px 10vw 80px;">
   <details style="max-width:720px;margin:0 auto;">
-    <summary style="font-size:11px;letter-spacing:4px;color:rgba(138,170,150,.5);cursor:pointer;list-style:none;user-select:none;">この診断ツールについて ▾</summary>
+    <summary style="font-size:11px;letter-spacing:4px;color:rgba(247,241,232,.5);cursor:pointer;list-style:none;user-select:none;">この診断ツールについて ▾</summary>
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
-        <p style="font-size:11px;letter-spacing:3px;color:var(--ink);margin-bottom:10px;">精度の根拠</p>
-        <p style="font-size:13px;color:rgba(28,16,8,.65);line-height:1.8;">温泉法（昭和23年制定）が定める9泉質の分類基準に完全対応しています。5問の回答から9タイプを判定する全1,024パターンを検証し、各タイプの出現率を8.5〜14.9%に均等化しています。推薦している全27温泉地は、このサイトの各温泉地記事（92か所）に掲載されている泉質データと照合済みです。</p>
+        <p style="font-size:11px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">精度の根拠</p>
+        <p style="font-size:13px;color:rgba(247,241,232,.75);line-height:1.8;">温泉法（昭和23年制定）が定める9泉質の分類基準に完全対応しています。5問の回答から9タイプを判定する全1,024パターンを検証し、各タイプの出現率を8.5〜14.9%に均等化しています。推薦している全27温泉地は、このサイトの各温泉地記事（92か所）に掲載されている泉質データと照合済みです。</p>
       </div>
       <div>
-        <p style="font-size:11px;letter-spacing:3px;color:var(--ink);margin-bottom:10px;">他の診断との違い</p>
-        <p style="font-size:13px;color:rgba(28,16,8,.65);line-height:1.8;">「病気・症状ベース（医療的適応症）」の診断ツールとは設計が異なります。ゆずかんは体感・旅スタイルの好みから泉質を選ぶ設計で、温泉旅行を検討しているすべての人が使えることを目指しています。</p>
+        <p style="font-size:11px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">他の診断との違い</p>
+        <p style="font-size:13px;color:rgba(247,241,232,.75);line-height:1.8;">「病気・症状ベース（医療的適応症）」の診断ツールとは設計が異なります。ゆずかんは体感・旅スタイルの好みから泉質を選ぶ設計で、温泉旅行を検討しているすべての人が使えることを目指しています。</p>
       </div>
       <div>
-        <p style="font-size:11px;letter-spacing:3px;color:var(--ink);margin-bottom:10px;">データソース</p>
-        <p style="font-size:13px;color:rgba(28,16,8,.65);line-height:1.8;">泉質の基準値は環境省「温泉の保護と利用」（2014年改訂）に準拠しています。各温泉地のpH・成分量は各温泉地の記事ページに出典とともに掲載しています。</p>
+        <p style="font-size:11px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">データソース</p>
+        <p style="font-size:13px;color:rgba(247,241,232,.75);line-height:1.8;">泉質の基準値は環境省「温泉の保護と利用」（2014年改訂）に準拠しています。各温泉地のpH・成分量は各温泉地の記事ページに出典とともに掲載しています。</p>
       </div>
     </div>
   </details>
