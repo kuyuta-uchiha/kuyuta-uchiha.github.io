@@ -112,7 +112,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
     <div class="filter-group">
       <span class="filter-label">泉質</span>
       <button class="filter-btn active" data-type="all">すべて</button>
-      <button class="filter-btn" data-type="硫黄泉">硫黄泉</button>
+      <button class="filter-btn" data-type="硫黄泉（硫黄成分を含む温泉。独特の卵のような匂いがある）">硫黄泉</button>
       <button class="filter-btn" data-type="炭酸水素塩泉">炭酸水素塩泉</button>
       <button class="filter-btn" data-type="塩化物泉">塩化物泉</button>
       <button class="filter-btn" data-type="単純温泉">単純温泉</button>
@@ -142,7 +142,7 @@ const ONSEN = [
   {name:'草津温泉',pref:'群馬県',type:'酸性泉',ph:'1.6',temp:'52〜95℃',tags:['皮膚病','殺菌'],region:'kanto',url:'onsen-kusatsu.html',live:true,copy:'日本一の酸性度、殺菌力に圧倒される白濁湯。'},
   {name:'登別温泉',pref:'北海道',type:'硫黄泉・塩化物泉など9種',ph:'2〜8',temp:'45〜90℃',tags:['皮膚病','保温'],region:'hokkaido',url:'onsen-noboribetsu.html',live:true,copy:'9つの泉質が一堂に会す、北の大地の坩堝。'},
   {name:'由布院温泉',pref:'大分県',type:'単純温泉',ph:'7.8〜9.2',temp:'45〜90℃',tags:['美肌','疲労回復'],region:'kyushu',url:'onsen-yufuin.html',live:true,copy:'由布岳の懐に広がる、霧と湯煙の美肌の里。'},
-  {name:'箱根温泉',pref:'神奈川県',type:'塩化物泉・硫酸塩泉',ph:'6〜8',temp:'40〜80℃',tags:['保温','関節痛'],region:'kanto',url:'onsen-hakone.html',live:true,copy:'富士を望む塩化物泉。湯膜が体温を逃さない。'},
+  {name:'箱根温泉',pref:'神奈川県',type:'塩化物泉・硫酸塩泉（硫酸塩を多く含む温泉）',ph:'6〜8',temp:'40〜80℃',tags:['保温','関節痛'],region:'kanto',url:'onsen-hakone.html',live:true,copy:'富士を望む塩化物泉。湯膜が体温を逃さない。'},
   {name:'有馬温泉',pref:'兵庫県',type:'塩化物泉（金泉）',ph:'6〜7',temp:'60〜98℃',tags:['神経痛','美肌'],region:'kansai',url:'onsen-arima.html',live:true,copy:'千年の歴史を持つ、鉄分で赤く染まる「金泉」。'},
   {name:'別府温泉',pref:'大分県',type:'塩化物泉・炭酸水素塩泉',ph:'6〜8',temp:'40〜100℃',tags:['疲労回復','皮膚病'],region:'kyushu',url:'onsen-beppu.html',live:true,copy:'日本一の湧出量。街全体が温泉の博物館。'},
   {name:'乳頭温泉郷',pref:'秋田県',type:'硫黄泉・炭酸水素塩泉',ph:'5〜9',temp:'40〜80℃',tags:['美肌','殺菌'],region:'tohoku',url:'onsen-nyuto.html',live:true,copy:'ブナ林の秘湯、七宿それぞれに異なる泉質。'},
@@ -150,7 +150,7 @@ const ONSEN = [
   {name:'長湯温泉',pref:'大分県',type:'炭酸水素塩泉（炭酸泉）',ph:'6.5〜7',temp:'40〜50℃',tags:['血行促進','疲労回復'],region:'kyushu',url:'onsen-nagayu.html',live:true,copy:'ドイツ式療養地。炭酸の泡が全身を覆い血流を促す。'},
   {name:'伊香保温泉',pref:'群馬県',type:'塩化物泉・炭酸水素塩泉',ph:'6〜7',temp:'40〜50℃',tags:['美肌','疲労回復'],region:'kanto',url:'onsen-ikaho.html',live:true,copy:'石段の先に待つ、褐色と白の二色の源泉。'},
   {name:'熱海温泉',pref:'静岡県',type:'塩化物泉',ph:'7〜8',temp:'60〜90℃',tags:['神経痛','保温'],region:'chubu',url:'onsen-atami.html',live:true,copy:'将軍が運ばせた塩化物泉。湯冷めしにくい名湯。'},
-  {name:'下呂温泉',pref:'岐阜県',type:'単純温泉（アルカリ性）',ph:'9〜9.5',temp:'80〜90℃',tags:['美肌','疲労回復'],region:'chubu',url:'onsen-gero.html',live:true,copy:'日本三名泉のひとつ。アルカリが肌をぬるっと包む。'},
+  {name:'下呂温泉',pref:'岐阜県',type:'単純温泉（アルカリ性（水よりも石けん水に近い性質で、なめらかな肌触りになる））',ph:'9〜9.5',temp:'80〜90℃',tags:['美肌','疲労回復'],region:'chubu',url:'onsen-gero.html',live:true,copy:'日本三名泉のひとつ。アルカリが肌をぬるっと包む。'},
   {name:'万座温泉',pref:'群馬県',type:'硫黄泉',ph:'2〜3',temp:'60〜80℃',tags:['皮膚病','殺菌'],region:'kanto',url:'onsen-manza.html',live:true,copy:'標高1,800mの高原に湧く、乳白色の硫黄泉。'},
   {name:'白骨温泉',pref:'長野県',type:'炭酸水素塩泉',ph:'5〜6',temp:'40〜60℃',tags:['美肌','疲労回復'],region:'chubu',url:'onsen-shirahone.html',live:true,copy:'空気に触れた瞬間から白濁が始まる炭酸水素塩泉。'},
   {name:'野沢温泉',pref:'長野県',type:'塩化物泉・硫酸塩泉',ph:'8〜9',temp:'60〜90℃',tags:['神経痛','保温'],region:'chubu',url:'onsen-nozawa.html',live:true,copy:'村人が守る13の共同浴場。外湯文化の源流。'},
