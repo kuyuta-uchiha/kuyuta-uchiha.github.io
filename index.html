@@ -354,7 +354,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="qopts">
           <button class="qcard" onclick="ans(0,'solo',this)"><span class="qcard-txt">一人でゆったり、<br>誰とも話さない</span></button>
           <button class="qcard" onclick="ans(0,'family',this)"><span class="qcard-txt">家族や仲間と、<br>賑やかに</span></button>
-          <button class="qcard" onclick="ans(0,'secret',this)"><span class="qcard-txt">秘境・秘湯を<br>攻める</span></button>
+          <button class="qcard" onclick="ans(0,'secret',this)"><span class="qcard-txt">秘境・秘湯を<br>めぐる</span></button>
           <button class="qcard" onclick="ans(0,'luxury',this)"><span class="qcard-txt">旅館でとことん<br>豪遊する</span></button>
         </div>
       </div>
@@ -370,7 +370,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
       </div>
       <div class="qstep" id="q2">
         <div class="qn">03 / 05</div>
-        <div class="qt">においの好みは？</div>
+        <div class="qt">あの独特のにおい、どこまで好き？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(2,'sulfur',this)"><span class="qcard-txt">硫黄のにおい、<br>むしろすき</span></button>
           <button class="qcard" onclick="ans(2,'mild',this)"><span class="qcard-txt">ほんのりした<br>香りくらい</span></button>
@@ -393,9 +393,9 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="qt">温泉上がり、まず何したい？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(4,'drink',this)"><span class="qcard-txt">ビール（地酒）<br>一択</span></button>
-          <button class="qcard" onclick="ans(4,'sleep',this)"><span class="qcard-txt">すぐ横になる<br>半強制睡眠</span></button>
+          <button class="qcard" onclick="ans(4,'sleep',this)"><span class="qcard-txt">疲れを癒して<br>お布団に直行</span></button>
           <button class="qcard" onclick="ans(4,'photo',this)"><span class="qcard-txt">縁側でぼんやり、<br>ただ過ごす</span></button>
-          <button class="qcard" onclick="ans(4,'skin',this)"><span class="qcard-txt">肌をさわさわ<br>確かめる</span></button>
+          <button class="qcard" onclick="ans(4,'skin',this)"><span class="qcard-txt">肌のしっとりを<br>たしかめる</span></button>
         </div>
       </div>
       <div class="res-loading" id="resLoading">
@@ -926,10 +926,10 @@ const TYPES={
   sulfur:  {name:'白濁の孤高派',              sense:'硫黄泉',           copy:'においも、刺激も、全部ひっくるめて好きになる湯。',         places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
   alkali:  {name:'とろける系センシティブ派',    sense:'アルカリ性単純温泉', copy:'お湯に包まれると、全部どうでもよくなる。',               places:[{n:'由布院温泉',u:'onsen-yufuin.html'},{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'}],img:'img/result-alkali.jpg'},
   bicarb:  {name:'さっぱり美意識派',           sense:'炭酸水素塩泉',     copy:'湯上がりのあの感触が、また来させる。',                   places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'}],img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯から温まり隊',             sense:'塩化物泉',         copy:'湯上がりの温もりが、次の朝まで続く感覚。',               places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:  {name:'湯のうまさがわかる、旅の達人', sense:'単純温泉',         copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
-  acid:    {name:'刺激を求めるツウ派',          sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:    {name:'秘境の赤湯マニア',            sense:'含鉄泉',           copy:'秘境の赤湯が、あなたを待っている。',                     places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'}],img:'img/result-chloride.jpg'},
+  chloride:{name:'芯からほかほか派',             sense:'塩化物泉',         copy:'湯上がりの温もりが、次の朝まで続く感覚。',               places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
+  simple:  {name:'湯の良さがわかる、旅人タイプ',  sense:'単純温泉',         copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
+  acid:    {name:'刺激が好きなツウ派',           sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
+  iron:    {name:'秘境の赤湯派',                sense:'含鉄泉',           copy:'あの赤い湯の色は、一度見たら忘れられない。',               places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'}],img:'img/result-chloride.jpg'},
   co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'鳴子温泉',u:'onsen-naruko.html'},{n:'有馬温泉',u:'onsen-arima.html'}],img:'img/result-simple.jpg'},
   sulfate: {name:'旅疲れリセット派',            sense:'硫酸塩泉',         copy:'石膏の白さの奥に、じっくりほどかれる感覚がある。',         places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
 };
@@ -947,8 +947,9 @@ function calcType(){
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
 }
 function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
-function shareX(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('私は「'+r.name+'」でした。（'+r.sense+'） あなたの温泉タイプは？ #ゆずかん温泉診断')}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
-function shareLine(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;window.open(`https://line.me/R/msg/text/?${encodeURIComponent('私は「'+r.name+'」でした。あなたの温泉タイプは？\n'+getShareUrl())}`,'_blank');}
+const RARITY={sulfur:'9タイプ中、最も個性的な選択かも。',alkali:'9タイプ中、最も「包まれたい派」。',bicarb:'湯上がりを愛するこだわり派。',chloride:'芯からあったかくなる派。',simple:'温泉の本質をわかってる人。',acid:'刺激を楽しめる通好みタイプ。',iron:'9タイプ中、最もレア。赤湯を愛する人。',co2:'透明なのに泡立つ、不思議を楽しむ派。',sulfate:'9タイプ中、最も渋い選択かも。'};
+function shareX(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;const tk=typeKeys[currentResultIdx];const rar=RARITY[tk]?' '+RARITY[tk]:'';window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('私は「'+r.name+'」でした。（'+r.sense+'）'+rar+' あなたの温泉タイプは？ #ゆずかん温泉診断')}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
+function shareLine(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;const tk=typeKeys[currentResultIdx];const rar=RARITY[tk]?' '+RARITY[tk]:'';window.open(`https://line.me/R/msg/text/?${encodeURIComponent('私は「'+r.name+'」でした。（'+r.sense+'）'+rar+'\nあなたの温泉タイプは？\n'+getShareUrl())}`,'_blank');}
 function addRipple(btn,e){const rect=btn.getBoundingClientRect();const rip=document.createElement('span');rip.className='ripple';const size=Math.max(rect.width,rect.height)*1.5;rip.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';btn.appendChild(rip);setTimeout(()=>rip.remove(),700);}
 function displayResult(key){
   const k=typeof key==='number'?typeKeys[key]:key;
@@ -968,6 +969,8 @@ function displayResult(key){
   const imgWrap=document.getElementById('rImgWrap');
   const img=document.getElementById('rImg');
   if(r.img){imgWrap.style.display='block';img.src=r.img;img.alt=r.sense;}else{imgWrap.style.display='none';}
+  const ogImg=document.querySelector('meta[property="og:image"]');if(ogImg&&r.img)ogImg.setAttribute('content',location.origin+location.pathname.replace('index.html','')+r.img);
+  const twImg=document.querySelector('meta[name="twitter:image"]');if(twImg&&r.img)twImg.setAttribute('content',location.origin+location.pathname.replace('index.html','')+r.img);
   const res=document.getElementById('res');
   res.classList.add('show');
   const tl=gsap.timeline();
