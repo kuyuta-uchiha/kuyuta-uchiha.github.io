@@ -130,6 +130,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rplace-name{font-size:26px;font-weight:700;color:var(--cream);}
 .rplace-link{font-size:14px;padding:14px 28px;background:var(--sage);border-radius:40px;text-decoration:none;color:var(--cream);transition:background .2s;white-space:nowrap;letter-spacing:.5px;}
 .rplace-link:hover{background:#2d6555;}
+.rother-places{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;opacity:0;}
+.rother-place-link{font-size:13px;padding:8px 18px;border:1px solid rgba(138,170,150,.4);border-radius:30px;text-decoration:none;color:var(--sage-l);transition:border-color .2s,color .2s;}
+.rother-place-link:hover{border-color:var(--sage);color:var(--cream);}
 .rbook-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;opacity:0;}
 .rbook-btn{display:block;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:14px 10px;font-size:13px;letter-spacing:.5px;transition:background .2s;}
 .rbook-btn:hover{background:#2d6555;}
@@ -421,10 +424,12 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="rwhy" id="rWhy"></div>
         <div class="rplace-block">
           <div>
+            <div class="rplace-label">おすすめ温泉地</div>
             <div class="rplace-name" id="rPlaceName"></div>
           </div>
           <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
         </div>
+        <div class="rother-places" id="rOtherPlaces"></div>
         <div class="rbook-row" id="rBookRow">
           <a class="rbook-btn" id="rBookJal" href="#" target="_blank" rel="noopener">じゃらん</a>
           <a class="rbook-btn" id="rBookRakuten" href="#" target="_blank" rel="noopener">楽天トラベル</a>
@@ -967,9 +972,12 @@ function displayResult(key){
   document.getElementById('rSense').textContent=r.sense;
   document.getElementById('rCopy').textContent=r.copy;
   const rWhy=document.getElementById('rWhy');if(rWhy)rWhy.textContent=r.why||'';
-  const plObj=r.places[Math.floor(Math.random()*r.places.length)];
+  const plIdx=Math.floor(Math.random()*r.places.length);
+  const plObj=r.places[plIdx];
   document.getElementById('rPlaceName').textContent=plObj.n;
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
+  const otherEl=document.getElementById('rOtherPlaces');
+  if(otherEl){otherEl.innerHTML='';const others=r.places.filter((_,i)=>i!==plIdx);if(others.length){const lbl=document.createElement('span');lbl.style.cssText='font-size:11px;letter-spacing:3px;color:rgba(138,170,150,.6);margin-right:8px;';lbl.textContent='他にも';otherEl.appendChild(lbl);others.forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});}}
   const q=encodeURIComponent(plObj.n);
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href=`https://www.jalan.net/hotel/search/?freeWord=${q}`;
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href=`https://travel.rakuten.co.jp/hotellist/japan/?f_key=${q}`;
@@ -990,6 +998,7 @@ function displayResult(key){
     .to('.rcopy',{opacity:1,duration:.5,ease:'power2.out'},'-=.2')
     .to('.rwhy',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
+    .to('.rother-places',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
     .to('.rbook-row',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-disclaimer',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
