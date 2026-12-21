@@ -43,6 +43,10 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .list-pref{font-size:15px;color:var(--mist);min-width:80px;flex-shrink:0;}
 .list-type{font-size:15px;color:var(--ink);flex:1;}
 .list-arrow{color:var(--sage-l);margin-left:auto;flex-shrink:0;padding-left:16px;}
+.yuzu-float{padding:20px 0 8px;}
+.yuzu-float img{width:72px;opacity:.72;}
+.yuzu-left{text-align:left;}
+.yuzu-right{text-align:right;}
 footer{background:var(--deep);padding:48px;text-align:center;}
 .ft-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
 .ft-links a{font-size:15px;color:rgba(248,252,250,.5);letter-spacing:2px;text-decoration:none;transition:color .2s;}
@@ -234,6 +238,14 @@ let activeRegion='all',activeType='all';
 const REGION_ORDER=['hokkaido','tohoku','kanto','chubu','kansai','kyushu'];
 const REGION_LABEL={hokkaido:'北海道',tohoku:'東北',kanto:'関東',chubu:'中部',kansai:'近畿・四国・中国',kyushu:'九州'};
 
+// 地区ブロックの末尾に挿入するゆずかんくん（地区ごとに固定配置）
+const YUZU_AFTER={
+  hokkaido:'<div class="yuzu-float yuzu-right"><img src="img/yuzu-steam-mono.png" alt="" loading="lazy"></div>',
+  kanto:   '<div class="yuzu-float yuzu-left"><img src="img/yuzu-happy-mono.png" alt="" loading="lazy"></div>',
+  chubu:   '<div class="yuzu-float yuzu-right"><img src="img/yuzu-normal-mono.png" alt="" loading="lazy"></div>',
+  kyushu:  '<div class="yuzu-float yuzu-left"><img src="img/yuzu-zzz-mono.png" alt="" loading="lazy"></div>',
+};
+
 function rowHTML(o){
   return `<a class="list-row${o.live?'':' coming-soon'}" href="${o.url}">
     <span class="list-name">${o.name}</span>
@@ -256,9 +268,11 @@ function render(){
   list.innerHTML=regions.map(r=>{
     const items=filtered.filter(o=>o.region===r);
     if(!items.length)return '';
+    const yuzu=activeRegion==='all'?(YUZU_AFTER[r]||''):'';
     return `<div class="region-block">
       <div class="region-hd"><span class="region-name">${REGION_LABEL[r]}</span><span class="region-count">${items.length}か所</span></div>
       ${items.map(rowHTML).join('')}
+      ${yuzu}
     </div>`;
   }).join('');
 }
