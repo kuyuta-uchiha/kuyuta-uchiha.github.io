@@ -23,25 +23,25 @@ nav a{padding:18px 14px;font-size:11px;letter-spacing:2px;color:var(--ink);text-
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;}
 .filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .filter-label{font-size:10px;letter-spacing:2px;color:var(--ink);margin-right:4px;white-space:nowrap;}
-.filter-btn{font-size:11px;padding:6px 16px;border:1px solid rgba(26,40,32,.15);border-radius:30px;background:none;font-family:inherit;color:var(--ink);cursor:pointer;transition:all .18s;}
+.filter-btn{font-size:11px;padding:6px 16px;border:1px solid rgba(28,16,8,.15);border-radius:30px;background:none;font-family:inherit;color:var(--ink);cursor:pointer;transition:all .18s;}
 .filter-btn.active,.filter-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(138,58,26,.05);}
 .search-box{margin-bottom:32px;}
-.search-input{width:100%;max-width:400px;padding:12px 20px;border:1px solid rgba(26,40,32,.15);border-radius:30px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg2);outline:none;}
+.search-input{width:100%;max-width:400px;padding:12px 20px;border:1px solid rgba(28,16,8,.15);border-radius:30px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg2);outline:none;}
 .search-input:focus{border-color:var(--sage);}
 .onsen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
 .onsen-card{background:var(--bg2);border-radius:12px;border:1px solid rgba(28,16,8,.06);padding:20px;text-decoration:none;color:var(--ink);transition:all .2s;display:block;}
-.onsen-card:hover{border-color:var(--sage);transform:translateY(-2px);box-shadow:0 4px 20px rgba(58,122,104,.1);}
+.onsen-card:hover{border-color:var(--sage);transform:translateY(-2px);box-shadow:0 4px 20px rgba(138,58,26,.1);}
 .onsen-card.coming-soon{opacity:.5;pointer-events:none;cursor:default;}
 .card-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;}
 .card-name{font-size:17px;font-weight:700;}
 .card-pref{font-size:11px;color:var(--ink);}
 .card-badge{font-size:9px;padding:4px 10px;border-radius:20px;white-space:nowrap;}
-.badge-live{background:rgba(58,122,104,.12);color:var(--sage);}
+.badge-live{background:rgba(138,58,26,.12);color:var(--sage);}
 .badge-soon{background:rgba(28,16,8,.06);color:var(--ink);}
 .card-type{font-size:12px;color:var(--sage);margin-bottom:8px;}
 .card-data{display:flex;gap:16px;font-size:11px;color:var(--ink);}
 .card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
-.card-tag{font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid rgba(26,40,32,.12);color:var(--ink);}
+.card-tag{font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid rgba(28,16,8,.12);color:var(--ink);}
 .card-copy{font-size:12px;color:var(--sage);line-height:1.7;margin-bottom:8px;font-style:italic;}
 footer{background:var(--deep);padding:48px;text-align:center;}
 .ft-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
@@ -268,7 +268,7 @@ document.querySelectorAll('[data-type]').forEach(btn=>{
 document.getElementById('searchInput').addEventListener('input',render);
 render();
 </script>
-<aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f8fcfa);border:1px solid rgba(58,122,104,.2);font-size:11px;line-height:2.2;color:#6a8a7c;border-radius:3px;"><strong style="font-size:12px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のものであり、医療的な診断・治療・アドバイスの代替となるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
+<aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:11px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:12px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のものであり、医療的な診断・治療・アドバイスの代替となるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:right;padding:16px 0 0;opacity:.7;"><img src="img/yuzu-normal-mono.png" alt="" style="width:72px;"></div>
 <div style="text-align:center;padding:32px 0 24px;"><img src="img/yuzu-zzz-mono.png" alt="" style="width:120px;opacity:.85;"></div>
 </body>
