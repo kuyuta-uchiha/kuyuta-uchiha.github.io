@@ -123,7 +123,8 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rl{font-size:11px;letter-spacing:5px;color:var(--sage-l);margin-bottom:20px;text-transform:uppercase;opacity:0;}
 .rtype-name{font-size:clamp(48px,9vw,100px);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:20px;letter-spacing:-.5px;opacity:0;transform:translateY(28px) scale(.96);}
 .rsense-badge{display:inline-block;font-size:13px;padding:7px 22px;border:1px solid rgba(138,170,150,.5);border-radius:40px;color:var(--sage-l);margin-bottom:32px;opacity:0;}
-.rcopy{font-size:clamp(18px,2.5vw,24px);color:var(--cream);line-height:1.9;margin-bottom:48px;opacity:0;}
+.rcopy{font-size:clamp(18px,2.5vw,24px);color:var(--cream);line-height:1.9;margin-bottom:16px;opacity:0;}
+.rwhy{font-size:clamp(11px,1.5vw,13px);color:rgba(244,249,247,.55);line-height:1.7;margin-bottom:40px;padding:10px 16px;border-left:2px solid rgba(244,249,247,.2);opacity:0;}
 .rplace-block{background:rgba(58,122,104,.1);border:1.5px solid rgba(58,122,104,.5);border-radius:20px;padding:32px 36px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(16px);}
 .rplace-label{font-size:11px;letter-spacing:4px;color:var(--sage-l);margin-bottom:10px;}
 .rplace-name{font-size:26px;font-weight:700;color:var(--cream);}
@@ -411,6 +412,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
         <div class="rtype-name" id="rTypeName"></div>
         <div class="rsense-badge" id="rSense"></div>
         <div class="rcopy" id="rCopy"></div>
+        <div class="rwhy" id="rWhy"></div>
         <div class="rplace-block">
           <div>
             <div class="rplace-name" id="rPlaceName"></div>
@@ -923,15 +925,15 @@ if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div
 const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 const TYPES={
-  sulfur:  {name:'白濁の孤高派',              sense:'硫黄泉',           copy:'においも、刺激も、全部ひっくるめて好きになる湯。',         places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
-  alkali:  {name:'とろける系センシティブ派',    sense:'アルカリ性単純温泉', copy:'お湯に包まれると、全部どうでもよくなる。',               places:[{n:'由布院温泉',u:'onsen-yufuin.html'},{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'}],img:'img/result-alkali.jpg'},
-  bicarb:  {name:'さっぱり美意識派',           sense:'炭酸水素塩泉',     copy:'湯上がりのあの感触が、また来させる。',                   places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'}],img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯からほかほか派',             sense:'塩化物泉',         copy:'湯上がりの温もりが、次の朝まで続く感覚。',               places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:  {name:'湯の良さがわかる、旅人タイプ',  sense:'単純温泉',         copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
-  acid:    {name:'刺激が好きなツウ派',           sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:    {name:'秘境の赤湯派',                sense:'含鉄泉',           copy:'あの赤い湯の色は、一度見たら忘れられない。',               places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'}],img:'img/result-chloride.jpg'},
-  co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'鳴子温泉',u:'onsen-naruko.html'},{n:'有馬温泉',u:'onsen-arima.html'}],img:'img/result-simple.jpg'},
-  sulfate: {name:'旅疲れリセット派',            sense:'硫酸塩泉',         copy:'石膏の白さの奥に、じっくりほどかれる感覚がある。',         places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
+  sulfur:  {name:'白濁の孤高派',              sense:'硫黄泉',           copy:'においも、刺激も、全部ひっくるめて好きになる湯。',         why:'硫黄成分が独特の白濁と香りをつくる。温泉法上で基準値が最も厳格に設定された特殊成分のひとつ。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
+  alkali:  {name:'とろける系センシティブ派',    sense:'アルカリ性単純温泉', copy:'お湯に包まれると、全部どうでもよくなる。',               why:'pH8.5以上のアルカリ性。皮膚表面のたんぱく質が溶けることで、ぬるぬるとしたなめらかな肌触りが生まれる。',places:[{n:'由布院温泉',u:'onsen-yufuin.html'},{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'}],img:'img/result-alkali.jpg'},
+  bicarb:  {name:'さっぱり美意識派',           sense:'炭酸水素塩泉',     copy:'湯上がりのあの感触が、また来させる。',                   why:'炭酸水素イオンが余分な皮脂を落とし、湯上がりのさっぱり感をつくる。「美肌の湯」と呼ばれる科学的な根拠がここにある。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'}],img:'img/result-bicarb.jpg'},
+  chloride:{name:'芯からほかほか派',             sense:'塩化物泉',         copy:'湯上がりの温もりが、次の朝まで続く感覚。',               why:'塩分が皮膚に薄い膜をつくるため、湯から出たあとも体内の熱が逃げにくい。保温性の高さが特徴の泉質。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
+  simple:  {name:'湯の良さがわかる、旅人タイプ',  sense:'単純温泉',         copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'特定成分が温泉法基準に満たないシンプルなお湯。刺激が少ないため全年代が入りやすく、湯の本質的な気持ちよさを感じやすい。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
+  acid:    {name:'刺激が好きなツウ派',           sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             why:'pH3未満の強酸性。殺菌力が非常に高く、ピリっとした肌への刺激が特徴。日本国内でも産出地が限られるレアな泉質。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
+  iron:    {name:'秘境の赤湯派',                sense:'含鉄泉',           copy:'あの赤い湯の色は、一度見たら忘れられない。',               why:'二価鉄（Fe²⁺）や三価鉄（Fe³⁺）が溶出。空気に触れると酸化して赤褐色に変化する。その独特の色が赤湯の正体。',places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'}],img:'img/result-chloride.jpg'},
+  co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     why:'炭酸ガス（CO₂）が1,000mg/kg以上溶けた泉質。微細な泡が肌に付着し、じんわりした温感をもたらす仕組みが特徴。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'鳴子温泉',u:'onsen-naruko.html'},{n:'有馬温泉',u:'onsen-arima.html'}],img:'img/result-simple.jpg'},
+  sulfate: {name:'旅疲れリセット派',            sense:'硫酸塩泉',         copy:'石膏の白さの奥に、じっくりほどかれる感覚がある。',         why:'硫酸塩（カルシウムや硫酸ナトリウム）を主成分とする泉質。刺激が少なく、じっくりと体を温める性質がある。',places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
 };
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
@@ -958,6 +960,7 @@ function displayResult(key){
   document.getElementById('rTypeName').textContent=r.name;
   document.getElementById('rSense').textContent=r.sense;
   document.getElementById('rCopy').textContent=r.copy;
+  const rWhy=document.getElementById('rWhy');if(rWhy)rWhy.textContent=r.why||'';
   const plObj=r.places[Math.floor(Math.random()*r.places.length)];
   document.getElementById('rPlaceName').textContent=plObj.n;
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
@@ -979,6 +982,7 @@ function displayResult(key){
     .to('.rtype-name',{opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},'-=.1')
     .to('.rsense-badge',{opacity:1,duration:.4,ease:'power2.out'},'-=.3')
     .to('.rcopy',{opacity:1,duration:.5,ease:'power2.out'},'-=.2')
+    .to('.rwhy',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
     .to('.rbook-row',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
