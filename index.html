@@ -68,7 +68,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-cta-q{font-size:clamp(17px,2vw,24px);color:#1c1008;font-weight:400;line-height:1.7;margin-bottom:24px;font-family:'Noto Serif JP',serif;letter-spacing:2px;}
 .hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:18px 52px;background:transparent;color:#1c1008;border:1.5px solid #1c1008;font-size:14px;letter-spacing:5px;font-weight:400;transition:all .3s;font-family:'Noto Serif JP',serif;}
 .hero-cta-btn:hover{background:#1c1008;color:#f7f1e8;transform:translateY(-2px);}
-@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(138,58,26,.4)}50%{box-shadow:0 0 0 12px rgba(138,58,26,0)}}
+
 
 .hero-cta-arrow{font-size:22px;transition:transform .2s;}
 
@@ -103,12 +103,12 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .qn{font-size:14px;letter-spacing:2px;color:var(--sage-l);margin-bottom:20px;}
 .qt{font-size:clamp(20px,3.5vw,30px);color:var(--cream);line-height:1.8;margin-bottom:36px;font-weight:500;}
 .qopts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.qcard{background:rgba(244,249,247,.04);border:1.5px solid rgba(244,249,247,.1);border-radius:20px;padding:28px 20px 24px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;}
-.qcard:hover{transform:translateY(-4px);border-color:var(--sage-l);background:rgba(138,170,150,.1);}
-.qcard.selected{border-color:var(--sage);background:rgba(138,58,26,.22);animation:cardpop .35s ease;}
+.qcard{background:rgba(28,16,8,.05);border:1.5px solid rgba(28,16,8,.18);border-radius:4px;padding:28px 20px 24px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;}
+.qcard:hover{transform:translateY(-2px);border-color:var(--sage);background:rgba(138,58,26,.1);}
+.qcard.selected{border-color:var(--sage);background:rgba(138,58,26,.18);animation:cardpop .35s ease;}
 .qcard:disabled{pointer-events:none;}
 .qcard .ripple{position:absolute;border-radius:50%;background:rgba(138,170,150,.35);transform:scale(0);animation:rippleani .6s ease-out forwards;pointer-events:none;}
-.qcard-txt{font-size:17px;color:var(--cream);line-height:1.6;font-weight:500;padding:4px 0;}
+.qcard-txt{font-size:17px;color:var(--ink);line-height:1.6;font-weight:500;padding:4px 0;}
 .res-loading{display:none;text-align:center;padding:60px 0 48px;}
 .res-loading.show{display:block;}
 .steam-wrap{width:160px;height:160px;margin:0 auto 28px;border-radius:50%;overflow:hidden;}
@@ -116,7 +116,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .steam-txt{font-size:15px;letter-spacing:4px;color:var(--sage-l);}
 .res{display:none;}
 .res.show{display:block;}
-.rimg-wrap{width:100%;height:260px;border-radius:20px;overflow:hidden;margin-bottom:32px;opacity:0;transform:translateY(16px);}
+.rimg-wrap{width:100%;height:260px;border-radius:0;overflow:hidden;margin-bottom:32px;opacity:0;transform:translateY(16px);}
 .shindan-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg);border-radius:0;z-index:10;opacity:0;pointer-events:none;transition:opacity .4s;}
 .shindan-loading.show{opacity:1;pointer-events:auto;}
 .shindan-loading img{width:200px;height:200px;object-fit:cover;border-radius:50%;}
@@ -172,7 +172,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .tc-body{font-size:clamp(18px,1.5vw,20px);line-height:2.0;color:var(--mist);margin-bottom:28px;}
 .tc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
 .tc-tag{font-size:14px;padding:6px 18px;border-radius:30px;border:1px solid rgba(138,58,26,.35);color:var(--sage);}
-.tc-img{max-width:420px;width:100%;border-radius:16px;box-shadow:0 8px 40px rgba(26,40,32,.12);object-fit:cover;}
+.tc-img{max-width:420px;width:100%;border-radius:0;box-shadow:none;object-fit:cover;filter:grayscale(80%) contrast(1.05);}
 .ha-track{position:relative;padding-top:16px;}
 .ha-line-bg{display:none;}
 .ha-line-fg{display:none;}
@@ -213,7 +213,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .ph-sense small{font-size:16px;color:var(--mist);display:block;margin-top:6px;letter-spacing:.5px;}
 .ph-line{height:1px;background:rgba(244,249,247,.06);}
 #map-teaser{background:var(--bg);border-top:1.5px solid rgba(28,16,8,.1);padding:8vh 4vw;border-top:none;position:relative;overflow:hidden;}
-#map-teaser::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(138,58,26,.14) 0%,transparent 68%);pointer-events:none;}
+
 .jmap-wrap{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;position:relative;z-index:1;}
 .jmap-svg-wrap{position:relative;}
 .jmap-svg-wrap svg{width:100%;filter:drop-shadow(0 0 24px rgba(138,58,26,.12));}
@@ -222,7 +222,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .jmap-panel{color:var(--ink);padding-top:8px;}
 .jmap-panel-hint{font-size:12px;letter-spacing:3px;color:rgba(90,170,136,.55);margin-bottom:10px;text-transform:uppercase;}
 .jmap-panel-region{font-size:26px;font-weight:700;letter-spacing:3px;color:var(--sage);margin-bottom:20px;min-height:38px;transition:opacity .25s;}
-.jmap-card{background:rgba(30,61,46,.65);border:1px solid rgba(138,58,26,.22);border-radius:12px;padding:18px 20px;margin-bottom:12px;text-decoration:none;display:block;transition:all .22s;backdrop-filter:blur(8px);}
+.jmap-card{background:rgba(247,241,232,.15);border:1px solid rgba(28,16,8,.2);border-radius:0;padding:18px 20px;margin-bottom:12px;text-decoration:none;display:block;transition:all .22s;}
 .jmap-card:hover{border-color:rgba(90,170,136,.5);background:rgba(45,90,68,.8);transform:translateX(4px);}
 .jmap-card-name{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:.5px;}
 .jmap-card-pref{font-size:11px;color:rgba(90,170,136,.75);letter-spacing:1.5px;margin-bottom:7px;}
@@ -244,14 +244,14 @@ nav a.nav-onsen:hover{color:var(--ink);}
   .trivia-in{flex-direction:column;gap:8px;}
   .trivia-body{font-size:16px;}
 }
-footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(244,249,247,.06);}
+footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(247,241,232,.12);}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
 .ft-logo{display:flex;align-items:center;gap:14px;}
-.ft-logo-name{font-size:16px;letter-spacing:4px;color:var(--cream);opacity:.6;}
+.ft-logo-name{font-size:16px;letter-spacing:4px;color:var(--bg);opacity:.7;}
 .ft-nav{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center;}
-.ft-nav a{font-size:15px;color:var(--mist);text-decoration:none;letter-spacing:1px;transition:color .18s;padding:4px 0;}
-.ft-nav a:hover{color:var(--sage-l);}
-.ft-copy{font-size:13px;color:var(--mist);letter-spacing:1.5px;white-space:nowrap;padding-top:4px;}
+.ft-nav a{font-size:15px;color:rgba(247,241,232,.6);text-decoration:none;letter-spacing:1px;transition:color .18s;padding:4px 0;}
+.ft-nav a:hover{color:var(--bg);}
+.ft-copy{font-size:13px;color:rgba(247,241,232,.5);letter-spacing:1.5px;white-space:nowrap;padding-top:4px;}
 @media(max-width:800px){
   #hero{padding-top:80px;min-height:auto;}
   .hero-l{padding:24px 24px 48px;}
@@ -324,7 +324,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <body>
 <header id="hdr">
   <a class="logo" href="index.html">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3a7a68" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#3a7a68" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#3a7a68" stroke-width="1"/></svg>
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#8a3a1a" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#8a3a1a" stroke-width="1"/></svg>
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
@@ -513,7 +513,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
   <div class="types-nav">
     <a href="#tc0">単純温泉</a><a href="#tc1">炭酸水素塩泉</a><a href="#tc2">塩化物泉</a><a href="#tc3">硫黄泉</a><a href="#tc4">アルカリ性単純温泉</a><a href="#tc5">酸性泉</a>
   </div>
-  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、はじめての方でも入りやすい泉質です。じんわりとからだが温まるお湯として、古くから親しまれてきました。</div><div class="tc-tags"><span class="tc-tag">万人向け</span><span class="tc-tag">温まる</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#e0f5ef" stroke="#3a7a68" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#3a7a68;font-size:14px;">Ca²⁺</span><span class="ion-drop-jp" style="color:#3a7a68;">カルシウム</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#e0f5ef" stroke="#3a7a68" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#3a7a68;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#3a7a68;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv0"><div class="tc-giongo-wrap"><img src="img/tanjun-onsen.jpeg" alt="単純温泉の露天風呂" class="tc-img"><span class="tc-giongo" style="background:#e0f5ef;color:#2d6a56;">さらさら？</span></div></div></div>
+  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-num">01</div><div class="tc-sense">「包まれて、静かになる湯」</div><div class="tc-name">単純温泉</div><div class="tc-body">成分がおだやかで、はじめての方でも入りやすい泉質です。じんわりとからだが温まるお湯として、古くから親しまれてきました。</div><div class="tc-tags"><span class="tc-tag">万人向け</span><span class="tc-tag">温まる</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f0ece3" stroke="#8a3a1a" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#8a3a1a;font-size:14px;">Ca²⁺</span><span class="ion-drop-jp" style="color:#8a3a1a;">カルシウム</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f0ece3" stroke="#8a3a1a" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#8a3a1a;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#8a3a1a;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv0"><div class="tc-giongo-wrap"><img src="img/tanjun-onsen.jpeg" alt="単純温泉の露天風呂" class="tc-img"><span class="tc-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></div></div></div>
   <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-num">02</div><div class="tc-sense">「上がった後、鏡を見たくなる湯」</div><div class="tc-name">炭酸水素塩泉</div><div class="tc-body">重曹成分がはだをなめらかに整えると言われています。「美人の湯」と呼ばれ、古くから入浴に活用されてきた歴史のある泉質です。</div><div class="tc-tags"><span class="tc-tag">さっぱり感</span><span class="tc-tag">pH 8〜9</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#dceeff" stroke="#4a8aaa" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#4a8aaa;font-size:11px;">HCO₃⁻</span><span class="ion-drop-jp" style="color:#4a8aaa;">炭酸水素</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#dceeff" stroke="#4a8aaa" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#4a8aaa;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#4a8aaa;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv1"><div class="tc-giongo-wrap"><img src="img/4.png" alt="炭酸水素塩泉の泡" class="tc-img"><span class="tc-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></div></div></div>
   <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-num">03</div><div class="tc-sense">「湯冷めしない、熱が逃げない湯」</div><div class="tc-name">塩化物泉</div><div class="tc-body">塩分がからだをコートするように包み、湯上がり後もぽかぽかが続くと言われています。冬の温泉として昔から選ばれてきたお湯です。</div><div class="tc-tags"><span class="tc-tag">湯冷めしにくい</span><span class="tc-tag">保温感</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#fff0d8" stroke="#c8963a" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#c8963a;font-size:16px;">Cl⁻</span><span class="ion-drop-jp" style="color:#c8963a;">塩化物</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#fff0d8" stroke="#c8963a" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#c8963a;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#c8963a;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv2"><div class="tc-giongo-wrap"><img src="img/5.png" alt="塩化物泉のヒノキ風呂" class="tc-img"><span class="tc-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></div></div></div>
   <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-num">04</div><div class="tc-sense">「あの白濁と、あのにおい」</div><div class="tc-name">硫黄泉</div><div class="tc-body">独特のにおいと白濁が特徴の、個性派のお湯です。古来より湯治の地として知られ、湯上がり後もからだに香りが残ります。</div><div class="tc-tags"><span class="tc-tag">湯治の歴史</span><span class="tc-tag">個性的</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f5f0cc" stroke="#a09030" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#a09030;font-size:16px;">S²⁻</span><span class="ion-drop-jp" style="color:#a09030;">硫黄</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="68" height="80"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f5f0cc" stroke="#a09030" stroke-width="1.5"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#a09030;font-size:14px;">H₂S</span><span class="ion-drop-jp" style="color:#a09030;">硫化水素</span></div></div></div></div></div></div><div class="tc-r" id="tcv3"><div class="tc-giongo-wrap"><img src="img/3.png" alt="硫黄泉の白濁した岩風呂" class="tc-img"><span class="tc-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></div></div></div>
@@ -1086,7 +1086,7 @@ if(navToggle&&hdrNav){
   });
 }
 </script>
-<footer style="background:#1a2820;color:rgba(237,244,241,.5);padding:32px 48px;font-size:11px;line-height:2;text-align:center;">
+<footer style="background:#1c1008;color:rgba(247,241,232,.5);padding:32px 48px;font-size:11px;line-height:2;text-align:center;">
   <p style="margin:0 0 8px;">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</p>
   <p style="margin:0;opacity:.6;">© 2026 ゆずかん — 久由田 うちは</p>
 </footer>

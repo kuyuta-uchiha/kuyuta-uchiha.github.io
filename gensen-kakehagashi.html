@@ -170,66 +170,66 @@ a:hover{text-decoration:underline;}
           <rect x="192" y="46" width="216" height="110" rx="10"/>
         </clipPath>
         <marker id="s1-arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-          <polygon points="0,2 9,5 0,8" fill="#3a7a68"/>
+          <polygon points="0,2 9,5 0,8" fill="#8a3a1a"/>
         </marker>
       </defs>
 
       <!-- 源泉 pulsing ring -->
-      <circle cx="68" cy="100" r="52" fill="none" stroke="#3a7a68" stroke-width="1.2" opacity="0">
+      <circle cx="68" cy="100" r="52" fill="none" stroke="#8a3a1a" stroke-width="1.2" opacity="0">
         <animate attributeName="r" values="52;68;52" dur="2.5s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.35;0;0.35" dur="2.5s" repeatCount="indefinite"/>
       </circle>
       <!-- 源泉 node -->
-      <circle cx="68" cy="100" r="52" fill="#e0f5ef" stroke="#3a7a68" stroke-width="2"/>
-      <polygon points="43,117 68,71 93,117" fill="none" stroke="#3a7a68" stroke-width="1.5" stroke-linejoin="round"/>
-      <polygon points="55,117 73,89 91,117" fill="#3a7a68" opacity="0.18"/>
-      <text x="68" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#3a7a68" font-family="'Zen Maru Gothic',sans-serif">源泉</text>
+      <circle cx="68" cy="100" r="52" fill="#f0ece3" stroke="#8a3a1a" stroke-width="2"/>
+      <polygon points="43,117 68,71 93,117" fill="none" stroke="#8a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="55,117 73,89 91,117" fill="#8a3a1a" opacity="0.18"/>
+      <text x="68" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#8a3a1a" font-family="'Zen Maru Gothic',sans-serif">源泉</text>
       <text x="68" y="153" text-anchor="middle" font-size="10" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">（地中）</text>
 
       <!-- Pipe 1: marching dashes -->
-      <path d="M121,100 L191,100" stroke="#3a7a68" stroke-width="2.5" stroke-dasharray="8 5">
+      <path d="M121,100 L191,100" stroke="#8a3a1a" stroke-width="2.5" stroke-dasharray="8 5">
         <animate attributeName="stroke-dashoffset" from="0" to="-13" dur="0.6s" repeatCount="indefinite"/>
       </path>
       <!-- Pipe 1: particles -->
       <path id="s1-p1" d="M121,100 L191,100" fill="none" visibility="hidden"/>
-      <circle r="5" fill="#3a7a68" opacity="0.85">
+      <circle r="5" fill="#8a3a1a" opacity="0.85">
         <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#s1-p1"/></animateMotion>
       </circle>
-      <circle r="5" fill="#3a7a68" opacity="0.85">
+      <circle r="5" fill="#8a3a1a" opacity="0.85">
         <animateMotion dur="1.1s" begin="-0.55s" repeatCount="indefinite"><mpath href="#s1-p1"/></animateMotion>
       </circle>
 
       <!-- 浴槽 body -->
-      <rect x="192" y="46" width="216" height="110" rx="10" fill="#e0f5ef" stroke="#3a7a68" stroke-width="2"/>
+      <rect x="192" y="46" width="216" height="110" rx="10" fill="#f0ece3" stroke="#8a3a1a" stroke-width="2"/>
       <!-- water fill -->
-      <rect x="197" y="118" width="206" height="33" fill="#3a7a68" opacity="0.2" clip-path="url(#s1-clip)">
+      <rect x="197" y="118" width="206" height="33" fill="#8a3a1a" opacity="0.2" clip-path="url(#s1-clip)">
         <animate attributeName="opacity" values="0.18;0.3;0.18" dur="2s" repeatCount="indefinite"/>
       </rect>
       <!-- wave -->
-      <path d="M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124 Q400,130 400,124" fill="none" stroke="#3a7a68" stroke-width="1.5" opacity="0.4" clip-path="url(#s1-clip)">
+      <path d="M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124 Q400,130 400,124" fill="none" stroke="#8a3a1a" stroke-width="1.5" opacity="0.4" clip-path="url(#s1-clip)">
         <animate attributeName="d" dur="2s" repeatCount="indefinite"
           values="M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124;
                   M200,120 Q214,126 228,120 Q242,114 256,120 Q270,126 284,120 Q298,114 312,120 Q326,126 340,120 Q354,114 368,120 Q382,126 396,120;
                   M200,124 Q214,118 228,124 Q242,130 256,124 Q270,118 284,124 Q298,130 312,124 Q326,118 340,124 Q354,130 368,124 Q382,118 396,124"/>
       </path>
       <!-- 湯口 -->
-      <rect x="289" y="34" width="22" height="16" rx="4" fill="#3a7a68"/>
+      <rect x="289" y="34" width="22" height="16" rx="4" fill="#8a3a1a"/>
       <text x="300" y="46" text-anchor="middle" font-size="8" fill="white" font-weight="700" font-family="'Zen Maru Gothic',sans-serif">湯口</text>
       <!-- drips -->
       <path id="s1-drip" d="M300,50 L300,80" fill="none" visibility="hidden"/>
-      <circle r="3.5" fill="#3a7a68" opacity="0">
+      <circle r="3.5" fill="#8a3a1a" opacity="0">
         <animateMotion dur="0.75s" repeatCount="indefinite"><mpath href="#s1-drip"/></animateMotion>
         <animate attributeName="opacity" values="0;0.7;0.7;0" dur="0.75s" repeatCount="indefinite"/>
       </circle>
-      <circle r="3.5" fill="#3a7a68" opacity="0">
+      <circle r="3.5" fill="#8a3a1a" opacity="0">
         <animateMotion dur="0.75s" begin="-0.37s" repeatCount="indefinite"><mpath href="#s1-drip"/></animateMotion>
         <animate attributeName="opacity" values="0;0.7;0.7;0" dur="0.75s" begin="-0.37s" repeatCount="indefinite"/>
       </circle>
-      <text x="300" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#3a7a68" font-family="'Zen Maru Gothic',sans-serif">浴槽</text>
+      <text x="300" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#8a3a1a" font-family="'Zen Maru Gothic',sans-serif">浴槽</text>
       <text x="300" y="191" text-anchor="middle" font-size="10" fill="#5a7a6a" font-family="'Zen Maru Gothic',sans-serif">（あふれ続ける）</text>
 
       <!-- Pipe 2 overflow: marching dashes + arrowhead -->
-      <path d="M409,100 L479,100" stroke="#3a7a68" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#s1-arr)">
+      <path d="M409,100 L479,100" stroke="#8a3a1a" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#s1-arr)">
         <animate attributeName="stroke-dashoffset" from="0" to="-13" dur="0.6s" repeatCount="indefinite"/>
       </path>
       <!-- Pipe 2: particle -->
