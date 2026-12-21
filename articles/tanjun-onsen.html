@@ -144,6 +144,12 @@ a:hover{text-decoration:underline;}
   #hdrNav a:last-child{border-bottom:none;}
   .nav-sep{display:none;}
 }
+.art-refs{padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);}
+.art-refs-in{max-width:900px;margin:0 auto;}
+.art-refs-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;}
+.art-refs-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.art-refs-list li{font-size:13px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
+.art-refs-list li::before{content:'—';position:absolute;left:0;color:rgba(28,16,8,.2);}
 </style>
 </head>
 <body>
@@ -244,6 +250,16 @@ a:hover{text-decoration:underline;}
 
 <footer class="art-footer">
   <p>© 2026 ゆずかん — 久由田 うちは</p>
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li>温泉法（昭和23年法律第125号）第2条・第18条</li>
+      <li>環境省「温泉の一般的性状及び禁忌等に関する基準」</li>
+      <li>環境省自然環境局「温泉のしおり」</li>
+    </ul>
+  </div>
+</section>
 </footer>
 <script>
 (function(){
