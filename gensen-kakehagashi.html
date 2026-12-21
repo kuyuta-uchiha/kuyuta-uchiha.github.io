@@ -133,6 +133,12 @@ a:hover{text-decoration:underline;}
   .kw-table{font-size:13px;}
   .kw-table th,.kw-table td{padding:10px 12px;}
 }
+.art-refs{padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);}
+.art-refs-in{max-width:900px;margin:0 auto;}
+.art-refs-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;}
+.art-refs-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.art-refs-list li{font-size:13px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
+.art-refs-list li::before{content:'—';position:absolute;left:0;color:rgba(28,16,8,.2);}
 </style>
 <meta property="og:site_name" content="ゆずかん">
 <meta property="og:image" content="https://kuyuta-uchiha.github.io/img/ogp.jpg">
@@ -455,6 +461,18 @@ a:hover{text-decoration:underline;}
 </div>
 <div style="text-align:right;padding:8px 48px 0;"><img src="img/yuzu-normal-mono.png" alt="" style="width:60px;opacity:.8;"></div>
 <div style="text-align:center;padding:16px 0 32px;"><img src="img/yuzu-zzz-mono.png" alt="" style="width:100px;opacity:.8;"></div>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li>温泉法（昭和23年法律第125号）第2条・第18条 — 源泉かけ流しの定義および成分保持基準の法的根拠</li>
+      <li>環境省「温泉の適正な利用について」— 源泉管理・かけ流し・循環浴の区分基準として参照</li>
+      <li>日本温泉協会「源泉・かけ流し温泉の認定基準」— 認定条件と表示ルールの根拠として参照</li>
+      <li>各都道府県温泉利用許可基準 — 加水・加温・循環ろ過の定義と表示義務の根拠として参照</li>
+    </ul>
+  </div>
+</section>
 
 <footer class="ftr">
   <div class="ftr-links">

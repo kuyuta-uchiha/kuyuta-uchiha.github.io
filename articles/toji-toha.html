@@ -224,6 +224,12 @@ a:hover{text-decoration:underline;}
   #hdrNav a:last-child{border-bottom:none;}
   .nav-sep{display:none;}
 }
+.art-refs{padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);}
+.art-refs-in{max-width:900px;margin:0 auto;}
+.art-refs-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;}
+.art-refs-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.art-refs-list li{font-size:13px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
+.art-refs-list li::before{content:'—';position:absolute;left:0;color:rgba(28,16,8,.2);}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -564,6 +570,18 @@ a:hover{text-decoration:underline;}
 <div style="text-align:center;padding:48px 0 0;background:#f7f1e8;">
   <img src="../img/yuzu-zzz-mono.png" alt="" style="width:100px;display:inline-block;opacity:.8;">
 </div>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li>環境省「温泉の医学的効能に関する科学的根拠」— 湯治の効能・適応症に関する科学的根拠として参照</li>
+      <li>日本温泉気候物理医学会「温泉療法の適応と禁忌」— 温泉療養の医学的基準として参照</li>
+      <li>温泉法（昭和23年法律第125号）— 温泉の定義および利用規制の法的根拠</li>
+      <li>環境省指定「国民保養温泉地」制度概要 — 湯治場の公的認定基準として参照</li>
+    </ul>
+  </div>
+</section>
 
 <footer class="art-footer">
   <p>© 2026 ゆずかん — 久由田 うちは</p>
