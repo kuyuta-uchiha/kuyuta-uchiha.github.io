@@ -37,9 +37,24 @@ a:hover{text-decoration:underline;}
 .hdr{background:var(--cream);padding:20px 10vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(28,16,8,.1);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
 .hdr-logo{font-size:11px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
 .hdr-logo:hover{color:var(--ink);text-decoration:none;}
-.hdr-nav{display:flex;gap:4px;}
-.hdr-nav a{padding:10px 14px;font-size:11px;letter-spacing:2px;color:var(--ink);text-decoration:none;transition:color .2s;}
-.hdr-nav a:hover{color:var(--sage);text-decoration:none;}
+.nav-toggle{display:none;}
+#hdrNav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+#hdrNav a{color:var(--ink);text-decoration:none;font-size:11px;letter-spacing:.05em;padding:4px 0;white-space:nowrap;}
+#hdrNav a:hover{color:var(--sage);}
+.nav-sep{flex:1;}
+.nav-onsen{font-weight:700;}
+@media(max-width:800px){
+  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:#1c1008;border-radius:2px;transition:transform .3s,opacity .3s;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  #hdrNav{order:3;width:100%;max-height:0;overflow:hidden;flex-direction:column;align-items:flex-start;transition:max-height .3s ease;}
+  #hdrNav.open{max-height:640px;overflow-y:auto;border-top:1px solid rgba(28,16,8,.06);}
+  #hdrNav a{padding:14px 8px;font-size:16px;border-bottom:1px solid rgba(28,16,8,.05);display:block;width:100%;}
+  #hdrNav a:last-child{border-bottom:none;}
+  .nav-sep{display:none;}
+}
 .bread{padding:12px 10vw;font-size:11px;color:var(--ink);}
 .bread a{color:var(--ink);text-decoration:none;}
 .bread span{margin:0 8px;opacity:.4;}
@@ -132,7 +147,8 @@ a:hover{text-decoration:underline;}
 
 <header class="hdr">
   <a class="hdr-logo" href="index.html">ゆずかん</a>
-  <nav class="hdr-nav"><a href="onsen-list.html">温泉地一覧</a><a href="index.html">トップ</a></nav>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="index.html#types">泉質</a><a href="index.html#seibun">成分</a><a href="index.html#haku">白濁</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
 </header>
 <div class="bread"><a href="index.html">トップ</a><span>/</span>源泉掛け流しとは</div>
 
@@ -461,5 +477,15 @@ document.querySelectorAll('.flow-step').forEach((el,i)=>{gsap.to(el,{opacity:1,y
 document.querySelectorAll('.faq-item').forEach((el,i)=>{gsap.to(el,{opacity:1,y:0,duration:.5,delay:i*.1,scrollTrigger:{trigger:el,start:'top 88%'}});});
 </script>
 <aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f8fcfa);border:1px solid rgba(28,16,8,.2);font-size:11px;line-height:2.2;color:#6a8a7c;border-radius:3px;"><strong style="font-size:12px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のものであり、医療的な診断・治療・アドバイスの代替となるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
+<script>
+(function(){
+  var t=document.getElementById('navToggle');
+  var n=document.getElementById('hdrNav');
+  if(t&&n){
+    t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});
+    n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');n.classList.remove('open');});});
+  }
+})();
+</script>
 </body>
 </html>
