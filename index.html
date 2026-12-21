@@ -54,20 +54,20 @@ nav a.nav-onsen:hover{color:var(--ink);}
   .art-row-date{font-size:13px;}
   .art-row-tag{font-size:12px;}
 }
-#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#1c1008;}
-#hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.018) 3px,rgba(255,255,255,.018) 6px);pointer-events:none;z-index:1;}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;z-index:0;pointer-events:none;mix-blend-mode:luminosity;}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#f7f1e8;}
+#hero::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f7f1e8'/%3E%3Ccircle cx='1' cy='1' r='.35' fill='%23c4a87a' opacity='.22'/%3E%3Ccircle cx='3' cy='3' r='.25' fill='%23c4a87a' opacity='.15'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+.hero-bg{display:none;}
 #hero .hero-l{position:relative;z-index:2;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
-.hero-en{font-size:8px;letter-spacing:7px;color:#9a7a4a;margin-bottom:24px;font-weight:400;opacity:0;transform:translateY(16px);font-family:'Zen Maru Gothic',sans-serif;}
-.hero-title{font-size:clamp(52px,6vw,88px);font-weight:700;line-height:1.05;color:#f5ede0;margin-bottom:8px;opacity:0;transform:translateY(20px);white-space:nowrap;font-family:'Noto Serif JP',serif;letter-spacing:12px;}
-.hero-title-rule{width:48px;height:2px;background:#8a3a1a;margin-bottom:28px;opacity:0;transform:scaleX(0);transform-origin:left;}
-.hero-sub{font-size:clamp(16px,1.8vw,22px);color:#b89a70;line-height:1.9;font-weight:400;margin-bottom:52px;opacity:0;transform:translateY(16px);font-family:'Noto Serif JP',serif;letter-spacing:3px;}
-.hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:#f5ede0;text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
-.hero-cta-label{font-size:9px;letter-spacing:5px;color:#9a7a4a;margin-bottom:10px;}
-.hero-cta-q{font-size:clamp(18px,2.2vw,26px);color:#f5ede0;font-weight:400;line-height:1.6;margin-bottom:24px;font-family:'Noto Serif JP',serif;letter-spacing:2px;}
-.hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:20px 56px;background:transparent;color:#f5ede0;border:1.5px solid #b89a70;font-size:16px;letter-spacing:5px;font-weight:400;transition:all .3s;font-family:'Noto Serif JP',serif;}
-.hero-cta-btn:hover{background:#8a3a1a;border-color:#8a3a1a;transform:translateY(-2px);}
+.hero-en{font-size:8px;letter-spacing:7px;color:#a08050;margin-bottom:20px;font-weight:400;opacity:0;transform:translateY(16px);font-family:'Zen Maru Gothic',sans-serif;}
+.hero-title{font-size:clamp(52px,6vw,88px);font-weight:700;line-height:1.05;color:#1c1008;margin-bottom:8px;opacity:0;transform:translateY(20px);white-space:nowrap;font-family:'Noto Serif JP',serif;letter-spacing:12px;}
+.hero-title-rule{width:40px;height:1.5px;background:#8a3a1a;margin-bottom:28px;opacity:0;transform:scaleX(0);transform-origin:left;}
+.hero-sub{font-size:clamp(15px,1.6vw,20px);color:#5a3e1a;line-height:2;font-weight:400;margin-bottom:52px;opacity:0;transform:translateY(16px);font-family:'Noto Serif JP',serif;letter-spacing:3px;}
+.hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:#1c1008;text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
+.hero-cta-label{font-size:9px;letter-spacing:5px;color:#a08050;margin-bottom:10px;}
+.hero-cta-q{font-size:clamp(17px,2vw,24px);color:#1c1008;font-weight:400;line-height:1.7;margin-bottom:24px;font-family:'Noto Serif JP',serif;letter-spacing:2px;}
+.hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:18px 52px;background:transparent;color:#1c1008;border:1.5px solid #1c1008;font-size:14px;letter-spacing:5px;font-weight:400;transition:all .3s;font-family:'Noto Serif JP',serif;}
+.hero-cta-btn:hover{background:#1c1008;color:#f7f1e8;transform:translateY(-2px);}
 @keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(58,122,104,.4)}50%{box-shadow:0 0 0 12px rgba(58,122,104,0)}}
 
 .hero-cta-arrow{font-size:22px;transition:transform .2s;}
@@ -343,7 +343,7 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
       <span class="hero-cta-q">今のあなたに合う泉質は？</span>
       <span class="hero-cta-btn">診断する　→</span>
     </a>
-    <a href="onsen-list.html" style="font-size:11px;color:#9a7a4a;text-decoration:none;letter-spacing:4px;margin-top:0;display:inline-block;font-family:'Noto Serif JP',serif;">全国92件の温泉地を見る</a>
+    <a href="onsen-list.html" style="font-size:11px;color:#a08050;text-decoration:none;letter-spacing:4px;margin-top:0;display:inline-block;font-family:'Noto Serif JP',serif;border-bottom:1px solid rgba(160,128,80,.3);padding-bottom:2px;">全国92件の温泉地を見る</a>
   </div>
 </section>
 
