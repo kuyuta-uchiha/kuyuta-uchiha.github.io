@@ -100,16 +100,16 @@ a:hover{text-decoration:underline;}
 .art-hero-lead{font-size:clamp(16px,2vw,20px);color:var(--mist);line-height:2;}
 
 /* 本文 */
-.art-body{max-width:800px;margin:0 auto;padding:8vh 10vw;}
-.art-section{margin-bottom:64px;}
-.art-h2{font-size:clamp(22px,3.5vw,32px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid rgba(28,16,8,.12);}
-.art-h3{font-size:clamp(17px,2.5vw,22px);font-weight:700;color:var(--sage);line-height:1.5;margin:32px 0 14px;}
-.art-p{font-size:17px;line-height:2.1;color:var(--ink);margin-bottom:20px;}
+.art-body{max-width:800px;margin:0 auto;padding:5vh 10vw;}
+.art-section{margin-bottom:44px;}
+.art-h2{font-size:clamp(22px,3.5vw,32px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid rgba(28,16,8,.12);}
+.art-h3{font-size:clamp(17px,2.5vw,22px);font-weight:700;color:var(--sage);line-height:1.5;margin:20px 0 10px;}
+.art-p{font-size:16px;line-height:1.9;color:var(--ink);margin-bottom:15px;}
 .art-p + .art-p{margin-top:-4px;}
 .art-note{font-size:15px;color:var(--mist);line-height:2;padding:20px 24px;background:rgba(28,16,8,.05);border-left:3px solid var(--sage-l);border-radius:0 8px 8px 0;margin:24px 0;}
 
 /* 番号付きルールリスト */
-.rule-list{list-style:none;margin:24px 0;display:flex;flex-direction:column;gap:14px;}
+.rule-list{list-style:none;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
 .rule-list li{display:flex;gap:16px;align-items:flex-start;font-size:16px;line-height:1.9;color:var(--ink);}
 .rule-num{background:var(--deep);color:var(--cream);font-size:11px;font-weight:700;letter-spacing:1px;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px;}
 .rule-label{font-weight:700;color:var(--sage);display:block;margin-bottom:4px;font-size:17px;}
@@ -177,6 +177,7 @@ a:hover{text-decoration:underline;}
   .art-related{padding:40px 6vw;}
   .art-table,.violation-table{font-size:13px;}
   .art-table th,.art-table td,.violation-table th,.violation-table td{padding:10px 12px;}
+  .rule-list{grid-template-columns:1fr;}
   .kakariyu-steps{flex-direction:column;}
   .kakariyu-step{border-right:none;border-bottom:1px solid rgba(28,16,8,.08);}
   .kakariyu-step:last-child{border-bottom:none;}
