@@ -187,6 +187,35 @@ a:hover{text-decoration:underline;}
 .yuzu-inline{text-align:right;margin:32px 0 16px;opacity:.8;}
 .yuzu-inline img{width:80px;}
 
+/* 目次 */
+.toc{background:rgba(28,16,8,.03);border:1px solid rgba(28,16,8,.1);border-radius:12px;padding:24px 28px;margin:0 0 40px;}
+.toc-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:14px;}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.toc-list li a{font-size:14px;color:var(--mist);text-decoration:none;line-height:1.6;}
+.toc-list li a:hover{color:var(--sage);text-decoration:underline;}
+.toc-list li::before{content:'— ';color:rgba(28,16,8,.2);font-size:12px;}
+
+/* 最短3ステップ */
+.quick-steps{margin:0 0 40px;}
+.quick-steps-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;}
+.quick-steps-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.quick-step{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--cream);border:1px solid rgba(138,58,26,.15);border-radius:10px;}
+.quick-step-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--sage);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px;}
+.quick-step-text{font-size:14px;color:var(--ink);line-height:1.8;}
+.quick-step-text strong{display:block;font-size:15px;margin-bottom:2px;}
+.quick-steps-more{display:inline-block;font-size:13px;color:var(--sage);border-bottom:1px solid rgba(138,58,26,.3);padding-bottom:1px;}
+.quick-steps-more:hover{text-decoration:none;border-color:var(--sage);}
+
+/* 性別分岐ボタン */
+.gender-nav{display:flex;gap:12px;margin:0 0 40px;}
+.gender-btn{flex:1;display:block;text-align:center;padding:14px 20px;border:1.5px solid rgba(28,16,8,.15);border-radius:10px;font-size:14px;color:var(--ink);letter-spacing:.5px;transition:border-color .2s,background .2s;}
+.gender-btn:hover{border-color:var(--sage);background:rgba(138,58,26,.04);text-decoration:none;}
+
+@media(max-width:800px){
+  .quick-steps-list{grid-template-columns:1fr;}
+  .gender-nav{flex-direction:column;}
+}
+
 /* 小物リスト */
 .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:24px 0;}
 .item-card{padding:20px;border:1px solid rgba(28,16,8,.1);border-radius:10px;}
@@ -265,6 +294,20 @@ a:hover{text-decoration:underline;}
 
 <main class="art-body">
 
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <p class="toc-label">このページの内容</p>
+    <ol class="toc-list">
+      <li><a href="#s1">右前・左前を覚えよう</a></li>
+      <li><a href="#s2">着付けステップガイド（女性7ステップ・男性5ステップ）</a></li>
+      <li><a href="#s3">帯の結び方（貝の口・文庫結び）</a></li>
+      <li><a href="#s4">サイズの選び方</a></li>
+      <li><a href="#s5">旅館浴衣のマナー</a></li>
+      <li><a href="#s6">旅館で用意される小物</a></li>
+      <li><a href="#s7">よくある失敗と防ぎ方</a></li>
+    </ol>
+  </nav>
+
   <!-- ゆずかんくん要約 -->
   <div class="yuzukan-summary">
     <div class="yuzukan-char">
@@ -278,6 +321,32 @@ a:hover{text-decoration:underline;}
         <li>旅館浴衣は館内着が基本。外出OKかはフロントに確認してみてだよ</li>
       </ul>
     </div>
+  </div>
+
+  <!-- 最短3ステップ -->
+  <div class="quick-steps">
+    <p class="quick-steps-label">まずこの3ステップだけ</p>
+    <div class="quick-steps-list">
+      <div class="quick-step">
+        <div class="quick-step-num">1</div>
+        <div class="quick-step-text"><strong>右前を確認する</strong>右手がそのまま胸元に入ればOK</div>
+      </div>
+      <div class="quick-step">
+        <div class="quick-step-num">2</div>
+        <div class="quick-step-text"><strong>丈を合わせる</strong>くるぶしが少し見える長さに整える</div>
+      </div>
+      <div class="quick-step">
+        <div class="quick-step-num">3</div>
+        <div class="quick-step-text"><strong>帯を巻いて結ぶ</strong>腰に2〜3周巻き、後ろで結ぶ</div>
+      </div>
+    </div>
+    <a href="#s2" class="quick-steps-more">くわしい手順を見る</a>
+  </div>
+
+  <!-- 性別分岐 -->
+  <div class="gender-nav">
+    <a href="#s2-women" class="gender-btn">女性の着方を見る</a>
+    <a href="#s2-men" class="gender-btn">男性の着方を見る</a>
   </div>
 
   <!-- S1: 右前・左前 -->
@@ -355,7 +424,7 @@ a:hover{text-decoration:underline;}
     <h2 class="art-h2">ステップbyステップ着付けガイド</h2>
     <p class="art-p">手順を追って確認しましょう。旅館の浴衣は仕立てが簡単なため、以下の手順で多くの場合は着られます。</p>
 
-    <h3 style="font-size:18px;font-weight:700;margin:28px 0 16px;">【女性】浴衣の着方（7ステップ）</h3>
+    <h3 id="s2-women" style="font-size:18px;font-weight:700;margin:28px 0 16px;">【女性】浴衣の着方（7ステップ）</h3>
     <div class="step-list">
       <div class="step-item">
         <div class="step-num">1</div>
@@ -412,7 +481,7 @@ a:hover{text-decoration:underline;}
 
     <img src="../img/yukata-finish.png" alt="" style="width:100%;max-width:400px;display:block;margin:28px auto;opacity:.9;">
 
-    <h3 style="font-size:18px;font-weight:700;margin:40px 0 16px;">【男性】浴衣の着方（5ステップ）</h3>
+    <h3 id="s2-men" style="font-size:18px;font-weight:700;margin:40px 0 16px;">【男性】浴衣の着方（5ステップ）</h3>
     <div class="step-list">
       <div class="step-item">
         <div class="step-num">1</div>
