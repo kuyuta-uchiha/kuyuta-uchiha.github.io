@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>浴衣の着方——旅館で恥をかかない、正しい手順と帯の結び方 | ゆずかん</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <meta name="description" content="旅館の浴衣を正しく着る方法を、右前・左前の違いから帯の結び方まで図解で解説します。温泉旅館で実際に使える、日本一わかりやすい浴衣着付けガイドです。">
 <meta property="og:title" content="浴衣の着方——旅館で恥をかかない、正しい手順と帯の結び方 | ゆずかん">
 <meta property="og:description" content="旅館の浴衣を正しく着る方法を、右前・左前の違いから帯の結び方まで図解で解説します。">
@@ -268,6 +270,13 @@ a:hover{text-decoration:underline;}
   #hdrNav a:last-child{border-bottom:none;}
   .nav-sep{display:none;}
 }
+
+/* アニメーション初期状態 */
+.art-hero-eyebrow,.art-hero-title,.art-hero-lead{opacity:0;transform:translateY(16px);}
+.toc,.quick-steps,.gender-nav,.yuzukan-summary{opacity:0;transform:translateY(20px);}
+.art-section{opacity:0;transform:translateY(24px);}
+.step-item{opacity:0;transform:translateY(16px);}
+.art-section img{opacity:0;}
 </style>
 </head>
 <body>
@@ -778,6 +787,34 @@ a:hover{text-decoration:underline;}
     n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');n.classList.remove('open');});});
   }
 })();
+</script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ヒーロー（ページ読み込み時）
+const htl=gsap.timeline({delay:.3});
+htl.to('.art-hero-eyebrow',{opacity:1,y:0,duration:.7,ease:'power3.out'})
+   .to('.art-hero-title',  {opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.4')
+   .to('.art-hero-lead',   {opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.5');
+
+// 目次・要約・3ステップ・分岐ボタン
+ScrollTrigger.create({trigger:'.toc',start:'top 90%',once:true,onEnter:()=>{
+  gsap.to('.toc',            {opacity:1,y:0,duration:.7,ease:'power3.out'});
+  gsap.to('.yuzukan-summary',{opacity:1,y:0,duration:.8,delay:.15,ease:'power3.out'});
+  gsap.to('.quick-steps',    {opacity:1,y:0,duration:.7,delay:.3, ease:'power3.out'});
+  gsap.to('.gender-nav',     {opacity:1,y:0,duration:.6,delay:.45,ease:'power3.out'});
+}});
+
+// 各セクション：スクロールフェードイン＋ステップスタガー
+document.querySelectorAll('.art-section').forEach(function(sec){
+  ScrollTrigger.create({trigger:sec,start:'top 82%',once:true,onEnter:function(){
+    gsap.to(sec,{opacity:1,y:0,duration:.8,ease:'power3.out'});
+    var steps=sec.querySelectorAll('.step-item');
+    if(steps.length) gsap.to(steps,{opacity:1,y:0,duration:.6,stagger:.1,delay:.2,ease:'power2.out'});
+    var imgs=sec.querySelectorAll('img');
+    if(imgs.length) gsap.to(imgs,{opacity:1,duration:.9,delay:.25,ease:'power2.out'});
+  }});
+});
 </script>
 </body>
 </html>
