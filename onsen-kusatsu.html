@@ -8,37 +8,37 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{--bg:#f7f1e8;--bg2:#f0ece3;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
-body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:18px;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:2.1;font-size:18px;}
 header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
-.logo svg{width:28px;height:28px;}
-.logo-name{font-size:12px;letter-spacing:4px;font-weight:500;}
+.logo-yuzu{width:36px;height:36px;object-fit:contain;}
+.logo-name{font-size:15px;letter-spacing:4px;font-weight:500;}
 .nav-toggle{display:none;}
 #hdrNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;}
 #hdrNav a{color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:1px;padding:4px 8px;white-space:nowrap;}
 #hdrNav a:hover{color:var(--sage);}
 .nav-sep{width:1px;height:14px;background:rgba(28,16,8,.2);align-self:center;margin:0 4px;}
-.bread{padding:20px 48px;font-size:13px;color:var(--mist);}
+.bread{padding:20px 48px;font-size:15px;color:var(--mist);}
 .bread a{color:var(--mist);text-decoration:none;}
 .bread span{margin:0 8px;opacity:.4;}
-.art-wrap{max-width:900px;margin:0 auto;padding:48px 48px 100px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
+.art-wrap{max-width:900px;margin:0 auto;padding:64px 48px 120px;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:start;}
 .art-main h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin-bottom:16px;font-family:'Noto Serif JP',serif;letter-spacing:4px;}
 .art-lead{font-size:17px;line-height:2.6;color:var(--mist);margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(28,16,8,.08);}
-.art-main h2{font-size:24px;font-weight:700;margin:60px 0 24px;padding-top:60px;border-top:1px solid rgba(28,16,8,.06);}
-.art-main h3{font-size:18px;font-weight:500;margin:40px 0 16px;color:var(--sage);}
-.art-main p{font-size:18px;line-height:1.9;margin-bottom:24px;color:#1c1008;}
+.art-main h2{font-size:24px;font-weight:700;margin:80px 0 28px;padding-top:80px;border-top:1px solid rgba(28,16,8,.06);}
+.art-main h3{font-size:18px;font-weight:500;margin:56px 0 20px;color:var(--sage);}
+.art-main p{font-size:18px;line-height:2.1;margin-bottom:32px;color:#1c1008;}
 .art-main table{width:100%;border-collapse:collapse;margin:32px 0;font-size:16px;}
 .art-main th{background:var(--deep);color:var(--cream);padding:12px 16px;text-align:left;font-weight:500;}
 .art-main td{padding:12px 16px;border-bottom:1px solid rgba(28,16,8,.08);}
-.art-main td:first-child{color:var(--mist);font-size:14px;white-space:nowrap;}
+.art-main td:first-child{color:var(--mist);font-size:15px;white-space:nowrap;}
 .art-main td:last-child{font-weight:500;}
 .sidebar{position:sticky;top:80px;}
 .toc{background:var(--bg2);border-radius:0;padding:24px;margin-bottom:24px;}
-.toc-title{font-size:13px;letter-spacing:2px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.toc-title{font-size:15px;letter-spacing:2px;color:var(--sage);margin-bottom:16px;font-weight:600;}
 .toc a{display:block;font-size:15px;color:var(--mist);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(28,16,8,.06);}
 .toc a:hover{color:var(--sage);}
 .booking-box{background:#f5ede0;border:1.5px solid rgba(138,58,26,.2);border-radius:0;padding:24px;}
-.booking-title{font-size:14px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
+.booking-title{font-size:15px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
 .booking-primary{display:block;padding:14px 20px;background:var(--sage);border-radius:0;text-decoration:none;color:var(--cream);font-size:15px;font-weight:500;text-align:center;margin-bottom:10px;transition:background .2s;}
 .booking-primary:hover{background:#2d6555;}
 .booking-link{display:block;padding:12px 16px;border:1.5px solid rgba(138,58,26,.35);border-radius:0;text-decoration:none;color:var(--sage);font-size:15px;text-align:center;margin-bottom:8px;transition:all .2s;font-weight:500;}
@@ -49,10 +49,10 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
 details{border:1px solid rgba(28,16,8,.1);border-radius:10px;margin-bottom:12px;overflow:hidden;}
 summary{padding:18px 20px;cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;}
-summary::after{content:'＋';color:var(--sage);font-size:14px;flex-shrink:0;}
+summary::after{content:'＋';color:var(--sage);font-size:15px;flex-shrink:0;}
 details[open] summary::after{content:'−';}
 .faq-body{padding:0 20px 20px;font-size:16px;line-height:2.4;color:var(--mist);}
-.ref-section{margin-top:60px;font-size:14px;color:var(--mist);line-height:2.4;}
+.ref-section{margin-top:60px;font-size:15px;color:var(--mist);line-height:2.4;}
 .ref-section h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--ink);}
 @media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
@@ -65,10 +65,10 @@ details[open] summary::after{content:'−';}
   #hdrNav a{padding:14px 8px;font-size:16px;border-bottom:1px solid rgba(28,16,8,.05);display:block;width:100%;}
   .nav-sep{display:none;}
 }
-.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:14px;color:#8a7a5a;line-height:1.6;}
+.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:15px;color:#8a7a5a;line-height:1.6;}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
-.art-loc{font-size:12px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
+.art-loc{font-size:15px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
 .yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(138,58,26,.2);border-radius:0;padding:24px 28px;margin:40px 0 48px;}
 .yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
 
@@ -76,7 +76,7 @@ details[open] summary::after{content:'−';}
 .yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
 .yuzukan-bubble ul{padding-left:0;list-style:none;}
 .yuzukan-bubble li{font-size:15px;line-height:2.2;color:#1c1008;padding-left:16px;position:relative;}
-.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:11px;top:6px;}
+.yuzukan-bubble li::before{content:'▷';position:absolute;left:0;color:var(--sage);font-size:15px;top:6px;}
 @media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 </style>
 <meta name="description" content="pH 1.6、日本最強クラスの酸性。草津温泉が肌にピリっとくる理由を化学で解説。チンダル現象・入浴時間の目安も。">
@@ -101,7 +101,7 @@ details[open] summary::after{content:'−';}
 <body>
 <header>
   <a class="logo" href="index.html">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#8a3a1a" stroke-width="1"/><path d="M11 20 Q10 16 11 12" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><path d="M16 20 Q15 15 16 10" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><path d="M21 20 Q20 16 21 12" stroke="#8a3a1a" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="21.5" x2="23" y2="21.5" stroke="#8a3a1a" stroke-width="1"/></svg>
+    <img class="logo-yuzu" src="img/yuzu-normal-mono.png" alt="ゆずかん">
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
@@ -178,9 +178,9 @@ details[open] summary::after{content:'−';}
       <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#8a3a1a;">関連する温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:14px;">万座温泉</a></li>
-        <li><a href="onsen-nasu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:14px;">那須温泉郷</a></li>
-        <li><a href="onsen-ikaho.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:14px;">伊香保温泉</a></li>
+        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">万座温泉</a></li>
+        <li><a href="onsen-nasu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">那須温泉郷</a></li>
+        <li><a href="onsen-ikaho.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">伊香保温泉</a></li>
       </ul>
     </div>
   </main>
@@ -209,15 +209,15 @@ details[open] summary::after{content:'−';}
 </script>
 <section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
   <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:9px;letter-spacing:5px;color:#8a3a1a;margin-bottom:16px;">参考・出典</p>
+    <p style="font-size:15px;letter-spacing:5px;color:#8a3a1a;margin-bottom:16px;">参考・出典</p>
     <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:13px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>草津温泉観光協会「草津温泉公式データ」— 泉質・pH・湯畑の詳細データの根拠として参照</li>
-      <li style="font-size:13px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」指定 — 草津温泉の公的位置付けの根拠として参照</li>
-      <li style="font-size:13px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第2条 — 草津温泉の泉質分類の法的定義として参照</li>
+      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>草津温泉観光協会「草津温泉公式データ」— 泉質・pH・湯畑の詳細データの根拠として参照</li>
+      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」指定 — 草津温泉の公的位置付けの根拠として参照</li>
+      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第2条 — 草津温泉の泉質分類の法的定義として参照</li>
     </ul>
   </div>
 </section>
-<aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:11px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:12px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のものであり、医療的な診断・治療・アドバイスの代替となるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
+<aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のものであり、医療的な診断・治療・アドバイスの代替となるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:right;padding:16px 0 0;opacity:.7;"><img src="img/yuzu-normal-mono.png" alt="" style="width:72px;"></div>
 <div style="text-align:center;padding:32px 0 24px;"><img src="img/yuzu-zzz-mono.png" alt="" style="width:120px;opacity:.85;"></div>
 <script>

@@ -92,37 +92,37 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{--bg:#ffffff;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
-body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:2.1;font-weight:500;font-size:18px;}
 a{color:var(--sage);text-decoration:none;}
 a:hover{text-decoration:underline;}
 
 /* ヘッダー */
 .art-hdr{background:var(--cream);padding:24px 10vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(28,16,8,.1);}
-.art-hdr-logo{font-size:11px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
+.art-hdr-logo{font-size:15px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
 .art-hdr-logo:hover{color:var(--ink);text-decoration:none;}
-.art-hdr-back{font-size:13px;color:var(--mist);letter-spacing:1px;}
+.art-hdr-back{font-size:15px;color:var(--mist);letter-spacing:1px;}
 
 /* ヒーロー */
 .art-hero{background:var(--cream);padding:10vh 10vw 8vh;border-bottom:1px solid rgba(28,16,8,.1);}
 .art-hero-in{max-width:800px;margin:0 auto;}
-.art-hero-eyebrow{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;}
+.art-hero-eyebrow{font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;}
 .art-hero-title{font-size:clamp(32px,5.5vw,64px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:32px;}
 .art-hero-title em{font-style:normal;color:var(--sage);}
 .art-hero-lead{font-size:clamp(16px,2vw,20px);color:var(--mist);line-height:2;}
 
 /* 本文 */
-.art-body{max-width:900px;margin:0 auto;padding:5vh 10vw;}
+.art-body{max-width:900px;margin:0 auto;padding:10vh 10vw;}
 .art-section{margin-bottom:44px;}
-.art-h2{font-size:clamp(22px,3.5vw,32px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid rgba(28,16,8,.12);}
-.art-h3{font-size:18px;font-weight:700;color:var(--sage);line-height:1.5;margin:20px 0 10px;}
-.art-p{font-size:18px;line-height:1.9;color:var(--ink);margin-bottom:15px;}
+.art-h2{font-size:clamp(22px,3.5vw,32px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid rgba(28,16,8,.12);}
+.art-h3{font-size:18px;font-weight:700;color:var(--sage);line-height:1.5;margin:36px 0 16px;}
+.art-p{font-size:18px;line-height:2.1;color:var(--ink);margin-bottom:28px;}
 .art-p + .art-p{margin-top:-4px;}
 .art-note{font-size:16px;color:var(--mist);line-height:2;padding:20px 24px;background:rgba(28,16,8,.05);border-left:3px solid var(--sage-l);border-radius:0 8px 8px 0;margin:24px 0;}
 
 /* 番号付きルールリスト */
 .rule-list{list-style:none;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
 .rule-list li{display:flex;gap:16px;align-items:flex-start;font-size:16px;line-height:1.9;color:var(--ink);}
-.rule-num{background:var(--deep);color:var(--cream);font-size:11px;font-weight:700;letter-spacing:1px;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px;}
+.rule-num{background:var(--deep);color:var(--cream);font-size:15px;font-weight:700;letter-spacing:1px;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px;}
 .rule-label{font-weight:700;color:var(--sage);display:block;margin-bottom:4px;font-size:17px;}
 
 /* 比較テーブル */
@@ -138,31 +138,31 @@ a:hover{text-decoration:underline;}
 .violation-table td{padding:14px 20px;border-bottom:1px solid rgba(26,40,32,.06);vertical-align:top;line-height:1.9;}
 .violation-table tr:nth-child(even) td{background:rgba(28,16,8,.03);}
 .violation-table td:first-child{font-weight:700;color:var(--sage);white-space:nowrap;}
-.violation-table .reason{font-size:13px;color:var(--mist);display:block;margin-top:4px;}
+.violation-table .reason{font-size:15px;color:var(--mist);display:block;margin-top:4px;}
 
 /* 外国人向けBOX */
 .foreigner-box{border:2px solid var(--sage-l);border-radius:12px;padding:28px 32px;margin:28px 0;background:rgba(160,128,80,.06);}
-.foreigner-box-title{font-size:13px;letter-spacing:3px;color:var(--sage);margin-bottom:16px;font-weight:700;}
+.foreigner-box-title{font-size:15px;letter-spacing:3px;color:var(--sage);margin-bottom:16px;font-weight:700;}
 .foreigner-box p{font-size:15px;line-height:2;color:var(--ink);margin-bottom:12px;}
 .foreigner-box p:last-child{margin-bottom:0;}
-.foreigner-box .en{font-size:14px;color:var(--mist);display:block;margin-top:4px;font-style:italic;}
+.foreigner-box .en{font-size:15px;color:var(--mist);display:block;margin-top:4px;font-style:italic;}
 
 /* 図解：かかり湯の手順 */
 .kakariyu-steps{display:flex;gap:0;margin:28px 0;border:1px solid rgba(28,16,8,.12);border-radius:12px;overflow:hidden;}
 .kakariyu-step{flex:1;padding:20px 16px;text-align:center;border-right:1px solid rgba(28,16,8,.08);}
 .kakariyu-step:last-child{border-right:none;}
-.kakariyu-step-num{font-size:11px;letter-spacing:2px;color:var(--sage);margin-bottom:8px;}
+.kakariyu-step-num{font-size:15px;letter-spacing:2px;color:var(--sage);margin-bottom:8px;}
 .kakariyu-step-icon{font-size:28px;margin-bottom:10px;display:block;}
 .kakariyu-step-label{font-size:16px;font-weight:700;color:var(--ink);line-height:1.5;}
-.kakariyu-step-sub{font-size:12px;color:var(--mist);margin-top:6px;line-height:1.6;}
+.kakariyu-step-sub{font-size:15px;color:var(--mist);margin-top:6px;line-height:1.6;}
 
 /* FAQ */
 .faq-list{margin-top:32px;}
 .faq-item{border-bottom:1px solid rgba(26,40,32,.08);padding:28px 0;}
 .faq-q{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;gap:14px;}
-.faq-q::before{content:'Q';color:var(--sage);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:2px;}
+.faq-q::before{content:'Q';color:var(--sage);font-size:15px;letter-spacing:2px;flex-shrink:0;padding-top:2px;}
 .faq-a{font-size:16px;color:var(--mist);line-height:2;display:flex;gap:14px;}
-.faq-a::before{content:'A';color:var(--sage-l);font-size:14px;letter-spacing:2px;flex-shrink:0;padding-top:2px;}
+.faq-a::before{content:'A';color:var(--sage-l);font-size:15px;letter-spacing:2px;flex-shrink:0;padding-top:2px;}
 
 /* ゆずかんくん */
 .yuzu-float{text-align:center;padding:32px 0 8px;}
@@ -171,7 +171,7 @@ a:hover{text-decoration:underline;}
 /* 関連リンク */
 .art-related{background:rgba(247,241,232,.5);padding:48px 10vw;border-top:1px solid rgba(28,16,8,.1);}
 .art-related-in{max-width:800px;margin:0 auto;}
-.art-related-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;}
+.art-related-label{font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;}
 .art-related-links{display:flex;flex-direction:column;gap:12px;}
 .art-related-link{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid rgba(28,16,8,.15);border-radius:10px;color:var(--ink);font-size:16px;transition:border-color .2s,background .2s;}
 .art-related-link:hover{border-color:var(--sage);background:rgba(28,16,8,.04);text-decoration:none;}
@@ -179,7 +179,7 @@ a:hover{text-decoration:underline;}
 
 /* フッター */
 .art-footer{background:var(--deep);padding:40px 10vw;text-align:center;}
-.art-footer p{font-size:11px;color:rgba(248,252,250,.3);letter-spacing:2px;}
+.art-footer p{font-size:15px;color:rgba(248,252,250,.3);letter-spacing:2px;}
 
 .art-hero-eyebrow,.art-hero-title,.art-hero-lead{opacity:0;transform:translateY(16px);}
 .art-section{opacity:0;transform:translateY(24px);}
@@ -190,7 +190,7 @@ a:hover{text-decoration:underline;}
   .art-hero{padding:8vh 6vw 6vh;}
   .art-body{padding:6vh 6vw;}
   .art-related{padding:40px 6vw;}
-  .art-table,.violation-table{font-size:14px;}
+  .art-table,.violation-table{font-size:15px;}
   .art-table th,.art-table td,.violation-table th,.violation-table td{padding:10px 12px;}
   .rule-list{grid-template-columns:1fr;}
   .kakariyu-steps{flex-direction:column;}
@@ -218,9 +218,9 @@ a:hover{text-decoration:underline;}
 }
 .art-refs{padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);}
 .art-refs-in{max-width:900px;margin:0 auto;}
-.art-refs-label{font-size:9px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;}
+.art-refs-label{font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:16px;}
 .art-refs-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
-.art-refs-list li{font-size:13px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
+.art-refs-list li{font-size:15px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
 .art-refs-list li::before{content:'—';position:absolute;left:0;color:rgba(28,16,8,.2);}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
