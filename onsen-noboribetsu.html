@@ -247,5 +247,6 @@ details[open] summary::after{content:'−';}
   var n=document.getElementById('hdrNav');
   if(t&&n){t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});}
 </script>
+<script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>
 </body>
 </html>
