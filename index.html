@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ゆずかん | 温泉泉質診断・全国92ヶ所の温泉地を解説</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="温泉法が定める9泉質に基づく診断ツール。5問に答えると、全27推薦温泉地のデータと照合したあなたの泉質タイプがわかる。草津・由布院・登別など全国92温泉地を泉質データで解説。">
 <meta property="og:title" content="ゆずかん — 泉質が、わかる。">
 <meta property="og:description" content="温泉法が定める9泉質に基づく診断ツール。5問で自分に合う泉質タイプがわかる。全27推薦温泉地のデータと照合済み。">
@@ -54,18 +54,20 @@ nav a.nav-onsen:hover{color:var(--ink);}
   .art-row-date{font-size:13px;}
   .art-row-tag{font-size:12px;}
 }
-#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#edf4f1;}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0;pointer-events:none;}
-#hero .hero-l{position:relative;z-index:1;}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#1c1008;}
+#hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.018) 3px,rgba(255,255,255,.018) 6px);pointer-events:none;z-index:1;}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;z-index:0;pointer-events:none;mix-blend-mode:luminosity;}
+#hero .hero-l{position:relative;z-index:2;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
-.hero-en{font-size:8px;letter-spacing:6px;color:var(--sage-l);margin-bottom:28px;font-weight:400;opacity:0;transform:translateY(16px);}
-.hero-title{font-size:clamp(48px,5.5vw,80px);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:32px;opacity:0;transform:translateY(20px);white-space:nowrap;}
-.hero-sub{font-size:clamp(22px,2.2vw,30px);color:var(--mist);line-height:1.75;font-weight:500;margin-bottom:44px;opacity:0;transform:translateY(16px);}
-.hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:var(--cream);text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
-.hero-cta-label{font-size:9px;letter-spacing:4px;color:var(--sage-l);margin-bottom:10px;}
-.hero-cta-q{font-size:clamp(22px,2.8vw,30px);color:var(--ink);font-weight:700;line-height:1.5;margin-bottom:22px;}
-.hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:24px 64px;background:var(--sage);color:var(--cream);border-radius:60px;font-size:20px;letter-spacing:.08em;font-weight:700;transition:all .25s;animation:ctaPulse 2.4s ease-in-out infinite;box-shadow:0 8px 36px rgba(58,122,104,.4);}
-.hero-cta-btn:hover{background:var(--deep);transform:translateY(-3px);box-shadow:0 12px 32px rgba(58,122,104,.4);animation:none;}
+.hero-en{font-size:8px;letter-spacing:7px;color:#9a7a4a;margin-bottom:24px;font-weight:400;opacity:0;transform:translateY(16px);font-family:'Zen Maru Gothic',sans-serif;}
+.hero-title{font-size:clamp(52px,6vw,88px);font-weight:700;line-height:1.05;color:#f5ede0;margin-bottom:8px;opacity:0;transform:translateY(20px);white-space:nowrap;font-family:'Noto Serif JP',serif;letter-spacing:12px;}
+.hero-title-rule{width:48px;height:2px;background:#8a3a1a;margin-bottom:28px;opacity:0;transform:scaleX(0);transform-origin:left;}
+.hero-sub{font-size:clamp(16px,1.8vw,22px);color:#b89a70;line-height:1.9;font-weight:400;margin-bottom:52px;opacity:0;transform:translateY(16px);font-family:'Noto Serif JP',serif;letter-spacing:3px;}
+.hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:#f5ede0;text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:52px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
+.hero-cta-label{font-size:9px;letter-spacing:5px;color:#9a7a4a;margin-bottom:10px;}
+.hero-cta-q{font-size:clamp(18px,2.2vw,26px);color:#f5ede0;font-weight:400;line-height:1.6;margin-bottom:24px;font-family:'Noto Serif JP',serif;letter-spacing:2px;}
+.hero-cta-btn{display:inline-flex;align-items:center;gap:14px;padding:20px 56px;background:transparent;color:#f5ede0;border:1.5px solid #b89a70;font-size:16px;letter-spacing:5px;font-weight:400;transition:all .3s;font-family:'Noto Serif JP',serif;}
+.hero-cta-btn:hover{background:#8a3a1a;border-color:#8a3a1a;transform:translateY(-2px);}
 @keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(58,122,104,.4)}50%{box-shadow:0 0 0 12px rgba(58,122,104,0)}}
 
 .hero-cta-arrow{font-size:22px;transition:transform .2s;}
@@ -332,11 +334,16 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 <section id="hero">
   <video class="hero-bg" src="img/hero-bg.mp4" autoplay muted loop playsinline></video>
   <div class="hero-l">
+    <p class="hero-en" id="hEn">ONSEN NO TORISETSU</p>
     <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
+    <div class="hero-title-rule" id="hRule"></div>
     <h2 class="hero-sub" id="hSub">知ったら、もう戻れない。</h2>
-    <a class="hero-cta" id="hCta" href="#shindan"><span class="hero-cta-q">今のあなたに合う泉質は？</span><span class="hero-cta-btn">診断する<span class="hero-cta-arrow">→</span></span></a>
-    <a href="onsen-list.html" style="font-size:13px;color:var(--mist);text-decoration:none;letter-spacing:1px;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(90,122,106,.3);padding-bottom:2px;transition:color .2s;" onmouseover="this.style.color='var(--sage)'" onmouseout="this.style.color='var(--mist)'">全国92件の温泉地を見る →</a>
-  </div>
+    <a class="hero-cta" id="hCta" href="#shindan">
+      <span class="hero-cta-label">泉質診断</span>
+      <span class="hero-cta-q">今のあなたに合う泉質は？</span>
+      <span class="hero-cta-btn">診断する　→</span>
+    </a>
+    <a href="onsen-list.html" style="font-size:11px;color:#9a7a4a;text-decoration:none;letter-spacing:4px;margin-top:0;display:inline-block;font-family:'Noto Serif JP',serif;">全国92件の温泉地を見る</a>
   </div>
 </section>
 
@@ -639,10 +646,12 @@ footer{background:var(--deep);padding:80px 60px 60px;border-top:1px solid rgba(2
 
 <script>
 gsap.registerPlugin(ScrollTrigger);
-gsap.set(['#hTitle','#hSub','#hCta'],{opacity:0,y:20});
-const htl=gsap.timeline({delay:.4});
-htl.to('#hTitle',{opacity:1,y:0,duration:1,ease:'power3.out'})
-   .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
+gsap.set(['#hEn','#hTitle','#hRule','#hSub','#hCta'],{opacity:0,y:16});
+const htl=gsap.timeline({delay:.5});
+htl.to('#hEn',{opacity:1,y:0,duration:.7,ease:'power2.out'})
+   .to('#hTitle',{opacity:1,y:0,duration:1.1,ease:'power3.out'},'<.2')
+   .to('#hRule',{opacity:1,y:0,scaleX:1,duration:.6,ease:'power2.out'},'<.4')
+   .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.2')
    .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('.sh-sub',{opacity:1,duration:.5,ease:'power2.out'});gsap.to('#shLead',{opacity:1,y:0,duration:.9,delay:.1,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
