@@ -680,9 +680,11 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 
 <script>
 gsap.registerPlugin(ScrollTrigger);
+gsap.set('.hero-bg',{opacity:0});
 gsap.set(['#hTitle','#hRule','#hSub','#hCta'],{opacity:0,y:16});
-const htl=gsap.timeline({delay:.5});
-htl.to('#hTitle',{opacity:1,y:0,duration:1.1,ease:'power3.out'},'<.2')
+const htl=gsap.timeline({delay:.2});
+htl.to('.hero-bg',{opacity:1,duration:2.5,ease:'power1.inOut'})
+   .to('#hTitle',{opacity:1,y:0,duration:1.1,ease:'power3.out'},'<.6')
    .to('#hRule',{opacity:1,y:0,scaleX:1,duration:.6,ease:'power2.out'},'<.4')
    .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.2')
    .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
