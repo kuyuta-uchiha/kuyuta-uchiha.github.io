@@ -353,43 +353,59 @@ a:hover{text-decoration:underline;}
   <section class="art-section" id="s1">
     <h2 class="art-h2">まず「右前」を覚えよう——最初にして最大のポイント</h2>
 
-    <p class="art-p">浴衣を着るうえで、最初に絶対に覚えなければならないことが一つあります。それが「右前（みぎまえ）」です。これを間違えると、縁起が悪い着方になってしまいます。</p>
+    <p class="art-p">浴衣着付けで唯一確認してほしいことが「右前（みぎまえ）」です。ここだけ押さえれば、あとはなんとかなります。</p>
 
     <p class="art-p">「右前」とは、自分の右手側の衿（えり）を先に体に当てることを指します。つまり、右衿が体に近い内側に、左衿がその上に重なる状態です。自分から見ると、左衿が手前（外側）に来ます。</p>
 
     <div class="eri-diagram">
       <div class="eri-box correct">
         <div class="eri-label">右前（正解）</div>
-        <svg viewBox="0 0 200 160" width="100%" style="max-width:200px;">
-          <!-- 体の輪郭 -->
-          <rect x="60" y="10" width="80" height="150" rx="12" fill="#f7f1e8" stroke="#1c1008" stroke-width="1.5"/>
-          <!-- 右衿（内側・体側） -->
-          <path d="M100,30 L70,120" stroke="#a08050" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- 左衿（外側・上） -->
-          <path d="M100,30 L130,120" stroke="#8a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- V字の説明 -->
-          <text x="100" y="148" text-anchor="middle" font-size="10" fill="#8a3a1a" font-family="sans-serif">左衿が外に来る</text>
-          <!-- 右手マーク -->
-          <circle cx="130" cy="70" r="14" fill="rgba(138,58,26,.1)" stroke="#8a3a1a" stroke-width="1.5"/>
-          <text x="130" y="74" text-anchor="middle" font-size="10" fill="#8a3a1a" font-family="sans-serif">右手</text>
-          <text x="130" y="86" text-anchor="middle" font-size="9" fill="#8a3a1a" font-family="sans-serif">入る</text>
+        <svg viewBox="-28 0 236 230" width="100%" style="max-width:200px;" aria-hidden="true">
+          <defs>
+            <marker id="arr-ok" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0,8 3,0 6" fill="#8a3a1a"/>
+            </marker>
+          </defs>
+          <!-- 体のシルエット -->
+          <path d="M20,230 L20,80 Q20,54 100,44 Q180,54 180,80 L180,230 Z" fill="#f0e8d8" stroke="#1c1008" stroke-width="1.5"/>
+          <!-- 首 -->
+          <path d="M82,8 Q100,2 118,8 L118,48 Q100,43 82,48 Z" fill="#f0e8d8" stroke="#1c1008" stroke-width="1.5"/>
+          <!-- 右衿の面（内側・薄茶）：首元から左下へ -->
+          <polygon points="100,46 76,46 20,230 72,230" fill="#b89060" opacity=".8"/>
+          <!-- 左衿の面（外側・朱）：首元から右下へ →上に重ねて描く -->
+          <polygon points="100,46 124,46 180,230 128,230" fill="#8a3a1a" opacity=".8"/>
+          <!-- 右手チェック矢印 -->
+          <path d="M-22,118 Q22,108 62,88" stroke="#8a3a1a" stroke-width="2" fill="none" marker-end="url(#arr-ok)" stroke-dasharray="5,3"/>
+          <text x="-24" y="108" font-size="11" fill="#8a3a1a" font-family="sans-serif" font-weight="700">右手</text>
+          <text x="-24" y="122" font-size="10" fill="#8a3a1a" font-family="sans-serif">すっと入る</text>
+          <!-- 衿ラベル -->
+          <text x="42" y="168" font-size="11" fill="#7a6040" font-family="sans-serif" text-anchor="middle">右衿（内）</text>
+          <text x="158" y="168" font-size="11" fill="#6a2a0a" font-family="sans-serif" font-weight="700" text-anchor="middle">左衿（外）</text>
+          <!-- 帯（位置の目安） -->
+          <line x1="20" y1="190" x2="180" y2="190" stroke="#1c1008" stroke-width="1.5" stroke-dasharray="6,4" opacity=".3"/>
+          <text x="100" y="210" text-anchor="middle" font-size="9" fill="#7a6040" font-family="sans-serif" letter-spacing="1">帯の位置</text>
         </svg>
         <p style="font-size:13px;color:#8a3a1a;margin-top:8px;line-height:1.7;">右手をそのまま胸元に<br>すっと入れられる</p>
       </div>
       <div class="eri-box wrong">
         <div class="eri-label">左前（NG）</div>
-        <svg viewBox="0 0 200 160" width="100%" style="max-width:200px;">
-          <!-- 体の輪郭 -->
-          <rect x="60" y="10" width="80" height="150" rx="12" fill="#f7f1e8" stroke="#1c1008" stroke-width="1.5"/>
-          <!-- 左衿（内側・体側） -->
-          <path d="M100,30 L130,120" stroke="#a08050" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- 右衿（外側・上） -->
-          <path d="M100,30 L70,120" stroke="#5a3e1a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- V字の説明 -->
-          <text x="100" y="148" text-anchor="middle" font-size="10" fill="#5a3e1a" font-family="sans-serif">右衿が外に来る</text>
+        <svg viewBox="0 0 200 230" width="100%" style="max-width:200px;" aria-hidden="true">
+          <!-- 体のシルエット -->
+          <path d="M20,230 L20,80 Q20,54 100,44 Q180,54 180,80 L180,230 Z" fill="#f0e8d8" stroke="#1c1008" stroke-width="1.5"/>
+          <!-- 首 -->
+          <path d="M82,8 Q100,2 118,8 L118,48 Q100,43 82,48 Z" fill="#f0e8d8" stroke="#1c1008" stroke-width="1.5"/>
+          <!-- 左衿の面（内側：NG）-->
+          <polygon points="100,46 124,46 180,230 128,230" fill="#b89060" opacity=".75"/>
+          <!-- 右衿の面（外側：NG）-->
+          <polygon points="100,46 76,46 20,230 72,230" fill="#5a3e1a" opacity=".75"/>
           <!-- バツマーク -->
-          <line x1="62" y1="10" x2="78" y2="26" stroke="#8a3a1a" stroke-width="2.5"/>
-          <line x1="78" y1="10" x2="62" y2="26" stroke="#8a3a1a" stroke-width="2.5"/>
+          <line x1="162" y1="8" x2="188" y2="34" stroke="#8a3a1a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="188" y1="8" x2="162" y2="34" stroke="#8a3a1a" stroke-width="3" stroke-linecap="round"/>
+          <!-- 衿ラベル -->
+          <text x="42" y="168" font-size="11" fill="#6a2a0a" font-family="sans-serif" text-anchor="middle">右衿（外）</text>
+          <text x="158" y="168" font-size="11" fill="#7a6040" font-family="sans-serif" text-anchor="middle">左衿（内）</text>
+          <!-- 帯 -->
+          <line x1="20" y1="190" x2="180" y2="190" stroke="#1c1008" stroke-width="1.5" stroke-dasharray="6,4" opacity=".3"/>
         </svg>
         <p style="font-size:13px;color:#5a3e1a;margin-top:8px;line-height:1.7;">仏教の死装束と同じ着方。<br>縁起が悪いとされる</p>
       </div>
