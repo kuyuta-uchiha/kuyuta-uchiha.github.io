@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温泉のpHの読み方 — 酸性からアルカリ性まで、5つの区分 | ゆずかん</title>
+<meta name="description" content="温泉のpHは、湧き出すときの値で酸性・弱酸性・中性・弱アルカリ性・アルカリ性の5つに分けられます。環境省の指針にある区分と、酸性の湯・アルカリ性の湯の特徴をまとめました。">
+<link rel="canonical" href="https://yuzukan.net/articles/ph-toha.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:url" content="https://yuzukan.net/articles/ph-toha.html">
+<meta property="og:title" content="温泉のpHの読み方 — 酸性からアルカリ性まで、5つの区分 | ゆずかん">
+<meta property="og:description" content="酸性からアルカリ性まで、pHで見る湯の5つの区分。">
+<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ph-track{background:var(--deep);border-radius:16px;padding:40px 36px 12px;margin:8px 0 40px;}
+.ph-bar-bg{height:6px;background:rgba(244,249,247,.1);border-radius:6px;overflow:hidden;}
+.ph-bar-fill{height:6px;width:100%;border-radius:6px;background:linear-gradient(90deg,#d05030,#c8a040 35%,#60b870 55%,#4a8aaa 72%,#3860a0);transform-origin:left;}
+.ph-track.wait .ph-bar-fill{transform:scaleX(0);}
+.ph-track.go .ph-bar-fill{transform:scaleX(1);transition:transform 1.8s ease-in-out;}
+.ph-bar-labels{display:flex;justify-content:space-between;margin:12px 0 20px;}
+.ph-bar-labels span{font-size:15px;color:rgba(247,241,232,.75);letter-spacing:1px;}
+.ph-items{list-style:none;margin:0;padding:0;}
+.ph-item{display:grid;grid-template-columns:112px 1fr;gap:28px;align-items:center;padding:24px 0;border-top:1px solid rgba(247,241,232,.12);}
+.ph-badge{width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;}
+.ph-badge[data-val="2"]{color:#e08a72;border:2px solid #d86e53;background:rgba(208,80,48,.1);}
+.ph-badge[data-val="4"]{color:#d4b05a;border:2px solid #c8a040;background:rgba(200,160,64,.1);}
+.ph-badge[data-val="7"]{color:#74c584;border:2px solid #60b870;background:rgba(96,184,112,.1);}
+.ph-badge[data-val="8"]{color:#7fb0c9;border:2px solid #5893b1;background:rgba(74,138,170,.1);}
+.ph-badge[data-val="10"]{color:#9fb4d8;border:2px solid #6e8bba;background:rgba(56,96,160,.1);}
+.ph-badge-label{font-size:15px;letter-spacing:2px;font-weight:600;}
+.ph-num{font-size:22px;font-weight:700;line-height:1.3;white-space:nowrap;}
+.ph-sense{font-size:24px;color:#f7f1e8;line-height:1.6;font-weight:700;}
+.ph-sense small{font-size:16px;font-weight:500;color:rgba(247,241,232,.85);display:block;margin-top:6px;line-height:1.9;}
+.ph-sense a{color:#f7f1e8;text-decoration:underline;text-underline-offset:4px;}
+@media(max-width:800px){.ph-track{padding:28px 20px 8px;border-radius:12px;}.ph-item{grid-template-columns:88px 1fr;gap:18px;}.ph-badge{width:88px;height:88px;}.ph-num{font-size:17px;}.ph-sense{font-size:21px;}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "温泉のpHの読み方 — 酸性からアルカリ性まで、5つの区分",
+ "description": "温泉のpHは、湧き出すときの値で酸性・弱酸性・中性・弱アルカリ性・アルカリ性の5つに分けられます。環境省の指針にある区分と、酸性の湯・アルカリ性の湯の特徴をまとめました。",
+ "url": "https://yuzukan.net/articles/ph-toha.html",
+ "image": "https://yuzukan.net/img/ogp.jpg",
+ "datePublished": "2026-12-23",
+ "publisher": {
+  "@type": "Organization",
+  "name": "ゆずかん"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "温泉のpHは、どこに書いてありますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "入浴先に掲示されている温泉分析書に書かれています。成分やpHは源泉ごとに決まるので、同じ温泉地でも施設によって値が違うことがあります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "弱酸性の温泉は、酸性泉ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "液性が弱酸性（pH3以上6未満）でも、水素イオンが1mg/kgに届かなければ、泉質名としての酸性泉にはなりません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "アルカリ性単純温泉とは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "湧出地で測ったpHが8.5以上の単純温泉です。日本温泉協会は、入浴すると肌がすべすべする感触があるとしています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "pHの区分は、いくつありますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "環境省の鉱泉分析法指針では5つです。pH3未満が酸性、3以上6未満が弱酸性、6以上7.5未満が中性、7.5以上8.5未満が弱アルカリ性、8.5以上がアルカリ性です。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ホーム",
+   "item": "https://yuzukan.net/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "記事一覧",
+   "item": "https://yuzukan.net/articles/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "pHの読み方",
+   "item": "https://yuzukan.net/articles/ph-toha.html"
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+<link rel="stylesheet" href="/css/yomimono.css">
+</head>
+<body>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="../index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="../index.html#shindan">診断</a><a href="./#senshitsu">泉質の解説</a><a href="../gensen-kakehagashi.html">掛け流しとは</a><a href="nyuyoku-manner.html">入浴マナー</a><a href="yukata-kikata.html">浴衣の着方</a><a href="toji-toha.html">湯治とは</a><a href="hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="../onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<nav class="art-bread" aria-label="パンくず"><a href="../index.html">トップ</a><span>/</span><a href="./">読みもの</a><span>/</span>pHの読み方</nav>
+<section class="art-hero">
+  <div class="art-hero-in">
+    <p class="art-hero-eyebrow">湯のしくみ</p>
+    <h1 class="art-hero-title"><b class="ph">pHって、</b><wbr><em><b class="ph">どう読む？</b></em></h1>
+    <p class="art-hero-lead">温泉分析書に書かれているpH。数字が小さいほど酸性、大きいほどアルカリ性です。</p>
+  </div>
+</section>
+<main class="art-body">
+<div class="art-points">
+  <p class="art-points-label">要点</p>
+  <ul style="list-style:none;">
+    <li>環境省の指針は、湧き出すときのpHで、湯を5つに分けています。</li>
+    <li>pH3未満が酸性、pH8.5以上がアルカリ性です。</li>
+    <li>酸性が強い湯は、肌にしみることがあります。</li>
+  </ul>
+</div>
+<section class="art-section">
+  <h2 class="art-h2">pHで見る、5つの区分</h2>
+  <p class="art-p">環境省の鉱泉分析法指針は、湧き出すときのpHで、湯の「液性」を5つに分けています。</p>
+  <div class="ph-track" id="phTrack">
+    <div class="ph-bar-bg"><div class="ph-bar-fill"></div></div>
+    <div class="ph-bar-labels"><span>酸性</span><span>中性</span><span>アルカリ性</span></div>
+    <ul class="ph-items">
+      <li class="ph-item"><div class="ph-badge" data-val="2"><span class="ph-badge-label">pH</span><div class="ph-num">3未満</div></div><div class="ph-sense">酸性<small>酸性が強いと、肌にしみることがあります。<a href="../onsen-kusatsu.html">草津温泉</a>（2.0前後）、<a href="../onsen-dokusawa.html">毒沢鉱泉</a>（2.5〜2.6）など</small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="4"><span class="ph-badge-label">pH</span><div class="ph-num">3〜6</div></div><div class="ph-sense">弱酸性<small>pH3以上、6未満。<a href="../onsen-manza.html">万座温泉</a>の法性の湯（3.1）など</small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="7"><span class="ph-badge-label">pH</span><div class="ph-num">6〜7.5</div></div><div class="ph-sense">中性<small>pH6以上、7.5未満</small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="8"><span class="ph-badge-label">pH</span><div class="ph-num">7.5〜8.5</div></div><div class="ph-sense">弱アルカリ性<small>pH7.5以上、8.5未満。<a href="../onsen-sakunami.html">作並温泉</a>の源泉のひとつ（8.0）など</small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="10"><span class="ph-badge-label">pH</span><div class="ph-num">8.5以上</div></div><div class="ph-sense">アルカリ性<small>単純温泉なら「アルカリ性単純温泉」と呼ばれます。入浴すると、肌がすべすべする感触があるとされています。<a href="../onsen-shimobe.html">下部温泉</a>（8.4〜9.9）など</small></div></li>
+    </ul>
+  </div>
+  <p class="art-note">かっこの中の数値は、各温泉地のページで出典を確かめたものです。pHは源泉ごとに違います。入浴先に掲示されている温泉分析書でご確認ください。</p>
+</section>
+<section class="art-section">
+  <h2 class="art-h2">pHの区分と、泉質の名前は別のもの</h2>
+  <p class="art-p">「酸性」という言葉は、2つの場面で使われます。ひとつは、上のpHによる区分。もうひとつは、泉質の名前としての<a href="sansei-sen.html">酸性泉</a>です。</p>
+  <p class="art-p">酸性泉の基準は、水素イオンが湯1kgあたり1mg以上あること。そのため、pHの区分が弱酸性（pH3以上6未満）でも、水素イオンが基準に届かなければ、泉質名としての酸性泉にはなりません。</p>
+  <p class="art-p">アルカリ性の側では、湧出地で測ったpHが8.5以上の<a href="tanjun-onsen.html">単純温泉</a>を、アルカリ性単純温泉と呼びます。</p>
+</section>
+<section class="art-section">
+  <h2 class="art-h2">酸性の湯に入るとき</h2>
+  <p class="art-p">環境省の冊子は、酸性泉について「酸性が強いと入浴で皮膚にしみ、口にすると酸味があります」と説明しています。</p>
+  <p class="art-note">肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。</p>
+</section>
+<section class="art-section">
+  <h2 class="art-h2">よくある質問</h2>
+  <div class="faq-list">
+<div class="faq-item"><p class="faq-q"><span>温泉のpHは、どこに書いてありますか？</span></p><p class="faq-a"><span>入浴先に掲示されている温泉分析書に書かれています。成分やpHは源泉ごとに決まるので、同じ温泉地でも施設によって値が違うことがあります。</span></p></div>
+<div class="faq-item"><p class="faq-q"><span>弱酸性の温泉は、酸性泉ですか？</span></p><p class="faq-a"><span>液性が弱酸性（pH3以上6未満）でも、水素イオンが1mg/kgに届かなければ、泉質名としての酸性泉にはなりません。</span></p></div>
+<div class="faq-item"><p class="faq-q"><span>アルカリ性単純温泉とは何ですか？</span></p><p class="faq-a"><span>湧出地で測ったpHが8.5以上の単純温泉です。日本温泉協会は、入浴すると肌がすべすべする感触があるとしています。</span></p></div>
+<div class="faq-item"><p class="faq-q"><span>pHの区分は、いくつありますか？</span></p><p class="faq-a"><span>環境省の鉱泉分析法指針では5つです。pH3未満が酸性、3以上6未満が弱酸性、6以上7.5未満が中性、7.5以上8.5未満が弱アルカリ性、8.5以上がアルカリ性です。</span></p></div>
+  </div>
+</section>
+</main>
+
+<nav class="art-related">
+  <div class="art-related-in">
+    <p class="art-related-label">つづけて読む</p>
+    <div class="art-related-links">
+      <a class="art-related-link" href="sansei-sen.html">酸性泉とは — 口にすると、すっぱい湯<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="tanjun-onsen.html">単純温泉とは — 「単純」は、薄いという意味ではありません<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="hakudaku-riyu.html">温泉が白くなる理由 — 透明な湯が白くにごるまで<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="./#senshitsu">泉質の解説 — 10の泉質のちがい<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="../onsen-list.html">温泉地一覧 — pHと泉質からさがす<span class="art-related-link-arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_14.pdf" target="_blank" rel="noopener">環境省「鉱泉分析法指針（平成26年改訂）」</a></li>
+      <li><a href="https://www.env.go.jp/nature/onsen/pdf/top.pdf" target="_blank" rel="noopener">環境省「あんしん・あんぜんな温泉利用のいろは」（平成31年3月）</a></li>
+      <li><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener">一般社団法人 日本温泉協会「温泉の泉質のいろいろ」</a></li>
+      <li>pHの数値の例は、<a href="../onsen-kusatsu.html">草津温泉</a>・<a href="../onsen-dokusawa.html">毒沢鉱泉</a>・<a href="../onsen-manza.html">万座温泉</a>・<a href="../onsen-sakunami.html">作並温泉</a>・<a href="../onsen-shimobe.html">下部温泉</a>の各ページの出典による</li>
+    </ul>
+  </div>
+</section>
+<div class="art-notice">温泉や施設の決まりは、場所によって異なります。訪れる先の案内をご確認ください。内容に誤りを見つけた場合は、<a href="../contact.html">お問い合わせ</a>からお知らせください。</div>
+
+<footer class="art-footer">
+  <nav aria-label="フッター"><a href="../index.html">トップ</a><a href="../onsen-list.html">温泉地一覧</a><a href="../index.html#shindan">泉質診断</a><a href="./">読みもの</a><a href="../about.html">ゆずかんについて</a><a href="../yuzukan-kun.html">ゆずかんくん</a><a href="../faq.html">よくある質問</a><a href="../contact.html">お問い合わせ</a><a href="../privacy.html">プライバシーポリシー</a><a href="../terms.html">利用規約</a></nav>
+  <p>© 2026 ゆずかん</p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('navToggle');
+  var n=document.getElementById('hdrNav');
+  if(t&&n){
+    t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});
+    n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');n.classList.remove('open');});});
+  }
+})();
+</script>
+<script>
+(function(){var t=document.getElementById('phTrack');if(!t||!('IntersectionObserver' in window))return;t.classList.add('wait');
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){t.classList.replace('wait','go');o.disconnect();}},{threshold:.15}).observe(t);})();
+</script>
+</body>
+</html>

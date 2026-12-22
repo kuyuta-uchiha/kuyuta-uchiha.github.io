@@ -122,6 +122,10 @@ def article(yz, data, it, onsens, tpl):
     return out
 
 
+# 湯のしくみ（色・pH など、泉質をまたぐ読みもの）。記事一覧では「泉質の解説」のすぐ下に並べる
+SHIKUMI = {"hakudaku-riyu.html", "ph-toha.html"}
+
+
 def visit_block(v):
     img = ""
     if v.get("photo"):
@@ -162,7 +166,7 @@ def build(yz):
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["lead"]) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
-    rest = kurabe = ""
+    rest = kurabe = shikumi = ""
     for p in ["gensen-kakehagashi.html"] + sorted(x for x in yz.pages() if x.startswith("articles/") and os.path.basename(x) not in slugs):
         s = yz.read(p)
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).split("|")[0].strip()
@@ -170,9 +174,12 @@ def build(yz):
         href = os.path.basename(p) if p.startswith("articles/") else "../" + p
         if p.endswith("-chigai.html"):
             kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
+        elif os.path.basename(p) in SHIKUMI:
+            shikumi += item(href, "湯のしくみ", html.unescape(title), html.unescape(desc))
         else:
             rest += item(href, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
     block = (f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
+             + (f'<section class="art-body" id="shikumi" style="padding-bottom:0;">{h2("湯のしくみ")}{shikumi}</section>' if shikumi else "")
              + (f'<section class="art-body" id="kuraberu" style="padding-bottom:0;">{h2("温泉地をくらべる")}{kurabe}</section>' if kurabe else "")
              + f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
              f'<section class="art-body" style="padding-bottom:0;">{h2("温泉地の読みもの")}</section>')
