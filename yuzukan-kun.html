@@ -34,6 +34,12 @@
 .kun-faces .kun-maru{width:100%;aspect-ratio:1/1;height:auto;background:var(--cream);}
 .kun-faces-name{font-size:18px;font-weight:700;color:var(--ink);margin-top:12px;line-height:1.5;}
 .kun-faces-note{font-size:15px;color:var(--mist);line-height:1.7;margin-top:4px;text-wrap:balance;}
+.kun-gotochi{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px 20px;margin-top:8px;}
+.kun-gotochi a{display:block;text-align:center;text-decoration:none;color:inherit;}
+.kun-gotochi img{display:block;width:100%;max-width:200px;height:auto;margin:0 auto;mix-blend-mode:multiply;}
+.kun-gotochi-name{font-size:18px;font-weight:700;color:var(--ink);line-height:1.5;margin-top:4px;text-decoration:underline;text-decoration-color:rgba(138,58,26,.45);text-underline-offset:5px;}
+.kun-gotochi-note span{display:inline-block;}
+.kun-gotochi-note{font-size:16px;color:var(--ink);line-height:1.7;margin-top:6px;text-wrap:balance;}
 .kun-story{list-style:none;counter-reset:kun;}
 .kun-story li{display:flex;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid rgba(28,16,8,.08);}
 .kun-story li:first-child{padding-top:0;}
@@ -50,6 +56,7 @@
   .kun-hero{flex-direction:column-reverse;align-items:flex-start;gap:24px;}
   .kun-hero .kun-maru{width:220px;height:220px;}
   .kun-faces{grid-template-columns:repeat(2,1fr);gap:28px 18px;}
+.kun-gotochi{grid-template-columns:repeat(2,1fr);gap:28px 14px;}
   .kun-faces li:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 9px);}
   .kun-story li{gap:18px;align-items:flex-start;}
   .kun-story .kun-maru{width:104px;height:104px;}
@@ -107,6 +114,19 @@
       <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-steam-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">ほかほか</p><p class="kun-faces-note">湯気が出ているとき</p></li>
       <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-sad-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">しょんぼり</p><p class="kun-faces-note">ページが見つからないとき</p></li>
       <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">すやすや</p><p class="kun-faces-note">ページの終わりで、ひと休み</p></li>
+    </ul>
+  </section>
+
+  <section class="art-section">
+    <h2 class="art-h2">ご当地のゆずかんくん</h2>
+    <p class="art-p">地方ごとに、浴衣がちがいます。温泉地一覧と、各温泉地のページで会えます。名前を押すと、その地方の温泉地一覧が開きます。</p>
+    <ul class="kun-gotochi">
+      <li><a href="onsen-list.html?region=hokkaido"><img loading="lazy" src="img/gotochi/hokkaido.webp" alt="北海道のゆずかんくん" width="360" height="360"><p class="kun-gotochi-name">北海道</p><p class="kun-gotochi-note"><span>雪の柄の浴衣。</span><span>頭に、白い小鳥</span></p></a></li>
+      <li><a href="onsen-list.html?region=tohoku"><img loading="lazy" src="img/gotochi/tohoku.webp" alt="東北のゆずかんくん" width="360" height="360"><p class="kun-gotochi-name">東北</p><p class="kun-gotochi-note"><span>わらの蓑に、</span><span>小さな角</span></p></a></li>
+      <li><a href="onsen-list.html?region=kanto"><img loading="lazy" src="img/gotochi/kanto.webp" alt="関東のゆずかんくん" width="360" height="360"><p class="kun-gotochi-name">関東</p><p class="kun-gotochi-note"><span>だるまの柄の浴衣。</span><span>頭にも、だるま</span></p></a></li>
+      <li><a href="onsen-list.html?region=chubu"><img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="360" height="360"><p class="kun-gotochi-name">中部</p><p class="kun-gotochi-note"><span>緑のからだに、</span><span>山の柄の浴衣</span></p></a></li>
+      <li><a href="onsen-list.html?region=kansai"><img loading="lazy" src="img/gotochi/kansai.webp" alt="近畿・四国・中国のゆずかんくん" width="360" height="360"><p class="kun-gotochi-name">近畿・四国・中国</p><p class="kun-gotochi-note"><span>雲の柄の、</span><span>朱色の浴衣</span></p></a></li>
+      <li><a href="onsen-list.html?region=kyushu"><img loading="lazy" src="img/gotochi/kyushu.webp" alt="九州のゆずかんくん" width="360" height="360"><p class="kun-gotochi-name">九州</p><p class="kun-gotochi-note"><span>頭に、湯気を</span><span>上げる小さな山</span></p></a></li>
     </ul>
   </section>
 
