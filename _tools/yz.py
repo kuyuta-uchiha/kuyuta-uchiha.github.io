@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""ゆずかんの保守ツール。使い方: python3 _tools/yz.py build | lint | all
+"""ゆずかんの保守ツール。使い方: python3 _tools/yz.py build | lint | all | stats | photo 元の画像 名前
 
 build: 温泉地一覧の静的リンク・件数表記・sitemap.xml を ONSEN 配列と実ファイルから作り直す。
+       泉質の解説（_tools/senshitsu.json）と訪問メモ（_tools/visits.json）もここで作り直す。
 lint : 公開前の機械検査。エラーが1件でもあれば終了コード1。
 """
 import datetime, glob, json, os, re, subprocess, sys
@@ -122,10 +123,39 @@ def build_sitemap():
 
 
 def build():
+    import senshitsu
     total = build_static_list()
     sync_counts(total)
+    sen, vis = senshitsu.build(sys.modules[__name__])
     n = build_sitemap()
-    print(f"build: 温泉地 {total} 件 / sitemap {n} URL")
+    print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
+
+
+def photo(src, name):
+    """訪問メモ用の写真を img/visit/名前.webp に変換する（横1600pxまで、位置情報などは消す）。"""
+    assert re.fullmatch(r"[a-z0-9-]+", name), "名前は半角の英小文字・数字・ハイフンだけ"
+    out = os.path.join(ROOT, "img", "visit", name + ".webp")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp = out + ".tmp.jpg"
+    # sips は HEIC も読め、向きを直して JPEG にできる（macOS）。無ければ元のファイルをそのまま cwebp に渡す
+    r = subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "1600", src, "--out", tmp], capture_output=True, text=True)
+    use = tmp if r.returncode == 0 and os.path.exists(tmp) else src
+    subprocess.run(["cwebp", "-quiet", "-q", "80", "-metadata", "none", "-resize", "1600", "0", use, "-o", out] if use == src
+                   else ["cwebp", "-quiet", "-q", "80", "-metadata", "none", use, "-o", out], check=True)
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    print(f"photo: img/visit/{name}.webp（{os.path.getsize(out)//1000}KB）。visits.json の photo にこのパスを書く")
+
+
+def stats():
+    """週次レビュー用の数字。"""
+    ents = onsen_entries()
+    sen = json.loads(read("_tools/senshitsu.json"))["items"]
+    vis = json.loads(read("_tools/visits.json"))["visits"]
+    thin = [f for f in glob.glob(os.path.join(ROOT, "_tools", "data", "*.json")) if '"allow_thin"' in open(f, encoding="utf-8").read()]
+    log = os.path.join(ROOT, "_tools", "factcheck_log.md")
+    checked = len(set(re.findall(r"onsen-[a-z0-9-]+\.html", open(log, encoding="utf-8").read()))) if os.path.exists(log) else 0
+    print(f"温泉地 {len(ents)} / 泉質の解説 {len(sen)} / 訪問メモ {len(vis)} / 加筆待ち {len(thin)} / 事実点検済み {checked} / 全ページ {len(pages())}")
 
 
 def visible_text(s):
@@ -221,6 +251,17 @@ def lint():
                                 ("yz-footer", "フッター")):
                 if need not in s:
                     E(f"{label}がない")
+    for it in json.loads(read("_tools/senshitsu.json"))["items"]:
+        p = f"articles/{it['slug']}.html"
+        s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
+        for need, label in (("FAQPage", "FAQの構造化データ"), ("BreadcrumbList", "パンくずの構造化データ"),
+                            ("参考・出典", "参考・出典"), ("disclaimer-bar", "免責バー"), ("env.go.jp", "環境省の出典")):
+            if need not in s:
+                errs.append(f"{p}: {label}がない")
+    for e in ents:
+        s = read(e["url"]) if os.path.exists(os.path.join(ROOT, e["url"])) else ""
+        if s and "<!--yz:sen-->" not in s:
+            errs.append(f"{e['url']}: 泉質の解説へのリンクがない（build を実行する）")
     for e in ents:
         if not os.path.exists(os.path.join(ROOT, e["url"])):
             errs.append(f"onsen-list.html: 一覧にあるがファイルがない {e['url']}")
@@ -246,6 +287,13 @@ def lint():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if cmd == "photo":
+        photo(sys.argv[2], sys.argv[3])
+        sys.exit(0)
+    if cmd == "stats":
+        stats()
+        sys.exit(0)
     if cmd in ("build", "all"):
         build()
     if cmd in ("lint", "all"):

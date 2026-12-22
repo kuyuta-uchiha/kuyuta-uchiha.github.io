@@ -1,0 +1,174 @@
+"""泉質の解説ページと、ページ間の差し込みを作る。yz.py の build から呼ばれる。
+
+- articles/ の泉質の解説10本を _tools/senshitsu.json と _tools/senshitsu_template.html から作り直す
+- 各温泉地ページに「泉質をくわしく」のリンクを差し込む（参考・出典の直前）
+- 各温泉地ページに訪問メモを差し込む（_tools/visits.json にあるページだけ。よくある質問の直前）
+- 記事一覧（articles/index.html）に、泉質の解説と読みものの静的リンクを差し込む
+
+差し込みは <!--yz:名前--> と <!--/yz:名前--> の間を毎回作り直す。手で書き換えない。
+"""
+import html
+import json
+import os
+import re
+
+LINK = 'style="color:#8a3a1a;text-decoration:underline;"'
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+def load(yz):
+    return json.loads(yz.read("_tools/senshitsu.json"))
+
+
+def onsen_cell(yz, url):
+    m = re.search(r"<td>泉質</td>\s*<td>(.*?)</td>", yz.read(url), re.S)
+    return re.sub(r"<[^>]+>", "", m.group(1)) if m else ""
+
+
+def inject(s, tag, block, before):
+    """<!--yz:tag--> の差し込みを作り直す。block が空なら取り除くだけ。"""
+    s = re.sub(rf"[ \t]*<!--yz:{tag}-->.*?<!--/yz:{tag}-->\n?", "", s, flags=re.S)
+    if not block:
+        return s
+    i = s.find(before)
+    assert i >= 0, f"差し込み位置が見つからない: {before}"
+    j = s.rfind("\n", 0, i) + 1
+    return s[:j] + f"<!--yz:{tag}-->{block}<!--/yz:{tag}-->\n" + s[j:]
+
+
+def put(yz, p, s):
+    if not os.path.exists(os.path.join(yz.ROOT, p)) or yz.read(p) != s:
+        yz.write(p, s)
+
+
+def classify(yz, items):
+    """温泉地ごとに、当てはまる泉質の解説を決める。一覧の泉質と、ページの表の泉質の両方を見る。"""
+    by = {it["slug"]: [] for it in items}
+    per_page = {}
+    for en in yz.onsen_entries():
+        text = en["type"] + " " + onsen_cell(yz, en["url"])
+        ms = [it for it in items if any(k in text for k in it["keys"])]
+        per_page[en["url"]] = ms
+        for it in ms:
+            by[it["slug"]].append(en)
+    return by, per_page
+
+
+def article(yz, data, it, onsens, tpl):
+    name = it["name"]
+    P = lambda xs: "\n".join(f'    <p class="art-p">{e(x)}</p>' for x in xs)
+    sec = lambda h, body: f'  <section class="art-section">\n    <h2 class="art-h2">{e(h)}</h2>\n{body}\n  </section>'
+    rows = "\n".join(f"        <tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in it["rows"])
+    table = ('    <table class="art-table">\n      <thead><tr><th>項目</th><th>基準</th></tr></thead>\n      <tbody>\n'
+             + rows + "\n      </tbody>\n    </table>\n"
+             '    <p class="art-small">出典: 環境省「鉱泉分析法指針（平成26年改訂）」「温泉の定義」</p>')
+    care = list(it["care"])
+    if not care:
+        care.append("入浴後は、体についた温泉成分を洗い流さずに、タオルで水分を拭き取るのが基本とされています。"
+                    "肌の弱い方や、塩素消毒が行われている浴槽では、温水で洗い流したほうがよい場合があります。")
+    care.append(f"療養泉には、泉質を問わず共通する「一般的適応症」と、泉質ごとに定められた「泉質別適応症」があります。"
+                f"{name}の泉質別適応症は、入浴先の掲示や、環境省の冊子で確かめられます。ゆずかんでは、病名を挙げた説明はしていません。")
+    care.append("体調がすぐれないときや、持病のある方は、入浴の前に医師に相談してください。")
+    if onsens:
+        chips = "".join(f'<a href="../{e(o["url"])}">{e(o["name"])}<small>{e(o["pref"])}</small></a>' for o in onsens)
+        mine = (f'    <p class="art-p">ゆずかんに掲載している温泉地のうち、泉質名に{e(name)}を含むのは、次の{len(onsens)}か所です。</p>\n'
+                f'    <div class="sen-list">{chips}</div>\n'
+                '    <p class="art-small">同じ温泉地でも、源泉や施設によって泉質は異なります。くわしくは各ページと、入浴先の温泉分析書をご確認ください。</p>')
+    else:
+        mine = (f'    <p class="art-p">ゆずかんには、泉質名に{e(name)}を含む温泉地の掲載が、まだありません。</p>\n'
+                '    <div class="sen-list"><a href="../onsen-list.html">温泉地一覧を見る</a></div>')
+    others = "".join(f'<a href="{o["slug"]}.html">{e(o["name"])}</a>' for o in data["items"] if o["slug"] != it["slug"])
+    faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(a)}</p>\n      </div>'
+                    for q, a in it["faq"])
+    content = "\n\n".join([
+        '  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>",
+        sec(f"{name}の基準", P(it["def"]) + "\n" + table),
+        sec("色・におい・肌ざわり", P(it["feel"])),
+        sec("泉質名の読み方", P(it["names"])),
+        sec("入るときに知っておきたいこと", P(care)),
+        sec(f"{name}の温泉地", P([it["examples"]]) + "\n" + mine),
+        sec("ほかの泉質", '    <p class="art-p">療養泉の泉質は、掲示用の名前で10種類に分けられます。</p>\n'
+            f'    <div class="sen-list">{others}</div>\n'
+            '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),
+        sec("よくある質問", '    <div class="faq-list">\n' + faq + "\n    </div>"),
+    ])
+    title = f"{name}とは——{it['title_feat']} | ゆずかん"
+    url = f"{yz.BASE_URL}articles/{it['slug']}.html"
+    iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", data["checked"]))
+    ld = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
+    rep = {
+        "title": e(title), "desc": e(it["desc"]), "slug": it["slug"], "name": e(name), "catch": e(it["catch"]),
+        "yomi": e(it["yomi"]), "lead": e(it["lead"]), "content": content, "checked": e(data["checked"]),
+        "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in data["refs"]),
+        "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": f"{name}とは——{it['title_feat']}",
+                          "description": it["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "ja",
+                          "dateModified": iso, "image": yz.BASE_URL + "img/ogp.jpg",
+                          "author": {"@type": "Organization", "name": "ゆずかん", "url": yz.BASE_URL},
+                          "publisher": {"@type": "Organization", "name": "ゆずかん", "url": yz.BASE_URL}}),
+        "ld_bread": ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "トップ", "item": yz.BASE_URL},
+            {"@type": "ListItem", "position": 2, "name": "読みもの", "item": yz.BASE_URL + "articles/"},
+            {"@type": "ListItem", "position": 3, "name": f"{name}とは", "item": url}]}),
+        "ld_faq": ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in it["faq"]]}),
+    }
+    out = tpl
+    for k, v in rep.items():
+        out = out.replace("{{" + k + "}}", v)
+    assert "{{" not in out, "テンプレートに埋め残しがある"
+    return out
+
+
+def visit_block(v):
+    img = ""
+    if v.get("photo"):
+        img = (f'<img src="{e(v["photo"])}" alt="{e(v.get("alt") or "")}" loading="lazy" '
+               'style="display:block;width:100%;height:auto;border-radius:8px;margin:8px 0 14px;">')
+    return ('<div class="yz-visit" style="margin:64px 0 0;padding:24px 26px;background:#f7f1e8;border-radius:12px;">'
+            '<p style="font-size:15px;letter-spacing:3px;color:#8a3a1a;margin:0 0 6px;">訪問メモ</p>'
+            f'{img}<p style="font-size:17px;line-height:2;color:#1c1008;margin:0;">{e(v["note"])}</p>'
+            f'<p style="font-size:15px;color:#5a3e1a;margin:8px 0 0;">{e(v["when"])}に訪問（ゆずかん制作者）</p></div>')
+
+
+def build(yz):
+    data = load(yz)
+    items = data["items"]
+    by, per_page = classify(yz, items)
+    tpl = yz.read("_tools/senshitsu_template.html")
+    for it in items:
+        put(yz, f"articles/{it['slug']}.html", article(yz, data, it, by[it["slug"]], tpl))
+
+    visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}
+    for url, ms in per_page.items():
+        s = yz.read(url)
+        links = " ／ ".join(f'<a href="articles/{it["slug"]}.html" {LINK}>{e(it["name"])}とは</a>' for it in ms) \
+            or f'<a href="articles/#senshitsu" {LINK}>泉質の解説を読む</a>'
+        t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:10px;'
+                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}</div>', '<div class="ref-section"')
+        t = inject(t, "visit", visit_block(visits[url]) if url in visits else "", '<div class="faq-section"')
+        put(yz, url, t)
+    unknown = set(visits) - set(per_page)
+    assert not unknown, f"visits.json に、一覧に無いページがある: {unknown}"
+
+    # 記事一覧
+    idx = yz.read("articles/index.html")
+    idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
+    item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}"><div class="art-item-meta"><span class="art-item-tag">{e(tag)}</span></div>'
+                                           f'<p class="art-item-title">{e(title)}</p><p class="art-item-desc">{e(desc)}</p></a>')
+    h2 = lambda t: f'<h2 style="font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
+    sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["lead"]) for it in items)
+    slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
+    rest = ""
+    for p in ["gensen-kakehagashi.html"] + sorted(x for x in yz.pages() if x.startswith("articles/") and os.path.basename(x) not in slugs):
+        s = yz.read(p)
+        title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).split("|")[0].strip()
+        desc = re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1)
+        rest += item(os.path.basename(p) if p.startswith("articles/") else "../" + p, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
+    block = (f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
+             f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
+             f'<section class="art-body" style="padding-bottom:0;">{h2("温泉地の読みもの")}</section>')
+    put(yz, "articles/index.html", inject(idx, "senlist", block, '<main class="art-body" id="articleList">'))
+    return len(items), len(visits)

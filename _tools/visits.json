@@ -1,0 +1,5 @@
+{
+  "_note": "制作者が実際に訪れた温泉地の訪問メモ。ここに足して python3 _tools/yz.py all を実行すると、その温泉地ページの「よくある質問」の上に載る。page は温泉地ページのファイル名、when は訪れた時期（例: 2023年8月）、note は一言（80〜200字。事実と感想。効能は言い切らない）。photo と alt は写真があるときだけ。写真は python3 _tools/yz.py photo 元の画像 名前 で img/visit/名前.webp に変換する（位置情報などは消える）。人の顔や車のナンバーが写った写真は使わない。",
+  "_example": {"page": "onsen-kusatsu.html", "when": "2023年8月", "note": "ここに一言。", "photo": "img/visit/kusatsu-1.webp", "alt": "写真の説明"},
+  "visits": []
+}
