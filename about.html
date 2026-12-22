@@ -4,241 +4,165 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ゆずかんについて — 温泉旅を盛り上げたい</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <meta name="description" content="日本の温泉を守りたい。泉質をわかりやすく、もっと多くの人に温泉旅へ出かけてほしい。ゆずかんを作った理由を話します。">
-<meta property="og:title" content="ゆずかんについて — 温泉旅を盛り上げたい">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://yuzukan.net/about.html">
 <link rel="canonical" href="https://yuzukan.net/about.html">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#ffffff;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
-body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;overflow-x:hidden;}
-a{color:var(--sage);text-decoration:none;}
-a:hover{text-decoration:underline;}
-
-.hdr{background:var(--cream);padding:20px 10vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(138,58,26,.1);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
-.hdr-logo{font-size:15px;letter-spacing:5px;color:var(--sage);text-decoration:none;}
-.hdr-logo:hover{color:var(--ink);text-decoration:none;}
-.hdr-back{font-size:15px;color:var(--mist);}
-
-.hero{background:var(--deep);padding:16vh 10vw 14vh;border-bottom:1px solid rgba(138,58,26,.1);}
-.hero-in{max-width:800px;margin:0 auto;}
-.hero-eyebrow{font-size:15px;letter-spacing:5px;color:var(--mist);margin-bottom:24px;opacity:0;transform:translateY(12px);}
-.hero-title{font-size:clamp(32px,5.5vw,64px);font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:36px;opacity:0;transform:translateY(16px);}
-.hero-lead{font-size:clamp(16px,1.8vw,20px);color:var(--mist);line-height:2.3;max-width:600px;opacity:0;transform:translateY(12px);}
-
-.body-sec{padding:10vh 10vw;border-bottom:1px solid rgba(28,16,8,.06);}
-.body-sec:nth-child(even){background:var(--cream);}
-.body-in{max-width:720px;margin:0 auto;}
-.body-in p{font-size:17px;line-height:2.6;color:var(--ink);margin-bottom:28px;opacity:0;transform:translateY(16px);}
-.body-in p:last-child{margin-bottom:0;}
-.body-h{font-size:clamp(22px,3vw,32px);font-weight:700;color:var(--ink);line-height:1.4;margin:0 0 28px;opacity:0;transform:translateY(16px);}
-.body-h::before{content:'';display:block;width:24px;height:2px;background:var(--sage);margin-bottom:16px;}
-
-.quote-sec{background:var(--deep);padding:12vh 10vw;}
-.quote-in{max-width:720px;margin:0 auto;}
-.quote-text{font-size:clamp(22px,3.5vw,38px);font-weight:700;color:var(--cream);line-height:1.7;margin-bottom:28px;opacity:0;transform:translateY(16px);}
-.quote-body{font-size:17px;color:var(--mist);line-height:2.4;opacity:0;transform:translateY(12px);}
-
-.three-wrap{padding:10vh 10vw;border-bottom:1px solid rgba(28,16,8,.06);}
-.three-in{max-width:800px;margin:0 auto;}
-.three-label{font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:40px;display:block;}
-.three-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;}
-.three-item{opacity:0;transform:translateY(20px);}
-.three-num{font-size:15px;letter-spacing:4px;color:var(--sage);margin-bottom:12px;display:block;}
-.three-title{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.4;}
-.three-body{font-size:15px;color:var(--mist);line-height:2.1;}
-
-.name-sec{padding:10vh 10vw;border-bottom:1px solid rgba(28,16,8,.06);}
-.name-in{max-width:720px;margin:0 auto;}
-.name-eyebrow{font-size:15px;letter-spacing:5px;color:var(--sage);display:block;margin-bottom:36px;opacity:0;transform:translateY(12px);}
-.name-kanji{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;opacity:0;transform:translateY(20px);}
-.name-yu{font-size:clamp(72px,12vw,140px);font-weight:700;color:var(--sage);line-height:1;letter-spacing:-4px;}
-.name-plus{font-size:clamp(28px,4vw,48px);font-weight:400;color:var(--mist);align-self:center;padding:0 8px;}
-.name-zukan{font-size:clamp(72px,12vw,140px);font-weight:700;color:var(--deep);line-height:1;letter-spacing:-4px;}
-.name-read{font-size:15px;letter-spacing:8px;color:var(--mist);margin-bottom:36px;opacity:0;transform:translateY(12px);}
-.name-body{font-size:17px;line-height:2.6;color:var(--ink);opacity:0;transform:translateY(16px);}
-
-.cta-wrap{background:var(--cream);padding:8vh 10vw;text-align:center;}
-.cta-in{max-width:600px;margin:0 auto;}
-.cta-label{font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:20px;display:block;}
-.cta-title{font-size:clamp(22px,3.2vw,34px);font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:32px;}
-.cta-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 48px;background:var(--sage);color:var(--cream);border-radius:60px;font-size:17px;font-weight:700;text-decoration:none;transition:all .2s;}
-.cta-btn:hover{background:var(--deep);text-decoration:none;}
-
-.ftr{background:var(--deep);padding:40px 10vw;text-align:center;}
-.ftr p{font-size:15px;color:rgba(248,252,250,.3);letter-spacing:2px;}
-
-@media(max-width:800px){
-  .hdr{padding:16px 6vw;}
-  .hero{padding:12vh 6vw 10vh;}
-  .body-sec{padding:8vh 6vw;}
-  .quote-sec{padding:10vh 6vw;}
-  .three-wrap{padding:8vh 6vw;}
-  .three-grid{grid-template-columns:1fr;}
-  .cta-wrap{padding:6vh 6vw;}
-}
-</style>
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ゆずかん">
 <meta property="og:url" content="https://yuzukan.net/about.html">
 <meta property="og:title" content="ゆずかんについて | ゆずかん">
-<meta property="og:description" content="泉質をわかりやすく。ゆずかんは温泉の泉質をデータで解説する温泉情報サイトです。">
+<meta property="og:description" content="泉質をわかりやすく。ゆずかんは、温泉の泉質を出典つきで解説する温泉情報サイトです。">
 <meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ゆずかんについて | ゆずかん">
-<meta name="twitter:description" content="泉質をわかりやすく。ゆずかんは温泉の泉質をデータで解説する温泉情報サイトです。">
+<meta name="twitter:description" content="泉質をわかりやすく。ゆずかんは、温泉の泉質を出典つきで解説する温泉情報サイトです。">
 <meta name="twitter:image" content="https://yuzukan.net/img/ogp.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* このページだけの部品。幅・余白・文字の基本は css/yomimono.css で決める */
+.about-mascot{margin-bottom:28px;}
+.about-mascot img{width:104px;display:block;}
+.about-quote{background:var(--cream);border-left:4px solid var(--sage);border-radius:0 12px 12px 0;padding:36px 32px;margin-bottom:72px;}
+.about-quote-title{font-size:clamp(22px,3.2vw,30px);font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:20px;}
+.about-quote p:last-child{font-size:18px;line-height:2.1;color:var(--ink);}
+.about-name{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;}
+.about-name-yu{font-size:clamp(64px,11vw,120px);font-weight:700;color:var(--sage);line-height:1.1;}
+.about-name-plus{font-size:clamp(26px,4vw,44px);font-weight:400;color:var(--mist);align-self:center;padding:0 6px;}
+.about-name-zukan{font-size:clamp(64px,11vw,120px);font-weight:700;color:var(--ink);line-height:1.1;}
+.about-name-read{font-size:16px;letter-spacing:8px;color:var(--mist);margin-bottom:28px;}
+.about-values{list-style:none;}
+.about-values li{padding:28px 0;border-bottom:1px solid rgba(28,16,8,.08);}
+.about-values li:first-child{padding-top:0;}
+.about-values li:last-child{border-bottom:0;padding-bottom:0;}
+.about-values-num{display:block;font-size:15px;letter-spacing:4px;color:var(--sage);margin-bottom:6px;}
+.about-values-title{font-size:20px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:10px;}
+.about-values-body{font-size:17px;color:var(--ink);line-height:2;}
+.about-owner{font-size:17px;line-height:2.1;color:var(--ink);}
+.about-quote-title{text-wrap:balance;}
+@media(max-width:800px){.about-quote{padding:26px 22px;}.about-quote-title{font-size:20px;}}
+</style>
+<link rel="stylesheet" href="/css/yomimono.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"このサイトについて","item":"https://yuzukan.net/about.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"ゆずかんについて","item":"https://yuzukan.net/about.html"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AboutPage","name":"ゆずかんについて","description":"日本の温泉を守りたい。泉質をわかりやすく、もっと多くの人に温泉旅へ出かけてほしい。ゆずかんを作った理由を話します。","url":"https://yuzukan.net/about.html","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"}}
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3676871981324414"
      crossorigin="anonymous"></script>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
 </head>
 <body>
 
-<header class="hdr">
-  <a class="hdr-logo" href="index.html">ゆずかん</a>
-  <a class="hdr-back" href="index.html">← トップへ戻る</a>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="articles/#senshitsu">泉質の解説</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
 </header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<nav class="art-bread" aria-label="パンくず"><a href="index.html">トップ</a><span>/</span>ゆずかんについて</nav>
 
-<section class="hero">
-  <div class="hero-in">
-    <span class="hero-eyebrow">ABOUT</span>
-    <div style="margin-bottom:32px;"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:100px;"></div>
-    <h1 class="hero-title">温泉旅を、<br>盛り上げたい。</h1>
-    <p class="hero-lead">日本には、まだ誰も知らない温泉があります。泉質を少し知るだけで、旅はもっと深くなる。</p>
+<section class="art-hero">
+  <div class="art-hero-in">
+    <p class="art-hero-eyebrow">このサイトについて</p>
+    <div class="about-mascot"><img src="img/yuzu-normal-mono.webp" alt="" width="104" height="104"></div>
+    <h1 class="art-hero-title">温泉旅を、<br><em>盛り上げたい。</em></h1>
+    <p class="art-hero-lead">日本には、まだ誰も知らない温泉があります。泉質を少し知るだけで、旅はもっと深くなる。</p>
   </div>
 </section>
 
-<section class="body-sec">
-  <div class="body-in">
-    <h2 class="body-h" id="h1">青森から鹿児島まで、旅しました。</h2>
-    <p id="p1">北は青森から南は鹿児島まで、秘湯を求めて日本中を旅しました。有名な温泉地もあります。誰も教えてくれないような山奥の一軒宿もあります。スマホを持ち込めない露天風呂で、ただお湯に浸かる時間があります。</p>
-    <p id="p2">そのたびに思う。日本には、こんなにも温泉があります。有名観光地として賑わう温泉地もあれば、過疎化が進み訪れる人が少なくなった秘湯もあります。もっとたくさんの人に来てほしい。この文化を守りたい。</p>
-  </div>
-</section>
+<main class="art-body">
+  <section class="art-section">
+    <h2 class="art-h2">青森から鹿児島まで、旅しました。</h2>
+    <p class="art-p">北は青森から南は鹿児島まで、秘湯を求めて日本中を旅しました。有名な温泉地もあります。誰も教えてくれないような山奥の一軒宿もあります。スマホを持ち込めない露天風呂で、ただお湯に浸かる時間があります。</p>
+    <p class="art-p">そのたびに思います。日本には、こんなにも温泉があります。有名観光地として賑わう温泉地もあれば、過疎化が進み訪れる人が少なくなった秘湯もあります。もっとたくさんの人に来てほしい。この文化を守りたい。</p>
+  </section>
 
-<section class="body-sec">
-  <div class="body-in">
-    <h2 class="body-h" id="h2">「泉質ってなに？」が、ずっと気になっていた。</h2>
-    <p id="p3">温泉のパンフレットには「硫酸塩泉」「炭酸水素塩泉（重曹成分を多く含む温泉）」と書いてあります。「美肌の湯」「疲労回復」という言葉が並んでいます。でも、なぜそうなのか、どう違うのかは書いていません。</p>
-    <p id="p4">「源泉掛け流し」って何がいいの？「循環」とは何が違うの？同じ温泉地でも宿によってお湯の感触が違うのはなぜ？——旅先で気になることが、なかなか調べても出てこなかった。</p>
-    <p id="p5">それを解決したくて、このサイトを作りました。</p>
-  </div>
-</section>
+  <section class="art-section">
+    <h2 class="art-h2">「泉質ってなに？」が、ずっと気になっていた。</h2>
+    <p class="art-p">温泉のパンフレットには「硫酸塩泉」「炭酸水素塩泉（重曹成分を多く含む温泉）」と書いてあります。「美肌の湯」「疲労回復」という言葉が並んでいます。でも、なぜそうなのか、どう違うのかは書いていません。</p>
+    <p class="art-p">「源泉掛け流し」って何がいいの？「循環」とは何が違うの？同じ温泉地でも宿によってお湯の感触が違うのはなぜ？——旅先で気になることが、調べてもなかなか出てきませんでした。</p>
+    <p class="art-p">それを解決したくて、このサイトを作りました。</p>
+  </section>
 
-<section class="quote-sec">
-  <div class="quote-in">
-    <p class="quote-text" id="qt">温泉の知識を少し身につけて、<br>いざ温泉へ。</p>
-    <p class="quote-body" id="qb">難しい化学の話ではありません。「とろっとしたお湯はなぜとろっとしているのか」「硫黄のにおいはどこから来るのか」、そういうことが少しわかると、同じお湯でもまた違った楽しみ方ができます。家族でゆったりする温泉旅も、スマホを切って1人で向かう秘湯旅も、きっともっと豊かになります。</p>
+  <div class="about-quote">
+    <p class="about-quote-title">温泉の知識を少し身につけて、<br>いざ温泉へ。</p>
+    <p>難しい化学の話ではありません。「とろっとしたお湯はなぜとろっとしているのか」「硫黄のにおいはどこから来るのか」、そういうことが少しわかると、同じお湯でもまた違った楽しみ方ができます。家族でゆったりする温泉旅も、スマホを切って1人で向かう秘湯旅も、きっともっと豊かになります。</p>
   </div>
-</section>
 
-<section class="name-sec">
-  <div class="name-in">
-    <span class="name-eyebrow" id="ne">NAME</span>
-    <div class="name-kanji" id="nk">
-      <span class="name-yu">湯</span>
-      <span class="name-plus">+</span>
-      <span class="name-zukan">図鑑</span>
+  <section class="art-section">
+    <h2 class="art-h2">名前の由来</h2>
+    <div class="about-name" aria-label="湯と図鑑で、ゆずかん">
+      <span class="about-name-yu">湯</span>
+      <span class="about-name-plus">+</span>
+      <span class="about-name-zukan">図鑑</span>
     </div>
-    <div class="name-read" id="nr">ゆずかん</div>
-    <p class="name-body" id="nb">お湯の図鑑。日本中の温泉と、そのお湯が持つ力を、一冊の図鑑のように集めていく。そんな思いを、この名前に込めました。</p>
-  </div>
-</section>
+    <p class="about-name-read">ゆずかん</p>
+    <p class="art-p">お湯の図鑑。日本中の温泉と、そのお湯が持つ力を、一冊の図鑑のように集めていく。そんな思いを、この名前に込めました。</p>
+  </section>
 
-<section class="three-wrap">
-  <div class="three-in">
-    <span class="three-label">このサイトが大切にしていること</span>
-    <div class="three-grid">
-      <div class="three-item" id="v1">
-        <span class="three-num">01</span>
-        <div class="three-title">わかりやすく、でも正確に</div>
-        <div class="three-body">「美肌に効く」ではなく、なぜそうなのかを成分と仕組みで説明します。ただし化学の教科書ではなく、体の感覚に合わせた言葉で。</div>
-      </div>
-      <div class="three-item" id="v2">
-        <span class="three-num">02</span>
-        <div class="three-title">守りたい、広めたい</div>
-        <div class="three-body">有名温泉地から知られていない秘湯まで。訪れる人が増えることで、日本の温泉文化が次の世代にも続いてほしいと思っています。</div>
-      </div>
-      <div class="three-item" id="v3">
-        <span class="three-num">03</span>
-        <div class="three-title">旅に出るきっかけに</div>
-        <div class="three-body">デジタルデトックス（スマートフォンや画面から離れること）、家族旅行、1人旅。温泉は、日常から離れる場所です。このサイトが旅に出る小さなきっかけになれたら。</div>
-      </div>
+  <section class="art-section">
+    <h2 class="art-h2">このサイトが大切にしていること</h2>
+    <ol class="about-values">
+      <li>
+        <span class="about-values-num">01</span>
+        <p class="about-values-title">わかりやすく、でも正確に</p>
+        <p class="about-values-body">「美肌に効く」ではなく、なぜそうなのかを成分と仕組みで説明します。ただし化学の教科書ではなく、体の感覚に合わせた言葉で。</p>
+      </li>
+      <li>
+        <span class="about-values-num">02</span>
+        <p class="about-values-title">守りたい、広めたい</p>
+        <p class="about-values-body">有名温泉地から知られていない秘湯まで。訪れる人が増えることで、日本の温泉文化が次の世代にも続いてほしいと思っています。</p>
+      </li>
+      <li>
+        <span class="about-values-num">03</span>
+        <p class="about-values-title">旅に出るきっかけに</p>
+        <p class="about-values-body">デジタルデトックス（スマートフォンや画面から離れること）、家族旅行、1人旅。温泉は、日常から離れる場所です。このサイトが旅に出る小さなきっかけになれたら。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="art-section">
+    <div class="shindan-cta">
+      <p class="shindan-cta-title"><span>まず、あなたに合う</span><span>温泉タイプを</span><span>診断してみてください。</span></p>
+      <p class="shindan-cta-sub">5つの質問に答えると、9つの泉質タイプのどれに近いかがわかります。</p>
+      <a class="art-btn" href="index.html#shindan">5つの質問で診断する</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<div style="text-align:center;padding:48px 0 0;"><img src="img/yuzu-happy-mono.webp" alt="" style="width:160px;opacity:.85;" loading="lazy"></div>
+  <section class="art-section">
+    <h2 class="art-h2">運営者情報</h2>
+    <p class="about-owner">サイト名：ゆずかん<br>管理人：久由田 うちは<br>お問い合わせ：<a href="contact.html" style="text-decoration:underline;text-underline-offset:3px;">お問い合わせフォーム</a><br>内容の誤りにお気づきのときも、こちらからお知らせください。確かめたうえで直します。</p>
+  </section>
+</main>
 
-<section class="cta-wrap">
-  <div class="cta-in">
-    <span class="cta-label">START HERE</span>
-    <p class="cta-title">まず、あなたに合う温泉タイプを<br>診断してみてください。</p>
-    <a class="cta-btn" href="index.html#shindan">5問診断を試す →</a>
-  </div>
-</section>
-<div style="text-align:right;padding:16px 48px 0;"><img loading="lazy" src="img/yuzu-steam-mono.webp" alt="" style="width:60px;opacity:.8;"></div>
-<div style="text-align:center;padding:16px 0 32px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:100px;opacity:.8;"></div>
+<div class="art-yuzu"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="100" height="100"></div>
 
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#8a3a1a;margin-bottom:16px;">運営者情報</p>
-    <p style="font-size:16px;line-height:2.1;color:#1c1008;">サイト名：ゆずかん<br>管理人：久由田 うちは<br>お問い合わせ：<a href="contact.html" style="color:#8a3a1a;">お問い合わせフォーム</a><br>内容の誤りにお気づきのときも、こちらからお知らせください。確かめたうえで直します。</p>
-  </div>
-</section>
-
-<section class="art-refs" style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:var(--sage,#8a3a1a);margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>本ページの内容は、制作者が実際に各地の温泉を訪れた体験・取材をもとに執筆しています。</li>
-      <li style="font-size:15px;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>泉質・効能に関する情報の出典は各温泉地の記事ページに掲載しています。</li>
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li>本ページの内容は、制作者が実際に各地の温泉を訪れた体験・取材をもとに執筆しています。</li>
+      <li>泉質に関する情報の出典は、各温泉地のページと<a href="articles/#senshitsu">泉質の解説</a>に掲載しています。</li>
     </ul>
   </div>
 </section>
 
-<footer class="ftr">
+<footer class="art-footer">
+  <nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="about.html">ゆずかんについて</a><a href="faq.html">よくある質問</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
   <p>© 2026 ゆずかん</p>
 </footer>
-
 <script>
-gsap.registerPlugin(ScrollTrigger);
-gsap.to('.hero-eyebrow',{opacity:1,y:0,duration:.7,delay:.2});
-gsap.to('.hero-title',{opacity:1,y:0,duration:.8,delay:.35});
-gsap.to('.hero-lead',{opacity:1,y:0,duration:.7,delay:.5});
-['h1','h2','p1','p2','p3','p4','p5'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el) gsap.to(el,{opacity:1,y:0,duration:.7,scrollTrigger:{trigger:el,start:'top 88%'}});
-});
-['ne','nr','nb'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el) gsap.to(el,{opacity:1,y:0,duration:.7,scrollTrigger:{trigger:el,start:'top 88%'}});
-});
-const nk=document.getElementById('nk');
-if(nk) gsap.to(nk,{opacity:1,y:0,duration:.9,scrollTrigger:{trigger:nk,start:'top 85%'}});
-gsap.to('#qt',{opacity:1,y:0,duration:.8,scrollTrigger:{trigger:'#qt',start:'top 85%'}});
-gsap.to('#qb',{opacity:1,y:0,duration:.7,delay:.2,scrollTrigger:{trigger:'#qb',start:'top 88%'}});
-document.querySelectorAll('.three-item').forEach((el,i)=>{
-  gsap.to(el,{opacity:1,y:0,duration:.5,delay:i*.12,scrollTrigger:{trigger:el,start:'top 88%'}});
-});
+(function(){
+  var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
+})();
 </script>
 </body>
 </html>
