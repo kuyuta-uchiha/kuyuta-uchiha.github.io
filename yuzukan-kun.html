@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ゆずかんくん — ゆずかんの案内役 | ゆずかん</title>
+<meta name="description" content="ゆずかんの案内役「ゆずかんくん」の紹介ページです。浴衣を着たゆずのキャラクターで、各ページで要点や気をつけたいことをお伝えします。5つの表情と、湯めぐりの様子を載せています。">
+<link rel="canonical" href="https://yuzukan.net/yuzukan-kun.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:url" content="https://yuzukan.net/yuzukan-kun.html">
+<meta property="og:title" content="ゆずかんくん — ゆずかんの案内役 | ゆずかん">
+<meta property="og:description" content="浴衣を着た、ゆずです。ゆずかんの案内役をしています。">
+<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* このページだけの部品。幅・余白・文字の基本は css/yomimono.css で決める */
+/* ゆずかんくんは白い丸に入れて見せる。線画は透明なので、下地を白かクリームにする */
+.kun-maru{flex:none;border-radius:50%;background:#fff;border:2px solid rgba(138,58,26,.18);overflow:hidden;}
+.kun-maru img{width:142%;max-width:none;height:auto;margin:-23% 0 0 -21%;display:block;}
+.kun-hero{display:flex;align-items:center;gap:36px;}
+.kun-hero-text{flex:1;min-width:0;}
+.kun-hero .kun-maru{width:260px;height:260px;}
+.kun-serifu{display:inline-block;margin-top:24px;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid rgba(28,16,8,.14);font-size:17px;color:var(--ink);line-height:1.6;}
+.kun-faces{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:28px 16px;margin-top:8px;}
+.kun-faces li{text-align:center;}
+.kun-faces .kun-maru{width:100%;aspect-ratio:1/1;height:auto;background:var(--cream);}
+.kun-faces-name{font-size:18px;font-weight:700;color:var(--ink);margin-top:12px;line-height:1.5;}
+.kun-faces-note{font-size:15px;color:var(--mist);line-height:1.7;margin-top:4px;text-wrap:balance;}
+.kun-story{list-style:none;counter-reset:kun;}
+.kun-story li{display:flex;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid rgba(28,16,8,.08);}
+.kun-story li:first-child{padding-top:0;}
+.kun-story li:last-child{border-bottom:0;padding-bottom:0;}
+.kun-story .kun-maru{width:132px;height:132px;background:var(--cream);}
+.kun-story-num{display:block;font-size:15px;letter-spacing:4px;color:var(--sage);margin-bottom:2px;}
+.kun-story-title{font-size:20px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:6px;}
+.kun-story-body{font-size:17px;color:var(--ink);line-height:1.9;}
+.kun-story-body a{text-decoration:underline;text-underline-offset:3px;}
+.kun-end{text-align:center;padding:16px 0 8px;}
+.kun-end .kun-maru{display:inline-block;width:200px;height:200px;background:var(--cream);}
+.kun-end p{font-size:16px;color:var(--mist);margin-top:12px;}
+@media(max-width:800px){
+  .kun-hero{flex-direction:column-reverse;align-items:flex-start;gap:24px;}
+  .kun-hero .kun-maru{width:220px;height:220px;}
+  .kun-faces{grid-template-columns:repeat(2,1fr);gap:28px 18px;}
+  .kun-faces li:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 9px);}
+  .kun-story li{gap:18px;align-items:flex-start;}
+  .kun-story .kun-maru{width:104px;height:104px;}
+}
+</style>
+<link rel="stylesheet" href="/css/yomimono.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"ゆずかんくん","item":"https://yuzukan.net/yuzukan-kun.html"}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+</head>
+<body>
+
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="articles/#senshitsu">泉質の解説</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<nav class="art-bread" aria-label="パンくず"><a href="index.html">トップ</a><span>/</span>ゆずかんくん</nav>
+
+<section class="art-hero">
+  <div class="art-hero-in kun-hero">
+    <div class="kun-hero-text">
+      <p class="art-hero-eyebrow">案内役のしょうかい</p>
+      <h1 class="art-hero-title">ゆずかんくん</h1>
+      <p class="art-hero-lead">浴衣を着た、ゆずです。ゆずかんの案内役をしています。</p>
+      <p class="kun-serifu">ここだけ読んでもわかるよ！</p>
+    </div>
+    <div class="kun-maru"><img src="img/yuzu-happy-mono.webp" alt="にこにこ顔のゆずかんくん。浴衣を着て、頭に手ぬぐいをのせたゆず" width="640" height="640"></div>
+  </div>
+</section>
+
+<main class="art-body">
+  <section class="art-section">
+    <h2 class="art-h2">プロフィール</h2>
+    <table class="art-table">
+      <tbody>
+        <tr><td>なまえ</td><td>ゆずかんくん</td></tr>
+        <tr><td>しごと</td><td>ゆずかんの案内役。温泉地のページの冒頭で、要点をお伝えします</td></tr>
+        <tr><td>見た目</td><td>ゆず。浴衣を着て、頭に手ぬぐいをのせています</td></tr>
+        <tr><td>好きなこと</td><td>湯めぐり。湯上がりに、ぼーっとすること</td></tr>
+        <tr><td>苦手なこと</td><td>熱すぎるお湯。かかり湯をして、少しずつ入ります</td></tr>
+        <tr><td>名前のもと</td><td>湯 ＋ 図鑑 ＝ ゆずかん。くわしくは<a href="about.html" style="text-decoration:underline;text-underline-offset:3px;">ゆずかんについて</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="art-section">
+    <h2 class="art-h2">5つの表情</h2>
+    <ul class="kun-faces">
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">にこにこ</p><p class="kun-faces-note">温泉地のページで、要点をお伝えするとき</p></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">ふつう</p><p class="kun-faces-note">ロゴの横にいるとき</p></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-steam-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">ほかほか</p><p class="kun-faces-note">湯気が出ているとき</p></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-sad-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">しょんぼり</p><p class="kun-faces-note">ページが見つからないとき</p></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="640" height="640"></div><p class="kun-faces-name">すやすや</p><p class="kun-faces-note">ページの終わりで、ひと休み</p></li>
+    </ul>
+  </section>
+
+  <section class="art-section">
+    <h2 class="art-h2">ゆずかんくんの湯めぐり</h2>
+    <ol class="kun-story">
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" width="640" height="640"></div><div><span class="kun-story-num">01</span><p class="kun-story-title">出発</p><p class="kun-story-body">浴衣を着て、手ぬぐいを頭にのせたら、準備はおしまいです。</p></div></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-sad-mono.webp" alt="" width="640" height="640"></div><div><span class="kun-story-num">02</span><p class="kun-story-title">かかり湯を忘れて、しょんぼり</p><p class="kun-story-body">湯船に入る前に、体にお湯をかけます。作法は<a href="articles/nyuyoku-manner.html">入浴マナー</a>にまとめています。</p></div></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-steam-mono.webp" alt="" width="640" height="640"></div><div><span class="kun-story-num">03</span><p class="kun-story-title">湯につかって、ほかほか</p><p class="kun-story-body">湯の色、におい、肌ざわり。ちがいは<a href="articles/#senshitsu">泉質の解説</a>で読めます。</p></div></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" width="640" height="640"></div><div><span class="kun-story-num">04</span><p class="kun-story-title">湯上がりは、にこにこ</p><p class="kun-story-body">次はどこへ行こうか。<a href="onsen-list.html">温泉地の一覧</a>をながめます。</p></div></li>
+      <li><div class="kun-maru"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="640" height="640"></div><div><span class="kun-story-num">05</span><p class="kun-story-title">おやすみなさい</p><p class="kun-story-body">たくさん歩いた日は、早めに休みます。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="art-section">
+    <div class="shindan-cta">
+      <p class="shindan-cta-title"><span>ゆずかんくんと、</span><span>あなたに合う温泉をさがす</span></p>
+      <p class="shindan-cta-sub">5つの質問に答えると、9つの泉質タイプのどれに近いかがわかります。</p>
+      <a class="art-btn" href="index.html#shindan">5つの質問で診断する</a>
+    </div>
+  </section>
+
+  <div class="kun-end"><div class="kun-maru"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="640" height="640"></div><p>また、どこかのページで。</p></div>
+</main>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li>ゆずかんくんは、ゆずかんのオリジナルキャラクターです。プロフィールの「好きなこと」「苦手なこと」と湯めぐりの話は、キャラクターの設定です。</li>
+      <li>入浴の作法と泉質の説明は、<a href="articles/nyuyoku-manner.html">入浴マナー</a>と<a href="articles/#senshitsu">泉質の解説</a>に、出典つきで掲載しています。</li>
+    </ul>
+  </div>
+</section>
+<div class="art-notice">内容に誤りを見つけた場合は、<a href="contact.html">お問い合わせ</a>からお知らせください。</div>
+
+<footer class="art-footer">
+  <nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="about.html">ゆずかんについて</a><a href="yuzukan-kun.html">ゆずかんくん</a><a href="faq.html">よくある質問</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
+  <p>© 2026 ゆずかん</p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
+})();
+</script>
+</body>
+</html>
