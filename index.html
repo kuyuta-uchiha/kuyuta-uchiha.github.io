@@ -236,22 +236,22 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .jmap-svg-wrap{position:relative;}
 .jmap-svg-wrap svg{width:100%;filter:drop-shadow(0 0 24px rgba(138,58,26,.12));}
 .jmap-region{fill:#d4c8b4;stroke:#f7f1e8;stroke-width:2.5;cursor:pointer;transition:fill .22s;stroke-linejoin:round;}
-.jmap-region:hover,.jmap-region.active{fill:#8a3a1a;}
+.jmap-region:hover,.jmap-region.active{fill:#c49a80;}
 .jmap-panel{color:var(--ink);padding-top:8px;}
 .jmap-panel-hint{font-size:15px;letter-spacing:3px;color:rgba(28,16,8,.7);margin-bottom:10px;text-transform:uppercase;}
 .jmap-panel-region{font-size:26px;font-weight:700;letter-spacing:3px;color:var(--sage);margin-bottom:20px;min-height:38px;transition:opacity .25s;}
 .jmap-card{background:rgba(247,241,232,.15);border:1px solid rgba(28,16,8,.2);border-radius:0;padding:18px 20px;margin-bottom:12px;text-decoration:none;display:block;transition:all .22s;}
 .jmap-card:hover{border-color:rgba(138,58,26,.5);background:rgba(247,241,232,.8);transform:translateX(4px);}
 .jmap-card-name{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:.5px;}
-.jmap-card-pref{font-size:15px;color:rgba(28,16,8,.55);letter-spacing:1.5px;margin-bottom:7px;}
-.jmap-card-type{font-size:15px;color:rgba(190,218,205,.65);line-height:1.6;}
+.jmap-card-pref{font-size:15px;color:#5a3e1a;letter-spacing:1.5px;margin-bottom:7px;}
+.jmap-card-type{font-size:15px;color:#5a3e1a;line-height:1.6;}
 .jmap-card-link{font-size:15px;color:var(--sage);margin-top:9px;display:inline-block;letter-spacing:1px;}
 .jmap-panel-empty{font-size:15px;color:rgba(28,16,8,.7);line-height:2.4;letter-spacing:.5px;}
 .jmap-cta-wrap{text-align:center;margin-top:48px;position:relative;z-index:1;}
 .mt-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 36px;border:1.5px solid rgba(28,16,8,.3);border-radius:0;text-decoration:none;color:var(--ink);font-size:15px;letter-spacing:1.5px;transition:all .2s;}
 .mt-cta:hover{border-color:var(--sage);background:transparent;}
 .pin-core{fill:#8a3a1a;cursor:pointer;}
-.pin-wave{fill:none;stroke:#5aaa88;stroke-width:1.2;}
+.pin-wave{fill:none;stroke:#8a3a1a;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
 #trivia{background:var(--cream);padding:48px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);}
 /* 今日の一湯: 文字だけで見せる（すぐ上の写真にゆずかんくんがいるので、ここには置かない）。押すところは1つだけ。枠・影・動きはつけない */
@@ -918,6 +918,8 @@ let activeRegionEl=null;
     const projection=d3.geoMercator().fitExtent([[20,10],[SVG_W-20,SVG_H-10]],allFeatures);
     const pathGen=d3.geoPath().projection(projection);
     const regLayer=document.getElementById('regionsLayer');
+    /* Safari は色を変えただけでは塗り直さないので、置き直す */
+    const paintRegion=(el,c)=>{el.style.fill=c;regLayer.appendChild(el);};
     Object.entries(jmapRegionGroups).forEach(([rName,codes])=>{
       const cSet=new Set(codes);
       const geoms=topology.objects[objName].geometries.filter(g=>{
@@ -933,19 +935,18 @@ let activeRegionEl=null;
       pathEl.setAttribute('data-region',rName);
       regLayer.appendChild(pathEl);
       pathEl.addEventListener('mouseenter',()=>{
-        if(pathEl!==activeRegionEl){pathEl.style.fill='#2d5a44';pathEl.style.filter='drop-shadow(0 0 10px rgba(90,170,136,.65))';}
+        if(pathEl!==activeRegionEl){pathEl.style.fill='#c49a80';}
         document.getElementById('jmapRegionName').textContent=rName;
       });
       pathEl.addEventListener('mouseleave',()=>{
-        if(pathEl!==activeRegionEl){pathEl.style.fill='';pathEl.style.filter='';}
+        if(pathEl!==activeRegionEl){pathEl.style.fill='';}
         if(!activeRegionEl)document.getElementById('jmapRegionName').textContent='－';
         else document.getElementById('jmapRegionName').textContent=activeRegionEl.dataset.region;
       });
       pathEl.addEventListener('click',()=>{
-        if(activeRegionEl){activeRegionEl.style.fill='';activeRegionEl.style.filter='';}
+        if(activeRegionEl)paintRegion(activeRegionEl,'');
         activeRegionEl=pathEl;
-        pathEl.style.fill='#2d5a44';
-        pathEl.style.filter='drop-shadow(0 0 14px rgba(90,170,136,.8))';
+        paintRegion(pathEl,'#c49a80');
         jmapShow(rName,null);
       });
     });
@@ -966,7 +967,7 @@ let activeRegionEl=null;
       const hit=document.createElementNS(ns,'circle');hit.setAttribute('cx',String(px));hit.setAttribute('cy',String(py));hit.setAttribute('r','18');hit.setAttribute('fill','transparent');hit.setAttribute('style','cursor:pointer;');g.appendChild(hit);
       pinsLayer.appendChild(g);
       g.addEventListener('click',()=>{
-        if(activeRegionEl){activeRegionEl.style.fill='';activeRegionEl.style.filter='';activeRegionEl=null;}
+        if(activeRegionEl){paintRegion(activeRegionEl,'');activeRegionEl=null;}
         document.getElementById('jmapRegionName').textContent=d.region;
         document.getElementById('jmapCards').innerHTML=`<a href="${d.url}" class="jmap-card"><div class="jmap-card-name">${d.name}</div><div class="jmap-card-pref">${d.pref}</div><div class="jmap-card-type">${d.type}</div><div class="jmap-card-link">詳しく見る →</div></a>`;
       });
