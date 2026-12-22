@@ -220,6 +220,45 @@ def build_hero_figs():
     return n
 
 
+# 題名の中で、折り返してよい位置（<wbr>）。読点やかっこの無い長い言葉だけ、ここに足す。
+# 左が元の文字、右が <wbr> を入れた形。css/yomimono.css の .art-hero-title が、この位置と読点でだけ折り返す。
+TITLE_BREAKS = [
+    ("着崩れない浴衣の着方、", "着崩れない<wbr>浴衣の着方、"),
+    ("薄いという意味ではありません。", "薄いという<wbr>意味ではありません。"),
+    ("とろける系センシティブ派", "とろける系<wbr>センシティブ派"),
+    ("アルカリ性単純温泉タイプ", "アルカリ性<wbr>単純温泉タイプ"),
+    ("ラドンの量で決まります。", "ラドンの量で<wbr>決まります。"),
+    ("あのにおいの正体は、", "あのにおいの<wbr>正体は、"),
+    ("三つの旧名を持つ湯。", "三つの旧名を<wbr>持つ湯。"),
+    ("意味ではありません。", "意味では<wbr>ありません。"),
+    ("小さな泡がつく湯。", "小さな泡が<wbr>つく湯。"),
+    ("湯の良さがわかる、", "湯の良さが<wbr>わかる、"),
+    ("刺激が好きなツウ派", "刺激が好きな<wbr>ツウ派"),
+    ("泉タイプ", "泉<wbr>タイプ"),
+]
+TITLE_H1 = re.compile(r'(<h1 class="art-hero-title">)(.*?)(</h1>)', re.S)
+
+
+def build_title_breaks():
+    """題名の帯の h1 に、折り返してよい位置を入れる。くらべる記事は「AとBの違い」の「と」の後ろ。"""
+    n = 0
+    for p in pages():
+        s = read(p)
+        m = TITLE_H1.search(s)
+        if not m:
+            continue
+        h = m.group(2)
+        for a, b in TITLE_BREAKS:
+            if a != b and a in h:
+                h = h.replace(a, b)
+        if p.endswith("-chigai.html"):
+            h = re.sub(r"^([^<]+?温泉)と(?!<wbr>)", r"\1と<wbr>", h)
+        if h != m.group(2):
+            write(p, s[:m.start(2)] + h + s[m.end(2):])
+            n += 1
+    return n
+
+
 GOTOCHI_IMG = re.compile(r'(<div class="yuzukan-char">\s*)<img[^>]*>')
 
 
@@ -277,6 +316,7 @@ def build():
     sen, vis = senshitsu.build(sys.modules[__name__])
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
+    build_title_breaks()
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
