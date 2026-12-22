@@ -486,10 +486,10 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         </div>
         <div class="rother-places" id="rOtherPlaces"></div>
         <div class="rbook-row" id="rBookRow">
-          <a class="rbook-btn" id="rBookJal" href="#" target="_blank" rel="noopener">じゃらん</a>
-          <a class="rbook-btn" id="rBookRakuten" href="#" target="_blank" rel="noopener">楽天トラベル</a>
-          <a class="rbook-btn" id="rBookIkyu" href="#" target="_blank" rel="noopener">一休.com</a>
-          <a class="rbook-btn" id="rBookYahoo" href="#" target="_blank" rel="noopener">Yahoo!トラベル</a>
+          <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="nofollow noopener">じゃらん</a>
+          <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="nofollow noopener">楽天トラベル</a>
+          <a class="rbook-btn" id="rBookIkyu" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" target="_blank" rel="nofollow noopener">一休.com</a>
+          <a class="rbook-btn" id="rBookYahoo" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="nofollow noopener">Yahoo!トラベル</a>
         </div>
         <div class="res-share">
           <button class="share-btn share-x" onclick="shareX()">𝕏 でシェア</button>
@@ -1196,10 +1196,10 @@ function displayResult(key){
   const otherEl=document.getElementById('rOtherPlaces');
   if(otherEl){otherEl.innerHTML='';const others=r.places.filter((_,i)=>i!==plIdx);if(others.length){const lbl=document.createElement('span');lbl.style.cssText='font-size:15px;letter-spacing:3px;color:rgba(138,170,150,.6);margin-right:8px;';lbl.textContent='他にも';otherEl.appendChild(lbl);others.forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});}}
   const q=encodeURIComponent(plObj.n);
-  const bjal=document.getElementById('rBookJal');if(bjal)bjal.href=`https://www.jalan.net/hotel/search/?freeWord=${q}`;
-  const brak=document.getElementById('rBookRakuten');if(brak)brak.href=`https://travel.rakuten.co.jp/hotellist/japan/?f_key=${q}`;
-  const biku=document.getElementById('rBookIkyu');if(biku)biku.href=`https://www.ikyu.com/search/?area=&keyword=${q}`;
-  const byah=document.getElementById('rBookYahoo');if(byah)byah.href=`https://travel.yahoo.co.jp/bin/stickySearch?q=${q}`;
+  const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
+  const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
+  const biku=document.getElementById('rBookIkyu');if(biku)biku.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE';
+  const byah=document.getElementById('rBookYahoo');if(byah)byah.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const imgWrap=document.getElementById('rImgWrap');
   const img=document.getElementById('rImg');
   if(r.img){imgWrap.style.display='block';img.src=r.img;img.alt=r.sense;}else{imgWrap.style.display='none';}
