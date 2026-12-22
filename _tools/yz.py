@@ -99,6 +99,33 @@ def lastmod(p):
     return d or datetime.date.today().isoformat()
 
 
+def build_trivia():
+    """トップの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。"""
+    items = json.loads(read("_tools/senshitsu.json"))["items"]
+    out = []
+    for it in items:
+        out.append(it["lead"])
+        for pt in it["points"]:
+            if pt.startswith("基準は"):   # lead と同じ内容
+                continue
+            core = re.sub(r"[、。「」（）\s]", "", pt)
+            lead = re.sub(r"[、。「」（）\s]", "", it["lead"])
+            if any(core[k:k + 8] in lead for k in range(0, max(1, len(core) - 7))):   # lead と重なる
+                continue
+            out.append(pt if pt.startswith(it["name"]) else f'{it["name"]}の話。{pt}')
+    seen, uniq = set(), []
+    for t in out:
+        if t not in seen:
+            seen.add(t)
+            uniq.append(t)
+    js = "const TRIVIA=[\n" + "".join("  " + json.dumps(t, ensure_ascii=False) + ",\n" for t in uniq) + "];\n"
+    s = read("index.html")
+    a, b = "/*yz:trivia*/\n", "/*/yz:trivia*/"
+    i, j = s.index(a) + len(a), s.index(b)
+    write("index.html", s[:i] + js + s[j:])
+    return len(uniq)
+
+
 def build_sitemap():
     rows = []
     for p in pages():
@@ -129,6 +156,7 @@ def build():
     import hikaku
     import shindan
     shindan.build(sys.modules[__name__])
+    print(f"build: 豆知識 {build_trivia()} 件（senshitsu.json から）")
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     n = build_sitemap()
