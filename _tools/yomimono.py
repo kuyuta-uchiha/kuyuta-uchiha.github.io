@@ -81,8 +81,7 @@ def kakehagashi(s):
         links = re.findall(r'<a href="([^"]+)" rel="sponsored nofollow noopener" target="_blank"[^>]*>([^<]+)</a>', m.group(0))
         btns = "".join(f'<a href="{u}" rel="sponsored nofollow noopener" target="_blank">{t.replace(" →", "")}</a>' for u, t in links)
         s = s.replace(m.group(0), '<section class="art-cta">\n  <div class="art-cta-in">\n'
-                      '    <p class="art-cta-title">掛け流しの温泉に行ってみたくなったら</p>\n'
-                      '    <p class="art-cta-ad">広告：予約サイトへのリンクです</p>\n'
+                      '    <p class="art-cta-title">掛け流しの温泉に行ってみたくなったら<span class="pr-tag" title="広告">PR</span></p>\n'
                       f'    <div class="art-cta-btns">{btns}</div>\n  </div>\n</section>')
     # しめの絵は1つにする。フッターの後ろにあった注意書きは、上の免責の帯と役目が重なるので外す
     s = re.sub(r'<div style="text-align:center;padding:48px 0 0;background:var\(--bg\);">.*?</div>\s*'

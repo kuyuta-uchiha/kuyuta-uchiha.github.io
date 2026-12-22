@@ -103,9 +103,9 @@ small{font-size:15px;}
 
 /* 予約サイトへの案内（広告） */
 .art-cta{background:var(--deep);padding-top:6vh;padding-bottom:6vh;}
-.art-cta-title{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:8px;}
+.art-cta-title{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:20px;}
 .art-cta-sub{font-size:15px;color:rgba(247,241,232,.75);margin-bottom:6px;}
-.art-cta-ad{font-size:15px;color:rgba(247,241,232,.75);margin-bottom:20px;}
+.pr-tag{display:inline-block;margin-left:10px;padding:0 7px;border:1px solid currentColor;border-radius:3px;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1.5;vertical-align:1px;}
 .art-cta-btns{display:flex;gap:14px;flex-wrap:wrap;}
 .art-cta-btns a{display:inline-flex;align-items:center;padding:14px 28px;border-radius:30px;font-size:16px;font-weight:700;color:var(--cream);border:1.5px solid rgba(247,241,232,.4);text-decoration:none;}
 .art-cta-btns a:first-child{background:var(--sage);border-color:var(--sage);color:#fff;}

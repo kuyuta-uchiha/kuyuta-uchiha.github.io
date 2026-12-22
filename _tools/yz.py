@@ -226,8 +226,11 @@ def lint():
             if os.path.exists(f) and os.path.getsize(f) > 400_000:
                 E(f"重い画像 {m.group(1)}（{os.path.getsize(f)//1000}KB）")
         vt = visible_text(s)
-        if "a8.net" in s and "広告" not in vt:
-            E("予約リンクがあるのに「広告」の表示がない")
+        # 予約リンクのかたまりごとに、見出しの横の「PR」の札が要る（フッターの一文だけでは足りない）
+        if "a8.net" in s and 'class="pr-tag"' not in s:
+            E("予約リンクがあるのに「PR」の札（pr-tag）がない")
+        if re.search(r'<a\b(?![^>]*sponsored)[^>]*a8\.net[^>]*>', s):
+            E('予約リンクに rel="sponsored nofollow noopener" がない')
         if "効果が期待できる症状" in vt:
             E("適応症の見出しが古い形（「適応症」だけにする）")
         for w in DISEASE:
@@ -271,7 +274,7 @@ def lint():
     for p in hikaku.pages(sys.modules[__name__]):
         s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
         for need, label in (("FAQPage", "FAQの構造化データ"), ("BreadcrumbList", "パンくずの構造化データ"),
-                            ('rel="sponsored nofollow noopener"', "予約リンクの rel"), ("広告：", "広告の表示")):
+                            ('rel="sponsored nofollow noopener"', "予約リンクの rel"), ('class="pr-tag"', "PR の札")):
             if need not in s:
                 errs.append(f"{p}: {label}がない")
     for p in yomi:
