@@ -169,16 +169,13 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #types{background:var(--bg);}
 #map-teaser{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);scroll-margin-top:56px;}
 
-.jmap-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:start;}
+.jmap-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:center;}
 .jmap-svg-wrap{position:relative;}
 .jmap-svg-wrap svg{display:block;width:100%;height:auto;}
 .jmap-region{fill:#d4c8b4;stroke:#f7f1e8;stroke-width:2.5;cursor:pointer;transition:fill .22s;stroke-linejoin:round;}
 .jmap-region:hover,.jmap-region.active{fill:#c49a80;}
 .jmap-panel{color:var(--ink);padding-top:8px;}
-.jmap-panel-hint{font-size:16px;letter-spacing:1px;color:#5a3e1a;margin-bottom:12px;}
-.jmap-panel-region{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--ink);margin-bottom:16px;line-height:1.5;}
-.jmap-panel-region:empty{display:none;}
-.jmap-panel-region small{font-size:16px;font-weight:500;color:#5a3e1a;margin-left:12px;letter-spacing:1px;white-space:nowrap;}
+.jmap-panel-hint{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;}
 .jmap-card{background:rgba(247,241,232,.15);border:1px solid rgba(28,16,8,.2);border-radius:0;padding:18px 20px;margin-bottom:12px;text-decoration:none;display:block;transition:all .22s;}
 .jmap-card:hover{border-color:rgba(138,58,26,.5);background:rgba(247,241,232,.8);transform:translateX(4px);}
 .jmap-card-name{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:.5px;}
@@ -247,20 +244,30 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 .sec-head h2{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;line-height:1.4;}
 .sec-head a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(28,16,8,.35);text-underline-offset:6px;white-space:nowrap;}
 .sec-head a:hover{color:var(--sage);}
-.hero-find{align-self:flex-start;color:#f7f1e8;font-size:16px;letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(247,241,232,.6);padding:6px 0 4px;opacity:0;}
-.hero-find:hover{border-color:#f7f1e8;}
 #types{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);}
 .sen-in{max-width:1100px;margin:0 auto;}
-.types-nav,.jmap-chips{display:flex;flex-wrap:wrap;gap:10px;}
-.jmap-chips{margin-bottom:28px;}
-.types-nav a,.jmap-chip{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border:1.5px solid rgba(28,16,8,.3);border-radius:30px;background:none;color:var(--ink);font-family:inherit;font-size:17px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:all .18s;}
-.types-nav a:hover,.jmap-chip:hover{border-color:var(--sage);color:var(--sage);}
+.sec-lead{font-size:16px;color:#5a3e1a;line-height:1.8;margin:-8px 0 20px;}
+.types-nav{display:flex;flex-wrap:wrap;gap:10px;}
+.types-nav a{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border:1.5px solid rgba(28,16,8,.3);border-radius:30px;color:var(--ink);font-size:17px;font-weight:500;line-height:1.4;text-decoration:none;transition:all .18s;}
+.types-nav a:hover{border-color:var(--sage);color:var(--sage);}
+.jmap-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.jmap-chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:68px;padding:8px 16px;border:1.5px solid rgba(28,16,8,.3);border-radius:8px;background:none;color:var(--ink);font-family:inherit;font-size:18px;font-weight:700;line-height:1.4;text-align:left;cursor:pointer;transition:all .18s;}
+.jmap-chip small{font-size:15px;font-weight:500;color:#5a3e1a;}
+.jmap-chip:hover{border-color:var(--sage);}
 .jmap-chip[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff;}
-.jmap-all{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 20px;margin-top:16px;background:var(--sage);color:#fff;font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
+.jmap-chip[aria-pressed="true"] small{color:#fff;}
+.jmap-all{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 20px;margin-top:4px;background:var(--sage);color:#fff;font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
 .jmap-all:hover{opacity:.88;}
 @media(max-width:800px){
   #map-teaser,#types,#articles,#today{padding-left:6vw;padding-right:6vw;}
-  .jmap-wrap{gap:24px;}
+  .jmap-wrap{gap:20px;}
+  .jmap-svg-wrap{max-width:300px;margin:0 auto;width:100%;}
+  .sec-head{flex-wrap:wrap;}
+  .sec-head h2{font-size:26px;letter-spacing:0;}
+  .jmap-chip{font-size:17px;padding:8px 12px;white-space:nowrap;}
+}
+@media(max-width:360px){
+  .jmap-chips{grid-template-columns:1fr;}
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -309,12 +316,11 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       <span class="hero-cta-q">今のあなたに合う泉質は？</span>
       <span class="hero-cta-btn">診断する　→</span>
     </a>
-    <a class="hero-find" id="hFind" href="#map-teaser">温泉地からさがす　→</a>
   </div>
   <img class="hero-yuzu" src="img/yuzu-steam-mono.webp" alt="" loading="lazy">
 </section>
 
-<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。</div>
 
 <section id="shindan">
   <div class="sh-in">
@@ -510,7 +516,7 @@ const ITTOU=[
 </script>
 
 <section id="map-teaser">
-  <div class="sec-head jmap-head"><h2>温泉地をさがす</h2><a href="onsen-list.html" aria-label="温泉地の一覧">一覧　→</a></div>
+  <div class="sec-head jmap-head"><h2>温泉地をさがす</h2><a href="onsen-list.html">温泉地一覧　→</a></div>
   <div class="jmap-wrap">
     <div class="jmap-svg-wrap">
       <svg id="japanMap" viewBox="0 0 480 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日本地図。地域を選ぶと、その地域の温泉地が出ます">
@@ -521,29 +527,29 @@ const ITTOU=[
     <div class="jmap-panel" id="jmapPanel">
       <p class="jmap-panel-hint">地域を選んでください</p>
       <div class="jmap-chips" id="jmapChips"></div>
-      <div class="jmap-panel-region" id="jmapRegionName" aria-live="polite"></div>
-      <div id="jmapCards"></div>
+      <div id="jmapCards" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
 <section id="types">
   <div class="sen-in">
-    <div class="sec-head"><h2>泉質から読む</h2><a href="articles/#senshitsu" aria-label="泉質の解説の一覧">一覧　→</a></div>
+    <div class="sec-head"><h2>泉質から読む</h2><a href="articles/#senshitsu">泉質一覧　→</a></div>
+    <p class="sec-lead">療養泉の10の泉質を、ひとつずつ解説しています。</p>
     <!--yz:senlinks--><div class="types-nav"><a href="articles/tanjun-onsen.html">単純温泉</a><a href="articles/enkabutsu-sen.html">塩化物泉</a><a href="articles/tansansuisoen-sen.html">炭酸水素塩泉</a><a href="articles/ryusanen-sen.html">硫酸塩泉</a><a href="articles/nisankatanso-sen.html">二酸化炭素泉</a><a href="articles/gantetsu-sen.html">含鉄泉</a><a href="articles/sansei-sen.html">酸性泉</a><a href="articles/ganyouso-sen.html">含よう素泉</a><a href="articles/iou-sen.html">硫黄泉</a><a href="articles/hoshano-sen.html">放射能泉</a></div><!--/yz:senlinks-->
   </div>
 </section>
 
 <section id="articles">
   <div class="art-in">
-    <div class="sec-head"><h2>記事</h2><a href="articles/index.html" aria-label="記事の一覧">一覧　→</a></div>
+    <div class="sec-head"><h2>記事</h2><a href="articles/index.html">記事一覧　→</a></div>
     <div class="art-list" id="articleGrid"></div>
   </div>
 </section>
 
 <section id="news">
   <div class="news-in">
-    <div class="sec-head"><h2>お知らせ</h2><a href="news.html" aria-label="お知らせの一覧">一覧　→</a></div>
+    <div class="sec-head"><h2>お知らせ</h2><a href="news.html">お知らせ一覧　→</a></div>
     <div id="newsList"></div>
   </div>
 </section>
@@ -580,14 +586,13 @@ const ITTOU=[
 <script>
 gsap.registerPlugin(ScrollTrigger);
 gsap.set('.hero-bg',{opacity:0});
-gsap.set(['#hTitle','#hRule','#hSub','#hCta','#hFind'],{opacity:0,y:16});
+gsap.set(['#hTitle','#hRule','#hSub','#hCta'],{opacity:0,y:16});
 const htl=gsap.timeline({delay:.2});
 htl.to('.hero-bg',{opacity:1,duration:2.5,ease:'power1.inOut'})
    .to('#hTitle',{opacity:1,y:0,duration:1.1,ease:'power3.out'},'<.6')
    .to('#hRule',{opacity:1,y:0,scaleX:1,duration:.6,ease:'power2.out'},'<.4')
    .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.2')
-   .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
-   .to('#hFind',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.2');
+   .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('.sh-sub',{opacity:1,duration:.5,ease:'power2.out'});gsap.to('#shLead',{opacity:1,y:0,duration:.9,delay:.1,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 // Japan Interactive Map - d3.js版
@@ -616,15 +621,13 @@ function jmapSelect(key,first){
   const r=JREG[key];if(!r)return;
   jmapActive=key;jmapPaint();
   document.querySelectorAll('.jmap-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===key)));
-  const nameEl=document.getElementById('jmapRegionName');
-  nameEl.textContent=r.n;const sm=document.createElement('small');sm.textContent=r.c+'か所';nameEl.appendChild(sm);
   const list=jmapData.filter(d=>jmapKey[d.region]===key).sort((a,b)=>(b.name===first)-(a.name===first));
   document.getElementById('jmapCards').innerHTML=list.map(jmapCard).join('')+`<a class="jmap-all" href="onsen-list.html?region=${key}">${r.n}の温泉地を見る　→</a>`;
   document.getElementById('jmapCards').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 (function(){
   const box=document.getElementById('jmapChips');if(!box)return;
-  Object.keys(JREG).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='jmap-chip';b.dataset.r=k;b.setAttribute('aria-pressed','false');b.textContent=JREG[k].n;b.addEventListener('click',()=>jmapSelect(k));box.appendChild(b);});
+  Object.keys(JREG).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='jmap-chip';b.dataset.r=k;b.setAttribute('aria-pressed','false');b.textContent=JREG[k].n;const sm=document.createElement('small');sm.textContent=JREG[k].c+'か所';b.appendChild(sm);b.addEventListener('click',()=>jmapSelect(k));box.appendChild(b);});
 })();
 (function initJapanMap(){
   fetch('https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson')
