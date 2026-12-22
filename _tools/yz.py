@@ -77,6 +77,28 @@ def build_static_list():
     return len(ents)
 
 
+def build_counts():
+    """温泉地一覧の上に出す掲載数。一覧のデータから数え直す。数が変わったときだけ日付を今日にする。"""
+    import datetime
+    s = read("onsen-list.html")
+    ents = onsen_entries()
+    total, prefs = len(ents), len({e["pref"] for e in ents})
+    assert sum(1 for e in ents if e["region"] in REGION_ORDER) == total, "地方の分からない温泉地があります"
+    m = re.search(r"<!-- yz:counts -->(.*?)<!-- /yz:counts -->", s, re.S)
+    assert m, "onsen-list.html に掲載数の置き場（yz:counts）がありません"
+    old = re.search(r"<b>(\d+)</b>.*?<b>(\d+)</b>.*?（(\d+年\d+月\d+日)時点）", m.group(1), re.S)
+    if old and (int(old.group(1)), int(old.group(2))) == (total, prefs):
+        day = old.group(3)
+    else:
+        d = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+        day = f"{d.year}年{d.month}月{d.day}日"
+    block = (f'<ul class="list-counts"><li><b>{total}</b><span>温泉地</span></li>'
+             f'<li><b>{prefs}</b><span>都道府県</span></li></ul>'
+             f'<p class="list-counts-note">いま掲載している数です（{day}時点）</p>')
+    write("onsen-list.html", s[:m.start(1)] + block + s[m.end(1):])
+    return total, prefs
+
+
 def sync_counts(total):
     pats = [(r"全国\d+(温泉地)", rf"全国{total}\1"), (r"全国\d+(ヶ所|か所|件)", rf"全国{total}\1"),
             (r"\d+(か所の温泉地)", rf"{total}\1"), (r"（\d+か所）", f"（{total}か所）")]
@@ -432,6 +454,7 @@ def build():
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     build_title_breaks()
+    print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
@@ -573,6 +596,8 @@ def lint():
             E('予約リンクに rel="sponsored nofollow noopener" がない')
         if "効果が期待できる症状" in vt:
             E("適応症の見出しが古い形（「適応症」だけにする）")
+        # 押しボタンの説明（title）と検索結果に出る説明（description）も読まれる文なので、同じ決まりで見る
+        vt = vt + " " + " ".join(re.findall(r'\btitle="([^"]*)"', s)) + " " + " ".join(re.findall(r'<meta name="description" content="([^"]*)"', s))
         for w in DISEASE:
             if w in vt:
                 W(f"病名「{w}」がある（効くと読めないか確かめる）")

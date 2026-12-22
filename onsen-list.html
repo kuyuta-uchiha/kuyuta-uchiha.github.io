@@ -26,6 +26,12 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .list-wrap{max-width:1200px;margin:0 auto;padding:40px 48px 100px;}
 .page-title{font-size:clamp(28px,5vw,48px);font-weight:700;margin-bottom:8px;}
 .page-sub{font-size:16px;color:var(--ink);line-height:2.2;margin-bottom:40px;}
+/* 掲載数（道具 yz.py が一覧から数えて入れる。枠やカードにはしない） */
+.list-counts{display:flex;flex-wrap:wrap;gap:4px 44px;list-style:none;margin:20px 0 0;padding:0;}
+.list-counts li{display:flex;align-items:baseline;gap:10px;}
+.list-counts b{font-size:clamp(44px,10vw,64px);font-weight:700;line-height:1.15;color:var(--sage);font-variant-numeric:tabular-nums;letter-spacing:1px;}
+.list-counts span{font-size:17px;letter-spacing:2px;color:var(--ink);}
+.list-counts-note{font-size:15px;line-height:1.8;color:rgba(28,16,8,.62);margin:2px 0 14px;}
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;}
 .filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .filter-label{font-size:15px;letter-spacing:2px;color:var(--ink);margin-right:4px;white-space:nowrap;}
@@ -105,6 +111,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 
 <div class="list-wrap">
   <h1 class="page-title">温泉地一覧</h1>
+  <!-- yz:counts --><ul class="list-counts"><li><b>99</b><span>温泉地</span></li><li><b>32</b><span>都道府県</span></li></ul><p class="list-counts-note">いま掲載している数です（2026年12月22日時点）</p><!-- /yz:counts -->
   <p class="page-sub">泉質・地方で絞り込んで、自分好みの温泉地を見つけてみてください。</p>
 
   <div class="filters">
@@ -122,10 +129,10 @@ footer{background:var(--deep);padding:48px;text-align:center;}
       <span class="filter-label">泉質</span>
       <button class="filter-btn active" data-type="all">すべて</button>
       <button class="filter-btn" data-type="硫黄泉" title="硫黄成分を含む温泉。独特の卵のような匂いがある">硫黄泉</button>
-      <button class="filter-btn" data-type="炭酸水素塩泉" title="重曹成分を多く含む温泉。お肌がすべすべになる「美人の湯」とも呼ばれる">炭酸水素塩泉</button>
-      <button class="filter-btn" data-type="塩化物泉" title="塩分を多く含む温泉。体を温める効果が長続きする">塩化物泉</button>
-      <button class="filter-btn" data-type="単純温泉" title="成分の濃度が低く、刺激が少ない温泉。初めての方にもやさしい">単純温泉</button>
-      <button class="filter-btn" data-type="酸性泉" title="酸性度が高い温泉。殺菌力が強く、皮膚病に効くとされる">酸性泉</button>
+      <button class="filter-btn" data-type="炭酸水素塩泉" title="重曹成分を多く含む温泉。「美人の湯」と呼ばれることがあります">炭酸水素塩泉</button>
+      <button class="filter-btn" data-type="塩化物泉" title="塩分を多く含む温泉">塩化物泉</button>
+      <button class="filter-btn" data-type="単純温泉" title="溶けている成分が少なめで、くせの少ない温泉">単純温泉</button>
+      <button class="filter-btn" data-type="酸性泉" title="酸性の度合いが強い温泉。肌に刺激を感じることがあります">酸性泉</button>
     </div>
   </div>
 
