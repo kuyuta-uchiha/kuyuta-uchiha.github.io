@@ -67,7 +67,8 @@ def build_static_list():
             f'<a class="list-row" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
             f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"])}</span>'
             f'<span class="list-arrow">→</span></a>' for e in items)
-        html.append(f'<div class="region-block"><div class="region-hd"><span class="region-name">{REGION_LABEL[r]}</span>'
+        html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
+                    f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
                     f'<span class="region-count">{len(items)}か所</span></div>{rows}</div>')
     new = '<div id="onsenList">' + "".join(html) + "</div><!--/onsenList-->"
     s2, n = re.subn(r'<div id="onsenList">.*?</div><!--/onsenList-->|<div id="onsenList"></div>', lambda m: new, s, count=1, flags=re.S)
@@ -219,6 +220,28 @@ def build_hero_figs():
     return n
 
 
+GOTOCHI_IMG = re.compile(r'(<div class="yuzukan-char">\s*)<img[^>]*>')
+
+
+def gotochi_tag(region):
+    """温泉地ページの要約の箱に置く、地方ごとのゆずかんくん。"""
+    return (f'<img loading="lazy" src="img/gotochi/{region}.webp" alt="{REGION_LABEL[region]}のゆずかんくん"'
+            f' width="88" height="88" style="mix-blend-mode:multiply;">')
+
+
+def build_gotochi():
+    """温泉地ページの「ここだけ読んでもわかるよ！」の絵を、その地方のゆずかんくんにする。"""
+    n = 0
+    for e in onsen_entries():
+        s = read(e["url"])
+        s2, k = GOTOCHI_IMG.subn(lambda m: m.group(1) + gotochi_tag(e["region"]), s, count=1)
+        if k:
+            n += 1
+            if s2 != s:
+                write(e["url"], s2)
+    return n
+
+
 def build_sitemap():
     rows = []
     for p in pages():
@@ -253,6 +276,7 @@ def build():
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
+    print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
@@ -322,6 +346,12 @@ def lint():
             errs.append(f"img/hero/{b}: 対応するページがない（名前はページのファイル名から .html を取ったもの）")
         elif os.path.getsize(f) > 250 * 1024:
             warns.append(f"img/hero/{b}: 重い（{os.path.getsize(f) // 1024}KB）。_tools/hero_img.py で置き直す")
+    for r in REGION_ORDER:
+        if not os.path.exists(os.path.join(ROOT, "img", "gotochi", r + ".webp")):
+            errs.append(f"img/gotochi/{r}.webp がない（地方ごとのゆずかんくん）")
+    for e in ents:
+        if os.path.exists(os.path.join(ROOT, e["url"])) and gotochi_tag(e["region"]) not in read(e["url"]):
+            errs.append(f'{e["url"]}: 要約の箱の絵が、その地方（{REGION_LABEL[e["region"]]}）のゆずかんくんになっていない（yz.py build で直る）')
     for p in ps:
         s = read(p)
         E = lambda m: errs.append(f"{p}: {m}")
