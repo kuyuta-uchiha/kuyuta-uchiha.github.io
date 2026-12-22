@@ -196,16 +196,36 @@ def hero_name(page):
     return "shindan-" + base if page.startswith("shindan/") else base
 
 
+# 診断のタイプ別ページは、専用の絵（img/hero/shindan-キー.webp）が無ければ、対応する泉質の絵を使う。
+SHINDAN_HERO = {
+    "sulfur": "iou-sen", "alkali": "tanjun-onsen", "simple": "tanjun-onsen", "bicarb": "tansansuisoen-sen",
+    "chloride": "enkabutsu-sen", "acid": "sansei-sen", "iron": "gantetsu-sen", "co2": "nisankatanso-sen",
+    "sulfate": "ryusanen-sen",
+}
+
+
+def hero_file(page):
+    """そのページの題名に入れる絵（ROOT からの相対パス）。無ければ None。"""
+    names = [hero_name(page)]
+    if page.startswith("shindan/"):
+        names.append(SHINDAN_HERO.get(os.path.basename(page)[:-5], ""))
+    for nm in names:
+        if nm and os.path.exists(os.path.join(ROOT, "img", "hero", nm + ".webp")):
+            return f"img/hero/{nm}.webp"
+    return None
+
+
 def build_hero_figs():
-    """題名の帯（art-hero）のあるページに、img/hero/名前.webp があれば題名の下へ入れる。無ければ外す。"""
+    """題名の帯（art-hero）のあるページに、img/hero/名前.webp があれば題名の下へ入れる。無ければ外す。
+    診断のタイプ別ページは、専用の絵が無ければ対応する泉質の絵（SHINDAN_HERO）。"""
     n = 0
     for p in pages():
         s = read(p)
         if '<section class="art-hero">' not in s:
             continue
         s2 = re.sub(r"\n  <!--yz:herofig-->.*?<!--/yz:herofig-->", "", s, flags=re.S)
-        rel = f"img/hero/{hero_name(p)}.webp"
-        if os.path.exists(os.path.join(ROOT, rel)):
+        rel = hero_file(p)
+        if rel:
             info = webp_info(os.path.join(ROOT, rel))
             wh = f' width="{info[0]}" height="{info[1]}"' if info else ""
             pre = "../" * p.count("/")
