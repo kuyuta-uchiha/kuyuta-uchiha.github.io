@@ -31,6 +31,9 @@
 .about-hero{display:flex;align-items:center;gap:32px;}
 .about-hero-text{flex:1;min-width:0;}
 .about-hero .about-yuzu{width:210px;height:210px;}
+.about-fig{flex:none;margin:0;text-align:center;}
+.about-fig figcaption{font-size:15px;line-height:1.6;color:var(--mist);margin-top:12px;letter-spacing:1px;}
+.about-fig figcaption strong{display:block;font-size:19px;color:var(--ink);letter-spacing:2px;}
 .about-quote{position:relative;}
 .about-quote .about-yuzu{position:absolute;top:-52px;right:20px;width:104px;height:104px;}
 .about-end{text-align:center;padding:24px 0 8px;}
@@ -89,7 +92,10 @@
       <h1 class="art-hero-title">温泉旅を、<br><em>盛り上げたい。</em></h1>
       <p class="art-hero-lead">日本には、まだ誰も知らない温泉があります。泉質を少し知るだけで、旅はもっと深くなる。</p>
     </div>
-    <div class="about-yuzu"><img src="img/yuzu-happy-mono.webp" alt="ゆずかんの案内役、浴衣を着たゆず" width="640" height="640"></div>
+    <figure class="about-fig">
+      <div class="about-yuzu"><img src="img/yuzu-happy-mono.webp" alt="浴衣を着たゆずのキャラクター、ゆずかんくん" width="640" height="640"></div>
+      <figcaption>案内役<strong>ゆずかんくん</strong></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -122,6 +128,7 @@
     </div>
     <p class="about-name-read">ゆずかん</p>
     <p class="art-p">お湯の図鑑。日本中の温泉と、そのお湯が持つ力を、一冊の図鑑のように集めていく。そんな思いを、この名前に込めました。</p>
+    <p class="art-p">案内役は、浴衣を着たゆずの「ゆずかんくん」です。各ページで、要点や気をつけたいことをお伝えします。</p>
   </section>
 
   <section class="art-section">
