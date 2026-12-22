@@ -25,10 +25,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* このページだけの部品。幅・余白・文字の基本は css/yomimono.css で決める */
-.about-mascot{margin-bottom:28px;}
-.about-mascot img{width:104px;display:block;}
-.about-quote{background:var(--cream);border-left:4px solid var(--sage);border-radius:0 12px 12px 0;padding:36px 32px;margin-bottom:72px;}
-.about-quote-title{font-size:clamp(22px,3.2vw,30px);font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:20px;}
+/* ゆず（案内役）は白い丸に入れて大きく見せる。線画は透明なので、下地を白にする */
+.about-yuzu{flex:none;border-radius:50%;background:#fff;border:2px solid rgba(138,58,26,.18);overflow:hidden;}
+.about-yuzu img{width:142%;max-width:none;height:auto;margin:-23% 0 0 -21%;display:block;}
+.about-hero{display:flex;align-items:center;gap:32px;}
+.about-hero-text{flex:1;min-width:0;}
+.about-hero .about-yuzu{width:210px;height:210px;}
+.about-quote{position:relative;}
+.about-quote .about-yuzu{position:absolute;top:-52px;right:20px;width:104px;height:104px;}
+.about-end{text-align:center;padding:24px 0 8px;}
+.about-end .about-yuzu{display:inline-block;width:176px;height:176px;background:var(--cream);}
+.about-quote{background:var(--cream);border-left:4px solid var(--sage);border-radius:0 12px 12px 0;padding:36px 32px;margin:96px 0 72px;}
+.about-quote-title{font-size:clamp(22px,3.2vw,30px);font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:20px;padding-right:120px;}
 .about-quote p:last-child{font-size:18px;line-height:2.1;color:var(--ink);}
 .about-name{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;}
 .about-name-yu{font-size:clamp(64px,11vw,120px);font-weight:700;color:var(--sage);line-height:1.1;}
@@ -44,7 +52,13 @@
 .about-values-body{font-size:17px;color:var(--ink);line-height:2;}
 .about-owner{font-size:17px;line-height:2.1;color:var(--ink);}
 .about-quote-title{text-wrap:balance;}
-@media(max-width:800px){.about-quote{padding:26px 22px;}.about-quote-title{font-size:20px;}}
+@media(max-width:800px){
+  .about-hero{flex-direction:column-reverse;align-items:flex-start;gap:24px;}
+  .about-hero .about-yuzu{width:176px;height:176px;}
+  .about-quote{padding:56px 22px 26px;margin-top:88px;}
+  .about-quote-title{font-size:20px;padding-right:0;}
+  .about-quote .about-yuzu{top:-56px;right:16px;width:100px;height:100px;}
+}
 </style>
 <link rel="stylesheet" href="/css/yomimono.css">
 <script type="application/ld+json">
@@ -69,11 +83,13 @@
 <nav class="art-bread" aria-label="パンくず"><a href="index.html">トップ</a><span>/</span>ゆずかんについて</nav>
 
 <section class="art-hero">
-  <div class="art-hero-in">
-    <p class="art-hero-eyebrow">このサイトについて</p>
-    <div class="about-mascot"><img src="img/yuzu-normal-mono.webp" alt="" width="104" height="104"></div>
-    <h1 class="art-hero-title">温泉旅を、<br><em>盛り上げたい。</em></h1>
-    <p class="art-hero-lead">日本には、まだ誰も知らない温泉があります。泉質を少し知るだけで、旅はもっと深くなる。</p>
+  <div class="art-hero-in about-hero">
+    <div class="about-hero-text">
+      <p class="art-hero-eyebrow">このサイトについて</p>
+      <h1 class="art-hero-title">温泉旅を、<br><em>盛り上げたい。</em></h1>
+      <p class="art-hero-lead">日本には、まだ誰も知らない温泉があります。泉質を少し知るだけで、旅はもっと深くなる。</p>
+    </div>
+    <div class="about-yuzu"><img src="img/yuzu-happy-mono.webp" alt="ゆずかんの案内役、浴衣を着たゆず" width="640" height="640"></div>
   </div>
 </section>
 
@@ -92,6 +108,7 @@
   </section>
 
   <div class="about-quote">
+    <div class="about-yuzu"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" width="640" height="640"></div>
     <p class="about-quote-title">温泉の知識を少し身につけて、<br>いざ温泉へ。</p>
     <p>難しい化学の話ではありません。「とろっとしたお湯はなぜとろっとしているのか」「硫黄のにおいはどこから来るのか」、そういうことが少しわかると、同じお湯でもまた違った楽しみ方ができます。家族でゆったりする温泉旅も、スマホを切って1人で向かう秘湯旅も、きっともっと豊かになります。</p>
   </div>
@@ -142,7 +159,7 @@
   </section>
 </main>
 
-<div class="art-yuzu"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="100" height="100"></div>
+<div class="about-end"><div class="about-yuzu"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" width="640" height="640"></div></div>
 
 <section class="art-refs">
   <div class="art-refs-in">
