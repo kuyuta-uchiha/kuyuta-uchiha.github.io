@@ -38,22 +38,16 @@
 
 <section class="art-hero">
   <div class="art-hero-in">
-    <p class="art-hero-eyebrow">温泉泉質診断の結果</p>
+    <p class="art-hero-eyebrow" id="shEyebrow">温泉泉質診断の結果</p>
     <h1 class="art-hero-title"><b class="ph">芯からほかほか派</b><br><em><b class="ph">塩化物泉</b><wbr><b class="ph">タイプ</b></em></h1>
-    <p class="art-hero-lead">湯上がりのぬくもりを、ゆっくり味わいたい。</p>
+    <p class="shindan-aru-label">このタイプの、あるある</p>
+    <ul class="shindan-aru"><li><span>冬の予定は、</span><span>温泉から先に埋まる</span></li><li><span>寒い日ほど、</span><span>露天風呂に行きたがる</span></li><li><span>湯上がりの牛乳は、</span><span>腰に手をあてて飲む</span></li></ul>
+    <a class="art-btn" href="../index.html#shindan" data-cta="top">自分も診断してみる</a>
   </div>
   <!--yz:herofig--><figure class="art-hero-fig"><img src="../img/hero/enkabutsu-sen.webp" alt="" width="1400" height="664" decoding="async" style="max-width:100%;height:auto"></figure><!--/yz:herofig-->
 </section>
 
 <main class="art-body">
-  <section class="art-section">
-    <div class="shindan-cta">
-      <p class="shindan-cta-title">あなたは、どのタイプ？</p>
-      <p class="shindan-cta-sub">5つの質問に答えると、9つの泉質タイプのどれに近いかがわかります。</p>
-      <a class="art-btn" href="../index.html#shindan" data-cta="top">自分も診断してみる</a>
-    </div>
-  </section>
-
   <section class="art-section">
     <h2 class="art-h2">塩化物泉とは</h2>
     <p class="art-p">塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。</p>
@@ -96,7 +90,9 @@
 (function(){
   var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
-  document.querySelectorAll('a.art-btn').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','shindan_cta_click',{shindan_type:'chloride',position:a.getAttribute('data-cta')});});});
+  var fs=/[?&]s=1(&|$)/.test(location.search);
+  if(fs)document.getElementById('shEyebrow').textContent='友だちは、このタイプでした';
+  document.querySelectorAll('a.art-btn').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','shindan_cta_click',{shindan_type:'chloride',position:a.getAttribute('data-cta'),from_share:fs?1:0});});});
 })();
 </script>
 </body>

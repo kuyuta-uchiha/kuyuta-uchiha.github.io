@@ -38,22 +38,16 @@
 
 <section class="art-hero">
   <div class="art-hero-in">
-    <p class="art-hero-eyebrow">温泉泉質診断の結果</p>
+    <p class="art-hero-eyebrow" id="shEyebrow">温泉泉質診断の結果</p>
     <h1 class="art-hero-title"><b class="ph">とろける系</b><wbr><b class="ph">センシティブ派</b><br><em><b class="ph">アルカリ性</b><wbr><b class="ph">単純温泉</b><wbr><b class="ph">タイプ</b></em></h1>
-    <p class="art-hero-lead">お湯に包まれると、全部どうでもよくなる。</p>
+    <p class="shindan-aru-label">このタイプの、あるある</p>
+    <ul class="shindan-aru"><li><span>湯の中で、</span><span>つい自分の腕をさわる</span></li><li><span>「とろとろの湯」と聞くと、</span><span>予定表を開く</span></li><li><span>話しかけられると、</span><span>返事が「ふぁい」</span></li></ul>
+    <a class="art-btn" href="../index.html#shindan" data-cta="top">自分も診断してみる</a>
   </div>
   <!--yz:herofig--><figure class="art-hero-fig"><img src="../img/hero/tanjun-onsen.webp" alt="" width="1400" height="718" decoding="async" style="max-width:100%;height:auto"></figure><!--/yz:herofig-->
 </section>
 
 <main class="art-body">
-  <section class="art-section">
-    <div class="shindan-cta">
-      <p class="shindan-cta-title">あなたは、どのタイプ？</p>
-      <p class="shindan-cta-sub">5つの質問に答えると、9つの泉質タイプのどれに近いかがわかります。</p>
-      <a class="art-btn" href="../index.html#shindan" data-cta="top">自分も診断してみる</a>
-    </div>
-  </section>
-
   <section class="art-section">
     <h2 class="art-h2">アルカリ性単純温泉とは</h2>
     <p class="art-p">湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。</p>
@@ -96,7 +90,9 @@
 (function(){
   var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
-  document.querySelectorAll('a.art-btn').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','shindan_cta_click',{shindan_type:'alkali',position:a.getAttribute('data-cta')});});});
+  var fs=/[?&]s=1(&|$)/.test(location.search);
+  if(fs)document.getElementById('shEyebrow').textContent='友だちは、このタイプでした';
+  document.querySelectorAll('a.art-btn').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','shindan_cta_click',{shindan_type:'alkali',position:a.getAttribute('data-cta'),from_share:fs?1:0});});});
 })();
 </script>
 </body>

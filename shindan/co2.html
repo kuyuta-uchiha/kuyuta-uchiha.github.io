@@ -38,22 +38,16 @@
 
 <section class="art-hero">
   <div class="art-hero-in">
-    <p class="art-hero-eyebrow">温泉泉質診断の結果</p>
+    <p class="art-hero-eyebrow" id="shEyebrow">温泉泉質診断の結果</p>
     <h1 class="art-hero-title"><b class="ph">ほわほわ炭酸派</b><br><em><b class="ph">二酸化炭素泉</b><wbr><b class="ph">タイプ</b></em></h1>
-    <p class="art-hero-lead">肌につく小さな泡。炭酸の湯の不思議を体験。</p>
+    <p class="shindan-aru-label">このタイプの、あるある</p>
+    <ul class="shindan-aru"><li><span>腕についた泡を、</span><span>そっと見守っている</span></li><li><span>となりの人が動くと、</span><span>泡の心配をする</span></li><li><span>炭酸は、</span><span>泡のはじける音まで好き</span></li></ul>
+    <a class="art-btn" href="../index.html#shindan" data-cta="top">自分も診断してみる</a>
   </div>
   <!--yz:herofig--><figure class="art-hero-fig"><img src="../img/hero/nisankatanso-sen.webp" alt="" width="1400" height="664" decoding="async" style="max-width:100%;height:auto"></figure><!--/yz:herofig-->
 </section>
 
 <main class="art-body">
-  <section class="art-section">
-    <div class="shindan-cta">
-      <p class="shindan-cta-title">あなたは、どのタイプ？</p>
-      <p class="shindan-cta-sub">5つの質問に答えると、9つの泉質タイプのどれに近いかがわかります。</p>
-      <a class="art-btn" href="../index.html#shindan" data-cta="top">自分も診断してみる</a>
-    </div>
-  </section>
-
   <section class="art-section">
     <h2 class="art-h2">二酸化炭素泉とは</h2>
     <p class="art-p">二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。</p>
@@ -96,7 +90,9 @@
 (function(){
   var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
-  document.querySelectorAll('a.art-btn').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','shindan_cta_click',{shindan_type:'co2',position:a.getAttribute('data-cta')});});});
+  var fs=/[?&]s=1(&|$)/.test(location.search);
+  if(fs)document.getElementById('shEyebrow').textContent='友だちは、このタイプでした';
+  document.querySelectorAll('a.art-btn').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','shindan_cta_click',{shindan_type:'co2',position:a.getAttribute('data-cta'),from_share:fs?1:0});});});
 })();
 </script>
 </body>

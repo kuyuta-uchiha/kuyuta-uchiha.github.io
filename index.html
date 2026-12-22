@@ -119,9 +119,10 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .steam-wrap{width:160px;height:160px;margin:0 auto 28px;border-radius:50%;overflow:hidden;}
 .steam-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
 .steam-txt{font-size:15px;letter-spacing:4px;color:var(--ink);}
-.res{display:none;}
+.quiz:has(.res.show) .qprog{visibility:hidden;}
+.res{display:none;scroll-margin-top:84px;}
 .res.show{display:block;}
-.rimg-wrap{width:100%;height:260px;border-radius:0;overflow:hidden;margin-bottom:32px;opacity:0;transform:translateY(16px);}
+.rimg-wrap{width:100%;height:190px;border-radius:0;overflow:hidden;margin-bottom:32px;opacity:0;transform:translateY(16px);}
 .shindan-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg);border-radius:0;z-index:10;opacity:0;pointer-events:none;transition:opacity .4s;}
 .shindan-loading.show{opacity:1;pointer-events:auto;}
 .shindan-loading img{width:200px;height:200px;object-fit:cover;border-radius:50%;}
@@ -129,8 +130,8 @@ nav a.nav-onsen:hover{color:var(--ink);}
 
 .rimg-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
 .rl{font-size:15px;letter-spacing:5px;color:var(--ink);margin-bottom:20px;text-transform:uppercase;opacity:0;}
-.rtype-name{font-size:clamp(48px,9vw,100px);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:20px;letter-spacing:-.5px;opacity:0;transform:translateY(28px) scale(.96);}
-.rsense-badge{display:inline-block;font-size:15px;padding:7px 22px;border:1px solid rgba(28,16,8,.2);border-radius:0;color:var(--ink);margin-bottom:32px;opacity:0;}
+.rtype-name{font-size:clamp(38px,6vw,76px);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:20px;letter-spacing:-.5px;opacity:0;transform:translateY(28px) scale(.96);}
+.rsense-badge{display:inline-block;font-size:15px;padding:7px 22px;border:1px solid rgba(28,16,8,.2);border-radius:0;color:var(--ink);margin-bottom:20px;opacity:0;}
 .rcopy{font-size:clamp(18px,2.5vw,24px);color:var(--ink);line-height:1.9;margin-bottom:16px;opacity:0;}
 .rwhy{font-size:16px;color:#5a3e1a;line-height:1.9;margin-bottom:40px;padding:10px 16px;border-left:2px solid rgba(28,16,8,.2);opacity:0;}
 .rplace-block{background:rgba(138,58,26,.1);border:1.5px solid rgba(138,58,26,.5);border-radius:20px;padding:32px 36px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(16px);}
@@ -153,19 +154,22 @@ nav a.nav-onsen:hover{color:var(--ink);}
 /* 結果の画面のボタンは、すべて同じ大きさ（2列のます目、高さ54px）にそろえる */
 .rbook-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:4px 8px;font-size:15px;line-height:1.4;letter-spacing:.5px;transition:background .2s;}
 .rbook-btn:hover{background:#7a2a12;}
-.res-share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;opacity:0;}
-.share-btn{box-sizing:border-box;width:100%;min-height:54px;font-family:inherit;font-size:15px;line-height:1.4;border-radius:40px;padding:4px 8px;cursor:pointer;transition:all .2s;letter-spacing:.5px;}
-.share-x{background:#0f1a2e;border:1.5px solid rgba(244,249,247,.25);color:var(--cream);}
-.share-x:hover{background:#1a2a4e;border-color:rgba(244,249,247,.5);}
-.share-line{background:#06c755;border:1.5px solid #06c755;color:#fff;}
-.share-line:hover{background:#05a848;}
-.share-copy{background:transparent;border:1.5px solid rgba(28,16,8,.3);color:var(--ink);}
-.share-copy:hover{border-color:var(--sage);color:var(--sage);}
+.raru{margin:0 0 28px;opacity:0;}
+.raru-label{font-size:17px;font-weight:700;color:var(--ink);line-height:1.7;margin:0 0 10px;}
+.raru-list{list-style:none;margin:0;padding:0;}
+.raru-list li span{display:inline-block;}
+.raru-list li::before{content:"";position:absolute;left:0;top:.82em;width:9px;height:2px;background:#8a3a1a;}
+.raru-list li{position:relative;padding-left:18px;font-size:17px;line-height:1.7;color:var(--ink);margin:0 0 10px;}
+.res-share{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin-bottom:28px;opacity:0;}
+.share-main{grid-column:1/-1;min-height:60px;font-family:inherit;font-size:18px;font-weight:700;letter-spacing:2px;border:none;border-radius:40px;background:var(--sage);color:var(--cream);cursor:pointer;transition:background .2s;}
+.share-main:hover{background:#7a2a12;}
+.share-btn{box-sizing:border-box;width:100%;min-height:48px;font-family:inherit;font-size:15px;line-height:1.4;border-radius:40px;padding:4px 8px;cursor:pointer;transition:all .2s;letter-spacing:.5px;background:transparent;border:1.5px solid rgba(28,16,8,.3);color:var(--ink);}
+.share-btn:hover{border-color:var(--sage);color:var(--sage);}
 .share-msg{grid-column:1/-1;font-size:15px;color:var(--sage);min-height:24px;margin:0;}
 .res-disclaimer{font-size:15px;color:rgba(28,16,8,.45);text-align:center;margin:0 0 20px;line-height:1.6;opacity:0;}
 .retry{display:block;box-sizing:border-box;width:calc(50% - 5px);min-height:54px;margin:0 auto;background:none;border:1.5px solid rgba(28,16,8,.3);border-radius:40px;padding:4px 8px;font-family:inherit;font-size:15px;line-height:1.4;letter-spacing:.5px;cursor:pointer;color:var(--ink);transition:all .22s;opacity:0;}
 .retry:hover{color:var(--sage);border-color:var(--sage);}
-@media(max-width:600px){.qopts{grid-template-columns:1fr;}.rplace-block{flex-direction:column;gap:16px;align-items:flex-start;}.sp-br{display:block;}}
+@media(max-width:600px){.rimg-wrap{height:160px;margin-bottom:22px;}.rl{margin-bottom:12px;}.rtype-name{margin-bottom:14px;}.rsense-badge{margin-bottom:18px;}.raru{margin-bottom:22px;}.qopts{grid-template-columns:1fr;}.rplace-block{flex-direction:column;gap:16px;align-items:flex-start;}.sp-br{display:block;}}
 #haku{padding:16vh 10vw;background:var(--bg2);}
 .haku-in{max-width:1100px;margin:0 auto;}
 .sec-ey{font-size:15px;letter-spacing:6px;color:var(--sage);margin-bottom:16px;font-weight:400;}
@@ -560,13 +564,23 @@ const ITTOU=[
         <div class="steam-txt">診断中…</div>
       </div>
       <div class="res" id="res">
-        <img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" style="width:120px;display:block;margin:0 auto 16px;opacity:0;" id="yuzuHappy">
         <div class="rimg-wrap" id="rImgWrap"><img loading="lazy" id="rImg" src="" alt=""></div>
         <div class="rl">あなたの温泉タイプ</div>
         <div class="rtype-name" id="rTypeName"></div>
         <div class="rsense-badge" id="rSense"></div>
         <div class="rcopy" id="rCopy"></div>
         <p class="rnote" id="rNote" hidden></p>
+        <div class="raru">
+          <p class="raru-label">このタイプの、あるある</p>
+          <ul class="raru-list" id="rAru"></ul>
+        </div>
+        <div class="res-share">
+          <button class="share-main" type="button" onclick="shareMain()">友だちに送る</button>
+          <button class="share-btn" type="button" onclick="shareLine()">LINE</button>
+          <button class="share-btn" type="button" onclick="shareX()">X</button>
+          <button class="share-btn" type="button" onclick="shareCopy()">コピー</button>
+          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
+        </div>
         <div class="rwhy" id="rWhy"></div>
         <div class="rplace-block">
           <div>
@@ -586,14 +600,8 @@ const ITTOU=[
           <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="sponsored nofollow noopener">楽天トラベル</a>
           <a class="rbook-btn" id="rBookIkyu" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" target="_blank" rel="sponsored nofollow noopener">一休.com</a>
         </div>
-        <div class="res-share">
-          <button class="share-btn share-x" type="button" onclick="shareX()">X でシェア</button>
-          <button class="share-btn share-line" type="button" onclick="shareLine()">LINE で送る</button>
-          <button class="share-btn share-copy" type="button" onclick="shareCopy()">リンクをコピー</button>
-          <button class="share-btn share-copy" type="button" id="shareNativeBtn" onclick="shareNative()" hidden>ほかのアプリで共有</button>
-          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
-        </div>
         <p class="res-disclaimer">※この診断は泉質の特徴に基づく参考情報です。医療的効果を保証するものではありません。</p>
+        <img src="img/yuzu-happy-mono.webp" alt="" width="640" height="640" style="width:120px;height:auto;display:block;margin:28px auto 16px;opacity:0;" id="yuzuHappy">
         <button class="retry" onclick="restart()">もう一度やってみる</button>
       </div>
     </div>
@@ -1197,17 +1205,16 @@ const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 /*yz:types*/
 const TYPES={
-  sulfur:{name:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',why:'硫黄泉の基準は、総硫黄が湯1kgあたり2mg以上。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質とされています。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
-  alkali:{name:'とろける系センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',why:'湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'},{n:'飯坂温泉',u:'onsen-iizaka.html'}],img:'img/result-alkali.jpg'},
-  bicarb:{name:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',why:'炭酸水素塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が炭酸水素イオンの温泉。環境省の冊子は、俗にいう「美人の湯」と紹介しています。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'龍神温泉',u:'onsen-ryujin.html'}],img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'鹿教湯温泉',u:'onsen-kakeyu.html'}],img:'img/result-simple.jpg'},
-  acid:{name:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'酸性泉の基準は、水素イオンが湯1kgあたり1mg以上。環境省の冊子は、酸性が強いと入浴で皮膚にしみ、口にすると酸味があると説明しています。日本では各地で見られる泉質です。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:{name:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'含鉄泉の基準は、総鉄イオンが湯1kgあたり20mg以上。湧き出して空気にふれると鉄の酸化が進み、赤褐色に変わります。',places:[{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'温泉津温泉',u:'onsen-yunotsu.html'},{n:'関温泉',u:'onsen-seki.html'}],img:'img/result-chloride.jpg'},
-  co2:{name:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'白骨温泉',u:'onsen-shirahone.html'}],img:'img/result-simple.jpg'},
-  sulfate:{name:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'硫酸塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が硫酸イオンの温泉。組み合わさる成分によって、昔は芒硝泉・石膏泉・正苦味泉と呼び分けられていました。',places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
+  sulfur:{name:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',aru:['においがしてくると、だまって窓を開ける','「くさい」と言われると、少しうれしい','帰ってから、服のにおいをもう一度かぐ'],why:'硫黄泉の基準は、総硫黄が湯1kgあたり2mg以上。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質とされています。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
+  alkali:{name:'とろける系センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',aru:['湯の中で、つい自分の腕をさわる','「とろとろの湯」と聞くと、予定表を開く','話しかけられると、返事が「ふぁい」'],why:'湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'},{n:'飯坂温泉',u:'onsen-iizaka.html'}],img:'img/result-alkali.jpg'},
+  bicarb:{name:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',aru:['旅に持っていくタオルは、自分で選びたい','脱衣所でも、荷物はきれいにたたむ','湯上がりの鏡で、髪を三度なおす'],why:'炭酸水素塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が炭酸水素イオンの温泉。環境省の冊子は、俗にいう「美人の湯」と紹介しています。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'龍神温泉',u:'onsen-ryujin.html'}],img:'img/result-bicarb.jpg'},
+  chloride:{name:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',aru:['冬の予定は、温泉から先に埋まる','寒い日ほど、露天風呂に行きたがる','湯上がりの牛乳は、腰に手をあてて飲む'],why:'塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
+  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',aru:['「どこでもいいよ」は、本心','名前も知らない湯で、いちばん喜ぶ','旅の写真は、温泉より道ばたの猫が多い'],why:'単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'鹿教湯温泉',u:'onsen-kakeyu.html'}],img:'img/result-simple.jpg'},
+  acid:{name:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',aru:['「上級者向け」と聞くと、行きたくなる','脱衣所の成分表を、最後まで読む','すすめるときは、「クセあるよ」から'],why:'酸性泉の基準は、水素イオンが湯1kgあたり1mg以上。環境省の冊子は、酸性が強いと入浴で皮膚にしみ、口にすると酸味があると説明しています。日本では各地で見られる泉質です。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
+  iron:{name:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',aru:['「この先道せまし」に、わくわくする','赤い湯の日は、白いタオルを避ける','電波が届かないと、ちょっとうれしい'],why:'含鉄泉の基準は、総鉄イオンが湯1kgあたり20mg以上。湧き出して空気にふれると鉄の酸化が進み、赤褐色に変わります。',places:[{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'温泉津温泉',u:'onsen-yunotsu.html'},{n:'関温泉',u:'onsen-seki.html'}],img:'img/result-chloride.jpg'},
+  co2:{name:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',aru:['腕についた泡を、そっと見守っている','となりの人が動くと、泡の心配をする','炭酸は、泡のはじける音まで好き'],why:'二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'白骨温泉',u:'onsen-shirahone.html'}],img:'img/result-simple.jpg'},
+  sulfate:{name:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',aru:['観光は1か所で、もう満足している','宿に着いたら、まず畳に寝ころぶ','帰り道で、次の休みを数えている'],why:'硫酸塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が硫酸イオンの温泉。組み合わさる成分によって、昔は芒硝泉・石膏泉・正苦味泉と呼び分けられていました。',places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
 };
-const RARITY={sulfur:'においも個性も楽しめる人。',alkali:'やわらかい湯に包まれたい人。',bicarb:'湯上がりの感触にこだわる人。',chloride:'ぬくもりをゆっくり味わう人。',simple:'どんな湯も楽しめる人。',acid:'刺激を楽しめる通好みタイプ。',iron:'赤い湯にひかれる人。',co2:'泡の湯の不思議を楽しむ人。',sulfate:'静かな湯をじっくり味わう人。'};
 /*/yz:types*/
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
@@ -1233,24 +1240,24 @@ function calcType(){
   const near=tied.concat(close.slice(0,Math.max(0,2-tied.length)));
   return{top:top,near:near,skips:skips,ties:tied.length};
 }
-function getShareUrl(){return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html':location.origin+'/';}
-function shareText(){const tk=typeKeys[currentResultIdx];const r=TYPES[tk];if(!r)return'';return '温泉泉質診断の結果は「'+r.name+'」（'+r.sense+'タイプ）でした。'+(RARITY[tk]||'')+' あなたはどのタイプ？';}
+function getShareUrl(){return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html?s=1':location.origin+'/';}
+function shareText(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return'';return '温泉タイプ診断、わたしは「'+r.name+'」でした。\nあるある：'+r.aru[0]+'\nあなたはどのタイプ？';}
 function trackShare(method){if(window.gtag&&currentResultIdx>=0)gtag('event','share',{method:method,content_type:'shindan_result',item_id:typeKeys[currentResultIdx]});}
 function shareX(){const t=shareText();if(!t)return;trackShare('x');window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t+' #ゆずかん温泉診断')+'&url='+encodeURIComponent(getShareUrl()),'_blank','noopener');}
 function shareLine(){const t=shareText();if(!t)return;trackShare('line');window.open('https://line.me/R/msg/text/?'+encodeURIComponent(t+'\n'+getShareUrl()),'_blank','noopener');}
 function shareDone(msg){const el=document.getElementById('shareMsg');if(!el)return;el.textContent=msg;clearTimeout(shareDone.t);shareDone.t=setTimeout(()=>{el.textContent='';},4000);}
-function shareCopy(){const t=shareText();if(!t)return;const u=getShareUrl();trackShare('copy');
-  const ok=()=>shareDone('リンクをコピーしました。');
+function shareCopy(){const t=shareText();if(!t)return;const u=t+'\n'+getShareUrl();trackShare('copy');
+  const ok=()=>shareDone('文とリンクをコピーしました。貼りつけて送れます。');
   const fallback=()=>{const ta=document.createElement('textarea');ta.value=u;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;';document.body.appendChild(ta);ta.select();let done=false;try{done=document.execCommand('copy');}catch(e){}ta.remove();done?ok():shareDone(u);};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,fallback);}else{fallback();}}
-function shareNative(){const t=shareText();if(!t||!navigator.share)return;trackShare('native');navigator.share({title:'ゆずかん 温泉泉質診断',text:t,url:getShareUrl()}).catch(()=>{});}
+function shareMain(){const t=shareText();if(!t)return;if(!navigator.share){shareCopy();return;}trackShare('native');navigator.share({title:'ゆずかん 温泉タイプ診断',text:t,url:getShareUrl()}).catch(()=>{});}
 function addRipple(btn,e){const rect=btn.getBoundingClientRect();const rip=document.createElement('span');rip.className='ripple';const size=Math.max(rect.width,rect.height)*1.5;rip.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';btn.appendChild(rip);setTimeout(()=>rip.remove(),700);}
 function displayResult(key,opt){
   opt=opt||{};
   const k=typeof key==='number'?typeKeys[key]:key;
   const r=TYPES[k];if(!r)return;
   currentResultIdx=typeKeys.indexOf(k);
-  const nb=document.getElementById('shareNativeBtn');if(nb)nb.hidden=!navigator.share;
+  const ru=document.getElementById('rAru');ru.innerHTML='';r.aru.forEach(x=>{const li=document.createElement('li');(x.match(/[^、]+、?/g)||[x]).forEach(w=>{const sp=document.createElement('span');sp.textContent=w;li.appendChild(sp);});ru.appendChild(li);});
   document.getElementById('rTypeName').textContent=r.name;
   document.getElementById('rSense').textContent=r.sense;
   document.getElementById('rCopy').textContent=r.copy;
@@ -1275,6 +1282,7 @@ function displayResult(key,opt){
   const twImg=document.querySelector('meta[name="twitter:image"]');if(twImg&&r.img)twImg.setAttribute('content',location.origin+location.pathname.replace('index.html','')+r.img);
   const res=document.getElementById('res');
   res.classList.add('show');
+  res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   const tl=gsap.timeline();
   if(r.img)tl.to('.rimg-wrap',{opacity:1,y:0,duration:.6,ease:'power3.out'});
   tl.to('.rl',{opacity:1,duration:.4,ease:'power2.out'})
@@ -1282,12 +1290,13 @@ function displayResult(key,opt){
     .to('.rsense-badge',{opacity:1,duration:.4,ease:'power2.out'},'-=.3')
     .to('.rcopy',{opacity:1,duration:.5,ease:'power2.out'},'-=.2')
     .to('.rnote',{opacity:1,duration:.4,ease:'power2.out'},'-=.2')
+    .to('.raru',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
+    .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.rwhy',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
     .to('.rother-places',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
     .to('.rnear',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
     .to('.rbook-row',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
-    .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-disclaimer',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
     .to('#yuzuHappy',{opacity:1,y:0,duration:.5,ease:'back.out(1.4)'},'-=.3')
     .to('.retry',{opacity:1,duration:.4,ease:'power2.out'},'-=.1');
