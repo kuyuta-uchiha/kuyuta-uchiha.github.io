@@ -12,6 +12,7 @@
 元の画像は PNG・JPG・WebP のどれでもよい。
 - 地が透明な絵: そのまま使う。
 - 地が白い絵: 白に近い色を真っ白にそろえる（ページ側で地の色になじませる）。
+絵の上下に何も描かれていない帯があれば、切り詰める（左右はそのまま）。題名との間が間延びしないようにするため。
 横幅は 1400px にそろえ、200KB を超えたら 1200px に落とす。
 ffmpeg と cwebp を使う（どちらも Homebrew で入る）。
 """
@@ -31,6 +32,32 @@ def run(*cmd):
     return r.stdout
 
 
+def trim_rows(src, w, h, alpha):
+    """絵のある行の範囲を返す（上端, 高さ）。上下に少し余白を残す。"""
+    n = 180
+    m = max(1, round(n * h / w))
+    fmt = "rgba" if alpha else "rgb24"
+    b = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", src, "-vf", f"scale={n}:{m}:flags=area",
+                        "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", fmt, "-"], capture_output=True).stdout
+    step = 4 if alpha else 3
+    rows = []
+    for y in range(m):
+        row = b[y * n * step:(y + 1) * n * step]
+        if alpha:
+            ink = any(row[x * 4 + 3] > 24 for x in range(n))
+        else:
+            ink = any(min(row[x * 3:x * 3 + 3]) < 236 for x in range(n))
+        if ink:
+            rows.append(y)
+    if not rows:
+        return 0, h
+    pad = 0.035 * h
+    top = max(0, int(rows[0] * h / m - pad))
+    bottom = min(h, int((rows[-1] + 1) * h / m + pad))
+    top -= top % 2
+    return top, max(2, (bottom - top) // 2 * 2)
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -45,10 +72,12 @@ def main():
     alpha = any(k in fmt for k in ("rgba", "bgra", "argb", "abgr", "yuva", "ya", "pal8"))
     if abs(w / h - 16 / 9) > 0.12:
         print(f"注意: 縦横の比が 16:9 から離れています（{w}x{h}）。そのまま置きます。")
+    top, ch = trim_rows(src, w, h, alpha)
+    crop = f"crop=iw:{ch}:0:{top},"
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, "a.png")
         for width in (1400, 1200):
-            vf = f"scale='min({width},iw)':-2:flags=lanczos"
+            vf = crop + f"scale='min({width},iw)':-2:flags=lanczos"
             if alpha:
                 run("ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", vf + ",format=rgba", "-frames:v", "1", png)
                 run("cwebp", "-quiet", "-q", "70", "-alpha_q", "60", "-m", "6", png, "-o", out)
