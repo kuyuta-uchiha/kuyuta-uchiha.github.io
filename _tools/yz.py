@@ -168,6 +168,21 @@ def visible_text(s):
     return re.sub(r"<[^>]+>", "", s)
 
 
+# スクリプトの中に書いた文（豆知識・クイズ・診断の文など）も画面に出る。本文と同じ決まりで見る
+SCRIPT_WATCH = ["殺菌", "血管", "血流", "血行", "免疫", "代謝", "適応症", "治癒", "治療", "難病", "疾患", "神経痛", "関節痛",
+                "ホルミシス", "経皮吸収", "デトックス", "疲労回復", "美肌効果", "効果が期待", "日本一", "世界一", "世界最", "日本最", "唯一"]
+
+
+def script_text(s):
+    out = []
+    for m in re.finditer(r'<script(?![^>]*ld\+json)(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S):
+        for q in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\]|\\.)*)`", m.group(1)):
+            t = q.group(1) or q.group(2) or q.group(3) or ""
+            if len(t) >= 10 and re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t):
+                out.append(t)
+    return out
+
+
 def lint():
     errs, warns = [], []
     ps = pages()
@@ -226,6 +241,14 @@ def lint():
             if os.path.exists(f) and os.path.getsize(f) > 400_000:
                 E(f"重い画像 {m.group(1)}（{os.path.getsize(f)//1000}KB）")
         vt = visible_text(s)
+        for t in script_text(s):
+            for w in BANNED:
+                if w in t:
+                    tail = t[t.index(w) + len(w):][:14]
+                    (W if any(h in tail for h in HEDGE) else E)(f"スクリプトの中の文に効能の言い切り「{w}」: {t[:40]}")
+            for w in DISEASE + SCRIPT_WATCH:
+                if w in t:
+                    W(f"スクリプトの中の文に「{w}」（出典と言い切りを確かめる）: {t[:40]}")
         # 予約リンクのかたまりごとに、見出しの横の「PR」の札が要る（フッターの一文だけでは足りない）
         if "a8.net" in s and 'class="pr-tag"' not in s:
             E("予約リンクがあるのに「PR」の札（pr-tag）がない")

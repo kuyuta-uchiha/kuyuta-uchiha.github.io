@@ -100,20 +100,25 @@ a.news-item{color:inherit;}
 
 <script>
 const NEWS=[
-  {date:'2026-10-20',tag:'温泉研究',title:'炭酸泉の血流促進効果に関する臨床知見 — 血管拡張と入浴時間',src:'日本温泉気候物理医学会によれば'},
-  {date:'2026-09-05',tag:'新着情報',title:'環境省「療養泉の泉質別適応症」最新改正版を公表',src:'環境省自然環境局',url:'https://www.env.go.jp/nature/onsen/'},
+  {date:'2026-12-22',tag:'記事更新',title:'泉質診断に「とくにこだわらない」を追加。近いタイプもあわせて表示します',src:'ゆずかん',url:'index.html#shindan'},
+  {date:'2026-12-22',tag:'記事更新',title:'案内役「ゆずかんくん」の紹介ページを作りました',src:'ゆずかん',url:'yuzukan-kun.html'},
+  {date:'2026-12-22',tag:'記事更新',title:'泉質の解説を10本そろえました。硫黄泉・塩化物泉・酸性泉など、基準と呼び名を環境省の資料で確認しています',src:'ゆずかん',url:'articles/#senshitsu'},
+  {date:'2026-12-22',tag:'記事更新',title:'秋保・作並・月岡など7温泉地を追加。掲載は全国99か所になりました',src:'ゆずかん',url:'onsen-list.html'},
+  {date:'2026-12-20',tag:'記事更新',title:'尻焼温泉を追加。群馬・川底から湧く野湯を全国92件目として掲載しました',src:'ゆずかん',url:'onsen-list.html'},
+  {date:'2026-12-21',tag:'記事更新',title:'泉質診断を強化。5問・9タイプで硫酸塩泉など新タイプ追加',src:'ゆずかん',url:'index.html#shindan'},
+  {date:'2026-12-10',tag:'記事更新',title:'草津・由布院・登別の記事をリニューアル。よくある質問コーナーを追加しました',src:'ゆずかん',url:'onsen-kusatsu.html'},
 ];
 const tagColors={
   '温泉研究':'background:rgba(28,16,8,.1);color:#8a3a1a;',
-  '新着情報':'background:rgba(80,120,170,.1);color:#5a8aaa;',
+  '新着情報':'background:rgba(80,120,170,.1);color:#486e88;',
   '開業・閉業':'background:rgba(180,80,60,.08);color:#a05040;',
-  '記事更新':'background:rgba(28,16,8,.06);color:#5a7a6a;',
+  '記事更新':'background:rgba(28,16,8,.06);color:#547163;',
 };
 const list=document.getElementById('newsList');
 NEWS.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(n=>{
   const el=document.createElement(n.url?'a':'div');
   el.className='news-item';
-  if(n.url){el.href=n.url;el.target='_blank';el.rel='noopener';}
+  if(n.url){el.href=n.url;if(n.url.startsWith('http')){el.target='_blank';el.rel='noopener';}}
   el.innerHTML=`
     <div class="news-item-meta">
       <span class="news-item-date">${n.date}</span>
