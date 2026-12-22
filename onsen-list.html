@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全国温泉地一覧 — 泉質・地域から探す | ゆずかん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -86,7 +88,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 <body>
 <header>
   <a class="logo" href="index.html">
-    <img class="logo-yuzu" src="img/yuzu-normal-mono.png" alt="ゆずかん">
+    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.png" alt="ゆずかん">
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
@@ -297,9 +299,9 @@ document.getElementById('searchInput').addEventListener('input',render);
 render();
 </script>
 <aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のもので、医療的な診断・治療・アドバイスの代わりになるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
-<div style="text-align:right;padding:16px 0 0;opacity:.7;"><img src="img/yuzu-normal-mono.png" alt="" style="width:72px;"></div>
-<div style="text-align:left;padding:8px 48px 0;opacity:.7;"><img src="img/yuzu-steam-mono.png" alt="" style="width:56px;"></div>
-<div style="text-align:center;padding:16px 0 24px;"><img src="img/yuzu-zzz-mono.png" alt="" style="width:120px;opacity:.85;"></div>
+<div style="text-align:right;padding:16px 0 0;opacity:.7;"><img loading="lazy" src="img/yuzu-normal-mono.png" alt="" style="width:72px;"></div>
+<div style="text-align:left;padding:8px 48px 0;opacity:.7;"><img loading="lazy" src="img/yuzu-steam-mono.png" alt="" style="width:56px;"></div>
+<div style="text-align:center;padding:16px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.png" alt="" style="width:120px;opacity:.85;"></div>
 <script>
   var t=document.getElementById('navToggle');
   var n=document.getElementById('hdrNav');

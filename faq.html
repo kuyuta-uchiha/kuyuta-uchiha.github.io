@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>よくある質問 — ゆずかん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉と普通のお風呂（銭湯）の違いは？","acceptedAnswer":{"@type":"Answer","text":"温泉は地下から湧出する天然の温水・鉱水・水蒸気で、一定量以上の特定成分を含むもの（温泉法で定義）。溶存物質・温度・成分量のいずれかが基準を超えれば温泉と認定されます。"}},{"@type":"Question","name":"温泉のpHって何のことですか？","acceptedAnswer":{"@type":"Answer","text":"pH（ペーハー）は水の酸性・アルカリ性の強さを示す指標。7が中性で、低いほど酸性（草津pH1.6）、高いほどアルカリ性（由布院pH8.3〜9.2）。pH値が肌への刺激の強さや美肌効果と密接に関係します。"}},{"@type":"Question","name":"白濁した温泉はなぜ白い？","acceptedAnswer":{"@type":"Answer","text":"硫黄成分がコロイド状の微粒子（元素硫黄）になって光を散乱させるためです（チンダル現象）。粒子のサイズが可視光の波長と同程度のとき、光が散乱して白く見えます。霧や牛乳が白い原理と同じです。"}},{"@type":"Question","name":"温泉は毎日入っても良い？","acceptedAnswer":{"@type":"Answer","text":"一般的な単純温泉・塩化物泉は毎日入浴しても問題ありません。ただし、強酸性泉（pH3未満）や強アルカリ性泉は皮膚への刺激が強いため、連日入浴する場合は入浴時間を短めにするのが安全です。"}},{"@type":"Question","name":"子どもは何歳から温泉に入れる？","acceptedAnswer":{"@type":"Answer","text":"3歳以上であれば一般的な温泉は問題ありません。ただし、強酸性・強アルカリ性・高温の温泉は子どもには刺激が強すぎる場合があります。草津などの酸性泉では3歳未満の入浴を避けることをお勧めします。"}}]}
@@ -91,7 +93,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 <body>
 <header>
   <a class="logo" href="index.html">
-    <img class="logo-yuzu" src="img/yuzu-normal-mono.png" alt="ゆずかん">
+    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.png" alt="ゆずかん">
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
@@ -101,7 +103,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 
 <div class="faq-wrap">
   <main class="faq-main">
-    <img src="img/yuzu-normal-mono.png" alt="" style="width:80px;display:block;margin-bottom:20px;opacity:.85;">
+    <img loading="lazy" src="img/yuzu-normal-mono.png" alt="" style="width:80px;display:block;margin-bottom:20px;opacity:.85;">
     <h1>よくある質問</h1>
     <p class="faq-sub">泉質・効能・入浴方法・温泉地選びまで。よくある疑問にデータで答えます。</p>
 
@@ -202,8 +204,8 @@ footer{background:var(--deep);padding:48px;text-align:center;}
   </aside>
 </div>
 
-<div style="text-align:right;padding:16px 24px 0;"><img src="img/yuzu-steam-mono.png" alt="" style="width:64px;opacity:.8;"></div>
-<div style="text-align:center;padding:8px 0 32px;"><img src="img/yuzu-zzz-mono.png" alt="" style="width:100px;opacity:.8;"></div>
+<div style="text-align:right;padding:16px 24px 0;"><img loading="lazy" src="img/yuzu-steam-mono.png" alt="" style="width:64px;opacity:.8;"></div>
+<div style="text-align:center;padding:8px 0 32px;"><img loading="lazy" src="img/yuzu-zzz-mono.png" alt="" style="width:100px;opacity:.8;"></div>
 
 <section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);">
   <div style="max-width:900px;margin:0 auto;">
