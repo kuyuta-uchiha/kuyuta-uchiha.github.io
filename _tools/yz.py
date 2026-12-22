@@ -166,7 +166,7 @@ def ittou_order(items):
 
 
 def build_ittou():
-    """トップの「きょうの一湯」を _tools/ittou.json（公式ページで確かめた一言）から作る。日付から決まる。"""
+    """トップの「今日の一湯」を _tools/ittou.json（公式ページで確かめた一言）から作る。日付から決まる。"""
     ents = {e["url"]: e for e in onsen_entries()}
     rows = []
     for it in json.loads(read("_tools/ittou.json"))["items"]:
@@ -484,7 +484,7 @@ def build():
     import hikaku
     import shindan
     shindan.build(sys.modules[__name__])
-    print(f"build: きょうの一湯 {build_ittou()} か所（_tools/ittou.json から）")
+    print(f"build: 今日の一湯 {build_ittou()} か所（_tools/ittou.json から）")
     print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])

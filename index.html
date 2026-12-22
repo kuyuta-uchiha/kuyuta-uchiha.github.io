@@ -255,7 +255,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .pin-wave{fill:none;stroke:#5aaa88;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
 #trivia{background:var(--cream);padding:48px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);}
-/* きょうの一湯: 押すところは1つだけ。枠・影・動きはつけない */
+/* 今日の一湯: 押すところは1つだけ。枠・影・動きはつけない */
 .ittou{max-width:700px;margin:0 auto 36px;display:grid;grid-template-columns:150px 1fr;gap:4px 32px;align-items:center;}
 .ittou[hidden]{display:none;}
 .ittou-img{width:150px;height:150px;object-fit:contain;mix-blend-mode:multiply;grid-row:1/4;}
@@ -420,7 +420,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
   <div class="ittou" id="ittou" hidden>
     <img class="ittou-img" id="ittouImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="150" height="150">
     <div class="ittou-text">
-      <h2 class="ittou-label">きょうの一湯</h2>
+      <h2 class="ittou-label">今日の一湯</h2>
       <p class="ittou-name"><span id="ittouName"></span><small id="ittouPref"></small></p>
     </div>
     <div class="ittou-body">
@@ -435,7 +435,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
   </div>
 </section>
 <script>
-/* きょうの一湯（日付で1か所ずつ。同じ日は、だれが開いても同じ）。中身は _tools/ittou.json（公式ページで確かめた一言）から yz.py build が作る。手で書き足さない */
+/* 今日の一湯（日付で1か所ずつ。同じ日は、だれが開いても同じ）。中身は _tools/ittou.json（公式ページで確かめた一言）から yz.py build が作る。手で書き足さない */
 /*yz:ittou*/
 const ITTOU=[
   {"n": "鹿教湯温泉", "p": "長野県", "r": "chubu", "l": "鹿に姿を変えた菩薩が、湯の場所を教えたと伝わります。", "s": "環境省の計画書", "u": "onsen-kakeyu.html"},
