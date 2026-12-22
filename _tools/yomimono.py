@@ -15,6 +15,7 @@ PAGES = {
     "articles/yukata-kikata.html": "浴衣の着方",
     "articles/toji-toha.html": "湯治とは",
     "articles/hiyu-toha.html": "秘湯とは",
+    "articles/toji-yuzuyu.html": "冬至のゆず湯",
 }
 CSS = '<link rel="stylesheet" href="/css/yomimono.css">'
 DISCLAIMER = ('<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とする'

@@ -254,13 +254,30 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .pin-core{fill:#8a3a1a;cursor:pointer;}
 .pin-wave{fill:none;stroke:#5aaa88;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
-#trivia{background:var(--cream);padding:40px 10vw;border-top:1px solid rgba(138,58,26,.12);}
-.trivia-in{max-width:1100px;margin:0 auto;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
-.trivia-label{font-size:15px;letter-spacing:4px;color:var(--sage);white-space:nowrap;flex-shrink:0;padding-top:3px;}
-.trivia-body{font-size:18px;color:var(--ink);line-height:1.9;font-weight:500;}
+#trivia{background:var(--cream);padding:48px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);}
+/* きょうの一湯: 押すところは1つだけ。枠・影・動きはつけない */
+.ittou{max-width:700px;margin:0 auto 36px;display:grid;grid-template-columns:150px 1fr;gap:4px 32px;align-items:center;}
+.ittou[hidden]{display:none;}
+.ittou-img{width:150px;height:150px;object-fit:contain;mix-blend-mode:multiply;grid-row:1/4;}
+.ittou-label{font-size:15px;letter-spacing:4px;color:var(--sage);font-weight:500;margin-bottom:6px;}
+.ittou-name{font-size:clamp(26px,4vw,34px);font-weight:700;color:var(--ink);line-height:1.4;}
+.ittou-name small{font-size:16px;font-weight:500;color:var(--mist);margin-left:12px;white-space:nowrap;}
+.ittou-line{font-size:18px;color:var(--ink);line-height:1.8;font-weight:500;}
+/* 読点のところで折り返す */
+.ittou-line span{display:inline-block;}
+.ittou-src{font-size:15px;color:var(--mist);line-height:1.7;margin-top:2px;}
+.ittou-btn{grid-column:2;justify-self:start;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 32px;margin-top:10px;background:var(--sage);color:#fff;font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
+.ittou-btn:hover{opacity:.88;}
+.trivia-in{max-width:700px;margin:0 auto;padding-top:28px;border-top:1px solid rgba(28,16,8,.12);}
+.trivia-label{display:block;font-size:15px;letter-spacing:4px;color:var(--sage);margin-bottom:6px;}
+.trivia-body{font-size:17px;color:var(--ink);line-height:1.9;font-weight:500;}
 @media(max-width:800px){
   #trivia{padding-left:6vw;padding-right:6vw;}
-  .trivia-in{flex-direction:column;gap:8px;}
+  .ittou{grid-template-columns:104px 1fr;gap:6px 16px;}
+  .ittou-img{width:104px;height:104px;grid-row:auto;}
+  .ittou-body{grid-column:1/-1;}
+  .ittou-btn{grid-column:1/-1;justify-self:stretch;}
+  .ittou-name small{display:block;margin-left:0;}
   .trivia-body{font-size:16px;}
 }
 /* 今日のクイズ */
@@ -400,12 +417,73 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 </section>
 
 <section id="trivia">
+  <div class="ittou" id="ittou" hidden>
+    <img class="ittou-img" id="ittouImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="150" height="150">
+    <div class="ittou-text">
+      <h2 class="ittou-label">きょうの一湯</h2>
+      <p class="ittou-name"><span id="ittouName"></span><small id="ittouPref"></small></p>
+    </div>
+    <div class="ittou-body">
+      <p class="ittou-line" id="ittouLine"></p>
+      <p class="ittou-src" id="ittouSrc"></p>
+    </div>
+    <a class="ittou-btn" id="ittouBtn" href="onsen-list.html">この温泉を見る　→</a>
+  </div>
   <div class="trivia-in">
-    <img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:52px;flex-shrink:0;opacity:.85;">
     <span class="trivia-label">今日の温泉豆知識</span>
     <p class="trivia-body" id="triviaBody"></p>
   </div>
 </section>
+<script>
+/* きょうの一湯（日付で1か所ずつ。同じ日は、だれが開いても同じ）。中身は _tools/ittou.json（公式ページで確かめた一言）から yz.py build が作る。手で書き足さない */
+/*yz:ittou*/
+const ITTOU=[
+  {"n": "鹿教湯温泉", "p": "長野県", "r": "chubu", "l": "鹿に姿を変えた菩薩が、湯の場所を教えたと伝わります。", "s": "環境省の計画書", "u": "onsen-kakeyu.html"},
+  {"n": "秋保温泉", "p": "宮城県", "r": "tohoku", "l": "「名取の御湯」の名を、天皇から賜ったと伝わります。", "s": "秋保温泉旅館組合", "u": "onsen-akiu.html"},
+  {"n": "下部温泉", "p": "山梨県", "r": "chubu", "l": "武田信玄の隠し湯と伝わる、ぬるめの湯が多い温泉地です。", "s": "環境省の計画書", "u": "onsen-shimobe.html"},
+  {"n": "浅虫温泉", "p": "青森県", "r": "tohoku", "l": "麻を蒸すのに湯を使ったことが、名の由来と伝わります。", "s": "浅虫温泉観光協会", "u": "onsen-asamushi.html"},
+  {"n": "月岡温泉", "p": "新潟県", "r": "chubu", "l": "大正4年、石油を掘っているときに偶然湧いた湯です。", "s": "月岡温泉旅館組合", "u": "onsen-tsukioka.html"},
+  {"n": "作並温泉", "p": "宮城県", "r": "tohoku", "l": "寛政8年（1796年）に開かれた、「仙台の奥座敷」です。", "s": "作並温泉旅館組合", "u": "onsen-sakunami.html"},
+  {"n": "湯田中温泉", "p": "長野県", "r": "chubu", "l": "650年ごろ、智由という僧が見つけたと伝わる温泉地です。", "s": "観光庁の解説文", "u": "onsen-yudanaka.html"},
+  {"n": "道後温泉", "p": "愛媛県", "r": "kansai", "l": "道後温泉本館は、国の重要文化財の公衆浴場です。", "s": "道後温泉事務所", "u": "onsen-dogo.html"},
+  {"n": "渋温泉", "p": "長野県", "r": "chubu", "l": "石畳の温泉街に、9つの外湯（共同の浴場）があります。", "s": "渋温泉旅館組合", "u": "onsen-shibu.html"},
+  {"n": "酸ヶ湯温泉", "p": "青森県", "r": "tohoku", "l": "名物は「ヒバ千人風呂」。広さは160畳もあります。", "s": "酸ヶ湯温泉", "u": "onsen-sukayu.html"},
+  {"n": "山中温泉", "p": "石川県", "r": "chubu", "l": "松尾芭蕉が愛したと伝わる、渓谷の温泉地です。", "s": "山中温泉観光協会", "u": "onsen-yamanaka.html"},
+  {"n": "城崎温泉", "p": "兵庫県", "r": "kansai", "l": "趣のちがう共同浴場をめぐる「外湯めぐり」の町です。", "s": "城崎温泉観光協会", "u": "onsen-kinosaki.html"},
+  {"n": "銀山温泉", "p": "山形県", "r": "tohoku", "l": "大正の面影を残す町並みに、ガス灯がともります。", "s": "銀山温泉の公式サイト", "u": "onsen-ginzan.html"},
+  {"n": "下呂温泉", "p": "岐阜県", "r": "chubu", "l": "「日本三名泉」のひとつに数えられています。", "s": "下呂温泉観光協会", "u": "onsen-gero.html"},
+  {"n": "湯の峰温泉", "p": "和歌山県", "r": "kansai", "l": "世界遺産に登録された「つぼ湯」に、入ることができます。", "s": "熊野本宮観光協会", "u": "onsen-yunomi.html"},
+  {"n": "黒川温泉", "p": "熊本県", "r": "kyushu", "l": "「入湯手形」を手に、湯めぐりを楽しむ温泉地です。", "s": "黒川温泉の公式サイト", "u": "onsen-kurokawa.html"},
+  {"n": "草津温泉", "p": "群馬県", "r": "kanto", "l": "町のまんなかの「湯畑」から、湯がこんこんと湧いています。", "s": "草津町", "u": "onsen-kusatsu.html"},
+  {"n": "肘折温泉", "p": "山形県", "r": "tohoku", "l": "春から秋まで、温泉街で毎朝「朝市」が開かれます。", "s": "肘折温泉の公式サイト", "u": "onsen-hijiori.html"},
+  {"n": "別所温泉", "p": "長野県", "r": "chubu", "l": "『枕草子』の「七久里の湯」は、ここだという説があります。", "s": "別所温泉観光協会", "u": "onsen-bessho.html"},
+  {"n": "川湯温泉", "p": "和歌山県", "r": "kansai", "l": "川底を掘ると湯が湧く川。冬は大きな露天風呂になります。", "s": "熊野本宮観光協会", "u": "onsen-kawayu.html"},
+  {"n": "定山渓温泉", "p": "北海道", "r": "hokkaido", "l": "慶応2年（1866年）に開かれた、渓谷の温泉地です。", "s": "定山渓観光協会", "u": "onsen-jozankei.html"},
+  {"n": "小浜温泉", "p": "長崎県", "r": "kyushu", "l": "海辺に、長さ105mの足湯があります。", "s": "雲仙観光情報サイト", "u": "onsen-obama.html"},
+  {"n": "万座温泉", "p": "群馬県", "r": "kanto", "l": "標高1,800mの高原に、乳白色の湯が湧いています。", "s": "万座しぜん情報館", "u": "onsen-manza.html"},
+  {"n": "蔵王温泉", "p": "山形県", "r": "tohoku", "l": "日本武尊の遠征に従った人が見つけた、と伝わります。", "s": "蔵王温泉観光協会", "u": "onsen-zao.html"},
+  {"n": "宇奈月温泉", "p": "富山県", "r": "chubu", "l": "四季の黒部峡谷を望む、透明な湯の温泉地です。", "s": "宇奈月温泉旅館協同組合", "u": "onsen-unazuki.html"},
+  {"n": "三朝温泉", "p": "鳥取県", "r": "kansai", "l": "白い狼の伝説が残る、開湯850年以上の温泉地です。", "s": "三朝温泉観光協会", "u": "onsen-misasa.html"},
+  {"n": "洞爺湖温泉", "p": "北海道", "r": "hokkaido", "l": "春から秋まで、湖に花火があがる温泉地です。", "s": "洞爺湖温泉観光協会", "u": "onsen-toyako.html"},
+  {"n": "雲仙温泉", "p": "長崎県", "r": "kyushu", "l": "湯けむりの「雲仙地獄」を、夜に歩くツアーがあります。", "s": "雲仙観光情報サイト", "u": "onsen-unzen.html"},
+  {"n": "法師温泉", "p": "群馬県", "r": "kanto", "l": "湯船の足元から湯が湧く、山あいの一軒宿です。", "s": "法師温泉 長寿館", "u": "onsen-hoshi.html"},
+  {"n": "鳴子温泉郷", "p": "宮城県", "r": "tohoku", "l": "鳴子・東鳴子・川渡・中山平・鬼首、5つの温泉地の集まりです。", "s": "鳴子温泉郷観光協会", "u": "onsen-naruko.html"},
+  {"n": "山代温泉", "p": "石川県", "r": "chubu", "l": "「あいうえお」の五十音図が生まれた地、とされています。", "s": "山代温泉観光協会", "u": "onsen-yamashiro.html"},
+  {"n": "有馬温泉", "p": "兵庫県", "r": "kansai", "l": "褐色の「金泉」と透明な「銀泉」、2つの湯があります。", "s": "有馬温泉観光協会", "u": "onsen-arima.html"},
+  {"n": "層雲峡温泉", "p": "北海道", "r": "hokkaido", "l": "大雪山のふもとの渓谷。冬は「氷瀑まつり」があります。", "s": "層雲峡観光協会", "u": "onsen-sounkyo.html"},
+  {"n": "別府温泉", "p": "大分県", "r": "kyushu", "l": "市内で、7種類の泉質が確認されています。", "s": "別府市", "u": "onsen-beppu.html"},
+];
+/*/yz:ittou*/
+(function(){
+  const $=i=>document.getElementById(i),d=Math.floor((Date.now()+10800000)/86400000),t=ITTOU[d%ITTOU.length];
+  $('ittouImg').src='img/gotochi/'+t.r+'.webp';
+  $('ittouName').textContent=t.n;$('ittouPref').textContent=t.p;
+  (t.l.match(/[^、]+、?/g)||[]).forEach(x=>{const e=document.createElement('span');e.textContent=x;$('ittouLine').appendChild(e);});$('ittouSrc').textContent='参考: '+t.s;
+  const b=$('ittouBtn');b.href=t.u;b.setAttribute('aria-label',t.n+'のページを見る');
+  b.addEventListener('click',()=>{if(window.gtag)gtag('event','ittou_click',{item_id:t.n});});
+  $('ittou').hidden=false;
+})();
+</script>
 
 <section id="quiz-daily">
   <div class="qd-in">
@@ -1110,9 +1188,10 @@ const NEWS=[
 ];
 /* 記事（サイト内コンテンツ） */
 const ARTICLES=[
+  {date:'2026-12-23',tag:'温泉文化',title:'冬至にゆず湯に入る由来 — 1838年の本に残る「柚湯」',img:'img/yuzu-steam-mono.webp',url:'articles/toji-yuzuyu.html'},
   {date:'2026-12-21',tag:'温泉の作法',title:'浴衣の着方 — 右前・帯の結び方・旅館マナー完全ガイド',img:'img/tanjun-onsen.webp',url:'articles/yukata-kikata.html'},
   {date:'2026-12-21',tag:'温泉の作法',title:'入浴マナー — 知らないと恥をかく22のルール',img:'img/3.png',url:'articles/nyuyoku-manner.html'},
-  {date:'2026-12-21',tag:'温泉文化',title:'湯治とは — 江戸時代から続く「温泉で体を治す」文化と現代の実践',img:'img/5.png',url:'articles/toji-toha.html'},
+  {date:'2026-12-21',tag:'温泉文化',title:'湯治とは — 江戸時代から続く温泉に泊まって体を休める文化と、現代の実践',img:'img/5.png',url:'articles/toji-toha.html'},
   {date:'2026-12-21',tag:'温泉文化',title:'秘湯とは — 日本秘湯を守る会・3つの条件・全国の秘湯ゾーン',img:'img/tanjun-onsen.webp',url:'articles/hiyu-toha.html'},
   {date:'2026-12-20',tag:'箱根温泉',title:'箱根温泉 — 17の温泉地、多彩な泉質が生まれる理由',img:'img/3.png',url:'onsen-hakone.html'},
   {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',img:'img/5.png',url:'onsen-arima.html'},
@@ -1134,7 +1213,7 @@ const TYPES={
   alkali:{name:'とろける系センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',why:'湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'},{n:'飯坂温泉',u:'onsen-iizaka.html'}],img:'img/result-alkali.jpg'},
   bicarb:{name:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',why:'炭酸水素塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が炭酸水素イオンの温泉。環境省の冊子は、俗にいう「美人の湯」と紹介しています。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'龍神温泉',u:'onsen-ryujin.html'}],img:'img/result-bicarb.jpg'},
   chloride:{name:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
+  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'鹿教湯温泉',u:'onsen-kakeyu.html'}],img:'img/result-simple.jpg'},
   acid:{name:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'酸性泉の基準は、水素イオンが湯1kgあたり1mg以上。環境省の冊子は、酸性が強いと入浴で皮膚にしみ、口にすると酸味があると説明しています。日本では各地で見られる泉質です。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
   iron:{name:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'含鉄泉の基準は、総鉄イオンが湯1kgあたり20mg以上。湧き出して空気にふれると鉄の酸化が進み、赤褐色に変わります。',places:[{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'温泉津温泉',u:'onsen-yunotsu.html'},{n:'関温泉',u:'onsen-seki.html'}],img:'img/result-chloride.jpg'},
   co2:{name:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'白骨温泉',u:'onsen-shirahone.html'}],img:'img/result-simple.jpg'},

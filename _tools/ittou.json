@@ -1,0 +1,209 @@
+{
+ "note": "トップの「きょうの一湯」。line は src_url を実際に開いて確かめた文だけ。効能・「日本一」は書かない。32字くらいまで",
+ "items": [
+  {
+   "url": "onsen-kusatsu.html",
+   "line": "町のまんなかの「湯畑」から、湯がこんこんと湧いています。",
+   "src": "草津町",
+   "src_url": "https://www.town.kusatsu.gunma.jp/s013/040/020/1485254967207/index.html"
+  },
+  {
+   "url": "onsen-manza.html",
+   "line": "標高1,800mの高原に、乳白色の湯が湧いています。",
+   "src": "万座しぜん情報館",
+   "src_url": "https://www.manzanc.jp/visitors-guide/guidance/about-manza"
+  },
+  {
+   "url": "onsen-hoshi.html",
+   "line": "湯船の足元から湯が湧く、山あいの一軒宿です。",
+   "src": "法師温泉 長寿館",
+   "src_url": "https://hoshi-onsen.com/"
+  },
+  {
+   "url": "onsen-akiu.html",
+   "line": "「名取の御湯」の名を、天皇から賜ったと伝わります。",
+   "src": "秋保温泉旅館組合",
+   "src_url": "https://akiuonsenkumiai.com/whats.html"
+  },
+  {
+   "url": "onsen-asamushi.html",
+   "line": "麻を蒸すのに湯を使ったことが、名の由来と伝わります。",
+   "src": "浅虫温泉観光協会",
+   "src_url": "https://www.asamushi.com/about/"
+  },
+  {
+   "url": "onsen-sakunami.html",
+   "line": "寛政8年（1796年）に開かれた、「仙台の奥座敷」です。",
+   "src": "作並温泉旅館組合",
+   "src_url": "https://www.sakunami-spa.jp/history"
+  },
+  {
+   "url": "onsen-sukayu.html",
+   "line": "名物は「ヒバ千人風呂」。広さは160畳もあります。",
+   "src": "酸ヶ湯温泉",
+   "src_url": "https://www.sukayu.jp/"
+  },
+  {
+   "url": "onsen-ginzan.html",
+   "line": "大正の面影を残す町並みに、ガス灯がともります。",
+   "src": "銀山温泉の公式サイト",
+   "src_url": "https://www.ginzanonsen.jp/"
+  },
+  {
+   "url": "onsen-hijiori.html",
+   "line": "春から秋まで、温泉街で毎朝「朝市」が開かれます。",
+   "src": "肘折温泉の公式サイト",
+   "src_url": "https://hijiori.jp/asaichi/"
+  },
+  {
+   "url": "onsen-zao.html",
+   "line": "日本武尊の遠征に従った人が見つけた、と伝わります。",
+   "src": "蔵王温泉観光協会",
+   "src_url": "https://zao-spa.or.jp/onsen/"
+  },
+  {
+   "url": "onsen-naruko.html",
+   "line": "鳴子・東鳴子・川渡・中山平・鬼首、5つの温泉地の集まりです。",
+   "src": "鳴子温泉郷観光協会",
+   "src_url": "https://www.naruko.gr.jp/"
+  },
+  {
+   "url": "onsen-kakeyu.html",
+   "line": "鹿に姿を変えた菩薩が、湯の場所を教えたと伝わります。",
+   "src": "環境省の計画書",
+   "src_url": "https://www.env.go.jp/nature/onsen/area/pdf/hoyo_032.pdf"
+  },
+  {
+   "url": "onsen-shimobe.html",
+   "line": "武田信玄の隠し湯と伝わる、ぬるめの湯が多い温泉地です。",
+   "src": "環境省の計画書",
+   "src_url": "https://www.env.go.jp/nature/onsen/area/pdf/hoyo_030.pdf"
+  },
+  {
+   "url": "onsen-tsukioka.html",
+   "line": "大正4年、石油を掘っているときに偶然湧いた湯です。",
+   "src": "月岡温泉旅館組合",
+   "src_url": "https://www.tsukiokaonsen.gr.jp/"
+  },
+  {
+   "url": "onsen-yudanaka.html",
+   "line": "650年ごろ、智由という僧が見つけたと伝わる温泉地です。",
+   "src": "観光庁の解説文",
+   "src_url": "https://www.mlit.go.jp/tagengo-db/common/001555232.pdf"
+  },
+  {
+   "url": "onsen-shibu.html",
+   "line": "石畳の温泉街に、9つの外湯（共同の浴場）があります。",
+   "src": "渋温泉旅館組合",
+   "src_url": "https://www.shibuonsen.net/spa/"
+  },
+  {
+   "url": "onsen-yamanaka.html",
+   "line": "松尾芭蕉が愛したと伝わる、渓谷の温泉地です。",
+   "src": "山中温泉観光協会",
+   "src_url": "https://yamanaka-spa.or.jp/"
+  },
+  {
+   "url": "onsen-gero.html",
+   "line": "「日本三名泉」のひとつに数えられています。",
+   "src": "下呂温泉観光協会",
+   "src_url": "https://www.gero-spa.com/"
+  },
+  {
+   "url": "onsen-bessho.html",
+   "line": "『枕草子』の「七久里の湯」は、ここだという説があります。",
+   "src": "別所温泉観光協会",
+   "src_url": "https://www.bessho-spa.jp/history/"
+  },
+  {
+   "url": "onsen-unazuki.html",
+   "line": "四季の黒部峡谷を望む、透明な湯の温泉地です。",
+   "src": "宇奈月温泉旅館協同組合",
+   "src_url": "https://www.unazuki-onsen.com/"
+  },
+  {
+   "url": "onsen-yamashiro.html",
+   "line": "「あいうえお」の五十音図が生まれた地、とされています。",
+   "src": "山代温泉観光協会",
+   "src_url": "https://www.yamashiro-spa.or.jp/"
+  },
+  {
+   "url": "onsen-dogo.html",
+   "line": "道後温泉本館は、国の重要文化財の公衆浴場です。",
+   "src": "道後温泉事務所",
+   "src_url": "https://dogo.jp/onsen/honkan"
+  },
+  {
+   "url": "onsen-kinosaki.html",
+   "line": "趣のちがう共同浴場をめぐる「外湯めぐり」の町です。",
+   "src": "城崎温泉観光協会",
+   "src_url": "https://kinosaki-spa.gr.jp/about/spa/7onsen/"
+  },
+  {
+   "url": "onsen-yunomi.html",
+   "line": "世界遺産に登録された「つぼ湯」に、入ることができます。",
+   "src": "熊野本宮観光協会",
+   "src_url": "https://www.hongu.jp/onsen/yunomine/tuboyu/"
+  },
+  {
+   "url": "onsen-kawayu.html",
+   "line": "川底を掘ると湯が湧く川。冬は大きな露天風呂になります。",
+   "src": "熊野本宮観光協会",
+   "src_url": "https://www.hongu.jp/onsen/kawayu/senninburo/"
+  },
+  {
+   "url": "onsen-misasa.html",
+   "line": "白い狼の伝説が残る、開湯850年以上の温泉地です。",
+   "src": "三朝温泉観光協会",
+   "src_url": "https://misasaonsen.jp/"
+  },
+  {
+   "url": "onsen-arima.html",
+   "line": "褐色の「金泉」と透明な「銀泉」、2つの湯があります。",
+   "src": "有馬温泉観光協会",
+   "src_url": "https://www.arima-onsen.com/"
+  },
+  {
+   "url": "onsen-jozankei.html",
+   "line": "慶応2年（1866年）に開かれた、渓谷の温泉地です。",
+   "src": "定山渓観光協会",
+   "src_url": "https://jozankei.jp/"
+  },
+  {
+   "url": "onsen-toyako.html",
+   "line": "春から秋まで、湖に花火があがる温泉地です。",
+   "src": "洞爺湖温泉観光協会",
+   "src_url": "https://www.laketoya.com/event/fireworks/"
+  },
+  {
+   "url": "onsen-sounkyo.html",
+   "line": "大雪山のふもとの渓谷。冬は「氷瀑まつり」があります。",
+   "src": "層雲峡観光協会",
+   "src_url": "https://www.sounkyo.net/"
+  },
+  {
+   "url": "onsen-kurokawa.html",
+   "line": "「入湯手形」を手に、湯めぐりを楽しむ温泉地です。",
+   "src": "黒川温泉の公式サイト",
+   "src_url": "https://www.kurokawaonsen.or.jp/"
+  },
+  {
+   "url": "onsen-obama.html",
+   "line": "海辺に、長さ105mの足湯があります。",
+   "src": "雲仙観光情報サイト",
+   "src_url": "https://www.unzen.org/"
+  },
+  {
+   "url": "onsen-unzen.html",
+   "line": "湯けむりの「雲仙地獄」を、夜に歩くツアーがあります。",
+   "src": "雲仙観光情報サイト",
+   "src_url": "https://www.unzen.org/"
+  },
+  {
+   "url": "onsen-beppu.html",
+   "line": "市内で、7種類の泉質が確認されています。",
+   "src": "別府市",
+   "src_url": "https://www.city.beppu.oita.jp/sangyou/onsen/detail4.html"
+  }
+ ]
+}

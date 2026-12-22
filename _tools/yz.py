@@ -149,6 +149,42 @@ def build_trivia():
     return len(uniq)
 
 
+def ittou_order(items):
+    """同じ地方が続かないように並べる。残りの多い地方から順に取り、直前と同じ地方は避ける。"""
+    left, out = list(items), []
+    while left:
+        cnt = {}
+        for e in left:
+            cnt[e["region"]] = cnt.get(e["region"], 0) + 1
+        prev = out[-1]["region"] if out else None
+        cand = [r for r in cnt if r != prev] or list(cnt)
+        r = max(cand, key=lambda x: cnt[x])
+        e = next(x for x in left if x["region"] == r)
+        left.remove(e)
+        out.append(e)
+    return out
+
+
+def build_ittou():
+    """トップの「きょうの一湯」を _tools/ittou.json（公式ページで確かめた一言）から作る。日付から決まる。"""
+    ents = {e["url"]: e for e in onsen_entries()}
+    rows = []
+    for it in json.loads(read("_tools/ittou.json"))["items"]:
+        assert it["url"] in ents, f"ittou.json に、一覧に無いページがある: {it['url']}"
+        assert it["src_url"].startswith("https://"), f"ittou.json に出典が無い: {it['url']}"
+        bad = [w for w in DISEASE + SCRIPT_WATCH + ["美肌", "効く", "効能"] if w in it["line"]]
+        assert not bad and len(it["line"]) <= 34, f"ittou.json の一言を直す: {it['line']} {bad}"
+        e = ents[it["url"]]
+        rows.append({"n": e["name"], "p": e["pref"], "r": e["region"], "l": it["line"], "s": it["src"], "u": it["url"], "region": e["region"]})
+    rows = ittou_order(rows)
+    js = "const ITTOU=[\n" + "".join("  " + json.dumps({k: v for k, v in r.items() if k != "region"}, ensure_ascii=False) + ",\n" for r in rows) + "];\n"
+    s = read("index.html")
+    a, b = "/*yz:ittou*/\n", "/*/yz:ittou*/"
+    i, j = s.index(a) + len(a), s.index(b)
+    write("index.html", s[:i] + js + s[j:])
+    return len(rows)
+
+
 def build_quiz():
     """トップの「今日のクイズ」を、確認済みのデータだけから作る。
     泉質の基準（senshitsu.json）と、温泉地の所在地（onsen-list.html の一覧）。"""
@@ -448,6 +484,7 @@ def build():
     import hikaku
     import shindan
     shindan.build(sys.modules[__name__])
+    print(f"build: きょうの一湯 {build_ittou()} か所（_tools/ittou.json から）")
     print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
