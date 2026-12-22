@@ -126,6 +126,53 @@ def build_trivia():
     return len(uniq)
 
 
+def build_quiz():
+    """トップの「今日のクイズ」を、確認済みのデータだけから作る。
+    泉質の基準（senshitsu.json）と、温泉地の所在地（onsen-list.html の一覧）。"""
+    items = json.loads(read("_tools/senshitsu.json"))["items"]
+    kijun = []
+    for it in items:
+        k = next(p for p in it["points"] if p.startswith("基準は"))
+        kijun.append((it["name"], k[len("基準は、"):].rstrip("。"), it["lead"]))
+    sq = []
+    for i, (name, k, lead) in enumerate(kijun):
+        others = [kijun[(i + d) % len(kijun)][1] for d in (3, 5, 7)]
+        c = others[:]
+        a = i % 4
+        c.insert(a, k)
+        sq.append({"q": f"「{name}」の基準として正しいのはどれ？", "c": c, "a": a, "ex": lead})
+    ents = [e for e in onsen_entries() if e["name"] and e["pref"]]
+    prefs = []
+    for e in ents:
+        if e["pref"] not in prefs:
+            prefs.append(e["pref"])
+    pq = []
+    for i, e in enumerate(ents):
+        n = prefs.index(e["pref"])
+        others = [prefs[(n + d) % len(prefs)] for d in (5, 11, 17)]
+        assert e["pref"] not in others and len(set(others)) == 3
+        c = others[:]
+        a = i % 4
+        c.insert(a, e["pref"])
+        pq.append({"q": f"{e['name']}があるのは、どの都道府県？", "c": c, "a": a,
+                   "ex": f"{e['name']}は、{e['pref']}の温泉地です。くわしくは温泉地一覧からどうぞ。"})
+    out, si = [], 0
+    for i, q in enumerate(pq):          # 所在地の問題9つごとに、泉質の問題を1つはさむ
+        if i % 9 == 0 and si < len(sq):
+            out.append(sq[si])
+            si += 1
+        out.append(q)
+    out += sq[si:]
+    js = "const QUIZ=[\n" + "".join(
+        "  {q:%s,c:%s,a:%d,ex:%s},\n" % (json.dumps(q["q"], ensure_ascii=False), json.dumps(q["c"], ensure_ascii=False),
+                                          q["a"], json.dumps(q["ex"], ensure_ascii=False)) for q in out) + "];\n"
+    s = read("index.html")
+    a, b = "/*yz:quiz*/\n", "/*/yz:quiz*/"
+    i, j = s.index(a) + len(a), s.index(b)
+    write("index.html", s[:i] + js + s[j:])
+    return len(out)
+
+
 def build_sitemap():
     rows = []
     for p in pages():
@@ -156,7 +203,7 @@ def build():
     import hikaku
     import shindan
     shindan.build(sys.modules[__name__])
-    print(f"build: 豆知識 {build_trivia()} 件（senshitsu.json から）")
+    print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     n = build_sitemap()
