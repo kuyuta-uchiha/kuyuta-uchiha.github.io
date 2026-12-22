@@ -487,11 +487,11 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
         </div>
         <div class="rother-places" id="rOtherPlaces"></div>
+        <p style="font-size:15px;color:#5a3e1a;margin:18px 0 8px;">広告：予約サイトへのリンクです</p>
         <div class="rbook-row" id="rBookRow">
-          <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="nofollow noopener">じゃらん</a>
-          <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="nofollow noopener">楽天トラベル</a>
-          <a class="rbook-btn" id="rBookIkyu" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" target="_blank" rel="nofollow noopener">一休.com</a>
-          <a class="rbook-btn" id="rBookYahoo" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="nofollow noopener">Yahoo!トラベル</a>
+          <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="sponsored nofollow noopener">じゃらん</a>
+          <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="sponsored nofollow noopener">楽天トラベル</a>
+          <a class="rbook-btn" id="rBookIkyu" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" target="_blank" rel="sponsored nofollow noopener">一休.com</a>
         </div>
         <div class="res-share">
           <button class="share-btn share-x" onclick="shareX()">𝕏 でシェア</button>
@@ -514,7 +514,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">他の診断との違い</p>
-        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">「病気・症状ベース（医療的適応症（効果が期待できる症状））」の診断ツールとは設計が異なります。ゆずかんは体感・旅スタイルの好みから泉質を選ぶ設計で、温泉旅行を検討しているすべての人が使えることを目指しています。</p>
+        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">「病気・症状ベース（医療的適応症）」の診断ツールとは設計が異なります。ゆずかんは体感・旅スタイルの好みから泉質を選ぶ設計で、温泉旅行を検討しているすべての人が使えることを目指しています。</p>
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">データソース</p>
@@ -1202,7 +1202,6 @@ function displayResult(key){
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
   const biku=document.getElementById('rBookIkyu');if(biku)biku.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE';
-  const byah=document.getElementById('rBookYahoo');if(byah)byah.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const imgWrap=document.getElementById('rImgWrap');
   const img=document.getElementById('rImg');
   if(r.img){imgWrap.style.display='block';img.src=r.img;img.alt=r.sense;}else{imgWrap.style.display='none';}
@@ -1289,6 +1288,7 @@ if(navToggle&&hdrNav){
 </section>
 <footer style="background:#1c1008;color:rgba(247,241,232,.5);padding:32px 48px;font-size:15px;line-height:2;text-align:center;">
   <p style="margin:0 0 8px;">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</p>
+  <p style="margin:0 0 8px;">本サイトはアフィリエイト広告を利用しています。</p>
   <p style="margin:0;opacity:.6;">© 2026 ゆずかん — 久由田 うちは</p>
 </footer>
 <script>(function(){var vs=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.play();});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){});}}else{e.target.pause();}});},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v);});})();</script>

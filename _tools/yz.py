@@ -14,6 +14,7 @@ REGION_LABEL = {"hokkaido": "北海道", "tohoku": "東北", "kanto": "関東", 
 NO_INDEX = {"404.html"}
 BANNED = ["が治る", "を治す", "治ります", "に効く", "効きます", "効果があります", "効能があります",
           "必ず治", "完全に治る", "完全に治り", "万病"]
+DISEASE = ["水虫", "婦人病", "動脈硬化", "皮膚病", "アトピー", "胃腸病", "消化器病", "痛風", "リウマチ"]
 HEDGE = ["と言われ", "といわれ", "とされ", "と伝わ", "と伝え", "と記録", "という", "とも", "？", "ではなく", "ではありません", "」"]
 OLD_COLORS = ["#3a7a68", "#5a9a88", "#7a9e95", "#edf4f1", "#0d1f17"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u26FF\u2705\u274C\u2728]")
@@ -190,6 +191,13 @@ def lint():
             if os.path.exists(f) and os.path.getsize(f) > 400_000:
                 E(f"重い画像 {m.group(1)}（{os.path.getsize(f)//1000}KB）")
         vt = visible_text(s)
+        if "a8.net" in s and "広告" not in vt:
+            E("予約リンクがあるのに「広告」の表示がない")
+        if "効果が期待できる症状" in vt:
+            E("適応症の見出しが古い形（「適応症」だけにする）")
+        for w in DISEASE:
+            if w in vt:
+                W(f"病名「{w}」がある（効くと読めないか確かめる）")
         for w in BANNED:
             for m in re.finditer(re.escape(w), vt):
                 tail = vt[m.end():m.end() + 24]

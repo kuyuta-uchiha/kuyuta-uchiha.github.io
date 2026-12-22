@@ -13,7 +13,7 @@ RAKUTEN = ("https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&
            "%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252F"
            "travel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F")
 IKYU = "https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE"
-GENERAL = "筋肉や関節のこわばり、冷え性、疲労回復、健康増進など（療養泉の一般的適応症）"
+GENERAL = "筋肉や関節の慢性的な痛み・こわばり、冷え性、疲労回復、健康増進など（療養泉の一般的適応症）"
 REQUIRED = ["slug", "name", "addr", "pref", "region", "type", "type_list", "ph", "temp", "main_ion", "title_feat",
             "lead", "desc", "summary_points", "h2_1", "h3_1", "p1", "p2", "hint", "h3_2", "p3", "p_hist",
             "faqs", "refs", "related", "same_type", "copy"]
@@ -45,6 +45,17 @@ def check(o):
     errs += [f"断定的な効能表現: {w}" for w in ysite.BANNED if w in blob]
     if ysite.EMOJI.search(blob):
         errs.append("絵文字がある")
+    errs += [f"病名がある（適応症は定型文だけにする）: {w}" for w in ysite.DISEASE if w in blob]
+    if "tekiou" in o:
+        errs.append("tekiou は指定できない（適応症は定型文に固定）")
+    if not o.get("allow_thin"):
+        # 会議（2026-12-22）の決定: 数字の無いページ、歴史が1文のページは出さない
+        if not (re.search(r"\d", o["ph"]) or re.search(r"\d", o["temp"])):
+            errs.append("pH か泉温のどちらかは、出典で確かめた数値が要る（確かめられない温泉地は後回しにする）")
+        if len(o["p_hist"]) < 60:
+            errs.append(f"歴史が短い（{len(o['p_hist'])}字。出典で確かめられる範囲で60字以上）")
+        if len(o["p1"]) + len(o["p2"]) < 160:
+            errs.append(f"特徴の本文が短い（{len(o['p1']) + len(o['p2'])}字。その温泉地だけの事実を160字以上）")
     names = {e["name"]: e["url"] for e in ysite.onsen_entries()}
     if names.get(o["name"], f'onsen-{o["slug"]}.html') != f'onsen-{o["slug"]}.html':
         errs.append(f'同じ温泉地のページが既にある: {names[o["name"]]}')
