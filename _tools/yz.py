@@ -173,6 +173,52 @@ def build_quiz():
     return len(out)
 
 
+def webp_info(path):
+    """WebP の (幅, 高さ, 透明を持つか) を返す。読めなければ None。"""
+    b = open(path, "rb").read(64)
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        return None
+    k = b[12:16]
+    if k == b"VP8X":
+        return (1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little"), bool(b[20] & 0x10))
+    if k == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        return (1 + (n & 0x3FFF), 1 + ((n >> 14) & 0x3FFF), bool((n >> 28) & 1))
+    if k == b"VP8 ":
+        return (int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF, False)
+    return None
+
+
+def hero_name(page):
+    """題名の絵のファイル名（拡張子なし）。診断のタイプ別ページは shindan-キー。"""
+    base = os.path.basename(page)[:-5]
+    return "shindan-" + base if page.startswith("shindan/") else base
+
+
+def build_hero_figs():
+    """題名の帯（art-hero）のあるページに、img/hero/名前.webp があれば題名の下へ入れる。無ければ外す。"""
+    n = 0
+    for p in pages():
+        s = read(p)
+        if '<section class="art-hero">' not in s:
+            continue
+        s2 = re.sub(r"\n  <!--yz:herofig-->.*?<!--/yz:herofig-->", "", s, flags=re.S)
+        rel = f"img/hero/{hero_name(p)}.webp"
+        if os.path.exists(os.path.join(ROOT, rel)):
+            info = webp_info(os.path.join(ROOT, rel))
+            wh = f' width="{info[0]}" height="{info[1]}"' if info else ""
+            pre = "../" * p.count("/")
+            fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}" alt=""{wh}'
+                   f' decoding="async" style="max-width:100%;height:auto"></figure><!--/yz:herofig-->')
+            i = s2.index('<section class="art-hero">')
+            j = s2.index("</section>", i)
+            s2 = s2[:j].rstrip("\n") + fig + "\n" + s2[j:]
+            n += 1
+        if s2 != s:
+            write(p, s2)
+    return n
+
+
 def build_sitemap():
     rows = []
     for p in pages():
@@ -206,6 +252,7 @@ def build():
     print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
+    print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
@@ -265,6 +312,16 @@ def lint():
     titles, descs = {}, {}
     ents = onsen_entries()
     listed = {e["url"] for e in ents}
+    # 題名の絵（img/hero/）: 名前がページと合っているか、重すぎないか
+    heroes = {hero_name(p) for p in ps if '<section class="art-hero">' in read(p)}
+    for f in sorted(glob.glob(os.path.join(ROOT, "img", "hero", "*"))):
+        b = os.path.basename(f)
+        if not b.endswith(".webp"):
+            errs.append(f"img/hero/{b}: WebP ではない（_tools/hero_img.py で置く）")
+        elif b[:-5] not in heroes:
+            errs.append(f"img/hero/{b}: 対応するページがない（名前はページのファイル名から .html を取ったもの）")
+        elif os.path.getsize(f) > 250 * 1024:
+            warns.append(f"img/hero/{b}: 重い（{os.path.getsize(f) // 1024}KB）。_tools/hero_img.py で置き直す")
     for p in ps:
         s = read(p)
         E = lambda m: errs.append(f"{p}: {m}")

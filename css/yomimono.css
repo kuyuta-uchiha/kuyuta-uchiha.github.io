@@ -43,6 +43,11 @@ a:hover{text-decoration:underline;}
 .art-hero-title em,.art-hero-title span{font-style:normal;color:var(--sage);}
 .art-hero-yomi{font-size:15px;letter-spacing:3px;color:var(--mist);margin:-20px 0 28px;}
 .art-hero-lead{font-size:clamp(16px,2vw,20px);color:var(--mist);line-height:2;max-width:none;}
+/* 題名の絵: 題名の帯と同じ地に、線画をそのまま置く（絵は img/hero/ に置くと yz.py build が入れる）。
+   multiply は、白い地の絵でも地の色になじませるため */
+.art-hero-fig{margin:36px auto 0;max-width:720px;}
+.art-hero-fig img{display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+.art-hero:has(.art-hero-fig){padding-bottom:5vh;}
 
 /* 本文 */
 .art-body{padding-top:10vh;padding-bottom:4vh;}
@@ -156,6 +161,8 @@ small{font-size:15px;}
   .nav-sep{display:none;}
   .art-bread{padding-top:14px;}
   .art-hero{padding-top:6vh;padding-bottom:6vh;}
+  .art-hero-fig{margin-top:28px;}
+  .art-hero:has(.art-hero-fig){padding-bottom:4vh;}
   .art-body{padding-top:6vh;padding-bottom:2vh;}
   .art-h2{margin-bottom:32px;}
   .art-points{padding:20px 20px;}
