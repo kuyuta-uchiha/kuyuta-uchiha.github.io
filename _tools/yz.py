@@ -122,6 +122,26 @@ def lastmod(p):
     return d or datetime.date.today().isoformat()
 
 
+def build_top_links():
+    """トップの地図に出す地方ごとの掲載数と、泉質の解説への入口を作る。数と名前を手で書かないため。"""
+    s = read("index.html")
+    lab = dict(re.findall(r"(\w+):'([^']+)'", re.search(r"const REGION_LABEL=\{(.*?)\}", read("onsen-list.html")).group(1)))
+    order = re.findall(r"'(\w+)'", re.search(r"const REGION_ORDER=\[(.*?)\]", read("onsen-list.html")).group(1))
+    cnt = {}
+    for e in onsen_entries():
+        cnt[e["region"]] = cnt.get(e["region"], 0) + 1
+    js = "const JREG={" + ",".join("%s:{n:%s,c:%d}" % (k, json.dumps(lab[k], ensure_ascii=False), cnt.get(k, 0)) for k in order) + "};\n"
+    a, b = "/*yz:regions*/\n", "/*/yz:regions*/"
+    i, j = s.index(a) + len(a), s.index(b)
+    s = s[:i] + js + s[j:]
+    items = json.loads(read("_tools/senshitsu.json"))["items"]
+    html = '<div class="types-nav">' + "".join(f'<a href="articles/{it["slug"]}.html">{esc(it["name"])}</a>' for it in items) + "</div>"
+    a, b = "<!--yz:senlinks-->", "<!--/yz:senlinks-->"
+    i, j = s.index(a) + len(a), s.index(b)
+    write("index.html", s[:i] + html + s[j:])
+    return len(order), len(items)
+
+
 def build_trivia():
     """トップの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。"""
     items = json.loads(read("_tools/senshitsu.json"))["items"]
@@ -485,7 +505,9 @@ def build():
     import shindan
     shindan.build(sys.modules[__name__])
     print(f"build: 今日の一湯 {build_ittou()} か所（_tools/ittou.json から）")
-    print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
+    if "/*yz:trivia*/" in read("index.html"):   # 豆知識とクイズは 2026-12-23 にトップから外した。置き場所ができたら戻す
+        print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
+    print("build: トップの入口 地方 %d・泉質 %d" % build_top_links())
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")

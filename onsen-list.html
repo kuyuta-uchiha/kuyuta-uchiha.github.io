@@ -105,7 +105,7 @@ footer{background:var(--deep);padding:48px;text-align:center;}
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
-  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="index.html#types">泉質</a><a href="index.html#seibun">成分</a><a href="index.html#haku">白濁</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="articles/#senshitsu">泉質の解説</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
 </header>
 <div class="bread"><a href="index.html">トップ</a><span>/</span>温泉地一覧</div>
 
@@ -319,6 +319,8 @@ document.querySelectorAll('[data-type]').forEach(btn=>{
 });
 document.getElementById('searchInput').addEventListener('input',render);
 render();
+/* トップの地図から来たとき（?region=tohoku など）は、その地方を選んだ状態で開く */
+(function(){const k=new URLSearchParams(location.search).get('region');const b=k&&k!=='all'&&document.querySelector('.filter-btn[data-region="'+k+'"]');if(b){b.click();b.scrollIntoView({block:'center'});}})();
 </script>
 <aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のもので、医療的な診断・治療・アドバイスの代わりになるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:right;padding:16px 0 0;opacity:.7;"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:72px;"></div>
