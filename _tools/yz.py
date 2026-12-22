@@ -258,6 +258,21 @@ def lint():
                             ("参考・出典", "参考・出典"), ("disclaimer-bar", "免責バー"), ("env.go.jp", "環境省の出典")):
             if need not in s:
                 errs.append(f"{p}: {label}がない")
+    # 読みもの（記事・泉質の解説・掛け流し）は、外枠と幅を css/yomimono.css の決まりにそろえる
+    import yomimono
+    yomi = list(yomimono.PAGES) + [f"articles/{it['slug']}.html" for it in json.loads(read("_tools/senshitsu.json"))["items"]]
+    for p in yomi:
+        s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
+        for need, label in (("/css/yomimono.css", "共通スタイル（css/yomimono.css）"), ('class="art-hdr"', "共通のヘッダー"),
+                            ("disclaimer-bar", "免責バー"), ('class="art-bread"', "パンくず"), ('class="art-hero"', "題名の帯"),
+                            ('class="art-body"', "本文の枠"), ('class="art-notice"', "誤りの連絡先"), ('class="art-footer"', "共通のフッター")):
+            if need not in s:
+                errs.append(f"{p}: {label}がない（python3 _tools/yomimono.py でそろえる）")
+        n_refs = s.count('class="art-refs"')
+        if n_refs != 1:
+            errs.append(f"{p}: 参考・出典が1つでない（{n_refs}個）")
+        if s.find("/css/yomimono.css") < s.rfind("</style>"):
+            errs.append(f"{p}: 共通スタイルは、ページ内の <style> より後に読み込む")
     for e in ents:
         s = read(e["url"]) if os.path.exists(os.path.join(ROOT, e["url"])) else ""
         if s and "<!--yz:sen-->" not in s:
