@@ -182,9 +182,5 @@ small{font-size:15px;}
   .art-table-3 th:first-child,.art-table-3 td:first-child{width:22%;}
   .art-table-3 th:not(:first-child){width:39%;}
 }
-.shindan-aru-label{font-size:17px;font-weight:700;color:#1c1008;margin:0 0 10px;line-height:1.7;}
-.shindan-aru{list-style:none;margin:0 0 28px;padding:0;}
-.shindan-aru li::before{content:"";position:absolute;left:0;top:.82em;width:9px;height:2px;background:#8a3a1a;}
-.shindan-aru li{position:relative;padding-left:18px;font-size:16px;line-height:1.7;margin:0 0 10px;color:#1c1008;}
-.shindan-aru li span{display:inline-block;}
-.shindan-aru li:last-child{margin-bottom:0;}
+.art-hero-lead+.art-btn{margin-top:28px;}
+.art-hero-lead>span{display:inline-block;}
