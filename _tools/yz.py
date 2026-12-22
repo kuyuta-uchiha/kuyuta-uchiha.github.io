@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""ゆずかんの保守ツール。使い方: python3 _tools/yz.py build | lint | all
+
+build: 温泉地一覧の静的リンク・件数表記・sitemap.xml を ONSEN 配列と実ファイルから作り直す。
+lint : 公開前の機械検査。エラーが1件でもあれば終了コード1。
+"""
+import datetime, glob, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_URL = "https://yuzukan.net/"
+REGION_ORDER = ["hokkaido", "tohoku", "kanto", "chubu", "kansai", "kyushu"]
+REGION_LABEL = {"hokkaido": "北海道", "tohoku": "東北", "kanto": "関東", "chubu": "中部",
+                "kansai": "近畿・四国・中国", "kyushu": "九州"}
+NO_INDEX = {"404.html"}
+BANNED = ["が治る", "を治す", "治ります", "に効く", "効きます", "効果があります", "効能があります",
+          "必ず治", "完全に治る", "完全に治り", "万病"]
+HEDGE = ["と言われ", "といわれ", "とされ", "と伝わ", "と伝え", "と記録", "という", "とも", "？", "ではなく", "ではありません", "」"]
+OLD_COLORS = ["#3a7a68", "#5a9a88", "#7a9e95", "#edf4f1", "#0d1f17"]
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u26FF\u2705\u274C\u2728]")
+
+
+def pages():
+    os.chdir(ROOT)
+    return sorted(glob.glob("*.html") + glob.glob("articles/*.html"))
+
+
+def read(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+        return f.read()
+
+
+def write(p, s):
+    with open(os.path.join(ROOT, p), "w", encoding="utf-8") as f:
+        f.write(s)
+
+
+def onsen_entries():
+    """onsen-list.html の ONSEN 配列を辞書のリストで返す。"""
+    s = read("onsen-list.html")
+    block = s[s.index("const ONSEN = ["):]
+    block = block[:block.index("\n];")]
+    out = []
+    for line in block.splitlines():
+        if "url:'" not in line:
+            continue
+        d = {k: (re.search(k + r":'((?:[^'\\]|\\.)*)'", line) or [None, ""])[1]
+             for k in ("name", "pref", "type", "ph", "temp", "region", "url", "copy")}
+        out.append(d)
+    return out
+
+
+def esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def build_static_list():
+    s = read("onsen-list.html")
+    ents = onsen_entries()
+    html = []
+    for r in REGION_ORDER:
+        items = [e for e in ents if e["region"] == r]
+        if not items:
+            continue
+        rows = "".join(
+            f'<a class="list-row" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
+            f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"])}</span>'
+            f'<span class="list-arrow">→</span></a>' for e in items)
+        html.append(f'<div class="region-block"><div class="region-hd"><span class="region-name">{REGION_LABEL[r]}</span>'
+                    f'<span class="region-count">{len(items)}か所</span></div>{rows}</div>')
+    new = '<div id="onsenList">' + "".join(html) + "</div><!--/onsenList-->"
+    s2, n = re.subn(r'<div id="onsenList">.*?</div><!--/onsenList-->|<div id="onsenList"></div>', lambda m: new, s, count=1, flags=re.S)
+    assert n == 1, "onsenList の入れ物が見つかりません"
+    write("onsen-list.html", s2)
+    return len(ents)
+
+
+def sync_counts(total):
+    pats = [(r"全国\d+(温泉地)", rf"全国{total}\1"), (r"全国\d+(ヶ所|か所|件)", rf"全国{total}\1"),
+            (r"\d+(か所の温泉地)", rf"{total}\1"), (r"（\d+か所）", f"（{total}か所）")]
+    for p in ("index.html", "onsen-list.html"):
+        s = read(p)
+        t = s
+        head_end = t.index("</head>") if p == "index.html" else len(t)
+        for a, b in pats:
+            t = re.sub(a, b, t[:head_end]) + t[head_end:] if p == "index.html" else re.sub(a, b, t)
+        if p == "index.html":
+            t = re.sub(r"（\d+か所）", f"（{total}か所）", t)
+        if t != s:
+            write(p, t)
+
+
+def lastmod(p):
+    st = subprocess.run(["git", "status", "--porcelain", "--", p], cwd=ROOT, capture_output=True, text=True).stdout
+    if st.strip():
+        return datetime.date.today().isoformat()
+    d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return d or datetime.date.today().isoformat()
+
+
+def build_sitemap():
+    rows = []
+    for p in pages():
+        if p in NO_INDEX or 'name="robots" content="noindex' in read(p):
+            continue
+        if p == "index.html":
+            loc, pr, cf = "", "1.0", "weekly"
+        elif p == "articles/index.html":
+            loc, pr, cf = "articles/", "0.6", "weekly"
+        elif p == "onsen-list.html":
+            loc, pr, cf = p, "0.9", "weekly"
+        elif p.startswith("onsen-"):
+            loc, pr, cf = p, "0.7", "monthly"
+        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html"):
+            loc, pr, cf = p, "0.8", "monthly"
+        else:
+            loc, pr, cf = p, "0.3", "yearly"
+        rows.append(f"  <url><loc>{BASE_URL}{loc}</loc><lastmod>{lastmod(p)}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "\n".join(rows) + "\n</urlset>\n")
+    return len(rows)
+
+
+def build():
+    total = build_static_list()
+    sync_counts(total)
+    n = build_sitemap()
+    print(f"build: 温泉地 {total} 件 / sitemap {n} URL")
+
+
+def visible_text(s):
+    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", s, flags=re.S)
+    return re.sub(r"<[^>]+>", "", s)
+
+
+def lint():
+    errs, warns = [], []
+    ps = pages()
+    sm = read("sitemap.xml")
+    titles, descs = {}, {}
+    ents = onsen_entries()
+    listed = {e["url"] for e in ents}
+    for p in ps:
+        s = read(p)
+        E = lambda m: errs.append(f"{p}: {m}")
+        W = lambda m: warns.append(f"{p}: {m}")
+        t = re.search(r"<title>(.*?)</title>", s, re.S)
+        d = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
+        c = re.search(r'<link rel="canonical" href="(.*?)"', s)
+        if not t:
+            E("title がない")
+        else:
+            tt = t.group(1).strip()
+            titles.setdefault(tt, []).append(p)
+            if len(tt) > 60:
+                W(f"title が長い（{len(tt)}字）")
+            if "温泉のトリセツ" in tt:
+                E("title に旧サイト名")
+        if p not in NO_INDEX:
+            if not d:
+                E("description がない")
+            else:
+                descs.setdefault(d.group(1), []).append(p)
+                if not 50 <= len(d.group(1)) <= 130:
+                    W(f"description の長さ（{len(d.group(1))}字）")
+            want = BASE_URL + ("" if p == "index.html" else "articles/" if p == "articles/index.html" else p)
+            if not c or c.group(1) != want:
+                E(f"canonical が違う（{c.group(1) if c else 'なし'}）")
+            loc = "" if p == "index.html" else "articles/" if p == "articles/index.html" else p
+            if f"<loc>{BASE_URL}{loc}</loc>" not in sm:
+                E("sitemap に未掲載")
+            if "G-RBK9D4LMJ1" not in s:
+                E("GA4 タグがない")
+        if len(re.findall(r"<h1[\s>]", s)) != 1:
+            E("h1 が1つでない")
+        if 'name="viewport"' not in s:
+            E("viewport がない")
+        for b in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', s, re.S):
+            try:
+                json.loads(b)
+            except Exception as ex:
+                E(f"JSON-LD が壊れている（{ex}）")
+        base = os.path.dirname(p)
+        for h in set(re.findall(r'(?:href|src|poster)="([^"#?]+)(?:[#?][^"]*)?"', s)):
+            if re.match(r"(https?:|mailto:|tel:|data:|//|javascript:)", h) or "${" in h:
+                continue
+            if not os.path.exists(os.path.normpath(os.path.join(ROOT, h.lstrip("/")) if h.startswith("/") else os.path.join(ROOT, base, h))):
+                E(f"リンク切れ {h}")
+        for m in re.finditer(r'<img[^>]*src="([^"]+\.(?:png|jpe?g))"', s):
+            f = os.path.normpath(os.path.join(ROOT, base, m.group(1)))
+            if os.path.exists(f) and os.path.getsize(f) > 400_000:
+                E(f"重い画像 {m.group(1)}（{os.path.getsize(f)//1000}KB）")
+        vt = visible_text(s)
+        for w in BANNED:
+            for m in re.finditer(re.escape(w), vt):
+                tail = vt[m.end():m.end() + 24]
+                (W if any(h in tail for h in HEDGE) else E)(f"効能の言い切り「{vt[max(0, m.start() - 12):m.end() + 8].strip()}」")
+        if EMOJI.search(vt):
+            E("絵文字がある")
+        for col in OLD_COLORS:
+            if col in s:
+                E(f"旧配色 {col}")
+        for m in re.finditer(r"font-size:\s*(\d+(?:\.\d+)?)px", s):
+            if float(m.group(1)) < 15:
+                W(f"15px 未満の文字（{m.group(1)}px）")
+                break
+        if "kuyuta-uchiha.github.io" in s:
+            E("旧URLが残っている")
+        if p.startswith("onsen-") and p != "onsen-list.html":
+            if p not in listed:
+                E("温泉地一覧（ONSEN配列）に未掲載")
+            for need, label in (("FAQPage", "FAQの構造化データ"), ("BreadcrumbList", "パンくずの構造化データ"),
+                                ("ref-section", "参考・出典"), ("disclaimer-bar", "免責バー"), ("a8.net", "予約リンク"),
+                                ("yz-footer", "フッター")):
+                if need not in s:
+                    E(f"{label}がない")
+    for e in ents:
+        if not os.path.exists(os.path.join(ROOT, e["url"])):
+            errs.append(f"onsen-list.html: 一覧にあるがファイルがない {e['url']}")
+    names = {}
+    for e in ents:
+        names.setdefault(e["name"], []).append(e["url"])
+    for k, v in names.items():
+        if len(v) > 1:
+            errs.append(f"onsen-list.html: 同じ温泉地が重複 {k} {v}")
+    for k, v in titles.items():
+        if len(v) > 1:
+            errs.append(f"title が重複: {v}")
+    for k, v in descs.items():
+        if len(v) > 1:
+            errs.append(f"description が重複: {v}")
+    for w in warns:
+        print("注意 ", w)
+    for e in errs:
+        print("エラー", e)
+    print(f"lint: {len(ps)} ページ / エラー {len(errs)} / 注意 {len(warns)}")
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if cmd in ("build", "all"):
+        build()
+    if cmd in ("lint", "all"):
+        sys.exit(lint())

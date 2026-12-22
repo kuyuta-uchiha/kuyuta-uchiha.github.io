@@ -2,3 +2,6 @@ screenshot-*.png
 .DS_Store
 img/.DS_Store
 *.local
+.playwright-mcp/
+__pycache__/
+*.pyc

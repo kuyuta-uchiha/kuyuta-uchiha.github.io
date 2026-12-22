@@ -154,10 +154,13 @@ a:hover{text-decoration:underline;}
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"源泉かけ流しとは","item":"https://yuzukan.net/gensen-kakehagashi.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","name":"源泉掛け流しとは","description":"「源泉掛け流し」って何がいいの？循環ろ過と何が違うの？加温・加水・湯の花・白濁まで、温泉の基本キーワードをやさしく解説します。","url":"https://yuzukan.net/gensen-kakehagashi.html","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"温泉のトリセツ","url":"https://yuzukan.net"},"datePublished":"2026-12-22","author":{"@type":"Organization","name":"温泉のトリセツ","url":"https://yuzukan.net"}}
+{"@context":"https://schema.org","@type":"Article","name":"源泉掛け流しとは","description":"「源泉掛け流し」って何がいいの？循環ろ過と何が違うの？加温・加水・湯の花・白濁まで、温泉の基本キーワードをやさしく解説します。","url":"https://yuzukan.net/gensen-kakehagashi.html","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"},"datePublished":"2026-12-22","author":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"}}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3676871981324414"
      crossorigin="anonymous"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<style id="yz-hdr-fix">@media(max-width:900px){header{flex-wrap:wrap;}header .logo{flex:none;}}</style>
 </head>
 <body>
 
@@ -302,7 +305,7 @@ a:hover{text-decoration:underline;}
     <div class="compare">
       <!-- Card A: 掛け流し -->
       <div class="compare-card compare-card--a" id="cmpA">
-        <video src="img/kakehagashi-flow.mp4" autoplay muted loop playsinline style="width:100%;display:block;border-radius:14px 14px 0 0;aspect-ratio:16/9;object-fit:cover;"></video>
+        <video src="img/kakehagashi-flow.mp4" poster="img/kakehagashi-flow-poster.jpg" preload="none" data-lazy muted loop playsinline style="width:100%;display:block;border-radius:14px 14px 0 0;aspect-ratio:16/9;object-fit:cover;"></video>
         <div class="compare-card-body">
           <span class="compare-label">SOURCE FLOW</span>
           <div class="compare-title">源泉掛け流し</div>
@@ -316,7 +319,7 @@ a:hover{text-decoration:underline;}
 
       <!-- Card B: 循環ろ過 -->
       <div class="compare-card compare-card--b" id="cmpB">
-        <video src="img/junkan-roka.mp4" autoplay muted loop playsinline style="width:100%;display:block;border-radius:14px 14px 0 0;aspect-ratio:16/9;object-fit:cover;"></video>
+        <video src="img/junkan-roka.mp4" poster="img/junkan-roka-poster.jpg" preload="none" data-lazy muted loop playsinline style="width:100%;display:block;border-radius:14px 14px 0 0;aspect-ratio:16/9;object-fit:cover;"></video>
         <div class="compare-card-body">
           <span class="compare-label">CIRCULATION</span>
           <div class="compare-title">循環ろ過</div>
@@ -359,7 +362,7 @@ a:hover{text-decoration:underline;}
     <span class="sec-eyebrow">04 / 05</span>
     <h2 class="sec-title">湯の花と白濁の仕組み</h2>
     <p class="sec-lead">白く濁る温泉、湯船にフレークが浮かぶ温泉——これが「湯の花」です。成分が豊富なサインです。</p>
-    <video src="img/yunohana.mp4" autoplay muted loop playsinline style="width:100%;max-height:380px;object-fit:cover;border-radius:16px;margin-bottom:48px;display:block;"></video>
+    <video src="img/yunohana.mp4" poster="img/yunohana-poster.jpg" preload="none" data-lazy muted loop playsinline style="width:100%;max-height:380px;object-fit:cover;border-radius:16px;margin-bottom:48px;display:block;"></video>
     <div class="flow" id="flowWrap">
       <div class="flow-line"></div>
       <div class="flow-step" id="fs0">
@@ -467,10 +470,10 @@ a:hover{text-decoration:underline;}
 </section>
 
 <div style="text-align:center;padding:48px 0 0;background:var(--bg);">
-  <img loading="lazy" src="img/yuzu-steam-mono.png" alt="" style="width:140px;display:inline-block;">
+  <img loading="lazy" src="img/yuzu-steam-mono.webp" alt="" style="width:140px;display:inline-block;">
 </div>
-<div style="text-align:right;padding:8px 48px 0;"><img loading="lazy" src="img/yuzu-normal-mono.png" alt="" style="width:60px;opacity:.8;"></div>
-<div style="text-align:center;padding:16px 0 32px;"><img loading="lazy" src="img/yuzu-zzz-mono.png" alt="" style="width:100px;opacity:.8;"></div>
+<div style="text-align:right;padding:8px 48px 0;"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:60px;opacity:.8;"></div>
+<div style="text-align:center;padding:16px 0 32px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:100px;opacity:.8;"></div>
 
 <section class="art-refs">
   <div class="art-refs-in">
@@ -515,5 +518,6 @@ document.querySelectorAll('.faq-item').forEach((el,i)=>{gsap.to(el,{opacity:1,y:
   }
 })();
 </script>
+<script>(function(){var vs=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.play();});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){});}}else{e.target.pause();}});},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v);});})();</script>
 </body>
 </html>

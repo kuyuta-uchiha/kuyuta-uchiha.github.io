@@ -62,8 +62,9 @@ select{cursor:pointer;appearance:none;}
   #hdrNav a{padding:14px 8px;font-size:16px;border-bottom:1px solid rgba(28,16,8,.05);display:block;width:100%;}
   .nav-sep{display:none;}
 }
+.yz-footer{background:#1c1008;padding:56px 6vw 44px;margin-top:48px;text-align:center;}.yz-footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:center;max-width:900px;margin:0 auto 24px;}.yz-footer a{font-size:15px;color:rgba(247,241,232,.72);text-decoration:none;letter-spacing:1px;padding:6px 0;}.yz-footer a:hover{color:#f7f1e8;}.yz-footer p{font-size:15px;color:rgba(247,241,232,.5);letter-spacing:1.5px;margin:0;}
 </style>
-<meta name="description" content="ゆずかんへのお問い合わせ。誤り・掲載希望・広告に関するご連絡はこちら。">
+<meta name="description" content="ゆずかんへのお問い合わせページです。記事の誤りのご指摘、掲載のご希望、広告に関するご連絡は、こちらのフォームからお送りください。">
 <meta property="og:title" content="お問い合わせ — ゆずかん">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://yuzukan.net/contact.html">
@@ -92,15 +93,18 @@ select{cursor:pointer;appearance:none;}
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"お問い合わせ","item":"https://yuzukan.net/contact.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ContactPage","name":"お問い合わせ","description":"ゆずかんへのお問い合わせ。誤り・掲載希望・広告に関するご連絡はこちら。","url":"https://yuzukan.net/contact.html","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"温泉のトリセツ","url":"https://yuzukan.net"}}
+{"@context":"https://schema.org","@type":"ContactPage","name":"お問い合わせ","description":"ゆずかんへのお問い合わせ。誤り・掲載希望・広告に関するご連絡はこちら。","url":"https://yuzukan.net/contact.html","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"}}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3676871981324414"
      crossorigin="anonymous"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<style id="yz-hdr-fix">.logo-yuzu{width:36px;height:36px;object-fit:contain;}@media(max-width:900px){header{flex-wrap:wrap;}header .logo{flex:none;}}</style>
 </head>
 <body>
 <header>
   <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.png" alt="ゆずかん">
+    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
@@ -110,7 +114,7 @@ select{cursor:pointer;appearance:none;}
 <div class="contact-wrap">
   <div id="formArea">
     <div class="page-ey">CONTACT</div>
-    <div style="text-align:center;padding:16px 0 32px;"><img loading="lazy" src="img/yuzu-happy-mono.png" alt="" style="width:120px;"></div>
+    <div style="text-align:center;padding:16px 0 32px;"><img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" style="width:120px;"></div>
     <h1 class="page-title">お問い合わせ</h1>
     <p class="page-sub">記事の誤りのご指摘、掲載情報の変更連絡、取材依頼など、お気軽にどうぞ。個人運営のため、返信にお時間をいただく場合があります。<br><span style="font-size:15px;letter-spacing:2px;color:var(--ink);">管理人：久由田 うちは</span></p>
     <div class="contact-types">
@@ -142,8 +146,8 @@ select{cursor:pointer;appearance:none;}
     <a class="done-back" href="index.html">← トップへ戻る</a>
   </div>
 </div>
-<div style="text-align:center;padding:32px 0 8px;"><img loading="lazy" src="img/yuzu-normal-mono.png" alt="" style="width:72px;opacity:.8;"></div>
-<div style="text-align:center;padding:8px 0 32px;"><img loading="lazy" src="img/yuzu-zzz-mono.png" alt="" style="width:100px;opacity:.8;"></div>
+<div style="text-align:center;padding:32px 0 8px;"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:72px;opacity:.8;"></div>
+<div style="text-align:center;padding:8px 0 32px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:100px;opacity:.8;"></div>
 <script>
 /* Formspree連携 */
 const FORMSPREE_ENDPOINT='https://formspree.io/f/mwlbngjd';
@@ -170,5 +174,6 @@ var t=document.getElementById('navToggle');
 var n=document.getElementById('hdrNav');
 if(t&&n){t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});}
 </script>
+<footer class="yz-footer"><nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="about.html">ゆずかんについて</a><a href="faq.html">よくある質問</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav><p>© 2026 ゆずかん</p></footer>
 </body>
 </html>
