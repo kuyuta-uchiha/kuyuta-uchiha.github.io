@@ -23,7 +23,7 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u26FF\u2705\u274C\u2728]")
 
 def pages():
     os.chdir(ROOT)
-    return sorted(glob.glob("*.html") + glob.glob("articles/*.html"))
+    return sorted(glob.glob("*.html") + glob.glob("articles/*.html") + glob.glob("shindan/*.html"))
 
 
 def read(p):
@@ -127,6 +127,8 @@ def build():
     total = build_static_list()
     sync_counts(total)
     import hikaku
+    import shindan
+    shindan.build(sys.modules[__name__])
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     n = build_sitemap()
@@ -189,7 +191,7 @@ def lint():
                 W(f"title が長い（{len(tt)}字）")
             if "温泉のトリセツ" in tt:
                 E("title に旧サイト名")
-        if p not in NO_INDEX:
+        if p not in NO_INDEX and 'name="robots" content="noindex' not in s:
             if not d:
                 E("description がない")
             else:
@@ -284,6 +286,18 @@ def lint():
             errs.append(f"{p}: 参考・出典が1つでない（{n_refs}個）")
         if s.find("/css/yomimono.css") < s.rfind("</style>"):
             errs.append(f"{p}: 共通スタイルは、ページ内の <style> より後に読み込む")
+    # 診断のタイプ別ページ（共有の着地ページ）。検索には出さず、共有カードの画像が要る
+    import shindan
+    for p in shindan.pages(sys.modules[__name__]):
+        s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
+        key = os.path.basename(p)[:-5]
+        card = os.path.join(ROOT, "img", "og", f"shindan-{key}.png")
+        if 'name="robots" content="noindex' not in s:
+            errs.append(f"{p}: noindex がない（build を実行する）")
+        if not os.path.exists(card):
+            errs.append(f"{p}: 共有カードの画像がない（img/og/shindan-{key}.png。_tools/shindan_card.html を1200x630で撮る）")
+        elif os.path.getsize(card) > 400_000:
+            errs.append(f"{p}: 共有カードの画像が重い（{os.path.getsize(card)//1000}KB）")
     for e in ents:
         s = read(e["url"]) if os.path.exists(os.path.join(ROOT, e["url"])) else ""
         if s and "<!--yz:sen-->" not in s:

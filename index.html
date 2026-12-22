@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
-<meta name="description" content="温泉法が定める9泉質に基づく診断ツール。5問に答えると、全27推薦温泉地のデータと照合したあなたの泉質タイプがわかる。草津・由布院・登別など全国99温泉地を泉質データで解説。">
+<meta name="description" content="5問に答えると、9つの泉質タイプから自分に合う温泉がわかる診断。硫黄泉・塩化物泉・単純温泉などの違いを、出典つきで解説。草津・由布院・登別など全国99温泉地を泉質データで解説。">
 <meta property="og:title" content="ゆずかん — 泉質が、わかる。">
-<meta property="og:description" content="温泉法が定める9泉質に基づく診断ツール。5問で自分に合う泉質タイプがわかる。全27推薦温泉地のデータと照合済み。">
+<meta property="og:description" content="5問に答えると、9つの泉質タイプから自分に合う温泉がわかる診断。泉質の違いと全国の温泉地を、出典つきで解説。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuzukan.net/">
 <meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
@@ -129,7 +129,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rtype-name{font-size:clamp(48px,9vw,100px);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:20px;letter-spacing:-.5px;opacity:0;transform:translateY(28px) scale(.96);}
 .rsense-badge{display:inline-block;font-size:15px;padding:7px 22px;border:1px solid rgba(28,16,8,.2);border-radius:0;color:var(--ink);margin-bottom:32px;opacity:0;}
 .rcopy{font-size:clamp(18px,2.5vw,24px);color:var(--ink);line-height:1.9;margin-bottom:16px;opacity:0;}
-.rwhy{font-size:clamp(11px,1.5vw,13px);color:rgba(28,16,8,.65);line-height:1.7;margin-bottom:40px;padding:10px 16px;border-left:2px solid rgba(28,16,8,.2);opacity:0;}
+.rwhy{font-size:16px;color:#5a3e1a;line-height:1.9;margin-bottom:40px;padding:10px 16px;border-left:2px solid rgba(28,16,8,.2);opacity:0;}
 .rplace-block{background:rgba(138,58,26,.1);border:1.5px solid rgba(138,58,26,.5);border-radius:20px;padding:32px 36px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(16px);}
 .rplace-label{font-size:15px;letter-spacing:4px;color:var(--ink);margin-bottom:10px;}
 .rplace-name{font-size:26px;font-weight:700;color:var(--ink);}
@@ -141,12 +141,15 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rbook-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;opacity:0;}
 .rbook-btn{display:block;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:14px 10px;font-size:15px;letter-spacing:.5px;transition:background .2s;}
 .rbook-btn:hover{background:#7a2a12;}
-.res-share{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;opacity:0;}
+.res-share{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;opacity:0;}
 .share-btn{font-family:inherit;font-size:15px;border-radius:40px;padding:16px 32px;cursor:pointer;transition:all .2s;letter-spacing:.5px;}
 .share-x{background:#0f1a2e;border:1.5px solid rgba(244,249,247,.25);color:var(--cream);}
 .share-x:hover{background:#1a2a4e;border-color:rgba(244,249,247,.5);}
 .share-line{background:#06c755;border:1.5px solid #06c755;color:#fff;}
 .share-line:hover{background:#05a848;}
+.share-copy{background:transparent;border:1.5px solid rgba(28,16,8,.3);color:var(--ink);}
+.share-copy:hover{border-color:var(--sage);color:var(--sage);}
+.share-msg{flex-basis:100%;font-size:15px;color:var(--sage);min-height:24px;margin:0;}
 .res-disclaimer{font-size:15px;color:rgba(28,16,8,.45);text-align:center;margin:0 0 20px;line-height:1.6;opacity:0;}
 .retry{background:none;border:1px solid rgba(244,249,247,.25);border-radius:40px;padding:16px 36px;font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer;color:var(--ink);transition:all .22s;opacity:0;}
 .retry:hover{color:var(--cream);border-color:rgba(244,249,247,.5);}
@@ -343,10 +346,10 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
   gtag('config', 'G-RBK9D4LMJ1');
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ゆずかん 温泉泉質診断","url":"https://yuzukan.net/","description":"温泉法が定める9泉質に基づく診断ツール。5問に答えるだけで自分に合う泉質タイプと推薦温泉地がわかる。全27推薦温泉地を各温泉地の泉質データと照合済み。","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"ゆずかん"},"inLanguage":"ja-JP"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"ゆずかん 温泉泉質診断","url":"https://yuzukan.net/","description":"5問に答えると、9つの泉質タイプから自分に合うタイプと、おすすめの温泉地がわかる診断ツール。","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"ゆずかん"},"inLanguage":"ja-JP"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉の泉質とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"温泉法が定める分類基準で、硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉・アルカリ性単純温泉の9種類があります。それぞれ化学的成分と濃度が異なり、湯の色・においや肌触りに違いが出ます。"}},{"@type":"Question","name":"自分に合う温泉の泉質はどうやって選べばいいですか？","acceptedAnswer":{"@type":"Answer","text":"ゆずかんの5問診断で選べます。旅のスタイル・湯の見た目・におい・肌触りの好み・旅に求めるものを答えると、温泉法に基づく9タイプから最も近い泉質タイプと推薦温泉地が表示されます。"}},{"@type":"Question","name":"草津温泉・由布院温泉・登別温泉の泉質の違いは？","acceptedAnswer":{"@type":"Answer","text":"草津温泉は強酸性硫黄泉（pH約1.6）、由布院温泉はアルカリ性単純温泉（pH約8.0）、登別温泉は硫黄泉・塩化物泉など9種類の泉質が混在します。ゆずかんでは各温泉地のページで成分・pH・特徴を詳しく解説しています。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉の泉質とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"温泉に含まれる成分の種類と量による分類です。環境省の鉱泉分析法指針は、療養泉の泉質を、単純温泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・含よう素泉・硫黄泉・放射能泉の10種類に分けています。"}},{"@type":"Question","name":"自分に合う温泉の泉質はどうやって選べばいいですか？","acceptedAnswer":{"@type":"Answer","text":"ゆずかんの5問診断で選べます。旅のスタイル・湯の見た目・におい・肌触りの好み・旅に求めるものを答えると、9つの泉質タイプから、いちばん近いタイプとおすすめの温泉地が表示されます。"}},{"@type":"Question","name":"草津温泉と万座温泉の泉質の違いは？","acceptedAnswer":{"@type":"Answer","text":"草津温泉は、主な泉質がpH2.0前後の強い酸性です（草津町の案内）。万座温泉は標高1,800mにあり、pHは宿ごとの公表で、確かめられた値は2.3と3.1です。ゆずかんの「草津温泉と万座温泉の違い」で、泉温・湯量・行き方までくらべています。"}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ゆずかん","url":"https://yuzukan.net","description":"99か所の温泉地を泉質から解説する情報サイト","inLanguage":"ja-JP"}
@@ -407,7 +410,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-sub">温泉法が定める9泉質に完全対応しています。体感・好みから自分の泉質タイプを探せる診断ツールです。</p>
+    <p class="sh-sub">5つの質問から、9つの泉質タイプのどれに近いかを調べる診断です。体感や好みから選べます。</p>
     <p class="sh-lead" id="shLead">5問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em></p>
     <div class="quiz" id="quiz">
       <div class="qprog">
@@ -496,8 +499,11 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <a class="rbook-btn" id="rBookIkyu" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" target="_blank" rel="sponsored nofollow noopener">一休.com</a>
         </div>
         <div class="res-share">
-          <button class="share-btn share-x" onclick="shareX()">𝕏 でシェア</button>
-          <button class="share-btn share-line" onclick="shareLine()">LINE で送る</button>
+          <button class="share-btn share-x" type="button" onclick="shareX()">X でシェア</button>
+          <button class="share-btn share-line" type="button" onclick="shareLine()">LINE で送る</button>
+          <button class="share-btn share-copy" type="button" onclick="shareCopy()">リンクをコピー</button>
+          <button class="share-btn share-copy" type="button" id="shareNativeBtn" onclick="shareNative()" hidden>ほかのアプリで共有</button>
+          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
         </div>
         <p class="res-disclaimer">※この診断は泉質の特徴に基づく参考情報です。医療的効果を保証するものではありません。</p>
         <button class="retry" onclick="restart()">もう一度やってみる</button>
@@ -512,7 +518,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">精度の根拠</p>
-        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">温泉法（昭和23年制定）が定める9泉質の分類基準に完全対応しています。5問の回答から9タイプを判定する全1,024パターンを検証し、各タイプの出現率を8.5〜14.9%に均等化しています。推薦している全27温泉地は、このサイトの各温泉地記事（99か所）に掲載されている泉質データと照合済みです。</p>
+        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。5問の回答は1,024通りあり、各タイプの出現率は8.5〜14.9%です。おすすめの温泉地は、このサイトの各温泉地ページ（99か所）の泉質の記載と照らし合わせています。</p>
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">他の診断との違い</p>
@@ -1158,17 +1164,20 @@ const nl=document.getElementById('newsList');
 if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
 const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
+/*yz:types*/
 const TYPES={
-  sulfur:  {name:'白濁の孤高派',              sense:'硫黄泉',           copy:'においも、刺激も、全部ひっくるめて好きになる湯。',         why:'温泉法の基準：総硫黄2mg/kg以上。硫化水素ガスが独特の白濁と卵臭をつくり出す。強い還元作用が皮膚に働くため、産出できる地質条件が限られる希少な泉質。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
-  alkali:  {name:'とろける系センシティブ派',    sense:'アルカリ性単純温泉', copy:'お湯に包まれると、全部どうでもよくなる。',               why:'温泉法の基準：pH8.5以上。アルカリイオンが皮膚表面のたんぱく質をわずかに溶かすことで、ぬるぬるとしたなめらかな肌触りが生まれる。「美人の湯」の仕組みはここにある。',places:[{n:'由布院温泉',u:'onsen-yufuin.html'},{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'}],img:'img/result-alkali.jpg'},
-  bicarb:  {name:'さっぱり美意識派',           sense:'炭酸水素塩泉',     copy:'湯上がりのあの感触が、また来させる。',                   why:'温泉法の基準：炭酸水素イオン340mg/kg以上。炭酸水素ナトリウムが余分な皮脂を乳化して落とし、湯上がりのさっぱり感をつくる。「美肌の湯」と呼ばれる化学的な根拠がここにある。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'}],img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯からほかほか派',             sense:'塩化物泉',         copy:'湯上がりの温もりが、次の朝まで続く感覚。',               why:'温泉法の基準：塩化物イオン200mg/kg以上。塩分が皮膚に薄い膜をつくるため、湯から出たあとも体内の熱が逃げにくい。保温効果が最も高い泉質のひとつ。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:  {name:'湯の良さがわかる、旅人タイプ',  sense:'単純温泉',         copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'温泉法の基準：溶存成分1,000mg/kg未満・pH6.0〜7.9。特定成分が少なくシンプルなお湯。刺激が少ないため全年代が入りやすく、湯の本質的な気持ちよさを感じやすい。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
-  acid:    {name:'刺激が好きなツウ派',           sense:'酸性泉',           copy:'あのピリっとした感触が、たまらなく癖になる。',             why:'温泉法の基準：pH3未満。強酸性による高い殺菌作用が特徴。ピリっとした肌への刺激は水素イオン濃度の高さによるもの。玉川温泉（pH1.2）は国内最強クラス。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:    {name:'秘境の赤湯派',                sense:'含鉄泉',           copy:'あの赤い湯の色は、一度見たら忘れられない。',               why:'温泉法の基準：鉄イオン（Fe²⁺＋Fe³⁺）20mg/kg以上。空気中の酸素と反応して酸化鉄（赤褐色）に変化する。その独特の色が「赤湯」「金泉」と呼ばれる正体。',places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'伊香保温泉',u:'onsen-ikaho.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'}],img:'img/result-chloride.jpg'},
-  co2:     {name:'ほわほわ炭酸派',             sense:'二酸化炭素泉',      copy:'透明なのに、じんわりあったかい。炭酸の不思議を体験。',     why:'温泉法の基準：遊離CO₂ 1,000mg/kg以上。炭酸ガスの微細な泡が肌に付着することで末梢血管が拡張し、体温より低い温度でも体が温まる。長湯温泉の代表源泉は1,000mg/kg超。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'鳴子温泉',u:'onsen-naruko.html'},{n:'有馬温泉',u:'onsen-arima.html'}],img:'img/result-simple.jpg'},
-  sulfate: {name:'旅疲れリセット派',            sense:'硫酸塩泉',         copy:'石膏の白さの奥に、じっくりほどかれる感覚がある。',         why:'温泉法の基準：硫酸イオン200mg/kg以上。カルシウム型（石膏泉）・ナトリウム型（芒硝泉）・マグネシウム型に分かれ、刺激が少なくじっくり体を温める性質がある。',places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
+  sulfur:{name:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',why:'硫黄泉の基準は、総硫黄が湯1kgあたり2mg以上。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質とされています。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
+  alkali:{name:'とろける系センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',why:'湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'},{n:'飯坂温泉',u:'onsen-iizaka.html'}],img:'img/result-alkali.jpg'},
+  bicarb:{name:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',why:'炭酸水素塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が炭酸水素イオンの温泉。環境省の冊子は、俗にいう「美人の湯」と紹介しています。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'武雄温泉',u:'onsen-takeo.html'},{n:'龍神温泉',u:'onsen-ryujin.html'}],img:'img/result-bicarb.jpg'},
+  chloride:{name:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
+  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'修善寺温泉',u:'onsen-shuzenji.html'},{n:'別所温泉',u:'onsen-bessho.html'}],img:'img/result-simple.jpg'},
+  acid:{name:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'酸性泉の基準は、水素イオンが湯1kgあたり1mg以上。環境省の冊子は、酸性が強いと入浴で皮膚にしみ、口にすると酸味があると説明しています。日本では各地で見られる泉質です。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
+  iron:{name:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'含鉄泉の基準は、総鉄イオンが湯1kgあたり20mg以上。湧き出して空気にふれると鉄の酸化が進み、赤褐色に変わります。',places:[{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'温泉津温泉',u:'onsen-yunotsu.html'},{n:'関温泉',u:'onsen-seki.html'}],img:'img/result-chloride.jpg'},
+  co2:{name:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'白骨温泉',u:'onsen-shirahone.html'}],img:'img/result-simple.jpg'},
+  sulfate:{name:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'硫酸塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が硫酸イオンの温泉。組み合わさる成分によって、昔は芒硝泉・石膏泉・正苦味泉と呼び分けられていました。',places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
 };
+const RARITY={sulfur:'においも個性も楽しめる人。',alkali:'やわらかい湯に包まれたい人。',bicarb:'湯上がりの感触にこだわる人。',chloride:'ぬくもりをゆっくり味わう人。',simple:'どんな湯も楽しめる人。',acid:'刺激を楽しめる通好みタイプ。',iron:'赤い湯にひかれる人。',co2:'泡の湯の不思議を楽しむ人。',sulfate:'静かな湯をじっくり味わう人。'};
+/*/yz:types*/
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
@@ -1182,15 +1191,23 @@ function calcType(){
   [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
 }
-function getShareUrl(){const base=location.href.split('?')[0];return currentResultIdx>=0?`${base}?type=${typeKeys[currentResultIdx]}`:base;}
-const RARITY={sulfur:'9タイプ中、最も個性的な選択かも。',alkali:'9タイプ中、最も「包まれたい派」。',bicarb:'湯上がりを愛するこだわり派。',chloride:'芯からあったかくなる派。',simple:'温泉の本質をわかってる人。',acid:'刺激を楽しめる通好みタイプ。',iron:'9タイプ中、最もレア。赤湯を愛する人。',co2:'透明なのに泡立つ、不思議を楽しむ派。',sulfate:'9タイプ中、最も渋い選択かも。'};
-function shareX(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;const tk=typeKeys[currentResultIdx];const rar=RARITY[tk]?' '+RARITY[tk]:'';window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('私は「'+r.name+'」でした。（'+r.sense+'）'+rar+' あなたの温泉タイプは？ #ゆずかん温泉診断')}&url=${encodeURIComponent(getShareUrl())}`,'_blank');}
-function shareLine(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return;const tk=typeKeys[currentResultIdx];const rar=RARITY[tk]?' '+RARITY[tk]:'';window.open(`https://line.me/R/msg/text/?${encodeURIComponent('私は「'+r.name+'」でした。（'+r.sense+'）'+rar+'\nあなたの温泉タイプは？\n'+getShareUrl())}`,'_blank');}
+function getShareUrl(){return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html':location.origin+'/';}
+function shareText(){const tk=typeKeys[currentResultIdx];const r=TYPES[tk];if(!r)return'';return '温泉泉質診断の結果は「'+r.name+'」（'+r.sense+'タイプ）でした。'+(RARITY[tk]||'')+' あなたはどのタイプ？';}
+function trackShare(method){if(window.gtag&&currentResultIdx>=0)gtag('event','share',{method:method,content_type:'shindan_result',item_id:typeKeys[currentResultIdx]});}
+function shareX(){const t=shareText();if(!t)return;trackShare('x');window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t+' #ゆずかん温泉診断')+'&url='+encodeURIComponent(getShareUrl()),'_blank','noopener');}
+function shareLine(){const t=shareText();if(!t)return;trackShare('line');window.open('https://line.me/R/msg/text/?'+encodeURIComponent(t+'\n'+getShareUrl()),'_blank','noopener');}
+function shareDone(msg){const el=document.getElementById('shareMsg');if(!el)return;el.textContent=msg;clearTimeout(shareDone.t);shareDone.t=setTimeout(()=>{el.textContent='';},4000);}
+function shareCopy(){const t=shareText();if(!t)return;const u=getShareUrl();trackShare('copy');
+  const ok=()=>shareDone('リンクをコピーしました。');
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=u;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;';document.body.appendChild(ta);ta.select();let done=false;try{done=document.execCommand('copy');}catch(e){}ta.remove();done?ok():shareDone(u);};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,fallback);}else{fallback();}}
+function shareNative(){const t=shareText();if(!t||!navigator.share)return;trackShare('native');navigator.share({title:'ゆずかん 温泉泉質診断',text:t,url:getShareUrl()}).catch(()=>{});}
 function addRipple(btn,e){const rect=btn.getBoundingClientRect();const rip=document.createElement('span');rip.className='ripple';const size=Math.max(rect.width,rect.height)*1.5;rip.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';btn.appendChild(rip);setTimeout(()=>rip.remove(),700);}
 function displayResult(key){
   const k=typeof key==='number'?typeKeys[key]:key;
   const r=TYPES[k];if(!r)return;
   currentResultIdx=typeKeys.indexOf(k);
+  const nb=document.getElementById('shareNativeBtn');if(nb)nb.hidden=!navigator.share;
   document.getElementById('rTypeName').textContent=r.name;
   document.getElementById('rSense').textContent=r.sense;
   document.getElementById('rCopy').textContent=r.copy;
@@ -1200,7 +1217,7 @@ function displayResult(key){
   document.getElementById('rPlaceName').textContent=plObj.n;
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
   const otherEl=document.getElementById('rOtherPlaces');
-  if(otherEl){otherEl.innerHTML='';const others=r.places.filter((_,i)=>i!==plIdx);if(others.length){const lbl=document.createElement('span');lbl.style.cssText='font-size:15px;letter-spacing:3px;color:rgba(138,170,150,.6);margin-right:8px;';lbl.textContent='他にも';otherEl.appendChild(lbl);others.forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});}}
+  if(otherEl){otherEl.innerHTML='';const others=r.places.filter((_,i)=>i!==plIdx);if(others.length){const lbl=document.createElement('span');lbl.style.cssText='font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-right:8px;';lbl.textContent='他にも';otherEl.appendChild(lbl);others.forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});}}
   const q=encodeURIComponent(plObj.n);
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
@@ -1248,7 +1265,7 @@ function ans(q,v,btn){
       ldr.classList.add('show');
       gsap.fromTo(['#steam1','#steam2','#steam3'],{y:0,opacity:0},{y:-12,opacity:1,duration:.8,ease:'power1.inOut',stagger:.15,repeat:1,yoyo:true});
     },420);
-    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');displayResult(calcType());},420+1800);
+    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const k=calcType();displayResult(k);if(window.gtag)gtag('event','shindan_complete',{shindan_type:k});},420+1800);
   }
 }
 function restart(){

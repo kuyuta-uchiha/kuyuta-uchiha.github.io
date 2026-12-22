@@ -112,6 +112,12 @@ small{font-size:15px;}
 .art-cta-btns a:hover{opacity:.85;text-decoration:none;}
 
 /* しめの絵 */
+/* ボタンと、診断への誘導 */
+.art-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 36px;border-radius:999px;background:var(--sage);color:#fff;font-size:18px;font-weight:700;letter-spacing:1px;text-decoration:none;}
+.art-btn:hover{opacity:.88;text-decoration:none;}
+.shindan-cta{background:var(--cream);border-radius:16px;padding:36px 32px;text-align:center;}
+.shindan-cta-title{font-size:24px;font-weight:700;line-height:1.5;margin-bottom:8px;}
+.shindan-cta-sub{font-size:16px;color:var(--mist);line-height:1.9;margin-bottom:24px;}
 .art-yuzu{text-align:center;padding:48px 0 0;background:#fff;}
 .art-yuzu img{width:100px;display:inline-block;opacity:.82;}
 

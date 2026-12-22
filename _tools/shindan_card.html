@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>診断の共有カード（撮影用）</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 1200x630 で開いて撮り、img/og/shindan-キー.png に置く。?type=キー で切り替える。公開はされない（_tools は配信対象外） */
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1200px;height:630px;overflow:hidden;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:#f7f1e8;color:#1c1008;position:relative;}
+.frame{position:absolute;inset:24px;border:2px solid rgba(138,58,26,.35);border-radius:28px;}
+.in{position:absolute;left:84px;top:78px;width:700px;}
+.label{font-size:26px;letter-spacing:8px;color:#8a3a1a;font-weight:700;}
+.name{font-size:76px;font-weight:700;line-height:1.28;letter-spacing:2px;margin-top:26px;text-wrap:balance;}
+.sense{display:inline-block;margin-top:30px;font-size:32px;font-weight:700;color:#fff;background:#8a3a1a;border-radius:999px;padding:10px 34px;letter-spacing:2px;}
+.copy{margin-top:30px;font-size:26px;line-height:1.7;color:#5a3e1a;font-weight:500;text-wrap:balance;}
+.foot{position:absolute;left:84px;bottom:62px;font-size:24px;letter-spacing:3px;color:#1c1008;font-weight:700;}
+.foot span{color:#8a3a1a;margin:0 14px;}
+.yuzu{position:absolute;right:76px;top:132px;width:340px;height:340px;border-radius:50%;background:#fff;overflow:hidden;border:2px solid rgba(138,58,26,.18);}
+.yuzu img{width:118%;margin:-9% 0 0 -9%;display:block;}
+.q{position:absolute;right:76px;bottom:62px;width:340px;text-align:center;font-size:26px;font-weight:700;color:#8a3a1a;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="in">
+  <p class="label">わたしの温泉タイプ</p>
+  <p class="name" id="name"></p>
+  <p class="sense" id="sense"></p>
+  <p class="copy" id="copy"></p>
+</div>
+<p class="foot">ゆずかん<span>/</span>温泉泉質診断<span>/</span>yuzukan.net</p>
+<div class="yuzu"><img src="../img/yuzu-happy-mono.webp" alt=""></div>
+<p class="q">あなたは、どのタイプ？</p>
+<script>
+fetch('shindan.json').then(function(r){return r.json();}).then(function(d){
+  var k=new URLSearchParams(location.search).get('type')||'sulfur';
+  var t=d.types.filter(function(x){return x.key===k;})[0];
+  var n=document.getElementById('name');
+  // 改行位置は shindan.json の card_name（| で改行）で決める。文字は textContent で入れる
+  var parts=(t.card_name||t.name).split('|');
+  parts.forEach(function(x,i){if(i)n.appendChild(document.createElement('br'));n.appendChild(document.createTextNode(x));});
+  var max=parts.length;
+  document.getElementById('sense').textContent=t.sense;
+  document.getElementById('copy').textContent=t.copy;
+  document.fonts.ready.then(function(){
+    var fs=76;
+    while(fs>48&&n.getBoundingClientRect().height>fs*1.28*max+4){fs-=2;n.style.fontSize=fs+'px';}
+    // 説明文が下の帯（上端533px）に重ならないところまで、さらに縮める
+    var c=document.getElementById('copy');
+    // 説明文が2行になるときは、文の切れ目（。）で改行する
+    if(c.getBoundingClientRect().height>26*1.7+6){
+      var ss=t.copy.split('。').filter(function(x){return x;});
+      c.textContent='';
+      ss.forEach(function(x,i){if(i)c.appendChild(document.createElement('br'));c.appendChild(document.createTextNode(x+'。'));});
+    }
+    while(fs>48&&c.getBoundingClientRect().bottom>504){fs-=2;n.style.fontSize=fs+'px';}
+    document.body.setAttribute('data-ready','1');
+  });
+});
+</script>
+</body>
+</html>

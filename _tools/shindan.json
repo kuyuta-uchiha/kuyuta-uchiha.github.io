@@ -1,0 +1,227 @@
+{
+  "_note": "泉質診断の9タイプ。_tools/shindan.py が index.html の TYPES と shindan/キー.html を作る。why は _tools/senshitsu.json の確認済みの文から書く。タイプの並び順は診断の同点時の優先順なので変えない。 card_name は共有カードでの改行位置（| で改行）。無ければ name をそのまま使う。 places は、その温泉地が対応する泉質の解説に分類されているものだけ（shindan.py の check が確かめる）。アルカリ性単純温泉は、一覧かページの表に「アルカリ性」とあるものだけ。",
+  "types": [
+    {
+      "key": "sulfur",
+      "name": "白濁の孤高派",
+      "sense": "硫黄泉",
+      "sen": "iou-sen",
+      "copy": "においも、刺激も、全部ひっくるめて好きになる湯。",
+      "tag": "においも個性も楽しめる人。",
+      "why": "硫黄泉の基準は、総硫黄が湯1kgあたり2mg以上。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質とされています。",
+      "places": [
+        {
+          "n": "草津温泉",
+          "u": "onsen-kusatsu.html"
+        },
+        {
+          "n": "万座温泉",
+          "u": "onsen-manza.html"
+        },
+        {
+          "n": "蔵王温泉",
+          "u": "onsen-zao.html"
+        },
+        {
+          "n": "酸ヶ湯温泉",
+          "u": "onsen-sukayu.html"
+        }
+      ],
+      "img": "img/result-sulfur.jpg"
+    },
+    {
+      "key": "alkali",
+      "name": "とろける系センシティブ派",
+      "sense": "アルカリ性単純温泉",
+      "sen": "tanjun-onsen",
+      "copy": "お湯に包まれると、全部どうでもよくなる。",
+      "tag": "やわらかい湯に包まれたい人。",
+      "why": "湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。",
+      "places": [
+        {
+          "n": "下呂温泉",
+          "u": "onsen-gero.html"
+        },
+        {
+          "n": "鬼怒川温泉",
+          "u": "onsen-kinugawa.html"
+        },
+        {
+          "n": "飯坂温泉",
+          "u": "onsen-iizaka.html"
+        }
+      ],
+      "img": "img/result-alkali.jpg",
+      "card_name": "とろける系|センシティブ派"
+    },
+    {
+      "key": "bicarb",
+      "name": "さっぱり美意識派",
+      "sense": "炭酸水素塩泉",
+      "sen": "tansansuisoen-sen",
+      "copy": "湯上がりのあの感触が、また来させる。",
+      "tag": "湯上がりの感触にこだわる人。",
+      "why": "炭酸水素塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が炭酸水素イオンの温泉。環境省の冊子は、俗にいう「美人の湯」と紹介しています。",
+      "places": [
+        {
+          "n": "嬉野温泉",
+          "u": "onsen-ureshino.html"
+        },
+        {
+          "n": "武雄温泉",
+          "u": "onsen-takeo.html"
+        },
+        {
+          "n": "龍神温泉",
+          "u": "onsen-ryujin.html"
+        }
+      ],
+      "img": "img/result-bicarb.jpg"
+    },
+    {
+      "key": "chloride",
+      "name": "芯からほかほか派",
+      "sense": "塩化物泉",
+      "sen": "enkabutsu-sen",
+      "copy": "湯上がりのぬくもりを、ゆっくり味わいたい。",
+      "tag": "ぬくもりをゆっくり味わう人。",
+      "why": "塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。",
+      "places": [
+        {
+          "n": "登別温泉",
+          "u": "onsen-noboribetsu.html"
+        },
+        {
+          "n": "熱海温泉",
+          "u": "onsen-atami.html"
+        },
+        {
+          "n": "和倉温泉",
+          "u": "onsen-wakura.html"
+        }
+      ],
+      "img": "img/result-chloride.jpg"
+    },
+    {
+      "key": "simple",
+      "name": "湯の良さがわかる、旅人タイプ",
+      "sense": "単純温泉",
+      "sen": "tanjun-onsen",
+      "copy": "どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。",
+      "tag": "どんな湯も楽しめる人。",
+      "why": "単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。",
+      "places": [
+        {
+          "n": "道後温泉",
+          "u": "onsen-dogo.html"
+        },
+        {
+          "n": "修善寺温泉",
+          "u": "onsen-shuzenji.html"
+        },
+        {
+          "n": "別所温泉",
+          "u": "onsen-bessho.html"
+        }
+      ],
+      "img": "img/result-simple.jpg",
+      "card_name": "湯の良さがわかる、|旅人タイプ"
+    },
+    {
+      "key": "acid",
+      "name": "刺激が好きなツウ派",
+      "sense": "酸性泉",
+      "sen": "sansei-sen",
+      "copy": "あのピリっとした感触が、たまらなく癖になる。",
+      "tag": "刺激を楽しめる通好みタイプ。",
+      "why": "酸性泉の基準は、水素イオンが湯1kgあたり1mg以上。環境省の冊子は、酸性が強いと入浴で皮膚にしみ、口にすると酸味があると説明しています。日本では各地で見られる泉質です。",
+      "places": [
+        {
+          "n": "玉川温泉",
+          "u": "onsen-tamagawa.html"
+        },
+        {
+          "n": "蔵王温泉",
+          "u": "onsen-zao.html"
+        },
+        {
+          "n": "酸ヶ湯温泉",
+          "u": "onsen-sukayu.html"
+        }
+      ],
+      "img": "img/result-acid.jpg"
+    },
+    {
+      "key": "iron",
+      "name": "秘境の赤湯派",
+      "sense": "含鉄泉",
+      "sen": "gantetsu-sen",
+      "copy": "あの赤い湯の色は、一度見たら忘れられない。",
+      "tag": "赤い湯にひかれる人。",
+      "why": "含鉄泉の基準は、総鉄イオンが湯1kgあたり20mg以上。湧き出して空気にふれると鉄の酸化が進み、赤褐色に変わります。",
+      "places": [
+        {
+          "n": "十勝岳温泉",
+          "u": "onsen-tokachidake.html"
+        },
+        {
+          "n": "不老ふ死温泉",
+          "u": "onsen-furofushi.html"
+        },
+        {
+          "n": "温泉津温泉",
+          "u": "onsen-yunotsu.html"
+        },
+        {
+          "n": "関温泉",
+          "u": "onsen-seki.html"
+        }
+      ],
+      "img": "img/result-chloride.jpg"
+    },
+    {
+      "key": "co2",
+      "name": "ほわほわ炭酸派",
+      "sense": "二酸化炭素泉",
+      "sen": "nisankatanso-sen",
+      "copy": "肌につく小さな泡。炭酸の湯の不思議を体験。",
+      "tag": "泡の湯の不思議を楽しむ人。",
+      "why": "二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。",
+      "places": [
+        {
+          "n": "長湯温泉",
+          "u": "onsen-nagayu.html"
+        },
+        {
+          "n": "白骨温泉",
+          "u": "onsen-shirahone.html"
+        }
+      ],
+      "img": "img/result-simple.jpg"
+    },
+    {
+      "key": "sulfate",
+      "name": "旅疲れリセット派",
+      "sense": "硫酸塩泉",
+      "sen": "ryusanen-sen",
+      "copy": "派手さはないのに、じっくりほどかれる感覚がある。",
+      "tag": "静かな湯をじっくり味わう人。",
+      "why": "硫酸塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が硫酸イオンの温泉。組み合わさる成分によって、昔は芒硝泉・石膏泉・正苦味泉と呼び分けられていました。",
+      "places": [
+        {
+          "n": "法師温泉",
+          "u": "onsen-hoshi.html"
+        },
+        {
+          "n": "銀山温泉",
+          "u": "onsen-ginzan.html"
+        },
+        {
+          "n": "箱根温泉",
+          "u": "onsen-hakone.html"
+        }
+      ],
+      "img": "img/result-sulfur.jpg"
+    }
+  ]
+}
