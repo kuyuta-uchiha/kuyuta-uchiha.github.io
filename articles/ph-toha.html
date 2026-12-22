@@ -39,7 +39,8 @@
 .ph-badge-label{font-size:15px;letter-spacing:2px;font-weight:600;}
 .ph-num{font-size:22px;font-weight:700;line-height:1.3;white-space:nowrap;}
 .ph-sense{font-size:24px;color:#f7f1e8;line-height:1.6;font-weight:700;}
-.ph-sense small{font-size:16px;font-weight:500;color:rgba(247,241,232,.85);display:block;margin-top:6px;line-height:1.9;}
+.ph-sense small{font-size:17px;font-weight:500;color:#f7f1e8;display:block;margin-top:6px;line-height:1.9;}
+.ph-ex{display:block;font-size:16px;margin-top:2px;}
 .ph-sense a{color:#f7f1e8;text-decoration:underline;text-underline-offset:4px;}
 @media(max-width:800px){.ph-track{padding:28px 20px 8px;border-radius:12px;}.ph-item{grid-template-columns:88px 1fr;gap:18px;}.ph-badge{width:88px;height:88px;}.ph-num{font-size:17px;}.ph-sense{font-size:21px;}}
 </style>
@@ -77,22 +78,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "液性が弱酸性（pH3以上6未満）でも、水素イオンが1mg/kgに届かなければ、泉質名としての酸性泉にはなりません。"
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "アルカリ性単純温泉とは何ですか？",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "湧出地で測ったpHが8.5以上の単純温泉です。日本温泉協会は、入浴すると肌がすべすべする感触があるとしています。"
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "pHの区分は、いくつありますか？",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "環境省の鉱泉分析法指針では5つです。pH3未満が酸性、3以上6未満が弱酸性、6以上7.5未満が中性、7.5以上8.5未満が弱アルカリ性、8.5以上がアルカリ性です。"
    }
   }
  ]
@@ -159,33 +144,30 @@
     <div class="ph-bar-bg"><div class="ph-bar-fill"></div></div>
     <div class="ph-bar-labels"><span>酸性</span><span>中性</span><span>アルカリ性</span></div>
     <ul class="ph-items">
-      <li class="ph-item"><div class="ph-badge" data-val="2"><span class="ph-badge-label">pH</span><div class="ph-num">3未満</div></div><div class="ph-sense">酸性<small>酸性が強いと、肌にしみることがあります。<a href="../onsen-kusatsu.html">草津温泉</a>（2.0前後）、<a href="../onsen-dokusawa.html">毒沢鉱泉</a>（2.5〜2.6）など</small></div></li>
-      <li class="ph-item"><div class="ph-badge" data-val="4"><span class="ph-badge-label">pH</span><div class="ph-num">3〜6</div></div><div class="ph-sense">弱酸性<small>pH3以上、6未満。<a href="../onsen-manza.html">万座温泉</a>の法性の湯（3.1）など</small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="2"><span class="ph-badge-label">pH</span><div class="ph-num">3未満</div></div><div class="ph-sense">酸性<small>酸性が強いと、肌にしみることがあります。<span class="ph-ex">例: <a href="../onsen-kusatsu.html">草津温泉</a>（2.0前後）、<a href="../onsen-dokusawa.html">毒沢鉱泉</a>（2.5〜2.6）</span></small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="4"><span class="ph-badge-label">pH</span><div class="ph-num">3〜6</div></div><div class="ph-sense">弱酸性<small>pH3以上、6未満<span class="ph-ex">例: <a href="../onsen-manza.html">万座温泉</a>の法性の湯（3.1）</span></small></div></li>
       <li class="ph-item"><div class="ph-badge" data-val="7"><span class="ph-badge-label">pH</span><div class="ph-num">6〜7.5</div></div><div class="ph-sense">中性<small>pH6以上、7.5未満</small></div></li>
-      <li class="ph-item"><div class="ph-badge" data-val="8"><span class="ph-badge-label">pH</span><div class="ph-num">7.5〜8.5</div></div><div class="ph-sense">弱アルカリ性<small>pH7.5以上、8.5未満。<a href="../onsen-sakunami.html">作並温泉</a>の源泉のひとつ（8.0）など</small></div></li>
-      <li class="ph-item"><div class="ph-badge" data-val="10"><span class="ph-badge-label">pH</span><div class="ph-num">8.5以上</div></div><div class="ph-sense">アルカリ性<small>単純温泉なら「アルカリ性単純温泉」と呼ばれます。入浴すると、肌がすべすべする感触があるとされています。<a href="../onsen-shimobe.html">下部温泉</a>（8.4〜9.9）など</small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="8"><span class="ph-badge-label">pH</span><div class="ph-num">7.5〜8.5</div></div><div class="ph-sense">弱アルカリ性<small>pH7.5以上、8.5未満<span class="ph-ex">例: <a href="../onsen-sakunami.html">作並温泉</a>の源泉のひとつ（8.0）</span></small></div></li>
+      <li class="ph-item"><div class="ph-badge" data-val="10"><span class="ph-badge-label">pH</span><div class="ph-num">8.5以上</div></div><div class="ph-sense">アルカリ性<small>単純温泉なら「アルカリ性単純温泉」と呼ばれ、肌がすべすべする感触があるとされています。<span class="ph-ex">例: <a href="../onsen-shimobe.html">下部温泉</a>（源泉により8.4〜9.9）</span></small></div></li>
     </ul>
   </div>
   <p class="art-note">かっこの中の数値は、各温泉地のページで出典を確かめたものです。pHは源泉ごとに違います。入浴先に掲示されている温泉分析書でご確認ください。</p>
 </section>
 <section class="art-section">
-  <h2 class="art-h2">pHの区分と、泉質の名前は別のもの</h2>
+  <h2 class="art-h2">pHの区分と、泉質名は別</h2>
   <p class="art-p">「酸性」という言葉は、2つの場面で使われます。ひとつは、上のpHによる区分。もうひとつは、泉質の名前としての<a href="sansei-sen.html">酸性泉</a>です。</p>
   <p class="art-p">酸性泉の基準は、水素イオンが湯1kgあたり1mg以上あること。そのため、pHの区分が弱酸性（pH3以上6未満）でも、水素イオンが基準に届かなければ、泉質名としての酸性泉にはなりません。</p>
   <p class="art-p">アルカリ性の側では、湧出地で測ったpHが8.5以上の<a href="tanjun-onsen.html">単純温泉</a>を、アルカリ性単純温泉と呼びます。</p>
 </section>
 <section class="art-section">
   <h2 class="art-h2">酸性の湯に入るとき</h2>
-  <p class="art-p">環境省の冊子は、酸性泉について「酸性が強いと入浴で皮膚にしみ、口にすると酸味があります」と説明しています。</p>
-  <p class="art-note">肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。</p>
+  <p class="art-p">環境省の冊子は、酸性泉について「酸性が強いと入浴で皮膚にしみ、口にすると酸味があります」と説明しています。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。</p>
 </section>
 <section class="art-section">
   <h2 class="art-h2">よくある質問</h2>
   <div class="faq-list">
 <div class="faq-item"><p class="faq-q"><span>温泉のpHは、どこに書いてありますか？</span></p><p class="faq-a"><span>入浴先に掲示されている温泉分析書に書かれています。成分やpHは源泉ごとに決まるので、同じ温泉地でも施設によって値が違うことがあります。</span></p></div>
 <div class="faq-item"><p class="faq-q"><span>弱酸性の温泉は、酸性泉ですか？</span></p><p class="faq-a"><span>液性が弱酸性（pH3以上6未満）でも、水素イオンが1mg/kgに届かなければ、泉質名としての酸性泉にはなりません。</span></p></div>
-<div class="faq-item"><p class="faq-q"><span>アルカリ性単純温泉とは何ですか？</span></p><p class="faq-a"><span>湧出地で測ったpHが8.5以上の単純温泉です。日本温泉協会は、入浴すると肌がすべすべする感触があるとしています。</span></p></div>
-<div class="faq-item"><p class="faq-q"><span>pHの区分は、いくつありますか？</span></p><p class="faq-a"><span>環境省の鉱泉分析法指針では5つです。pH3未満が酸性、3以上6未満が弱酸性、6以上7.5未満が中性、7.5以上8.5未満が弱アルカリ性、8.5以上がアルカリ性です。</span></p></div>
   </div>
 </section>
 </main>

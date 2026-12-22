@@ -86,7 +86,7 @@ def article(yz, data, it, onsens, tpl):
     content = "\n\n".join([
         '  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>",
         sec(f"{name}の基準", P(it["def"]) + "\n" + table),
-        sec("色・におい・肌ざわり", P(it["feel"])),
+        sec("色・におい・肌ざわり", P(it["feel"]) + SHIKUMI_LINK.get(it["slug"], "")),
         sec("泉質名の読み方", P(it["names"])),
         sec("入るときに知っておきたいこと", P(care)),
         sec(f"{name}の温泉地", P([it["examples"]]) + "\n" + mine),
@@ -124,6 +124,16 @@ def article(yz, data, it, onsens, tpl):
 
 # 湯のしくみ（色・pH など、泉質をまたぐ読みもの）。記事一覧では「泉質の解説」のすぐ下に並べる
 SHIKUMI = {"hakudaku-riyu.html", "ph-toha.html"}
+
+
+# 泉質の解説から「湯のしくみ」の読みものへつなぐ1行（関係のある泉質だけ）
+SHIKUMI_LINK = {
+    "iou-sen": '\n    <p class="art-p">白くにごるしくみは<a href="hakudaku-riyu.html">温泉が白くなる理由</a>に、酸性・アルカリ性の区分は<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>',
+    "sansei-sen": '\n    <p class="art-p">pHによる区分と、泉質名としての酸性泉のちがいは、<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>',
+    "tanjun-onsen": '\n    <p class="art-p">アルカリ性単純温泉の基準になるpHの区分は、<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>',
+    "gantetsu-sen": '\n    <p class="art-p">湯の色が変わるしくみは、<a href="hakudaku-riyu.html">温泉が白くなる理由</a>で、ほかの色とあわせて紹介しています。</p>',
+    "ganyouso-sen": '\n    <p class="art-p">湯の色が変わるしくみは、<a href="hakudaku-riyu.html">温泉が白くなる理由</a>で、ほかの色とあわせて紹介しています。</p>',
+}
 
 
 def visit_block(v):

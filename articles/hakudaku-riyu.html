@@ -21,14 +21,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-.ha-video{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:20px;margin:0 0 56px;background:#e9e4dc;}
+.ha-video{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:20px;margin:0 0 56px;background:#e9e4dc;}
 .ha-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;align-items:start;margin:8px 0 40px;list-style:none;padding:0;}
-.ha-card{text-align:center;}
-.ha-water{width:160px;max-width:100%;aspect-ratio:1/1;margin:0 auto 20px;}
+.ha-card{text-align:center;position:relative;}
+@media(min-width:801px){.ha-card:not(:last-child)::after{content:"→";position:absolute;top:78px;right:-24px;font-size:22px;line-height:1;color:var(--sage-l);}}
+.ha-water{width:190px;max-width:100%;aspect-ratio:1/1;margin:0 auto 8px;}
+.art-table.iro th:first-child,.art-table.iro td:first-child{width:30%;white-space:normal;}
 .ha-water canvas{display:block;width:100%!important;height:100%!important;}
 .ha-card h3{font-size:19px;font-weight:700;margin:0 0 10px;color:var(--ink);line-height:1.5;}
+.ha-card h3 span{display:inline-block;}
 .ha-card p{font-size:17px;color:var(--ink);line-height:1.9;margin:0;text-align:left;}
-@media(max-width:800px){.ha-cards{grid-template-columns:1fr;gap:44px;}.ha-video{margin-bottom:40px;border-radius:12px;}}
+@media(max-width:800px){.ha-cards{grid-template-columns:1fr;gap:32px;}.ha-video{margin-bottom:40px;border-radius:12px;}}
 </style>
 <script type="application/ld+json">
 {
@@ -135,9 +138,9 @@
   <h2 class="art-h2">透明から白へ、3つの段階</h2>
   <video class="ha-video" src="../img/hakudaku.mp4" poster="../img/hakudaku-poster.jpg" preload="none" data-lazy muted loop playsinline aria-label="白くにごった湯の映像"></video>
   <ol class="ha-cards">
-    <li class="ha-card"><div class="ha-water" id="hw0"></div><h3>湧き出したときは、透明</h3><p>日本温泉協会によると、温泉は湧き出したときは無色透明でも、浴槽の中で色づいて見えたり、時間がたって色づいたりすることがあります。</p></li>
-    <li class="ha-card"><div class="ha-water" id="hw1"></div><h3>空気にふれて、酸化が進む</h3><p>地中から出た湯が空気にふれると、成分が化学変化していきます。白いにごりは、硫黄泉にふくまれる硫化水素が酸化する過程でできた硫黄化合物が要因と考えられています。</p></li>
-    <li class="ha-card"><div class="ha-water" id="hw2"></div><h3>細かい粒が浮かび、白く見える</h3><p>細かい硫黄化合物の粒が、湯の中に浮かんでいます。そのために、湯が白くにごって見えます。</p></li>
+    <li class="ha-card"><div class="ha-water" id="hw0"></div><h3><span>湧き出したときは、</span><span>透明</span></h3><p>日本温泉協会によると、温泉は湧き出したときは無色透明でも、浴槽の中で色づいて見えたり、時間がたって色づいたりすることがあります。</p></li>
+    <li class="ha-card"><div class="ha-water" id="hw1"></div><h3><span>空気にふれて、</span><span>酸化が進む</span></h3><p>地中から出た湯が空気にふれると、成分が化学変化していきます。白いにごりは、硫黄泉にふくまれる硫化水素が酸化する過程でできた硫黄化合物が要因と考えられています。</p></li>
+    <li class="ha-card"><div class="ha-water" id="hw2"></div><h3><span>細かい粒が浮かび、</span><span>白く見える</span></h3><p>細かい硫黄化合物の粒が、湯の中に浮かんでいます。そのために、湯が白くにごって見えます。</p></li>
   </ol>
   <p class="art-note">図は、変化の流れを表したイメージです。実際の色やにごり方は、源泉や浴槽によって違います。</p>
 </section>
@@ -150,13 +153,13 @@
 <section class="art-section">
   <h2 class="art-h2">白のほかの色も、成分から</h2>
   <p class="art-p">日本温泉協会は、湯の色には、水に溶けない成分が大きくかかわると考えられている、と説明しています。おもな色と、その理由とされるものです。</p>
-  <table class="art-table"><thead><tr><th>色</th><th>理由とされるもの</th></tr></thead><tbody>
+  <table class="art-table iro"><thead><tr><th>色</th><th>理由とされるもの</th></tr></thead><tbody>
     <tr><td>赤・赤褐色</td><td>鉄分をふくむ湯が空気にふれると酸化が始まり、赤褐色の沈殿物ができる。湧き出したときは無色透明に近い（<a href="gantetsu-sen.html">含鉄泉の解説</a>）</td></tr>
     <tr><td>澄んだ青</td><td>メタけい酸が多い高温の温泉で見られ、光の反射などで色あいが変わるようだ、とされる</td></tr>
     <tr><td>黒褐色・茶褐色</td><td>フミン酸やフルボ酸などの腐植質をふくむ、といわれる</td></tr>
     <tr><td>薄茶色</td><td>よう化物イオンが酸化すると、薄茶色に見える（<a href="ganyouso-sen.html">含よう素泉の解説</a>）</td></tr>
   </tbody></table>
-  <p class="art-note">色の見え方には、成分の変化に加えて、光や湿度なども関係すると考えられています。同じ温泉でも、日によって色がちがって見えることがあります。</p>
+  <p class="art-p">色の見え方には、成分の変化に加えて、光や湿度なども関係すると考えられています。同じ温泉でも、日によって色がちがって見えることがあります。</p>
 </section>
 <section class="art-section">
   <h2 class="art-h2">よくある質問</h2>
@@ -219,8 +222,8 @@
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   cfgs.forEach(function(cfg,idx){
     var el=document.getElementById('hw'+idx);if(!el)return;
-    var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.setAttribute('role','img');cv.setAttribute('aria-label',cfg.lbl+'の段階の図');el.appendChild(cv);
-    var ctx=cv.getContext('2d'),pts=[];
+    var cv=document.createElement('canvas'),D=Math.min(2,window.devicePixelRatio||1);cv.width=W*D;cv.height=H*D;cv.setAttribute('role','img');cv.setAttribute('aria-label',cfg.lbl+'の段階の図');el.appendChild(cv);
+    var ctx=cv.getContext('2d'),pts=[];ctx.scale(D,D);
     for(var i=0;i<cfg.n;i++){var a=Math.random()*Math.PI*2,d=(CR-14)*Math.sqrt(Math.random());
       pts.push({x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d,r:cfg.sz[0]+Math.random()*(cfg.sz[1]-cfg.sz[0]),vx:(Math.random()-.5)*cfg.sp,vy:cfg.mode==='bubble'?-Math.random()*cfg.sp*.8:(Math.random()-.5)*cfg.sp,col:cfg.cls[Math.floor(Math.random()*cfg.cls.length)],t:Math.random()*Math.PI*2});}
     var on=true;
