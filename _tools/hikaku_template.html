@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://yuzukan.net/articles/{{slug}}.html">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yuzukan.net/articles/{{slug}}.html">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuzukan.net/img/ogp.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{{ld_article}}
+</script>
+<script type="application/ld+json">
+{{ld_bread}}
+</script>
+<script type="application/ld+json">
+{{ld_faq}}
+</script>
+<link rel="stylesheet" href="/css/yomimono.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3676871981324414"
+     crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+</head>
+<body>
+
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="../index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="../index.html#shindan">診断</a><a href="./#senshitsu">泉質の解説</a><a href="../gensen-kakehagashi.html">掛け流しとは</a><a href="nyuyoku-manner.html">入浴マナー</a><a href="yukata-kikata.html">浴衣の着方</a><a href="toji-toha.html">湯治とは</a><a href="hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="../onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<nav class="art-bread" aria-label="パンくず"><a href="../index.html">トップ</a><span>/</span><a href="./">読みもの</a><span>/</span>{{a}}と{{b}}の違い</nav>
+
+<section class="art-hero">
+  <div class="art-hero-in">
+    <p class="art-hero-eyebrow">温泉地をくらべる</p>
+    <h1 class="art-hero-title">{{a}}と{{b}}の違い<br><em>{{catch}}</em></h1>
+    <p class="art-hero-lead">{{lead}}</p>
+  </div>
+</section>
+
+<main class="art-body">
+{{content}}
+</main>
+
+<nav class="art-related" aria-label="関連ページ">
+  <div class="art-related-in">
+    <span class="art-related-label">あわせて読む</span>
+    <div class="art-related-links">
+{{related}}
+    </div>
+  </div>
+</nav>
+
+<section class="art-cta">
+  <div class="art-cta-in">
+    <p class="art-cta-title">{{a}}・{{b}}の宿を探す</p>
+    <p class="art-cta-ad">広告：予約サイトへのリンクです</p>
+    <div class="art-cta-btns">{{booking}}</div>
+  </div>
+</section>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+{{refs}}
+    </ul>
+    <p class="art-small" style="margin-top:14px;">出典の確認日: {{checked}}。数値は出典の表記に合わせています。道路とバスの情報は変わるため、出かける前に各出典でご確認ください。</p>
+  </div>
+</section>
+<div class="art-notice">泉質や数値は、同じ温泉地でも源泉や施設によって異なります。入浴先に掲示されている温泉分析書をご確認ください。内容に誤りを見つけた場合は、<a href="../contact.html">お問い合わせ</a>からお知らせください。</div>
+
+<footer class="art-footer">
+  <nav aria-label="フッター"><a href="../index.html">トップ</a><a href="../onsen-list.html">温泉地一覧</a><a href="../index.html#shindan">泉質診断</a><a href="./">読みもの</a><a href="../about.html">ゆずかんについて</a><a href="../faq.html">よくある質問</a><a href="../contact.html">お問い合わせ</a><a href="../privacy.html">プライバシーポリシー</a><a href="../terms.html">利用規約</a></nav>
+  <p>© 2026 ゆずかん</p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
+})();
+</script>
+</body>
+</html>

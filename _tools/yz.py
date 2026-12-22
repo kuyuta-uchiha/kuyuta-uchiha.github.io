@@ -126,9 +126,11 @@ def build():
     import senshitsu
     total = build_static_list()
     sync_counts(total)
+    import hikaku
+    hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     n = build_sitemap()
-    print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
+    print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
 
 def photo(src, name):
@@ -155,7 +157,8 @@ def stats():
     thin = [f for f in glob.glob(os.path.join(ROOT, "_tools", "data", "*.json")) if '"allow_thin"' in open(f, encoding="utf-8").read()]
     log = os.path.join(ROOT, "_tools", "factcheck_log.md")
     checked = len(set(re.findall(r"onsen-[a-z0-9-]+\.html", open(log, encoding="utf-8").read()))) if os.path.exists(log) else 0
-    print(f"温泉地 {len(ents)} / 泉質の解説 {len(sen)} / 訪問メモ {len(vis)} / 加筆待ち {len(thin)} / 事実点検済み {checked} / 全ページ {len(pages())}")
+    hik = json.loads(read("_tools/hikaku.json"))["items"]
+    print(f"温泉地 {len(ents)} / 泉質の解説 {len(sen)} / くらべる記事 {len(hik)} / 訪問メモ {len(vis)} / 加筆待ち {len(thin)} / 事実点検済み {checked} / 全ページ {len(pages())}")
 
 
 def visible_text(s):
@@ -260,7 +263,15 @@ def lint():
                 errs.append(f"{p}: {label}がない")
     # 読みもの（記事・泉質の解説・掛け流し）は、外枠と幅を css/yomimono.css の決まりにそろえる
     import yomimono
-    yomi = list(yomimono.PAGES) + [f"articles/{it['slug']}.html" for it in json.loads(read("_tools/senshitsu.json"))["items"]]
+    import hikaku
+    yomi = (list(yomimono.PAGES) + [f"articles/{it['slug']}.html" for it in json.loads(read("_tools/senshitsu.json"))["items"]]
+            + hikaku.pages(sys.modules[__name__]))
+    for p in hikaku.pages(sys.modules[__name__]):
+        s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
+        for need, label in (("FAQPage", "FAQの構造化データ"), ("BreadcrumbList", "パンくずの構造化データ"),
+                            ('rel="sponsored nofollow noopener"', "予約リンクの rel"), ("広告：", "広告の表示")):
+            if need not in s:
+                errs.append(f"{p}: {label}がない")
     for p in yomi:
         s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
         for need, label in (("/css/yomimono.css", "共通スタイル（css/yomimono.css）"), ('class="art-hdr"', "共通のヘッダー"),

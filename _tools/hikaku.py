@@ -1,0 +1,131 @@
+"""温泉地をくらべる記事（articles/○○-chigai.html）を作る。yz.py の build から呼ばれる。
+
+データは _tools/hikaku.json、ひな形は _tools/hikaku_template.html。外枠と幅は css/yomimono.css の決まりに従う。
+書く前に、数字と固有名詞を出典で確かめる。確かめられない項目は表に入れず、本文で「公表なし」と書く。
+本文の文字列は、[[表示名|リンク先]] の形でサイト内リンクを書ける（それ以外の記号はそのまま文字になる）。
+"""
+import html
+import json
+import re
+
+JALAN = "https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE"
+RAKUTEN = ("https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp"
+           "%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252F"
+           "travel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F")
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+def rich(t):
+    """[[表示名|リンク先]] だけをリンクにする。リンク先は articles/ から見た相対パス。"""
+    return re.sub(r"\[\[(.+?)\|(.+?)\]\]", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', e(t))
+
+
+def plain(t):
+    return re.sub(r"\[\[(.+?)\|(.+?)\]\]", r"\1", t)
+
+
+def load(yz):
+    return json.loads(yz.read("_tools/hikaku.json"))["items"]
+
+
+def pages(yz):
+    return [f"articles/{it['slug']}.html" for it in load(yz)]
+
+
+def check(yz, it):
+    errs = []
+    blob = json.dumps(it, ensure_ascii=False)
+    errs += [f"断定的な効能表現: {w}" for w in yz.BANNED if w in blob]
+    errs += [f"病名がある: {w}" for w in yz.DISEASE if w in blob]
+    if yz.EMOJI.search(blob):
+        errs.append("絵文字がある")
+    if not 60 <= len(it["desc"]) <= 120:
+        errs.append(f"desc は60〜120字（今 {len(it['desc'])}字）")
+    if len(it["faq"]) < 3:
+        errs.append("faq は3問以上")
+    if len(it["refs"]) < 4 or not all(u.startswith("http") for _, u in it["refs"]):
+        errs.append("refs は4件以上、URLつき")
+    if any(len(r) != 3 for r in it["table"]):
+        errs.append("table は [項目, A, B] の3列")
+    return errs
+
+
+def article(yz, it, tpl):
+    a, b = it["a"]["name"], it["b"]["name"]
+    P = lambda xs: "\n".join(f'    <p class="art-p">{rich(x)}</p>' for x in xs)
+    rows = "\n".join(f"        <tr><td>{e(k)}</td><td>{e(x)}</td><td>{e(y)}</td></tr>" for k, x, y in it["table"])
+    table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n'
+             f'    <table class="art-table art-table-3">\n      <thead><tr><th>項目</th><th>{e(a)}</th><th>{e(b)}</th></tr></thead>\n'
+             f"      <tbody>\n{rows}\n      </tbody>\n    </table>\n"
+             f'    <p class="art-small">{rich(it["table_note"])}</p>\n  </section>')
+    secs = []
+    for s in it["sections"]:
+        body = P(s["p"])
+        if s.get("note"):
+            body += f'\n    <div class="art-note">{rich(s["note"])}</div>'
+        if s.get("after"):
+            body += "\n" + P(s["after"])
+        secs.append(f'  <section class="art-section">\n    <h2 class="art-h2">{e(s["h"])}</h2>\n{body}\n  </section>')
+    faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(ans)}</p>\n      </div>'
+                    for q, ans in it["faq"])
+    content = "\n\n".join(
+        ['  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>", table]
+        + secs + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
+                  + "\n    </div>\n  </section>"])
+    rel = [(f'{a}の泉質と特徴', "../" + it["a"]["url"]), (f'{b}の泉質と特徴', "../" + it["b"]["url"])] + [tuple(x) for x in it["related"]]
+    related = "\n".join(f'      <a class="art-related-link" href="{e(u)}"><span>{e(t)}</span><span class="art-related-link-arrow">→</span></a>'
+                        for t, u in rel)
+    sp = 'rel="sponsored nofollow noopener" target="_blank"'
+    booking = f'<a href="{e(JALAN)}" {sp}>じゃらんで探す</a><a href="{e(RAKUTEN)}" {sp}>楽天トラベルで探す</a>'
+    head = f"{a}と{b}の違い——{it['title_feat']}"
+    url = f"{yz.BASE_URL}articles/{it['slug']}.html"
+    iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", it["checked"]))
+    ld = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
+    rep = {
+        "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "a": e(a), "b": e(b), "catch": e(it["catch"]),
+        "lead": e(it["lead"]), "content": content, "related": related, "booking": booking, "checked": e(it["checked"]),
+        "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in it["refs"]),
+        "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": head, "description": it["desc"],
+                          "url": url, "mainEntityOfPage": url, "inLanguage": "ja", "dateModified": iso,
+                          "image": yz.BASE_URL + "img/ogp.jpg",
+                          "author": {"@type": "Organization", "name": "ゆずかん", "url": yz.BASE_URL},
+                          "publisher": {"@type": "Organization", "name": "ゆずかん", "url": yz.BASE_URL}}),
+        "ld_bread": ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "トップ", "item": yz.BASE_URL},
+            {"@type": "ListItem", "position": 2, "name": "読みもの", "item": yz.BASE_URL + "articles/"},
+            {"@type": "ListItem", "position": 3, "name": f"{a}と{b}の違い", "item": url}]}),
+        "ld_faq": ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in it["faq"]]}),
+    }
+    out = tpl
+    for k, v in rep.items():
+        out = out.replace("{{" + k + "}}", v)
+    assert "{{" not in out, "テンプレートに埋め残しがある"
+    return out
+
+
+def build(yz):
+    """記事を作り直し、くらべた2つの温泉地ページに記事へのリンクを差し込む。"""
+    import senshitsu
+    tpl = yz.read("_tools/hikaku_template.html")
+    items = load(yz)
+    links = {}
+    for it in items:
+        errs = check(yz, it)
+        assert not errs, f"{it['slug']}: {errs}"
+        senshitsu.put(yz, f"articles/{it['slug']}.html", article(yz, it, tpl))
+        for side, other in ((it["a"], it["b"]), (it["b"], it["a"])):
+            links.setdefault(side["url"], []).append((f'{it["a"]["name"]}と{it["b"]["name"]}の違い', f'articles/{it["slug"]}.html'))
+    for en in yz.onsen_entries():
+        s = yz.read(en["url"])
+        ls = links.get(en["url"], [])
+        block = ""
+        if ls:
+            block = ('<div class="yz-hikaku" style="margin-top:16px;padding:18px 22px;background:#f7f1e8;border-radius:10px;'
+                     'font-size:16px;line-height:2;color:#1c1008;">くらべて読む: '
+                     + " ／ ".join(f'<a href="{e(u)}" {senshitsu.LINK}>{e(t)}</a>' for t, u in ls) + "</div>")
+        senshitsu.put(yz, en["url"], senshitsu.inject(s, "hikaku", block, '<div class="ref-section"'))
+    return len(items)

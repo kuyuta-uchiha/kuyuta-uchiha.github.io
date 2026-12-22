@@ -53,6 +53,7 @@ a:hover{text-decoration:underline;}
 .art-p + .art-p{margin-top:-4px;}
 .art-note{font-size:16px;color:var(--mist);line-height:2;padding:20px 24px;background:rgba(28,16,8,.05);border-left:3px solid var(--sage-l);border-radius:0 8px 8px 0;margin:24px 0;}
 .art-small{font-size:15px;color:var(--mist);line-height:1.9;}
+.art-p a,.art-small a,.art-note a,.faq-a a{text-decoration:underline;text-underline-offset:3px;}
 
 small{font-size:15px;}
 /* 図: スマホでは横に送って読む（文字を15px未満にしない） */
@@ -66,6 +67,8 @@ small{font-size:15px;}
 .art-table tr:nth-child(even) td,.kw-table tr:nth-child(even) td{background:rgba(28,16,8,.03);}
 .art-table td:first-child,.kw-table td:first-child{font-weight:700;color:var(--sage);}
 .art-table th:first-child,.kw-table th:first-child{white-space:nowrap;}
+.art-table-3 th:first-child,.art-table-3 td:first-child{width:17%;}
+.art-table-3 th:not(:first-child){width:41.5%;}
 
 /* よくある質問 */
 .faq-list{margin-top:32px;}
@@ -156,4 +159,6 @@ small{font-size:15px;}
   .art-table th,.art-table td,.kw-table th,.kw-table td{padding:10px 12px;overflow-wrap:anywhere;word-break:break-word;}
   .art-table td,.kw-table td{white-space:normal;}
   .art-table th:first-child,.art-table td:first-child{width:42%;}
+  .art-table-3 th:first-child,.art-table-3 td:first-child{width:22%;}
+  .art-table-3 th:not(:first-child){width:39%;}
 }

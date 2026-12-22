@@ -1,7 +1,7 @@
 """泉質の解説ページと、ページ間の差し込みを作る。yz.py の build から呼ばれる。
 
 - articles/ の泉質の解説10本を _tools/senshitsu.json と _tools/senshitsu_template.html から作り直す
-- 各温泉地ページに「泉質をくわしく」のリンクを差し込む（参考・出典の直前）
+- 各温泉地ページに「泉質をくわしく」のリンクを差し込む（参考・出典の直前。くらべる記事へのリンクがあればその前）
 - 各温泉地ページに訪問メモを差し込む（_tools/visits.json にあるページだけ。よくある質問の直前）
 - 記事一覧（articles/index.html）に、泉質の解説と読みものの静的リンクを差し込む
 
@@ -147,7 +147,8 @@ def build(yz):
         links = " ／ ".join(f'<a href="articles/{it["slug"]}.html" {LINK}>{e(it["name"])}とは</a>' for it in ms) \
             or f'<a href="articles/#senshitsu" {LINK}>泉質の解説を読む</a>'
         t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:10px;'
-                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}</div>', '<div class="ref-section"')
+                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}</div>',
+                   "<!--yz:hikaku-->" if "<!--yz:hikaku-->" in s else '<div class="ref-section"')
         t = inject(t, "visit", visit_block(visits[url]) if url in visits else "", '<div class="faq-section"')
         put(yz, url, t)
     unknown = set(visits) - set(per_page)
@@ -161,14 +162,19 @@ def build(yz):
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["lead"]) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
-    rest = ""
+    rest = kurabe = ""
     for p in ["gensen-kakehagashi.html"] + sorted(x for x in yz.pages() if x.startswith("articles/") and os.path.basename(x) not in slugs):
         s = yz.read(p)
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).split("|")[0].strip()
         desc = re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1)
-        rest += item(os.path.basename(p) if p.startswith("articles/") else "../" + p, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
+        href = os.path.basename(p) if p.startswith("articles/") else "../" + p
+        if p.endswith("-chigai.html"):
+            kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
+        else:
+            rest += item(href, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
     block = (f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
-             f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
+             + (f'<section class="art-body" id="kuraberu" style="padding-bottom:0;">{h2("温泉地をくらべる")}{kurabe}</section>' if kurabe else "")
+             + f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
              f'<section class="art-body" style="padding-bottom:0;">{h2("温泉地の読みもの")}</section>')
     put(yz, "articles/index.html", inject(idx, "senlist", block, '<main class="art-body" id="articleList">'))
     return len(items), len(visits)

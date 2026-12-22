@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>草津温泉の泉質と特徴——pH1.6日本最強クラスの酸性硫黄泉と時間湯 | ゆずかん</title>
+<title>草津温泉の泉質と特徴——pH2前後の強い酸性と毎分32,300リットルの自然湧出 | ゆずかん</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,11 +15,7 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
 .logo-yuzu{width:36px;height:36px;object-fit:contain;}
 .logo-name{font-size:15px;letter-spacing:4px;font-weight:500;}
-.nav-toggle{display:none;}
-#hdrNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;}
-#hdrNav a{color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:1px;padding:4px 8px;white-space:nowrap;}
-#hdrNav a:hover{color:var(--sage);}
-.nav-sep{width:1px;height:14px;background:rgba(28,16,8,.2);align-self:center;margin:0 4px;}
+nav a{padding:18px 14px;font-size:15px;letter-spacing:1.5px;color:var(--mist);text-decoration:none;}
 .bread{padding:20px 48px;font-size:15px;color:var(--mist);}
 .bread a{color:var(--mist);text-decoration:none;}
 .bread span{margin:0 8px;opacity:.4;}
@@ -41,11 +37,8 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .toc a:hover{color:var(--sage);}
 .booking-box{background:#f5ede0;border:1.5px solid rgba(138,58,26,.2);border-radius:0;padding:24px;}
 .booking-ad{font-size:15px;color:#5a3e1a;margin:-8px 0 14px;line-height:1.6;}.booking-title{font-size:15px;letter-spacing:1.5px;color:var(--sage);margin-bottom:16px;font-weight:600;}
-.booking-primary{display:block;padding:14px 20px;background:var(--sage);border-radius:0;text-decoration:none;color:var(--cream);font-size:15px;font-weight:500;text-align:center;margin-bottom:10px;transition:background .2s;}
-.booking-primary:hover{background:#2d6555;}
 .booking-link{display:block;padding:12px 16px;border:1.5px solid rgba(138,58,26,.35);border-radius:0;text-decoration:none;color:var(--sage);font-size:15px;text-align:center;margin-bottom:8px;transition:all .2s;font-weight:500;}
 .booking-link:hover{border-color:var(--mist);background:rgba(138,170,150,.1);}
-.booking-link--gold{border-color:rgba(180,140,80,.4);color:rgba(220,180,100,.9);}
 .hint-box{background:rgba(138,58,26,.05);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:16px 20px;margin:24px 0;font-size:16px;line-height:2.2;color:var(--mist);}
 .faq-section{margin-top:72px;padding-top:60px;border-top:1px solid rgba(28,16,8,.08);}
 .faq-section h2{font-size:22px;font-weight:700;margin-bottom:32px;}
@@ -56,24 +49,13 @@ details[open] summary::after{content:'−';}
 .faq-body{padding:0 20px 20px;font-size:16px;line-height:2.4;color:var(--mist);}
 .ref-section{margin-top:60px;font-size:15px;color:var(--mist);line-height:2.4;}
 .ref-section h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--ink);}
-@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}
-  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
-  .nav-toggle span{display:block;width:22px;height:2px;background:#1c1008;border-radius:2px;transition:transform .3s,opacity .3s;}
-  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .nav-toggle.open span:nth-child(2){opacity:0;}
-  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-  #hdrNav{order:3;width:100%;flex:none;max-height:0;overflow:hidden;flex-direction:column;align-items:flex-start;transition:max-height .3s ease;}
-  #hdrNav.open{max-height:640px;overflow-y:auto;border-top:1px solid rgba(28,16,8,.06);}
-  #hdrNav a{padding:14px 8px;font-size:16px;border-bottom:1px solid rgba(28,16,8,.05);display:block;width:100%;}
-  .nav-sep{display:none;}
-}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;padding:32px 20px 60px;}.sidebar{position:static;}.bread,.header{padding-left:20px;padding-right:20px;}header{padding:0 20px;}}
 .disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:15px;color:#8a7a5a;line-height:1.6;}
 .disclaimer-bar strong{color:#c05030;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .art-loc{font-size:15px;color:var(--mist);letter-spacing:1px;margin:4px 0 20px;}
 .yuzukan-summary{display:flex;gap:20px;align-items:flex-start;background:var(--cream);border:1.5px solid rgba(138,58,26,.2);border-radius:0;padding:24px 28px;margin:40px 0 48px;}
 .yuzukan-char{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
-
 .yuzukan-bubble{flex:1;}
 .yuzukan-bubble-lead{font-size:15px;font-weight:600;color:var(--sage);margin-bottom:12px;}
 .yuzukan-bubble ul{padding-left:0;list-style:none;}
@@ -82,30 +64,27 @@ details[open] summary::after{content:'−';}
 @media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 .yz-ad{font-size:15px;color:rgba(247,241,232,.6);margin:0 0 10px;}.yz-footer{background:#1c1008;padding:56px 6vw 44px;margin-top:48px;text-align:center;}.yz-footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:center;max-width:900px;margin:0 auto 24px;}.yz-footer a{font-size:15px;color:rgba(247,241,232,.72);text-decoration:none;letter-spacing:1px;padding:6px 0;}.yz-footer a:hover{color:#f7f1e8;}.yz-footer p{font-size:15px;color:rgba(247,241,232,.5);letter-spacing:1.5px;margin:0;}
 </style>
-<meta name="description" content="pH 1.6、日本最強クラスの酸性。草津温泉が肌にピリっとくる理由を化学で解説。チンダル現象・入浴時間の目安も。">
-<meta property="og:title" content="草津温泉の泉質と特徴——pH1.6日本最強クラスの酸性硫黄泉と時間湯 | ゆずかん">
-<meta property="og:description" content="pH 1.6、日本最強クラスの酸性。草津温泉が肌にピリっとくる理由を化学で解説。">
+<meta name="description" content="草津温泉（群馬県草津町）は、pH2.0前後の強い酸性の湯が毎分32,300リットル以上、自然に湧き出す温泉地。主な6源泉の泉温とpH、湯もみと伝統湯、歴史、行き方をまとめました。">
+<meta property="og:title" content="草津温泉の泉質と特徴——pH2前後の強い酸性と毎分32,300リットルの自然湧出 | ゆずかん">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:description" content="草津温泉（群馬県草津町）は、pH2.0前後の強い酸性の湯が毎分32,300リットル以上、自然に湧き出す温泉地。主な6源泉の泉温とpH、湯もみと伝統湯、歴史、行き方をまとめました。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yuzukan.net/onsen-kusatsu.html">
-<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image" content="https://yuzukan.net/img/shindan-bg.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta name="twitter:image" content="https://yuzukan.net/img/shindan-bg.jpg">
 <link rel="canonical" href="https://yuzukan.net/onsen-kusatsu.html">
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RBK9D4LMJ1');
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"草津温泉の泉質と特徴——pH2前後の強い酸性と毎分32,300リットルの自然湧出","description":"草津温泉（群馬県草津町）は、pH2.0前後の強い酸性の湯が毎分32,300リットル以上、自然に湧き出す温泉地。主な6源泉の泉温とpH、湯もみと伝統湯、歴史、行き方をまとめました。","url":"https://yuzukan.net/onsen-kusatsu.html","image":"https://yuzukan.net/img/shindan-bg.jpg","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"},"publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net","logo":{"@type":"ImageObject","url":"https://yuzukan.net/img/ogp.jpg"}}}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3676871981324414"
      crossorigin="anonymous"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <style id="yz-sp-fix">.art-main{min-width:0;}@media(max-width:600px){.art-main table{width:100%;table-layout:fixed;}.art-main th,.art-main td{padding-left:8px;padding-right:8px;overflow-wrap:anywhere;word-break:break-word;}.art-main th:first-child,.art-main td:first-child{width:5.6em;white-space:normal;}}</style>
-<style id="yz-hdr-fix">@media(max-width:900px){header{flex-wrap:wrap;}header .logo{flex:none;}}</style>
 </head>
 <body>
 <header>
@@ -113,92 +92,101 @@ details[open] summary::after{content:'−';}
     <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
     <span class="logo-name">ゆずかん</span>
   </a>
-  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
-  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="index.html#types">泉質</a><a href="index.html#seibun">成分</a><a href="index.html#haku">白濁</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+  <nav><a href="onsen-list.html">温泉地一覧</a></nav>
 </header>
 <div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>草津温泉</div>
 
-
 <div class="art-wrap">
   <main class="art-main">
-    <h1>草津ゆずかん</h1>
+    <h1>草津温泉ゆずかん</h1>
     <p class="art-loc">群馬県吾妻郡草津町</p>
-    <p class="art-lead">pH 1.6——日本の主要温泉の中でも最強クラスの酸性。草津の「ピリっ」は偶然ではありません。泉質が皮膚の表面層に直接作用する、化学的な必然です。</p>
+    <p class="art-lead">標高約1,200mの高原の町に、pH2.0前後の強い酸性の湯が自然に湧き出す。日本三名泉のひとつに数えられ、湯畑を中心に温泉街が広がる。</p>
 
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" width="60" height="60" style="border-radius:50%;">
-        
       </div>
       <div class="yuzukan-bubble">
         <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
         <ul>
-          <li>泉質は酸性硫黄泉（pH1.6〜2.1）で、日本最強クラスの強酸性。浴槽の金属部品が腐食するほどの酸度なんだよ</li>
-          <li>「時間湯」という決まった時間に全員で入る独特の入浴法が今も続いていて、ガイドの号令に従って入るんだよ</li>
-          <li>有馬温泉・下呂温泉と並ぶ「日本三名泉」のひとつで、湯畑を中心とした温泉街の景観が見どころなんだよ</li>
+          <li>草津町によると、主な泉質はpH2.0前後の強い酸性なんだよ</li>
+          <li>自然に湧き出す湯は毎分32,300リットル以上で、主な源泉は6つあるんだよ</li>
+          <li>熱い湯を板でもんで冷ます「湯もみ」と、号令で入る「伝統湯」が伝わるんだよ</li>
         </ul>
       </div>
     </div>
 
-    <h2 id="s2">なぜ肌がピリっとするのか</h2>
-    <h3 id="s2-1">強酸性が角質層に触れる</h3>
-    <p>草津温泉のpH 1.6は、レモン汁（pH 2）よりも酸性が強いです。この酸性の湯が皮膚の角質層（タンパク質で構成）に触れると、タンパク変性（タンパク質の性質が変化すること）が起こります。これが「ピリっ」の正体です。</p>
-    <p>強酸性は同時に個性的な成分をもたらします。古くから、湯治場（温泉地に長く滞在して保養する場所）として皮膚のトラブルに活用されてきた歴史があるのはこのためと言われています。入浴後に「しみる」感覚があるのも、傷口や炎症のある部位へのpHの影響です。</p>
-    <div class="hint-box">入浴時間は3分程度から様子を見て。長浴しすぎると逆に皮膚ダメージになることがあります。草津の「時間湯」（1分3セット）は、強酸性でも安全に楽しむための古来の知恵です。</div>
-
-    <h3 id="s2-2">白濁の仕組み</h3>
-    <p>草津の白濁は、硫黄成分がコロイド粒子（とても細かい粒子）になって光を散乱させるため。これを「チンダル現象（光が細かい粒子に当たって散らばる現象）」といいます。乳白色に見えるのは、粒子のサイズが可視光の波長と同程度のときです。朝汲みたての湯が最も白く、時間が経つと黄みがかってくるのは酸化が進むためです。</p>
+    <h2 id="s2">強い酸性と豊富な湯量</h2>
+    <h3 id="s2-1">主な6つの源泉</h3>
+    <p>草津町によると、湯が湧き出す場所は数10か所といわれ、万代・湯畑・白旗・地蔵・西の河原・煮川の6源泉が代表的です。主な泉質は「酸性低張性高温泉」で、pH2.0前後の強い酸性です。草津温泉観光協会などの案内「泉質主義」は、草津町勢要覧2018を出典に、6源泉の泉温を44.9〜94.5℃、pHを1.6〜2.2と示しています。もっとも高温で酸性が強いのは万代源泉（94.5℃、pH1.6）で、湯畑源泉は52.7℃、pH2.1です。</p>
+    <p>自然に湧き出す湯の量は毎分32,300リットル以上で、草津町と観光協会は「自然湧出量日本一」と案内しています（「泉質主義」が根拠に挙げているのは、日本温泉協会による1995年の統計です）。万代源泉は高温のため、熱交換器で約60℃に下げてから浴場に送られます。ほかの源泉は50℃前後で湧くため、古くからそのまま浴用に使われてきました。湯の見た目は源泉で違い、観光協会は地蔵の湯を「やや白濁したお湯」、草津観光公社は煮川源泉を湯の花の少ない透明な湯と紹介しています。</p>
+    <div class="hint-box">草津観光公社は、最初の入浴時間を5〜10分程度に、1日の入浴は3回までにするよう案内しています。強い酸性の湯です。肌に合わないと感じたら、無理をせずに上がりましょう。</div>
 
     <h2 id="s1">草津温泉の泉質データ</h2>
     <table>
       <tr><th>項目</th><th>値</th><th>備考</th></tr>
       <tr><td>所在地</td><td>群馬県吾妻郡草津町</td><td></td></tr>
-      <tr><td>泉質</td><td>酸性・含硫黄-アルミニウム-硫酸塩・塩化物泉</td><td>強酸性硫黄泉</td></tr>
-      <tr><td>pH</td><td>1.6〜2.1</td><td>日本最強クラスの酸性</td></tr>
-      <tr><td>泉温</td><td>52〜95℃</td><td>源泉による</td></tr>
-      <tr><td>主成分</td><td>硫酸イオン、塩化物イオン、アルミニウムイオン</td><td></td></tr>
+      <tr><td>泉質</td><td>酸性・含硫黄-アルミニウム-硫酸塩・塩化物温泉（湯畑源泉。源泉による）</td><td></td></tr>
+      <tr><td>地域区分</td><td>関東</td><td></td></tr>
+      <tr><td>pH</td><td>2.0前後（草津町の案内）。主な6源泉は1.6〜2.2</td><td></td></tr>
+      <tr><td>泉温</td><td>44.9〜94.5℃（主な6源泉。源泉による）</td><td></td></tr>
+      <tr><td>主成分</td><td>アルミニウムイオン、硫酸イオン、塩化物イオン（湯畑源泉の泉質名による）</td><td></td></tr>
       <tr><td>適応症</td><td>筋肉や関節の慢性的な痛み・こわばり、冷え性、疲労回復、健康増進など（療養泉の一般的適応症）</td><td>泉質別の適応症は各施設の掲示を参照</td></tr>
     </table>
+    <h3 id="s1-1">湯もみと伝統湯</h3>
+    <p>熱乃湯の案内によると、草津の源泉は50℃近いものが多く、水を足さずに温度を下げるために、約180cmの板で湯をもむ「湯もみ」が考え出されました。明治に入ると、湯長の号令で時間を区切って入る入浴法が確立し、いまは「伝統湯」と呼ばれています（時間湯とも呼ばれてきました）。入浴前に湯もみをし、手桶で頭に30杯以上の湯をかぶってから、号令で一斉に3分間入ります。最盛期には6か所の浴場で行われ、現在は「千代の湯」で行われています。泉質と数値は源泉や施設ごとに異なります。入浴先に掲示されている温泉分析書をご確認ください。</p>
 
     <h2 id="s3">草津温泉の歴史</h2>
-    <p>草津温泉の発見については諸説あります。最もよく知られているのは源頼朝が1193年（建久4年）に発見したという伝説です。ただし実際には奈良時代の書物にも「草の津」の名が見られ、それ以前から地域の人々に利用されていたと考えられています。</p>
-    <p>江戸時代には全国から湯治客が訪れる日本最大級の温泉地になりました。この時代に確立されたのが「時間湯」という独特の入浴方法です。3分間、湯もみ板でお湯をかき混ぜて適温に冷ました後、全員で一斉に入浴して3分で上がります。強酸性のお湯でも安全に楽しむための知恵が、温泉の「作法」として形になりました。</p>
-    <p>明治時代にはドイツ人医師エルウィン・フォン・ベルツが草津温泉の医学的な研究を行い、ヨーロッパに紹介しました。ベルツは草津温泉を高く評価し、「世界の名泉と並ぶ」と述べたとされています。彼の研究は温泉医学の基礎となり、草津の国際的な知名度向上にも貢献しました。</p>
-    <p>草津温泉の象徴「湯畑」は1975年（昭和50年）に芸術家・岡本太郎（1911〜1996年）が現在のデザインに設計し直したものです。強酸性（pH1.6〜2.1）のお湯をそのまま吾妻川に流すと下流の生き物に影響が出るため、1965年完成の品木ダム（群馬県）では石灰石を投入して酸を中和する事業が今も続けられています。草津温泉の豊かな恵みは、現代の環境管理技術によって支えられています。</p>
+    <p>開湯には諸説あり、日本武尊、行基、源頼朝（建久4年・1193年）がそれぞれ湯を見つけたと伝えられています。延徳3年（1491年）には僧の万里集九が、摂津の有馬、飛騨の湯島と並ぶ霊湯と記しました。かつては、冬のあいだ宿を閉めて里へ下りる「冬住み」の習わしがありました。観光協会の年表では、明治10年（1877年）ごろに時間湯の入浴法が完成し、翌年にドイツ人医学者ベルツが初めて草津を訪れています。湯畑は、周りの遊歩道とあわせて岡本太郎が全体のデザインを監修したもので、2017年に国の名勝に指定されました。強い酸性の湯が流れ込む川では、昭和39年（1964年）から、草津中和工場で石灰石の粉を入れて中和する事業が続いています。</p>
 
     <div class="faq-section">
       <h2>よくある質問</h2>
-      <details><summary>草津温泉はなぜ入浴後に肌がすべすべするの？</summary><div class="faq-body">強酸性の湯が古い角質層（皮膚の一番外側の層）を溶かし、はだ表面を整えるため。ただし、乾燥もしやすいので保湿は必須です。</div></details>
-      <details><summary>どのくらいの時間入浴するのが良い？</summary><div class="faq-body">初回は3分程度から。草津温泉では伝統的に「時間湯」（3分×3回）が行われています。長時間の入浴は皮膚への刺激が強くなります。</div></details>
-      <details><summary>子どもや妊婦さんでも入れる？</summary><div class="faq-body">強酸性のため、3歳未満のお子さんや妊婦さんは医師にご相談ください。刺激が強いため、敏感な方は薄め湯や足湯から試すことをお勧めします。</div></details>
-      <details><summary>白い湯と黄色い湯、どちらが新鮮？</summary><div class="faq-body">白い湯（白濁）のほうが新鮮です。酸化が進むと黄色や茶色になります。朝一番の湯が最も白く、硫黄成分も新鮮です。</div></details>
+      <details><summary>草津温泉のpHはどのくらいですか？</summary><div class="faq-body">草津町は、主な泉質をpH2.0前後の強い酸性と案内しています。源泉ごとに違い、「泉質主義」が草津町勢要覧2018を出典に示す値では、湯畑源泉が2.1、万代源泉が1.6です。</div></details>
+      <details><summary>草津温泉の湯は白くにごっていますか？</summary><div class="faq-body">源泉によって違います。観光協会は地蔵の湯を「やや白濁したお湯」と紹介し、草津観光公社は煮川源泉を、湯の花の少ない透明な湯と紹介しています。</div></details>
+      <details><summary>伝統湯（時間湯）とは何ですか？</summary><div class="faq-body">湯長の号令で時間を区切って入る、草津に伝わる入浴法です。熱乃湯の案内によると、入浴前に湯もみをし、頭に湯をかぶってから、一斉に3分間入ります。現在は千代の湯で行われています。</div></details>
+      <details><summary>どのくらいの時間入ればよいですか？</summary><div class="faq-body">草津観光公社は、最初の入浴時間は5〜10分程度、1日の入浴は3回までと案内しています。体調に不安のある方は、事前に医師にご相談ください。</div></details>
+      <details><summary>東京からはどう行きますか？</summary><div class="faq-body">草津温泉観光協会の案内では、上野からJR特急「草津・四万」で長野原草津口まで約2時間33分、そこからJRバスで25分です。</div></details>
+      <details><summary>万座温泉へは行けますか？</summary><div class="faq-body">草津と万座を結ぶ国道292号（志賀草津道路）は、冬のあいだ閉鎖されます。群馬県の発表では、2026年度は11月11日から2027年4月21日までです。火山活動による通行規制が行われることもあります。</div></details>
     </div>
 
 <!--yz:sen--><div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:10px;font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: <a href="articles/enkabutsu-sen.html" style="color:#8a3a1a;text-decoration:underline;">塩化物泉とは</a> ／ <a href="articles/ryusanen-sen.html" style="color:#8a3a1a;text-decoration:underline;">硫酸塩泉とは</a> ／ <a href="articles/sansei-sen.html" style="color:#8a3a1a;text-decoration:underline;">酸性泉とは</a> ／ <a href="articles/iou-sen.html" style="color:#8a3a1a;text-decoration:underline;">硫黄泉とは</a></div><!--/yz:sen-->
+<!--yz:hikaku--><div class="yz-hikaku" style="margin-top:16px;padding:18px 22px;background:#f7f1e8;border-radius:10px;font-size:16px;line-height:2;color:#1c1008;">くらべて読む: <a href="articles/kusatsu-manza-chigai.html" style="color:#8a3a1a;text-decoration:underline;">草津温泉と万座温泉の違い</a></div><!--/yz:hikaku-->
     <div class="ref-section">
-      <h3>参考文献</h3>
+      <h3>参考・出典</h3>
       <ul>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
-        <li><a href="https://www.kusatsu-onsen.ne.jp/" target="_blank" rel="noopener">草津温泉観光協会「草津温泉の泉質と効能」</a></li>
-        <li>環境省「国民保養温泉地指定 草津温泉」</li>
-        <li>品木ダム水質管理所「草津温泉の中和事業」国土交通省関東地方整備局</li>
+        <li><a href="https://www.env.go.jp/nature/onsen/" target="_blank" rel="noopener">環境省 温泉の保護と利用</a></li>
+        <li><a href="https://www.town.kusatsu.gunma.jp/s013/040/020/1485254967207/index.html" target="_blank" rel="noopener">草津町 草津温泉について</a></li>
+        <li><a href="https://www.kusatsu-onsen.ne.jp/onsen/" target="_blank" rel="noopener">草津温泉観光協会 天下の名湯 草津温泉</a></li>
+        <li><a href="https://www.yumomi.net/senshitsusyugi/amount.php" target="_blank" rel="noopener">草津温泉 泉質主義（草津温泉観光協会・草津温泉旅館協同組合ほか）圧倒的な湯量</a></li>
+        <li><a href="https://www.yumomi.net/senshitsusyugi/history.php" target="_blank" rel="noopener">草津温泉 泉質主義 ヒストリー・人物</a></li>
+        <li><a href="https://www.yumomi.net/senshitsusyugi/gensen.php" target="_blank" rel="noopener">草津温泉 泉質主義 名勝「湯畑」</a></li>
+        <li><a href="https://www.kusatsu-onsen.ne.jp/youkoso/bunka03.php" target="_blank" rel="noopener">草津温泉観光協会 歴史</a></li>
+        <li><a href="https://www.kusatsu-onsen.ne.jp/youkoso/bunka02.php" target="_blank" rel="noopener">草津温泉観光協会 文化・芸能</a></li>
+        <li><a href="https://www.kusatsu-onsen.ne.jp/netsunoyu/history.html" target="_blank" rel="noopener">草津温泉 熱乃湯 湯もみの歴史</a></li>
+        <li><a href="https://www.kusatsu-onsen.ne.jp/kankou/1099.php" target="_blank" rel="noopener">草津温泉観光協会 地蔵の湯</a></li>
+        <li><a href="https://onsen-kusatsu.com/method/" target="_blank" rel="noopener">草津観光公社 正しい入浴法</a></li>
+        <li><a href="https://onsen-kusatsu.com/ohtakinoyu/hot-spring/" target="_blank" rel="noopener">草津観光公社 大滝乃湯 温泉</a></li>
+        <li><a href="https://www.ktr.mlit.go.jp/sinaki/sinaki00017.html" target="_blank" rel="noopener">国土交通省 品木ダム水質管理所 河川の中和</a></li>
+        <li><a href="https://www.ktr.mlit.go.jp/sinaki/sinaki00020.html" target="_blank" rel="noopener">国土交通省 品木ダム水質管理所 沿革</a></li>
+        <li><a href="https://www.kusatsu-onsen.ne.jp/access/train.php" target="_blank" rel="noopener">草津温泉観光協会 アクセス（電車）</a></li>
+        <li><a href="https://www.pref.gunma.jp/page/11074.html" target="_blank" rel="noopener">群馬県 令和8年度県管理道路の冬期閉鎖について</a></li>
       </ul>
     </div>
-      <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">
+    <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#8a3a1a;">関連する温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
         <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">万座温泉</a></li>
-        <li><a href="onsen-nasu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">那須温泉郷</a></li>
+        <li><a href="onsen-shima.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">四万温泉</a></li>
         <li><a href="onsen-ikaho.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">伊香保温泉</a></li>
       </ul>
     </div>
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#8a3a1a;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-hakone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">箱根温泉<span style="font-size:15px;background:rgba(138,58,26,.1);color:#8a3a1a;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・塩化物泉</span></a></li>
-        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">万座温泉<span style="font-size:15px;background:rgba(138,58,26,.1);color:#8a3a1a;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・塩化物泉</span></a></li>
-        <li><a href="onsen-naruko.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">鳴子温泉郷<span style="font-size:15px;background:rgba(138,58,26,.1);color:#8a3a1a;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・塩化物泉</span></a></li>
+        <li><a href="onsen-zao.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">蔵王温泉<span style="font-size:15px;background:rgba(138,58,26,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">酸性泉</span></a></li>
+        <li><a href="onsen-tamagawa.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">玉川温泉<span style="font-size:15px;background:rgba(138,58,26,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">酸性泉</span></a></li>
+        <li><a href="onsen-nasu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">那須温泉郷<span style="font-size:15px;background:rgba(138,58,26,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・酸性泉</span></a></li>
       </ul>
     </div>
   </main>
@@ -206,52 +194,32 @@ details[open] summary::after{content:'−';}
   <aside class="sidebar">
     <div class="toc">
       <div class="toc-title">この記事の目次</div>
-      <a href="#s2">なぜ肌がピリっとするのか</a>
-      <a href="#s2-1">　強酸性が角質層に触れる</a>
-      <a href="#s2-2">　白濁の仕組み</a>
+      <a href="#s2">強い酸性と豊富な湯量</a>
+      <a href="#s2-1">　主な6つの源泉</a>
       <a href="#s1">草津温泉の泉質データ</a>
-      <a href="#s3">効能と注意点</a>
+      <a href="#s1-1">　湯もみと伝統湯</a>
+      <a href="#s3">草津温泉の歴史</a>
     </div>
     <div class="booking-box">
       <div class="booking-title">草津温泉の宿を探す</div>
       <div class="booking-ad">広告：予約サイトへのリンクです</div>
-      <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a>
-      <a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a>
-      <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a>
-      <a class="booking-link booking-link--gold" href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a>
-      <a class="booking-link" href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a>
+      <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="nofollow noopener" target="_blank">じゃらん</a>
+      <a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="nofollow noopener" target="_blank">楽天トラベル</a>
+      <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="nofollow noopener" target="_blank">一休.com</a>
     </div>
   </aside>
 </div>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"草津温泉の泉質と特徴——pH1.6日本最強クラスの酸性硫黄泉と時間湯","description":"pH 1.6、日本最強クラスの酸性。草津温泉が肌にピリっとくる理由を化学で解説。チンダル現象・入浴時間の目安も。","url":"https://yuzukan.net/onsen-kusatsu.html","image":"https://yuzukan.net/img/ogp.jpg","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"},"publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net","logo":{"@type":"ImageObject","url":"https://yuzukan.net/img/ogp.jpg"}}}
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://yuzukan.net/"}, {"@type": "ListItem", "position": 2, "name": "温泉地一覧", "item": "https://yuzukan.net/onsen-list.html"}, {"@type": "ListItem", "position": 3, "name": "草津温泉", "item": "https://yuzukan.net/onsen-kusatsu.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"温泉地一覧","item":"https://yuzukan.net/onsen-list.html"},{"@type":"ListItem","position":3,"name":"草津温泉","item":"https://yuzukan.net/onsen-kusatsu.html"}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "草津温泉のpHはどのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "草津町は、主な泉質をpH2.0前後の強い酸性と案内しています。源泉ごとに違い、「泉質主義」が草津町勢要覧2018を出典に示す値では、湯畑源泉が2.1、万代源泉が1.6です。"}},{"@type": "Question", "name": "草津温泉の湯は白くにごっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "源泉によって違います。観光協会は地蔵の湯を「やや白濁したお湯」と紹介し、草津観光公社は煮川源泉を、湯の花の少ない透明な湯と紹介しています。"}},{"@type": "Question", "name": "伝統湯（時間湯）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "湯長の号令で時間を区切って入る、草津に伝わる入浴法です。熱乃湯の案内によると、入浴前に湯もみをし、頭に湯をかぶってから、一斉に3分間入ります。現在は千代の湯で行われています。"}},{"@type": "Question", "name": "どのくらいの時間入ればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "草津観光公社は、最初の入浴時間は5〜10分程度、1日の入浴は3回までと案内しています。体調に不安のある方は、事前に医師にご相談ください。"}},{"@type": "Question", "name": "東京からはどう行きますか？", "acceptedAnswer": {"@type": "Answer", "text": "草津温泉観光協会の案内では、上野からJR特急「草津・四万」で長野原草津口まで約2時間33分、そこからJRバスで25分です。"}},{"@type": "Question", "name": "万座温泉へは行けますか？", "acceptedAnswer": {"@type": "Answer", "text": "草津と万座を結ぶ国道292号（志賀草津道路）は、冬のあいだ閉鎖されます。群馬県の発表では、2026年度は11月11日から2027年4月21日までです。火山活動による通行規制が行われることもあります。"}}]}
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"草津温泉はなぜ肌がピリっとするの？","acceptedAnswer":{"@type":"Answer","text":"pH 1.6という強酸性の湯が皮膚の角質層（タンパク質）に触れ、タンパク変性を起こすためです。草津の湯は、古くから湯治に利用されてきました。"}},{"@type":"Question","name":"草津温泉の白濁はなぜ起こる？","acceptedAnswer":{"@type":"Answer","text":"硫黄成分がコロイド粒子（とても細かい粒子）になって光を散乱させるためです（チンダル現象）。朝汲みたての湯が最も白く、酸化が進むと黄みがかってきます。"}}]}
-</script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#8a3a1a;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>草津温泉観光協会「草津温泉公式データ」— 泉質・pH・湯畑の詳細データの根拠として参照</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」指定 — 草津温泉の公的位置付けの根拠として参照</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第2条 — 草津温泉の泉質分類の法的定義として参照</li>
-    </ul>
-  </div>
-</section>
 <aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のもので、医療的な診断・治療・アドバイスの代わりになるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:right;padding:16px 0 0;opacity:.7;"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:72px;"></div>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
-<script>
-  var t=document.getElementById('navToggle');
-  var n=document.getElementById('hdrNav');
-  if(t&&n){t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});}
-</script>
-<script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>
+<script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})()</script>
 <footer class="yz-footer"><nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="about.html">ゆずかんについて</a><a href="faq.html">よくある質問</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav><p class="yz-ad">本サイトはアフィリエイト広告を利用しています。</p><p>© 2026 ゆずかん</p></footer>
 </body>
 </html>
