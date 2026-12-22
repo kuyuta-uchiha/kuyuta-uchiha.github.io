@@ -175,7 +175,7 @@ def build_ittou():
         bad = [w for w in DISEASE + SCRIPT_WATCH + ["美肌", "効く", "効能"] if w in it["line"]]
         assert not bad and len(it["line"]) <= 34, f"ittou.json の一言を直す: {it['line']} {bad}"
         e = ents[it["url"]]
-        rows.append({"n": e["name"], "p": e["pref"], "r": e["region"], "l": it["line"], "s": it["src"], "u": it["url"], "region": e["region"]})
+        rows.append({"n": e["name"], "p": e["pref"], "l": it["line"], "s": it["src"], "u": it["url"], "region": e["region"]})
     rows = ittou_order(rows)
     js = "const ITTOU=[\n" + "".join("  " + json.dumps({k: v for k, v in r.items() if k != "region"}, ensure_ascii=False) + ",\n" for r in rows) + "];\n"
     s = read("index.html")
