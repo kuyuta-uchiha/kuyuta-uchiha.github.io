@@ -39,9 +39,11 @@ a:hover{text-decoration:underline;}
 /* 題名のまわり */
 .art-hero{background:var(--cream);padding-top:9vh;padding-bottom:10vh;border-bottom:1px solid rgba(28,16,8,.1);}
 .art-hero-eyebrow{display:block;font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;}
-/* 題名は、読点・かっこ・<wbr> の位置でだけ折り返す（言葉の途中で切らない）。収まらないときだけ、どこででも折る */
+/* 題名は、言葉のまとまり（.ph。道具 yz.py が入れる）の間でだけ折り返す。まとまりが幅に収まらないときだけ、中で折る。
+   Safari は keep-all だけだと開きかっこの直後や句点の直前で折るので、まとまりを inline-block にして固める */
 .art-hero-title{font-size:clamp(32px,5.5vw,64px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:32px;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}
 .art-hero-title em,.art-hero-title span{font-style:normal;color:var(--sage);}
+.art-hero-title .ph{display:inline-block;max-width:100%;font-weight:inherit;}
 .art-hero-yomi{font-size:15px;letter-spacing:3px;color:var(--mist);margin:-20px 0 28px;}
 .art-hero-lead{font-size:clamp(16px,2vw,20px);color:var(--mist);line-height:2;max-width:none;}
 /* 題名の絵: 題名の帯と同じ地に、線画をそのまま置く（絵は img/hero/ に置くと yz.py build が入れる）。

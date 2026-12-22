@@ -241,7 +241,7 @@ def build_hero_figs():
 
 
 # 題名の中で、折り返してよい位置（<wbr>）。読点やかっこの無い長い言葉だけ、ここに足す。
-# 左が元の文字、右が <wbr> を入れた形。css/yomimono.css の .art-hero-title が、この位置と読点でだけ折り返す。
+# 左が元の文字、右が <wbr> を入れた形。この位置と、読点・句点の後ろ、開きかっこの前が、まとまりの区切りになる（phrase_title）。
 TITLE_BREAKS = [
     ("着崩れない浴衣の着方、", "着崩れない<wbr>浴衣の着方、"),
     ("薄いという意味ではありません。", "薄いという<wbr>意味ではありません。"),
@@ -255,24 +255,119 @@ TITLE_BREAKS = [
     ("湯の良さがわかる、", "湯の良さが<wbr>わかる、"),
     ("刺激が好きなツウ派", "刺激が好きな<wbr>ツウ派"),
     ("泉タイプ", "泉<wbr>タイプ"),
+    ("」って、", "」<wbr>って、"),
 ]
+PH_OPEN, PH_CLOSE = '<b class="ph">', "</b>"
 TITLE_H1 = re.compile(r'(<h1 class="art-hero-title">)(.*?)(</h1>)', re.S)
 
 
+def _is_sep(tag):
+    return tag.startswith("<br") or tag.startswith("<wbr")
+
+
+def phrase_title(h):
+    """題名を、言葉のまとまり（<b class="ph">）に分ける。折り返すのは、まとまりの間だけ。
+    Safari は word-break:keep-all でも、開きかっこの直後や句点の直前で折ることがある。
+    ブラウザの禁則に任せず、まとまりを inline-block にして、どのブラウザでも同じ位置で折れるようにする。
+    区切り: <br>・<wbr>、読点と句点（、。？！）の後ろ、開きかっこ（「）の前。"""
+    items = []
+    for t in re.split(r"(<[^>]+>)", h):
+        if not t:
+            continue
+        if t.startswith("<"):
+            items.append(("t", t))
+        else:
+            items.extend(("c", ch) for ch in t)
+    text = [i for i, (k, _) in enumerate(items) if k == "c"]
+    cuts = set()
+    for n, i in enumerate(text):
+        ch = items[i][1]
+        nxt = items[text[n + 1]][1] if n + 1 < len(text) else None
+        prv = items[text[n - 1]][1] if n else None
+        if ch in "、。？！" and nxt and nxt not in "、。」）？！":
+            j = i + 1
+            while j < len(items) and items[j][0] == "t" and items[j][1].startswith("</"):
+                j += 1
+            cuts.add(j)
+        if ch == "「" and prv and prv not in "「（":
+            j = i
+            while j > 0 and items[j - 1][0] == "t" and not items[j - 1][1].startswith("</") and not _is_sep(items[j - 1][1]):
+                j -= 1
+            cuts.add(j)
+    segs, cur = [], []
+    for i, it in enumerate(items):
+        if i in cuts and cur:
+            segs.append(cur)
+            cur = []
+        if it[0] == "t" and _is_sep(it[1]):
+            if cur:
+                segs.append(cur)
+                cur = []
+            segs.append([it])
+        else:
+            cur.append(it)
+    if cur:
+        segs.append(cur)
+    out, prev_phrase = [], False
+    for seg in segs:
+        if len(seg) == 1 and seg[0][0] == "t" and _is_sep(seg[0][1]):
+            out.append(seg[0][1])
+            prev_phrase = False
+            continue
+        a = 0
+        while a < len(seg) and seg[a][0] == "t":
+            a += 1
+        b = len(seg)
+        while b > a and seg[b - 1][0] == "t":
+            b -= 1
+        lead, core, trail = seg[:a], seg[a:b], seg[b:]
+        if not core:
+            out.extend(v for _, v in seg)
+            continue
+        if prev_phrase:
+            out.append("<wbr>")
+        out.extend(v for _, v in lead)
+        depth, balanced = 0, True
+        for k, v in core:
+            if k == "t":
+                depth += -1 if v.startswith("</") else 1
+                if depth < 0:
+                    balanced = False
+        if balanced and depth == 0:
+            out.append(PH_OPEN + "".join(v for _, v in core) + PH_CLOSE)
+        else:  # まとまりが要素をまたぐとき。文字の連なりごとに包む
+            run = ""
+            for k, v in core:
+                if k == "c":
+                    run += v
+                else:
+                    if run:
+                        out.append(PH_OPEN + run + PH_CLOSE)
+                        run = ""
+                    out.append(v)
+            if run:
+                out.append(PH_OPEN + run + PH_CLOSE)
+        out.extend(v for _, v in trail)
+        prev_phrase = True
+    return "".join(out)
+
+
 def build_title_breaks():
-    """題名の帯の h1 に、折り返してよい位置を入れる。くらべる記事は「AとBの違い」の「と」の後ろ。"""
+    """題名の帯の h1 を、言葉のまとまりに分ける。毎回、まとまりの印と <wbr> を外してから作り直す。
+    くらべる記事は「AとBの違い」の「と」の後ろにも区切りを入れる。"""
     n = 0
     for p in pages():
         s = read(p)
         m = TITLE_H1.search(s)
         if not m:
             continue
-        h = m.group(2)
+        h = m.group(2).replace(PH_OPEN, "").replace(PH_CLOSE, "").replace("<wbr>", "")
         for a, b in TITLE_BREAKS:
             if a != b and a in h:
                 h = h.replace(a, b)
         if p.endswith("-chigai.html"):
             h = re.sub(r"^([^<]+?温泉)と(?!<wbr>)", r"\1と<wbr>", h)
+        h = phrase_title(h)
         if h != m.group(2):
             write(p, s[:m.start(2)] + h + s[m.end(2):])
             n += 1
