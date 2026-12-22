@@ -109,6 +109,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .qcard:hover{transform:translateY(-2px);border-color:var(--sage);background:rgba(138,58,26,.1);}
 .qcard.selected{border-color:var(--sage);background:rgba(138,58,26,.18);animation:cardpop .35s ease;}
 .qcard:disabled{pointer-events:none;}
+.qany{display:block;width:100%;margin-top:16px;padding:16px 20px;min-height:56px;background:transparent;border-color:rgba(28,16,8,.28);font-size:16px;line-height:1.6;color:#5a3e1a;font-weight:500;letter-spacing:.5px;}
+.qany:hover{color:var(--ink);}
+.qany.selected{color:var(--ink);}
 .qcard .ripple{position:absolute;border-radius:50%;background:rgba(138,58,26,.25);transform:scale(0);animation:rippleani .6s ease-out forwards;pointer-events:none;}
 .qcard-txt{font-size:17px;color:var(--ink);line-height:1.6;font-weight:500;padding:4px 0;}
 .res-loading{display:none;text-align:center;padding:60px 0 48px;}
@@ -136,6 +139,12 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rplace-link{font-size:15px;padding:14px 28px;background:var(--sage);border-radius:40px;text-decoration:none;color:var(--cream);transition:background .2s;white-space:nowrap;letter-spacing:.5px;}
 .rplace-link:hover{background:#7a2a12;}
 .rother-places{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;opacity:0;}
+.rnote{font-size:16px;color:#5a3e1a;line-height:1.9;margin:0 0 16px;opacity:0;}
+.rnear{margin:0 0 32px;padding-top:20px;border-top:1px solid rgba(28,16,8,.14);opacity:0;}
+.rnear-label{font-size:15px;color:#5a3e1a;margin:0 0 12px;line-height:1.7;}
+.rnear-list{display:flex;flex-wrap:wrap;gap:10px;}
+.rnear-link{font-size:15px;line-height:1.6;padding:10px 18px;border:1px solid rgba(28,16,8,.2);text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s;}
+.rnear-link:hover{border-color:var(--sage);color:var(--sage);}
 .rother-place-link{font-size:15px;padding:8px 18px;border:1px solid rgba(28,16,8,.2);border-radius:0;text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s;}
 .rother-place-link:hover{border-color:var(--sage);color:var(--cream);}
 .rbook-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;opacity:0;}
@@ -410,7 +419,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-sub">5つの質問から、9つの泉質タイプのどれに近いかを調べる診断です。体感や好みから選べます。</p>
+    <p class="sh-sub">5つの質問から、9つの泉質タイプのどれに近いかを調べる診断です。体感や好みから選べます。決めにくい質問は「とくにこだわらない」で進めます。</p>
     <p class="sh-lead" id="shLead">5問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em></p>
     <div class="quiz" id="quiz">
       <div class="qprog">
@@ -429,6 +438,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(0,'secret',this)"><span class="qcard-txt">秘境・秘湯を<br>めぐる</span></button>
           <button class="qcard" onclick="ans(0,'luxury',this)"><span class="qcard-txt">旅館でとことん<br>豪遊する</span></button>
         </div>
+        <button class="qcard qany" type="button" onclick="ans(0,'any',this)">とくにこだわらない</button>
       </div>
       <div class="qstep" id="q1">
         <div class="qn">02 / 05</div>
@@ -439,6 +449,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(1,'brown',this)"><span class="qcard-txt">茶褐色か<br>黒い湯</span></button>
           <button class="qcard" onclick="ans(1,'green',this)"><span class="qcard-txt">緑がかった、<br>不思議な色</span></button>
         </div>
+        <button class="qcard qany" type="button" onclick="ans(1,'any',this)">とくにこだわらない</button>
       </div>
       <div class="qstep" id="q2">
         <div class="qn">03 / 05</div>
@@ -449,6 +460,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(2,'none',this)"><span class="qcard-txt">においなし<br>すっきり</span></button>
           <button class="qcard" onclick="ans(2,'earthy',this)"><span class="qcard-txt">土っぽい<br>大地の香り</span></button>
         </div>
+        <button class="qcard qany" type="button" onclick="ans(2,'any',this)">とくにこだわらない</button>
       </div>
       <div class="qstep" id="q3">
         <div class="qn">04 / 05</div>
@@ -459,6 +471,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(3,'warm',this)"><span class="qcard-txt">じんわり温かさが<br>続く感じ</span></button>
           <button class="qcard" onclick="ans(3,'fresh',this)"><span class="qcard-txt">さっぱりした<br>後感</span></button>
         </div>
+        <button class="qcard qany" type="button" onclick="ans(3,'any',this)">とくにこだわらない</button>
       </div>
       <div class="qstep" id="q4">
         <div class="qn">05 / 05</div>
@@ -469,6 +482,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(4,'photo',this)"><span class="qcard-txt">縁側でぼんやり、<br>ただ過ごす</span></button>
           <button class="qcard" onclick="ans(4,'skin',this)"><span class="qcard-txt">肌のしっとりを<br>たしかめる</span></button>
         </div>
+        <button class="qcard qany" type="button" onclick="ans(4,'any',this)">とくにこだわらない</button>
       </div>
       <div class="res-loading" id="resLoading">
         <div class="steam-wrap" style="background:none;border-radius:0;">
@@ -483,6 +497,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         <div class="rtype-name" id="rTypeName"></div>
         <div class="rsense-badge" id="rSense"></div>
         <div class="rcopy" id="rCopy"></div>
+        <p class="rnote" id="rNote" hidden></p>
         <div class="rwhy" id="rWhy"></div>
         <div class="rplace-block">
           <div>
@@ -492,6 +507,10 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
         </div>
         <div class="rother-places" id="rOtherPlaces"></div>
+        <div class="rnear" id="rNear" hidden>
+          <p class="rnear-label">こちらのタイプも近いです</p>
+          <div class="rnear-list" id="rNearList"></div>
+        </div>
         <p style="font-size:15px;color:#5a3e1a;margin:18px 0 8px;">広告：予約サイトへのリンクです</p>
         <div class="rbook-row" id="rBookRow">
           <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="sponsored nofollow noopener">じゃらん</a>
@@ -518,7 +537,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">精度の根拠</p>
-        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。5問の回答は1,024通りあり、各タイプの出現率は8.5〜14.9%です。おすすめの温泉地は、このサイトの各温泉地ページ（99か所）の泉質の記載と照らし合わせています。</p>
+        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、各問の「とくにこだわらない」を含めて3,125通りあり、各タイプが出る割合は7.6〜17.2%です。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの各温泉地ページ（99か所）の泉質の記載と照らし合わせています。</p>
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">他の診断との違い</p>
@@ -1188,8 +1207,19 @@ function calcType(){
   const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['iron','chloride']};
   const q3={silky:['bicarb','alkali'],tingly:['acid','sulfur'],warm:['sulfate','chloride'],fresh:['co2','simple']};
   const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['sulfate','bicarb'],skin:['iron','bicarb']};
-  [q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]].forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
-  return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
+  const picks=[q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]];
+  picks.forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
+  const skips=picks.filter(pair=>!pair).length;
+  // 5問とも「とくにこだわらない」のときは、単純温泉を案内する
+  if(skips===5)return{top:'simple',near:[],skips:5,ties:0};
+  // 並び順（TYPES の順）は、同点のときの優先順
+  const order=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  const top=order[0][0],best=order[0][1];
+  // 同点のタイプは全部、1点差のタイプは合わせて2つまで添える
+  const tied=order.slice(1).filter(e=>e[1]===best).map(e=>e[0]);
+  const close=order.slice(1).filter(e=>e[1]===best-1&&e[1]>0).map(e=>e[0]);
+  const near=tied.concat(close.slice(0,Math.max(0,2-tied.length)));
+  return{top:top,near:near,skips:skips,ties:tied.length};
 }
 function getShareUrl(){return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html':location.origin+'/';}
 function shareText(){const tk=typeKeys[currentResultIdx];const r=TYPES[tk];if(!r)return'';return '温泉泉質診断の結果は「'+r.name+'」（'+r.sense+'タイプ）でした。'+(RARITY[tk]||'')+' あなたはどのタイプ？';}
@@ -1203,7 +1233,8 @@ function shareCopy(){const t=shareText();if(!t)return;const u=getShareUrl();trac
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,fallback);}else{fallback();}}
 function shareNative(){const t=shareText();if(!t||!navigator.share)return;trackShare('native');navigator.share({title:'ゆずかん 温泉泉質診断',text:t,url:getShareUrl()}).catch(()=>{});}
 function addRipple(btn,e){const rect=btn.getBoundingClientRect();const rip=document.createElement('span');rip.className='ripple';const size=Math.max(rect.width,rect.height)*1.5;rip.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';btn.appendChild(rip);setTimeout(()=>rip.remove(),700);}
-function displayResult(key){
+function displayResult(key,opt){
+  opt=opt||{};
   const k=typeof key==='number'?typeKeys[key]:key;
   const r=TYPES[k];if(!r)return;
   currentResultIdx=typeKeys.indexOf(k);
@@ -1212,6 +1243,9 @@ function displayResult(key){
   document.getElementById('rSense').textContent=r.sense;
   document.getElementById('rCopy').textContent=r.copy;
   const rWhy=document.getElementById('rWhy');if(rWhy)rWhy.textContent=r.why||'';
+  const rNote=document.getElementById('rNote');if(rNote){rNote.hidden=!opt.note;rNote.textContent=opt.note||'';}
+  const rNear=document.getElementById('rNear');const nearKeys=(opt.near||[]).filter(n=>TYPES[n]&&n!==k);
+  if(rNear){rNear.hidden=!nearKeys.length;const box=document.getElementById('rNearList');box.innerHTML='';nearKeys.forEach(n=>{const a=document.createElement('a');a.href='shindan/'+n+'.html';a.className='rnear-link';a.dataset.type=n;a.textContent=TYPES[n].name+'（'+TYPES[n].sense+'）';box.appendChild(a);});}
   const plIdx=Math.floor(Math.random()*r.places.length);
   const plObj=r.places[plIdx];
   document.getElementById('rPlaceName').textContent=plObj.n;
@@ -1235,9 +1269,11 @@ function displayResult(key){
     .to('.rtype-name',{opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},'-=.1')
     .to('.rsense-badge',{opacity:1,duration:.4,ease:'power2.out'},'-=.3')
     .to('.rcopy',{opacity:1,duration:.5,ease:'power2.out'},'-=.2')
+    .to('.rnote',{opacity:1,duration:.4,ease:'power2.out'},'-=.2')
     .to('.rwhy',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.rplace-block',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.2')
     .to('.rother-places',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
+    .to('.rnear',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
     .to('.rbook-row',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-share',{opacity:1,duration:.4,ease:'power2.out'},'-=.1')
     .to('.res-disclaimer',{opacity:1,duration:.3,ease:'power2.out'},'-=.1')
@@ -1247,6 +1283,7 @@ function displayResult(key){
 }
 function ans(q,v,btn){
   A[q]=v;
+  if(window.gtag)gtag('event','shindan_answer',{question:q+1,answer:v});
   document.getElementById('d'+q).classList.add('on');
   const step=document.getElementById('q'+q);
   step.querySelectorAll('.qcard').forEach(b=>b.disabled=true);
@@ -1265,7 +1302,7 @@ function ans(q,v,btn){
       ldr.classList.add('show');
       gsap.fromTo(['#steam1','#steam2','#steam3'],{y:0,opacity:0},{y:-12,opacity:1,duration:.8,ease:'power1.inOut',stagger:.15,repeat:1,yoyo:true});
     },420);
-    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const k=calcType();displayResult(k);if(window.gtag)gtag('event','shindan_complete',{shindan_type:k});},420+1800);
+    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const c=calcType();displayResult(c.top,{near:c.near,note:c.skips===5?'5問とも「とくにこだわらない」でしたので、溶けている成分が少なめの単純温泉をご案内します。':''});if(window.gtag)gtag('event','shindan_complete',{shindan_type:c.top,skip_count:c.skips,tie_count:c.ties});},420+1800);
   }
 }
 function restart(){
@@ -1273,11 +1310,14 @@ function restart(){
   document.getElementById('res').classList.remove('show');
   document.getElementById('resLoading').classList.remove('show');
   gsap.set('.rbook-row',{opacity:0});
+  gsap.set(['.rnote','.rnear'],{opacity:0});
+  document.getElementById('rNote').hidden=true;document.getElementById('rNear').hidden=true;
   const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);
   document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));
   document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));
   document.querySelectorAll('.qcard').forEach(b=>{b.disabled=false;b.classList.remove('selected');});
 }
+document.getElementById('res').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.gtag||currentResultIdx<0)return;const kind=a.classList.contains('rnear-link')?'near':a.classList.contains('rbook-btn')?'book':(a.id==='rPlaceLink'||a.classList.contains('rother-place-link'))?'place':'';if(kind)gtag('event','shindan_click',{link_type:kind,link_text:a.textContent.trim(),shindan_type:typeKeys[currentResultIdx]});});
 (()=>{const p=new URLSearchParams(location.search);const t=p.get('type');if(typeKeys.includes(t)){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(t),400);},600);}})();
 // ハンバーガーメニュー
 const navToggle=document.getElementById('navToggle');
