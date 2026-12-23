@@ -141,10 +141,12 @@ def visit_block(v):
     if v.get("photo"):
         img = (f'<img src="{e(v["photo"])}" alt="{e(v.get("alt") or "")}" loading="lazy" '
                'style="display:block;width:100%;height:auto;border-radius:8px;margin:8px 0 14px;">')
+    ps = "".join(f'<p style="font-size:17px;line-height:2;color:#1c1008;margin:0 0 10px;">{e(t)}</p>' for t in v["note"])
+    sub = f'<p style="font-size:15px;line-height:1.8;color:#5a3e1a;margin:6px 0 0;">{e(v["sub"])}</p>' if v.get("sub") else ""
     return ('<div class="yz-visit" style="margin:64px 0 0;padding:24px 26px;background:#f7f1e8;border-radius:12px;">'
-            '<p style="font-size:15px;letter-spacing:3px;color:#1c1008;margin:0 0 6px;">訪問メモ</p>'
-            f'{img}<p style="font-size:17px;line-height:2;color:#1c1008;margin:0;">{e(v["note"])}</p>'
-            f'<p style="font-size:15px;color:#5a3e1a;margin:8px 0 0;">{e(v["when"])}に訪問（ゆずかん制作者）</p></div>')
+            '<p style="font-size:18px;font-weight:700;line-height:1.6;color:#1c1008;margin:0 0 4px;">作った人が、行ってきたよ</p>'
+            f'<p style="font-size:15px;line-height:1.8;color:#5a3e1a;margin:0 0 12px;">{e(v["place"])}（{e(v["when"])}）</p>'
+            f'{img}{ps}{sub}</div>')
 
 
 def build(yz):
