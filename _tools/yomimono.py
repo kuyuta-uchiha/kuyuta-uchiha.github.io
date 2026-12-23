@@ -18,6 +18,7 @@ PAGES = {
     "articles/toji-yuzuyu.html": "冬至のゆず湯",
     "articles/hakudaku-riyu.html": "白くなる理由",
     "articles/ph-toha.html": "pHの読み方",
+    "articles/senshitsu-kankaku.html": "からだの感触で知る、泉質",
 }
 CSS = '<link rel="stylesheet" href="/css/yomimono.css">'
 DISCLAIMER = ('<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とする'

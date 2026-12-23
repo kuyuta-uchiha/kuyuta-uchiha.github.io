@@ -258,8 +258,29 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 #types{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);}
 .sen-in{max-width:1100px;margin:0 auto;}
 .sec-lead{font-size:16px;color:#5a3e1a;line-height:1.8;margin:-8px 0 20px;}
-.types-nav{display:flex;flex-wrap:wrap;gap:10px;}
-.types-nav a{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;border:1.5px solid rgba(28,16,8,.3);border-radius:30px;color:var(--ink);font-size:17px;font-weight:500;line-height:1.4;text-decoration:none;transition:all .18s;}
+/* 泉質の入口: 6つの絵と音の札。押すと「からだの感触で知る、泉質」（articles/senshitsu-kankaku.html）のその泉質へ。大きさと位置はそろえる */
+.kan-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 18px;margin:28px 0 24px;}
+.kan{display:block;text-decoration:none;color:var(--ink);}
+.kan-fig{position:relative;display:block;aspect-ratio:4/3;background:#fff;border:1px solid rgba(28,16,8,.1);border-radius:8px;}
+.kan-fig img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px;filter:grayscale(80%) contrast(1.05);}
+.kan-giongo{position:absolute;top:-14px;right:-6px;font-size:16px;font-weight:700;letter-spacing:1px;line-height:1;padding:8px 14px;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.13);white-space:nowrap;z-index:2;animation:giongo-float 2.6s ease-in-out infinite;}
+.kan:nth-child(2n) .kan-giongo{animation-delay:.9s;}
+.kan:nth-child(3n) .kan-giongo{animation-delay:1.7s;}
+@keyframes giongo-float{0%,100%{transform:rotate(5deg) translateY(0);}50%{transform:rotate(5deg) translateY(-7px);}}
+.kan-name{display:block;margin-top:10px;font-size:17px;font-weight:700;line-height:1.5;text-align:center;}
+.kan-name span{display:inline-block;}
+.kan:hover .kan-fig{border-color:var(--sage);}
+.kan:hover .kan-name{color:var(--sage);}
+.kan-more{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;background:#fff;border:1.5px solid var(--sage);color:var(--sage);font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
+.kan-more:hover{background:var(--sage);color:#fff;}
+.types-all-label{font-size:16px;letter-spacing:3px;color:var(--sage);font-weight:700;line-height:1.6;margin:44px 0 12px;padding-top:32px;border-top:1px solid rgba(28,16,8,.1);}
+@media(max-width:1000px){.kan-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.kan-grid{grid-template-columns:1fr 1fr;gap:30px 14px;}.kan-more{width:100%;}.kan-giongo{right:4px;}}
+@media(prefers-reduced-motion:reduce){.kan-giongo{animation:none;}}
+/* 泉質の名前は長さがちがうので、同じ幅のますに並べる（パソコン5列・スマホ2列）。形は地方のボタンと同じ角丸の四角 */
+.types-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.types-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px 10px;border:1.5px solid rgba(28,16,8,.3);border-radius:8px;color:var(--ink);font-size:17px;font-weight:500;line-height:1.4;text-decoration:none;transition:all .18s;}
+@media(max-width:800px){.types-nav{grid-template-columns:1fr 1fr;}}
 .types-nav a:hover{border-color:var(--sage);color:var(--sage);}
 .jmap-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
 .jmap-chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:68px;padding:8px 16px;border:1.5px solid rgba(28,16,8,.3);border-radius:8px;background:none;color:var(--ink);font-family:inherit;font-size:18px;font-weight:700;line-height:1.4;text-align:left;cursor:pointer;transition:all .18s;}
@@ -609,7 +630,10 @@ const TRIVIA=[
 <section id="types">
   <div class="sen-in">
     <div class="sec-head"><h2>泉質から読む</h2><a href="articles/#senshitsu">泉質一覧　→</a></div>
-    <p class="sec-lead">療養泉の10の泉質を、ひとつずつ解説しています。</p>
+    <p class="sec-lead">からだの感触で知る、6つの泉質。</p>
+    <div class="kan-grid"><a class="kan" href="articles/senshitsu-kankaku.html#tc0"><span class="kan-fig"><img loading="lazy" src="img/tanjun-onsen.webp" alt="単純温泉の露天風呂"><span class="kan-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></span><span class="kan-name">単純温泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc1"><span class="kan-fig"><img loading="lazy" src="img/4.webp" alt="炭酸水素塩泉の泡"><span class="kan-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></span><span class="kan-name">炭酸水素塩泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc2"><span class="kan-fig"><img loading="lazy" src="img/5.webp" alt="塩化物泉のヒノキ風呂"><span class="kan-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></span><span class="kan-name">塩化物泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc3"><span class="kan-fig"><img loading="lazy" src="img/3.webp" alt="硫黄泉の白濁した岩風呂"><span class="kan-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></span><span class="kan-name">硫黄泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc4"><span class="kan-fig"><img loading="lazy" src="img/2.webp" alt="アルカリ性単純温泉の滑らかな水面"><span class="kan-giongo" style="background:#eee8ff;color:#4a3488;animation-delay:1.6s">とろとろ？</span></span><span class="kan-name"><span>アルカリ性</span><span>単純温泉</span></span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc5"><span class="kan-fig"><img loading="lazy" src="img/6.webp" alt="酸性泉のエメラルドグリーンの温泉"><span class="kan-giongo" style="background:#ffe8e0;color:#8c2a14;animation-delay:2s">ぴりぴり？</span></span><span class="kan-name">酸性泉</span></a></div>
+    <a class="kan-more" href="articles/senshitsu-kankaku.html">6つの泉質を、絵と音でくらべる　→</a>
+    <p class="types-all-label">10の泉質の解説</p>
     <!--yz:senlinks--><div class="types-nav"><a href="articles/tanjun-onsen.html">単純温泉</a><a href="articles/enkabutsu-sen.html">塩化物泉</a><a href="articles/tansansuisoen-sen.html">炭酸水素塩泉</a><a href="articles/ryusanen-sen.html">硫酸塩泉</a><a href="articles/nisankatanso-sen.html">二酸化炭素泉</a><a href="articles/gantetsu-sen.html">含鉄泉</a><a href="articles/sansei-sen.html">酸性泉</a><a href="articles/ganyouso-sen.html">含よう素泉</a><a href="articles/iou-sen.html">硫黄泉</a><a href="articles/hoshano-sen.html">放射能泉</a></div><!--/yz:senlinks-->
   </div>
 </section>
@@ -752,6 +776,7 @@ function jmapSelect(key,first){
 })();
 /* お知らせ（サイト更新情報） */
 const NEWS=[
+  {date:'2026-12-23',tag:'記事更新',title:'6つの泉質を、絵と音の札でくらべるページを作りました',src:'ゆずかん',url:'articles/senshitsu-kankaku.html'},
   {date:'2026-12-23',tag:'記事更新',title:'温泉クイズのページを作りました。今日の1問は、トップにも出しています',src:'ゆずかん',url:'quiz.html'},
   {date:'2026-12-23',tag:'記事更新',title:'毒沢鉱泉（長野県下諏訪町）を追加。掲載は100か所になりました',src:'ゆずかん',url:'onsen-dokusawa.html'},
   {date:'2026-12-22',tag:'記事更新',title:'泉質診断に「とくにこだわらない」を追加。近いタイプもあわせて表示します',src:'ゆずかん',url:'index.html#shindan'},

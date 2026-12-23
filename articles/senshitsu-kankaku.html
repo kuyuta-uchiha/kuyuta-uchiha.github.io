@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泉質のちがいを、からだの感触で知る — 6つの泉質を絵と音でくらべる | ゆずかん</title>
+<meta name="description" content="単純温泉・炭酸水素塩泉・塩化物泉・硫黄泉・アルカリ性単純温泉・酸性泉。6つの泉質のちがいを、絵と「さらさら」「しゅわしゅわ」などの音、主な成分でくらべます。くわしい基準は、それぞれの泉質の解説へ。">
+<link rel="canonical" href="https://yuzukan.net/articles/senshitsu-kankaku.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:url" content="https://yuzukan.net/articles/senshitsu-kankaku.html">
+<meta property="og:title" content="泉質のちがいを、からだの感触で知る — 6つの泉質を絵と音でくらべる | ゆずかん">
+<meta property="og:description" content="6つの泉質のちがいを、絵と音でくらべます。">
+<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* このページだけの部品。幅・余白・文字の基本は css/yomimono.css で決める */
+/* 泉質の章（絵・音の札・ひとこと・成分の水滴）。2026-12-23 にトップから移した。文と絵は、トップにあったときのまま */
+.type-ch{padding:10vh 10vw;border-top:1px solid rgba(28,16,8,.07);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;scroll-margin-top:20px;}
+.type-ch:first-child{border-top:0;}
+.type-ch:nth-child(even){direction:rtl;}
+.type-ch:nth-child(even) .tc-l,.type-ch:nth-child(even) .tc-r{direction:ltr;}
+.tc-r{display:flex;align-items:center;justify-content:center;}
+.tc-img{max-width:420px;width:100%;height:auto;border-radius:0;box-shadow:none;object-fit:cover;filter:grayscale(80%) contrast(1.05);}
+.tc-sense{font-size:clamp(18px,2.5vw,28px);color:var(--sage);line-height:1.8;margin-bottom:20px;font-weight:500;}
+.tc-name{font-size:clamp(32px,5vw,56px);font-weight:700;margin-bottom:24px;line-height:1.2;}
+.tc-more{display:inline-block;margin:-12px 0 26px;font-size:16px;color:var(--sage);text-decoration:none;border-bottom:1px solid rgba(138,58,26,.35);padding-bottom:2px;}
+.tc-more:hover{border-color:var(--sage);}
+.tc-body{font-size:clamp(18px,1.5vw,20px);line-height:2.0;color:var(--ink);margin-bottom:28px;}
+.tc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.tc-tag{font-size:15px;padding:6px 18px;border-radius:30px;border:1px solid rgba(138,58,26,.35);color:var(--sage);}
+.tc-ions{margin-top:20px;}
+.tc-ions-lbl{font-size:15px;letter-spacing:2px;color:var(--sage);font-weight:600;display:block;margin-bottom:10px;text-transform:uppercase;}
+.ion-drops{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;}
+.ion-drop-wrap{display:flex;flex-direction:column;align-items:center;animation:pill-float 2.8s ease-in-out infinite;}
+.ion-drop-wrap:nth-child(2){animation-delay:.8s;}
+.ion-drop-wrap:nth-child(3){animation-delay:1.6s;}
+.ion-drop{position:relative;width:82px;height:97px;display:flex;align-items:center;justify-content:center;}
+.ion-drop svg{position:absolute;top:0;left:0;}
+.ion-drop-text{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:8px;}
+.ion-drop-f{font-weight:700;line-height:1.1;text-align:center;}
+.ion-drop-jp{font-size:15px;letter-spacing:.3px;text-align:center;}
+@keyframes pill-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.tc-giongo-wrap{position:relative;display:inline-block;width:100%;}
+.tc-giongo{position:absolute;top:-18px;right:-18px;font-size:19px;font-weight:700;letter-spacing:2px;padding:10px 22px;border-radius:40px;box-shadow:0 6px 24px rgba(0,0,0,.13);animation:giongo-float 2.6s ease-in-out infinite;white-space:nowrap;z-index:2;line-height:1;}
+@keyframes giongo-float{0%,100%{transform:rotate(5deg) translateY(0);}50%{transform:rotate(5deg) translateY(-9px);}}
+@media(max-width:800px){.tc-giongo{font-size:16px;padding:8px 16px;top:-12px;right:-10px;}}
+.tc-name{margin-top:0;color:var(--ink);}
+.tc-sense span{display:inline-block;}
+/* 札は絵の右上の角にそろえる（絵より広い枠の端に行かないように、枠を絵の幅までにする） */
+.tc-giongo-wrap{max-width:420px;}
+/* 「くわしく」は押す所。タグ（押せない）と見分けがつくように、大きく太くして、指で押せる高さを取る */
+.tc-more{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0 18px;padding-bottom:0;border-bottom:0;font-size:17px;font-weight:700;text-decoration:underline;text-decoration-color:rgba(138,58,26,.55);text-decoration-thickness:1.5px;text-underline-offset:6px;}
+.tc-more:hover{text-decoration-color:var(--sage);}
+/* 水滴の中の名前は折らない（「アルミニウム」が途中で割れないように） */
+.ion-drop-jp{white-space:nowrap;}
+/* 画面に入ったら、文と絵をゆっくり出す（動きを減らす設定のときと、スクリプトが動かないときは、はじめから出す） */
+.kk-anim .tc-l{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease;}
+.kk-anim .tc-r{opacity:0;transition:opacity 1s ease .2s;}
+.kk-anim .type-ch.in .tc-l{opacity:1;transform:none;}
+.kk-anim .type-ch.in .tc-r{opacity:1;}
+@media(max-width:800px){
+  /* スマホでは、絵を泉質名の上に置く（どの泉質の絵かを迷わないように） */
+  .type-ch{grid-template-columns:1fr;gap:28px;padding:8vh 6vw;}
+  .type-ch:nth-child(even){direction:ltr;}
+  .tc-r{order:-1;}
+}
+@media(prefers-reduced-motion:reduce){.ion-drop-wrap,.tc-giongo{animation:none;}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://yuzukan.net/articles/"},{"@type":"ListItem","position":3,"name":"からだの感触で知る、泉質","item":"https://yuzukan.net/articles/senshitsu-kankaku.html"}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+<link rel="stylesheet" href="/css/yomimono.css">
+</head>
+<body>
+
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="../index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="../index.html#shindan">診断</a><a href="./#senshitsu">泉質の解説</a><a href="../gensen-kakehagashi.html">掛け流しとは</a><a href="nyuyoku-manner.html">入浴マナー</a><a href="yukata-kikata.html">浴衣の着方</a><a href="toji-toha.html">湯治とは</a><a href="hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="../onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<nav class="art-bread" aria-label="パンくず"><a href="../index.html">トップ</a><span>/</span><a href="./">読みもの</a><span>/</span>からだの感触で知る、泉質</nav>
+
+<section class="art-hero">
+  <div class="art-hero-in">
+    <p class="art-hero-eyebrow">泉質のちがい</p>
+    <h1 class="art-hero-title"><b class="ph">からだの感触で知る、</b><wbr><em><b class="ph">泉質</b></em></h1>
+    <p class="art-hero-lead"><span>6つの泉質を、</span><span>絵と音の札でくらべます。</span></p>
+  </div>
+</section>
+
+<div class="kk" id="kk">
+  <div class="type-ch" id="tc0"><div class="tc-l"><div class="tc-sense"><span>「包まれて、</span><span>静かになる湯」</span></div><h2 class="tc-name">単純温泉</h2><div class="tc-body">湯に溶けている成分が少なめの温泉です。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。</div><a class="tc-more" href="tanjun-onsen.html">単純温泉をくわしく →</a><div class="tc-tags"><span class="tc-tag">やわらか</span><span class="tc-tag">刺激は少なめ</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f0ece3"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#8a3a1a;font-size:15px;">Ca²⁺</span><span class="ion-drop-jp" style="color:#8a3a1a;">カルシウム</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f0ece3"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#8a3a1a;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#8a3a1a;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv0"><div class="tc-giongo-wrap"><img loading="lazy" src="../img/tanjun-onsen.webp" alt="単純温泉の露天風呂" class="tc-img" width="840" height="630"><span class="tc-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></div></div></div>
+  <div class="type-ch" id="tc1"><div class="tc-l"><div class="tc-sense"><span>「上がった後、</span><span>鏡を見たくなる湯」</span></div><h2 class="tc-name">炭酸水素塩泉</h2><div class="tc-body">環境省の冊子は、俗にいう「美人の湯」と紹介しています。昔は「重曹泉」などと呼ばれていた泉質です。</div><a class="tc-more" href="tansansuisoen-sen.html">炭酸水素塩泉をくわしく →</a><div class="tc-tags"><span class="tc-tag">さっぱり感</span><span class="tc-tag">旧名は重曹泉</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#dceeff"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#417996;font-size:15px;">HCO₃⁻</span><span class="ion-drop-jp" style="color:#417996;">炭酸水素</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#dceeff"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#417996;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#417996;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv1"><div class="tc-giongo-wrap"><img loading="lazy" src="../img/4.webp" alt="炭酸水素塩泉の泡" class="tc-img" width="840" height="630"><span class="tc-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></div></div></div>
+  <div class="type-ch" id="tc2"><div class="tc-l"><div class="tc-sense"><span>「熱の湯、</span><span>と呼ばれてきた湯」</span></div><h2 class="tc-name">塩化物泉</h2><div class="tc-body">俗に「熱の湯」と呼ばれます。環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。</div><a class="tc-more" href="enkabutsu-sen.html">塩化物泉をくわしく →</a><div class="tc-tags"><span class="tc-tag">熱の湯</span><span class="tc-tag">昔の名は食塩泉</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#fff0d8"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#926e2a;font-size:16px;">Cl⁻</span><span class="ion-drop-jp" style="color:#926e2a;">塩化物</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#fff0d8"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#926e2a;font-size:16px;">Na⁺</span><span class="ion-drop-jp" style="color:#926e2a;">ナトリウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv2"><div class="tc-giongo-wrap"><img loading="lazy" src="../img/5.webp" alt="塩化物泉のヒノキ風呂" class="tc-img" width="840" height="630"><span class="tc-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></div></div></div>
+  <div class="type-ch" id="tc3"><div class="tc-l"><div class="tc-sense"><span>「あの白濁と、</span><span>あのにおい」</span></div><h2 class="tc-name">硫黄泉</h2><div class="tc-body">独特のにおいと白濁が特徴の、個性派のお湯です。古来より湯治（温泉地に長く滞在して保養すること）の地として知られ、湯上がり後もからだに香りが残ります。</div><a class="tc-more" href="iou-sen.html">硫黄泉をくわしく →</a><div class="tc-tags"><span class="tc-tag">湯治の歴史</span><span class="tc-tag">個性的</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f5f0cc"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#807326;font-size:16px;">S²⁻</span><span class="ion-drop-jp" style="color:#807326;">硫黄</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#f5f0cc"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#807326;font-size:15px;">H₂S</span><span class="ion-drop-jp" style="color:#807326;">硫化水素</span></div></div></div></div></div></div><div class="tc-r" id="tcv3"><div class="tc-giongo-wrap"><img loading="lazy" src="../img/3.webp" alt="硫黄泉の白濁した岩風呂" class="tc-img" width="840" height="630"><span class="tc-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></div></div></div>
+  <div class="type-ch" id="tc4"><div class="tc-l"><div class="tc-sense">「シルクみたいにとろっとした湯」</div><h2 class="tc-name">アルカリ性<br>単純温泉</h2><div class="tc-body">湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。</div><div class="tc-tags"><span class="tc-tag">とろり感</span><span class="tc-tag">pH 8.5以上</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#eee8ff"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#6e6ea2;font-size:15px;">OH⁻</span><span class="ion-drop-jp" style="color:#6e6ea2;">水酸化物</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#eee8ff"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#6e6ea2;font-size:15px;">HCO₃⁻</span><span class="ion-drop-jp" style="color:#6e6ea2;">炭酸水素</span></div></div></div></div></div></div><div class="tc-r" id="tcv4"><div class="tc-giongo-wrap"><img loading="lazy" src="../img/2.webp" alt="アルカリ性単純温泉の滑らかな水面" class="tc-img" width="840" height="630"><span class="tc-giongo" style="background:#eee8ff;color:#4a3488;animation-delay:1.6s">とろとろ？</span></div></div></div>
+  <div class="type-ch" id="tc5"><div class="tc-l"><div class="tc-sense"><span>「肌がピリっとくる、</span><span>そこにいる感じ」</span></div><h2 class="tc-name">酸性泉</h2><div class="tc-body">pH3未満の強酸性で、ピリッとした刺激が特徴のお湯です。歴史的に湯治場として知られてきましたが、刺激が強いため入浴時間はほどほどに。</div><a class="tc-more" href="sansei-sen.html">酸性泉をくわしく →</a><div class="tc-tags"><span class="tc-tag">刺激的</span><span class="tc-tag">pH 3未満</span></div><div class="tc-ions"><span class="tc-ions-lbl">主成分</span><div class="ion-drops"><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#ffe8e0"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#c05030;font-size:15px;">SO₄²⁻</span><span class="ion-drop-jp" style="color:#c05030;">硫酸塩</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#ffe8e0"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#c05030;font-size:16px;">Cl⁻</span><span class="ion-drop-jp" style="color:#c05030;">塩化物</span></div></div></div><div class="ion-drop-wrap"><div class="ion-drop"><svg viewBox="0 0 68 80" fill="none" width="82" height="97"><path d="M34 5 C34 5 8 37 8 54 C8 68 20 75 34 75 C48 75 60 68 60 54 C60 37 34 5 34 5Z" fill="#ffe8e0"/></svg><div class="ion-drop-text"><span class="ion-drop-f" style="color:#c05030;font-size:15px;">Al³⁺</span><span class="ion-drop-jp" style="color:#c05030;">アルミニウム</span></div></div></div></div></div></div><div class="tc-r" id="tcv5"><div class="tc-giongo-wrap"><img loading="lazy" src="../img/6.webp" alt="酸性泉のエメラルドグリーンの温泉" class="tc-img" width="840" height="630"><span class="tc-giongo" style="background:#ffe8e0;color:#8c2a14;animation-delay:2s">ぴりぴり？</span></div></div></div>
+</div>
+
+<main class="art-body">
+  <section class="art-section">
+    <h2 class="art-h2">10の泉質の解説</h2>
+    <p class="art-p">療養泉の泉質は、掲示用の名前で10種類に分けられます。基準と呼び名は、それぞれの解説にまとめています。アルカリ性単純温泉は、単純温泉のうちpHが8.5以上のものです。pHの区分は、<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>
+    <div class="sen-list"><a href="tanjun-onsen.html">単純温泉</a><a href="enkabutsu-sen.html">塩化物泉</a><a href="tansansuisoen-sen.html">炭酸水素塩泉</a><a href="ryusanen-sen.html">硫酸塩泉</a><a href="nisankatanso-sen.html">二酸化炭素泉</a><a href="gantetsu-sen.html">含鉄泉</a><a href="sansei-sen.html">酸性泉</a><a href="ganyouso-sen.html">含よう素泉</a><a href="iou-sen.html">硫黄泉</a><a href="hoshano-sen.html">放射能泉</a></div>
+    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から、近い泉質のタイプを調べられます。</p>
+  </section>
+</main>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_14.pdf" target="_blank" rel="noopener">環境省「鉱泉分析法指針（平成26年改訂）」</a></li>
+      <li><a href="https://www.env.go.jp/nature/onsen/pdf/top.pdf" target="_blank" rel="noopener">環境省「あんしん・あんぜんな温泉利用のいろは」（平成31年3月）</a></li>
+      <li><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener">一般社団法人日本温泉協会「温泉の泉質のいろいろ」</a></li>
+      <li>「さらさら？」などの音の札と、かぎかっこのひとことは、ゆずかんによる感触のたとえです。感じ方には個人差があります。</li>
+    </ul>
+  </div>
+</section>
+<div class="art-notice">温泉や施設の決まりは、場所によって異なります。訪れる先の案内をご確認ください。内容に誤りを見つけた場合は、<a href="../contact.html">お問い合わせ</a>からお知らせください。</div>
+
+<footer class="art-footer">
+  <nav aria-label="フッター"><a href="../index.html">トップ</a><a href="../onsen-list.html">温泉地一覧</a><a href="../index.html#shindan">泉質診断</a><a href="./">読みもの</a><a href="../about.html">ゆずかんについて</a><a href="../yuzukan-kun.html">ゆずかんくん</a><a href="../faq.html">よくある質問</a><a href="../contact.html">お問い合わせ</a><a href="../privacy.html">プライバシーポリシー</a><a href="../terms.html">利用規約</a></nav>
+  <p>© 2026 ゆずかん</p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
+  var k=document.getElementById('kk');
+  if(k&&'IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    k.classList.add('kk-anim');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -18% 0px'});
+    k.querySelectorAll('.type-ch').forEach(function(c){io.observe(c);});
+  }
+})();
+</script>
+</body>
+</html>

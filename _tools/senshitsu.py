@@ -123,7 +123,7 @@ def article(yz, data, it, onsens, tpl):
 
 
 # 湯のしくみ（色・pH など、泉質をまたぐ読みもの）。記事一覧では「泉質の解説」のすぐ下に並べる
-SHIKUMI = {"hakudaku-riyu.html", "ph-toha.html"}
+SHIKUMI = {"senshitsu-kankaku.html", "hakudaku-riyu.html", "ph-toha.html"}
 
 
 # 泉質の解説から「湯のしくみ」の読みものへつなぐ1行（関係のある泉質だけ）
