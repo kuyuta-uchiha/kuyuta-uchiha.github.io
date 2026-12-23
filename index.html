@@ -185,11 +185,11 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .pin-core{fill:#8a3a1a;cursor:pointer;}
 .pin-wave{fill:none;stroke:#8a3a1a;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
-#today{background:var(--cream);padding:48px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);}
+#today{background:var(--cream);padding:48px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:80px;}
 /* 今日の一湯: 文字だけで見せる（すぐ上の写真にゆずかんくんがいるので、ここには置かない）。押すところは1つだけ。枠・影・動きはつけない */
 .ittou{max-width:700px;margin:0 auto;}
 .ittou[hidden]{display:none;}
-.ittou-label{font-size:15px;letter-spacing:4px;color:var(--sage);font-weight:500;margin-bottom:8px;}
+.ittou-label{font-size:16px;letter-spacing:3px;color:var(--sage);font-weight:700;line-height:1.6;margin-bottom:8px;}
 .ittou-name{font-size:clamp(28px,4vw,34px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px;}
 .ittou-name small{font-size:16px;font-weight:500;color:var(--mist);margin-left:12px;white-space:nowrap;}
 .ittou-line{font-size:18px;color:var(--ink);line-height:1.8;font-weight:500;}
@@ -204,8 +204,13 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .kq-q{font-size:clamp(19px,2.4vw,22px);font-weight:700;color:var(--ink);line-height:1.7;}
 .kq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:230px;padding:8px 32px;margin-top:16px;background:#fff;border:1.5px solid var(--sage);color:var(--sage);font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
 .kq-btn:hover{background:var(--sage);color:#fff;}
+/* 今日の温泉豆知識: 文と、その泉質の解説へのリンク1本。枠のあるボタンは置かない */
+.mame-body{font-size:17px;font-weight:500;color:var(--ink);line-height:1.9;}
+.mame-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:1.5px;text-underline-offset:6px;}
+.mame-link:hover{color:var(--sage);}
 @media(max-width:800px){
-  #today{padding-left:6vw;padding-right:6vw;}
+  #today{padding-left:6vw;padding-right:6vw;padding-bottom:32px;}
+  .kq{margin-top:26px;padding-top:24px;}
 }
 footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(247,241,232,.12);}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
@@ -475,6 +480,11 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <p class="kq-q" id="kqQ"></p>
     <a class="kq-btn" id="kqBtn" href="quiz.html">答えてみる　→</a>
   </div>
+  <div class="kq" id="mame" hidden>
+    <h2 class="ittou-label">今日の温泉豆知識</h2>
+    <p class="mame-body" id="mameBody"></p>
+    <a class="mame-link" id="mameLink" href="articles/#senshitsu"></a>
+  </div>
 </section>
 <script>
 /* 今日の一湯（日付で1か所ずつ。同じ日は、だれが開いても同じ）。中身は _tools/ittou.json（公式ページで確かめた一言）から yz.py build が作る。手で書き足さない */
@@ -536,6 +546,47 @@ const QUIZ_Q=["「単純温泉」の基準として正しいのはどれ？", "�
   document.getElementById('kqBtn').addEventListener('click',()=>{if(window.gtag)gtag('event','quiz_teaser_click');});
   e.hidden=false;
 })();
+/* 今日の温泉豆知識（日付で1つずつ）。中身は _tools/senshitsu.json（出典つきで確認済みの泉質データ）から yz.py build が作る。手で書き足さない */
+/*yz:trivia*/
+const TRIVIA=[
+  {t:"単純温泉は、湯に溶けている成分の合計が1kgあたり1,000mgに満たず、湧き出すときの温度が25℃以上ある温泉です。成分が無いわけではなく、分類のうえでの名前です。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
+  {t:"単純温泉の話。湧出地で測ったpHが8.5以上なら「アルカリ性単純温泉」と呼ばれます。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
+  {t:"単純温泉の話。肌ざわりがやわらかく、刺激が少ない泉質と説明されています。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
+  {t:"塩化物泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が塩化物イオンの温泉です。昔は「食塩泉」と呼ばれていました。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
+  {t:"塩化物泉の話。陽イオンの主成分によって、ナトリウム－、カルシウム－、マグネシウム－塩化物泉に分かれます。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
+  {t:"塩化物泉の話。日本では比較的多い泉質で、俗に「熱の湯」と呼ばれます。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
+  {t:"炭酸水素塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が炭酸水素イオンの温泉です。環境省の冊子は、俗にいう「美人の湯」と紹介しています。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
+  {t:"炭酸水素塩泉の話。旧泉質名は「重曹泉」と「重炭酸土類泉」。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
+  {t:"炭酸水素塩泉の話。名前の似た二酸化炭素泉（炭酸泉）とは、別の泉質です。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
+  {t:"硫酸塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が硫酸イオンの温泉です。組み合わさる陽イオンによって、昔は別々の名前で呼ばれていました。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
+  {t:"硫酸塩泉の話。芒硝泉はナトリウム－、石膏泉はカルシウム－、正苦味泉はマグネシウム－硫酸塩泉のこと。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
+  {t:"硫酸塩泉の話。名前の似た硫黄泉とは、別の泉質です。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
+  {t:"二酸化炭素泉は、湯1kgに遊離二酸化炭素（炭酸ガス）が1,000mg以上溶けている温泉です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
+  {t:"二酸化炭素泉の話。入浴すると、全身に炭酸の泡がつきます。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
+  {t:"二酸化炭素泉の話。加温すると、炭酸ガスが抜けることがあります。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
+  {t:"含鉄泉は、湯1kgに鉄イオン（鉄（Ⅱ）と鉄（Ⅲ）の合計）を20mg以上含む温泉です。湧き出して空気にふれると鉄の酸化が進み、赤褐色になります。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
+  {t:"含鉄泉の話。旧泉質名は、鉄泉・炭酸鉄泉・緑礬泉。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
+  {t:"酸性泉は、湯1kgに水素イオンを1mg以上含む温泉です。日本温泉協会によると、ヨーロッパ諸国ではほとんど見られず、日本では各地で見られます。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
+  {t:"酸性泉の話。口にすると酸味があり、酸性が強いと肌にしみることがあります。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
+  {t:"酸性泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
+  {t:"含よう素泉は、湯1kgによう化物イオンを10mg以上含む温泉です。非火山性の温泉に多く、時間がたつと黄色く変色します。",u:"articles/ganyouso-sen.html",l:"含よう素泉の解説を読む"},
+  {t:"硫黄泉は、湯1kgに総硫黄を2mg以上含む温泉です。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質です。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
+  {t:"硫黄泉の話。硫黄型と硫化水素型に分かれます。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
+  {t:"硫黄泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
+  {t:"放射能泉は、湯1kgにラドンを111ベクレル（8.25マッヘ単位）以上含む温泉です。日本温泉協会は、その放射線量を「レントゲン等の放射線量よりずっと少ない量」と説明しています。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
+  {t:"放射能泉の話。8.25以上50マッヘ単位未満は「弱放射能」、50マッヘ単位以上は「放射能」と呼び分けます。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
+  {t:"放射能泉の話。色やにおいではなく、ラドンの量で決まる泉質です。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
+];
+/*/yz:trivia*/
+(function(){
+  const e=document.getElementById('mame');
+  if(!e||!TRIVIA.length)return;
+  const d=Math.floor((Date.now()+10800000)/86400000),t=TRIVIA[d%TRIVIA.length],a=document.getElementById('mameLink');
+  document.getElementById('mameBody').textContent=t.t;
+  a.href=t.u;a.textContent=t.l+'　→';
+  a.addEventListener('click',()=>{if(window.gtag)gtag('event','trivia_link_click',{link_url:t.u});});
+  e.hidden=false;
+})();
 </script>
 
 <section id="map-teaser">
@@ -585,6 +636,7 @@ const QUIZ_Q=["「単純温泉」の基準として正しいのはどれ？", "�
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省自然環境局「温泉のしおり」— 泉質・適応症の分類基準として参照</li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>一般社団法人 日本温泉協会「温泉の基礎知識」— 泉質分類・入浴法の基準として参照</li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各温泉地記事に個別の出典を掲載</li>
+      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>「今日の温泉豆知識」は、<a href="articles/#senshitsu" style="text-decoration:underline;text-underline-offset:3px;">泉質の解説</a>に出典つきで載せた内容から作っています</li>
     </ul>
   </div>
 </section>

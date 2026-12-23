@@ -63,10 +63,6 @@ body .art-section{margin-bottom:56px;}
 .qz-next[hidden]{display:none;}
 .qz-score{font-size:17px;font-weight:500;color:var(--ink);line-height:1.7;}
 .qz-score[hidden]{display:none;}
-/* 今日の温泉豆知識: クイズの下に、細い線で区切って小さく置く */
-.qz-trivia-box{margin-top:56px;padding-top:32px;border-top:1px solid rgba(28,16,8,.12);}
-.qz-trivia-label{font-size:15px;letter-spacing:4px;color:var(--sage);font-weight:500;line-height:1.6;margin-bottom:8px;}
-.qz-trivia{font-size:17px;line-height:2;color:var(--ink);}
 @media(max-width:800px){
   .qz-res{padding:18px 18px;}
   .qz-maru{width:60px;height:60px;}
@@ -93,9 +89,8 @@ body .art-section{margin-bottom:56px;}
 
 <section class="art-hero">
   <div class="art-hero-in">
-    <p class="art-hero-eyebrow">毎日1問</p>
     <h1 class="art-hero-title"><b class="ph">温泉クイズ</b></h1>
-    <p class="art-hero-lead"><span>泉質の基準と、</span><span>温泉地のある都道府県から</span><span>出題します。</span></p>
+    <p class="art-hero-lead"><span>泉質の基準と、</span><span>温泉地のある都道府県から、</span><span>毎日1問を出します。</span></p>
   </div>
 </section>
 
@@ -120,10 +115,6 @@ body .art-section{margin-bottom:56px;}
       </div>
     </div>
     <noscript><p class="art-p">クイズは、JavaScript を有効にすると表示されます。</p></noscript>
-    <div class="qz-trivia-box">
-      <h2 class="qz-trivia-label">今日の温泉豆知識</h2>
-      <p class="qz-trivia" id="triviaBody"></p>
-    </div>
   </section>
 </main>
 
@@ -131,7 +122,7 @@ body .art-section{margin-bottom:56px;}
   <div class="art-refs-in">
     <p class="art-refs-label">参考・出典</p>
     <ul class="art-refs-list">
-      <li>泉質の問題と豆知識は、<a href="articles/#senshitsu">泉質の解説</a>に出典つきで載せた内容から作っています。</li>
+      <li>泉質の問題は、<a href="articles/#senshitsu">泉質の解説</a>に出典つきで載せた内容から作っています。</li>
       <li><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_14.pdf" target="_blank" rel="noopener">環境省「鉱泉分析法指針（平成26年改訂）」</a></li>
       <li><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener">一般社団法人日本温泉協会「温泉の泉質のいろいろ」</a></li>
       <li>都道府県の問題は、<a href="onsen-list.html">温泉地一覧</a>に載せた所在地から作っています。</li>
@@ -149,38 +140,6 @@ body .art-section{margin-bottom:56px;}
   var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
 })();
-/* 今日の温泉豆知識（日付で1つずつ）。中身は _tools/senshitsu.json（出典つきで確認済みの泉質データ）から yz.py build が作る。手で書き足さない */
-/*yz:trivia*/
-const TRIVIA=[
-  "単純温泉は、湯に溶けている成分の合計が1kgあたり1,000mgに満たず、湧き出すときの温度が25℃以上ある温泉です。成分が無いわけではなく、分類のうえでの名前です。",
-  "単純温泉の話。湧出地で測ったpHが8.5以上なら「アルカリ性単純温泉」と呼ばれます。",
-  "単純温泉の話。肌ざわりがやわらかく、刺激が少ない泉質と説明されています。",
-  "塩化物泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が塩化物イオンの温泉です。昔は「食塩泉」と呼ばれていました。",
-  "塩化物泉の話。陽イオンの主成分によって、ナトリウム－、カルシウム－、マグネシウム－塩化物泉に分かれます。",
-  "塩化物泉の話。日本では比較的多い泉質で、俗に「熱の湯」と呼ばれます。",
-  "炭酸水素塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が炭酸水素イオンの温泉です。環境省の冊子は、俗にいう「美人の湯」と紹介しています。",
-  "炭酸水素塩泉の話。旧泉質名は「重曹泉」と「重炭酸土類泉」。",
-  "炭酸水素塩泉の話。名前の似た二酸化炭素泉（炭酸泉）とは、別の泉質です。",
-  "硫酸塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が硫酸イオンの温泉です。組み合わさる陽イオンによって、昔は別々の名前で呼ばれていました。",
-  "硫酸塩泉の話。芒硝泉はナトリウム－、石膏泉はカルシウム－、正苦味泉はマグネシウム－硫酸塩泉のこと。",
-  "硫酸塩泉の話。名前の似た硫黄泉とは、別の泉質です。",
-  "二酸化炭素泉は、湯1kgに遊離二酸化炭素（炭酸ガス）が1,000mg以上溶けている温泉です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。",
-  "二酸化炭素泉の話。入浴すると、全身に炭酸の泡がつきます。",
-  "二酸化炭素泉の話。加温すると、炭酸ガスが抜けることがあります。",
-  "含鉄泉は、湯1kgに鉄イオン（鉄（Ⅱ）と鉄（Ⅲ）の合計）を20mg以上含む温泉です。湧き出して空気にふれると鉄の酸化が進み、赤褐色になります。",
-  "含鉄泉の話。旧泉質名は、鉄泉・炭酸鉄泉・緑礬泉。",
-  "酸性泉は、湯1kgに水素イオンを1mg以上含む温泉です。日本温泉協会によると、ヨーロッパ諸国ではほとんど見られず、日本では各地で見られます。",
-  "酸性泉の話。口にすると酸味があり、酸性が強いと肌にしみることがあります。",
-  "酸性泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",
-  "含よう素泉は、湯1kgによう化物イオンを10mg以上含む温泉です。非火山性の温泉に多く、時間がたつと黄色く変色します。",
-  "硫黄泉は、湯1kgに総硫黄を2mg以上含む温泉です。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質です。",
-  "硫黄泉の話。硫黄型と硫化水素型に分かれます。",
-  "硫黄泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",
-  "放射能泉は、湯1kgにラドンを111ベクレル（8.25マッヘ単位）以上含む温泉です。日本温泉協会は、その放射線量を「レントゲン等の放射線量よりずっと少ない量」と説明しています。",
-  "放射能泉の話。8.25以上50マッヘ単位未満は「弱放射能」、50マッヘ単位以上は「放射能」と呼び分けます。",
-  "放射能泉の話。色やにおいではなく、ラドンの量で決まる泉質です。",
-];
-/*/yz:trivia*/
 /* クイズ。中身は senshitsu.json（確認済みの泉質の基準）と温泉地一覧の所在地から yz.py build が作る。手で書き足さない */
 /*yz:quiz*/
 const QUIZ=[
@@ -300,7 +259,6 @@ const QUIZ=[
   const $=i=>document.getElementById(i);
   /* 日付は朝6時（日本時間）で切りかわる。トップの「今日のクイズ」「今日の一湯」と同じ数え方 */
   const d=Math.floor((Date.now()+10800000)/86400000);
-  if(TRIVIA.length)$('triviaBody').textContent=TRIVIA[d%TRIVIA.length];
   const N=QUIZ.length;
   if(!N)return;
   /* 2問目からは、並びを飛ばして出す（明日の1問が、すぐ次に出ないように）。全問を1回ずつ通る */

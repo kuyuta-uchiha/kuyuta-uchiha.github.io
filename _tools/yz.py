@@ -142,15 +142,17 @@ def build_top_links():
     return len(order), len(items)
 
 
-QUIZ_PAGE = "quiz.html"   # クイズと豆知識の置き場所（2026-12-23 にトップから移した）
+QUIZ_PAGE = "quiz.html"   # クイズの置き場所（2026-12-23 にトップから移した。トップには今日の1問の入口だけ）
 
 
 def build_trivia():
-    """クイズのページの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。"""
+    """トップの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。
+    1件ごとに、その泉質の解説へのリンクを付ける。"""
     items = json.loads(read("_tools/senshitsu.json"))["items"]
     out = []
     for it in items:
-        out.append(it["lead"])
+        link = (f'articles/{it["slug"]}.html', f'{it["name"]}の解説を読む')
+        out.append((it["lead"],) + link)
         for pt in it["points"]:
             if pt.startswith("基準は"):   # lead と同じ内容
                 continue
@@ -158,17 +160,18 @@ def build_trivia():
             lead = re.sub(r"[、。「」（）\s]", "", it["lead"])
             if any(core[k:k + 8] in lead for k in range(0, max(1, len(core) - 7))):   # lead と重なる
                 continue
-            out.append(pt if pt.startswith(it["name"]) else f'{it["name"]}の話。{pt}')
+            out.append((pt if pt.startswith(it["name"]) else f'{it["name"]}の話。{pt}',) + link)
     seen, uniq = set(), []
     for t in out:
-        if t not in seen:
-            seen.add(t)
+        if t[0] not in seen:
+            seen.add(t[0])
             uniq.append(t)
-    js = "const TRIVIA=[\n" + "".join("  " + json.dumps(t, ensure_ascii=False) + ",\n" for t in uniq) + "];\n"
-    s = read(QUIZ_PAGE)
+    J = lambda v: json.dumps(v, ensure_ascii=False)
+    js = "const TRIVIA=[\n" + "".join("  {t:%s,u:%s,l:%s},\n" % (J(t), J(u), J(l)) for t, u, l in uniq) + "];\n"
+    s = read("index.html")
     a, b = "/*yz:trivia*/\n", "/*/yz:trivia*/"
     i, j = s.index(a) + len(a), s.index(b)
-    write(QUIZ_PAGE, s[:i] + js + s[j:])
+    write("index.html", s[:i] + js + s[j:])
     return len(uniq)
 
 
@@ -519,7 +522,7 @@ def build():
     import shindan
     shindan.build(sys.modules[__name__])
     print(f"build: 今日の一湯 {build_ittou()} か所（_tools/ittou.json から）")
-    print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから。置き場所は {QUIZ_PAGE}、トップは今日の1問の入口だけ）")
+    print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから。豆知識はトップ、クイズは {QUIZ_PAGE}。トップには今日の1問の入口）")
     print("build: トップの入口 地方 %d・泉質 %d" % build_top_links())
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
