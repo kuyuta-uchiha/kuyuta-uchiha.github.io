@@ -1,0 +1,42 @@
+/* 色の決まり（2026-12-23 本人の指摘「朱色が多すぎる」→ 会議で決定）。全ページで、いちばん後に読みこむ。
+   朱色は「印」と「押してほしい大事な所」だけ: はんこ、予約のボタン、「診断する」ボタン、地図の点。
+   ほかは墨色。リンクは墨色＋下線で見分ける。入れるのは _tools/yz.py（<!--yz:iro--> の行は手で直さない）。 */
+:root{--shu:#8a3a1a;--sage:#1c1008;}
+
+/* 朱色を残す所: 予約 */
+.booking-box{border-color:rgba(138,58,26,.2);}
+.booking-link{color:var(--shu);border-color:rgba(138,58,26,.35);}
+.booking-primary,.rbook-btn{background:var(--shu);}
+
+/* 注意書き: 太字と地色で目立たせる（色では目立たせない） */
+.disclaimer-bar strong{color:#1c1008;font-weight:700;}
+
+/* 押せる所: 白地に墨の枠 */
+.ittou-btn{background:#fff;color:#1c1008;border:1.5px solid #1c1008;}
+.ittou-btn:hover{background:#1c1008;color:#fff;}
+
+/* 選択中の印: 墨の塗りに白い文字 */
+.filter-btn.active,.cat-btn.active{background:#1c1008;border-color:#1c1008;color:#fff;}
+.filter-btn:hover,.cat-btn:hover{background:rgba(28,16,8,.05);}
+.filter-btn.active:hover,.cat-btn.active:hover{background:#1c1008;}
+
+/* リンクは下線で見分ける */
+.ref-section a,.faq-body a,.art-main p a,.art-body p a,.art-p a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
+
+/* 朱色のうすい地色・枠を、墨のうすい色に */
+.hint-box{background:rgba(28,16,8,.03);border-left-color:rgba(28,16,8,.35);}
+.yuzukan-summary{border-color:rgba(28,16,8,.12);}
+.yuzukan-bubble li::before{color:#5a3e1a;}
+.feat-list li,.art-warn,.step-tip,.symptom-col.ok,.compare-card--a,.art-row-tag,.news-tag,.rplace-block{background:rgba(28,16,8,.04);}
+.symptom-col.ok,.quick-step,.tc-tag,.rplace-block{border-color:rgba(28,16,8,.2);}
+.analogy{background:rgba(28,16,8,.04);}
+#today{border-top-color:rgba(28,16,8,.1);}
+.jmap-card:hover{border-color:rgba(28,16,8,.5);}
+details[open]{border-color:rgba(28,16,8,.25);}
+.contact-link,.quick-steps-more,.tc-more{border-bottom-color:rgba(28,16,8,.35);text-decoration-color:rgba(28,16,8,.45);}
+.kun-maru,.about-yuzu,.qz-maru,.tj-maru{border-color:rgba(28,16,8,.15);}
+.kun-gotochi-name,.qz-res-link a{text-decoration-color:rgba(28,16,8,.45);}
+.list-row:hover{background:rgba(28,16,8,.02);}
+.qcard .ripple{background:rgba(28,16,8,.15);}
+td a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
+a.logo,.logo{color:#1c1008;}

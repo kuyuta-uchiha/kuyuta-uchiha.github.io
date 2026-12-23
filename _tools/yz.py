@@ -570,6 +570,24 @@ def build_yoyaku():
     return n
 
 
+IRO_LINE = '<!--yz:iro--><link rel="stylesheet" href="/css/iro.css">\n'
+IRO_RE = re.compile(r"<!--yz:iro-->[^\n]*\n")
+
+
+def build_iro():
+    """全ページの </head> の直前に、色の決まり（css/iro.css）を読みこむ行を入れる。いちばん後に読ませる。"""
+    n = 0
+    for p in pages():
+        s = read(p)
+        body = IRO_RE.sub("", s)
+        if "</head>" in body:
+            body = body.replace("</head>", IRO_LINE + "</head>", 1)
+            n += 1
+        if body != s:
+            write(p, body)
+    return n
+
+
 def build_sitemap():
     rows = []
     for p in pages():
@@ -609,6 +627,9 @@ def build():
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     build_title_breaks()
     print(f"build: 予約リンクのクリック計測 {build_yoyaku()} ページ")
+    import card
+    print(f"build: 泉質カード {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
+    print(f"build: 色の決まり {build_iro()} ページ（css/iro.css）")
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
@@ -665,6 +686,11 @@ def script_text(s):
 def lint():
     errs, warns = [], []
     ps = pages()
+    import card
+    errs += card.lint(sys.modules[__name__])
+    for p in ps:
+        if "<!--yz:iro-->" not in read(p):
+            errs.append(f"{p}: 色の決まり（css/iro.css）を読みこんでいない。yz.py build を実行する")
     sm = read("sitemap.xml")
     titles, descs = {}, {}
     ents = onsen_entries()

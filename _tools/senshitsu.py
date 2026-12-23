@@ -12,7 +12,7 @@ import json
 import os
 import re
 
-LINK = 'style="color:#8a3a1a;text-decoration:underline;"'
+LINK = 'style="color:#1c1008;text-decoration:underline;"'
 
 
 def e(t):
@@ -142,7 +142,7 @@ def visit_block(v):
         img = (f'<img src="{e(v["photo"])}" alt="{e(v.get("alt") or "")}" loading="lazy" '
                'style="display:block;width:100%;height:auto;border-radius:8px;margin:8px 0 14px;">')
     return ('<div class="yz-visit" style="margin:64px 0 0;padding:24px 26px;background:#f7f1e8;border-radius:12px;">'
-            '<p style="font-size:15px;letter-spacing:3px;color:#8a3a1a;margin:0 0 6px;">訪問メモ</p>'
+            '<p style="font-size:15px;letter-spacing:3px;color:#1c1008;margin:0 0 6px;">訪問メモ</p>'
             f'{img}<p style="font-size:17px;line-height:2;color:#1c1008;margin:0;">{e(v["note"])}</p>'
             f'<p style="font-size:15px;color:#5a3e1a;margin:8px 0 0;">{e(v["when"])}に訪問（ゆずかん制作者）</p></div>')
 

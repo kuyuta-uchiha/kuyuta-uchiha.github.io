@@ -1,0 +1,167 @@
+"""泉質カード: 温泉地ページの題名のすぐ下に、泉質・pH・泉温を1枚で見せる枠を入れる。
+
+中身は _tools/cards.json（温泉地ごとに、出典で確かめてから足す）。見た目は css/card.css。
+yz.py build から呼ぶ。<!--yz:card--> の間と <!--yz:cardcss--> の行は手で直さない。
+"""
+import html
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 液性の区分（環境省「鉱泉分析法指針（平成26年改訂）」。articles/ph-toha.html と同じ区切り）
+ZONES = [(0, 3, "酸性"), (3, 6, "弱酸性"), (6, 7.5, "中性"), (7.5, 8.5, "弱アルカリ性"), (8.5, 14, "アルカリ性")]
+BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
+CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css">\n'
+CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
+LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
+REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
+SCOPE = re.compile(r"幅|平均|源泉|分析|測定|時点")
+
+
+def load():
+    d = json.load(open(os.path.join(HERE, "cards.json"), encoding="utf-8"))
+    return {k: v for k, v in d.items() if not k.startswith("_")}
+
+
+def _nums(ph):
+    return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", ph)]
+
+
+def _zone(v):
+    for i, (_, hi, _n) in enumerate(ZONES):
+        if v < hi:
+            return i
+    return len(ZONES) - 1
+
+
+def ph_label(ph):
+    n = _nums(ph)
+    a, b = _zone(min(n)), _zone(max(n))
+    return ZONES[a][2] if a == b else f"{ZONES[a][2]}〜{ZONES[b][2]}"
+
+
+def _scale(ph):
+    n = _nums(ph)
+    a, b = _zone(min(n)), _zone(max(n))
+    segs = "".join('<i%s style="flex:%s"></i>' % (' class="on"' if a <= i <= b else "", hi - lo)
+                   for i, (lo, hi, _n) in enumerate(ZONES))
+    return (f'<div class="sq-scale" role="img" aria-label="pHの区分は{ph_label(ph)}"><div class="seg">{segs}</div>'
+            '<div class="lbs"><span class="lb" style="left:0">酸性</span>'
+            '<span class="lb" style="left:48.2%;transform:translateX(-50%)">中性</span>'
+            '<span class="lb" style="right:0">アルカリ性</span></div></div>')
+
+
+def _big(v):
+    m = re.match(r"^([0-9.,〜]+)(.*)$", v)
+    if not m:
+        return html.escape(v)
+    return html.escape(m.group(1)) + (f"<small>{html.escape(m.group(2))}</small>" if m.group(2) else "")
+
+
+def _date(d):
+    y, m, dd = d.split("-")
+    return f"{int(y)}年{int(m)}月{int(dd)}日"
+
+
+def check(slug, c, types):
+    """カードのデータの決まり。破っていたら理由のリストを返す。"""
+    errs = []
+    for k in REQUIRED:
+        if not str(c.get(k, "")).strip():
+            errs.append(f"cards.json {slug}: {k} が無い")
+    if errs:
+        return errs
+    n = _nums(c["ph"])
+    if not n or min(n) < 0 or max(n) > 14:
+        errs.append(f"cards.json {slug}: pH は0〜14の数字で書く（{c['ph']}）")
+    if not re.search(r"\d", c["temp"]) or not c["temp"].endswith("℃"):
+        errs.append(f"cards.json {slug}: 泉温は数字と℃で書く（{c['temp']}）")
+    for k in ("ph_note", "temp_note"):
+        if not SCOPE.search(c[k]):
+            errs.append(f"cards.json {slug}: {k} に、何の数字か（幅・平均・源泉名など）を書く")
+        if not re.search(r"（.+）", c[k]):
+            errs.append(f"cards.json {slug}: {k} に、出どころを（ ）で書く")
+        if len(c[k]) > 24:
+            errs.append(f"cards.json {slug}: {k} は24字まで（スマホで1行に収める。いま{len(c[k])}字）")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["checked"]):
+        errs.append(f"cards.json {slug}: checked は YYYY-MM-DD")
+    if not types:
+        errs.append(f"cards.json {slug}: 温泉地一覧に泉質（type）が無い")
+    return errs
+
+
+def render(name, types, c, sen_slug):
+    chips = ""
+    for t in types:
+        sl = sen_slug(t)
+        chips += f'<li><a href="articles/{sl}.html">{html.escape(t)}</a></li>' if sl else f"<li><span>{html.escape(t)}</span></li>"
+    return f'''    <!--yz:card-->
+    <section class="sq-card" aria-label="{html.escape(name)}の泉質カード">
+      <p class="sq-label">泉質カード</p>
+      <span class="sq-han" aria-hidden="true"><i></i></span>
+      <div class="sq-row">
+        <span class="sq-k">泉質</span>
+        <ul class="sq-chips">{chips}</ul>
+        <p class="sq-formal">{html.escape(c["formal"])}</p>
+      </div>
+      <div class="sq-row">
+        <span class="sq-k">pH</span>
+        <span class="sq-v">{_big(c["ph"])}<a href="articles/ph-toha.html">{ph_label(c["ph"])}</a></span>
+        <span class="sq-n">{html.escape(c["ph_note"])}</span>
+        {_scale(c["ph"])}
+      </div>
+      <div class="sq-row">
+        <span class="sq-k">泉温</span>
+        <span class="sq-v">{_big(c["temp"])}</span>
+        <span class="sq-n">{html.escape(c["temp_note"])}</span>
+      </div>
+      <p class="sq-foot"><span>湯は、源泉や施設ごとに違います。入る湯のことは、浴場に掲示されている温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#s1">くわしい表を見る</a></span></p>
+    </section>
+    <!--/yz:card-->
+'''
+
+
+def build(yz):
+    """cards.json にある温泉地のページへカードを入れる。無い温泉地のページからは外す。入れた数を返す。"""
+    cards = load()
+    items = json.load(open(os.path.join(HERE, "senshitsu.json"), encoding="utf-8"))["items"]
+
+    def sen_slug(t):
+        for it in items:
+            if any(k in t for k in it["keys"]):
+                return it["slug"]
+        return None
+
+    n = 0
+    for e in yz.onsen_entries():
+        slug = e["url"][len("onsen-"):-len(".html")]
+        s = yz.read(e["url"])
+        body = CSS_RE.sub("", BLOCK.sub("\n", s) if "<!--yz:card-->" in s else s)
+        c = cards.get(slug)
+        types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
+        if c and not check(slug, c, types) and LOC.search(body) and 'id="s1"' in body:
+            m = LOC.search(body)
+            body = body[:m.end()] + render(e["name"], types, c, sen_slug) + body[m.end():].lstrip("\n")
+            body = body.replace("</head>", CSS_LINE + "</head>", 1)
+            n += 1
+        if body != s:
+            yz.write(e["url"], body)
+    return n
+
+
+def lint(yz):
+    errs = []
+    cards = load()
+    entries = {e["url"][len("onsen-"):-len(".html")]: e for e in yz.onsen_entries()}
+    for slug, c in cards.items():
+        if slug not in entries:
+            errs.append(f"cards.json {slug}: 温泉地一覧に無い")
+            continue
+        e = entries[slug]
+        types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
+        errs += check(slug, c, types)
+        s = yz.read(e["url"])
+        if "<!--yz:card-->" not in s:
+            errs.append(f"{e['url']}: 泉質カードが入っていない（題名の下の所在地か、泉質データの表 id=\"s1\" が見つからない）")
+    return errs

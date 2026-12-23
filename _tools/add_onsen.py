@@ -18,7 +18,7 @@ REQUIRED = ["slug", "name", "addr", "pref", "region", "type", "type_list", "ph",
             "lead", "desc", "summary_points", "h2_1", "h3_1", "p1", "p2", "hint", "h3_2", "p3", "p_hist",
             "faqs", "refs", "related", "same_type", "copy"]
 LI = ('        <li><a href="{u}" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid '
-      'rgba(138,58,26,.25);border-radius:20px;text-decoration:none;color:#8a3a1a;font-size:15px;">{t}</a></li>\n')
+      'rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">{t}</a></li>\n')
 
 
 def check(o):
@@ -75,7 +75,7 @@ def render(o):
     v["faq_items"] = "".join(f'      <details><summary>{q}</summary><div class="faq-body">{a}</div></details>\n' for q, a in o["faqs"])
     v["ref_items"] = "".join(f'        <li><a href="{u}" target="_blank" rel="noopener">{l}</a></li>\n' for l, u in o["refs"])
     v["related_items"] = "".join(LI.format(u=u, t=n) for n, u in o["related"])
-    tag = '<span style="font-size:15px;background:rgba(138,58,26,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">{}</span>'
+    tag = '<span style="font-size:15px;background:rgba(28,16,8,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">{}</span>'
     v["same_type_items"] = "".join(LI.format(u=u, t=n + tag.format(k)) for n, u, k in o["same_type"])
     v["faq_ld"] = ",".join(json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}},
                                       ensure_ascii=False) for q, a in o["faqs"])
