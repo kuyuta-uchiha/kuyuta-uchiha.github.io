@@ -36,6 +36,48 @@ def write(p, s):
         f.write(s)
 
 
+# 一覧の、地方の中の並び順。都道府県を北から南へ（全国地方公共団体コードの順）。同じ県の中は五十音順。
+# 2026-12-23 本人の指示と会議で決めた。画面側（onsen-list.html の LIST_ORDER）も、build がここから書き出す。
+PREF_ORDER = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県",
+              "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県",
+              "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県",
+              "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+
+
+# 五十音順に並べるための読み（画面には出さない）。温泉地を足したら、ここに読みを足す。無いと build が注意を出す。
+YOMI = {
+    "kusatsu": "くさつ", "noboribetsu": "のぼりべつ", "yufuin": "ゆふいん", "hakone": "はこね", "arima": "ありま", "beppu": "べっぷ",
+    "nyuto": "にゅうとう", "zao": "ざおう", "nagayu": "ながゆ", "ikaho": "いかほ", "atami": "あたみ", "gero": "げろ", "manza": "まんざ",
+    "shirahone": "しらほね", "nozawa": "のざわ", "totsukawa": "とつかわ", "toyako": "とうやこ", "jozankei": "じょうざんけい",
+    "sounkyo": "そううんきょう", "hanamaki": "はなまき", "iizaka": "いいざか", "nasu": "なす", "kinugawa": "きぬがわ",
+    "yugawara": "ゆがわら", "shuzenji": "しゅぜんじ", "okuhida": "おくひだ", "matsunoyama": "まつのやま", "misasa": "みささ",
+    "kinosaki": "きのさき", "shirahama": "しらはま", "dogo": "どうご", "kurokawa": "くろかわ", "ibusuki": "いぶすき",
+    "kirishima": "きりしま", "ureshino": "うれしの", "unzen": "うんぜん", "jigoku": "じごく", "masutomi": "ますとみ",
+    "asahidake": "あさひだけ", "tokachidake": "とかちだけ", "niseko": "にせこ", "shikotsu": "しこつこ", "sukayu": "すかゆ",
+    "yachi": "やち", "furofushi": "ふろうふし", "sukawa": "すかわ", "amihara": "あみはり", "namari": "なまり", "natsuse": "なつせ",
+    "tamagawa": "たまがわ", "hijiori": "ひじおり", "ginzan": "ぎんざん", "namerikawa": "なめがわ", "semi": "せみ", "naruko": "なるこ",
+    "aone": "あおね", "nakanosawa": "なかのさわ", "hinoemata": "ひのえまた", "takayu": "たかゆ", "shima": "しま", "hoshi": "ほうし",
+    "oigami": "おいがみ", "shiriaki": "しりやき", "okukinu": "おくきぬ", "nakabusa": "なかぶさ", "shibu": "しぶ", "bessho": "べっしょ",
+    "seki": "せき", "sakihana": "さきはな", "yamashiro": "やましろ", "yamanaka": "やまなか", "wakura": "わくら", "unazuki": "うなづき",
+    "awara": "あわら", "yunomi": "ゆのみね", "kawayu": "かわゆ", "ryujin": "りゅうじん", "yunotsu": "ゆのつ",
+    "nagato-yumoto": "ながとゆもと", "yuda": "ゆだ", "iya": "いや", "okudogo": "おくどうご", "konpira": "こんぴら",
+    "hirayama": "ひらやま", "yamaga": "やまが", "yuhira": "ゆのひら", "sujiyu": "すじゆ", "hitoyoshi": "ひとよし",
+    "myoken": "みょうけん", "fukiage": "ふきあげ", "obama": "おばま", "takeo": "たけお", "akiu": "あきう", "asamushi": "あさむし",
+    "kakeyu": "かけゆ", "sakunami": "さくなみ", "shimobe": "しもべ", "tsukioka": "つきおか", "yudanaka": "ゆだなか",
+    "dokusawa": "どくさわ",
+}
+
+
+def list_key(e):
+    """一覧の並びの鍵。都道府県の順 → 読みの五十音順（濁点・小さい字は、清音・大きい字と同じ位置に置く）。"""
+    import unicodedata
+    slug = e["url"][len("onsen-"):-len(".html")]
+    y = YOMI.get(slug, e["name"])
+    base = "".join(c for c in unicodedata.normalize("NFD", y) if unicodedata.category(c) != "Mn")
+    base = base.translate(str.maketrans("ぁぃぅぇぉっゃゅょゎ", "あいうえおつやゆよわ"))
+    return (PREF_ORDER.index(e["pref"]), base, y)
+
+
 def onsen_entries():
     """onsen-list.html の ONSEN 配列を辞書のリストで返す。"""
     s = read("onsen-list.html")
@@ -58,15 +100,29 @@ def esc(t):
 def build_static_list():
     s = read("onsen-list.html")
     ents = onsen_entries()
+    unknown = sorted({e["pref"] for e in ents} - set(PREF_ORDER))
+    assert not unknown, f"都道府県の名前が正しくない温泉地があります: {unknown}"
+    for e in ents:
+        if e["url"][len("onsen-"):-len(".html")] not in YOMI:
+            print(f'注意  {e["url"]}: 読みが無い（_tools/yz.py の YOMI に足す。無いと一覧の五十音順がずれる）')
+    js = "const LIST_ORDER=" + json.dumps([e["url"] for e in sorted(ents, key=list_key)], separators=(",", ":")) + ";\n"
+    a, b = "/*yz:preforder*/\n", "/*/yz:preforder*/"
+    assert a in s and b in s, "onsen-list.html に都道府県の順の置き場（yz:preforder）がありません"
+    s = s[:s.index(a) + len(a)] + js + s[s.index(b):]
     html = []
     for r in REGION_ORDER:
-        items = [e for e in ents if e["region"] == r]
+        items = sorted((e for e in ents if e["region"] == r), key=list_key)
         if not items:
             continue
-        rows = "".join(
-            f'<a class="list-row" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
-            f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"])}</span>'
-            f'<span class="list-arrow">→</span></a>' for e in items)
+        multi = len({e["pref"] for e in items}) > 1   # 県が1つだけの地方（北海道）には、県の見出しを入れない
+        rows, last = "", None
+        for e in items:
+            if multi and e["pref"] != last:
+                rows += f'<div class="pref-sub">{esc(e["pref"])}</div>'
+            last = e["pref"]
+            rows += (f'<a class="list-row" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
+                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"])}</span>'
+                     f'<span class="list-arrow">→</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
                     f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
                     f'<span class="region-count">{len(items)}か所</span></div>{rows}</div>')
