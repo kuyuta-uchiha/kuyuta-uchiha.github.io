@@ -56,10 +56,6 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .region-hd+.pref-sub{padding-top:6px;}
 .list-type{font-size:15px;color:var(--ink);flex:1;}
 .list-arrow{color:var(--sage-l);margin-left:auto;flex-shrink:0;padding-left:16px;}
-.yuzu-float{padding:20px 0 8px;}
-.yuzu-float img{width:72px;opacity:.72;}
-.yuzu-left{text-align:left;}
-.yuzu-right{text-align:right;}
 footer{background:var(--deep);padding:48px;text-align:center;}
 .ft-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
 .ft-links a{font-size:15px;color:rgba(248,252,250,.5);letter-spacing:2px;text-decoration:none;transition:color .2s;}
@@ -270,14 +266,6 @@ const REGION_LABEL={hokkaido:'北海道',tohoku:'東北',kanto:'関東',chubu:'�
 const LIST_ORDER=["onsen-asahidake.html","onsen-shikotsu.html","onsen-jozankei.html","onsen-sounkyo.html","onsen-toyako.html","onsen-tokachidake.html","onsen-niseko.html","onsen-noboribetsu.html","onsen-asamushi.html","onsen-sukayu.html","onsen-furofushi.html","onsen-yachi.html","onsen-amihara.html","onsen-sukawa.html","onsen-namari.html","onsen-hanamaki.html","onsen-aone.html","onsen-akiu.html","onsen-sakunami.html","onsen-naruko.html","onsen-tamagawa.html","onsen-natsuse.html","onsen-nyuto.html","onsen-ginzan.html","onsen-zao.html","onsen-semi.html","onsen-namerikawa.html","onsen-hijiori.html","onsen-iizaka.html","onsen-takayu.html","onsen-nakanosawa.html","onsen-hinoemata.html","onsen-okukinu.html","onsen-kinugawa.html","onsen-nasu.html","onsen-ikaho.html","onsen-oigami.html","onsen-kusatsu.html","onsen-shima.html","onsen-shiriaki.html","onsen-hoshi.html","onsen-manza.html","onsen-hakone.html","onsen-yugawara.html","onsen-sakihana.html","onsen-seki.html","onsen-tsukioka.html","onsen-matsunoyama.html","onsen-unazuki.html","onsen-yamashiro.html","onsen-yamanaka.html","onsen-wakura.html","onsen-awara.html","onsen-shimobe.html","onsen-masutomi.html","onsen-kakeyu.html","onsen-shibu.html","onsen-shirahone.html","onsen-dokusawa.html","onsen-nakabusa.html","onsen-nozawa.html","onsen-bessho.html","onsen-yudanaka.html","onsen-okuhida.html","onsen-gero.html","onsen-atami.html","onsen-shuzenji.html","onsen-arima.html","onsen-kinosaki.html","onsen-totsukawa.html","onsen-kawayu.html","onsen-shirahama.html","onsen-yunomi.html","onsen-ryujin.html","onsen-misasa.html","onsen-yunotsu.html","onsen-nagato-yumoto.html","onsen-yuda.html","onsen-iya.html","onsen-konpira.html","onsen-okudogo.html","onsen-dogo.html","onsen-ureshino.html","onsen-takeo.html","onsen-unzen.html","onsen-obama.html","onsen-kurokawa.html","onsen-jigoku.html","onsen-hitoyoshi.html","onsen-hirayama.html","onsen-yamaga.html","onsen-sujiyu.html","onsen-nagayu.html","onsen-beppu.html","onsen-yuhira.html","onsen-yufuin.html","onsen-ibusuki.html","onsen-kirishima.html","onsen-fukiage.html","onsen-myoken.html"];
 /*/yz:preforder*/
 
-// 地区ブロックの末尾に挿入するゆずかんくん（地区ごとに固定配置）
-const YUZU_AFTER={
-  hokkaido:'<div class="yuzu-float yuzu-right"><img src="img/yuzu-steam-mono.webp" alt="" loading="lazy"></div>',
-  kanto:   '<div class="yuzu-float yuzu-left"><img src="img/yuzu-happy-mono.webp" alt="" loading="lazy"></div>',
-  chubu:   '<div class="yuzu-float yuzu-right"><img src="img/yuzu-normal-mono.webp" alt="" loading="lazy"></div>',
-  kyushu:  '<div class="yuzu-float yuzu-left"><img src="img/yuzu-zzz-mono.webp" alt="" loading="lazy"></div>',
-};
-
 function rowHTML(o){
   return `<a class="list-row${o.live?'':' coming-soon'}" href="${o.url}">
     <span class="list-name">${o.name}</span>
@@ -303,11 +291,9 @@ function render(){
     let last=null;
     const rows=items.map(o=>{const h=(multi&&o.pref!==last)?`<div class="pref-sub">${o.pref}</div>`:'';last=o.pref;return h+rowHTML(o);}).join('');
     if(!items.length)return '';
-    const yuzu=activeRegion==='all'?(YUZU_AFTER[r]||''):'';
     return `<div class="region-block">
       <div class="region-hd"><img class="region-kun" src="img/gotochi/${r}.webp" alt="" width="72" height="72"><span class="region-name">${REGION_LABEL[r]}</span><span class="region-count">${items.length}か所</span></div>
       ${rows}
-      ${yuzu}
     </div>`;
   }).join('');
 }
@@ -334,9 +320,6 @@ render();
 (function(){const k=new URLSearchParams(location.search).get('region');const b=k&&k!=='all'&&document.querySelector('.filter-btn[data-region="'+k+'"]');if(b){b.click();b.scrollIntoView({block:'center'});}})();
 </script>
 <aside style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(138,58,26,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本ページの情報は参考目的のもので、医療的な診断・治療・アドバイスの代わりになるものではありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
-<div style="text-align:right;padding:16px 0 0;opacity:.7;"><img loading="lazy" src="img/yuzu-normal-mono.webp" alt="" style="width:72px;"></div>
-<div style="text-align:left;padding:8px 48px 0;opacity:.7;"><img loading="lazy" src="img/yuzu-steam-mono.webp" alt="" style="width:56px;"></div>
-<div style="text-align:center;padding:16px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>
   var t=document.getElementById('navToggle');
   var n=document.getElementById('hdrNav');
