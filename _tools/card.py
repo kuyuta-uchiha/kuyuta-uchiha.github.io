@@ -16,7 +16,10 @@ CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
-SCOPE = re.compile(r"幅|平均|源泉|分析|測定|時点")
+SCOPE = re.compile(r"幅|平均|源泉|分析|測定|時点|宿|浴場|分類|案内|計画書|施設|調べ")
+# 数字が公表されていないとき、数字の代わりに書いてよい言葉（pH は液性の区分の名前も可）
+NO_NUM = ("記載なし", "源泉による")
+ZONE_NAMES = [z[2] for z in ZONES]
 
 
 def load():
@@ -35,15 +38,24 @@ def _zone(v):
     return len(ZONES) - 1
 
 
-def ph_label(ph):
+def _span(ph):
+    """pH の書き方から、帯で塗る区分の範囲（はじめ, おわり）を返す。分からなければ None。"""
+    if ph in ZONE_NAMES:
+        i = ZONE_NAMES.index(ph)
+        return i, i
     n = _nums(ph)
-    a, b = _zone(min(n)), _zone(max(n))
+    return (_zone(min(n)), _zone(max(n))) if n else None
+
+
+def ph_label(ph):
+    a, b = _span(ph)
     return ZONES[a][2] if a == b else f"{ZONES[a][2]}〜{ZONES[b][2]}"
 
 
 def _scale(ph):
-    n = _nums(ph)
-    a, b = _zone(min(n)), _zone(max(n))
+    if not _span(ph):
+        return ""
+    a, b = _span(ph)
     segs = "".join('<i%s style="flex:%s"></i>' % (' class="on"' if a <= i <= b else "", hi - lo)
                    for i, (lo, hi, _n) in enumerate(ZONES))
     return (f'<div class="sq-scale" role="img" aria-label="pHの区分は{ph_label(ph)}"><div class="seg">{segs}</div>'
@@ -52,7 +64,16 @@ def _scale(ph):
             '<span class="lb" style="right:0">アルカリ性</span></div></div>')
 
 
+def _ph_big(ph):
+    if ph in NO_NUM:
+        return f'<small>{ph}</small>'
+    link = f'<a href="articles/ph-toha.html">{ph_label(ph)}</a>'
+    return link.replace("<a ", '<a style="margin-left:0" ') if ph in ZONE_NAMES else _big(ph) + link
+
+
 def _big(v):
+    if v in NO_NUM:
+        return f"<small>{v}</small>"
     m = re.match(r"^([0-9.,〜]+)(.*)$", v)
     if not m:
         return html.escape(v)
@@ -73,17 +94,17 @@ def check(slug, c, types):
     if errs:
         return errs
     n = _nums(c["ph"])
-    if not n or min(n) < 0 or max(n) > 14:
+    if c["ph"] not in NO_NUM and c["ph"] not in ZONE_NAMES and (not n or min(n) < 0 or max(n) > 14):
         errs.append(f"cards.json {slug}: pH は0〜14の数字で書く（{c['ph']}）")
-    if not re.search(r"\d", c["temp"]) or not c["temp"].endswith("℃"):
+    if c["temp"] not in NO_NUM and (not re.search(r"\d", c["temp"]) or not c["temp"].endswith("℃")):
         errs.append(f"cards.json {slug}: 泉温は数字と℃で書く（{c['temp']}）")
     for k in ("ph_note", "temp_note"):
         if not SCOPE.search(c[k]):
             errs.append(f"cards.json {slug}: {k} に、何の数字か（幅・平均・源泉名など）を書く")
         if not re.search(r"（.+）", c[k]):
             errs.append(f"cards.json {slug}: {k} に、出どころを（ ）で書く")
-        if len(c[k]) > 24:
-            errs.append(f"cards.json {slug}: {k} は24字まで（スマホで1行に収める。いま{len(c[k])}字）")
+        if len(c[k]) > 32:
+            errs.append(f"cards.json {slug}: {k} は32字まで（いま{len(c[k])}字）")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["checked"]):
         errs.append(f"cards.json {slug}: checked は YYYY-MM-DD")
     if not types:
@@ -91,7 +112,13 @@ def check(slug, c, types):
     return errs
 
 
-def render(name, types, c, sen_slug):
+# 湯めぐり帳のボタン。カードがまだ無い温泉地のページにも入れる
+BOX = '''    <div class="yu-osu" data-yu="%s" hidden><button type="button">この湯に入った</button><p role="status"></p></div>
+    <script src="js/yumeguri.js" defer></script>
+'''
+
+
+def render(slug, name, types, c, sen_slug):
     chips = ""
     for t in types:
         sl = sen_slug(t)
@@ -107,7 +134,7 @@ def render(name, types, c, sen_slug):
       </div>
       <div class="sq-row">
         <span class="sq-k">pH</span>
-        <span class="sq-v">{_big(c["ph"])}<a href="articles/ph-toha.html">{ph_label(c["ph"])}</a></span>
+        <span class="sq-v">{_ph_big(c["ph"])}</span>
         <span class="sq-n">{html.escape(c["ph_note"])}</span>
         {_scale(c["ph"])}
       </div>
@@ -118,7 +145,7 @@ def render(name, types, c, sen_slug):
       </div>
       <p class="sq-foot"><span>湯は、源泉や施設ごとに違います。入る湯のことは、浴場に掲示されている温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#s1">くわしい表を見る</a></span></p>
     </section>
-    <!--/yz:card-->
+{BOX % slug}    <!--/yz:card-->
 '''
 
 
@@ -142,9 +169,13 @@ def build(yz):
         types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
         if c and not check(slug, c, types) and LOC.search(body) and 'id="s1"' in body:
             m = LOC.search(body)
-            body = body[:m.end()] + render(e["name"], types, c, sen_slug) + body[m.end():].lstrip("\n")
+            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug) + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
             n += 1
+        elif LOC.search(body):
+            m = LOC.search(body)
+            body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % slug + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
+            body = body.replace("</head>", CSS_LINE + "</head>", 1)
         if body != s:
             yz.write(e["url"], body)
     return n
@@ -162,6 +193,9 @@ def lint(yz):
         types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
         errs += check(slug, c, types)
         s = yz.read(e["url"])
-        if "<!--yz:card-->" not in s:
+        if 'class="sq-card"' not in s:
             errs.append(f"{e['url']}: 泉質カードが入っていない（題名の下の所在地か、泉質データの表 id=\"s1\" が見つからない）")
+    for e in entries.values():
+        if 'class="yu-osu"' not in yz.read(e["url"]):
+            errs.append(f"{e['url']}: 湯めぐり帳のボタンが入っていない（題名の下の所在地が見つからない）")
     return errs

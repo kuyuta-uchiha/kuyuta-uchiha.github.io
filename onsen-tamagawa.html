@@ -86,6 +86,7 @@ details[open] summary::after{content:'−';}
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <style id="yz-sp-fix">.art-main{min-width:0;}@media(max-width:600px){.art-main table{width:100%;table-layout:fixed;}.art-main th,.art-main td{padding-left:8px;padding-right:8px;overflow-wrap:anywhere;word-break:break-word;}.art-main th:first-child,.art-main td:first-child{width:5.6em;white-space:normal;}}</style>
+<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css">
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
@@ -103,6 +104,31 @@ details[open] summary::after{content:'−';}
   <main class="art-main">
     <h1>玉川温泉ゆずかん</h1>
     <p class="art-loc">秋田県仙北市田沢湖玉川渋黒沢</p>
+    <!--yz:card-->
+    <section class="sq-card" aria-label="玉川温泉の泉質カード">
+      <p class="sq-label">泉質カード</p>
+      <span class="sq-han" aria-hidden="true"><i></i></span>
+      <div class="sq-row">
+        <span class="sq-k">泉質</span>
+        <ul class="sq-chips"><li><a href="articles/sansei-sen.html">酸性泉</a></li></ul>
+        <p class="sq-formal">強酸性の温泉（主成分は塩酸。公式サイトの説明）</p>
+      </div>
+      <div class="sq-row">
+        <span class="sq-k">pH</span>
+        <span class="sq-v">1.2<a href="articles/ph-toha.html">酸性</a></span>
+        <span class="sq-n">源泉「大噴」の値（玉川温泉の公式サイト）</span>
+        <div class="sq-scale" role="img" aria-label="pHの区分は酸性"><div class="seg"><i class="on" style="flex:3"></i><i style="flex:3"></i><i style="flex:1.5"></i><i style="flex:1.0"></i><i style="flex:5.5"></i></div><div class="lbs"><span class="lb" style="left:0">酸性</span><span class="lb" style="left:48.2%;transform:translateX(-50%)">中性</span><span class="lb" style="right:0">アルカリ性</span></div></div>
+      </div>
+      <div class="sq-row">
+        <span class="sq-k">泉温</span>
+        <span class="sq-v">98<small>℃</small></span>
+        <span class="sq-n">源泉「大噴」の値（玉川温泉の公式サイト）</span>
+      </div>
+      <p class="sq-foot"><span>湯は、源泉や施設ごとに違います。入る湯のことは、浴場に掲示されている温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：2026年12月23日</span><span><a href="#s1">くわしい表を見る</a></span></p>
+    </section>
+    <div class="yu-osu" data-yu="tamagawa" hidden><button type="button">この湯に入った</button><p role="status"></p></div>
+    <script src="js/yumeguri.js" defer></script>
+    <!--/yz:card-->
     <p class="art-lead">源泉の「大噴（おおぶき）」から、98℃、pH1.2の湯が噴き出す。主成分は塩酸。玉川温泉の公式サイトは、pH1.2を「日本一の強酸性」、一か所からの湧出量を「日本一」と紹介している。</p>
 
     <div class="yuzukan-summary">

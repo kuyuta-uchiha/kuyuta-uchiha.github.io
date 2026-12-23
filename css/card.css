@@ -27,3 +27,14 @@
 .sq-card .sq-foot .dt{margin-top:6px;}
 .sq-card .sq-foot a{color:#1c1008;white-space:nowrap;display:inline-block;padding:8px 0 4px;text-decoration:underline;text-underline-offset:4px;}
 @media(max-width:800px){.sq-card{padding:20px 20px 18px;}}
+/* 湯めぐり帳: 押すまでは点線の丸、押すとはんこ */
+.sq-card:not(.haitta) .sq-han{border:2px dashed rgba(28,16,8,.3);transform:none;}
+.sq-card:not(.haitta) .sq-han i{display:none;}
+.sq-card.osu .sq-han{animation:yu-osu .35s ease-out;}
+@keyframes yu-osu{from{transform:rotate(-9deg) scale(1.7);opacity:0;}to{transform:rotate(-9deg) scale(1);opacity:1;}}
+@media(prefers-reduced-motion:reduce){.sq-card.osu .sq-han{animation:none;}}
+.yu-osu{margin:-24px 0 44px;}
+.yu-osu[hidden]{display:none;}
+.yu-osu button{display:block;width:100%;min-height:54px;padding:8px 16px;background:#fff;color:#1c1008;border:1.5px solid #1c1008;font-family:inherit;font-size:17px;font-weight:700;line-height:1.6;cursor:pointer;}
+.yu-osu p{margin:10px 0 0;font-size:15px;line-height:1.8;color:#5a3e1a;}
+.yu-osu p a{display:inline-block;padding:8px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}

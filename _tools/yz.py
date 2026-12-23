@@ -601,7 +601,7 @@ def build_sitemap():
             loc, pr, cf = p, "0.9", "weekly"
         elif p.startswith("onsen-"):
             loc, pr, cf = p, "0.7", "monthly"
-        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html", "quiz.html"):
+        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html", "quiz.html", "yumeguri.html"):
             loc, pr, cf = p, "0.8", "monthly"
         else:
             loc, pr, cf = p, "0.3", "yearly"
@@ -627,6 +627,8 @@ def build():
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     build_title_breaks()
     print(f"build: 予約リンクのクリック計測 {build_yoyaku()} ページ")
+    import yumeguri
+    print(f"build: 湯めぐり帳 {yumeguri.build(sys.modules[__name__])} 温泉地")
     import card
     print(f"build: 泉質カード {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
     print(f"build: 色の決まり {build_iro()} ページ（css/iro.css）")
@@ -688,6 +690,8 @@ def lint():
     ps = pages()
     import card
     errs += card.lint(sys.modules[__name__])
+    import yumeguri
+    errs += yumeguri.lint(sys.modules[__name__])
     for p in ps:
         if "<!--yz:iro-->" not in read(p):
             errs.append(f"{p}: 色の決まり（css/iro.css）を読みこんでいない。yz.py build を実行する")

@@ -1,0 +1,47 @@
+/* 湯めぐり帳。記録はこのブラウザの中だけに残し、どの温泉地に押したかは送らない。データの行は yz.py build が書く */
+(function(){
+var YU=/*yz:yu*/[["kusatsu","草津温泉","群馬県"],["noboribetsu","登別温泉","北海道"],["yufuin","由布院温泉","大分県"],["hakone","箱根温泉","神奈川県"],["arima","有馬温泉","兵庫県"],["beppu","別府温泉","大分県"],["nyuto","乳頭温泉郷","秋田県"],["zao","蔵王温泉","山形県"],["nagayu","長湯温泉","大分県"],["ikaho","伊香保温泉","群馬県"],["atami","熱海温泉","静岡県"],["gero","下呂温泉","岐阜県"],["manza","万座温泉","群馬県"],["shirahone","白骨温泉","長野県"],["nozawa","野沢温泉","長野県"],["totsukawa","十津川温泉郷","奈良県"],["toyako","洞爺湖温泉","北海道"],["jozankei","定山渓温泉","北海道"],["sounkyo","層雲峡温泉","北海道"],["hanamaki","花巻温泉郷","岩手県"],["iizaka","飯坂温泉","福島県"],["nasu","那須温泉郷","栃木県"],["kinugawa","鬼怒川温泉","栃木県"],["yugawara","湯河原温泉","神奈川県"],["shuzenji","修善寺温泉","静岡県"],["okuhida","奥飛騨温泉郷","岐阜県"],["matsunoyama","松之山温泉","新潟県"],["misasa","三朝温泉","鳥取県"],["kinosaki","城崎温泉","兵庫県"],["shirahama","白浜温泉","和歌山県"],["dogo","道後温泉","愛媛県"],["kurokawa","黒川温泉","熊本県"],["ibusuki","指宿温泉","鹿児島県"],["kirishima","霧島温泉郷","鹿児島県"],["ureshino","嬉野温泉","佐賀県"],["unzen","雲仙温泉","長崎県"],["jigoku","地獄温泉","熊本県"],["masutomi","増富温泉","山梨県"],["asahidake","旭岳温泉","北海道"],["tokachidake","十勝岳温泉","北海道"],["niseko","ニセコ温泉郷","北海道"],["shikotsu","支笏湖温泉","北海道"],["sukayu","酸ヶ湯温泉","青森県"],["yachi","谷地温泉","青森県"],["furofushi","不老ふ死温泉","青森県"],["sukawa","須川高原温泉","岩手県"],["amihara","網張温泉","岩手県"],["namari","鉛温泉","岩手県"],["natsuse","夏瀬温泉","秋田県"],["tamagawa","玉川温泉","秋田県"],["hijiori","肘折温泉","山形県"],["ginzan","銀山温泉","山形県"],["namerikawa","滑川温泉","山形県"],["semi","瀬見温泉","山形県"],["naruko","鳴子温泉郷","宮城県"],["aone","青根温泉","宮城県"],["nakanosawa","中ノ沢温泉","福島県"],["hinoemata","檜枝岐温泉","福島県"],["takayu","高湯温泉","福島県"],["shima","四万温泉","群馬県"],["hoshi","法師温泉","群馬県"],["oigami","老神温泉","群馬県"],["shiriaki","尻焼温泉","群馬県"],["okukinu","奥鬼怒温泉郷","栃木県"],["nakabusa","中房温泉","長野県"],["shibu","渋温泉","長野県"],["bessho","別所温泉","長野県"],["seki","関温泉","新潟県"],["sakihana","咲花温泉","新潟県"],["yamashiro","山代温泉","石川県"],["yamanaka","山中温泉","石川県"],["wakura","和倉温泉","石川県"],["unazuki","宇奈月温泉","富山県"],["awara","あわら温泉","福井県"],["yunomi","湯の峰温泉","和歌山県"],["kawayu","川湯温泉","和歌山県"],["ryujin","龍神温泉","和歌山県"],["yunotsu","温泉津温泉","島根県"],["nagato-yumoto","長門湯本温泉","山口県"],["yuda","湯田温泉","山口県"],["iya","祖谷温泉","徳島県"],["okudogo","奥道後温泉","愛媛県"],["konpira","こんぴら温泉","香川県"],["hirayama","平山温泉","熊本県"],["yamaga","山鹿温泉","熊本県"],["yuhira","湯平温泉","大分県"],["sujiyu","筋湯温泉","大分県"],["hitoyoshi","人吉温泉","熊本県"],["myoken","妙見温泉","鹿児島県"],["fukiage","吹上温泉","鹿児島県"],["obama","小浜温泉","長崎県"],["takeo","武雄温泉","佐賀県"],["akiu","秋保温泉","宮城県"],["asamushi","浅虫温泉","青森県"],["kakeyu","鹿教湯温泉","長野県"],["sakunami","作並温泉","宮城県"],["shimobe","下部温泉","山梨県"],["tsukioka","月岡温泉","新潟県"],["yudanaka","湯田中温泉","長野県"],["dokusawa","毒沢鉱泉","長野県"]]/*/yz:yu*/;
+var KEY='yumeguri1',$=function(i){return document.getElementById(i);};
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
+/* 回数だけを数える。温泉地のページの場所も送らないよう、場所を湯めぐり帳に置きかえる */
+function kazoe(n){if(window.gtag)gtag('event',n,{page_location:'https://yuzukan.net/yumeguri.html',page_title:'湯めぐり帳',page_referrer:''});}
+function enc(a){var b=[],i;for(i=0;i<Math.ceil(YU.length/8);i++)b.push(0);YU.forEach(function(y,i){if(a.indexOf(y[0])>=0)b[i>>3]|=1<<(i&7);});
+  return '1'+btoa(String.fromCharCode.apply(null,b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function dec(t){if(!/^1[A-Za-z0-9_-]+$/.test(t))return [];try{var r=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/'));
+  return YU.filter(function(y,i){return y[1]&&(i>>3)<r.length&&(r.charCodeAt(i>>3)>>(i&7)&1);}).map(function(y){return y[0];});}catch(e){return [];}}
+
+/* 温泉地のページ */
+var box=document.querySelector('.yu-osu');
+if(box){
+  var me=box.getAttribute('data-yu'),card=document.querySelector('.sq-card')||box,b=box.querySelector('button'),m=box.querySelector('p');
+  var egaku=function(){var on=load().indexOf(me)>=0;card.classList.toggle('haitta',on);b.textContent=on?'はんこを取り消す':'この湯に入った';
+    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>':'押すと、湯めぐり帳にはんこが残ります。登録はいりません。';};
+  b.addEventListener('click',function(){var a=load(),i=a.indexOf(me);if(i>=0)a.splice(i,1);else a.push(me);
+    if(!save(a)){m.textContent='このブラウザでは、記録を残せませんでした。';return;}
+    egaku();card.classList.remove('osu');if(i<0){void card.offsetWidth;card.classList.add('osu');kazoe('hanko_osu');}});
+  box.hidden=false;egaku();window.addEventListener('pageshow',egaku);
+}
+
+/* 湯めぐり帳 */
+var cho=$('yuCho');
+if(cho){
+  var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
+    cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
+    cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length;};
+  var modosu=function(){var t=window.__yu||(location.hash.match(/^#c=(.+)$/)||[])[1];window.__yu='';if(!t)return;
+    history.replaceState(null,'',location.pathname);
+    var d=dec(t),a=load(),n=d.filter(function(s){return a.indexOf(s)<0;}),msg=$('yuMsg'),tasu=$('yuTasu');
+    $('yuModosu').hidden=false;tasu.hidden=true;
+    if(!d.length){msg.textContent='このリンクからは戻せませんでした。リンクが途中で切れていないか、お確かめください。';return;}
+    if(!n.length){msg.textContent='写しにあるはんこは、すべてこの帳面に押してあります。';return;}
+    msg.textContent='写しに、この帳面に無いはんこがあります。'+YU.filter(function(y){return n.indexOf(y[0])>=0;}).map(function(y){return y[1];}).join('、');
+    tasu.hidden=false;tasu.onclick=function(){tasu.hidden=true;if(!save(load().concat(n))){msg.textContent='このブラウザでは、記録を残せませんでした。';return;}
+      msg.textContent='はんこを帳面に戻しました。';kazoe('yumeguri_modosu');chomen();};};
+  $('yuCopy').addEventListener('click',function(){var u=location.origin+location.pathname+'#c='+enc(load()),k=$('yuKekka'),r=$('yuUrl');
+    var ok=function(){k.textContent='コピーしました。LINEの自分用トークやメモに貼って、とっておいてください。';};
+    var ng=function(){r.hidden=false;r.value=u;r.focus();r.select();k.textContent='上のリンクを長押しでコピーして、メモなどに貼っておいてください。';};
+    try{navigator.clipboard.writeText(u).then(ok,ng);}catch(e){ng();}});
+  chomen();modosu();window.addEventListener('hashchange',modosu);window.addEventListener('pageshow',chomen);
+}
+})();
