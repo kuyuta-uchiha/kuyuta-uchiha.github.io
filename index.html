@@ -198,6 +198,12 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .ittou-src{font-size:15px;color:var(--mist);line-height:1.7;margin-top:2px;}
 .ittou-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:230px;padding:8px 32px;margin-top:20px;background:var(--sage);color:#fff;font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
 .ittou-btn:hover{opacity:.88;}
+/* 今日のクイズ: 問題文と、答えるボタン1つだけ。答えるのはクイズのページ（quiz.html）。一湯と同じ帯に、細い線で区切って置く */
+.kq{max-width:700px;margin:32px auto 0;padding-top:28px;border-top:1px solid rgba(28,16,8,.12);}
+.kq[hidden]{display:none;}
+.kq-q{font-size:clamp(19px,2.4vw,22px);font-weight:700;color:var(--ink);line-height:1.7;}
+.kq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:230px;padding:8px 32px;margin-top:16px;background:#fff;border:1.5px solid var(--sage);color:var(--sage);font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
+.kq-btn:hover{background:var(--sage);color:#fff;}
 @media(max-width:800px){
   #today{padding-left:6vw;padding-right:6vw;}
 }
@@ -464,6 +470,11 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <p class="ittou-src" id="ittouSrc"></p>
     <a class="ittou-btn" id="ittouBtn" href="onsen-list.html">この温泉を見る　→</a>
   </div>
+  <div class="kq" id="kq" hidden>
+    <h2 class="ittou-label">今日のクイズ</h2>
+    <p class="kq-q" id="kqQ"></p>
+    <a class="kq-btn" id="kqBtn" href="quiz.html">答えてみる　→</a>
+  </div>
 </section>
 <script>
 /* 今日の一湯（日付で1か所ずつ。同じ日は、だれが開いても同じ）。中身は _tools/ittou.json（公式ページで確かめた一言）から yz.py build が作る。手で書き足さない */
@@ -512,6 +523,18 @@ const ITTOU=[
   const b=$('ittouBtn');b.href=t.u;b.setAttribute('aria-label',t.n+'のページを見る');
   b.addEventListener('click',()=>{if(window.gtag)gtag('event','ittou_click',{item_id:t.n});});
   $('ittou').hidden=false;
+})();
+/* 今日のクイズ（入口）。問題文は yz.py build が、クイズのページ（quiz.html）と同じ並びで入れる。手で書き足さない */
+/*yz:quizq*/
+const QUIZ_Q=["「単純温泉」の基準として正しいのはどれ？", "草津温泉があるのは、どの都道府県？", "登別温泉があるのは、どの都道府県？", "由布院温泉があるのは、どの都道府県？", "箱根温泉があるのは、どの都道府県？", "有馬温泉があるのは、どの都道府県？", "別府温泉があるのは、どの都道府県？", "乳頭温泉郷があるのは、どの都道府県？", "蔵王温泉があるのは、どの都道府県？", "長湯温泉があるのは、どの都道府県？", "「塩化物泉」の基準として正しいのはどれ？", "伊香保温泉があるのは、どの都道府県？", "熱海温泉があるのは、どの都道府県？", "下呂温泉があるのは、どの都道府県？", "万座温泉があるのは、どの都道府県？", "白骨温泉があるのは、どの都道府県？", "野沢温泉があるのは、どの都道府県？", "十津川温泉があるのは、どの都道府県？", "洞爺湖温泉があるのは、どの都道府県？", "定山渓温泉があるのは、どの都道府県？", "「炭酸水素塩泉」の基準として正しいのはどれ？", "層雲峡温泉があるのは、どの都道府県？", "花巻温泉郷があるのは、どの都道府県？", "飯坂温泉があるのは、どの都道府県？", "那須温泉郷があるのは、どの都道府県？", "鬼怒川温泉があるのは、どの都道府県？", "湯河原温泉があるのは、どの都道府県？", "修善寺温泉があるのは、どの都道府県？", "奥飛騨温泉郷があるのは、どの都道府県？", "松之山温泉があるのは、どの都道府県？", "「硫酸塩泉」の基準として正しいのはどれ？", "三朝温泉があるのは、どの都道府県？", "城崎温泉があるのは、どの都道府県？", "白浜温泉があるのは、どの都道府県？", "道後温泉があるのは、どの都道府県？", "黒川温泉があるのは、どの都道府県？", "指宿温泉があるのは、どの都道府県？", "霧島温泉郷があるのは、どの都道府県？", "嬉野温泉があるのは、どの都道府県？", "雲仙温泉があるのは、どの都道府県？", "「二酸化炭素泉」の基準として正しいのはどれ？", "地獄温泉があるのは、どの都道府県？", "増富温泉があるのは、どの都道府県？", "旭岳温泉があるのは、どの都道府県？", "十勝岳温泉があるのは、どの都道府県？", "ニセコ温泉郷があるのは、どの都道府県？", "支笏湖温泉があるのは、どの都道府県？", "酸ヶ湯温泉があるのは、どの都道府県？", "谷地温泉があるのは、どの都道府県？", "不老ふ死温泉があるのは、どの都道府県？", "「含鉄泉」の基準として正しいのはどれ？", "須川高原温泉があるのは、どの都道府県？", "網張温泉があるのは、どの都道府県？", "鉛温泉があるのは、どの都道府県？", "夏瀬温泉があるのは、どの都道府県？", "玉川温泉があるのは、どの都道府県？", "肘折温泉があるのは、どの都道府県？", "銀山温泉があるのは、どの都道府県？", "滑川温泉があるのは、どの都道府県？", "瀬見温泉があるのは、どの都道府県？", "「酸性泉」の基準として正しいのはどれ？", "鳴子温泉郷があるのは、どの都道府県？", "青根温泉があるのは、どの都道府県？", "中ノ沢温泉があるのは、どの都道府県？", "檜枝岐温泉があるのは、どの都道府県？", "高湯温泉があるのは、どの都道府県？", "四万温泉があるのは、どの都道府県？", "法師温泉があるのは、どの都道府県？", "老神温泉があるのは、どの都道府県？", "尻焼温泉があるのは、どの都道府県？", "「含よう素泉」の基準として正しいのはどれ？", "奥鬼怒温泉郷があるのは、どの都道府県？", "中房温泉があるのは、どの都道府県？", "渋温泉があるのは、どの都道府県？", "別所温泉があるのは、どの都道府県？", "関温泉があるのは、どの都道府県？", "咲花温泉があるのは、どの都道府県？", "山代温泉があるのは、どの都道府県？", "山中温泉があるのは、どの都道府県？", "和倉温泉があるのは、どの都道府県？", "「硫黄泉」の基準として正しいのはどれ？", "宇奈月温泉があるのは、どの都道府県？", "あわら温泉があるのは、どの都道府県？", "湯の峰温泉があるのは、どの都道府県？", "川湯温泉があるのは、どの都道府県？", "龍神温泉があるのは、どの都道府県？", "温泉津温泉があるのは、どの都道府県？", "長門湯本温泉があるのは、どの都道府県？", "湯田温泉があるのは、どの都道府県？", "祖谷温泉があるのは、どの都道府県？", "「放射能泉」の基準として正しいのはどれ？", "奥道後温泉があるのは、どの都道府県？", "こんぴら温泉があるのは、どの都道府県？", "平山温泉があるのは、どの都道府県？", "山鹿温泉があるのは、どの都道府県？", "湯平温泉があるのは、どの都道府県？", "筋湯温泉があるのは、どの都道府県？", "人吉温泉があるのは、どの都道府県？", "妙見温泉があるのは、どの都道府県？", "吹上温泉があるのは、どの都道府県？", "小浜温泉があるのは、どの都道府県？", "武雄温泉があるのは、どの都道府県？", "秋保温泉があるのは、どの都道府県？", "浅虫温泉があるのは、どの都道府県？", "鹿教湯温泉があるのは、どの都道府県？", "作並温泉があるのは、どの都道府県？", "下部温泉があるのは、どの都道府県？", "月岡温泉があるのは、どの都道府県？", "湯田中温泉があるのは、どの都道府県？", "毒沢鉱泉があるのは、どの都道府県？"];
+/*/yz:quizq*/
+(function(){
+  const e=document.getElementById('kq');
+  if(!e||!QUIZ_Q.length)return;
+  const d=Math.floor((Date.now()+10800000)/86400000);
+  document.getElementById('kqQ').textContent=QUIZ_Q[d%QUIZ_Q.length];
+  document.getElementById('kqBtn').addEventListener('click',()=>{if(window.gtag)gtag('event','quiz_teaser_click');});
+  e.hidden=false;
 })();
 </script>
 
@@ -677,6 +700,7 @@ function jmapSelect(key,first){
 })();
 /* お知らせ（サイト更新情報） */
 const NEWS=[
+  {date:'2026-12-23',tag:'記事更新',title:'温泉クイズのページを作りました。今日の1問は、トップにも出しています',src:'ゆずかん',url:'quiz.html'},
   {date:'2026-12-23',tag:'記事更新',title:'毒沢鉱泉（長野県下諏訪町）を追加。掲載は100か所になりました',src:'ゆずかん',url:'onsen-dokusawa.html'},
   {date:'2026-12-22',tag:'記事更新',title:'泉質診断に「とくにこだわらない」を追加。近いタイプもあわせて表示します',src:'ゆずかん',url:'index.html#shindan'},
   {date:'2026-12-22',tag:'記事更新',title:'案内役「ゆずかんくん」の紹介ページを作りました',src:'ゆずかん',url:'yuzukan-kun.html'},

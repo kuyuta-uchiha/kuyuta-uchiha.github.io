@@ -142,8 +142,11 @@ def build_top_links():
     return len(order), len(items)
 
 
+QUIZ_PAGE = "quiz.html"   # クイズと豆知識の置き場所（2026-12-23 にトップから移した）
+
+
 def build_trivia():
-    """トップの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。"""
+    """クイズのページの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。"""
     items = json.loads(read("_tools/senshitsu.json"))["items"]
     out = []
     for it in items:
@@ -162,10 +165,10 @@ def build_trivia():
             seen.add(t)
             uniq.append(t)
     js = "const TRIVIA=[\n" + "".join("  " + json.dumps(t, ensure_ascii=False) + ",\n" for t in uniq) + "];\n"
-    s = read("index.html")
+    s = read(QUIZ_PAGE)
     a, b = "/*yz:trivia*/\n", "/*/yz:trivia*/"
     i, j = s.index(a) + len(a), s.index(b)
-    write("index.html", s[:i] + js + s[j:])
+    write(QUIZ_PAGE, s[:i] + js + s[j:])
     return len(uniq)
 
 
@@ -206,21 +209,27 @@ def build_ittou():
 
 
 def build_quiz():
-    """トップの「今日のクイズ」を、確認済みのデータだけから作る。
-    泉質の基準（senshitsu.json）と、温泉地の所在地（onsen-list.html の一覧）。"""
+    """クイズのページ（quiz.html）の問題を、確認済みのデータだけから作る。
+    泉質の基準（senshitsu.json）と、温泉地の所在地（onsen-list.html の一覧）。
+    答えのあとに、その温泉地か泉質の解説のページへ1本つなぐ。
+    トップには、問題文だけを入れる（今日の1問の入口。答えるのはクイズのページ）。"""
     items = json.loads(read("_tools/senshitsu.json"))["items"]
     kijun = []
     for it in items:
         k = next(p for p in it["points"] if p.startswith("基準は"))
-        kijun.append((it["name"], k[len("基準は、"):].rstrip("。"), it["lead"]))
+        k = k[len("基準は、"):].rstrip("。")
+        k = re.sub(r"[^が]*キュリー（([^、）]+)、[^）]*）", r"\1", k)   # ラドン: 3つの単位のうち、ベクレルだけを出す
+        k = re.sub(r"（[^）]*）", "", k)                                  # かっこの補足は、選択肢には出さない
+        kijun.append((it["name"], k, it["lead"], it["slug"]))
     sq = []
-    for i, (name, k, lead) in enumerate(kijun):
+    for i, (name, k, lead, slug) in enumerate(kijun):
         others = [kijun[(i + d) % len(kijun)][1] for d in (3, 5, 7)]
         c = others[:]
         a = i % 4
         c.insert(a, k)
-        sq.append({"q": f"「{name}」の基準として正しいのはどれ？", "c": c, "a": a, "ex": lead})
-    ents = [e for e in onsen_entries() if e["name"] and e["pref"]]
+        sq.append({"q": f"「{name}」の基準として正しいのはどれ？", "c": c, "a": a, "ex": lead,
+                   "u": f"articles/{slug}.html", "l": f"{name}の解説を読む"})
+    ents = [e for e in onsen_entries() if e["name"] and e["pref"] and os.path.exists(os.path.join(ROOT, e["url"]))]
     prefs = []
     for e in ents:
         if e["pref"] not in prefs:
@@ -234,7 +243,7 @@ def build_quiz():
         a = i % 4
         c.insert(a, e["pref"])
         pq.append({"q": f"{e['name']}があるのは、どの都道府県？", "c": c, "a": a,
-                   "ex": f"{e['name']}は、{e['pref']}の温泉地です。くわしくは温泉地一覧からどうぞ。"})
+                   "ex": f"{e['name']}は、{e['pref']}の温泉地です。", "u": e["url"], "l": f"{e['name']}のページを見る"})
     out, si = [], 0
     for i, q in enumerate(pq):          # 所在地の問題9つごとに、泉質の問題を1つはさむ
         if i % 9 == 0 and si < len(sq):
@@ -242,13 +251,18 @@ def build_quiz():
             si += 1
         out.append(q)
     out += sq[si:]
+    J = lambda v: json.dumps(v, ensure_ascii=False)
     js = "const QUIZ=[\n" + "".join(
-        "  {q:%s,c:%s,a:%d,ex:%s},\n" % (json.dumps(q["q"], ensure_ascii=False), json.dumps(q["c"], ensure_ascii=False),
-                                          q["a"], json.dumps(q["ex"], ensure_ascii=False)) for q in out) + "];\n"
-    s = read("index.html")
+        "  {q:%s,c:%s,a:%d,ex:%s,u:%s,l:%s},\n" % (J(q["q"]), J(q["c"]), q["a"], J(q["ex"]), J(q["u"]), J(q["l"])) for q in out) + "];\n"
+    s = read(QUIZ_PAGE)
     a, b = "/*yz:quiz*/\n", "/*/yz:quiz*/"
     i, j = s.index(a) + len(a), s.index(b)
-    write("index.html", s[:i] + js + s[j:])
+    write(QUIZ_PAGE, s[:i] + js + s[j:])
+    # トップの入口には問題文だけ。並びはクイズのページと同じにする（同じ日に、同じ問題が出る）
+    s = read("index.html")
+    a, b = "/*yz:quizq*/\n", "/*/yz:quizq*/"
+    i, j = s.index(a) + len(a), s.index(b)
+    write("index.html", s[:i] + "const QUIZ_Q=" + J([q["q"] for q in out]) + ";\n" + s[j:])
     return len(out)
 
 
@@ -487,7 +501,7 @@ def build_sitemap():
             loc, pr, cf = p, "0.9", "weekly"
         elif p.startswith("onsen-"):
             loc, pr, cf = p, "0.7", "monthly"
-        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html"):
+        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html", "quiz.html"):
             loc, pr, cf = p, "0.8", "monthly"
         else:
             loc, pr, cf = p, "0.3", "yearly"
@@ -505,8 +519,7 @@ def build():
     import shindan
     shindan.build(sys.modules[__name__])
     print(f"build: 今日の一湯 {build_ittou()} か所（_tools/ittou.json から）")
-    if "/*yz:trivia*/" in read("index.html"):   # 豆知識とクイズは 2026-12-23 にトップから外した。置き場所ができたら戻す
-        print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから）")
+    print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから。置き場所は {QUIZ_PAGE}、トップは今日の1問の入口だけ）")
     print("build: トップの入口 地方 %d・泉質 %d" % build_top_links())
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])

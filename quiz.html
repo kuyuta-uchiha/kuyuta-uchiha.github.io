@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温泉クイズ — 毎日1問、泉質と温泉地から出題 | ゆずかん</title>
+<meta name="description" content="ゆずかんの温泉クイズです。泉質の基準と、温泉地のある都道府県から、毎日1問を出題します。答えのあとに、その温泉地や泉質の解説のページへ進めます。つづけて、次の問題も解けます。">
+<link rel="canonical" href="https://yuzukan.net/quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:url" content="https://yuzukan.net/quiz.html">
+<meta property="og:title" content="温泉クイズ — 毎日1問、泉質と温泉地から出題 | ゆずかん">
+<meta property="og:description" content="泉質の基準と、温泉地のある都道府県から、毎日1問。">
+<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+#qzLabel{scroll-margin-top:20px;}
+/* クイズは、開いてすぐ答えられるように、題名まわりの余白をほかの読みものより詰める */
+body .art-hero{padding-top:5vh;padding-bottom:5vh;}
+body .art-hero-title{margin-bottom:16px;}
+body .art-body .art-h2{margin-bottom:28px;}
+body .art-section{margin-bottom:56px;}
+/* このページだけの部品。幅・余白・文字の基本は css/yomimono.css で決める */
+/* クイズ: 色は、こげ茶・朱・クリームだけ。正解かどうかは、色ではなく文字の札でも伝える */
+.qz-q{font-size:clamp(20px,2.6vw,24px);font-weight:700;color:var(--ink);line-height:1.7;margin-bottom:6px;}
+.qz-hint[hidden]{display:none;}
+.qz-hint{font-size:17px;color:var(--ink);line-height:1.7;}
+.qz-q:focus{outline:none;}
+.qz-choices{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px;}
+.qz-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:14px 20px;background:#fff;border:1.5px solid rgba(28,16,8,.28);border-radius:8px;font-family:inherit;font-size:17px;font-weight:500;line-height:1.7;color:var(--ink);text-align:left;cursor:pointer;}
+.qz-btn:hover:not(:disabled){border-color:var(--sage);background:var(--cream);}
+.qz-btn:focus-visible{outline:3px solid var(--sage);outline-offset:2px;}
+.qz-btn:disabled{cursor:default;color:var(--mist);}
+.qz-btn.is-correct{border:2px solid var(--sage);background:var(--cream);color:var(--ink);font-weight:700;}
+.qz-btn.is-wrong{background:rgba(28,16,8,.05);color:var(--ink);}
+.qz-mark{flex:none;font-size:15px;font-weight:700;white-space:nowrap;}
+.qz-btn.is-correct .qz-mark{color:var(--sage);}
+/* 答えのあと: 1行目に結果とゆずかんくん、その下に説明とリンクを幅いっぱいに置く */
+.qz-res{margin-top:24px;padding:22px 24px;background:var(--cream);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;}
+.qz-res[hidden]{display:none;}
+.qz-res-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px;}
+.qz-res-head{font-size:20px;font-weight:700;color:var(--ink);line-height:1.6;}
+.qz-res-head span{display:inline-block;}
+.qz-res-ex{font-size:17px;color:var(--ink);line-height:1.9;}
+.qz-res-link{margin-top:12px;font-size:17px;line-height:1.7;}
+.qz-res-link a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:rgba(138,58,26,.55);text-underline-offset:5px;}
+.qz-res-link a:hover{color:var(--sage);}
+/* ゆずかんくんは白い丸に入れて見せる（このページでは、答えのあとのここだけ） */
+.qz-maru{flex:none;width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid rgba(138,58,26,.18);overflow:hidden;}
+.qz-maru img{width:142%;max-width:none;height:auto;margin:-23% 0 0 -21%;display:block;}
+.qz-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px;scroll-margin-bottom:20px;}
+.qz-foot[hidden]{display:none;}
+.qz-next{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:230px;padding:10px 32px;border:0;border-radius:8px;background:var(--sage);color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;}
+.qz-next:hover{opacity:.88;}
+.qz-next:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+.qz-next[hidden]{display:none;}
+.qz-score{font-size:17px;font-weight:500;color:var(--ink);line-height:1.7;}
+.qz-score[hidden]{display:none;}
+/* 今日の温泉豆知識: クイズの下に、細い線で区切って小さく置く */
+.qz-trivia-box{margin-top:56px;padding-top:32px;border-top:1px solid rgba(28,16,8,.12);}
+.qz-trivia-label{font-size:15px;letter-spacing:4px;color:var(--sage);font-weight:500;line-height:1.6;margin-bottom:8px;}
+.qz-trivia{font-size:17px;line-height:2;color:var(--ink);}
+@media(max-width:800px){
+  .qz-res{padding:18px 18px;}
+  .qz-maru{width:60px;height:60px;}
+  .qz-btn.is-wrong{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;}
+  .qz-next{width:100%;}
+}
+</style>
+<link rel="stylesheet" href="/css/yomimono.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"温泉クイズ","item":"https://yuzukan.net/quiz.html"}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RBK9D4LMJ1');</script>
+</head>
+<body>
+
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="articles/#senshitsu">泉質の解説</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+</header>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
+<nav class="art-bread" aria-label="パンくず"><a href="index.html">トップ</a><span>/</span>温泉クイズ</nav>
+
+<section class="art-hero">
+  <div class="art-hero-in">
+    <p class="art-hero-eyebrow">毎日1問</p>
+    <h1 class="art-hero-title"><b class="ph">温泉クイズ</b></h1>
+    <p class="art-hero-lead"><span>泉質の基準と、</span><span>温泉地のある都道府県から</span><span>出題します。</span></p>
+  </div>
+</section>
+
+<main class="art-body">
+  <section class="art-section" aria-labelledby="qzLabel">
+    <h2 class="art-h2" id="qzLabel">今日の1問</h2>
+    <div id="qz">
+      <p class="qz-q" id="qzQ" tabindex="-1"></p>
+      <p class="qz-hint" id="qzHint">答えを1つ、えらんでください。</p>
+      <div class="qz-choices" id="qzChoices"></div>
+      <div class="qz-res" id="qzRes" hidden aria-live="polite">
+        <div class="qz-res-top">
+          <p class="qz-res-head" id="qzHead"></p>
+          <div class="qz-maru"><img id="qzYuzu" src="img/yuzu-happy-mono.webp" alt="" width="640" height="640"></div>
+        </div>
+        <p class="qz-res-ex" id="qzEx"></p>
+        <p class="qz-res-link"><a id="qzLink" href="onsen-list.html"></a></p>
+      </div>
+      <div class="qz-foot" id="qzFoot" hidden>
+        <p class="qz-score" id="qzScore" hidden></p>
+        <button class="qz-next" id="qzNext" type="button">つづけて、もう1問</button>
+      </div>
+    </div>
+    <noscript><p class="art-p">クイズは、JavaScript を有効にすると表示されます。</p></noscript>
+    <div class="qz-trivia-box">
+      <h2 class="qz-trivia-label">今日の温泉豆知識</h2>
+      <p class="qz-trivia" id="triviaBody"></p>
+    </div>
+  </section>
+</main>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li>泉質の問題と豆知識は、<a href="articles/#senshitsu">泉質の解説</a>に出典つきで載せた内容から作っています。</li>
+      <li><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_14.pdf" target="_blank" rel="noopener">環境省「鉱泉分析法指針（平成26年改訂）」</a></li>
+      <li><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener">一般社団法人日本温泉協会「温泉の泉質のいろいろ」</a></li>
+      <li>都道府県の問題は、<a href="onsen-list.html">温泉地一覧</a>に載せた所在地から作っています。</li>
+    </ul>
+  </div>
+</section>
+<div class="art-notice">内容に誤りを見つけた場合は、<a href="contact.html">お問い合わせ</a>からお知らせください。</div>
+
+<footer class="art-footer">
+  <nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="about.html">ゆずかんについて</a><a href="yuzukan-kun.html">ゆずかんくん</a><a href="faq.html">よくある質問</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
+  <p>© 2026 ゆずかん</p>
+</footer>
+<script>
+(function(){
+  var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
+})();
+/* 今日の温泉豆知識（日付で1つずつ）。中身は _tools/senshitsu.json（出典つきで確認済みの泉質データ）から yz.py build が作る。手で書き足さない */
+/*yz:trivia*/
+const TRIVIA=[
+  "単純温泉は、湯に溶けている成分の合計が1kgあたり1,000mgに満たず、湧き出すときの温度が25℃以上ある温泉です。成分が無いわけではなく、分類のうえでの名前です。",
+  "単純温泉の話。湧出地で測ったpHが8.5以上なら「アルカリ性単純温泉」と呼ばれます。",
+  "単純温泉の話。肌ざわりがやわらかく、刺激が少ない泉質と説明されています。",
+  "塩化物泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が塩化物イオンの温泉です。昔は「食塩泉」と呼ばれていました。",
+  "塩化物泉の話。陽イオンの主成分によって、ナトリウム－、カルシウム－、マグネシウム－塩化物泉に分かれます。",
+  "塩化物泉の話。日本では比較的多い泉質で、俗に「熱の湯」と呼ばれます。",
+  "炭酸水素塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が炭酸水素イオンの温泉です。環境省の冊子は、俗にいう「美人の湯」と紹介しています。",
+  "炭酸水素塩泉の話。旧泉質名は「重曹泉」と「重炭酸土類泉」。",
+  "炭酸水素塩泉の話。名前の似た二酸化炭素泉（炭酸泉）とは、別の泉質です。",
+  "硫酸塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が硫酸イオンの温泉です。組み合わさる陽イオンによって、昔は別々の名前で呼ばれていました。",
+  "硫酸塩泉の話。芒硝泉はナトリウム－、石膏泉はカルシウム－、正苦味泉はマグネシウム－硫酸塩泉のこと。",
+  "硫酸塩泉の話。名前の似た硫黄泉とは、別の泉質です。",
+  "二酸化炭素泉は、湯1kgに遊離二酸化炭素（炭酸ガス）が1,000mg以上溶けている温泉です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。",
+  "二酸化炭素泉の話。入浴すると、全身に炭酸の泡がつきます。",
+  "二酸化炭素泉の話。加温すると、炭酸ガスが抜けることがあります。",
+  "含鉄泉は、湯1kgに鉄イオン（鉄（Ⅱ）と鉄（Ⅲ）の合計）を20mg以上含む温泉です。湧き出して空気にふれると鉄の酸化が進み、赤褐色になります。",
+  "含鉄泉の話。旧泉質名は、鉄泉・炭酸鉄泉・緑礬泉。",
+  "酸性泉は、湯1kgに水素イオンを1mg以上含む温泉です。日本温泉協会によると、ヨーロッパ諸国ではほとんど見られず、日本では各地で見られます。",
+  "酸性泉の話。口にすると酸味があり、酸性が強いと肌にしみることがあります。",
+  "酸性泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",
+  "含よう素泉は、湯1kgによう化物イオンを10mg以上含む温泉です。非火山性の温泉に多く、時間がたつと黄色く変色します。",
+  "硫黄泉は、湯1kgに総硫黄を2mg以上含む温泉です。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質です。",
+  "硫黄泉の話。硫黄型と硫化水素型に分かれます。",
+  "硫黄泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",
+  "放射能泉は、湯1kgにラドンを111ベクレル（8.25マッヘ単位）以上含む温泉です。日本温泉協会は、その放射線量を「レントゲン等の放射線量よりずっと少ない量」と説明しています。",
+  "放射能泉の話。8.25以上50マッヘ単位未満は「弱放射能」、50マッヘ単位以上は「放射能」と呼び分けます。",
+  "放射能泉の話。色やにおいではなく、ラドンの量で決まる泉質です。",
+];
+/*/yz:trivia*/
+/* クイズ。中身は senshitsu.json（確認済みの泉質の基準）と温泉地一覧の所在地から yz.py build が作る。手で書き足さない */
+/*yz:quiz*/
+const QUIZ=[
+  {q:"「単純温泉」の基準として正しいのはどれ？",c:["溶存物質が1,000mg/kg未満で、泉温が25℃以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が硫酸イオン", "総鉄イオンが20mg/kg以上", "よう化物イオンが10mg/kg以上"],a:0,ex:"単純温泉は、湯に溶けている成分の合計が1kgあたり1,000mgに満たず、湧き出すときの温度が25℃以上ある温泉です。成分が無いわけではなく、分類のうえでの名前です。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
+  {q:"草津温泉があるのは、どの都道府県？",c:["群馬県", "秋田県", "岩手県", "愛媛県"],a:0,ex:"草津温泉は、群馬県の温泉地です。",u:"onsen-kusatsu.html",l:"草津温泉のページを見る"},
+  {q:"登別温泉があるのは、どの都道府県？",c:["山形県", "北海道", "福島県", "熊本県"],a:1,ex:"登別温泉は、北海道の温泉地です。",u:"onsen-noboribetsu.html",l:"登別温泉のページを見る"},
+  {q:"由布院温泉があるのは、どの都道府県？",c:["静岡県", "栃木県", "大分県", "鹿児島県"],a:2,ex:"由布院温泉は、大分県の温泉地です。",u:"onsen-yufuin.html",l:"由布院温泉のページを見る"},
+  {q:"箱根温泉があるのは、どの都道府県？",c:["岐阜県", "新潟県", "佐賀県", "神奈川県"],a:3,ex:"箱根温泉は、神奈川県の温泉地です。",u:"onsen-hakone.html",l:"箱根温泉のページを見る"},
+  {q:"有馬温泉があるのは、どの都道府県？",c:["兵庫県", "長野県", "鳥取県", "長崎県"],a:0,ex:"有馬温泉は、兵庫県の温泉地です。",u:"onsen-arima.html",l:"有馬温泉のページを見る"},
+  {q:"別府温泉があるのは、どの都道府県？",c:["静岡県", "大分県", "栃木県", "鹿児島県"],a:1,ex:"別府温泉は、大分県の温泉地です。",u:"onsen-beppu.html",l:"別府温泉のページを見る"},
+  {q:"乳頭温泉郷があるのは、どの都道府県？",c:["奈良県", "和歌山県", "秋田県", "山梨県"],a:2,ex:"乳頭温泉郷は、秋田県の温泉地です。",u:"onsen-nyuto.html",l:"乳頭温泉郷のページを見る"},
+  {q:"蔵王温泉があるのは、どの都道府県？",c:["岩手県", "愛媛県", "青森県", "山形県"],a:3,ex:"蔵王温泉は、山形県の温泉地です。",u:"onsen-zao.html",l:"蔵王温泉のページを見る"},
+  {q:"長湯温泉があるのは、どの都道府県？",c:["大分県", "静岡県", "栃木県", "鹿児島県"],a:0,ex:"長湯温泉は、大分県の温泉地です。",u:"onsen-nagayu.html",l:"長湯温泉のページを見る"},
+  {q:"「塩化物泉」の基準として正しいのはどれ？",c:["遊離二酸化炭素が1,000mg/kg以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が塩化物イオン", "水素イオンが1mg/kg以上", "総硫黄が2mg/kg以上"],a:1,ex:"塩化物泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が塩化物イオンの温泉です。昔は「食塩泉」と呼ばれていました。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
+  {q:"伊香保温泉があるのは、どの都道府県？",c:["秋田県", "群馬県", "岩手県", "愛媛県"],a:1,ex:"伊香保温泉は、群馬県の温泉地です。",u:"onsen-ikaho.html",l:"伊香保温泉のページを見る"},
+  {q:"熱海温泉があるのは、どの都道府県？",c:["福島県", "熊本県", "静岡県", "宮城県"],a:2,ex:"熱海温泉は、静岡県の温泉地です。",u:"onsen-atami.html",l:"熱海温泉のページを見る"},
+  {q:"下呂温泉があるのは、どの都道府県？",c:["栃木県", "鹿児島県", "石川県", "岐阜県"],a:3,ex:"下呂温泉は、岐阜県の温泉地です。",u:"onsen-gero.html",l:"下呂温泉のページを見る"},
+  {q:"万座温泉があるのは、どの都道府県？",c:["群馬県", "秋田県", "岩手県", "愛媛県"],a:0,ex:"万座温泉は、群馬県の温泉地です。",u:"onsen-manza.html",l:"万座温泉のページを見る"},
+  {q:"白骨温泉があるのは、どの都道府県？",c:["新潟県", "長野県", "佐賀県", "富山県"],a:1,ex:"白骨温泉は、長野県の温泉地です。",u:"onsen-shirahone.html",l:"白骨温泉のページを見る"},
+  {q:"野沢温泉があるのは、どの都道府県？",c:["新潟県", "佐賀県", "長野県", "富山県"],a:2,ex:"野沢温泉は、長野県の温泉地です。",u:"onsen-nozawa.html",l:"野沢温泉のページを見る"},
+  {q:"十津川温泉があるのは、どの都道府県？",c:["鳥取県", "長崎県", "福井県", "奈良県"],a:3,ex:"十津川温泉は、奈良県の温泉地です。",u:"onsen-totsukawa.html",l:"十津川温泉のページを見る"},
+  {q:"洞爺湖温泉があるのは、どの都道府県？",c:["北海道", "山形県", "福島県", "熊本県"],a:0,ex:"洞爺湖温泉は、北海道の温泉地です。",u:"onsen-toyako.html",l:"洞爺湖温泉のページを見る"},
+  {q:"定山渓温泉があるのは、どの都道府県？",c:["山形県", "北海道", "福島県", "熊本県"],a:1,ex:"定山渓温泉は、北海道の温泉地です。",u:"onsen-jozankei.html",l:"定山渓温泉のページを見る"},
+  {q:"「炭酸水素塩泉」の基準として正しいのはどれ？",c:["総鉄イオンが20mg/kg以上", "よう化物イオンが10mg/kg以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が炭酸水素イオン", "ラドンが111ベクレル以上"],a:2,ex:"炭酸水素塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が炭酸水素イオンの温泉です。環境省の冊子は、俗にいう「美人の湯」と紹介しています。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
+  {q:"層雲峡温泉があるのは、どの都道府県？",c:["山形県", "福島県", "北海道", "熊本県"],a:2,ex:"層雲峡温泉は、北海道の温泉地です。",u:"onsen-sounkyo.html",l:"層雲峡温泉のページを見る"},
+  {q:"花巻温泉郷があるのは、どの都道府県？",c:["和歌山県", "山梨県", "島根県", "岩手県"],a:3,ex:"花巻温泉郷は、岩手県の温泉地です。",u:"onsen-hanamaki.html",l:"花巻温泉郷のページを見る"},
+  {q:"飯坂温泉があるのは、どの都道府県？",c:["福島県", "愛媛県", "青森県", "山口県"],a:0,ex:"飯坂温泉は、福島県の温泉地です。",u:"onsen-iizaka.html",l:"飯坂温泉のページを見る"},
+  {q:"那須温泉郷があるのは、どの都道府県？",c:["熊本県", "栃木県", "宮城県", "徳島県"],a:1,ex:"那須温泉郷は、栃木県の温泉地です。",u:"onsen-nasu.html",l:"那須温泉郷のページを見る"},
+  {q:"鬼怒川温泉があるのは、どの都道府県？",c:["熊本県", "宮城県", "栃木県", "徳島県"],a:2,ex:"鬼怒川温泉は、栃木県の温泉地です。",u:"onsen-kinugawa.html",l:"鬼怒川温泉のページを見る"},
+  {q:"湯河原温泉があるのは、どの都道府県？",c:["岐阜県", "新潟県", "佐賀県", "神奈川県"],a:3,ex:"湯河原温泉は、神奈川県の温泉地です。",u:"onsen-yugawara.html",l:"湯河原温泉のページを見る"},
+  {q:"修善寺温泉があるのは、どの都道府県？",c:["静岡県", "福島県", "熊本県", "宮城県"],a:0,ex:"修善寺温泉は、静岡県の温泉地です。",u:"onsen-shuzenji.html",l:"修善寺温泉のページを見る"},
+  {q:"奥飛騨温泉郷があるのは、どの都道府県？",c:["栃木県", "岐阜県", "鹿児島県", "石川県"],a:1,ex:"奥飛騨温泉郷は、岐阜県の温泉地です。",u:"onsen-okuhida.html",l:"奥飛騨温泉郷のページを見る"},
+  {q:"松之山温泉があるのは、どの都道府県？",c:["鹿児島県", "石川県", "新潟県", "香川県"],a:2,ex:"松之山温泉は、新潟県の温泉地です。",u:"onsen-matsunoyama.html",l:"松之山温泉のページを見る"},
+  {q:"「硫酸塩泉」の基準として正しいのはどれ？",c:["水素イオンが1mg/kg以上", "総硫黄が2mg/kg以上", "溶存物質が1,000mg/kg未満で、泉温が25℃以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が硫酸イオン"],a:3,ex:"硫酸塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が硫酸イオンの温泉です。組み合わさる陽イオンによって、昔は別々の名前で呼ばれていました。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
+  {q:"三朝温泉があるのは、どの都道府県？",c:["佐賀県", "富山県", "群馬県", "鳥取県"],a:3,ex:"三朝温泉は、鳥取県の温泉地です。",u:"onsen-misasa.html",l:"三朝温泉のページを見る"},
+  {q:"城崎温泉があるのは、どの都道府県？",c:["兵庫県", "長野県", "鳥取県", "長崎県"],a:0,ex:"城崎温泉は、兵庫県の温泉地です。",u:"onsen-kinosaki.html",l:"城崎温泉のページを見る"},
+  {q:"白浜温泉があるのは、どの都道府県？",c:["長崎県", "和歌山県", "福井県", "北海道"],a:1,ex:"白浜温泉は、和歌山県の温泉地です。",u:"onsen-shirahama.html",l:"白浜温泉のページを見る"},
+  {q:"道後温泉があるのは、どの都道府県？",c:["山梨県", "島根県", "愛媛県", "大分県"],a:2,ex:"道後温泉は、愛媛県の温泉地です。",u:"onsen-dogo.html",l:"道後温泉のページを見る"},
+  {q:"黒川温泉があるのは、どの都道府県？",c:["青森県", "山口県", "神奈川県", "熊本県"],a:3,ex:"黒川温泉は、熊本県の温泉地です。",u:"onsen-kurokawa.html",l:"黒川温泉のページを見る"},
+  {q:"指宿温泉があるのは、どの都道府県？",c:["鹿児島県", "宮城県", "徳島県", "兵庫県"],a:0,ex:"指宿温泉は、鹿児島県の温泉地です。",u:"onsen-ibusuki.html",l:"指宿温泉のページを見る"},
+  {q:"霧島温泉郷があるのは、どの都道府県？",c:["宮城県", "鹿児島県", "徳島県", "兵庫県"],a:1,ex:"霧島温泉郷は、鹿児島県の温泉地です。",u:"onsen-kirishima.html",l:"霧島温泉郷のページを見る"},
+  {q:"嬉野温泉があるのは、どの都道府県？",c:["石川県", "香川県", "佐賀県", "秋田県"],a:2,ex:"嬉野温泉は、佐賀県の温泉地です。",u:"onsen-ureshino.html",l:"嬉野温泉のページを見る"},
+  {q:"雲仙温泉があるのは、どの都道府県？",c:["富山県", "群馬県", "山形県", "長崎県"],a:3,ex:"雲仙温泉は、長崎県の温泉地です。",u:"onsen-unzen.html",l:"雲仙温泉のページを見る"},
+  {q:"「二酸化炭素泉」の基準として正しいのはどれ？",c:["遊離二酸化炭素が1,000mg/kg以上", "よう化物イオンが10mg/kg以上", "ラドンが111ベクレル以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が塩化物イオン"],a:0,ex:"二酸化炭素泉は、湯1kgに遊離二酸化炭素（炭酸ガス）が1,000mg以上溶けている温泉です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
+  {q:"地獄温泉があるのは、どの都道府県？",c:["熊本県", "青森県", "山口県", "神奈川県"],a:0,ex:"地獄温泉は、熊本県の温泉地です。",u:"onsen-jigoku.html",l:"地獄温泉のページを見る"},
+  {q:"増富温泉があるのは、どの都道府県？",c:["福井県", "山梨県", "北海道", "静岡県"],a:1,ex:"増富温泉は、山梨県の温泉地です。",u:"onsen-masutomi.html",l:"増富温泉のページを見る"},
+  {q:"旭岳温泉があるのは、どの都道府県？",c:["山形県", "福島県", "北海道", "熊本県"],a:2,ex:"旭岳温泉は、北海道の温泉地です。",u:"onsen-asahidake.html",l:"旭岳温泉のページを見る"},
+  {q:"十勝岳温泉があるのは、どの都道府県？",c:["山形県", "福島県", "熊本県", "北海道"],a:3,ex:"十勝岳温泉は、北海道の温泉地です。",u:"onsen-tokachidake.html",l:"十勝岳温泉のページを見る"},
+  {q:"ニセコ温泉郷があるのは、どの都道府県？",c:["北海道", "山形県", "福島県", "熊本県"],a:0,ex:"ニセコ温泉郷は、北海道の温泉地です。",u:"onsen-niseko.html",l:"ニセコ温泉郷のページを見る"},
+  {q:"支笏湖温泉があるのは、どの都道府県？",c:["山形県", "北海道", "福島県", "熊本県"],a:1,ex:"支笏湖温泉は、北海道の温泉地です。",u:"onsen-shikotsu.html",l:"支笏湖温泉のページを見る"},
+  {q:"酸ヶ湯温泉があるのは、どの都道府県？",c:["島根県", "大分県", "青森県", "岐阜県"],a:2,ex:"酸ヶ湯温泉は、青森県の温泉地です。",u:"onsen-sukayu.html",l:"酸ヶ湯温泉のページを見る"},
+  {q:"谷地温泉があるのは、どの都道府県？",c:["島根県", "大分県", "岐阜県", "青森県"],a:3,ex:"谷地温泉は、青森県の温泉地です。",u:"onsen-yachi.html",l:"谷地温泉のページを見る"},
+  {q:"不老ふ死温泉があるのは、どの都道府県？",c:["青森県", "島根県", "大分県", "岐阜県"],a:0,ex:"不老ふ死温泉は、青森県の温泉地です。",u:"onsen-furofushi.html",l:"不老ふ死温泉のページを見る"},
+  {q:"「含鉄泉」の基準として正しいのはどれ？",c:["総硫黄が2mg/kg以上", "総鉄イオンが20mg/kg以上", "溶存物質が1,000mg/kg未満で、泉温が25℃以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が炭酸水素イオン"],a:1,ex:"含鉄泉は、湯1kgに鉄イオン（鉄（Ⅱ）と鉄（Ⅲ）の合計）を20mg以上含む温泉です。湧き出して空気にふれると鉄の酸化が進み、赤褐色になります。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
+  {q:"須川高原温泉があるのは、どの都道府県？",c:["和歌山県", "岩手県", "山梨県", "島根県"],a:1,ex:"須川高原温泉は、岩手県の温泉地です。",u:"onsen-sukawa.html",l:"須川高原温泉のページを見る"},
+  {q:"網張温泉があるのは、どの都道府県？",c:["和歌山県", "山梨県", "岩手県", "島根県"],a:2,ex:"網張温泉は、岩手県の温泉地です。",u:"onsen-amihara.html",l:"網張温泉のページを見る"},
+  {q:"鉛温泉があるのは、どの都道府県？",c:["和歌山県", "山梨県", "島根県", "岩手県"],a:3,ex:"鉛温泉は、岩手県の温泉地です。",u:"onsen-namari.html",l:"鉛温泉のページを見る"},
+  {q:"夏瀬温泉があるのは、どの都道府県？",c:["秋田県", "奈良県", "和歌山県", "山梨県"],a:0,ex:"夏瀬温泉は、秋田県の温泉地です。",u:"onsen-natsuse.html",l:"夏瀬温泉のページを見る"},
+  {q:"玉川温泉があるのは、どの都道府県？",c:["奈良県", "秋田県", "和歌山県", "山梨県"],a:1,ex:"玉川温泉は、秋田県の温泉地です。",u:"onsen-tamagawa.html",l:"玉川温泉のページを見る"},
+  {q:"肘折温泉があるのは、どの都道府県？",c:["岩手県", "愛媛県", "山形県", "青森県"],a:2,ex:"肘折温泉は、山形県の温泉地です。",u:"onsen-hijiori.html",l:"肘折温泉のページを見る"},
+  {q:"銀山温泉があるのは、どの都道府県？",c:["岩手県", "愛媛県", "青森県", "山形県"],a:3,ex:"銀山温泉は、山形県の温泉地です。",u:"onsen-ginzan.html",l:"銀山温泉のページを見る"},
+  {q:"滑川温泉があるのは、どの都道府県？",c:["山形県", "岩手県", "愛媛県", "青森県"],a:0,ex:"滑川温泉は、山形県の温泉地です。",u:"onsen-namerikawa.html",l:"滑川温泉のページを見る"},
+  {q:"瀬見温泉があるのは、どの都道府県？",c:["岩手県", "山形県", "愛媛県", "青森県"],a:1,ex:"瀬見温泉は、山形県の温泉地です。",u:"onsen-semi.html",l:"瀬見温泉のページを見る"},
+  {q:"「酸性泉」の基準として正しいのはどれ？",c:["ラドンが111ベクレル以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が塩化物イオン", "水素イオンが1mg/kg以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が硫酸イオン"],a:2,ex:"酸性泉は、湯1kgに水素イオンを1mg以上含む温泉です。日本温泉協会によると、ヨーロッパ諸国ではほとんど見られず、日本では各地で見られます。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
+  {q:"鳴子温泉郷があるのは、どの都道府県？",c:["山口県", "神奈川県", "宮城県", "長野県"],a:2,ex:"鳴子温泉郷は、宮城県の温泉地です。",u:"onsen-naruko.html",l:"鳴子温泉郷のページを見る"},
+  {q:"青根温泉があるのは、どの都道府県？",c:["山口県", "神奈川県", "長野県", "宮城県"],a:3,ex:"青根温泉は、宮城県の温泉地です。",u:"onsen-aone.html",l:"青根温泉のページを見る"},
+  {q:"中ノ沢温泉があるのは、どの都道府県？",c:["福島県", "愛媛県", "青森県", "山口県"],a:0,ex:"中ノ沢温泉は、福島県の温泉地です。",u:"onsen-nakanosawa.html",l:"中ノ沢温泉のページを見る"},
+  {q:"檜枝岐温泉があるのは、どの都道府県？",c:["愛媛県", "福島県", "青森県", "山口県"],a:1,ex:"檜枝岐温泉は、福島県の温泉地です。",u:"onsen-hinoemata.html",l:"檜枝岐温泉のページを見る"},
+  {q:"高湯温泉があるのは、どの都道府県？",c:["愛媛県", "青森県", "福島県", "山口県"],a:2,ex:"高湯温泉は、福島県の温泉地です。",u:"onsen-takayu.html",l:"高湯温泉のページを見る"},
+  {q:"四万温泉があるのは、どの都道府県？",c:["秋田県", "岩手県", "愛媛県", "群馬県"],a:3,ex:"四万温泉は、群馬県の温泉地です。",u:"onsen-shima.html",l:"四万温泉のページを見る"},
+  {q:"法師温泉があるのは、どの都道府県？",c:["群馬県", "秋田県", "岩手県", "愛媛県"],a:0,ex:"法師温泉は、群馬県の温泉地です。",u:"onsen-hoshi.html",l:"法師温泉のページを見る"},
+  {q:"老神温泉があるのは、どの都道府県？",c:["秋田県", "群馬県", "岩手県", "愛媛県"],a:1,ex:"老神温泉は、群馬県の温泉地です。",u:"onsen-oigami.html",l:"老神温泉のページを見る"},
+  {q:"尻焼温泉があるのは、どの都道府県？",c:["秋田県", "岩手県", "群馬県", "愛媛県"],a:2,ex:"尻焼温泉は、群馬県の温泉地です。",u:"onsen-shiriaki.html",l:"尻焼温泉のページを見る"},
+  {q:"「含よう素泉」の基準として正しいのはどれ？",c:["溶存物質が1,000mg/kg未満で、泉温が25℃以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が炭酸水素イオン", "遊離二酸化炭素が1,000mg/kg以上", "よう化物イオンが10mg/kg以上"],a:3,ex:"含よう素泉は、湯1kgによう化物イオンを10mg以上含む温泉です。非火山性の温泉に多く、時間がたつと黄色く変色します。",u:"articles/ganyouso-sen.html",l:"含よう素泉の解説を読む"},
+  {q:"奥鬼怒温泉郷があるのは、どの都道府県？",c:["熊本県", "宮城県", "徳島県", "栃木県"],a:3,ex:"奥鬼怒温泉郷は、栃木県の温泉地です。",u:"onsen-okukinu.html",l:"奥鬼怒温泉郷のページを見る"},
+  {q:"中房温泉があるのは、どの都道府県？",c:["長野県", "新潟県", "佐賀県", "富山県"],a:0,ex:"中房温泉は、長野県の温泉地です。",u:"onsen-nakabusa.html",l:"中房温泉のページを見る"},
+  {q:"渋温泉があるのは、どの都道府県？",c:["新潟県", "長野県", "佐賀県", "富山県"],a:1,ex:"渋温泉は、長野県の温泉地です。",u:"onsen-shibu.html",l:"渋温泉のページを見る"},
+  {q:"別所温泉があるのは、どの都道府県？",c:["新潟県", "佐賀県", "長野県", "富山県"],a:2,ex:"別所温泉は、長野県の温泉地です。",u:"onsen-bessho.html",l:"別所温泉のページを見る"},
+  {q:"関温泉があるのは、どの都道府県？",c:["鹿児島県", "石川県", "香川県", "新潟県"],a:3,ex:"関温泉は、新潟県の温泉地です。",u:"onsen-seki.html",l:"関温泉のページを見る"},
+  {q:"咲花温泉があるのは、どの都道府県？",c:["新潟県", "鹿児島県", "石川県", "香川県"],a:0,ex:"咲花温泉は、新潟県の温泉地です。",u:"onsen-sakihana.html",l:"咲花温泉のページを見る"},
+  {q:"山代温泉があるのは、どの都道府県？",c:["徳島県", "石川県", "兵庫県", "奈良県"],a:1,ex:"山代温泉は、石川県の温泉地です。",u:"onsen-yamashiro.html",l:"山代温泉のページを見る"},
+  {q:"山中温泉があるのは、どの都道府県？",c:["徳島県", "兵庫県", "石川県", "奈良県"],a:2,ex:"山中温泉は、石川県の温泉地です。",u:"onsen-yamanaka.html",l:"山中温泉のページを見る"},
+  {q:"和倉温泉があるのは、どの都道府県？",c:["徳島県", "兵庫県", "奈良県", "石川県"],a:3,ex:"和倉温泉は、石川県の温泉地です。",u:"onsen-wakura.html",l:"和倉温泉のページを見る"},
+  {q:"「硫黄泉」の基準として正しいのはどれ？",c:["総硫黄が2mg/kg以上", "溶存物質1,000mg/kg以上で、陰イオンの主成分が塩化物イオン", "溶存物質1,000mg/kg以上で、陰イオンの主成分が硫酸イオン", "総鉄イオンが20mg/kg以上"],a:0,ex:"硫黄泉は、湯1kgに総硫黄を2mg以上含む温泉です。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質です。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
+  {q:"宇奈月温泉があるのは、どの都道府県？",c:["富山県", "香川県", "秋田県", "岩手県"],a:0,ex:"宇奈月温泉は、富山県の温泉地です。",u:"onsen-unazuki.html",l:"宇奈月温泉のページを見る"},
+  {q:"あわら温泉があるのは、どの都道府県？",c:["群馬県", "福井県", "山形県", "福島県"],a:1,ex:"あわら温泉は、福井県の温泉地です。",u:"onsen-awara.html",l:"あわら温泉のページを見る"},
+  {q:"湯の峰温泉があるのは、どの都道府県？",c:["長崎県", "福井県", "和歌山県", "北海道"],a:2,ex:"湯の峰温泉は、和歌山県の温泉地です。",u:"onsen-yunomi.html",l:"湯の峰温泉のページを見る"},
+  {q:"川湯温泉があるのは、どの都道府県？",c:["長崎県", "福井県", "北海道", "和歌山県"],a:3,ex:"川湯温泉は、和歌山県の温泉地です。",u:"onsen-kawayu.html",l:"川湯温泉のページを見る"},
+  {q:"龍神温泉があるのは、どの都道府県？",c:["和歌山県", "長崎県", "福井県", "北海道"],a:0,ex:"龍神温泉は、和歌山県の温泉地です。",u:"onsen-ryujin.html",l:"龍神温泉のページを見る"},
+  {q:"温泉津温泉があるのは、どの都道府県？",c:["北海道", "島根県", "静岡県", "栃木県"],a:1,ex:"温泉津温泉は、島根県の温泉地です。",u:"onsen-yunotsu.html",l:"温泉津温泉のページを見る"},
+  {q:"長門湯本温泉があるのは、どの都道府県？",c:["大分県", "岐阜県", "山口県", "新潟県"],a:2,ex:"長門湯本温泉は、山口県の温泉地です。",u:"onsen-nagato-yumoto.html",l:"長門湯本温泉のページを見る"},
+  {q:"湯田温泉があるのは、どの都道府県？",c:["大分県", "岐阜県", "新潟県", "山口県"],a:3,ex:"湯田温泉は、山口県の温泉地です。",u:"onsen-yuda.html",l:"湯田温泉のページを見る"},
+  {q:"祖谷温泉があるのは、どの都道府県？",c:["徳島県", "神奈川県", "長野県", "鳥取県"],a:0,ex:"祖谷温泉は、徳島県の温泉地です。",u:"onsen-iya.html",l:"祖谷温泉のページを見る"},
+  {q:"「放射能泉」の基準として正しいのはどれ？",c:["溶存物質1,000mg/kg以上で、陰イオンの主成分が炭酸水素イオン", "ラドンが111ベクレル以上", "遊離二酸化炭素が1,000mg/kg以上", "水素イオンが1mg/kg以上"],a:1,ex:"放射能泉は、湯1kgにラドンを111ベクレル（8.25マッヘ単位）以上含む温泉です。日本温泉協会は、その放射線量を「レントゲン等の放射線量よりずっと少ない量」と説明しています。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
+  {q:"奥道後温泉があるのは、どの都道府県？",c:["山梨県", "愛媛県", "島根県", "大分県"],a:1,ex:"奥道後温泉は、愛媛県の温泉地です。",u:"onsen-okudogo.html",l:"奥道後温泉のページを見る"},
+  {q:"こんぴら温泉があるのは、どの都道府県？",c:["兵庫県", "奈良県", "香川県", "和歌山県"],a:2,ex:"こんぴら温泉は、香川県の温泉地です。",u:"onsen-konpira.html",l:"こんぴら温泉のページを見る"},
+  {q:"平山温泉があるのは、どの都道府県？",c:["青森県", "山口県", "神奈川県", "熊本県"],a:3,ex:"平山温泉は、熊本県の温泉地です。",u:"onsen-hirayama.html",l:"平山温泉のページを見る"},
+  {q:"山鹿温泉があるのは、どの都道府県？",c:["熊本県", "青森県", "山口県", "神奈川県"],a:0,ex:"山鹿温泉は、熊本県の温泉地です。",u:"onsen-yamaga.html",l:"山鹿温泉のページを見る"},
+  {q:"湯平温泉があるのは、どの都道府県？",c:["静岡県", "大分県", "栃木県", "鹿児島県"],a:1,ex:"湯平温泉は、大分県の温泉地です。",u:"onsen-yuhira.html",l:"湯平温泉のページを見る"},
+  {q:"筋湯温泉があるのは、どの都道府県？",c:["静岡県", "栃木県", "大分県", "鹿児島県"],a:2,ex:"筋湯温泉は、大分県の温泉地です。",u:"onsen-sujiyu.html",l:"筋湯温泉のページを見る"},
+  {q:"人吉温泉があるのは、どの都道府県？",c:["青森県", "山口県", "神奈川県", "熊本県"],a:3,ex:"人吉温泉は、熊本県の温泉地です。",u:"onsen-hitoyoshi.html",l:"人吉温泉のページを見る"},
+  {q:"妙見温泉があるのは、どの都道府県？",c:["鹿児島県", "宮城県", "徳島県", "兵庫県"],a:0,ex:"妙見温泉は、鹿児島県の温泉地です。",u:"onsen-myoken.html",l:"妙見温泉のページを見る"},
+  {q:"吹上温泉があるのは、どの都道府県？",c:["宮城県", "鹿児島県", "徳島県", "兵庫県"],a:1,ex:"吹上温泉は、鹿児島県の温泉地です。",u:"onsen-fukiage.html",l:"吹上温泉のページを見る"},
+  {q:"小浜温泉があるのは、どの都道府県？",c:["富山県", "群馬県", "長崎県", "山形県"],a:2,ex:"小浜温泉は、長崎県の温泉地です。",u:"onsen-obama.html",l:"小浜温泉のページを見る"},
+  {q:"武雄温泉があるのは、どの都道府県？",c:["石川県", "香川県", "秋田県", "佐賀県"],a:3,ex:"武雄温泉は、佐賀県の温泉地です。",u:"onsen-takeo.html",l:"武雄温泉のページを見る"},
+  {q:"秋保温泉があるのは、どの都道府県？",c:["宮城県", "山口県", "神奈川県", "長野県"],a:0,ex:"秋保温泉は、宮城県の温泉地です。",u:"onsen-akiu.html",l:"秋保温泉のページを見る"},
+  {q:"浅虫温泉があるのは、どの都道府県？",c:["島根県", "青森県", "大分県", "岐阜県"],a:1,ex:"浅虫温泉は、青森県の温泉地です。",u:"onsen-asamushi.html",l:"浅虫温泉のページを見る"},
+  {q:"鹿教湯温泉があるのは、どの都道府県？",c:["新潟県", "佐賀県", "長野県", "富山県"],a:2,ex:"鹿教湯温泉は、長野県の温泉地です。",u:"onsen-kakeyu.html",l:"鹿教湯温泉のページを見る"},
+  {q:"作並温泉があるのは、どの都道府県？",c:["山口県", "神奈川県", "長野県", "宮城県"],a:3,ex:"作並温泉は、宮城県の温泉地です。",u:"onsen-sakunami.html",l:"作並温泉のページを見る"},
+  {q:"下部温泉があるのは、どの都道府県？",c:["山梨県", "福井県", "北海道", "静岡県"],a:0,ex:"下部温泉は、山梨県の温泉地です。",u:"onsen-shimobe.html",l:"下部温泉のページを見る"},
+  {q:"月岡温泉があるのは、どの都道府県？",c:["鹿児島県", "新潟県", "石川県", "香川県"],a:1,ex:"月岡温泉は、新潟県の温泉地です。",u:"onsen-tsukioka.html",l:"月岡温泉のページを見る"},
+  {q:"湯田中温泉があるのは、どの都道府県？",c:["新潟県", "佐賀県", "長野県", "富山県"],a:2,ex:"湯田中温泉は、長野県の温泉地です。",u:"onsen-yudanaka.html",l:"湯田中温泉のページを見る"},
+  {q:"毒沢鉱泉があるのは、どの都道府県？",c:["新潟県", "佐賀県", "富山県", "長野県"],a:3,ex:"毒沢鉱泉は、長野県の温泉地です。",u:"onsen-dokusawa.html",l:"毒沢鉱泉のページを見る"},
+];
+/*/yz:quiz*/
+(function(){
+  const $=i=>document.getElementById(i);
+  /* 日付は朝6時（日本時間）で切りかわる。トップの「今日のクイズ」「今日の一湯」と同じ数え方 */
+  const d=Math.floor((Date.now()+10800000)/86400000);
+  if(TRIVIA.length)$('triviaBody').textContent=TRIVIA[d%TRIVIA.length];
+  const N=QUIZ.length;
+  if(!N)return;
+  /* 2問目からは、並びを飛ばして出す（明日の1問が、すぐ次に出ないように）。全問を1回ずつ通る */
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  let step=37;while(gcd(step,N)!==1)step++;
+  let k=0,done=0,right=0;
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(){
+    const item=QUIZ[(d+k*step)%N],box=$('qzChoices');
+    $('qzQ').textContent=item.q;
+    box.textContent='';
+    $('qzRes').hidden=true;$('qzFoot').hidden=true;$('qzHint').hidden=false;
+    item.c.forEach((c,i)=>{
+      const b=document.createElement('button');
+      b.type='button';b.className='qz-btn';
+      const t=document.createElement('span');t.textContent=c;b.appendChild(t);
+      b.addEventListener('click',()=>answer(item,i));
+      box.appendChild(b);
+    });
+  }
+  function mark(b,text){const m=document.createElement('span');m.className='qz-mark';m.textContent=text;b.appendChild(m);}
+  function answer(item,i){
+    const bs=[...$('qzChoices').children],ok=i===item.a;
+    bs.forEach(b=>b.disabled=true);$('qzHint').hidden=true;
+    bs[item.a].classList.add('is-correct');mark(bs[item.a],'正解');
+    if(!ok){bs[i].classList.add('is-wrong');mark(bs[i],'えらんだ答え');}
+    done++;if(ok)right++;
+    const h=$('qzHead');h.textContent='';(ok?['正解です。']:['ざんねん、','不正解です。']).forEach(x=>{const e=document.createElement('span');e.textContent=x;h.appendChild(e);});
+    $('qzEx').textContent=item.ex;
+    const a=$('qzLink');a.href=item.u;a.textContent=item.l+'　→';
+    a.onclick=()=>{if(window.gtag)gtag('event','quiz_link_click',{link_url:item.u});};
+    $('qzYuzu').src=ok?'img/yuzu-happy-mono.webp':'img/yuzu-sad-mono.webp';
+    $('qzRes').hidden=false;
+    const s=$('qzScore');
+    if(done>=2){s.textContent='ここまで '+done+'問中、'+right+'問正解';s.hidden=false;}
+    if(done>=N){$('qzNext').hidden=true;s.textContent='すべての問題に答えました。'+done+'問中、'+right+'問正解';s.hidden=false;}
+    $('qzFoot').hidden=false;
+    if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:done});
+    /* 説明の箱と「つづけて、もう1問」が、画面に入るところまで動かす */
+    $('qzFoot').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'});
+  }
+  $('qzNext').addEventListener('click',()=>{
+    k++;
+    $('qzLabel').textContent='もう1問';
+    show();
+    if(window.gtag)gtag('event','quiz_next',{quiz_count:done});
+    $('qzLabel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+    $('qzQ').focus({preventScroll:true});
+  });
+  show();
+})();
+</script>
+</body>
+</html>
