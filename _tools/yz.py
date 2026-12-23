@@ -547,6 +547,29 @@ def build_gotochi():
     return n
 
 
+YOYAKU_JS = ('<!--yz:yoyaku--><script>document.addEventListener("click",function(e){'
+             'var a=e.target.closest&&e.target.closest(\'a[href*="a8.net"]\');if(!a||!window.gtag)return;'
+             'gtag("event","yoyaku_click",{site:(a.textContent||"").trim().slice(0,20),page_path:location.pathname});'
+             '});</script><!--/yz:yoyaku-->')
+YOYAKU_RE = re.compile(r"<!--yz:yoyaku-->.*?<!--/yz:yoyaku-->\n?", re.S)
+
+
+def build_yoyaku():
+    """予約リンク（A8）のあるページに、クリックを GA4 のイベント yoyaku_click で数える短いスクリプトを入れる。
+    見た目は変えない。送るのは、押した予約サイトの名前とページの場所だけ。"""
+    n = 0
+    for p in pages():
+        s = read(p)
+        body = YOYAKU_RE.sub("", s)
+        if "a8.net" in body and "</body>" in body:
+            i = body.rindex("</body>")
+            body = body[:i] + YOYAKU_JS + "\n" + body[i:]
+            n += 1
+        if body != s:
+            write(p, body)
+    return n
+
+
 def build_sitemap():
     rows = []
     for p in pages():
@@ -585,6 +608,7 @@ def build():
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     build_title_breaks()
+    print(f"build: 予約リンクのクリック計測 {build_yoyaku()} ページ")
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
