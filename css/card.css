@@ -38,3 +38,5 @@
 .yu-osu button{display:block;width:100%;min-height:54px;padding:8px 16px;background:#fff;color:#1c1008;border:1.5px solid #1c1008;font-family:inherit;font-size:17px;font-weight:700;line-height:1.6;cursor:pointer;}
 .yu-osu p{margin:10px 0 0;font-size:15px;line-height:1.8;color:#5a3e1a;}
 .yu-osu p a{display:inline-block;padding:8px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+/* 題名の「ゆずかん」を、途中で折らない */
+.h1-yk{display:inline-block;white-space:nowrap;}
