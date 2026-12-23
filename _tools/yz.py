@@ -630,7 +630,7 @@ def build():
     import yumeguri
     print(f"build: 湯めぐり帳 {yumeguri.build(sys.modules[__name__])} 温泉地")
     import card
-    print(f"build: 泉質カード {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
+    print(f"build: 湯ふだ {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
     print(f"build: 色の決まり {build_iro()} ページ（css/iro.css）")
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     n = build_sitemap()

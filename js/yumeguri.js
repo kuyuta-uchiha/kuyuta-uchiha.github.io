@@ -14,12 +14,13 @@ function dec(t){if(!/^1[A-Za-z0-9_-]+$/.test(t))return [];try{var r=atob(t.slice
 /* 温泉地のページ */
 var box=document.querySelector('.yu-osu');
 if(box){
-  var me=box.getAttribute('data-yu'),card=document.querySelector('.sq-card')||box,b=box.querySelector('button'),m=box.querySelector('p');
-  var egaku=function(){var on=load().indexOf(me)>=0;card.classList.toggle('haitta',on);b.textContent=on?'はんこを取り消す':'この湯に入った';
-    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>':'押すと、湯めぐり帳にはんこが残ります。登録はいりません。';};
+  var me=box.getAttribute('data-yu'),b=box.querySelector('button'),t=box.querySelector('b'),m=box.querySelector('p span');
+  var egaku=function(){var on=load().indexOf(me)>=0;box.classList.toggle('haitta',on);t.textContent=on?'この湯に入った':'この湯に入ったら';
+    b.setAttribute('aria-label',on?'はんこを取り消す':'はんこを押す');
+    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>もう一度押すと、取り消せます。':'丸を押すと、湯めぐり帳にはんこが残ります。登録はいりません。';};
   b.addEventListener('click',function(){var a=load(),i=a.indexOf(me);if(i>=0)a.splice(i,1);else a.push(me);
     if(!save(a)){m.textContent='このブラウザでは、記録を残せませんでした。';return;}
-    egaku();card.classList.remove('osu');if(i<0){void card.offsetWidth;card.classList.add('osu');kazoe('hanko_osu');}});
+    egaku();box.classList.remove('osu');if(i<0){void box.offsetWidth;box.classList.add('osu');kazoe('hanko_osu');}});
   box.hidden=false;egaku();window.addEventListener('pageshow',egaku);
 }
 

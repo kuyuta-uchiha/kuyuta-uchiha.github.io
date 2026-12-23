@@ -1,4 +1,4 @@
-"""泉質カード: 温泉地ページの題名のすぐ下に、泉質・pH・泉温を1枚で見せる枠を入れる。
+"""湯ふだ（前の名前は泉質カード）: 温泉地ページの題名のすぐ下に、泉質・pH・泉温を1枚で見せる枠を入れる。
 
 中身は _tools/cards.json（温泉地ごとに、出典で確かめてから足す）。見た目は css/card.css。
 yz.py build から呼ぶ。<!--yz:card--> の間と <!--yz:cardcss--> の行は手で直さない。
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 液性の区分（環境省「鉱泉分析法指針（平成26年改訂）」。articles/ph-toha.html と同じ区切り）
 ZONES = [(0, 3, "酸性"), (3, 6, "弱酸性"), (6, 7.5, "中性"), (7.5, 8.5, "弱アルカリ性"), (8.5, 14, "アルカリ性")]
 BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
-CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css">\n'
+CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=2">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
@@ -112,10 +112,37 @@ def check(slug, c, types):
     return errs
 
 
-# 湯めぐり帳のボタン。カードがまだ無い温泉地のページにも入れる
-BOX = '''    <div class="yu-osu" data-yu="%s" hidden><button type="button">この湯に入った</button><p role="status"></p></div>
-    <script src="js/yumeguri.js" defer></script>
+# 湯めぐり帳のはんこを押す所。湯ふだの一番下に置く。湯ふだがまだ無い温泉地のページには、これだけを枠つきで入れる
+BOX = '''      <div class="yu-osu%s" data-yu="%s" hidden>
+        <p><b>この湯に入ったら</b><span role="status"></span></p>
+        <button type="button" aria-label="はんこを押す"><i aria-hidden="true"></i><span>押す</span></button>
+      </div>
 '''
+JS_LINE = '    <script src="js/yumeguri.js?v=2" defer></script>\n'
+
+
+def _short(note):
+    """湯ふだに出す補足。出どころの（ ）は外す（出どころは下の表と参考文献にある）。"""
+    return re.sub(r"（[^（）]*）", "", note)
+
+
+def _none(k):
+    return f'      <p class="sq-none"><span>{k}</span>記載なし</p>\n'
+
+
+def _rows(c):
+    """pH と泉温の欄。「記載なし」は1行にたたみ、両方無ければ1つにまとめる。"""
+    if c["ph"] == c["temp"] == "記載なし":
+        return _none("pH・泉温")
+    out = ""
+    for k, v, note, big, scale in (("pH", c["ph"], c["ph_note"], _ph_big, _scale(c["ph"])),
+                                   ("泉温", c["temp"], c["temp_note"], _big, "")):
+        if v == "記載なし":
+            out += _none(k)
+            continue
+        out += (f'      <div class="sq-row">\n        <span class="sq-k">{k}</span>\n        <span class="sq-v">{big(v)}</span>\n'
+                f'        <span class="sq-n">{html.escape(_short(note))}</span>\n' + (f"        {scale}\n" if scale else "") + "      </div>\n")
+    return out
 
 
 def table_id(body):
@@ -132,28 +159,15 @@ def render(slug, name, types, c, sen_slug, tid="s1"):
         sl = sen_slug(t)
         chips += f'<li><a href="articles/{sl}.html">{html.escape(t)}</a></li>' if sl else f"<li><span>{html.escape(t)}</span></li>"
     return f'''    <!--yz:card-->
-    <section class="sq-card" aria-label="{html.escape(name)}の泉質カード">
-      <p class="sq-label">泉質カード</p>
-      <span class="sq-han" aria-hidden="true"><i></i></span>
+    <section class="sq-card" aria-label="{html.escape(name)}の湯ふだ">
+      <p class="sq-label"><b>{html.escape(name)}</b><span>湯ふだ</span></p>
       <div class="sq-row">
         <span class="sq-k">泉質</span>
         <ul class="sq-chips">{chips}</ul>
-        <p class="sq-formal">{html.escape(c["formal"])}</p>
       </div>
-      <div class="sq-row">
-        <span class="sq-k">pH</span>
-        <span class="sq-v">{_ph_big(c["ph"])}</span>
-        <span class="sq-n">{html.escape(c["ph_note"])}</span>
-        {_scale(c["ph"])}
-      </div>
-      <div class="sq-row">
-        <span class="sq-k">泉温</span>
-        <span class="sq-v">{_big(c["temp"])}</span>
-        <span class="sq-n">{html.escape(c["temp_note"])}</span>
-      </div>
-      <p class="sq-foot"><span>湯は、源泉や施設ごとに違います。入る湯のことは、浴場に掲示されている温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#{tid}">くわしい表を見る</a></span></p>
-    </section>
-{BOX % slug}    <!--/yz:card-->
+{_rows(c)}      <p class="sq-foot"><span>湯は施設ごとに違います。浴場の温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#{tid}">くわしい表を見る</a></span></p>
+{BOX % ("", slug)}    </section>
+{JS_LINE}    <!--/yz:card-->
 '''
 
 
@@ -182,7 +196,7 @@ def build(yz):
             n += 1
         elif LOC.search(body):
             m = LOC.search(body)
-            body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % slug + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
+            body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
         if body != s:
             yz.write(e["url"], body)
@@ -202,8 +216,8 @@ def lint(yz):
         errs += check(slug, c, types)
         s = yz.read(e["url"])
         if 'class="sq-card"' not in s:
-            errs.append(f"{e['url']}: 泉質カードが入っていない（題名の下の所在地か、泉質データの表 id=\"s1\" が見つからない）")
+            errs.append(f"{e['url']}: 湯ふだが入っていない（題名の下の所在地か、泉質データの表 id=\"s1\" が見つからない）")
     for e in entries.values():
-        if 'class="yu-osu"' not in yz.read(e["url"]):
+        if 'class="yu-osu' not in yz.read(e["url"]):
             errs.append(f"{e['url']}: 湯めぐり帳のボタンが入っていない（題名の下の所在地が見つからない）")
     return errs

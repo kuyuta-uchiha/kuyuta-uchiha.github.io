@@ -1,17 +1,18 @@
-/* 泉質カード（温泉地ページの題名のすぐ下）。中身は _tools/cards.json、組み立ては _tools/card.py。
+/* 湯ふだ（温泉地ページの題名のすぐ下）。中身は _tools/cards.json、組み立ては _tools/card.py。
    朱色ははんこだけ。文字は15px以上。押す所は高さ40pxほど。 */
 .sq-card{position:relative;background:#fff;border:1.5px solid rgba(28,16,8,.78);padding:22px 26px 20px;margin:28px 0 44px;}
 .sq-card p,.sq-card ul{margin:0;padding:0;}
-.sq-card .sq-label{font-size:15px;letter-spacing:4px;color:#1c1008;font-weight:700;line-height:1.6;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(28,16,8,.12);}
-.sq-card .sq-han{position:absolute;top:12px;right:16px;width:72px;height:72px;overflow:hidden;border:3px solid #8a3a1a;border-radius:50%;transform:rotate(-9deg);box-sizing:border-box;background:#fff;}
-.sq-card .sq-han i{display:block;width:100%;height:100%;background:#8a3a1a;filter:drop-shadow(0 0 .7px #8a3a1a) drop-shadow(0 0 .7px #8a3a1a) drop-shadow(0 0 .7px #8a3a1a);-webkit-mask:url(../img/yuzu-normal-mono.webp) center/135% no-repeat;mask:url(../img/yuzu-normal-mono.webp) center/135% no-repeat;}
+.sq-card .sq-label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(28,16,8,.12);color:#1c1008;line-height:1.5;}
+.sq-card .sq-label b{font-size:23px;font-weight:700;letter-spacing:2px;}
+.sq-card .sq-label span{font-size:15px;letter-spacing:4px;color:#5a3e1a;}
+.sq-card .sq-none{font-size:15px;line-height:1.8;color:#5a3e1a;margin:0 0 22px;}
+.sq-card .sq-none span{letter-spacing:2px;margin-right:10px;}
 .sq-card .sq-row{margin:0 0 22px;}
 .sq-card .sq-k{display:block;font-size:15px;color:#5a3e1a;letter-spacing:2px;line-height:1.6;margin-bottom:6px;}
-.sq-card .sq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;list-style:none;}
+.sq-card .sq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;list-style:none;}
 .sq-card .sq-chips li{margin:0;padding:0;list-style:none;}
 .sq-card .sq-chips li::before{content:none;}
 .sq-card .sq-chips a,.sq-card .sq-chips span{display:inline-block;padding:6px 11px;border:1.5px solid rgba(28,16,8,.4);color:#1c1008;font-size:16px;font-weight:700;line-height:1.6;text-decoration:none;background:#fff;white-space:nowrap;}
-.sq-card .sq-formal{font-size:15px;line-height:1.8;color:#5a3e1a;}
 .sq-card .sq-v{display:block;font-size:30px;font-weight:700;line-height:1.35;color:#1c1008;}
 .sq-card .sq-v small{font-size:17px;font-weight:700;margin-left:2px;}
 .sq-card .sq-v a{font-size:17px;font-weight:700;color:#1c1008;margin-left:12px;padding:10px 0;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;}
@@ -27,16 +28,24 @@
 .sq-card .sq-foot .dt{margin-top:6px;}
 .sq-card .sq-foot a{color:#1c1008;white-space:nowrap;display:inline-block;padding:8px 0 4px;text-decoration:underline;text-underline-offset:4px;}
 @media(max-width:800px){.sq-card{padding:20px 20px 18px;}}
-/* 湯めぐり帳: 押すまでは点線の丸、押すとはんこ */
-.sq-card:not(.haitta) .sq-han{border:2px dashed rgba(28,16,8,.3);transform:none;}
-.sq-card:not(.haitta) .sq-han i{display:none;}
-.sq-card.osu .sq-han{animation:yu-osu .35s ease-out;}
-@keyframes yu-osu{from{transform:rotate(-9deg) scale(1.7);opacity:0;}to{transform:rotate(-9deg) scale(1);opacity:1;}}
-@media(prefers-reduced-motion:reduce){.sq-card.osu .sq-han{animation:none;}}
-.yu-osu{margin:-24px 0 44px;}
+/* 湯めぐり帳: 丸を押すと、薄い絵が朱色のはんこになる */
+.yu-osu{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:18px;border-top:1px solid rgba(28,16,8,.12);}
 .yu-osu[hidden]{display:none;}
-.yu-osu button{display:block;width:100%;min-height:54px;padding:8px 16px;background:#fff;color:#1c1008;border:1.5px solid #1c1008;font-family:inherit;font-size:17px;font-weight:700;line-height:1.6;cursor:pointer;}
-.yu-osu p{margin:10px 0 0;font-size:15px;line-height:1.8;color:#5a3e1a;}
-.yu-osu p a{display:inline-block;padding:8px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+.yu-osu.hitori{margin:28px 0 44px;padding:20px;border:1.5px solid rgba(28,16,8,.78);background:#fff;}
+.yu-osu p{margin:0;font-size:15px;line-height:1.7;color:#5a3e1a;}
+.yu-osu p b{display:block;margin-bottom:4px;font-size:18px;line-height:1.6;color:#1c1008;}
+.yu-osu p span{display:block;}
+.yu-osu p a{display:table;padding:6px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+.yu-osu button{position:relative;flex:none;width:108px;height:108px;padding:0;overflow:hidden;border:3px dashed rgba(28,16,8,.6);border-radius:50%;background:#fff;box-sizing:border-box;color:#1c1008;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.yu-osu button:active{transform:scale(.94);}
+.yu-osu button:focus-visible{outline:3px solid #1c1008;outline-offset:4px;}
+.yu-osu button i{position:absolute;inset:0;background:#8a3a1a;opacity:.25;-webkit-mask:url(../img/yuzu-normal-mono.webp) center/135% no-repeat;mask:url(../img/yuzu-normal-mono.webp) center/135% no-repeat;}
+.yu-osu button span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;letter-spacing:2px;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 5px #fff;}
+.yu-osu.haitta button{border:4px solid #8a3a1a;transform:rotate(-9deg);}
+.yu-osu.haitta button i{opacity:1;filter:drop-shadow(0 0 .7px #8a3a1a) drop-shadow(0 0 .7px #8a3a1a) drop-shadow(0 0 .7px #8a3a1a);}
+.yu-osu.haitta button span{display:none;}
+.yu-osu.osu button{animation:yu-osu .35s ease-out;}
+@keyframes yu-osu{from{transform:rotate(-9deg) scale(1.3);opacity:0;}to{transform:rotate(-9deg) scale(1);opacity:1;}}
+@media(prefers-reduced-motion:reduce){.yu-osu.osu button{animation:none;}}
 /* 題名の「ゆずかん」を、途中で折らない */
 .h1-yk{display:inline-block;white-space:nowrap;}
