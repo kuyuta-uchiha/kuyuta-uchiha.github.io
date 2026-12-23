@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://yuzukan.net/about.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://yuzukan.net/articles/enkabutsu-sen.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://yuzukan.net/articles/enkabutsu-sen.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/gantetsu-sen.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/ganyouso-sen.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/hakudaku-riyu.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -10,7 +10,7 @@
   <url><loc>https://yuzukan.net/articles/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://yuzukan.net/articles/iou-sen.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/kusatsu-manza-chigai.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://yuzukan.net/articles/nisankatanso-sen.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://yuzukan.net/articles/nisankatanso-sen.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/nyuyoku-manner.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/ph-toha.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yuzukan.net/articles/ryusanen-sen.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -127,8 +127,8 @@
   <url><loc>https://yuzukan.net/onsen-yunomi.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuzukan.net/onsen-yunotsu.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuzukan.net/onsen-zao.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://yuzukan.net/privacy.html</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://yuzukan.net/privacy.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://yuzukan.net/quiz.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://yuzukan.net/terms.html</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://yuzukan.net/terms.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://yuzukan.net/yuzukan-kun.html</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
