@@ -16,7 +16,7 @@ CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
-SCOPE = re.compile(r"幅|平均|源泉|分析|測定|時点|宿|浴場|分類|案内|計画書|施設|調べ")
+SCOPE = re.compile(r"幅|平均|源泉|分析|測定|時点|宿|浴場|分類|案内|計画書|施設|調べ|の値|の湯|の泉温|混合泉|外湯|号井|数値なし|最高|記載なし")
 # 数字が公表されていないとき、数字の代わりに書いてよい言葉（pH は液性の区分の名前も可）
 NO_NUM = ("記載なし", "源泉による")
 ZONE_NAMES = [z[2] for z in ZONES]
@@ -118,7 +118,15 @@ BOX = '''    <div class="yu-osu" data-yu="%s" hidden><button type="button">こ�
 '''
 
 
-def render(slug, name, types, c, sen_slug):
+def table_id(body):
+    """泉質データの表がある見出しの id。古いページでは s1 でないことがある。"""
+    for i, t in re.findall(r'<h2[^>]*id="(s\d+)"[^>]*>([^<]*)', body):
+        if "データ" in t:
+            return i
+    return "s1"
+
+
+def render(slug, name, types, c, sen_slug, tid="s1"):
     chips = ""
     for t in types:
         sl = sen_slug(t)
@@ -143,7 +151,7 @@ def render(slug, name, types, c, sen_slug):
         <span class="sq-v">{_big(c["temp"])}</span>
         <span class="sq-n">{html.escape(c["temp_note"])}</span>
       </div>
-      <p class="sq-foot"><span>湯は、源泉や施設ごとに違います。入る湯のことは、浴場に掲示されている温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#s1">くわしい表を見る</a></span></p>
+      <p class="sq-foot"><span>湯は、源泉や施設ごとに違います。入る湯のことは、浴場に掲示されている温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#{tid}">くわしい表を見る</a></span></p>
     </section>
 {BOX % slug}    <!--/yz:card-->
 '''
@@ -169,7 +177,7 @@ def build(yz):
         types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
         if c and not check(slug, c, types) and LOC.search(body) and 'id="s1"' in body:
             m = LOC.search(body)
-            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug) + body[m.end():].lstrip("\n")
+            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug, table_id(body)) + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
             n += 1
         elif LOC.search(body):

@@ -68,12 +68,12 @@
           "u": "onsen-ureshino.html"
         },
         {
-          "n": "武雄温泉",
-          "u": "onsen-takeo.html"
-        },
-        {
           "n": "龍神温泉",
           "u": "onsen-ryujin.html"
+        },
+        {
+          "n": "妙見温泉",
+          "u": "onsen-myoken.html"
         }
       ],
       "img": "img/result-bicarb.jpg"
@@ -116,8 +116,8 @@
           "u": "onsen-dogo.html"
         },
         {
-          "n": "修善寺温泉",
-          "u": "onsen-shuzenji.html"
+          "n": "山中温泉",
+          "u": "onsen-yamanaka.html"
         },
         {
           "n": "鹿教湯温泉",
@@ -169,12 +169,12 @@
           "u": "onsen-furofushi.html"
         },
         {
-          "n": "温泉津温泉",
-          "u": "onsen-yunotsu.html"
+          "n": "有馬温泉",
+          "u": "onsen-arima.html"
         },
         {
-          "n": "関温泉",
-          "u": "onsen-seki.html"
+          "n": "毒沢鉱泉",
+          "u": "onsen-dokusawa.html"
         }
       ],
       "img": "img/result-chloride.jpg"
