@@ -156,7 +156,7 @@ def build_counts():
 
 
 def sync_counts(total):
-    pats = [(r"全国\d+(温泉地)", rf"全国{total}\1"), (r"全国\d+(ヶ所|か所|件)", rf"全国{total}\1"),
+    pats = [(r"全国\d+(の?温泉地)", rf"全国{total}\1"), (r"全国\d+(ヶ所|か所|件)", rf"全国{total}\1"),
             (r"\d+(か所の温泉地)", rf"{total}\1"), (r"（\d+か所）", f"（{total}か所）")]
     for p in ("index.html", "onsen-list.html"):
         s = read(p)
