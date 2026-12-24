@@ -36,7 +36,15 @@
 .tm{margin:8px auto 0;max-width:460px;}
 .tm-zu{display:block;width:100%;margin:0 auto 12px;}
 .tm-yu,.tm-soko{transition:fill 2.4s ease,fill-opacity 2.4s ease,opacity 2.4s ease;}
-.tm.sugu .tm-yu,.tm.sugu .tm-soko{transition-duration:.5s;}
+.tm-tsubu{transition:opacity 2.4s ease;}
+.tm.sugu .tm-yu,.tm.sugu .tm-soko,.tm.sugu .tm-tsubu{transition-duration:.5s;}
+.tm-kao{opacity:0;}.tm-kao.on{opacity:1;}
+.tm-puka{animation:tmPuka 3.4s ease-in-out infinite alternate;}
+@keyframes tmPuka{from{transform:translateY(0);}to{transform:translateY(2.4px);}}
+.tm-tsubu circle{animation:tmYura 4.6s ease-in-out infinite alternate;}
+.tm-tsubu circle:nth-child(3n){animation-duration:5.8s;animation-delay:-2s;}
+.tm-tsubu circle:nth-child(3n+1){animation-duration:3.9s;animation-delay:-1s;}
+@keyframes tmYura{from{transform:translate(0,0);}to{transform:translate(6px,-2.5px);}}
 .tm-dan{font-size:17px;font-weight:700;color:var(--ink,#1c1008);margin:22px 0 12px;display:flex;align-items:center;gap:10px;}
 .tm-dan i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#1c1008;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;}
 .tm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
@@ -54,7 +62,7 @@
 .tm-kekka .tm-hon{margin-top:12px;}
 .tm-kekka a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
 .tm-modosu{font:inherit;font-size:16px;margin:16px 0 0;padding:8px 0;background:none;border:0;color:#1c1008;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
-@media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko{transition:none;}}
+@media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu{transition:none;}.tm-puka,.tm-tsubu circle{animation:none;}}
 /*/tameshi*/
 </style>
 <script type="application/ld+json">
@@ -175,15 +183,18 @@
   <p class="art-p">まっさらな湯に、ゆずかんくんが入っています。地中で湯にとけるものをえらんで、空気にふれさせて<span class="tm-nw">みてください。</span></p>
   <div class="tm" id="tm">
     <svg class="tm-zu" viewBox="0 56 360 214" role="img" aria-labelledby="tmZuT"><title id="tmZuT">岩の露天風呂に入る、ゆずかんくん。湯の色が変わります</title>
-<defs><clipPath id="tmKubi"><path d="M160 100H480V306H455C430 345 210 345 185 306H160Z"/></clipPath></defs>
+<defs><clipPath id="tmKubi"><path d="M160 100H480V306H455C400 352 240 352 185 306H160Z"/></clipPath><clipPath id="tmFuchi"><ellipse cx="180" cy="178" rx="132.5" ry="55.5"/></clipPath></defs>
 <ellipse cx="31.7" cy="162.7" rx="25.5" ry="16.6" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="60.7" cy="134.6" rx="25.3" ry="16.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="113.4" cy="115.1" rx="30.8" ry="13.2" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="179.3" cy="108.0" rx="23.6" ry="14.4" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="245.3" cy="114.8" rx="27.7" ry="17.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="298.4" cy="134.1" rx="29.5" ry="15.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="328.0" cy="162.1" rx="23.0" ry="13.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/>
 <ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="#1c1008" stroke-width="2.5"/>
 <g class="tm-soko"><ellipse cx="92" cy="172" rx="13" ry="7.2" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="128" cy="205" rx="11" ry="6.1" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="176" cy="218" rx="14" ry="7.7" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="232" cy="208" rx="12" ry="6.6" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="268" cy="178" rx="13" ry="7.2" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="236" cy="150" rx="10" ry="5.5" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="118" cy="150" rx="10" ry="5.5" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="70" cy="190" rx="8" ry="4.4" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="290" cy="196" rx="8" ry="4.4" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/></g>
 <ellipse class="tm-yu" cx="180" cy="178" rx="132.5" ry="55.5" fill="#a8d3e6" fill-opacity=".38"/>
-<g transform="translate(-18.4 -13.7) scale(.62)"><image href="../img/yuzu-steam-mono.webp" width="640" height="640" clip-path="url(#tmKubi)"/>
-<path d="M455 306C430 345 210 345 185 306" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-<path d="M455 306C430 345 210 345 185 306" fill="none" stroke="#1c1008" stroke-width="2.5" stroke-opacity=".5" stroke-linecap="round"/>
-<path d="M492 314C450 372 190 372 148 314" fill="none" stroke="#fff" stroke-width="4.5" stroke-opacity=".75" stroke-linecap="round"/></g>
+<g class="tm-tsubu" clip-path="url(#tmFuchi)" opacity="0"><circle cx="70" cy="176" r="2.4"/><circle cx="88" cy="196" r="1.8"/><circle cx="104" cy="214" r="2.2"/><circle cx="132" cy="224" r="1.7"/><circle cx="168" cy="228" r="2.4"/><circle cx="206" cy="226" r="1.8"/><circle cx="240" cy="218" r="2.3"/><circle cx="272" cy="202" r="1.8"/><circle cx="292" cy="182" r="2.4"/><circle cx="282" cy="160" r="1.7"/><circle cx="78" cy="158" r="1.8"/><circle cx="254" cy="228" r="1.6"/><circle cx="120" cy="200" r="1.6"/><circle cx="296" cy="196" r="1.6"/></g>
+<g clip-path="url(#tmFuchi)"><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2" opacity="0"/></g>
+<g class="tm-puka"><g transform="translate(-18.4 -13.7) scale(.62)"><image class="tm-kao on" data-kao="normal" href="../img/tameshi/kao-normal.webp" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/><image class="tm-kao" data-kao="steam" href="../img/tameshi/kao-steam.webp" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/><image class="tm-kao" data-kao="happy" href="../img/tameshi/kao-happy.webp" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/><image class="tm-kao" data-kao="sad" href="../img/tameshi/kao-sad.webp" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/>
+<path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#1c1008" stroke-width="2.5" stroke-opacity=".5" stroke-linecap="round"/>
+<path d="M492 314C440 380 200 380 148 314" fill="none" stroke="#fff" stroke-width="4.5" stroke-opacity=".75" stroke-linecap="round"/></g></g>
+<circle class="tm-shizuku" cx="262" cy="78" r="6.5" fill="#fff" stroke="#1c1008" stroke-width="2" opacity="0"/>
 <ellipse cx="328.3" cy="193.3" rx="27.0" ry="17.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="299.3" cy="221.4" rx="30.0" ry="14.7" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="246.6" cy="240.9" rx="23.0" ry="13.1" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="180.7" cy="248.0" rx="29.3" ry="15.8" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="114.7" cy="241.2" rx="27.9" ry="16.7" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="61.6" cy="221.9" rx="23.5" ry="13.8" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="32.0" cy="193.9" rx="30.8" ry="13.6" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/>
 </svg>
     <p class="tm-dan"><i>1</i>湯にとけているものを、えらぶ</p>
@@ -191,6 +202,9 @@
       <button type="button" class="tm-b" data-mono="s" aria-pressed="false">硫黄</button>
       <button type="button" class="tm-b" data-mono="fe" aria-pressed="false">鉄</button>
       <button type="button" class="tm-b" data-mono="pl" aria-pressed="false"><span>大昔の</span><span>植物</span></button>
+      <button type="button" class="tm-b" data-mono="yo" aria-pressed="false">よう素</button>
+      <button type="button" class="tm-b" data-mono="ke" aria-pressed="false"><span>メタ</span><span>けい酸</span></button>
+      <button type="button" class="tm-b" data-mono="doro" aria-pressed="false">泥</button>
     </div>
     <div class="tm-row tm-san"><button type="button" class="tm-b" id="tmSan" aria-pressed="false">酸性の湯にする</button></div>
     <p class="tm-dan"><i>2</i>時間を、すすめる</p>
@@ -314,44 +328,73 @@
 /* 湯の色をためす。色の説明は、日本温泉協会「温泉の色」に書いてあることだけを使う。書いていない組み合わせは「まだ分かりません」と出す */
 (function(){
   var el=document.getElementById('tm');if(!el)return;
-  var yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),go=document.getElementById('tmGo'),san=document.getElementById('tmSan');
+  var yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),tsubu=el.querySelector('.tm-tsubu'),go=document.getElementById('tmGo'),san=document.getElementById('tmSan');
+  var shizuku=el.querySelector('.tm-shizuku'),wa=el.querySelectorAll('.tm-wa');
   var T=document.getElementById('tmT'),P=document.getElementById('tmP'),H=document.getElementById('tmH');
-  var mono='',sansei=false,kuki=false,timer=0;
-  var IRO={toumei:['#a8d3e6',.38,1],shiro:['#f1f4f0',.86,0],shiroKoi:['#f6f7f3',.97,0],aka:['#ab5229',.93,0],midori:['#b7d9a4',.5,1],kuro:['#3b2616',.93,.1]};
+  var mono='',sansei=false,kuki=false,timer=0,timer2=0,raf=0;
+  var shizuka=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* 色, こさ, 底の石の見え方, 粒の色 */
+  var IRO={toumei:['#a8d3e6',.38,1,''],shiro:['#f1f4f0',.86,0,'#d3d7d0'],shiroKoi:['#f6f7f3',.97,0,'#d3d7d0'],aka:['#ab5229',.93,0,'#7f3a1b'],midori:['#b7d9a4',.5,1,''],kuro:['#3b2616',.93,.1,''],usucha:['#c9a877',.6,.8,''],ao:['#57b9de',.58,1,''],hai:['#cdcbc2',.96,0,'#a7a498']};
+  var SHIZUKU={s:'#e6cf4a',fe:'#9a5a3a',pl:'#3b2616',yo:'#b89466',ke:'#7fd0ea',doro:'#a39f93',san:'#ffffff'};
+  var OSU='「空気にふれさせる」を押してください。';
   function nw(t){return t.length>9?t.slice(0,-8)+'<span class="tm-nw">'+t.slice(-8)+'</span>':t;}
   function a(t,u){return '<a data-u="'+u+'">'+t+'</a>';}
-  function kekka(){
-    if(!mono)return sansei?['toumei','酸性の湯になりました','上のボタンから、とけているものも、ひとつえらんでください。','']:['toumei','まっさらな湯です','上のボタンから、とけているものを、ひとつえらんでください。',''];
-    if(mono==='pl'){
-      if(sansei)return ['kuro','まだ、分かりません','この組み合わせの説明は、出典に見つかっていません。図は、酸性でないときの色のままです。',''];
-      return ['kuro','はじめから、茶色や黒です','大昔のシダや海藻が、地中で分解されてできた成分です。こいと黒く、うすいと茶色に見えるといわれています。'+(kuki?'わき出したときから色がついている場合が多い湯です。':''),'本物の湯: 東京の黒い湯。'+a('温泉と銭湯の違い','onsen-sento-chigai.html')+'<span class="tm-nw">で紹介しています。</span>'];
-    }
+  function moto(){
     if(mono==='s'){
-      if(!kuki)return ['toumei','まだ、すきとおっています','わき出したときは透明でも、あとから色がつく湯があります。「空気にふれさせる」を押してください。',''];
-      if(sansei)return ['shiroKoi','白く、にごりました','酸性が強く、硫黄の成分がこいほど、にごりが出やすいようです。','本物の湯: '+a('草津温泉','../onsen-kusatsu.html')+'、'+a('万座温泉','../onsen-manza.html')+'、'+a('酸ヶ湯温泉','../onsen-sukayu.html')];
-      return ['shiro','白く、にごりました','硫黄の成分が空気にふれて変わり、細かい粒になって湯に浮かぶため、と考えられています。酸性でない湯では、黄緑色になる場合もあるようです。','本物の湯: '+a('白骨温泉','../onsen-shirahone.html')+'、<span class="tm-nw">緑色の'+a('月岡温泉','../onsen-tsukioka.html')+'</span>'];
+      if(!kuki)return ['toumei','normal','まだ、すきとおっています','わき出したときは透明でも、あとから色がつく湯があります。'+OSU,''];
+      if(sansei)return ['shiroKoi','happy','白く、にごりました','酸性が強く、硫黄の成分がこいほど、にごりが出やすいようです。','本物の湯: '+a('草津温泉','../onsen-kusatsu.html')+'、'+a('万座温泉','../onsen-manza.html')+'、'+a('酸ヶ湯温泉','../onsen-sukayu.html')];
+      return ['shiro','happy','白く、にごりました','硫黄の成分が空気にふれて変わり、細かい粒になって湯に浮かぶため、と考えられています。酸性でない湯では、黄緑色になる場合もあるようです。','本物の湯: '+a('白骨温泉','../onsen-shirahone.html')+'、<span class="tm-nw">緑色の'+a('月岡温泉','../onsen-tsukioka.html')+'</span>'];
     }
-    if(sansei)return kuki?['midori','赤くなりません','酸性が強いと、鉄の赤い粒はできないそうです。','']:['midori','うすい緑色です','酸性で鉄をふくむ湯は、すきとおった、うすい緑色をしているようです。「空気にふれさせる」を押してください。',''];
-    if(!kuki)return ['toumei','まだ、すきとおっています','鉄をふくむ湯は、わき出したときは無色透明に近いそうです。「空気にふれさせる」を押してください。',''];
-    return ['aka','赤茶色に、変わりました','鉄の成分が空気にふれて変わり、赤褐色の細かい粒ができます。','本物の湯: '+a('有馬温泉','../onsen-arima.html')+'の金泉'];
+    if(mono==='fe'){
+      if(sansei)return kuki?['midori','normal','赤くなりません','酸性が強いと、鉄の赤い粒はできないそうです。','']:['midori','happy','うすい緑色です','酸性で鉄をふくむ湯は、すきとおった、うすい緑色をしているようです。'+OSU,''];
+      if(!kuki)return ['toumei','normal','まだ、すきとおっています','鉄をふくむ湯は、わき出したときは無色透明に近いそうです。'+OSU,''];
+      return ['aka','happy','赤茶色に、変わりました','鉄の成分が空気にふれて変わり、赤褐色の細かい粒ができます。','本物の湯: '+a('有馬温泉','../onsen-arima.html')+'の金泉'];
+    }
+    if(mono==='pl')return ['kuro','happy','はじめから、茶色や黒です','大昔のシダや海藻が、地中で分解されてできた成分です。こいと黒く、うすいと茶色に見えるといわれています。'+(kuki?'わき出したときから色がついている場合が多い湯です。':''),'本物の湯: 東京の黒い湯。'+a('温泉と銭湯の違い','onsen-sento-chigai.html')+'<span class="tm-nw">で紹介しています。</span>'];
+    if(mono==='yo')return kuki?['usucha','happy','うす茶色に、変わりました','よう素の成分が空気にふれて変わると、うす茶色に見えます。','くわしく読む: '+a('含よう素泉とは','ganyouso-sen.html')]:['toumei','normal','色は、まだ変わりません',OSU,''];
+    if(mono==='ke')return ['ao','happy','すんだ青色です','メタけい酸が多い、高温の温泉で見られる色です。光の反射などで、色あいが変わるようです。','本物の湯: '+a('別府温泉','../onsen-beppu.html')+'の一部'];
+    if(mono==='doro')return ['hai','happy','灰色がかった白です','泥や粘土をふくむ湯は、乳白色から灰白色に見えます。','本物の湯: 熊本県の'+a('地獄温泉','../onsen-jigoku.html')];
+    return ['toumei','normal','まっさらな湯です','上のボタンから、とけているものを、ひとつえらんでください。',''];
   }
-  function draw(yukkuri){
+  function kekka(){
+    var k=moto();
+    if(sansei&&!mono)return ['toumei','normal','酸性の湯になりました','上のボタンから、とけているものも、ひとつえらんでください。',''];
+    if(sansei&&mono!=='s'&&mono!=='fe')return [k[0],'sad','まだ、分かりません','この組み合わせの説明は、出典に見つかっていません。図は、酸性でないときの色のままです。',''];
+    return k;
+  }
+  function kao(n){el.querySelectorAll('.tm-kao').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-kao')===n);});}
+  function pochan(col){
+    var t0=0;cancelAnimationFrame(raf);shizuku.setAttribute('fill',col);
+    function f(ts){
+      if(!t0)t0=ts;var t=(ts-t0)/1000,u=t/.36;
+      shizuku.setAttribute('opacity',u<1?1:0);if(u<1)shizuku.setAttribute('cy',78+134*u*u);
+      for(var i=0;i<wa.length;i++){var v=(t-.36-i*.2)/.85,ok=v>0&&v<1;wa[i].setAttribute('opacity',ok?.95*(1-v):0);if(ok){wa[i].setAttribute('rx',6+30*v);wa[i].setAttribute('ry',1.5+7*v);}}
+      if(t<1.6)raf=requestAnimationFrame(f);
+    }
+    raf=requestAnimationFrame(f);
+  }
+  function draw(yukkuri,shizukuIro){
     var k=kekka(),c=IRO[k[0]];
-    el.classList.toggle('sugu',!yukkuri);
-    yu.setAttribute('fill',c[0]);yu.setAttribute('fill-opacity',c[1]);soko.style.opacity=c[2];
     el.querySelectorAll('[data-mono]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mono===mono?'true':'false');});
     san.setAttribute('aria-pressed',sansei?'true':'false');
     go.disabled=!mono||kuki;
-    clearTimeout(timer);
-    var set=function(){T.textContent=k[1];P.innerHTML=nw(k[2]);H.innerHTML=k[3];H.querySelectorAll('a').forEach(function(x){x.href=x.getAttribute('data-u');});};
-    var osoi=yukkuri&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-    if(osoi){T.textContent='空気にふれています…';P.textContent='';H.innerHTML='';timer=setTimeout(set,2300);}else set();
+    clearTimeout(timer);clearTimeout(timer2);
+    var nuru=function(){
+      el.classList.toggle('sugu',!yukkuri);
+      yu.setAttribute('fill',c[0]);yu.setAttribute('fill-opacity',c[1]);soko.style.opacity=c[2];
+      tsubu.setAttribute('opacity',c[3]?1:0);if(c[3])tsubu.setAttribute('fill',c[3]);
+    };
+    var kaku=function(){T.textContent=k[2];P.innerHTML=nw(k[3]);H.innerHTML=k[4];H.querySelectorAll('a').forEach(function(x){x.href=x.getAttribute('data-u');});kao(k[1]);};
+    if(shizuka){nuru();kaku();return;}
+    if(yukkuri){nuru();kao('steam');T.textContent='空気にふれています…';P.textContent='';H.innerHTML='';timer=setTimeout(kaku,2300);return;}
+    if(shizukuIro){pochan(shizukuIro);timer2=setTimeout(nuru,360);timer=setTimeout(kaku,360);return;}
+    nuru();kaku();
   }
-  el.querySelectorAll('[data-mono]').forEach(function(b){b.addEventListener('click',function(){mono=mono===b.dataset.mono?'':b.dataset.mono;kuki=false;draw(false);});});
-  san.addEventListener('click',function(){sansei=!sansei;kuki=false;draw(false);});
-  go.addEventListener('click',function(){kuki=true;draw(true);if(window.gtag)gtag('event','yu_tamesu',{mono:mono,sansei:sansei?1:0});});
-  document.getElementById('tmModosu').addEventListener('click',function(){mono='';sansei=false;kuki=false;draw(false);});
-  draw(false);
+  el.querySelectorAll('[data-mono]').forEach(function(b){b.addEventListener('click',function(){var on=mono!==b.dataset.mono;mono=on?b.dataset.mono:'';kuki=false;draw(false,on?SHIZUKU[mono]:'');});});
+  san.addEventListener('click',function(){sansei=!sansei;kuki=false;draw(false,sansei?SHIZUKU.san:'');});
+  go.addEventListener('click',function(){kuki=true;draw(true,'');if(window.gtag)gtag('event','yu_tamesu',{mono:mono,sansei:sansei?1:0});});
+  document.getElementById('tmModosu').addEventListener('click',function(){mono='';sansei=false;kuki=false;draw(false,'');});
+  draw(false,'');
 })();
 </script><!--/tameshi-js-->
 </body>
