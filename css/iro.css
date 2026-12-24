@@ -46,4 +46,3 @@ a.logo,.logo{color:#1c1008;}
    最後の1〜2文字だけが次の行に落ちないように、行の長さをそろえる。auto-phrase が使えるブラウザでは、言葉の途中でも折らない。 */
 h1,h2,h3,.sh-lead{text-wrap:balance;word-break:auto-phrase;}
 .sh-lead em{display:inline-block;}
-p{text-wrap:pretty;}
