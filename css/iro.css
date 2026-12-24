@@ -7,6 +7,8 @@
 .booking-box{border-color:rgba(138,58,26,.2);}
 .booking-link{color:var(--shu);border-color:rgba(138,58,26,.35);}
 .booking-primary,.rbook-btn{background:var(--shu);}
+/* 黒い帯の上の予約ボタン: 墨色だと背景に沈むので、生成りの地に墨の字でそろえる */
+.art-cta-btns a,.art-cta-btns a:first-child{background:#f7f1e8;border-color:#f7f1e8;color:#1c1008;}
 
 /* 注意書き: 太字と地色で目立たせる（色では目立たせない） */
 .disclaimer-bar strong{color:#1c1008;font-weight:700;}
