@@ -223,94 +223,52 @@ def kagami(alt, body, h=430, name="かがみ"):
     return (f'<svg class="zu" viewBox="0 0 360 {h}" role="img" aria-label="{alt}">'
             f'<rect x="4" y="4" width="352" height="{h-8}" rx="26" fill="{CREAM}" stroke="{INK}" stroke-width="7"/>'
             f'<path d="M26 74L70 30M26 104L56 74" stroke="{PAPER}" stroke-width="7" stroke-linecap="round"/>'
-            f'{body}{moji(24, h-20, name, 18, "start", BROWN)}</svg>')
+            f'{body}{moji(336, 38, name, 18, "end", BROWN)}</svg>')
 
 
-def kao(cx=180, cy=78):
-    return (f'<path d="M{cx-13} {cy+30}L{cx-15} {cy+66}L{cx+15} {cy+66}L{cx+13} {cy+30}Z" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>'
-            f'<circle cx="{cx-41}" cy="{cy+4}" r="8" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/><circle cx="{cx+41}" cy="{cy+4}" r="8" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="40" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>'
-            f'<path d="M{cx-41} {cy+2}C{cx-46} {cy-52} {cx+46} {cy-52} {cx+41} {cy+2}C{cx+28} {cy-6} {cx+22} {cy-16} {cx+18} {cy-24}C{cx} {cy-8} {cx-26} {cy-8} {cx-41} {cy+2}Z" fill="{INK}"/>'
-            f'<circle cx="{cx-14}" cy="{cy+8}" r="3.6" fill="{INK}"/><circle cx="{cx+14}" cy="{cy+8}" r="3.6" fill="{INK}"/>'
-            f'<path d="M{cx-8} {cy+21}Q{cx} {cy+28} {cx+8} {cy+21}" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>')
+def hito(k, x, y, w):
+    """人の絵（本人がAIで作った線画に、_tools/yukata_nuri.js で色を付けたもの。元は 880×1890 の割合）。"""
+    return f'<image href="../img/yukata/{k}.webp" x="{x}" y="{y}" width="{w}" height="{w*1890/880:.1f}"/>'
 
 
-def ashi(cx=180, y=372):
-    return "".join(f'<path d="M{x-9} {y-30}L{x-9} {y+8}Q{x-14} {y+22} {x} {y+22}Q{x+14} {y+22} {x+9} {y+8}L{x+9} {y-30}" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>' for x in (cx - 24, cx + 24))
-
-
-def poly(d, fill):
-    return f'<path d="{d}" fill="{fill}" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
-
-
-def sode(migi, fill):
-    """下ろした袖と手。migi は絵の右側（着る人の右手）。"""
-    m = (lambda x: x) if migi else (lambda x: 360 - x)
-    d = f"M{m(228)} 146L{m(292)} 250L{m(246)} 272L{m(226)} 214Z"
-    te_ = f'<circle cx="{m(274)}" cy="{272}" r="13" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>'
-    return te_ + poly(d, fill)
-
-
-def hada():
-    """中に着ているもの。"""
-    return poly("M150 140L210 140L222 210L214 356L146 356L138 210Z", PAPER) + f'<path d="M160 140Q180 160 200 140" fill="none" stroke="{INK}" stroke-width="3"/>'
+def kiri(k, h, body):
+    """かがみの枠の中だけに見せる。"""
+    return (f'<clipPath id="k-{k}"><rect x="8" y="8" width="344" height="{h-16}" rx="22"/></clipPath>'
+            f'<g clip-path="url(#k-{k})">{body}</g>')
 
 
 def ki1():
-    b = ashi() + hada()
-    b += poly("M206 128L240 146L262 356L232 356L214 200Z", MIGI_IRO) + poly("M154 128L120 146L98 356L128 356L146 200Z", HIDARI_IRO)
-    b += sode(True, MIGI_IRO) + sode(False, HIDARI_IRO) + kao()
-    b += moji(300, 320, "みぎ", 24) + moji(60, 320, "ひだり", 24)
-    return kagami("浴衣をはおって、前を開けている絵", b)
+    b = kiri("ki1", 500, hito("ki1", 72, 24, 216)) + moji(312, 250, "みぎ", 24) + moji(48, 250, "ひだり", 24)
+    return kagami("浴衣をはおって、前を開けている絵。右手側の布はベージュ、左手側の布は白", b, 500)
 
 
 def ki2():
-    b = ashi() + poly("M154 128L120 146L104 356L136 356L150 200Z", HIDARI_IRO)
-    b += poly("M206 128L240 146L250 356L122 356L128 236L186 158Z", MIGI_IRO)
-    b += poly("M192 126L208 130L140 232L126 222Z", PAPER)
-    b += sode(True, MIGI_IRO) + sode(False, HIDARI_IRO) + kao()
-    b += moji(192, 290, "みぎ", 26, halo=MIGI_IRO) + ya("M262 210C236 236 190 246 158 240")
-    return kagami("みぎの布を、先におなかに当てた絵", b)
-
-
-def karada():
-    """ひだりの布を上に重ねた体。"""
-    b = poly("M206 128L240 146L250 356L122 356L128 236L186 158Z", MIGI_IRO) + poly("M192 126L208 130L166 194L152 182Z", PAPER)
-    b += poly("M154 128L120 146L110 356L236 356L232 236L170 154Z", HIDARI_IRO)
-    b += poly("M152 130L168 126L236 222L236 246Z", PAPER)
-    return b
+    b = kiri("ki2", 460, hito("ki2", 34, 22, 292))
+    b += moji(212, 372, "みぎ", 26, halo=MIGI_IRO) + ya("M226 312C200 326 166 328 136 316")
+    return kagami("右手に持った布を、先におなかへ持っていく絵", b, 460)
 
 
 def ki3():
-    b = ashi() + karada() + sode(True, MIGI_IRO) + sode(False, HIDARI_IRO) + kao()
-    b += moji(166, 300, "ひだり", 26, halo=PAPER) + ya("M98 210C120 240 166 256 200 250")
-    return kagami("ひだりの布を、みぎの布の上に重ねた絵", b)
+    b = kiri("ki3", 460, hito("ki3", 34, 22, 292))
+    b += moji(168, 384, "ひだり", 26, halo=PAPER) + ya("M122 330C146 346 184 350 218 340")
+    return kagami("左の布を、右の布の上に重ねた絵", b, 460)
 
 
 def ki4():
-    b = ashi() + poly("M206 128L240 146L250 356L122 356L128 236L186 158Z", MIGI_IRO) + poly("M192 126L208 130L166 194L152 182Z", PAPER)
-    ude = "M276 216C250 222 214 214 180 226"
-    b += f'<path d="{ude}" fill="none" stroke="{INK}" stroke-width="27" stroke-linecap="round"/><path d="{ude}" fill="none" stroke="{PAPER}" stroke-width="20" stroke-linecap="round"/>'
-    b += poly("M154 128L120 146L110 356L236 356L232 236L170 154Z", HIDARI_IRO) + poly("M152 130L168 126L236 222L236 246Z", PAPER)
-    b += sode(False, HIDARI_IRO)
-    b += poly("M226 148L254 156L306 214L290 246L250 238L256 200L236 186Z", MIGI_IRO)
-    b += kao() + moji(300, 290, "スッ", 28)
-    return kagami("右手が、むねの前の、布と布のあいだにスッと入った絵", b)
+    b = kiri("ki4", 430, hito("ki4", -18, 14, 396)) + moji(318, 176, "スッ", 28) + ya("M312 200C304 226 284 242 254 248")
+    return kagami("右手が、胸の前の、布と布のあいだにスッと入った絵", b)
 
 
 def ki5():
-    b = ashi() + karada() + poly("M118 214L240 214L242 246L116 246Z", INK)
-    b += sode(True, MIGI_IRO) + sode(False, HIDARI_IRO) + kao() + chou(180, 230, .42)
-    b += ya("M176 292C214 306 250 296 262 256") + moji(178, 334, "うしろへ", 22, halo=PAPER)
-    return kagami("おなかのちょうちょ結びを、右のわきを通してせなかへ回す絵", b)
+    b = kiri("ki5", 460, hito("ki5", 34, 22, 292))
+    b += ya("M184 372C240 386 292 366 304 312") + moji(180, 414, "うしろへ", 24, halo=PAPER)
+    return kagami("おなかのちょうちょ結びを、右のわきを通して背中へ回す絵", b, 460)
 
 
 def ki6():
-    """ほかの人から見た姿（左右が逆になり、えりが y の形）。"""
-    g = ashi() + karada() + poly("M118 214L240 214L242 246L116 246Z", INK) + sode(True, HIDARI_IRO) + sode(False, HIDARI_IRO)
-    b = f'<g transform="translate(360 0) scale(-1 1)">{g}</g>' + kao()
-    b += moji(300, 190, "y", 64, color=BROWN)
-    return svg("ほかの人から見た、できあがりの絵。えりがアルファベットの小文字のyの形に見える", b, 430)
+    """ほかの人から見た姿（鏡の絵とは左右が逆。えりが y の形）。"""
+    b = hito("ki6", 72, 22, 216) + moji(306, 170, "y", 64, color=BROWN)
+    return svg("ほかの人から見た、できあがりの絵。えりがアルファベットの小文字のyの形に見える", b, 500)
 
 
 ZU = {f"obi{i}": globals()[f"obi{i}"] for i in range(1, 11)}
