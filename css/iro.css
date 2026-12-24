@@ -42,3 +42,8 @@ details[open]{border-color:rgba(28,16,8,.25);}
 .qcard .ripple{background:rgba(28,16,8,.15);}
 td a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
 a.logo,.logo{color:#1c1008;}
+/* 題名の折り返し（全ページ共通。このファイルだけが全ページで読まれるのでここに置く）。
+   最後の1〜2文字だけが次の行に落ちないように、行の長さをそろえる。auto-phrase が使えるブラウザでは、言葉の途中でも折らない。 */
+h1,h2,h3,.sh-lead{text-wrap:balance;word-break:auto-phrase;}
+.sh-lead em{display:inline-block;}
+p{text-wrap:pretty;}
