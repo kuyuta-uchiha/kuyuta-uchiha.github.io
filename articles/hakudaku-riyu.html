@@ -48,12 +48,12 @@
 .tm-dan{font-size:17px;font-weight:700;color:var(--ink,#1c1008);margin:22px 0 12px;display:flex;align-items:center;gap:10px;}
 .tm-dan i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#1c1008;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;}
 .tm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-.tm-row.tm-san{grid-template-columns:1fr;}
+.tm-row.tm-san{grid-template-columns:repeat(2,minmax(0,1fr));}
+.tm-setsu{font-size:16px;line-height:1.85;margin:0 0 12px;color:#1c1008;}
 .tm-b span{display:inline-block;}
 .tm-nw,.tm-kekka a{white-space:nowrap;}
 .tm-b{font:inherit;font-size:17px;font-weight:700;min-height:54px;padding:4px 6px;line-height:1.35;border-radius:999px;border:1.5px solid #1c1008;background:#fff;color:#1c1008;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .tm-b[aria-pressed="true"]{background:#1c1008;color:#fff;}
-.tm-san{margin-top:10px;}
 .tm-go{display:block;width:100%;min-height:58px;background:#1c1008;color:#fff;font-size:18px;}
 .tm-go:disabled{opacity:.3;cursor:default;}
 .tm-kekka{margin:24px 0 0;padding:22px 24px;background:#f7f1e8;border-radius:16px;min-height:168px;}
@@ -206,8 +206,13 @@
       <button type="button" class="tm-b" data-mono="ke" aria-pressed="false"><span>メタ</span><span>けい酸</span></button>
       <button type="button" class="tm-b" data-mono="doro" aria-pressed="false">泥</button>
     </div>
-    <div class="tm-row tm-san"><button type="button" class="tm-b" id="tmSan" aria-pressed="false">酸性の湯にする</button></div>
-    <p class="tm-dan"><i>2</i>時間を、すすめる</p>
+    <p class="tm-dan"><i>2</i>湯の性質を、えらぶ</p>
+    <p class="tm-setsu">酸性は、すっぱい性質のことで、草津温泉の湯がそうです。同じものがとけていても、酸性かどうかで、色が<span class="tm-nw">変わることがあります。</span></p>
+    <div class="tm-row tm-san">
+      <button type="button" class="tm-b" id="tmSanNo" aria-pressed="true">酸性でない湯</button>
+      <button type="button" class="tm-b" id="tmSan" aria-pressed="false">酸性の湯</button>
+    </div>
+    <p class="tm-dan"><i>3</i>時間を、すすめる</p>
     <button type="button" class="tm-b tm-go" id="tmGo" disabled>空気にふれさせる</button>
     <div class="tm-kekka" aria-live="polite"><h3 id="tmT"></h3><p id="tmP"></p><p class="tm-hon" id="tmH"></p></div>
     <button type="button" class="tm-modosu" id="tmModosu">はじめにもどす</button>
@@ -328,7 +333,7 @@
 /* 湯の色をためす。色の説明は、日本温泉協会「温泉の色」に書いてあることだけを使う。書いていない組み合わせは「まだ分かりません」と出す */
 (function(){
   var el=document.getElementById('tm');if(!el)return;
-  var yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),tsubu=el.querySelector('.tm-tsubu'),go=document.getElementById('tmGo'),san=document.getElementById('tmSan');
+  var yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),tsubu=el.querySelector('.tm-tsubu'),go=document.getElementById('tmGo'),san=document.getElementById('tmSan'),sanNo=document.getElementById('tmSanNo');
   var shizuku=el.querySelector('.tm-shizuku'),wa=el.querySelectorAll('.tm-wa');
   var T=document.getElementById('tmT'),P=document.getElementById('tmP'),H=document.getElementById('tmH');
   var mono='',sansei=false,kuki=false,timer=0,timer2=0,raf=0;
@@ -354,11 +359,11 @@
     if(mono==='yo')return kuki?['usucha','happy','うす茶色に、変わりました','よう素の成分が酸化すると、うす茶色に見えるそうです。','本物の湯: 千葉県の茂原地区の温泉。<span class="tm-nw">読みもの: '+a('含よう素泉とは','ganyouso-sen.html')+'</span>']:['toumei','normal','色は、まだ変わりません',OSU,''];
     if(mono==='ke')return ['ao','happy','すんだ青色です','メタけい酸が多い、高温の温泉で見られる色です。光の反射などで、色あいが変わるようです。','本物の湯: '+a('別府温泉','../onsen-beppu.html')+'の一部'];
     if(mono==='doro')return ['hai','happy','灰色がかった白です','泥や粘土をふくむ湯は、乳白色から灰白色に見えます。','本物の湯: 熊本県の'+a('地獄温泉','../onsen-jigoku.html')];
-    return ['toumei','normal','まっさらな湯です','上のボタンから、とけているものを、ひとつえらんでください。',''];
+    return ['toumei','normal','まっさらな湯です','1のボタンから、とけているものを、ひとつえらんでください。',''];
   }
   function kekka(){
     var k=moto();
-    if(sansei&&!mono)return ['toumei','normal','酸性の湯になりました','上のボタンから、とけているものも、ひとつえらんでください。',''];
+    if(sansei&&!mono)return ['toumei','normal','酸性の湯になりました','色は、まだ変わりません。1のボタンから、とけているものも、ひとつえらんでください。',''];
     if(sansei&&mono!=='s'&&mono!=='fe')return [k[0],'sad','まだ、分かりません','この組み合わせの説明は、出典に見つかっていません。図は、酸性でないときの色のままです。',''];
     return k;
   }
@@ -376,7 +381,7 @@
   function draw(yukkuri,shizukuIro){
     var k=kekka(),c=IRO[k[0]];
     el.querySelectorAll('[data-mono]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mono===mono?'true':'false');});
-    san.setAttribute('aria-pressed',sansei?'true':'false');
+    san.setAttribute('aria-pressed',sansei?'true':'false');sanNo.setAttribute('aria-pressed',sansei?'false':'true');
     go.disabled=!mono||kuki;
     clearTimeout(timer);clearTimeout(timer2);
     var nuru=function(){
@@ -391,7 +396,8 @@
     nuru();kaku();
   }
   el.querySelectorAll('[data-mono]').forEach(function(b){b.addEventListener('click',function(){var on=mono!==b.dataset.mono;mono=on?b.dataset.mono:'';kuki=false;draw(false,on?SHIZUKU[mono]:'');});});
-  san.addEventListener('click',function(){sansei=!sansei;kuki=false;draw(false,sansei?SHIZUKU.san:'');});
+  san.addEventListener('click',function(){if(sansei)return;sansei=true;kuki=false;draw(false,SHIZUKU.san);});
+  sanNo.addEventListener('click',function(){if(!sansei)return;sansei=false;kuki=false;draw(false,'');});
   go.addEventListener('click',function(){kuki=true;draw(true,'');if(window.gtag)gtag('event','yu_tamesu',{mono:mono,sansei:sansei?1:0});});
   document.getElementById('tmModosu').addEventListener('click',function(){mono='';sansei=false;kuki=false;draw(false,'');});
   draw(false,'');
