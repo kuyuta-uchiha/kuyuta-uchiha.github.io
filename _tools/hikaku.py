@@ -75,7 +75,8 @@ def article(yz, it, tpl):
         ['  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>", table]
         + secs + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
                   + "\n    </div>\n  </section>"])
-    rel = [(f'{a}の泉質と特徴', "../" + it["a"]["url"]), (f'{b}の泉質と特徴', "../" + it["b"]["url"])] + [tuple(x) for x in it["related"]]
+    # 言葉どうしの記事（温泉と銭湯など）は、a・b に url を書かない。温泉地ページへのリンクは作らない
+    rel = [(f'{x["name"]}の泉質と特徴', "../" + x["url"]) for x in (it["a"], it["b"]) if x.get("url")] + [tuple(x) for x in it["related"]]
     related = "\n".join(f'      <a class="art-related-link" href="{e(u)}"><span>{e(t)}</span><span class="art-related-link-arrow">→</span></a>'
                         for t, u in rel)
     sp = 'rel="sponsored nofollow noopener" target="_blank"'
@@ -86,7 +87,8 @@ def article(yz, it, tpl):
     ld = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
     rep = {
         "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "a": e(a), "b": e(b), "catch": e(it["catch"]),
-        "lead": e(it["lead"]), "content": content, "related": related, "booking": booking, "checked": e(it["checked"]),
+        "lead": e(it["lead"]), "content": content, "related": related, "booking": booking,
+        "tag": e(it.get("tag", "温泉地をくらべる")), "cta": e(it.get("cta", f"{a}・{b}の宿を探す")), "caveat": e(it.get("caveat", "道路とバスの情報は変わるため、出かける前に各出典でご確認ください。")), "checked": e(it["checked"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in it["refs"]),
         "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": head, "description": it["desc"],
                           "url": url, "mainEntityOfPage": url, "inLanguage": "ja", "dateModified": iso,
@@ -118,7 +120,8 @@ def build(yz):
         assert not errs, f"{it['slug']}: {errs}"
         senshitsu.put(yz, f"articles/{it['slug']}.html", article(yz, it, tpl))
         for side, other in ((it["a"], it["b"]), (it["b"], it["a"])):
-            links.setdefault(side["url"], []).append((f'{it["a"]["name"]}と{it["b"]["name"]}の違い', f'articles/{it["slug"]}.html'))
+            if side.get("url"):
+                links.setdefault(side["url"], []).append((f'{it["a"]["name"]}と{it["b"]["name"]}の違い', f'articles/{it["slug"]}.html'))
     for en in yz.onsen_entries():
         s = yz.read(en["url"])
         ls = links.get(en["url"], [])

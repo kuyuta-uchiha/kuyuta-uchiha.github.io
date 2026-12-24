@@ -123,7 +123,7 @@ def article(yz, data, it, onsens, tpl):
 
 
 # 湯のしくみ（色・pH など、泉質をまたぐ読みもの）。記事一覧では「泉質の解説」のすぐ下に並べる
-SHIKUMI = {"senshitsu-kankaku.html", "hakudaku-riyu.html", "ph-toha.html"}
+SHIKUMI = {"onsen-sento-chigai.html", "senshitsu-kankaku.html", "hakudaku-riyu.html", "ph-toha.html"}
 
 
 # 泉質の解説から「湯のしくみ」の読みものへつなぐ1行（関係のある泉質だけ）
@@ -184,10 +184,10 @@ def build(yz):
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).split("|")[0].strip()
         desc = re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1)
         href = os.path.basename(p) if p.startswith("articles/") else "../" + p
-        if p.endswith("-chigai.html"):
-            kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
-        elif os.path.basename(p) in SHIKUMI:
+        if os.path.basename(p) in SHIKUMI:
             shikumi += item(href, "湯のしくみ", html.unescape(title), html.unescape(desc))
+        elif p.endswith("-chigai.html"):
+            kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
         else:
             rest += item(href, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
     block = (f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
