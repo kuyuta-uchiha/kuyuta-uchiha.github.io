@@ -6,7 +6,8 @@ python3 _tools/yukata_zu.py で、記事の <!--zu:名前--> 〜 <!--/zu:名前-
 - 1枚に、動きは1つだけ。
 - 向きは「かがみに映った自分」。絵の右が、着る人の右手になる。
   （向かい合わせの絵だと、まねしたときに左右が逆になるため）
-- 帯は、右半分をくろ、左半分をしろに塗り分ける。どちらの端が動くかを目で追えるようにするため。
+- 主役は貝の口（2026-12-24 本人の指摘。ちょうちょ結びは誰でもでき、旅館の帯は短くてできないことがある）。
+- ちょうちょ結びの帯は、右半分をくろ、左半分をしろに塗り分ける。どちらの端が動くかを目で追えるようにするため。
 - 帯の重なり（上・下）は、実際に結べる順に描く。1回目は「くろが上」、2回目も「くろが上」。
   （これで結び目が横向きになる。2回目を逆にすると、たて結びになる）
 - 図の中の文字は、スマホの幅でも15px以上に見える大きさ（18以上）にする。
@@ -214,6 +215,78 @@ def obi10():
     return svg("左右のわっかをひっぱって、ちょうちょ結びができた絵", b)
 
 
+# ---- 帯：貝の口と片ばさみ ----
+# かがみの向き。くろ＝短いほう（て先。着る人の右へ下りる）、しろ＝長いほう（たれ）。
+# 形と重なりは、さが美「貝の口結び」・男のきもの指南「片ばさみ」の手順写真で確かめた（2026-12-24）。
+def pg(d, f=PAPER):
+    return f'<path d="{d}" fill="{f}" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
+
+
+def do2():
+    return onaka() + pg("M58 124L302 124L302 196L58 196Z", TAN)
+
+
+TESAKI = "M60 146C150 150 222 200 272 296"
+MAE = "M108 108L214 108L198 232L102 142Z"      # 折ったしろの、手前の面
+USHIRO = "M206 108L250 106L270 208L198 232Z"   # 折ったしろの、先
+
+
+def kai1():
+    b = (onaka() + pg("M58 124L190 124L190 196L58 196Z") + kuro("M190 160C230 160 262 176 292 206", 34, True) + te(296, 210, 20))
+    b += moji(332, 254, "くろ") + moji(120, 168, "しろ", 24, halo=PAPER)
+    return svg("みぎ手で帯の短いほう（くろ）を持ち、長いほう（しろ）をひだりから体に巻く絵", b + ya("M176 228C130 236 70 226 26 190") + moji(150, 270, "ひだりから巻く", 22, halo=PAPER))
+
+
+def kai2():
+    b = (do2() + kuro(TESAKI, 34, True) + shiro("M302 160C236 158 150 186 92 292", 56, True))
+    return svg("しろをくろの上に重ねて、ばってんにした絵", b + moji(180, 318, "しろが 上", 22, halo=PAPER) + ya("M268 98C220 84 150 92 104 122"))
+
+
+def kai3():
+    b = (do2() + kuro(TESAKI, 34, True)
+             + f'<path d="M96 240L54 304L102 330L144 266Z" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>'
+             + shiro("M302 160C240 158 162 184 118 256", 56, True))
+    return svg("しろの長すぎるぶんを内がわに折って、くろと同じ長さにした絵", b + ya("M58 292C16 270 18 208 66 190") + moji(196, 312, "おなじ長さ", 22, halo=PAPER))
+
+
+def kai4():
+    b = do2() + kuro("M236 168C264 196 282 240 286 298", 34, True) + shiro("M204 126L108 30", 56, True) + pg("M150 122L304 122L304 198L262 200Z")
+    return svg("しろを、くろの下からくぐらせて、上へ引き出した絵", (b) + moji(334, 262, "くろ") + moji(30, 84, "しろ") + ya("M66 214C40 180 36 140 48 112"))
+
+
+def kai5():
+    b = (do2() + kuro("M224 186C250 216 276 250 288 300", 34, True) + pg(USHIRO) + pg(MAE))
+    return svg("しろを前におろして、ななめに折った絵。しろの先は、みぎを向く", b + ya("M92 66C70 100 76 180 120 226") + moji(150, 274, "ななめに折る", 22, halo=PAPER))
+
+
+def kai6():
+    b = do2() + kuro("M226 196C240 262 316 262 296 214", 32) + pg(USHIRO)
+    b += kuro("M297 222C296 178 220 166 160 140L86 96", 32, True) + tsugi("M296 212L297 226", 32) + pg(MAE)
+    return svg("くろを折り上げて、折ったしろの中を通し、ひだり上に出した絵", (b) + ya("M334 240C340 190 316 146 276 130") + moji(30, 92, "くろ"))
+
+
+def kai_deki():
+    return do2() + pg(USHIRO) + kuro("M170 150L80 92", 34, True) + pg(MAE)
+
+
+def kai7():
+    return svg("くろの先としろの先を引っぱって、貝の口ができた絵", (kai_deki()) + ya("M60 70C48 60 40 54 28 48") + ya("M282 214C296 220 308 226 322 232"))
+
+
+def kata():
+    b = do2() + shiro("M168 190L150 268", 54, True) + kuro("M236 168C264 196 282 240 286 298", 34, True)
+    b += pg("M58 150L302 124L302 198L58 198Z") + pg("M130 150Q134 96 160 94L196 94Q212 98 206 142Z")
+    return svg("上に出たしろを前に折って、帯と帯のあいだに上から差しこみ、下へ出した絵", (b) + ya("M108 88C92 130 96 200 116 244") + moji(150, 304, "帯のあいだへ", 22, halo=PAPER))
+
+
+def erabu1():
+    return svg("ちょうちょ結び", (onaka() + dou() + chou()))
+
+
+def erabu2():
+    return svg("貝の口", (kai_deki()))
+
+
 # ---- 着る手順（かがみの中の自分） ----
 MIGI_IRO, HIDARI_IRO = TAN, PAPER   # みぎの布はうすい茶、ひだりの布は白
 
@@ -223,7 +296,7 @@ def kagami(alt, body, h=430, name="かがみ"):
     return (f'<svg class="zu" viewBox="0 0 360 {h}" role="img" aria-label="{alt}">'
             f'<rect x="4" y="4" width="352" height="{h-8}" rx="26" fill="{CREAM}" stroke="{INK}" stroke-width="7"/>'
             f'<path d="M26 74L70 30M26 104L56 74" stroke="{PAPER}" stroke-width="7" stroke-linecap="round"/>'
-            f'{body}{moji(336, 38, name, 18, "end", BROWN)}</svg>')
+            f'{body}{moji(336, 38, name, 20, "end", BROWN)}</svg>')
 
 
 def hito(k, x, y, w):
@@ -273,6 +346,8 @@ def ki6():
 
 ZU = {f"obi{i}": globals()[f"obi{i}"] for i in range(1, 11)}
 ZU.update({f"ki{i}": globals()[f"ki{i}"] for i in range(1, 7)})
+ZU.update({f"kai{i}": globals()[f"kai{i}"] for i in range(1, 8)})
+ZU.update(kata=kata, erabu1=erabu1, erabu2=erabu2)
 
 
 def main():
