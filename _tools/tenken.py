@@ -36,6 +36,7 @@ IISUGI = re.compile(r"治[るすりっ]|完治|効[くきい]|効果|効能|改�
                     r"絶対|完全に|必ず|誰でも|安全です|日本一|世界一|日本唯一|世界唯一|日本最古|日本初|東洋一|"
                     r"入浴してください|入らないでください|飲んでください|妊[娠婦]|乳幼児")
 HIMITSU = re.compile(r"ghp_\w{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|sk-[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY")
+KOTOWARI = (401, 403, 429)
 GENGO = [("令和", 2019), ("平成", 1989), ("昭和", 1926), ("大正", 1912), ("明治", 1868)]
 
 
@@ -186,8 +187,8 @@ def main():
         for u, (c, t) in R.items():
             n = 0 if c == 200 else ml.get(u, {}).get("n", 0) + 1
             link[u] = {"c": c, "n": n}
-            # ページが無い・住所が無いは直すまで毎回出す。ほかは、2回続けて開けなかったときに1度だけ出す（相手が機械を断っていることもある）
-            if c in (404, 410, "住所なし") or n == 2:
+            # ページが無い・住所が無いは直すまで毎回出す。機械を断る返事（403 など）は数だけ。ほかは2回続いたときに1度だけ出す
+            if c in (404, 410, "住所なし") or (n == 2 and c not in KOTOWARI):
                 out["link"].append(f"{c} {u}（{'、'.join(p for p in ps if u in L[p])}）")
         for p in ps:
             T = " ".join(R[u][1] for u in L[p])
@@ -208,7 +209,7 @@ def main():
         link, att = mae.get("link", {}), mae.get("kazu", {})
     ls = subprocess.run([sys.executable, os.path.join(yz.ROOT, "_tools", "yz.py"), "lint"], capture_output=True, text=True).stdout.strip().split("\n")
     D = [f"# ゆずかんの点検 {kyou}", "", f"- 見たページ: {len(ps)}（全ページ）",
-         f"- 見た出典: {len(link)}本" if net else f"- 見た出典: なし（週に1回。前に開いたのは {maenet}）",
+         f"- 見た出典: {len(link)}本（うち、機械からは見られないもの {sum(v['c'] in KOTOWARI for v in link.values())}本）" if net else f"- 見た出典: なし（週に1回。前に開いたのは {maenet}）",
          f"- 前回の点検: {mae.get('hi', 'なし（はじめて）')}", f"- 機械の検査: {ls[-1]}", ""]
     def sec(t, k, n, setsu=""):
         v = out[k]
@@ -216,7 +217,7 @@ def main():
     if any(l.startswith("エラー") for l in ls):
         D += ["## 機械の検査のエラー", *("- " + l for l in ls if l.startswith("エラー")), ""]
     sec("秘密の値が混じっているページ", "himitsu", 20)
-    sec("開けない出典", "link", 40, "404・410・住所なしは、読者も開けない。ほかは、相手が機械を断っているだけのこともある。")
+    sec("開けない出典", "link", 40, "404・410・住所なしは、読者も開けない。")
     sec("出典から消えた数字", "kieta", 60, "前回は出典にあった数字。出典の内容が変わったかもしれない。")
     sec("ページどうしの食いちがい", "chigai", 40)
     sec("言いすぎかもしれない文", "iisugi", 100000 if hajime else 80, "引っかかった言葉を [ ] に入れた。だめとは限らない。読んで決める。")
