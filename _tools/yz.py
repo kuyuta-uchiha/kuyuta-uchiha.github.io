@@ -387,6 +387,7 @@ ONSEN_E = {
     "kusatsu": "湯畑",
     "beppu": "湯けむり",
     "hakone": "大涌谷",
+    "ginzan": "川ぞいの宿",
 }
 
 
