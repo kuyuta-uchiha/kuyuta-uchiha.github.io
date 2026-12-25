@@ -385,6 +385,7 @@ def build_hero_figs():
 # 温泉地ページの絵（img/hero/onsen-名前.webp）。何を描いた絵かを書く。絵の下に小さく出る
 ONSEN_E = {
     "kusatsu": "湯畑",
+    "beppu": "湯けむり",
 }
 
 
