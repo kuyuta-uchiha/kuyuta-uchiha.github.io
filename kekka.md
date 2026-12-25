@@ -7,10 +7,7 @@
 
 ## 秘密の値が混じっているページ: 0件
 
-## 開けない出典: 2件
-404・410・住所なしは、読者も開けない。ほかは、相手が機械を断っているだけのこともある。
-- SSLError https://akiuonsenkumiai.com/whats.html（onsen-akiu.html）
-- 403 https://www.town.niseko.lg.jp/（onsen-niseko.html）
+## 開けない出典: 0件
 
 ## 出典から消えた数字: 0件
 
