@@ -185,32 +185,25 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .pin-core{fill:#8a3a1a;cursor:pointer;}
 .pin-wave{fill:none;stroke:#8a3a1a;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
-#today{background:var(--cream);padding:48px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:80px;}
-/* 今日の一湯: 文字だけで見せる（すぐ上の写真にゆずかんくんがいるので、ここには置かない）。押すところは1つだけ。枠・影・動きはつけない */
-.ittou{max-width:700px;margin:0 auto;}
-.ittou[hidden]{display:none;}
-.ittou-label{font-size:16px;letter-spacing:3px;color:var(--sage);font-weight:700;line-height:1.6;margin-bottom:8px;}
-.ittou-name{font-size:clamp(28px,4vw,34px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px;}
+#today{background:var(--cream);padding:40px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:80px;}
+/* 今日の一湯・クイズ・豆知識: 1つずつ白い札に入れて、区切りをはっきりさせる（2026-12-25 本人が絵を見て決定）。
+   3つとも「名前 → 文 → 押す所1つ」の同じ形。押す所は同じ大きさの白いボタン。ゆずかんくんは置かない（すぐ上の写真にいるため） */
+.ittou,.kq{max-width:700px;margin:16px auto 0;padding:28px 32px 30px;box-sizing:border-box;background:#fff;border-radius:18px;}
+.ittou{margin-top:0;}
+.ittou[hidden],.kq[hidden]{display:none;}
+.ittou-label{font-size:15px;letter-spacing:3px;color:var(--ink);font-weight:700;line-height:1.6;margin-bottom:10px;}
+.ittou-name{font-size:clamp(24px,2.6vw,28px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:6px;}
 .ittou-name small{font-size:16px;font-weight:500;color:var(--mist);margin-left:12px;white-space:nowrap;}
-.ittou-line{font-size:18px;color:var(--ink);line-height:1.8;font-weight:500;}
-/* 読点のところで折り返す */
-.ittou-line span{display:inline-block;}
+.ittou-line,.mame-body{font-size:17px;color:var(--ink);line-height:1.85;font-weight:500;}
+.kq-q{font-size:19px;font-weight:700;color:var(--ink);line-height:1.7;}
+/* 文は「。」「？」のところで折り返す。その中は、ことばのかたまり（.ku）の間でだけ折れる。分け方は下の yzBun */
+.bun,.bun .ku{display:inline-block;}
 .ittou-src{font-size:15px;color:var(--mist);line-height:1.7;margin-top:2px;}
-.ittou-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:230px;padding:8px 32px;margin-top:20px;background:var(--sage);color:#fff;font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
-.ittou-btn:hover{opacity:.88;}
-/* 今日のクイズ: 問題文と、答えるボタン1つだけ。答えるのはクイズのページ（quiz.html）。一湯と同じ帯に、細い線で区切って置く */
-.kq{max-width:700px;margin:32px auto 0;padding-top:28px;border-top:1px solid rgba(28,16,8,.12);}
-.kq[hidden]{display:none;}
-.kq-q{font-size:clamp(19px,2.4vw,22px);font-weight:700;color:var(--ink);line-height:1.7;}
-.kq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:230px;padding:8px 32px;margin-top:16px;background:#fff;border:1.5px solid var(--sage);color:var(--sage);font-size:17px;font-weight:700;border-radius:8px;text-decoration:none;}
-.kq-btn:hover{background:var(--sage);color:#fff;}
-/* 今日の温泉豆知識: 文と、その泉質の解説へのリンク1本。枠のあるボタンは置かない */
-.mame-body{font-size:17px;font-weight:500;color:var(--ink);line-height:1.9;}
-.mame-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:1.5px;text-underline-offset:6px;}
-.mame-link:hover{color:var(--sage);}
+.ittou-btn,.kq-btn,.mame-link{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:54px;margin-top:18px;padding:8px 20px;box-sizing:border-box;background:#fff;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;}
+.ittou-btn:hover,.kq-btn:hover,.mame-link:hover{background:var(--ink);color:#fff;}
 @media(max-width:800px){
   #today{padding-left:6vw;padding-right:6vw;padding-bottom:32px;}
-  .kq{margin-top:26px;padding-top:24px;}
+  .ittou,.kq{padding:24px 22px 26px;}
 }
 footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(247,241,232,.12);}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:40px;margin-bottom:40px;}
@@ -564,10 +557,27 @@ const ITTOU=[
 /*/yz:ittou*/
 (function(){
   const $=i=>document.getElementById(i),d=Math.floor((Date.now()+10800000)/86400000),t=ITTOU[d%ITTOU.length];
-  /* 文の最後の1〜2文字だけが次の行に落ちないように、最後の7文字をひとかたまりにする（一湯・クイズ・豆知識で使う） */
+  /* 文の最後の1〜2文字だけが次の行に落ちないように、最後の7文字をひとかたまりにする。yzBun は、文を「。」「？」ごとのかたまりに分けて入れる（一湯・クイズ・豆知識で使う） */
   window.yzOku=function(el,t){el.textContent='';if(t.length<12){el.textContent=t;return;}el.appendChild(document.createTextNode(t.slice(0,-7)));var n=document.createElement('span');n.style.whiteSpace='nowrap';n.textContent=t.slice(-7);el.appendChild(n);};
+  /* yzBun: 文を「。」「？」ごとに分け、その中を、ことばの切れ目（かなのあとに漢字・カタカナ・数字が来る所、「、」「・」のあと、かっこの前）で
+     ひとかたまりずつにして入れる。行は、かたまりの間でだけ折れる（「石膏／泉」「鬼／首」のように、ことばの途中で折れない） */
+  window.yzBun=function(el,t){
+    el.textContent='';
+    var H=/[ぁ-ゖ]/,E=/[、。？・）」』]/,S=/[一-龠々ァ-ヶA-Za-z0-9「『（]/;
+    (t.match(/[^。？]+[。？]*[」』）]*/g)||[t]).forEach(function(x){
+      var s=document.createElement('span'),c=[],cur='',qa=-1,qb=-1;s.className='bun';
+      for(var i=0;i<x.length;i++){var a=x[i-1],b=x[i];
+        /* 短いかぎかっこ（「美人の湯」など）の中では折らない */
+        if(b==='「'){var j=x.indexOf('」',i);if(j>0&&j-i<=10){qa=i;qb=j;}}
+        if(cur&&!(i>qa&&i<=qb)&&((((H.test(a)&&a!=='お'&&a!=='ご')||E.test(a))&&S.test(b))||((b==='（'||b==='「')&&!/[（「『]/.test(a)))){c.push(cur);cur='';}
+        cur+=b;}
+      c.push(cur);
+      if(c.length>1&&c[c.length-1].length<4){var z=c.pop();c[c.length-1]+=z;}
+      c.forEach(function(k){var e=document.createElement('span');e.className='ku';yzOku(e,k);s.appendChild(e);});
+      el.appendChild(s);});
+  };
   $('ittouName').textContent=t.n;$('ittouPref').textContent=t.p;
-  (t.l.match(/[^、]+、?/g)||[]).forEach(x=>{const e=document.createElement('span');yzOku(e,x);$('ittouLine').appendChild(e);});$('ittouSrc').textContent='参考: '+t.s;
+  yzBun($('ittouLine'),t.l);$('ittouSrc').textContent='参考: '+t.s;
   const b=$('ittouBtn');b.href=t.u;b.setAttribute('aria-label',t.n+'のページを見る');
   b.addEventListener('click',()=>{if(window.gtag)gtag('event','ittou_click',{item_id:t.n});});
   $('ittou').hidden=false;
@@ -580,7 +590,7 @@ const QUIZ_Q=["「単純温泉」の「単純」。どういう意味？", "pH�
   const e=document.getElementById('kq');
   if(!e||!QUIZ_Q.length)return;
   const d=Math.floor((Date.now()+10800000)/86400000);
-  yzOku(document.getElementById('kqQ'),QUIZ_Q[d%QUIZ_Q.length]);
+  yzBun(document.getElementById('kqQ'),QUIZ_Q[d%QUIZ_Q.length]);
   document.getElementById('kqBtn').addEventListener('click',()=>{if(window.gtag)gtag('event','quiz_teaser_click');});
   e.hidden=false;
 })();
@@ -620,8 +630,8 @@ const TRIVIA=[
   const e=document.getElementById('mame');
   if(!e||!TRIVIA.length)return;
   const d=Math.floor((Date.now()+10800000)/86400000),t=TRIVIA[d%TRIVIA.length],a=document.getElementById('mameLink');
-  yzOku(document.getElementById('mameBody'),t.t);
-  a.href=t.u;a.textContent=t.l+'　→';
+  yzBun(document.getElementById('mameBody'),t.t);
+  a.href=t.u;a.textContent='解説を読む　→';a.setAttribute('aria-label',t.l);
   a.addEventListener('click',()=>{if(window.gtag)gtag('event','trivia_link_click',{link_url:t.u});});
   e.hidden=false;
 })();
