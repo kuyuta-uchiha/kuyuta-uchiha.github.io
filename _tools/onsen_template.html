@@ -98,8 +98,8 @@ details[open] summary::after{content:'−';}
 <div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>{{name}}</div>
 
-<div class="art-wrap">
-  <main class="art-main">
+<main class="art-wrap">
+  <div class="art-main art-ue">
     <h1>{{name}}ゆずかん</h1>
     <p class="art-loc">{{addr}}</p>
     <p class="art-lead">{{lead}}</p>
@@ -114,7 +114,26 @@ details[open] summary::after{content:'−';}
 {{summary_items}}        </ul>
       </div>
     </div>
+  </div>
 
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">この記事の目次</div>
+      <a href="#s2">{{h2_1}}</a>
+      <a href="#s2-1">　{{h3_1}}</a>
+      <a href="#s1">{{name}}の泉質データ</a>
+      <a href="#s1-1">　{{h3_2}}</a>
+      <a href="#s3">{{name}}の歴史</a>
+    </div>
+    <div class="booking-box">
+      <div class="booking-title">{{name}}の宿を探す<span class="pr-tag" title="広告">PR</span></div>
+      <a class="booking-link" href="{{jalan}}" rel="sponsored nofollow noopener" target="_blank">じゃらん</a>
+      <a class="booking-link" href="{{rakuten}}" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a>
+      <a class="booking-link" href="{{ikyu}}" rel="sponsored nofollow noopener" target="_blank">一休.com</a>
+    </div>
+  </aside>
+
+  <div class="art-main">
     <h2 id="s2">{{h2_1}}</h2>
     <h3 id="s2-1">{{h3_1}}</h3>
     <p>{{p1}}</p>
@@ -158,25 +177,8 @@ details[open] summary::after{content:'−';}
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
 {{same_type_items}}      </ul>
     </div>
-  </main>
-
-  <aside class="sidebar">
-    <div class="toc">
-      <div class="toc-title">この記事の目次</div>
-      <a href="#s2">{{h2_1}}</a>
-      <a href="#s2-1">　{{h3_1}}</a>
-      <a href="#s1">{{name}}の泉質データ</a>
-      <a href="#s1-1">　{{h3_2}}</a>
-      <a href="#s3">{{name}}の歴史</a>
-    </div>
-    <div class="booking-box">
-      <div class="booking-title">{{name}}の宿を探す<span class="pr-tag" title="広告">PR</span></div>
-      <a class="booking-link" href="{{jalan}}" rel="sponsored nofollow noopener" target="_blank">じゃらん</a>
-      <a class="booking-link" href="{{rakuten}}" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a>
-      <a class="booking-link" href="{{ikyu}}" rel="sponsored nofollow noopener" target="_blank">一休.com</a>
-    </div>
-  </aside>
-</div>
+  </div>
+</main>
 
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://yuzukan.net/"}, {"@type": "ListItem", "position": 2, "name": "温泉地一覧", "item": "https://yuzukan.net/onsen-list.html"}, {"@type": "ListItem", "position": 3, "name": "{{name}}", "item": "https://yuzukan.net/onsen-{{slug}}.html"}]}

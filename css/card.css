@@ -49,3 +49,11 @@
 @media(prefers-reduced-motion:reduce){.yu-osu.osu button{animation:none;}}
 /* 題名の「ゆずかん」を、途中で折らない */
 .h1-yk{display:inline-block;white-space:nowrap;}
+
+/* 温泉地ページの並び（2026-12-25 本人の了承）。スマホでは、まとめのすぐあとに「目次」と「宿を探す」が来る（前は全体の8割ほど読んだ所にあった）。
+   HTML の順番も「題名からまとめ（.art-ue）→ 目次と宿（.sidebar）→ 本文」。パソコンでは今までどおり、右の列に出てついてくる。 */
+.art-wrap{gap:0 80px;}
+.art-wrap>.art-main{grid-column:1;}
+.art-wrap>.sidebar{grid-column:2;grid-row:1/span 2;}
+.art-ue .yuzukan-summary{margin-bottom:0;}
+@media(max-width:900px){.art-wrap>.art-main,.art-wrap>.sidebar{grid-column:1;grid-row:auto;}.art-wrap>.sidebar{margin-top:32px;}.art-wrap .toc{margin-bottom:16px;}}
