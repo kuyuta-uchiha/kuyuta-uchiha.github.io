@@ -1,0 +1,98 @@
+"""SNS に貼ったときに出る画像（1200x630）。
+
+  python3 _tools/og.py          足りない・中身が変わったカードだけ撮る（形は og_card.html、撮るのは og_card.js）
+  python3 _tools/og.py --all    全部撮り直す（見た目を変えたとき）
+
+カードの中身は、名前を温泉地一覧から、県・泉質・ご当地ゆずかんくんを温泉地ページから読みとる。手で書かない。
+撮った中身は _tools/og_card.json に控え、yz.py lint が「ページと控えがずれていないか」「画像のファイルがあるか」を見る。
+yz.py build が、各ページの og:image・twitter:image・構造化データの image をカードに向ける。
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HIKAE = "_tools/og_card.json"
+# 記事のカード: 小さい見出し・大きい題
+KIJI = {"yukata-kikata": ["温泉の作法", "浴衣の着方"], "nyuyoku-manner": ["温泉の作法", "入浴マナー"],
+        "toji-toha": ["温泉文化", "湯治とは"], "hiyu-toha": ["温泉文化", "秘湯とは"]}
+
+
+def text(s):
+    return re.sub(r"<[^>]+>", "", s).strip()
+
+
+def onsen_files(yz):
+    return sorted(f for f in os.listdir(yz.ROOT) if re.fullmatch(r"onsen-(?!list)[a-z0-9-]+\.html", f))
+
+
+def cards(yz):
+    out = {}
+    # 名前は温泉地一覧のものを使う（ページの題は「有馬」「蔵王」のように「温泉」を略すことがある）
+    names = dict(re.findall(r"\{name:'([^']+)'[^\n]*?url:'(onsen-[a-z0-9-]+\.html)'", yz.read("onsen-list.html")))
+    names = {u: n for n, u in names.items()}
+    for f in onsen_files(yz):
+        s = yz.read(f)
+        name = names[f]
+        pref = re.search(r'class="art-loc">\s*(北海道|東京都|京都府|大阪府|.{2,3}県)', s).group(1)
+        ul = re.search(r'<ul class="sq-chips">(.*?)</ul>', s, re.S)
+        chips = [text(x) for x in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S)] if ul else []
+        out[f[:-5]] = {"label": pref, "name": name, "chips": chips, "img": re.search(r"img/gotochi/[a-z]+\.webp", s).group(0)}
+    for k, (label, name) in KIJI.items():
+        out["kiji-" + k] = {"label": label, "name": name, "chips": [], "img": "img/yuzu-happy-mono.webp"}
+    return out
+
+
+def targets(yz):
+    return {**{f: f[:-5] for f in onsen_files(yz)}, **{f"articles/{k}.html": "kiji-" + k for k in KIJI}}
+
+
+def build(yz):
+    n = 0
+    for f, k in targets(yz).items():
+        s = yz.read(f)
+        # カードをまだ撮っていないページは、サイト共通の画像にしておく
+        rel = f"img/og/{k}.jpg" if os.path.exists(os.path.join(yz.ROOT, "img", "og", k + ".jpg")) else "img/ogp.jpg"
+        n += rel.startswith("img/og/")
+        t = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + yz.BASE_URL + rel, s)
+        t = re.sub(r'("image":\s*")' + re.escape(yz.BASE_URL) + r'img/(?:shindan-bg\.jpg|ogp[a-z-]*\.(?:jpg|png)|og/[a-z0-9-]+\.jpg)"', lambda m: m.group(1) + yz.BASE_URL + rel + '"', t)
+        if "og:image:width" not in t:
+            t = re.sub(r'(<meta property="og:image" content="[^"]*">\n)', r'\1<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', t, count=1)
+        if t != s:
+            yz.write(f, t)
+    return n
+
+
+def lint(yz):
+    errs, warns = [], []
+    for p in yz.pages():
+        f = os.path.relpath(p, yz.ROOT) if os.path.isabs(p) else p
+        s = yz.read(f)
+        urls = re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="([^"]*)"', s) + re.findall(r'"image":\s*"([^"]*)"', s)
+        for u in sorted(set(urls)):
+            if u.startswith(yz.BASE_URL) and not os.path.exists(os.path.join(yz.ROOT, u[len(yz.BASE_URL):])):
+                errs.append(f"{f}: 共有したときの画像のファイルが無い: {u[len(yz.BASE_URL):]}")
+    path = os.path.join(yz.ROOT, HIKAE)
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    zure = [k for k, v in cards(yz).items() if old.get(k) != v]
+    if zure:
+        warns.append(f"共有カードがページの中身とずれている（python3 _tools/og.py で撮り直す）: {'、'.join(zure[:5])}{' ほか' if len(zure) > 5 else ''}")
+    return errs, warns
+
+
+def main():
+    import yz
+    path = os.path.join(yz.ROOT, HIKAE)
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    want = cards(yz)
+    todo = {k: v for k, v in want.items() if "--all" in sys.argv or old.get(k) != v or not os.path.exists(os.path.join(yz.ROOT, "img", "og", k + ".jpg"))}
+    if todo:
+        subprocess.run(["node", "_tools/og_card.js"], input=json.dumps(todo, ensure_ascii=False), text=True, cwd=yz.ROOT, check=True)
+        with open(path, "w", encoding="utf-8") as fp:
+            fp.write(json.dumps(want, ensure_ascii=False, indent=0) + "\n")
+    print(f"共有カード: 撮った {len(todo)} 枚 / 全部で {len(want)} 枚。続けて python3 _tools/yz.py all")
+
+
+if __name__ == "__main__":
+    main()

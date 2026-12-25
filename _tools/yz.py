@@ -624,6 +624,8 @@ def build():
     print(f"build: 湯ふだ {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
     print(f"build: 色の決まり {build_iro()} ページ（css/iro.css）")
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
+    import og
+    print(f"build: 共有カード {og.build(sys.modules[__name__])} ページ（img/og/ から。撮るのは _tools/og.py）")
     n = build_sitemap()
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
@@ -683,6 +685,10 @@ def lint():
     errs += card.lint(sys.modules[__name__])
     import yumeguri
     errs += yumeguri.lint(sys.modules[__name__])
+    import og
+    e, w = og.lint(sys.modules[__name__])
+    errs += e
+    warns += w
     for p in ps:
         if "<!--yz:iro-->" not in read(p):
             errs.append(f"{p}: 色の決まり（css/iro.css）を読みこんでいない。yz.py build を実行する")

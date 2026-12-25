@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>共有カード（撮影用。python3 _tools/og.py が開いて撮る）</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 形は診断の共有カード（shindan_card.html）と同じ。朱色は使わない（css/iro.css の決まり） */
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1200px;height:630px;overflow:hidden;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:#f7f1e8;color:#1c1008;position:relative;}
+.frame{position:absolute;inset:24px;border:2px solid rgba(28,16,8,.22);border-radius:28px;}
+.in{position:absolute;left:84px;top:0;width:690px;height:520px;display:flex;flex-direction:column;justify-content:center;padding-top:50px;}
+.label{font-size:30px;letter-spacing:6px;color:#5a3e1a;font-weight:700;}
+.name{font-size:88px;font-weight:700;line-height:1.3;letter-spacing:2px;margin-top:14px;white-space:nowrap;}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px;}
+.chips b{font-size:32px;line-height:1.3;font-weight:700;background:#fff;border:2px solid rgba(28,16,8,.6);padding:9px 24px;white-space:nowrap;}
+.chips u{flex-basis:100%;height:0;}
+.chips i{font-style:normal;font-size:28px;font-weight:700;color:#5a3e1a;white-space:nowrap;}
+.foot{position:absolute;left:84px;bottom:62px;font-size:26px;letter-spacing:3px;font-weight:700;}
+.foot span{color:#5a3e1a;margin:0 14px;}
+.yuzu{position:absolute;right:76px;top:140px;width:340px;height:340px;border-radius:50%;background:#fff;overflow:hidden;border:2px solid rgba(28,16,8,.12);display:flex;align-items:center;justify-content:center;}
+.yuzu img{width:270px;height:270px;object-fit:contain;display:block;}
+.yuzu img.mono{width:118%;height:auto;flex:none;}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="in"><p class="label" id="label"></p><p class="name" id="name"></p><div class="chips" id="chips"></div></div>
+<p class="foot">ゆずかん<span>/</span>yuzukan.net</p>
+<div class="yuzu"><img id="img" alt=""></div>
+<script>
+window.ireru=async function(d){
+  const $=i=>document.getElementById(i);$('label').textContent=d.label;
+  const n=$('name');n.textContent=d.name;
+  const c=$('chips');c.style.display=d.chips.length?'':'none';
+  const narabe=n=>{c.textContent='';d.chips.slice(0,n).forEach(x=>{const e=document.createElement('b');e.textContent=x;c.appendChild(e);});
+    if(n<d.chips.length){const e=document.createElement('i');e.textContent='ほか'+(d.chips.length-n)+'種類';c.appendChild(e);}};
+  await document.fonts.ready;let m=d.chips.length;narabe(m);
+  // 1段に入らない4つは、2つずつ2段にする（1つだけ下に落とさない）
+  c.style.maxWidth='';if(m===4&&c.getBoundingClientRect().height>90){const h=document.createElement('u');c.insertBefore(h,c.children[2]);}
+  // 4つまでは全部出す。5つより多いときは1段に入るだけ出して「ほか○種類」（それだけが次の段に落ちないように減らす）
+  if(m>4){m=3;narabe(m);while(m>1&&c.getBoundingClientRect().height>90)narabe(--m);}
+  const im=$('img');im.className=d.img.includes('-mono')?'mono':'';im.src='../'+d.img;await im.decode();
+  await document.fonts.ready;let fs=88;n.style.fontSize=fs+'px';while(fs>48&&n.scrollWidth>690){fs-=2;n.style.fontSize=fs+'px';}
+  await document.fonts.ready;
+  const f=document.querySelector('.foot').getBoundingClientRect().top,r=c.getBoundingClientRect();
+  return {fs,ok:n.scrollWidth<=690&&(!d.chips.length||r.bottom<f-10)&&document.querySelector('.label').getBoundingClientRect().top>40};
+};
+</script>
+</body>
+</html>

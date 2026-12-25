@@ -1,0 +1,929 @@
+{
+"onsen-akiu": {
+"label": "宮城県",
+"name": "秋保温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-amihara": {
+"label": "岩手県",
+"name": "網張温泉",
+"chips": [
+"単純温泉",
+"硫黄泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-aone": {
+"label": "宮城県",
+"name": "青根温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-arima": {
+"label": "兵庫県",
+"name": "有馬温泉",
+"chips": [
+"塩化物泉",
+"含鉄泉",
+"二酸化炭素泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-asahidake": {
+"label": "北海道",
+"name": "旭岳温泉",
+"chips": [
+"硫酸塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-asamushi": {
+"label": "青森県",
+"name": "浅虫温泉",
+"chips": [
+"硫酸塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-atami": {
+"label": "静岡県",
+"name": "熱海温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-awara": {
+"label": "福井県",
+"name": "あわら温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-beppu": {
+"label": "大分県",
+"name": "別府温泉",
+"chips": [
+"単純温泉",
+"塩化物泉",
+"炭酸水素塩泉",
+"硫酸塩泉",
+"含鉄泉",
+"硫黄泉",
+"酸性泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-bessho": {
+"label": "長野県",
+"name": "別所温泉",
+"chips": [
+"硫黄泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-dogo": {
+"label": "愛媛県",
+"name": "道後温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-dokusawa": {
+"label": "長野県",
+"name": "毒沢鉱泉",
+"chips": [
+"含鉄泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-fukiage": {
+"label": "鹿児島県",
+"name": "吹上温泉",
+"chips": [
+"硫黄泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-furofushi": {
+"label": "青森県",
+"name": "不老ふ死温泉",
+"chips": [
+"含鉄泉",
+"塩化物泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-gero": {
+"label": "岐阜県",
+"name": "下呂温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-ginzan": {
+"label": "山形県",
+"name": "銀山温泉",
+"chips": [
+"塩化物泉",
+"硫酸塩泉",
+"硫黄泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-hakone": {
+"label": "神奈川県",
+"name": "箱根温泉",
+"chips": [
+"単純温泉",
+"塩化物泉",
+"硫酸塩泉",
+"硫黄泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-hanamaki": {
+"label": "岩手県",
+"name": "花巻温泉郷",
+"chips": [
+"単純温泉",
+"硫黄泉",
+"硫酸塩泉",
+"塩化物泉",
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-hijiori": {
+"label": "山形県",
+"name": "肘折温泉",
+"chips": [
+"塩化物泉",
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-hinoemata": {
+"label": "福島県",
+"name": "檜枝岐温泉",
+"chips": [
+"硫黄泉",
+"単純温泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-hirayama": {
+"label": "熊本県",
+"name": "平山温泉",
+"chips": [
+"硫黄泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-hitoyoshi": {
+"label": "熊本県",
+"name": "人吉温泉",
+"chips": [
+"炭酸水素塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-hoshi": {
+"label": "群馬県",
+"name": "法師温泉",
+"chips": [
+"硫酸塩泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-ibusuki": {
+"label": "鹿児島県",
+"name": "指宿温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-iizaka": {
+"label": "福島県",
+"name": "飯坂温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-ikaho": {
+"label": "群馬県",
+"name": "伊香保温泉",
+"chips": [
+"硫酸塩泉",
+"炭酸水素塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-iya": {
+"label": "徳島県",
+"name": "祖谷温泉",
+"chips": [
+"硫黄泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-jigoku": {
+"label": "熊本県",
+"name": "地獄温泉",
+"chips": [
+"硫黄泉",
+"酸性泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-jozankei": {
+"label": "北海道",
+"name": "定山渓温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-kakeyu": {
+"label": "長野県",
+"name": "鹿教湯温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-kawayu": {
+"label": "和歌山県",
+"name": "川湯温泉",
+"chips": [
+"炭酸水素塩泉",
+"塩化物泉",
+"単純温泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-kinosaki": {
+"label": "兵庫県",
+"name": "城崎温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-kinugawa": {
+"label": "栃木県",
+"name": "鬼怒川温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-kirishima": {
+"label": "鹿児島県",
+"name": "霧島温泉郷",
+"chips": [
+"硫黄泉",
+"単純温泉",
+"酸性泉",
+"炭酸水素塩泉",
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-konpira": {
+"label": "香川県",
+"name": "こんぴら温泉",
+"chips": [
+"塩化物泉",
+"炭酸水素塩泉",
+"放射能泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-kurokawa": {
+"label": "熊本県",
+"name": "黒川温泉",
+"chips": [
+"単純温泉",
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-kusatsu": {
+"label": "群馬県",
+"name": "草津温泉",
+"chips": [
+"酸性泉",
+"硫黄泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-manza": {
+"label": "群馬県",
+"name": "万座温泉",
+"chips": [
+"酸性泉",
+"硫黄泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-masutomi": {
+"label": "山梨県",
+"name": "増富温泉",
+"chips": [
+"放射能泉",
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-matsunoyama": {
+"label": "新潟県",
+"name": "松之山温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-misasa": {
+"label": "鳥取県",
+"name": "三朝温泉",
+"chips": [
+"放射能泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-myoken": {
+"label": "鹿児島県",
+"name": "妙見温泉",
+"chips": [
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-nagato-yumoto": {
+"label": "山口県",
+"name": "長門湯本温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-nagayu": {
+"label": "大分県",
+"name": "長湯温泉",
+"chips": [
+"炭酸水素塩泉",
+"二酸化炭素泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-nakabusa": {
+"label": "長野県",
+"name": "中房温泉",
+"chips": [
+"単純温泉",
+"硫黄泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-nakanosawa": {
+"label": "福島県",
+"name": "中ノ沢温泉",
+"chips": [
+"酸性泉",
+"硫黄泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-namari": {
+"label": "岩手県",
+"name": "鉛温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-namerikawa": {
+"label": "山形県",
+"name": "滑川温泉",
+"chips": [
+"硫黄泉",
+"硫酸塩泉",
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-naruko": {
+"label": "宮城県",
+"name": "鳴子温泉郷",
+"chips": [
+"硫黄泉",
+"硫酸塩泉",
+"塩化物泉",
+"炭酸水素塩泉",
+"単純温泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-nasu": {
+"label": "栃木県",
+"name": "那須温泉郷",
+"chips": [
+"硫黄泉",
+"酸性泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-natsuse": {
+"label": "秋田県",
+"name": "夏瀬温泉",
+"chips": [],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-niseko": {
+"label": "北海道",
+"name": "ニセコ温泉郷",
+"chips": [
+"塩化物泉",
+"硫黄泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-noboribetsu": {
+"label": "北海道",
+"name": "登別温泉",
+"chips": [
+"硫黄泉",
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-nozawa": {
+"label": "長野県",
+"name": "野沢温泉",
+"chips": [
+"硫黄泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-nyuto": {
+"label": "秋田県",
+"name": "乳頭温泉郷",
+"chips": [
+"硫黄泉",
+"単純温泉",
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-obama": {
+"label": "長崎県",
+"name": "小浜温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-oigami": {
+"label": "群馬県",
+"name": "老神温泉",
+"chips": [
+"単純温泉",
+"硫黄泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-okudogo": {
+"label": "愛媛県",
+"name": "奥道後温泉",
+"chips": [
+"硫黄泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-okuhida": {
+"label": "岐阜県",
+"name": "奥飛騨温泉郷",
+"chips": [
+"単純温泉",
+"炭酸水素塩泉",
+"塩化物泉",
+"硫黄泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-okukinu": {
+"label": "栃木県",
+"name": "奥鬼怒温泉郷",
+"chips": [
+"硫黄泉",
+"塩化物泉",
+"炭酸水素塩泉",
+"単純温泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-ryujin": {
+"label": "和歌山県",
+"name": "龍神温泉",
+"chips": [
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-sakihana": {
+"label": "新潟県",
+"name": "咲花温泉",
+"chips": [
+"硫黄泉",
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-sakunami": {
+"label": "宮城県",
+"name": "作並温泉",
+"chips": [
+"単純温泉",
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-seki": {
+"label": "新潟県",
+"name": "関温泉",
+"chips": [
+"塩化物泉",
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-semi": {
+"label": "山形県",
+"name": "瀬見温泉",
+"chips": [
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-shibu": {
+"label": "長野県",
+"name": "渋温泉",
+"chips": [
+"硫酸塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-shikotsu": {
+"label": "北海道",
+"name": "支笏湖温泉",
+"chips": [
+"炭酸水素塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-shima": {
+"label": "群馬県",
+"name": "四万温泉",
+"chips": [
+"塩化物泉",
+"硫酸塩泉",
+"単純温泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-shimobe": {
+"label": "山梨県",
+"name": "下部温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-shirahama": {
+"label": "和歌山県",
+"name": "白浜温泉",
+"chips": [
+"塩化物泉",
+"炭酸水素塩泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-shirahone": {
+"label": "長野県",
+"name": "白骨温泉",
+"chips": [
+"炭酸水素塩泉",
+"硫黄泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-shiriaki": {
+"label": "群馬県",
+"name": "尻焼温泉",
+"chips": [
+"硫酸塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-shuzenji": {
+"label": "静岡県",
+"name": "修善寺温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-sounkyo": {
+"label": "北海道",
+"name": "層雲峡温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-sujiyu": {
+"label": "大分県",
+"name": "筋湯温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-sukawa": {
+"label": "岩手県",
+"name": "須川高原温泉",
+"chips": [
+"酸性泉",
+"硫黄泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-sukayu": {
+"label": "青森県",
+"name": "酸ヶ湯温泉",
+"chips": [
+"酸性泉",
+"硫黄泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-takayu": {
+"label": "福島県",
+"name": "高湯温泉",
+"chips": [
+"酸性泉",
+"硫黄泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-takeo": {
+"label": "佐賀県",
+"name": "武雄温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-tamagawa": {
+"label": "秋田県",
+"name": "玉川温泉",
+"chips": [
+"酸性泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-tokachidake": {
+"label": "北海道",
+"name": "十勝岳温泉",
+"chips": [
+"含鉄泉",
+"硫酸塩泉",
+"酸性泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-totsukawa": {
+"label": "奈良県",
+"name": "十津川温泉郷",
+"chips": [
+"硫黄泉",
+"炭酸水素塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-toyako": {
+"label": "北海道",
+"name": "洞爺湖温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/hokkaido.webp"
+},
+"onsen-tsukioka": {
+"label": "新潟県",
+"name": "月岡温泉",
+"chips": [
+"硫黄泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-unazuki": {
+"label": "富山県",
+"name": "宇奈月温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-unzen": {
+"label": "長崎県",
+"name": "雲仙温泉",
+"chips": [
+"硫黄泉",
+"酸性泉",
+"含鉄泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-ureshino": {
+"label": "佐賀県",
+"name": "嬉野温泉",
+"chips": [
+"炭酸水素塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-wakura": {
+"label": "石川県",
+"name": "和倉温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-yachi": {
+"label": "青森県",
+"name": "谷地温泉",
+"chips": [
+"硫黄泉",
+"単純温泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"onsen-yamaga": {
+"label": "熊本県",
+"name": "山鹿温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-yamanaka": {
+"label": "石川県",
+"name": "山中温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-yamashiro": {
+"label": "石川県",
+"name": "山代温泉",
+"chips": [
+"硫酸塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-yuda": {
+"label": "山口県",
+"name": "湯田温泉",
+"chips": [
+"単純温泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-yudanaka": {
+"label": "長野県",
+"name": "湯田中温泉",
+"chips": [
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/chubu.webp"
+},
+"onsen-yufuin": {
+"label": "大分県",
+"name": "由布院温泉",
+"chips": [
+"単純温泉",
+"塩化物泉",
+"炭酸水素塩泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-yugawara": {
+"label": "神奈川県",
+"name": "湯河原温泉",
+"chips": [
+"塩化物泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/kanto.webp"
+},
+"onsen-yuhira": {
+"label": "大分県",
+"name": "湯平温泉",
+"chips": [
+"塩化物泉",
+"単純温泉",
+"硫酸塩泉"
+],
+"img": "img/gotochi/kyushu.webp"
+},
+"onsen-yunomi": {
+"label": "和歌山県",
+"name": "湯の峰温泉",
+"chips": [
+"硫黄泉",
+"炭酸水素塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-yunotsu": {
+"label": "島根県",
+"name": "温泉津温泉",
+"chips": [
+"塩化物泉"
+],
+"img": "img/gotochi/kansai.webp"
+},
+"onsen-zao": {
+"label": "山形県",
+"name": "蔵王温泉",
+"chips": [
+"酸性泉",
+"硫黄泉",
+"硫酸塩泉",
+"塩化物泉"
+],
+"img": "img/gotochi/tohoku.webp"
+},
+"kiji-yukata-kikata": {
+"label": "温泉の作法",
+"name": "浴衣の着方",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-nyuyoku-manner": {
+"label": "温泉の作法",
+"name": "入浴マナー",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-toji-toha": {
+"label": "温泉文化",
+"name": "湯治とは",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-hiyu-toha": {
+"label": "温泉文化",
+"name": "秘湯とは",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+}
+}
