@@ -66,6 +66,8 @@
 @keyframes tmYl{to{transform:translateX(-7px);}}
 @keyframes tmYr{to{transform:translateX(7px);}}
 .tm-nw,.tm-kekka a{white-space:nowrap;}
+/* まねをしない、の注意だけは、ふつうの赤い字（2026-12-25 本人指示「赤字に」「もっと普通の赤に」。色の決まりの例外。css/iro.css にも書いてある） */
+.art-note .tm-dame{display:block;margin-top:6px;color:#d32f2f;font-weight:700;}
 .tm-bun{display:inline-block;}
 .tm-kekka{margin:14px 0 0;padding:20px 22px;background:#fff;border:1.5px solid #1c1008;border-radius:16px;min-height:176px;}
 .tm-kekka h3{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 8px;color:#1c1008;}
@@ -220,7 +222,7 @@
     </div>
     <div class="tm-kekka" aria-live="polite"><h3 id="tmT"></h3><p id="tmP"></p><p class="tm-hon" id="tmH"></p></div>
   </div>
-  <p class="art-note">図はイメージです。色の説明は、日本温泉協会「温泉の色」をもとにしています。実際の色は、源泉や浴槽によって違います。画面の中だけの実験です。家で何かを混ぜて、<span class="tm-nw">まねをしないでください。</span></p>
+  <p class="art-note">図はイメージです。色の説明は、日本温泉協会「温泉の色」をもとにしています。実際の色は、源泉や浴槽によって違います。画面の中だけの実験です。<strong class="tm-dame">家で何かを混ぜて、<span class="tm-nw">まねをしないでください。</span></strong></p>
 </section>
 <!--/tameshi-->
 <section class="art-section">
