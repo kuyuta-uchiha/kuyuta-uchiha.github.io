@@ -47,8 +47,9 @@
 .yu-osu.osu button{animation:yu-osu .35s ease-out;}
 @keyframes yu-osu{from{transform:rotate(-9deg) scale(1.3);opacity:0;}to{transform:rotate(-9deg) scale(1);opacity:1;}}
 @media(prefers-reduced-motion:reduce){.yu-osu.osu button{animation:none;}}
-/* 題名の「ゆずかん」を、途中で折らない */
+/* 題名は、温泉の名前と「ゆずかん」の間でだけ折る。名前の途中では折らない */
 .h1-yk{display:inline-block;white-space:nowrap;}
+.art-main h1{word-break:keep-all;}
 
 /* 温泉地ページの並び（2026-12-25 本人の了承）。スマホでは、まとめのすぐあとに「目次」と「宿を探す」が来る（前は全体の8割ほど読んだ所にあった）。
    HTML の順番も「題名からまとめ（.art-ue）→ 目次と宿（.sidebar）→ 本文」。パソコンでは今までどおり、右の列に出てついてくる。 */
