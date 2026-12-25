@@ -104,6 +104,9 @@ def main():
             else:
                 # 白に近い色（242以上）を真っ白に。ページ側の multiply で地の色になる
                 vf += ",format=rgb24,lutrgb=r='if(gte(val,242),255,val)':g='if(gte(val,242),255,val)':b='if(gte(val,242),255,val)'"
+                if onsen:
+                    # 温泉地の絵は黒の線だけ。紙の色を消してから、うすい地（226以上）を真っ白にする
+                    vf = crop + f"scale='min({width},iw)':-2:flags=lanczos,format=gray,lutyuv=y='if(gte(val,226),255,val)',format=rgb24"
                 run("ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", vf, "-frames:v", "1", png)
                 run("cwebp", "-quiet", "-q", "80", "-m", "6", png, "-o", out)
             if os.path.getsize(out) <= LIMIT:
