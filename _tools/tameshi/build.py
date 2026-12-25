@@ -129,9 +129,9 @@ HTML = f'''<section class="art-section" id="tameshi" aria-label="湯の色あそ
 </section>'''
 
 # 入口の札（読みものの一覧と、白くなる理由の記事に置く）。ゆずかんくんの絵は入れない（1画面に1人）
-def iri(href):
+def iri(href, cls=""):
     e = "".join(f'<span>{E[k]}</span>' for k in ["s", "fe", "yo", "pl", "ke", "doro"])
-    return f'''<a class="tm-iri" href="{href}"><span class="tm-iri-e" aria-hidden="true">{e}</span><span class="tm-iri-t">湯の色あそび</span><span class="tm-iri-d"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></span><span class="tm-iri-b">あそんでみる　→</span></a>'''
+    return f'''<a class="tm-iri{cls}" href="{href}"><span class="tm-iri-e" aria-hidden="true">{e}</span><span class="tm-iri-t">湯の色あそび</span><span class="tm-iri-d"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></span><span class="tm-iri-b">あそんでみる　→</span></a>'''
 IRI_CSS = '''/*tameshi*/
 .tm-iri{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px auto 0;max-width:460px;padding:28px 20px 30px;background:#f7f1e8;border-radius:20px;color:#1c1008;text-decoration:none;text-align:center;}
 .tm-iri-e{display:flex;justify-content:center;gap:10px;}
@@ -141,6 +141,7 @@ IRI_CSS = '''/*tameshi*/
 .tm-iri-d{font-size:17px;line-height:1.8;}
 .tm-iri-d span{display:inline-block;}
 .tm-iri-b{display:flex;align-items:center;justify-content:center;min-width:240px;min-height:56px;margin-top:10px;padding:0 24px;background:#1c1008;color:#fff;border-radius:999px;font-size:17px;font-weight:700;box-sizing:border-box;}
+.tm-iri.shiro{background:#fff;border:1.5px solid rgba(28,16,8,.12);}
 .tm-iri:hover .tm-iri-b{opacity:.85;}
 .tm-iri:focus-visible{outline:2px solid #1c1008;outline-offset:3px;}
 @media(max-width:359px){.tm-iri-e{gap:6px;}.tm-iri-e span,.tm-iri-e svg{width:32px;height:32px;}}
@@ -310,6 +311,17 @@ assert s.count(key) == 1
 s = s.replace(key, f"""<!--tameshi-->
 <section class="art-body" id="asobi" style="padding-bottom:0;">{iri("yu-no-iro.html")}</section>
 <!--/tameshi-->
+""" + key)
+open(p, "w", encoding="utf-8").write(s)
+
+# 2b) トップ: 「泉質から読む」のすぐ上に、入口の札を置く（2026-12-25 本人が絵を見て決定。白い地なので、札は白に細い枠）
+p = ROOT + "/index.html"
+s = css_ireru(nuku(open(p, encoding="utf-8").read()), IRI_CSS)
+key = '    <div class="sec-head"><h2>泉質から読む</h2>'
+assert s.count(key) == 1
+s = s.replace(key, f"""    <!--tameshi-->
+    <div id="asobi" style="margin:0 0 36px;">{iri("articles/yu-no-iro.html", " shiro")}</div>
+    <!--/tameshi-->
 """ + key)
 open(p, "w", encoding="utf-8").write(s)
 
