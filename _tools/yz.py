@@ -394,6 +394,7 @@ ONSEN_E = {
     "arima": "天神泉源",
     "ikaho": "石段",
     "noboribetsu": "地獄谷",
+    "gero": "噴泉池",
 }
 
 
