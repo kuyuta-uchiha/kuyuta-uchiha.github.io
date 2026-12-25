@@ -37,9 +37,9 @@ def js(types):
 
 def page(yz, t, types, tpl, refs, sen_names):
     rep = {
-        "title": e(f"{t['name']}（{t['sense']}タイプ）｜温泉泉質診断 | ゆずかん"),
+        "title": e(f"「{t['name']}」に合う温泉は？ {t['sense']}タイプ｜温泉泉質診断 | ゆずかん"),
         "og_title": e(f"温泉泉質診断の結果は「{t['name']}」（{t['sense']}タイプ）でした"),
-        "desc": e(f"{t['copy']} 5つの質問でわかる、ゆずかんの温泉泉質診断。あなたはどのタイプ？"),
+        "desc": e(f"{t['copy']} そんなあなたに合いそうなのは、{'、'.join(p['n'] for p in t['places'])}。5つの質問に答えるだけの温泉泉質診断です。友だちや家族は、どのタイプでしょう。"),
         "key": t["key"], "name": e(t["name"]), "sense": e(t["sense"]), "copy": "".join(f"<span>{e(x)}</span>" for x in re.findall("[^、。]+[、。]?", t["copy"])), "why": e(t["why"]),
         "sen": t["sen"], "sen_name": e(sen_names[t["sen"]]),
         "places": "".join(f'<a href="../{e(p["u"])}">{e(p["n"])}</a>' for p in t["places"]),

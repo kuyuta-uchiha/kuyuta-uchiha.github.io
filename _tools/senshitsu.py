@@ -205,7 +205,7 @@ def build(yz):
     chi = ""
     for slug in ["hakone", "arima", "beppu", "nyuto", "zao", "kusatsu", "noboribetsu", "yufuin"]:
         s = yz.read(f"onsen-{slug}.html")
-        name, feat = html.unescape(re.search(r"<title>(.*?) \| ゆずかん</title>", s).group(1)).split("の泉質と特徴——")
+        name, feat = html.unescape(re.search(r"<title>(.*?) \| ゆずかん</title>", s).group(1)).removesuffix("｜泉質と特徴").split("——", 1)
         desc = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1))
         chi += item(f"../onsen-{slug}.html", name, f"{name} — {feat}", desc)
     idx = re.sub(r'(<main class="art-body" id="articleList">).*?(</main>)', lambda m: m.group(1) + chi + m.group(2), idx, flags=re.S)

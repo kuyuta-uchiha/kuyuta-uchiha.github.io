@@ -35,7 +35,7 @@ def check(o):
         errs.append("refs は2件以上、URLつき")
     if not 60 <= len(o["desc"]) <= 120:
         errs.append(f"desc は60〜120字（今 {len(o['desc'])}字）")
-    title = f'{o["name"]}の泉質と特徴——{o["title_feat"]} | ゆずかん'
+    title = f'{o["name"]}——{o["title_feat"]}｜泉質と特徴 | ゆずかん'
     if len(title) > 60:
         errs.append(f"title が60字を超える（{len(title)}字）")
     for _, u, *_ in o["related"] + o["same_type"]:
@@ -65,8 +65,8 @@ def check(o):
 def render(o):
     t = ysite.read("_tools/onsen_template.html")
     v = dict(o)
-    v["title"] = f'{o["name"]}の泉質と特徴——{o["title_feat"]} | ゆずかん'
-    v["headline"] = f'{o["name"]}の泉質と特徴——{o["title_feat"]}'
+    v["title"] = f'{o["name"]}——{o["title_feat"]}｜泉質と特徴 | ゆずかん'
+    v["headline"] = f'{o["name"]}——{o["title_feat"]}｜泉質と特徴'
     v["date"] = o.get("date") or datetime.date.today().isoformat()
     v["region_label"] = ysite.REGION_LABEL[o["region"]]
     v["tekiou"] = o.get("tekiou") or GENERAL
