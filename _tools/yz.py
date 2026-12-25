@@ -395,6 +395,7 @@ ONSEN_E = {
     "ikaho": "石段",
     "noboribetsu": "地獄谷",
     "gero": "噴泉池",
+    "kurokawa": "湯あかり",
 }
 
 
