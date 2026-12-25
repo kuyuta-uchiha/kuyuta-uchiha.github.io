@@ -6,7 +6,8 @@
 <title>ゆずかん | 温泉泉質診断・全国100ヶ所の温泉地を解説</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E3%82%86%E3%81%9A%E3%81%8B%E3%82%93&display=swap" rel="stylesheet">
 <meta name="description" content="5つの質問に答えると、9つの泉質タイプから自分に合う温泉がわかります。草津、由布院、登別など全国100の温泉地を、泉質のちがいからやさしく紹介。出典つきです。">
 <meta property="og:title" content="ゆずかん — 泉質が、わかる。">
 <meta property="og:description" content="5つの質問に答えると、9つの泉質タイプから自分に合う温泉がわかります。草津、由布院、登別など全国100の温泉地を、泉質のちがいからやさしく紹介。出典つきです。">
@@ -20,10 +21,6 @@
 <meta name="twitter:image" content="https://yuzukan.net/img/ogp.jpg">
 <link rel="canonical" href="https://yuzukan.net/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
@@ -66,6 +63,15 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-sub{display:none;}
 .hero-cta{display:inline-flex;align-items:center;gap:14px;padding:0;background:none;color:#f7f1e8;text-decoration:none;border-radius:0;font-size:15px;letter-spacing:0;font-weight:500;transition:all .25s;margin-bottom:36px;opacity:0;transform:translateY(16px);flex-direction:column;align-items:flex-start;}
 .hero-cta-label{display:none;}
+/* 主役の画面は、写真 → 題名 → 線 → ボタン の順にゆっくり出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
+@keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@keyframes heroBg{from{opacity:0;}to{opacity:1;}}
+@keyframes heroRule{from{opacity:0;transform:translateY(16px) scaleX(0);}to{opacity:1;transform:none;}}
+.hero-bg{animation:heroBg 2.5s .2s cubic-bezier(.455,.03,.515,.955) both;}
+#hTitle{animation:heroUp 1.1s .8s cubic-bezier(.165,.84,.44,1) both;}
+#hRule{animation:heroRule .6s 1.2s cubic-bezier(.25,.46,.45,.94) both;}
+#hCta{animation:heroUp .8s 1.7s cubic-bezier(.165,.84,.44,1) both;}
+@media(prefers-reduced-motion:reduce){.hero-bg,#hTitle,#hRule,#hCta{animation-duration:.01s;animation-delay:0s;}}
 .hero-cta-q{display:none;font-size:clamp(26px,3vw,40px);color:#f7f1e8;font-weight:400;line-height:1.7;margin-bottom:24px;font-family:'Zen Maru Gothic',sans-serif;letter-spacing:2px;}
 .hero-cta-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 32px;background:#8a3a1a;color:#f7f1e8;border:none;font-size:15px;letter-spacing:4px;font-weight:400;transition:all .3s;font-family:'Zen Maru Gothic',sans-serif;}
 .hero-cta-btn:hover{background:#a04420;transform:translateY(-2px);}
@@ -84,7 +90,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .news-title{font-size:20px;line-height:1.7;font-weight:500;}
 .news-src{font-size:15px;color:var(--ink);flex-shrink:0;margin-left:auto;}
 #shindan{background:var(--bg);padding:16vh 10vw;position:relative;overflow:hidden;}
-#shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg.jpg') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
+#shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg-usui.webp') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
 #shindan>*{position:relative;z-index:1;}
 .sh-in{max-width:800px;margin:0 auto;}
 .sh-sub{font-size:15px;letter-spacing:3px;color:var(--ink);margin-bottom:16px;opacity:0;}
@@ -346,7 +352,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 </header>
 
 <section id="hero">
-  <video class="hero-bg" src="img/hero-bg.mp4" poster="img/hero-bg-poster.jpg" autoplay muted loop playsinline></video>
+  <video class="hero-bg" id="heroBg" data-src="img/hero-bg.mp4" poster="img/hero-bg-poster.jpg" preload="none" muted loop playsinline></video>
   <div class="hero-l">
     <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
     <div class="hero-title-rule" id="hRule"></div>
@@ -715,16 +721,13 @@ const TRIVIA=[
   </div>
 </footer>
 
+<!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
-gsap.set('.hero-bg',{opacity:0});
-gsap.set(['#hTitle','#hRule','#hSub','#hCta'],{opacity:0,y:16});
-const htl=gsap.timeline({delay:.2});
-htl.to('.hero-bg',{opacity:1,duration:2.5,ease:'power1.inOut'})
-   .to('#hTitle',{opacity:1,y:0,duration:1.1,ease:'power3.out'},'<.6')
-   .to('#hRule',{opacity:1,y:0,scaleX:1,duration:.6,ease:'power2.out'},'<.4')
-   .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.2')
-   .to('#hCta',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
+/* 主役の動画は、画面がそろってから読む。それまでは静止画（poster） */
+(()=>{const v=document.getElementById('heroBg');if(!v)return;const go=()=>{v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});};if(document.readyState==='complete')go();else addEventListener('load',go);})();
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('.sh-sub',{opacity:1,duration:.5,ease:'power2.out'});gsap.to('#shLead',{opacity:1,y:0,duration:.9,delay:.1,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 // Japan Interactive Map - d3.js版
@@ -761,9 +764,14 @@ function jmapSelect(key,first){
   const box=document.getElementById('jmapChips');if(!box)return;
   Object.keys(JREG).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='jmap-chip';b.dataset.r=k;b.setAttribute('aria-pressed','false');b.textContent=JREG[k].n;const sm=document.createElement('small');sm.textContent=JREG[k].c+'か所';b.appendChild(sm);b.addEventListener('click',()=>jmapSelect(k));box.appendChild(b);});
 })();
-(function initJapanMap(){
-  fetch('https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson')
-  .then(r=>r.json())
+(function(){
+  const yomu=u=>new Promise((ok,ng)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ng;document.head.appendChild(e);});
+  const sec=document.getElementById('map-teaser');
+  if(!sec||!('IntersectionObserver' in window)){initJapanMap();return;}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();initJapanMap();}},{rootMargin:'1200px 0px'});io.observe(sec);
+function initJapanMap(){
+  Promise.all([fetch('https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson').then(r=>r.json()),yomu('https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'),yomu('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js')])
+  .then(a=>a[0])
   .then(topology=>{
     const SVG_W=480,SVG_H=500;
     const ns='http://www.w3.org/2000/svg';
@@ -806,6 +814,7 @@ function jmapSelect(key,first){
     });
   })
   .catch(e=>console.warn('Japan map load failed:',e));
+}
 })();
 /* お知らせ（サイト更新情報） */
 const NEWS=[
