@@ -15,7 +15,7 @@ def rocks(lo, hi):
 
 peb = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.55:.1f}" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/>'
               for x, y, r in [(92, 172, 13), (128, 205, 11), (176, 218, 14), (232, 208, 12), (268, 178, 13), (236, 150, 10), (118, 150, 10), (70, 190, 8), (290, 196, 8)])
-KAO = ["normal", "steam", "happy", "sad"]
+KAO = ["normal", "steam", "happy"]
 kao = "".join(f'<image class="tm-kao{" on" if k == "normal" else ""}" data-kao="{k}" href="IMG:{k}" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/>' for k in KAO)
 tsubu = "".join(f'<circle cx="{x}" cy="{y}" r="{rr}"/>' for x, y, rr in [(70, 176, 2.4), (88, 196, 1.8), (104, 214, 2.2), (132, 224, 1.7), (168, 228, 2.4), (206, 226, 1.8), (240, 218, 2.3), (272, 202, 1.8), (292, 182, 2.4), (282, 160, 1.7), (78, 158, 1.8), (254, 228, 1.6), (120, 200, 1.6), (296, 196, 1.6)])
 SVG = f'''<svg class="tm-zu" viewBox="0 56 360 214" role="button" tabindex="0" aria-label="露天風呂に入る、ゆずかんくん。左右の矢印キーでゆらすと、湯が空気にふれます">
@@ -89,19 +89,6 @@ CSS = '''/*tameshi*/
 .tm-yr{animation:tmYr .8s ease-in-out infinite alternate;}
 @keyframes tmYl{to{transform:translateX(-7px);}}
 @keyframes tmYr{to{transform:translateX(7px);}}
-.tm-seina{font-size:15px;font-weight:700;line-height:1.4;text-align:center;margin:2px 0 4px;color:#1c1008;}
-.tm-tsumami{--t:.5;position:relative;margin:0 auto 14px;max-width:340px;touch-action:pan-y;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent;}
-.tm-tsumami:focus-visible{outline:2px solid #1c1008;outline-offset:4px;border-radius:12px;}
-.tm-memori{position:relative;height:24px;}
-.tm-memori span{position:absolute;top:0;transform:translateX(-50%);font-size:15px;font-weight:700;line-height:1.4;white-space:nowrap;color:#1c1008;}
-.tm-memori span:nth-child(1){left:38px;}.tm-memori span:nth-child(2){left:50%;}.tm-memori span:nth-child(3){left:calc(100% - 38px);}
-.tm-michi{position:relative;height:40px;margin:0 38px;}
-.tm-michi::before{content:"";position:absolute;left:0;right:0;top:18px;height:4px;border-radius:2px;background:#1c1008;}
-.tm-michi i{position:absolute;top:11px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#1c1008;}
-.tm-michi i:nth-child(1){left:0;}.tm-michi i:nth-child(2){left:50%;}.tm-michi i:nth-child(3){left:100%;}
-.tm-koma{position:absolute;top:2px;left:calc(var(--t)*100%);width:36px;height:36px;margin-left:-18px;box-sizing:border-box;border-radius:50%;background:#c9a877;border:2.2px solid #1c1008;transition:left .28s ease;}
-.tm-koma::after{content:"";position:absolute;left:9px;right:9px;top:14px;height:4px;border-radius:2px;background:rgba(28,16,8,.45);}
-.tm-tsumami.te .tm-koma{transition:none;}
 .tm-nw,.tm-kekka a{white-space:nowrap;}
 .tm-bun{display:inline-block;}
 .tm-kekka{margin:14px 0 0;padding:20px 22px;background:#fff;border:1.5px solid #1c1008;border-radius:16px;min-height:176px;}
@@ -109,7 +96,7 @@ CSS = '''/*tameshi*/
 .tm-kekka p{font-size:17px;line-height:1.9;margin:0;color:#1c1008;}
 .tm-kekka .tm-hon{margin-top:12px;}
 .tm-kekka a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
-@media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu,.tm-e svg{transition:none;}.tm-puka,.tm-tsubu circle,.tm-yl,.tm-yr{animation:none;}.tm-koma{transition:none;}}
+@media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu,.tm-e svg{transition:none;}.tm-puka,.tm-tsubu circle,.tm-yl,.tm-yr{animation:none;}}
 /*/tameshi*/'''
 
 HTML = f'''<!--tameshi-->
@@ -122,11 +109,6 @@ HTML = f'''<!--tameshi-->
       {TANA}
       </div>
       {SVG}
-      <p class="tm-seina">湯の性質</p>
-      <div class="tm-tsumami" id="tmSei" role="slider" tabindex="0" aria-label="湯の性質" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="そのまま">
-        <div class="tm-memori"><span>酸性</span><span>そのまま</span><span>アルカリ性</span></div>
-        <div class="tm-michi"><i></i><i></i><i></i><b class="tm-koma"></b></div>
-      </div>
     </div>
     <div class="tm-kekka" aria-live="polite"><h3 id="tmT"></h3><p id="tmP"></p><p class="tm-hon" id="tmH"></p></div>
   </div>
@@ -139,26 +121,23 @@ JS = r'''<!--tameshi-js--><script>
 (function(){
   var el=document.getElementById('tm');if(!el)return;
   var zu=el.querySelector('.tm-zu'),yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),tsubu=el.querySelector('.tm-tsubu'),yure=el.querySelector('.tm-yure'),wa=el.querySelectorAll('.tm-wa');
-  var tsu=document.getElementById('tmSei'),oke=document.getElementById('tmModosu');
+  var oke=document.getElementById('tmModosu');
   var T=document.getElementById('tmT'),P=document.getElementById('tmP'),H=document.getElementById('tmH');
-  var mono='',sei=1,kuki=false,susumi=0,off=0,raf=0,raf2=0,timer=0,hidari=false,owari=0,waT=0;
+  var mono='',kuki=false,susumi=0,off=0,raf=0,raf2=0,timer=0,hidari=false,owari=0,waT=0;
   var shizuka=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* 色, こさ, 底の石の見え方, 粒の色 */
-  var IRO={toumei:['#a8d3e6',.38,1,''],shiro:['#f1f4f0',.86,0,'#d3d7d0'],shiroKoi:['#f6f7f3',.97,0,'#d3d7d0'],aka:['#ab5229',.93,0,'#7f3a1b'],midori:['#b7d9a4',.5,1,''],kimidori:['#cfe08a',.66,.5,''],kuro:['#3b2616',.93,.1,''],usucha:['#c9a877',.6,.8,''],ao:['#57b9de',.58,1,''],hai:['#cdcbc2',.96,0,'#a7a498']};
+  var IRO={toumei:['#a8d3e6',.38,1,''],shiro:['#f1f4f0',.86,0,'#d3d7d0'],aka:['#ab5229',.93,0,'#7f3a1b'],kuro:['#3b2616',.93,.1,''],usucha:['#c9a877',.6,.8,''],ao:['#57b9de',.58,1,''],hai:['#cdcbc2',.96,0,'#a7a498']};
   var YURASU='ゆずかんくんを左右にゆらして、空気にふれさせてみましょう。';
   function nw(t){return t.length>9?t.slice(0,-8)+'<span class="tm-nw">'+t.slice(-8)+'</span>':t;}
   function a(t,u){return '<a data-u="'+u+'">'+t+'</a>';}
   function moto(k){
     if(mono==='s'){
-      if(sei===2)return ['kimidori','happy','黄緑色の湯です','中性からアルカリ性の硫黄の湯は、黄緑色になる場合があるようです。','本物の湯: 弱アルカリ性の'+a('月岡温泉','../onsen-tsukioka.html')];
       if(!k)return ['toumei','normal','まだ、すきとおっています','わき出したときは透明でも、あとから色がつく湯があります。'+YURASU,''];
-      if(sei===0)return ['shiroKoi','happy','白く、にごりました','酸性が強く、硫黄の成分がこいほど、にごりが出やすいようです。','本物の湯: '+a('草津温泉','../onsen-kusatsu.html')+'、'+a('万座温泉','../onsen-manza.html')+'、'+a('酸ヶ湯温泉','../onsen-sukayu.html')];
-      return ['shiro','happy','白く、にごりました','硫黄の成分が空気にふれて変わり、細かい粒になって湯に浮かぶため、と考えられています。','本物の湯: '+a('白骨温泉','../onsen-shirahone.html')];
+      return ['shiro','happy','白く、にごりました','硫黄の成分が空気にふれて変わり、細かい粒になって湯に浮かぶため、と考えられています。酸性が強く、硫黄の成分がこいほど、にごりやすいようです。','本物の湯: '+a('白骨温泉','../onsen-shirahone.html')+'、'+a('草津温泉','../onsen-kusatsu.html')];
     }
     if(mono==='fe'){
-      if(sei===0)return k?['midori','normal','赤くなりません','酸性が強いと、鉄の赤い粒はできないそうです。','']:['midori','happy','うすい緑色です','酸性で鉄をふくむ湯は、すきとおった、うすい緑色をしているようです。'+YURASU,''];
       if(!k)return ['toumei','normal','まだ、すきとおっています','鉄をふくむ湯は、わき出したときは無色透明に近いそうです。'+YURASU,''];
-      return ['aka','happy','赤茶色に、変わりました','鉄の成分が空気にふれて変わり、赤褐色の細かい粒ができます。','本物の湯: '+a('有馬温泉','../onsen-arima.html')+'の金泉'];
+      return ['aka','happy','赤茶色に、変わりました','鉄の成分が空気にふれて変わり、赤褐色の細かい粒ができます。酸性が強い湯では、この粒はできないそうです。','本物の湯: '+a('有馬温泉','../onsen-arima.html')+'の金泉'];
     }
     if(mono==='pl')return ['kuro','happy','はじめから、茶色や黒です','大昔のシダや海藻が、地中で分解されてできた成分です。こいと黒く、うすいと茶色に見えるといわれています。','本物の湯: 東京の黒い湯。'+a('温泉と銭湯の違い','onsen-sento-chigai.html')+'<span class="tm-nw">で紹介しています。</span>'];
     if(mono==='yo')return k?['usucha','happy','うす茶色に、変わりました','よう素の成分が酸化すると、うす茶色に見えるそうです。','本物の湯: 千葉県の茂原地区の温泉。<span class="tm-nw">読みもの: '+a('含よう素泉とは','ganyouso-sen.html')+'</span>']:['toumei','normal','色は、まだ変わりません',YURASU,''];
@@ -166,23 +145,7 @@ JS = r'''<!--tameshi-js--><script>
     if(mono==='doro')return ['hai','happy','灰色がかった白です','泥や粘土をふくむ湯は、乳白色から灰白色に見えます。','本物の湯: 熊本県の'+a('地獄温泉','../onsen-jigoku.html')];
     return ['toumei','normal','まっさらな湯です','たなのものを、湯に入れましょう。押すか、指でつまんで運べます。',''];
   }
-  function kekka(k){
-    if(!mono&&sei===0)return ['toumei','normal','湯が、酸性になりました','すっぱい性質の湯です。草津温泉の湯が、酸性です。たなのものも、入れてみましょう。',''];
-    if(!mono&&sei===2)return ['toumei','normal','湯が、アルカリ性になりました','酸性の反対の性質です。たなのものも、入れてみましょう。',''];
-    return moto(k);
-  }
-  /* 出典に説明がある組み合わせだけ、つまみが止まる */
-  function yoi(i){return i===1||!mono||mono==='s'||(mono==='fe'&&i===0);}
-  var SEI=['酸性','そのまま','アルカリ性'];
-  function koma(i){tsu.style.setProperty('--t',i/2);tsu.setAttribute('aria-valuenow',i);tsu.setAttribute('aria-valuetext',SEI[i]);}
-  function setSei(i){
-    if(i===sei){koma(sei);return;}
-    if(!yoi(i)){
-      clearTimeout(timer);koma(i);kao('sad');T.textContent='まだ、分かりません';P.innerHTML=bun(SEI[i]+'にしたときの色は、出典に書かれていません。つまみを、もとにもどします。');H.innerHTML='';
-      setTimeout(function(){koma(sei);},shizuka?0:520);timer=setTimeout(draw,2800);return;
-    }
-    sei=i;kuki=false;susumi=0;draw();
-  }
+  function kekka(k){return moto(k);}
   function kawaru(){var p=kekka(false),q=kekka(true);return p[0]!==q[0]||p[2]!==q[2];}
   function kao(n){el.querySelectorAll('.tm-kao').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-kao')===n);});}
   function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];}
@@ -208,7 +171,6 @@ JS = r'''<!--tameshi-js--><script>
   function draw(){
     var k=kekka(kuki),c=IRO[k[0]];clearTimeout(timer);
     el.querySelectorAll('[data-mono]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mono===mono?'true':'false');});
-    koma(sei);
     el.classList.remove('te');
     yu.setAttribute('fill',c[0]);yu.setAttribute('fill-opacity',c[1]);soko.style.opacity=c[2];
     tsubu.setAttribute('opacity',c[3]?1:0);if(c[3])tsubu.setAttribute('fill',c[3]);
@@ -222,7 +184,7 @@ JS = r'''<!--tameshi-js--><script>
     var sx=pt?Math.max(78,Math.min(282,(pt.x-r.left)/r.width*360)):((hidari=!hidari)?92:268),sy=Math.abs(sx-180)<82?224:206,g=gamen(sx,sy),tx=g[0]-bx,ty=g[1]-by;
     function owaru(){
       ic.style.transform='';
-      mono=b.dataset.mono;if(!yoi(sei))sei=1;
+      mono=b.dataset.mono;
       kuki=false;susumi=0;pochan(sx,sy);draw();
     }
     if(shizuka||!ic.animate){owaru();return;}
@@ -253,7 +215,7 @@ JS = r'''<!--tameshi-js--><script>
     b.addEventListener('click',function(){if(Date.now()-owari<450)return;if(b.getAttribute('aria-pressed')==='true')dasu(b);else ireru(b,0,0,null);});
   });
   oke.addEventListener('click',function(){
-    mono='';sei=1;kuki=false;susumi=0;clearTimeout(timer);el.classList.remove('te','yureru');koma(1);
+    mono='';kuki=false;susumi=0;clearTimeout(timer);el.classList.remove('te','yureru');
     var ic=oke.querySelector('.tm-e');
     if(shizuka||!ic.animate){draw();return;}
     ic.animate([{transform:'rotate(0)'},{transform:'rotate(-28deg)',offset:.4},{transform:'rotate(0)'}],{duration:520,easing:'ease-in-out'});
@@ -271,7 +233,7 @@ JS = r'''<!--tameshi-js--><script>
     if(!mono||kuki||!kawaru())return;
     if(!susumi){el.classList.add('te');kao('steam');T.textContent='空気にふれています…';P.textContent='';H.innerHTML='';}
     susumi=Math.min(1,susumi+d);aida(susumi);
-    if(susumi>=1){kuki=true;draw();if(window.gtag)gtag('event','yu_tamesu',{mono:mono,sei:SEI[sei]});}
+    if(susumi>=1){kuki=true;draw();if(window.gtag)gtag('event','yu_tamesu',{mono:mono});}
   }
   var tk=null;
   zu.addEventListener('pointerdown',function(e){if(e.button)return;if(e.pointerType==='mouse')e.preventDefault();cancelAnimationFrame(raf2);tk={x:e.clientX,off:off,id:e.pointerId};try{zu.setPointerCapture(e.pointerId);}catch(_){}});
@@ -287,14 +249,6 @@ JS = r'''<!--tameshi-js--><script>
     ugokasu(k==='ArrowLeft'?-34:34);mazeru(.34);modoru();
     if(mono&&!kuki&&susumi>0&&susumi<1)P.textContent='もう少し、ゆらしてみましょう。';
   });
-  /* 湯の性質のつまみ */
-  var ts=null;
-  function doko(e){var r=tsu.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left-38)/(r.width-76)));}
-  tsu.addEventListener('pointerdown',function(e){if(e.button)return;if(e.pointerType==='mouse')e.preventDefault();ts={id:e.pointerId};tsu.classList.add('te');tsu.style.setProperty('--t',doko(e));try{tsu.setPointerCapture(e.pointerId);}catch(_){}});
-  tsu.addEventListener('pointermove',function(e){if(!ts||e.pointerId!==ts.id)return;tsu.style.setProperty('--t',doko(e));});
-  tsu.addEventListener('pointerup',function(e){if(!ts||e.pointerId!==ts.id)return;ts=null;tsu.classList.remove('te');setSei(Math.round(doko(e)*2));});
-  tsu.addEventListener('pointercancel',function(e){if(!ts||e.pointerId!==ts.id)return;ts=null;tsu.classList.remove('te');koma(sei);});
-  tsu.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:e.key==='ArrowRight'||e.key==='ArrowUp'?1:0;if(!d)return;e.preventDefault();setSei(Math.max(0,Math.min(2,sei+d)));});
   draw();
 })();
 </script><!--/tameshi-js-->'''
