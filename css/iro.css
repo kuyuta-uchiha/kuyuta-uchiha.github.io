@@ -47,3 +47,11 @@ a.logo,.logo{color:#1c1008;}
    最後の1〜2文字だけが次の行に落ちないように、行の長さをそろえる。auto-phrase が使えるブラウザでは、言葉の途中でも折らない。 */
 h1,h2,h3,.sh-lead{text-wrap:balance;word-break:auto-phrase;}
 .sh-lead em{display:inline-block;}
+
+/* 行の折れ方（2026-12-25。色ではないが、全ページに効かせる決まりなので、ここに置く）。
+   本人「最後の1〜2文字だけが次の行に落ちるのは嫌」。見出し・表・質問・ボタン・短い文は、行の長さをならす。箇条書きは、最後の行が短くなりすぎないようにする。
+   本文の段落（.art-p など）には当てない（行が増えて、ページが長くなるため）。古いブラウザでは今までどおりに見える。
+   数え方は、全ページを 390px と 320px で開いて、最後の行が2文字以下の所を数える。残るのは、幅のせまい表のます目。 */
+h1,h2,h3,h4,th,td,dt,summary,figcaption,button{text-wrap:balance;}
+li{text-wrap:pretty;}
+.list-row,.art-related-link,.art-btn,.toc a,.yu-osu p,.yz-ad,.legal-date,.yuzukan-bubble-lead,.faq-q,.art-cta-title,.art-loc,.te-txt,.art-item-title,.art-hero-lead,.art-lead,.sec-lead,.page-hero-lead,.news-item-title,.kotae-a,.shindan-cta-sub,.symptom-col-label{text-wrap:balance;}
