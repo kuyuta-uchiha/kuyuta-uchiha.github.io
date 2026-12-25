@@ -98,7 +98,8 @@ def article(yz, data, it, onsens, tpl):
             '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),
         sec("よくある質問", '    <div class="faq-list">\n' + faq + "\n    </div>"),
     ])
-    title = f"{name}とは——{it['title_feat']} | ゆずかん"
+    headline = it.get("title") or f"{name}とは——{it['title_feat']}"
+    title = headline + " | ゆずかん"
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
     iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", data["checked"]))
     ld = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
@@ -106,7 +107,7 @@ def article(yz, data, it, onsens, tpl):
         "title": e(title), "desc": e(it["desc"]), "slug": it["slug"], "name": e(name), "catch": e(it["catch"]),
         "yomi": e(it["yomi"]), "lead": e(it["lead"]), "content": content, "checked": e(data["checked"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in data["refs"]),
-        "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": f"{name}とは——{it['title_feat']}",
+        "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": headline,
                           "description": it["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "ja",
                           "dateModified": iso, "image": yz.BASE_URL + "img/ogp.jpg",
                           "author": {"@type": "Organization", "name": "ゆずかん", "url": yz.BASE_URL},
