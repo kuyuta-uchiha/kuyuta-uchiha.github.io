@@ -389,6 +389,7 @@ ONSEN_E = {
     "hakone": "大涌谷",
     "ginzan": "川ぞいの宿",
     "dogo": "道後温泉本館",
+    "kinosaki": "川と柳",
 }
 
 
