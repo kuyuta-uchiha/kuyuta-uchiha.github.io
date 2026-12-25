@@ -392,6 +392,7 @@ ONSEN_E = {
     "kinosaki": "川と柳",
     "yufuin": "金鱗湖",
     "arima": "天神泉源",
+    "ikaho": "石段",
 }
 
 
