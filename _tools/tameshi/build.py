@@ -1,5 +1,6 @@
-"""湯の色をためす見本を、白くなる理由の記事に入れる。もう一度走らせても同じ結果になる。"""
-import base64, math, re, sys
+"""「湯の色あそび」のページ（articles/yu-no-iro.html）を作り、読みものの一覧と白くなる理由の記事に入口を置く。
+もう一度走らせても同じ結果になる。2026-12-25 本人「遊べると分かりにくい。置き場所は、ひとつ上のページのほうがよい」→ 記事の中から、専用のページへ移した。"""
+import base64, json, math, re, sys
 ROOT, OUT = sys.argv[1], sys.argv[2]
 INK = "#1c1008"
 
@@ -90,6 +91,16 @@ CSS = '''/*tameshi*/
 .tm-yr{animation:tmYr .8s ease-in-out infinite alternate;}
 @keyframes tmYl{to{transform:translateX(-7px);}}
 @keyframes tmYr{to{transform:translateX(7px);}}
+.tm-jun{list-style:none;margin:0 auto 20px;padding:0;max-width:460px;display:grid;gap:10px;}
+.tm-jun li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;line-height:1.6;color:#1c1008;}
+.tm-jun b{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#1c1008;color:#fff;font-size:16px;font-weight:700;}
+.tm.mada .tm-narabi .tm-e svg{animation:tmPyon 3.6s ease-in-out infinite;}
+.tm.mada .tm-narabi .tm-mono:nth-child(2) .tm-e svg{animation-delay:.22s;}
+.tm.mada .tm-narabi .tm-mono:nth-child(3) .tm-e svg{animation-delay:.44s;}
+.tm.mada .tm-narabi .tm-mono:nth-child(4) .tm-e svg{animation-delay:.66s;}
+.tm.mada .tm-narabi .tm-mono:nth-child(5) .tm-e svg{animation-delay:.88s;}
+.tm.mada .tm-narabi .tm-mono:nth-child(6) .tm-e svg{animation-delay:1.1s;}
+@keyframes tmPyon{0%,14%,100%{transform:translateY(0);}5%{transform:translateY(-9px);}10%{transform:translateY(0);}12%{transform:translateY(-3px);}}
 .tm-nw,.tm-kekka a{white-space:nowrap;}
 /* まねをしない、の注意だけは、ふつうの赤い字（2026-12-25 本人指示「赤字に」「もっと普通の赤に」。色の決まりの例外。css/iro.css にも書いてある） */
 .art-note .tm-dame{display:block;margin-top:6px;color:#d32f2f;font-weight:700;}
@@ -100,14 +111,12 @@ CSS = '''/*tameshi*/
 .tm-kekka .tm-hon{margin-top:12px;}
 .tm-kekka a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
 @media(max-width:359px){.tm-narabi .tm-e,.tm-narabi .tm-e svg{width:38px;height:38px;}}
-@media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu,.tm-e svg{transition:none;}.tm-puka,.tm-tsubu circle,.tm-yl,.tm-yr{animation:none;}}
+@media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu,.tm-e svg{transition:none;}.tm-puka,.tm-tsubu circle,.tm-yl,.tm-yr,.tm.mada .tm-narabi .tm-e svg{animation:none;}}
 /*/tameshi*/'''
 
-HTML = f'''<!--tameshi-->
-<section class="art-section" id="tameshi">
-  <h2 class="art-h2">湯の色を、ためしてみる</h2>
-  <p class="art-p">まっさらな湯に、ゆずかんくんが入っています。上にならんだものを湯に入れて、ゆずかんくんを左右にゆらして<span class="tm-nw">みてください。</span></p>
-  <div class="tm" id="tm">
+HTML = f'''<section class="art-section" id="tameshi" aria-label="湯の色あそび">
+  <ol class="tm-jun" aria-label="あそびかた"><li><b>1</b><span>ひとつ選んで、湯に入れる</span></li><li><b>2</b><span>ゆずかんくんを、左右にゆらす</span></li></ol>
+  <div class="tm mada" id="tm">
     <div class="tm-butai">
       <div class="tm-narabi" role="group" aria-label="湯に入れるもの">
       {NARABI}
@@ -117,8 +126,25 @@ HTML = f'''<!--tameshi-->
     <div class="tm-kekka" aria-live="polite"><h3 id="tmT"></h3><p id="tmP"></p><p class="tm-hon" id="tmH"></p></div>
   </div>
   <p class="art-note">図はイメージです。色の説明は、日本温泉協会「温泉の色」をもとにしています。実際の色は、源泉や浴槽によって違います。画面の中だけの実験です。<strong class="tm-dame">家で何かを混ぜて、<span class="tm-nw">まねをしないでください。</span></strong></p>
-</section>
-<!--/tameshi-->'''
+</section>'''
+
+# 入口の札（読みものの一覧と、白くなる理由の記事に置く）。ゆずかんくんの絵は入れない（1画面に1人）
+def iri(href):
+    e = "".join(f'<span>{E[k]}</span>' for k in ["s", "fe", "yo", "pl", "ke", "doro"])
+    return f'''<a class="tm-iri" href="{href}"><span class="tm-iri-e" aria-hidden="true">{e}</span><span class="tm-iri-t">湯の色あそび</span><span class="tm-iri-d"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></span><span class="tm-iri-b">あそんでみる　→</span></a>'''
+IRI_CSS = '''/*tameshi*/
+.tm-iri{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px auto 0;max-width:460px;padding:28px 20px 30px;background:#f7f1e8;border-radius:20px;color:#1c1008;text-decoration:none;text-align:center;}
+.tm-iri-e{display:flex;justify-content:center;gap:10px;}
+.tm-iri-e span{display:block;width:36px;height:36px;}
+.tm-iri-e svg{display:block;width:36px;height:36px;overflow:visible;}
+.tm-iri-t{font-size:22px;font-weight:700;line-height:1.5;margin-top:4px;}
+.tm-iri-d{font-size:17px;line-height:1.8;}
+.tm-iri-d span{display:inline-block;}
+.tm-iri-b{display:flex;align-items:center;justify-content:center;min-width:240px;min-height:56px;margin-top:10px;padding:0 24px;background:#1c1008;color:#fff;border-radius:999px;font-size:17px;font-weight:700;box-sizing:border-box;}
+.tm-iri:hover .tm-iri-b{opacity:.85;}
+.tm-iri:focus-visible{outline:2px solid #1c1008;outline-offset:3px;}
+@media(max-width:359px){.tm-iri-e{gap:6px;}.tm-iri-e span,.tm-iri-e svg{width:32px;height:32px;}}
+/*/tameshi*/'''
 
 JS = r'''<!--tameshi-js--><script>
 /* 湯の色をためす。色の説明は、日本温泉協会「温泉の色」に書いてあることだけを使う。書いていない組み合わせは「まだ分かりません」と出す */
@@ -182,7 +208,7 @@ JS = r'''<!--tameshi-js--><script>
   /* 湯の中の、しぶきを上げる場所（図の中の位置）を、画面の位置になおす */
   function gamen(x,y){var r=zu.getBoundingClientRect();return [r.left+x/360*r.width,r.top+(y-84)/186*r.height];}
   function ireru(b,dx,dy,pt){
-    var ic=b.querySelector('.tm-e'),r=zu.getBoundingClientRect();
+    var ic=b.querySelector('.tm-e'),r=zu.getBoundingClientRect();el.classList.remove('mada');
     ic.style.transform='';var q=ic.getBoundingClientRect(),bx=q.left+q.width/2,by=q.top+q.height/2;
     var sx=pt?Math.max(78,Math.min(282,(pt.x-r.left)/r.width*360)):((hidari=!hidari)?92:268),sy=Math.abs(sx-180)<66?224:206,g=gamen(sx,sy),tx=g[0]-bx,ty=g[1]-by;
     function owaru(){
@@ -200,7 +226,7 @@ JS = r'''<!--tameshi-js--><script>
   function naka(x,y){var r=zu.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom;}
   [].forEach.call(el.querySelectorAll('[data-mono]'),function(b){
     var ic=b.querySelector('.tm-e'),s=null;
-    ic.addEventListener('pointerdown',function(e){if(e.button||b.getAttribute('aria-pressed')==='true')return;s={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,dx:0,dy:0};try{ic.setPointerCapture(e.pointerId);}catch(_){}});
+    ic.addEventListener('pointerdown',function(e){el.classList.remove('mada');if(e.button||b.getAttribute('aria-pressed')==='true')return;s={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,dx:0,dy:0};try{ic.setPointerCapture(e.pointerId);}catch(_){}});
     ic.addEventListener('pointermove',function(e){
       if(!s||e.pointerId!==s.id)return;s.dx=e.clientX-s.x;s.dy=e.clientY-s.y;
       if(!s.drag&&s.dx*s.dx+s.dy*s.dy>64){s.drag=true;b.classList.add('tsukami');}
@@ -249,28 +275,136 @@ JS = r'''<!--tameshi-js--><script>
 })();
 </script><!--/tameshi-js-->'''
 
-p = ROOT + "/articles/hakudaku-riyu.html"
-s = open(p, encoding="utf-8").read()
-s = re.sub(r"\n?/\*tameshi\*/.*?/\*/tameshi\*/", "", s, flags=re.S)
-s = re.sub(r"\n?<!--tameshi-->.*?<!--/tameshi-->", "", s, flags=re.S)
-s = re.sub(r"\n?<!--tameshi-js-->.*?<!--/tameshi-js-->", "", s, flags=re.S)
-i = s.index("</style>")
-s = s[:i] + CSS + "\n" + s[i:]
-key = '<section class="art-section">\n  <h2 class="art-h2">白くなりやすい湯、ならない湯</h2>'
-assert s.count(key) == 1
 def imgs(h, f):
     for k in KAO:
         h = h.replace("IMG:" + k, f(k))
     return h
-s = s.replace(key, imgs(HTML, lambda k: f"../img/tameshi/kao-{k}.webp") + "\n" + key)
-assert s.count("</body>") == 1
-s = s.replace("</body>", JS + "\n</body>")
+def nuku(s):
+    s = re.sub(r"\n?/\*tameshi\*/.*?/\*/tameshi\*/", "", s, flags=re.S)
+    s = re.sub(r"\n?<!--tameshi-->.*?<!--/tameshi-->", "", s, flags=re.S)
+    return re.sub(r"\n?<!--tameshi-js-->.*?<!--/tameshi-js-->", "", s, flags=re.S)
+def css_ireru(s, css):
+    i = s.index("</style>")
+    return s[:i] + css + "\n" + s[i:]
+
+# 1) 白くなる理由の記事: あそびの本体は外して、入口の札を置く（消さずに、専用のページへ移した）
+p = ROOT + "/articles/hakudaku-riyu.html"
+s = css_ireru(nuku(open(p, encoding="utf-8").read()), IRI_CSS)
+key = '<section class="art-section">\n  <h2 class="art-h2">白くなりやすい湯、ならない湯</h2>'
+assert s.count(key) == 1
+s = s.replace(key, f"""<!--tameshi-->
+<section class="art-section" id="tameshi">
+  <h2 class="art-h2">湯の色を、ためしてみる</h2>
+  {iri("yu-no-iro.html")}
+</section>
+<!--/tameshi-->
+""" + key)
+open(p, "w", encoding="utf-8").write(s)
+kiji = s
+
+# 2) 読みものの一覧: 泉質の解説の上に、入口の札を置く
+p = ROOT + "/articles/index.html"
+s = css_ireru(nuku(open(p, encoding="utf-8").read()), IRI_CSS)
+key = "<!--yz:senlist-->"
+assert s.count(key) == 1
+s = s.replace(key, f"""<!--tameshi-->
+<section class="art-body" id="asobi" style="padding-bottom:0;">{iri("yu-no-iro.html")}</section>
+<!--/tameshi-->
+""" + key)
 open(p, "w", encoding="utf-8").write(s)
 
-solo = imgs(HTML, lambda k: "data:image/webp;base64," + base64.b64encode(open(ROOT + f"/img/tameshi/kao-{k}.webp", "rb").read()).decode()).replace('href="../', 'href="https://yuzukan.net/').replace('href="onsen-sento', 'href="https://yuzukan.net/articles/onsen-sento').replace('href="gantetsu', 'href="https://yuzukan.net/articles/gantetsu')
-js = JS.replace("'../onsen-", "'https://yuzukan.net/onsen-").replace("'onsen-sento-chigai.html'", "'https://yuzukan.net/articles/onsen-sento-chigai.html'").replace("'ganyouso-sen.html'", "'https://yuzukan.net/articles/ganyouso-sen.html'")
-open(OUT, "w", encoding="utf-8").write(f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湯の色を、ためしてみる（見本）</title>
+# 3) あそびのページ。頭・上の帯・下の帯は、白くなる理由の記事と同じものを使う
+def toru(a, b):
+    i = kiji.index(a); j = kiji.index(b, i) + len(b)
+    return kiji[i:j]
+TITLE = "湯の色あそび — 入れて、ゆらして、温泉の色が変わる | ゆずかん"
+DESC = "まっさらな湯に、硫黄や鉄などをひとつ入れて、ゆずかんくんをゆらすと、湯の色が変わります。白、赤茶、黒、青。温泉の色が変わるしくみを、日本温泉協会の解説をもとに、画面の中でためせます。"
+URL = "https://yuzukan.net/articles/yu-no-iro.html"
+ld = lambda d: '<script type="application/ld+json">\n' + json.dumps(d, ensure_ascii=False, indent=1) + "\n</script>"
+head = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{TITLE}</title>
+<meta name="description" content="{DESC}">
+<link rel="canonical" href="{URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゆずかん">
+<meta property="og:url" content="{URL}">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="ひとつ入れて、ゆらすと、湯の色が変わります。">
+<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>body{{margin:0;padding:28px 24px 60px;font-family:"Zen Maru Gothic",sans-serif;color:#1c1008;background:#fff;}}main{{max-width:640px;margin:0 auto;}}.art-h2{{font-size:22px;font-weight:700;margin:0 0 24px;padding-bottom:14px;border-bottom:2px solid rgba(28,16,8,.12);}}.art-p{{font-size:17px;line-height:2.1;margin:0 0 24px;}}.art-note{{font-size:15px;line-height:1.9;color:#5a3e1a;margin:20px 0 0;}}
-{CSS}</style></head><body><main>{solo}</main>{js}</body></html>''')
-print("ok", len(s))
+<style>
+/* このページは _tools/tameshi/build.py が作る。手で直さない */
+/* 開いてすぐ遊べるように、題名まわりの余白をほかの読みものより詰める（クイズと同じ） */
+body .art-hero{{padding-top:3vh;padding-bottom:3vh;}}
+body .art-hero-title{{margin-bottom:12px;}}
+body .art-body{{padding-top:28px;}}
+{CSS}
+</style>
+{ld({"@context": "https://schema.org", "@type": "WebPage", "name": "湯の色あそび", "description": DESC, "url": URL, "image": "https://yuzukan.net/img/ogp.jpg", "datePublished": "2026-12-25", "publisher": {"@type": "Organization", "name": "ゆずかん"}})}
+{ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://yuzukan.net/"}, {"@type": "ListItem", "position": 2, "name": "読みもの", "item": "https://yuzukan.net/articles/"}, {"@type": "ListItem", "position": 3, "name": "湯の色あそび", "item": URL}]})}
+{toru('<script async src="https://www.googletagmanager.com/gtag/js', "</head>")}
+<body>
+{toru('<header class="art-hdr">', "</header>")}
+{toru('<div class="disclaimer-bar">', "</div>")}
+<nav class="art-bread" aria-label="パンくず"><a href="../index.html">トップ</a><span>/</span><a href="./">読みもの</a><span>/</span>湯の色あそび</nav>
+<section class="art-hero">
+  <div class="art-hero-in">
+    <h1 class="art-hero-title"><b class="ph">湯の色あそび</b></h1>
+    <p class="art-hero-lead"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></p>
+  </div>
+</section>
+<main class="art-body">
+{imgs(HTML, lambda k: f"../img/tameshi/kao-{k}.webp")}
+</main>
+
+<nav class="art-related">
+  <div class="art-related-in">
+    <p class="art-related-label">しくみを読む</p>
+    <div class="art-related-links">
+      <a class="art-related-link" href="hakudaku-riyu.html">温泉が白くなる理由<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="gantetsu-sen.html">含鉄泉とは<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="ganyouso-sen.html">含よう素泉とは<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="./#senshitsu">泉質の解説<span class="art-related-link-arrow">→</span></a>
+      <a class="art-related-link" href="../quiz.html">温泉クイズ<span class="art-related-link-arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<section class="art-refs">
+  <div class="art-refs-in">
+    <p class="art-refs-label">参考・出典</p>
+    <ul class="art-refs-list">
+      <li><a href="https://www.spa.or.jp/onsen/3977/" target="_blank" rel="noopener">一般社団法人 日本温泉協会「温泉の色」</a>（2020年2月21日公開）</li>
+      <li><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener">一般社団法人 日本温泉協会「温泉の泉質のいろいろ」</a></li>
+    </ul>
+  </div>
+</section>
+{toru('<div class="art-notice">', "</div>")}
+
+{toru('<footer class="art-footer">', "</footer>")}
+{toru("<script>\n(function(){\n  var t=document.getElementById('navToggle');", "</script>")}
+{JS}
+</body>
+</html>
+"""
+open(ROOT + "/articles/yu-no-iro.html", "w", encoding="utf-8").write(head)
+
+# スマホで見るための単体（サイトの外でも開ける。確認用）
+solo = imgs(HTML, lambda k: "data:image/webp;base64," + base64.b64encode(open(ROOT + f"/img/tameshi/kao-{k}.webp", "rb").read()).decode())
+js = JS.replace("'../onsen-", "'https://yuzukan.net/onsen-").replace("'onsen-sento-chigai.html'", "'https://yuzukan.net/articles/onsen-sento-chigai.html'").replace("'ganyouso-sen.html'", "'https://yuzukan.net/articles/ganyouso-sen.html'")
+open(OUT, "w", encoding="utf-8").write(f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湯の色あそび（見本）</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>body{{margin:0;padding:28px 24px 60px;font-family:"Zen Maru Gothic",sans-serif;color:#1c1008;background:#fff;}}main{{max-width:640px;margin:0 auto;}}h1{{font-size:28px;margin:0 0 20px;}}.art-h2{{font-size:20px;font-weight:700;margin:0 0 20px;}}.art-note{{font-size:15px;line-height:1.9;color:#5a3e1a;margin:20px 0 0;}}
+{CSS}</style></head><body><main><h1>湯の色あそび</h1>{solo}</main>{js}</body></html>""")
+print("ok", len(head))
