@@ -18,7 +18,7 @@ peb = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.55:.1f}" fill="#ddd
 KAO = ["normal", "steam", "happy"]
 kao = "".join(f'<image class="tm-kao{" on" if k == "normal" else ""}" data-kao="{k}" href="IMG:{k}" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/>' for k in KAO)
 tsubu = "".join(f'<circle cx="{x}" cy="{y}" r="{rr}"/>' for x, y, rr in [(70, 176, 2.4), (88, 196, 1.8), (104, 214, 2.2), (132, 224, 1.7), (168, 228, 2.4), (206, 226, 1.8), (240, 218, 2.3), (272, 202, 1.8), (292, 182, 2.4), (282, 160, 1.7), (78, 158, 1.8), (254, 228, 1.6), (120, 200, 1.6), (296, 196, 1.6)])
-SVG = f'''<svg class="tm-zu" viewBox="0 56 360 214" role="button" tabindex="0" aria-label="露天風呂に入る、ゆずかんくん。左右の矢印キーでゆらすと、湯が空気にふれます">
+SVG = f'''<svg class="tm-zu" viewBox="0 84 360 186" role="button" tabindex="0" aria-label="露天風呂に入る、ゆずかんくん。左右の矢印キーでゆらすと、湯が空気にふれます">
 <defs><clipPath id="tmKubi"><path d="M160 100H480V306H455C400 352 240 352 185 306H160Z"/></clipPath><clipPath id="tmFuchi"><ellipse cx="180" cy="178" rx="132.5" ry="55.5"/></clipPath></defs>
 {rocks(0, 178)}
 <ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="{INK}" stroke-width="2.5"/>
@@ -26,7 +26,7 @@ SVG = f'''<svg class="tm-zu" viewBox="0 56 360 214" role="button" tabindex="0" a
 <ellipse class="tm-yu" cx="180" cy="178" rx="132.5" ry="55.5" fill="#a8d3e6" fill-opacity=".38"/>
 <g class="tm-tsubu" clip-path="url(#tmFuchi)" opacity="0">{tsubu}</g>
 <g clip-path="url(#tmFuchi)"><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2" opacity="0"/></g>
-<g class="tm-yure"><g class="tm-puka"><g transform="translate(-18.4 -13.7) scale(.62)">{kao}
+<g class="tm-yure"><g class="tm-puka"><g transform="translate(26.4 31.1) scale(.48)">{kao}
 <path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
 <path d="M455 306C400 352 240 352 185 306" fill="none" stroke="{INK}" stroke-width="2.5" stroke-opacity=".5" stroke-linecap="round"/>
 <path d="M492 314C440 380 200 380 148 314" fill="none" stroke="#fff" stroke-width="4.5" stroke-opacity=".75" stroke-linecap="round"/></g></g></g>
@@ -178,11 +178,11 @@ JS = r'''<!--tameshi-js--><script>
     kaku(k);el.classList.toggle('yureru',!!mono&&!kuki&&kawaru());
   }
   /* 湯の中の、しぶきを上げる場所（図の中の位置）を、画面の位置になおす */
-  function gamen(x,y){var r=zu.getBoundingClientRect();return [r.left+x/360*r.width,r.top+(y-56)/214*r.height];}
+  function gamen(x,y){var r=zu.getBoundingClientRect();return [r.left+x/360*r.width,r.top+(y-84)/186*r.height];}
   function ireru(b,dx,dy,pt){
     var ic=b.querySelector('.tm-e'),r=zu.getBoundingClientRect();
     ic.style.transform='';var q=ic.getBoundingClientRect(),bx=q.left+q.width/2,by=q.top+q.height/2;
-    var sx=pt?Math.max(78,Math.min(282,(pt.x-r.left)/r.width*360)):((hidari=!hidari)?92:268),sy=Math.abs(sx-180)<82?224:206,g=gamen(sx,sy),tx=g[0]-bx,ty=g[1]-by;
+    var sx=pt?Math.max(78,Math.min(282,(pt.x-r.left)/r.width*360)):((hidari=!hidari)?92:268),sy=Math.abs(sx-180)<66?224:206,g=gamen(sx,sy),tx=g[0]-bx,ty=g[1]-by;
     function owaru(){
       ic.style.transform='';
       mono=b.dataset.mono;
@@ -223,7 +223,7 @@ JS = r'''<!--tameshi-js--><script>
     raf2=requestAnimationFrame(f);
   }
   function mazeru(d){
-    var now=Date.now();if(now-waT>380&&d>0){waT=now;pochan(180+off+(off>0?82:-82),204);}
+    var now=Date.now();if(now-waT>380&&d>0){waT=now;pochan(180+off+(off>0?66:-66),204);}
     if(!mono||kuki||!kawaru())return;
     if(!susumi){el.classList.add('te');kao('steam');T.textContent='空気にふれています…';P.textContent='';H.innerHTML='';}
     susumi=Math.min(1,susumi+d);aida(susumi);
