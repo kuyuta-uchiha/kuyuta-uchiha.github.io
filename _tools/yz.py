@@ -382,6 +382,35 @@ def build_hero_figs():
     return n
 
 
+# 温泉地ページの絵（img/hero/onsen-名前.webp）。何を描いた絵かを書く。絵の下に小さく出る
+ONSEN_E = {
+    "kusatsu": "湯畑",
+}
+
+
+def build_onsen_figs():
+    """温泉地ページに img/hero/onsen-名前.webp があれば、題名と所在地のすぐ下へ入れる。無ければ外す。湯ふだを組んだあとに動かす。"""
+    n = 0
+    for p in pages():
+        if not re.fullmatch(r"onsen-(?!list)[a-z0-9-]+\.html", p):
+            continue
+        s = read(p)
+        s2 = re.sub(r"    <!--yz:onsenfig-->.*?<!--/yz:onsenfig-->\n", "", s, flags=re.S)
+        key = p[6:-5]
+        rel = f"img/hero/onsen-{key}.webp"
+        if os.path.exists(os.path.join(ROOT, rel)):
+            what = ONSEN_E[key]
+            w, h = webp_info(os.path.join(ROOT, rel))[:2]
+            fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}" alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
+                   f'<figcaption>{what}</figcaption></figure><!--/yz:onsenfig-->\n')
+            m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
+            s2 = s2[:m.end()] + fig + s2[m.end():]
+            n += 1
+        if s2 != s:
+            write(p, s2)
+    return n
+
+
 # 題名の中で、折り返してよい位置（<wbr>）。読点やかっこの無い長い言葉だけ、ここに足す。
 # 左が元の文字、右が <wbr> を入れた形。この位置と、読点・句点の後ろ、開きかっこの前が、まとまりの区切りになる（phrase_title）。
 TITLE_BREAKS = [
@@ -622,6 +651,7 @@ def build():
     print(f"build: 湯めぐり帳 {yumeguri.build(sys.modules[__name__])} 温泉地")
     import card
     print(f"build: 湯ふだ {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
+    print(f"build: 温泉地の絵 {build_onsen_figs()} ページ（img/hero/onsen-*.webp から）")
     print(f"build: 色の決まり {build_iro()} ページ（css/iro.css）")
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     import og
@@ -698,6 +728,7 @@ def lint():
     listed = {e["url"] for e in ents}
     # 題名の絵（img/hero/）: 名前がページと合っているか、重すぎないか
     heroes = {hero_name(p) for p in ps if '<section class="art-hero">' in read(p)}
+    heroes |= {"onsen-" + k for k in ONSEN_E if f"onsen-{k}.html" in ps}  # 温泉地の絵（build_onsen_figs）
     for f in sorted(glob.glob(os.path.join(ROOT, "img", "hero", "*"))):
         b = os.path.basename(f)
         if not b.endswith(".webp"):

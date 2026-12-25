@@ -59,3 +59,8 @@
 @media(max-width:900px){.art-wrap>.art-main,.art-wrap>.sidebar{grid-column:1;grid-row:auto;}.art-wrap>.sidebar{margin-top:32px;}.art-wrap .toc{margin-bottom:16px;}}
 /* 目次から小さい見出しへ飛んだとき、上の帯（約69px）に隠れないようにする。大きい見出しは上に余白があるので要らない */
 .art-main h3[id]{scroll-margin-top:96px;}
+/* 温泉地の絵（題名と湯ふだの間）。黒インクの線画だけ。枠や色は付けない */
+.onsen-fig{margin:8px 0 0;}
+.onsen-fig img{display:block;width:100%;height:auto;}
+.onsen-fig figcaption{margin-top:6px;font-size:15px;line-height:1.6;letter-spacing:2px;color:#5a3e1a;text-align:center;}
+.onsen-fig+.sq-card,.onsen-fig~.sq-card{margin-top:24px;}

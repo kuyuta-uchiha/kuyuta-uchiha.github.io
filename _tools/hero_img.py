@@ -7,6 +7,7 @@
 
 名前は、ページのファイル名から .html を取ったもの（articles/iou-sen.html なら iou-sen）。
 診断のタイプ別ページだけ、shindan-キー（shindan/sulfur.html なら shindan-sulfur）。
+温泉地ページは onsen-名前（onsen-kusatsu.html なら onsen-kusatsu）。何の絵かを yz.py の ONSEN_E に1行足す。左右の余白も切り詰め、横幅は 1100px。
 置いたあと python3 _tools/yz.py all を回すと、題名の下に絵が入る。
 
 元の画像は PNG・JPG・WebP のどれでもよい。
@@ -58,6 +59,23 @@ def trim_rows(src, w, h, alpha):
     return top, max(2, (bottom - top) // 2 * 2)
 
 
+def trim_cols(src, w, h, top, ch, alpha):
+    """絵のある列の範囲を返す（左端, 幅）。温泉地ページは絵を置く幅がせまいので、左右の余白も切り詰める。"""
+    n = 240
+    m = max(1, round(n * ch / w))
+    fmt = "rgba" if alpha else "rgb24"
+    b = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", src, "-vf", f"crop=iw:{ch}:0:{top},scale={n}:{m}:flags=area",
+                        "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", fmt, "-"], capture_output=True).stdout
+    step = 4 if alpha else 3
+    ink = [x for x in range(n) if any((b[(y * n + x) * 4 + 3] > 24) if alpha else (min(b[(y * n + x) * 3:(y * n + x) * 3 + 3]) < 225) for y in range(m))]
+    if not ink:
+        return 0, w
+    left = max(0, int(ink[0] * w / n - 0.012 * w))
+    right = min(w, int((ink[-1] + 1) * w / n + 0.012 * w))
+    left -= left % 2
+    return left, (right - left) // 2 * 2
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -73,10 +91,12 @@ def main():
     if abs(w / h - 16 / 9) > 0.12:
         print(f"注意: 縦横の比が 16:9 から離れています（{w}x{h}）。そのまま置きます。")
     top, ch = trim_rows(src, w, h, alpha)
-    crop = f"crop=iw:{ch}:0:{top},"
+    onsen = name.startswith("onsen-")
+    left, cw = trim_cols(src, w, h, top, ch, alpha) if onsen else (0, w)
+    crop = f"crop={cw}:{ch}:{left}:{top},"
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, "a.png")
-        for width in (1400, 1200):
+        for width in ((1100, 900) if onsen else (1400, 1200)):
             vf = crop + f"scale='min({width},iw)':-2:flags=lanczos"
             if alpha:
                 run("ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", vf + ",format=rgba", "-frames:v", "1", png)
