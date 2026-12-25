@@ -178,6 +178,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .jmap-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:center;}
 .jmap-svg-wrap{position:relative;}
 .jmap-svg-wrap svg{display:block;width:100%;height:auto;}
+.jmap-moto{margin:10px 0 0;font-size:15px;line-height:1.6;color:#5a3e1a;text-align:center;text-wrap:balance;}
+.jmap-moto a{color:inherit;}
+.jmap-moto span{display:inline-block;}
 .jmap-region{fill:#d4c8b4;stroke:#f7f1e8;stroke-width:2.5;cursor:pointer;transition:fill .22s;stroke-linejoin:round;}
 .jmap-region:hover,.jmap-region.active{fill:#c49a80;}
 .jmap-panel{color:var(--ink);padding-top:8px;}
@@ -651,6 +654,7 @@ const TRIVIA=[
         <g id="regionsLayer"></g>
         <g id="onsenPins"></g>
       </svg>
+      <p class="jmap-moto"><span>地図：<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">地球地図日本</a></span><span>（国土地理院）を加工して作成</span></p>
     </div>
     <div class="jmap-panel" id="jmapPanel">
       <p class="jmap-panel-hint">地域を選んでください</p>
