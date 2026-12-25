@@ -34,16 +34,10 @@
 @media(max-width:800px){.ha-cards{grid-template-columns:1fr;gap:32px;}.ha-video{margin-bottom:40px;border-radius:12px;}}
 /*tameshi*/
 .tm{margin:8px auto 0;max-width:460px;}
-.tm-butai{background:#f7f1e8;border-radius:20px;padding:22px 8px 0;-webkit-user-select:none;user-select:none;}
+.tm-butai{background:#f7f1e8;border-radius:20px;padding:22px 8px 6px;-webkit-user-select:none;user-select:none;}
 .tm-narabi{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;}
 .tm-narabi .tm-mono:nth-child(1),.tm-narabi .tm-mono:nth-child(6){transform:translateY(18px);}
 .tm-narabi .tm-mono:nth-child(2),.tm-narabi .tm-mono:nth-child(5){transform:translateY(6px);}
-.tm-ishi{position:absolute;left:50%;top:35px;width:54px;height:15px;margin-left:-27px;z-index:1;pointer-events:none;}
-.tm-shita{position:relative;z-index:2;display:flex;justify-content:flex-end;margin-top:-10px;padding:0 10px 8px;}
-.tm-mono.tm-oke{flex-direction:row;align-items:center;gap:6px;min-height:44px;}
-.tm-oke .tm-e,.tm-oke .tm-e svg{width:34px;height:34px;}
-.tm-oke .tm-e{cursor:pointer;touch-action:auto;}
-.tm-na1{font-size:15px;font-weight:700;white-space:nowrap;}
 .tm-mono{font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;padding:0;margin:0;border:0;background:none;color:#1c1008;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0;}
 .tm-e{display:block;width:44px;height:44px;position:relative;z-index:3;touch-action:none;cursor:grab;}
 .tm-e svg{display:block;width:44px;height:44px;overflow:visible;transition:opacity .3s ease;pointer-events:none;}
@@ -78,7 +72,7 @@
 .tm-kekka p{font-size:17px;line-height:1.9;margin:0;color:#1c1008;}
 .tm-kekka .tm-hon{margin-top:12px;}
 .tm-kekka a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
-@media(max-width:359px){.tm-narabi .tm-e,.tm-narabi .tm-e svg{width:36px;height:36px;}.tm-narabi .tm-ishi{top:28px;width:42px;height:13px;margin-left:-21px;}}
+@media(max-width:359px){.tm-narabi .tm-e,.tm-narabi .tm-e svg{width:38px;height:38px;}}
 @media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu,.tm-e svg{transition:none;}.tm-puka,.tm-tsubu circle,.tm-yl,.tm-yr{animation:none;}}
 /*/tameshi*/
 </style>
@@ -197,22 +191,22 @@
 <!--tameshi-->
 <section class="art-section" id="tameshi">
   <h2 class="art-h2">湯の色を、ためしてみる</h2>
-  <p class="art-p">まっさらな湯に、ゆずかんくんが入っています。石の上のものを湯に入れて、ゆずかんくんを左右に<span class="tm-nw">ゆらしてみてください。</span></p>
+  <p class="art-p">まっさらな湯に、ゆずかんくんが入っています。上にならんだものを湯に入れて、ゆずかんくんを左右に<span class="tm-nw">ゆらしてみてください。</span></p>
   <div class="tm" id="tm">
     <div class="tm-butai">
       <div class="tm-narabi" role="group" aria-label="湯に入れるもの">
-      <button type="button" class="tm-mono" data-mono="s" aria-pressed="false"><svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#e9d24f" d="M7 51L13 27L23 35L30 13L40 32L46 51Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M23 35L26 51M30 13L33 37L40 32M33 37L36 51"/></svg></span><span class="tm-na">硫黄</span></button>
-      <button type="button" class="tm-mono" data-mono="fe" aria-pressed="false"><svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#9a5a3a" d="M6 51C4 41 9 31 19 29C25 20 38 22 41 31C48 35 49 46 46 51Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M19 29C22 33 21 38 17 41M41 31C37 33 35 37 37 42"/></svg></span><span class="tm-na">鉄</span></button>
-      <button type="button" class="tm-mono" data-mono="yo" aria-pressed="false"><svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#b89466" d="M26 9C34 21 41 29 41 37A15 15 0 0 1 11 37C11 29 18 21 26 9Z"/><path stroke="#fff" stroke-width="2.4" stroke-opacity=".8" d="M18 37A8 8 0 0 0 24 45"/></svg></span><span class="tm-na">よう素</span></button>
-      <button type="button" class="tm-mono" data-mono="pl" aria-pressed="false" aria-label="大昔の植物"><svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 51C26 38 27 22 30 6"/><path fill="#5a4326" d="M26.0 47C18 38 10 39 7 35C14 33 22 36 26.0 47Z"/><path fill="#5a4326" d="M26.3 44C34 34 42 35 45 31C38 29 31 33 26.3 44Z"/><path fill="#5a4326" d="M26.5 37C17 28 10 29 8 25C14 23 22 26 26.5 37Z"/><path fill="#5a4326" d="M26.8 34C35 24 42 25 44 21C38 19 31 23 26.8 34Z"/><path fill="#5a4326" d="M27.0 27C16 18 10 19 9 15C14 13 22 16 27.0 27Z"/><path fill="#5a4326" d="M27.3 24C36 14 42 15 43 11C38 9 31 13 27.3 24Z"/></svg></span><span class="tm-na">植物</span></button>
-      <button type="button" class="tm-mono" data-mono="ke" aria-pressed="false" aria-label="メタけい酸"><svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#8fd6ee" d="M26 7L41 27L26 51L11 27Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M11 27H41M26 7L20 27L26 51M26 7L32 27L26 51"/></svg></span><span class="tm-na">けい酸</span></button>
-      <button type="button" class="tm-mono" data-mono="doro" aria-pressed="false"><svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#a39f93" d="M3 51C5 39 13 36 18 39C20 28 34 28 36 38C43 34 49 41 49 51Z"/><path stroke-width="1.6" stroke-opacity=".55" d="M16 46H17M27 42H28M38 46H39"/></svg></span><span class="tm-na">泥</span></button>
+      <button type="button" class="tm-mono" data-mono="s" aria-pressed="false"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#e9d24f" d="M7 51L13 27L23 35L30 13L40 32L46 51Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M23 35L26 51M30 13L33 37L40 32M33 37L36 51"/></svg></span><span class="tm-na">硫黄</span></button>
+      <button type="button" class="tm-mono" data-mono="fe" aria-pressed="false"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#9a5a3a" d="M6 51C4 41 9 31 19 29C25 20 38 22 41 31C48 35 49 46 46 51Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M19 29C22 33 21 38 17 41M41 31C37 33 35 37 37 42"/></svg></span><span class="tm-na">鉄</span></button>
+      <button type="button" class="tm-mono" data-mono="yo" aria-pressed="false"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#b89466" d="M26 9C34 21 41 29 41 37A15 15 0 0 1 11 37C11 29 18 21 26 9Z"/><path stroke="#fff" stroke-width="2.4" stroke-opacity=".8" d="M18 37A8 8 0 0 0 24 45"/></svg></span><span class="tm-na">よう素</span></button>
+      <button type="button" class="tm-mono" data-mono="pl" aria-pressed="false" aria-label="大昔の植物"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 51C26 38 27 22 30 6"/><path fill="#5a4326" d="M26.0 47C18 38 10 39 7 35C14 33 22 36 26.0 47Z"/><path fill="#5a4326" d="M26.3 44C34 34 42 35 45 31C38 29 31 33 26.3 44Z"/><path fill="#5a4326" d="M26.5 37C17 28 10 29 8 25C14 23 22 26 26.5 37Z"/><path fill="#5a4326" d="M26.8 34C35 24 42 25 44 21C38 19 31 23 26.8 34Z"/><path fill="#5a4326" d="M27.0 27C16 18 10 19 9 15C14 13 22 16 27.0 27Z"/><path fill="#5a4326" d="M27.3 24C36 14 42 15 43 11C38 9 31 13 27.3 24Z"/></svg></span><span class="tm-na">植物</span></button>
+      <button type="button" class="tm-mono" data-mono="ke" aria-pressed="false" aria-label="メタけい酸"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#8fd6ee" d="M26 7L41 27L26 51L11 27Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M11 27H41M26 7L20 27L26 51M26 7L32 27L26 51"/></svg></span><span class="tm-na">けい酸</span></button>
+      <button type="button" class="tm-mono" data-mono="doro" aria-pressed="false"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#a39f93" d="M3 51C5 39 13 36 18 39C20 28 34 28 36 38C43 34 49 41 49 51Z"/><path stroke-width="1.6" stroke-opacity=".55" d="M16 46H17M27 42H28M38 46H39"/></svg></span><span class="tm-na">泥</span></button>
       </div>
       <svg class="tm-zu" viewBox="0 56 360 214" role="button" tabindex="0" aria-label="露天風呂に入る、ゆずかんくん。左右の矢印キーでゆらすと、湯が空気にふれます">
 <defs><clipPath id="tmKubi"><path d="M160 100H480V306H455C400 352 240 352 185 306H160Z"/></clipPath><clipPath id="tmFuchi"><ellipse cx="180" cy="178" rx="132.5" ry="55.5"/></clipPath></defs>
 <ellipse cx="31.7" cy="162.7" rx="25.5" ry="16.6" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="60.7" cy="134.6" rx="25.3" ry="16.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="113.4" cy="115.1" rx="30.8" ry="13.2" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="179.3" cy="108.0" rx="23.6" ry="14.4" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="245.3" cy="114.8" rx="27.7" ry="17.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="298.4" cy="134.1" rx="29.5" ry="15.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="328.0" cy="162.1" rx="23.0" ry="13.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/>
 <ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="#1c1008" stroke-width="2.5"/>
-<g class="tm-soko"><ellipse cx="92" cy="172" rx="13" ry="7.2" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="128" cy="205" rx="11" ry="6.1" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="176" cy="218" rx="14" ry="7.7" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="232" cy="208" rx="12" ry="6.6" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="268" cy="178" rx="13" ry="7.2" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="236" cy="150" rx="10" ry="5.5" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="118" cy="150" rx="10" ry="5.5" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="70" cy="190" rx="8" ry="4.4" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="290" cy="196" rx="8" ry="4.4" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/></g>
+<g class="tm-soko"><ellipse cx="96" cy="176" rx="13" ry="7.2" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="150" cy="214" rx="13" ry="7.2" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="226" cy="212" rx="12" ry="6.6" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/><ellipse cx="270" cy="178" rx="12" ry="6.6" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/></g>
 <ellipse class="tm-yu" cx="180" cy="178" rx="132.5" ry="55.5" fill="#a8d3e6" fill-opacity=".38"/>
 <g class="tm-tsubu" clip-path="url(#tmFuchi)" opacity="0"><circle cx="70" cy="176" r="2.4"/><circle cx="88" cy="196" r="1.8"/><circle cx="104" cy="214" r="2.2"/><circle cx="132" cy="224" r="1.7"/><circle cx="168" cy="228" r="2.4"/><circle cx="206" cy="226" r="1.8"/><circle cx="240" cy="218" r="2.3"/><circle cx="272" cy="202" r="1.8"/><circle cx="292" cy="182" r="2.4"/><circle cx="282" cy="160" r="1.7"/><circle cx="78" cy="158" r="1.8"/><circle cx="254" cy="228" r="1.6"/><circle cx="120" cy="200" r="1.6"/><circle cx="296" cy="196" r="1.6"/></g>
 <g clip-path="url(#tmFuchi)"><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2" opacity="0"/></g>
@@ -223,7 +217,6 @@
 <g class="tm-yaji" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="tm-yl"><path d="M74 186L64 196L74 206" stroke="#fff" stroke-width="8"/><path d="M74 186L64 196L74 206" stroke="#1c1008" stroke-width="3.5"/></g><g class="tm-yr"><path d="M286 186L296 196L286 206" stroke="#fff" stroke-width="8"/><path d="M286 186L296 196L286 206" stroke="#1c1008" stroke-width="3.5"/></g></g>
 <ellipse cx="328.3" cy="193.3" rx="27.0" ry="17.0" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="299.3" cy="221.4" rx="30.0" ry="14.7" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="246.6" cy="240.9" rx="23.0" ry="13.1" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="180.7" cy="248.0" rx="29.3" ry="15.8" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="114.7" cy="241.2" rx="27.9" ry="16.7" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="61.6" cy="221.9" rx="23.5" ry="13.8" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/><ellipse cx="32.0" cy="193.9" rx="30.8" ry="13.6" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.5"/>
 </svg>
-      <div class="tm-shita"><button type="button" class="tm-mono tm-oke" id="tmModosu"><span class="tm-e"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#1c1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path fill="#dcc9a2" d="M8 26H44L40 51H12Z"/><ellipse cx="26" cy="26" rx="18" ry="4.5" fill="#a8d3e6"/><path stroke-width="1.8" d="M9.3 34H42.7M10.8 44H41.2"/></svg></span><span class="tm-na1">湯をかえる</span></button></div>
     </div>
     <div class="tm-kekka" aria-live="polite"><h3 id="tmT"></h3><p id="tmP"></p><p class="tm-hon" id="tmH"></p></div>
   </div>
@@ -344,7 +337,6 @@
 (function(){
   var el=document.getElementById('tm');if(!el)return;
   var zu=el.querySelector('.tm-zu'),yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),tsubu=el.querySelector('.tm-tsubu'),yure=el.querySelector('.tm-yure'),wa=el.querySelectorAll('.tm-wa');
-  var oke=document.getElementById('tmModosu');
   var T=document.getElementById('tmT'),P=document.getElementById('tmP'),H=document.getElementById('tmH');
   var mono='',kuki=false,susumi=0,off=0,raf=0,raf2=0,timer=0,hidari=false,owari=0,waT=0;
   var shizuka=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -366,7 +358,7 @@
     if(mono==='yo')return k?['usucha','happy','うす茶色に、変わりました','よう素の成分が酸化すると、うす茶色に見えるそうです。','本物の湯: 千葉県の茂原地区の温泉。<span class="tm-nw">読みもの: '+a('含よう素泉とは','ganyouso-sen.html')+'</span>']:['toumei','normal','色は、まだ変わりません',YURASU,''];
     if(mono==='ke')return ['ao','happy','すんだ青色です','メタけい酸が多い、高温の温泉で見られる色です。光の反射などで、色あいが変わるようです。','本物の湯: '+a('別府温泉','../onsen-beppu.html')+'の一部'];
     if(mono==='doro')return ['hai','happy','灰色がかった白です','泥や粘土をふくむ湯は、乳白色から灰白色に見えます。','本物の湯: 熊本県の'+a('地獄温泉','../onsen-jigoku.html')];
-    return ['toumei','normal','まっさらな湯です','石の上から、ひとつどうぞ。押すか、つまんで運べます。',''];
+    return ['toumei','normal','まっさらな湯です','ひとつ選んで、湯へどうぞ。押すか、つまんで運べます。',''];
   }
   function kekka(k){return moto(k);}
   function kawaru(){var p=kekka(false),q=kekka(true);return p[0]!==q[0]||p[2]!==q[2];}
@@ -436,13 +428,6 @@
     ic.addEventListener('pointerup',function(e){hanasu(e,false);});
     ic.addEventListener('pointercancel',function(e){hanasu(e,true);});
     b.addEventListener('click',function(){if(Date.now()-owari<450)return;if(b.getAttribute('aria-pressed')==='true')dasu(b);else ireru(b,0,0,null);});
-  });
-  oke.addEventListener('click',function(){
-    mono='';kuki=false;susumi=0;clearTimeout(timer);el.classList.remove('te','yureru');
-    var ic=oke.querySelector('.tm-e');
-    if(shizuka||!ic.animate){draw();return;}
-    ic.animate([{transform:'rotate(0)'},{transform:'rotate(-28deg)',offset:.4},{transform:'rotate(0)'}],{duration:520,easing:'ease-in-out'});
-    yu.setAttribute('fill-opacity',0);tsubu.setAttribute('opacity',0);soko.style.opacity=1;timer=setTimeout(draw,460);
   });
   /* ゆずかんくんを左右にゆらすと、湯が空気にふれる */
   function ugokasu(n){off=n;yure.setAttribute('transform','translate('+n.toFixed(1)+' 0)');}

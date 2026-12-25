@@ -14,7 +14,7 @@ def rocks(lo, hi):
     return o
 
 peb = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.55:.1f}" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/>'
-              for x, y, r in [(92, 172, 13), (128, 205, 11), (176, 218, 14), (232, 208, 12), (268, 178, 13), (236, 150, 10), (118, 150, 10), (70, 190, 8), (290, 196, 8)])
+              for x, y, r in [(96, 176, 13), (150, 214, 13), (226, 212, 12), (270, 178, 12)])
 KAO = ["normal", "steam", "happy"]
 kao = "".join(f'<image class="tm-kao{" on" if k == "normal" else ""}" data-kao="{k}" href="IMG:{k}" x="160" y="100" width="320" height="260" clip-path="url(#tmKubi)"/>' for k in KAO)
 tsubu = "".join(f'<circle cx="{x}" cy="{y}" r="{rr}"/>' for x, y, rr in [(70, 176, 2.4), (88, 196, 1.8), (104, 214, 2.2), (132, 224, 1.7), (168, 228, 2.4), (206, 226, 1.8), (240, 218, 2.3), (272, 202, 1.8), (292, 182, 2.4), (282, 160, 1.7), (78, 158, 1.8), (254, 228, 1.6), (120, 200, 1.6), (296, 196, 1.6)])
@@ -44,12 +44,10 @@ E = {
  "yo": e('<path fill="#b89466" d="M26 9C34 21 41 29 41 37A15 15 0 0 1 11 37C11 29 18 21 26 9Z"/><path stroke="#fff" stroke-width="2.4" stroke-opacity=".8" d="M18 37A8 8 0 0 0 24 45"/>'),
  "ke": e('<path fill="#8fd6ee" d="M26 7L41 27L26 51L11 27Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M11 27H41M26 7L20 27L26 51M26 7L32 27L26 51"/>'),
  "doro": e('<path fill="#a39f93" d="M3 51C5 39 13 36 18 39C20 28 34 28 36 38C43 34 49 41 49 51Z"/><path stroke-width="1.6" stroke-opacity=".55" d="M16 46H17M27 42H28M38 46H39"/>'),
- "oke": e('<path fill="#dcc9a2" d="M8 26H44L40 51H12Z"/><ellipse cx="26" cy="26" rx="18" ry="4.5" fill="#a8d3e6"/><path stroke-width="1.8" d="M9.3 34H42.7M10.8 44H41.2"/>'),
 }
-ISHI = '<svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg>'
 def mono(k, na, attr):
-    return f'<button type="button" class="tm-mono" {attr}>{ISHI}<span class="tm-e">{E[k]}</span><span class="tm-na">{na}</span></button>'
-# 湯の奥の石の上に、一列でならべる。名前は1行にそろえる（正式な名前は、結果の文と読み上げ用の名前に書く）。
+    return f'<button type="button" class="tm-mono" {attr}><span class="tm-e">{E[k]}</span><span class="tm-na">{na}</span></button>'
+# 湯の上に、一列でならべる。名前は1行にそろえる（正式な名前は、結果の文と読み上げ用の名前に書く）。
 # 左の3つは、ゆらすと色が変わるもの。右の3つは、入れたときから色がついているもの。
 NARABI = "\n      ".join([
     mono("s", "硫黄", 'data-mono="s" aria-pressed="false"'),
@@ -59,20 +57,12 @@ NARABI = "\n      ".join([
     mono("ke", "けい酸", 'data-mono="ke" aria-pressed="false" aria-label="メタけい酸"'),
     mono("doro", "泥", 'data-mono="doro" aria-pressed="false"'),
 ])
-OKE = f'<button type="button" class="tm-mono tm-oke" id="tmModosu"><span class="tm-e">{E["oke"]}</span><span class="tm-na1">湯をかえる</span></button>'
-
 CSS = '''/*tameshi*/
 .tm{margin:8px auto 0;max-width:460px;}
-.tm-butai{background:#f7f1e8;border-radius:20px;padding:22px 8px 0;-webkit-user-select:none;user-select:none;}
+.tm-butai{background:#f7f1e8;border-radius:20px;padding:22px 8px 6px;-webkit-user-select:none;user-select:none;}
 .tm-narabi{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;}
 .tm-narabi .tm-mono:nth-child(1),.tm-narabi .tm-mono:nth-child(6){transform:translateY(18px);}
 .tm-narabi .tm-mono:nth-child(2),.tm-narabi .tm-mono:nth-child(5){transform:translateY(6px);}
-.tm-ishi{position:absolute;left:50%;top:35px;width:54px;height:15px;margin-left:-27px;z-index:1;pointer-events:none;}
-.tm-shita{position:relative;z-index:2;display:flex;justify-content:flex-end;margin-top:-10px;padding:0 10px 8px;}
-.tm-mono.tm-oke{flex-direction:row;align-items:center;gap:6px;min-height:44px;}
-.tm-oke .tm-e,.tm-oke .tm-e svg{width:34px;height:34px;}
-.tm-oke .tm-e{cursor:pointer;touch-action:auto;}
-.tm-na1{font-size:15px;font-weight:700;white-space:nowrap;}
 .tm-mono{font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;padding:0;margin:0;border:0;background:none;color:#1c1008;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0;}
 .tm-e{display:block;width:44px;height:44px;position:relative;z-index:3;touch-action:none;cursor:grab;}
 .tm-e svg{display:block;width:44px;height:44px;overflow:visible;transition:opacity .3s ease;pointer-events:none;}
@@ -107,21 +97,20 @@ CSS = '''/*tameshi*/
 .tm-kekka p{font-size:17px;line-height:1.9;margin:0;color:#1c1008;}
 .tm-kekka .tm-hon{margin-top:12px;}
 .tm-kekka a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,16,8,.45);}
-@media(max-width:359px){.tm-narabi .tm-e,.tm-narabi .tm-e svg{width:36px;height:36px;}.tm-narabi .tm-ishi{top:28px;width:42px;height:13px;margin-left:-21px;}}
+@media(max-width:359px){.tm-narabi .tm-e,.tm-narabi .tm-e svg{width:38px;height:38px;}}
 @media(prefers-reduced-motion:reduce){.tm-yu,.tm-soko,.tm-tsubu,.tm-e svg{transition:none;}.tm-puka,.tm-tsubu circle,.tm-yl,.tm-yr{animation:none;}}
 /*/tameshi*/'''
 
 HTML = f'''<!--tameshi-->
 <section class="art-section" id="tameshi">
   <h2 class="art-h2">湯の色を、ためしてみる</h2>
-  <p class="art-p">まっさらな湯に、ゆずかんくんが入っています。石の上のものを湯に入れて、ゆずかんくんを左右に<span class="tm-nw">ゆらしてみてください。</span></p>
+  <p class="art-p">まっさらな湯に、ゆずかんくんが入っています。上にならんだものを湯に入れて、ゆずかんくんを左右に<span class="tm-nw">ゆらしてみてください。</span></p>
   <div class="tm" id="tm">
     <div class="tm-butai">
       <div class="tm-narabi" role="group" aria-label="湯に入れるもの">
       {NARABI}
       </div>
       {SVG}
-      <div class="tm-shita">{OKE}</div>
     </div>
     <div class="tm-kekka" aria-live="polite"><h3 id="tmT"></h3><p id="tmP"></p><p class="tm-hon" id="tmH"></p></div>
   </div>
@@ -134,7 +123,6 @@ JS = r'''<!--tameshi-js--><script>
 (function(){
   var el=document.getElementById('tm');if(!el)return;
   var zu=el.querySelector('.tm-zu'),yu=el.querySelector('.tm-yu'),soko=el.querySelector('.tm-soko'),tsubu=el.querySelector('.tm-tsubu'),yure=el.querySelector('.tm-yure'),wa=el.querySelectorAll('.tm-wa');
-  var oke=document.getElementById('tmModosu');
   var T=document.getElementById('tmT'),P=document.getElementById('tmP'),H=document.getElementById('tmH');
   var mono='',kuki=false,susumi=0,off=0,raf=0,raf2=0,timer=0,hidari=false,owari=0,waT=0;
   var shizuka=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -156,7 +144,7 @@ JS = r'''<!--tameshi-js--><script>
     if(mono==='yo')return k?['usucha','happy','うす茶色に、変わりました','よう素の成分が酸化すると、うす茶色に見えるそうです。','本物の湯: 千葉県の茂原地区の温泉。<span class="tm-nw">読みもの: '+a('含よう素泉とは','ganyouso-sen.html')+'</span>']:['toumei','normal','色は、まだ変わりません',YURASU,''];
     if(mono==='ke')return ['ao','happy','すんだ青色です','メタけい酸が多い、高温の温泉で見られる色です。光の反射などで、色あいが変わるようです。','本物の湯: '+a('別府温泉','../onsen-beppu.html')+'の一部'];
     if(mono==='doro')return ['hai','happy','灰色がかった白です','泥や粘土をふくむ湯は、乳白色から灰白色に見えます。','本物の湯: 熊本県の'+a('地獄温泉','../onsen-jigoku.html')];
-    return ['toumei','normal','まっさらな湯です','石の上から、ひとつどうぞ。押すか、つまんで運べます。',''];
+    return ['toumei','normal','まっさらな湯です','ひとつ選んで、湯へどうぞ。押すか、つまんで運べます。',''];
   }
   function kekka(k){return moto(k);}
   function kawaru(){var p=kekka(false),q=kekka(true);return p[0]!==q[0]||p[2]!==q[2];}
@@ -226,13 +214,6 @@ JS = r'''<!--tameshi-js--><script>
     ic.addEventListener('pointerup',function(e){hanasu(e,false);});
     ic.addEventListener('pointercancel',function(e){hanasu(e,true);});
     b.addEventListener('click',function(){if(Date.now()-owari<450)return;if(b.getAttribute('aria-pressed')==='true')dasu(b);else ireru(b,0,0,null);});
-  });
-  oke.addEventListener('click',function(){
-    mono='';kuki=false;susumi=0;clearTimeout(timer);el.classList.remove('te','yureru');
-    var ic=oke.querySelector('.tm-e');
-    if(shizuka||!ic.animate){draw();return;}
-    ic.animate([{transform:'rotate(0)'},{transform:'rotate(-28deg)',offset:.4},{transform:'rotate(0)'}],{duration:520,easing:'ease-in-out'});
-    yu.setAttribute('fill-opacity',0);tsubu.setAttribute('opacity',0);soko.style.opacity=1;timer=setTimeout(draw,460);
   });
   /* ゆずかんくんを左右にゆらすと、湯が空気にふれる */
   function ugokasu(n){off=n;yure.setAttribute('transform','translate('+n.toFixed(1)+' 0)');}
