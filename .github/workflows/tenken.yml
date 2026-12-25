@@ -1,9 +1,9 @@
-# ゆずかんの点検（_tools/tenken.py）。毎日0時すぎに、全ページを見る。出典は7日に1回、全部開く。
+# ゆずかんの点検（_tools/tenken.py）。毎日0時に、全ページを見る。出典は7日に1回、全部開く。
 # 結果は枝 tenken の kekka.md に置く。サイト（master）には何も書かない。
 name: tenken
 on:
   schedule:
-    - cron: "7 15 * * *" # 日本時間 0:07。ちょうど0時は混みあって遅れやすいので少しずらす
+    - cron: "0 15 * * *" # 日本時間 0:00。混みあうと始まりが遅れることがある
   workflow_dispatch:
     inputs:
       net:
