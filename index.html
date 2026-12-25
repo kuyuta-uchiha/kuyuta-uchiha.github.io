@@ -739,10 +739,10 @@ ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{
 const jmapData=[
   {name:'登別温泉',pref:'北海道',type:'硫黄泉・塩化物泉',url:'onsen-noboribetsu.html',region:'北海道',lngLat:[141.106,42.441]},
   {name:'乳頭温泉郷',pref:'秋田県',type:'硫黄泉ほか（宿ごとに違う）',url:'onsen-nyuto.html',region:'東北',lngLat:[140.717,39.783]},
-  {name:'蔵王温泉',pref:'山形県',type:'酸性泉 pH1.4',url:'onsen-zao.html',region:'東北',lngLat:[140.367,38.350]},
-  {name:'草津温泉',pref:'群馬県',type:'酸性泉 pH2.1',url:'onsen-kusatsu.html',region:'関東',lngLat:[138.595,36.619]},
+  {name:'蔵王温泉',pref:'山形県',type:'酸性泉・硫黄泉',url:'onsen-zao.html',region:'東北',lngLat:[140.367,38.350]},
+  {name:'草津温泉',pref:'群馬県',type:'酸性泉・硫黄泉',url:'onsen-kusatsu.html',region:'関東',lngLat:[138.595,36.619]},
   {name:'箱根温泉',pref:'神奈川県',type:'単純温泉・塩化物泉など',url:'onsen-hakone.html',region:'関東',lngLat:[139.100,35.233]},
-  {name:'有馬温泉',pref:'兵庫県',type:'塩化物泉（金泉）・炭酸水素塩泉（銀泉）',url:'onsen-arima.html',region:'近畿',lngLat:[135.250,34.800]},
+  {name:'有馬温泉',pref:'兵庫県',type:'塩化物泉・含鉄泉・二酸化炭素泉',url:'onsen-arima.html',region:'近畿',lngLat:[135.250,34.800]},
   {name:'別府温泉',pref:'大分県',type:'7種類の泉質・別府八湯',url:'onsen-beppu.html',region:'九州',lngLat:[131.500,33.283]},
   {name:'由布院温泉',pref:'大分県',type:'単純温泉・炭酸水素塩泉',url:'onsen-yufuin.html',region:'九州',lngLat:[131.367,33.233]},
 ];
@@ -848,10 +848,10 @@ const ARTICLES=[
   {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',img:'img/5.png',url:'onsen-arima.html'},
   {date:'2026-12-20',tag:'別府温泉',title:'別府温泉 — 8つの温泉地に、7種類の泉質が湧く',img:'img/tanjun-onsen.webp',url:'onsen-beppu.html'},
   {date:'2026-12-20',tag:'乳頭温泉',title:'乳頭温泉郷 — 乳頭山のふもとに点在する七つの湯',img:'img/3.png',url:'onsen-nyuto.html'},
-  {date:'2026-12-20',tag:'蔵王温泉',title:'蔵王温泉 — pH1.4の強酸性、姫の湯が肌をつるつるにする仕組み',img:'img/5.png',url:'onsen-zao.html'},
-  {date:'2026-12-10',tag:'草津温泉',title:'草津温泉の泉質を化学で読む — pH 1.6の正体',img:'img/3.png',url:'onsen-kusatsu.html'},
+  {date:'2026-12-20',tag:'蔵王温泉',title:'蔵王温泉 — 樹氷の山に湧く「姫の湯」が、強い酸性になる理由',img:'img/5.png',url:'onsen-zao.html'},
+  {date:'2026-12-10',tag:'草津温泉',title:'草津温泉 — 湯畑に湧く強い酸性の湯と、熱い湯を冷ます「湯もみ」',img:'img/3.png',url:'onsen-kusatsu.html'},
   {date:'2026-11-28',tag:'登別温泉',title:'登別温泉 — 地獄谷から、1日1万トンの湯',img:'img/5.png',url:'onsen-noboribetsu.html'},
-  {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉「美肌の湯」の正体はアルカリのけん化反応',img:'img/tanjun-onsen.webp',url:'onsen-yufuin.html'},
+  {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉 — 由布岳のふもとに湧く単純温泉と金鱗湖の朝霧',img:'img/tanjun-onsen.webp',url:'onsen-yufuin.html'},
 ];
 const tagColors={'温泉研究':'rgba(138,58,26,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#486e88;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(28,16,8,.06);color:var(--ink);','温泉の作法':'rgba(138,58,26,.12);color:var(--sage);','温泉文化':'rgba(160,128,80,.15);color:#7a5a2a;'};
 const nl=document.getElementById('newsList');

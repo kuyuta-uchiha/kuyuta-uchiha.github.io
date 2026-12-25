@@ -98,7 +98,7 @@ def article(yz, data, it, onsens, tpl):
             '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),
         sec("よくある質問", '    <div class="faq-list">\n' + faq + "\n    </div>"),
     ])
-    headline = it.get("title") or f"{name}とは——{it['title_feat']}"
+    headline = it["title"]
     title = headline + " | ゆずかん"
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
     iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", data["checked"]))
@@ -177,8 +177,10 @@ def build(yz):
     # 記事一覧
     idx = yz.read("articles/index.html")
     idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
+    # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
+    mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}"><div class="art-item-meta"><span class="art-item-tag">{e(tag)}</span></div>'
-                                           f'<p class="art-item-title">{e(title)}</p><p class="art-item-desc">{e(desc)}</p></a>')
+                                           f'<p class="art-item-title">{mato(title)}</p><p class="art-item-desc">{e(desc)}</p></a>')
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["lead"]) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
@@ -199,5 +201,13 @@ def build(yz):
              + (f'<section class="art-body" id="kuraberu" style="padding-bottom:0;">{h2("温泉地をくらべる")}{kurabe}</section>' if kurabe else "")
              + f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
              f'<section class="art-body" style="padding-bottom:0;">{h2("温泉地の読みもの")}</section>')
+    # 「温泉地の読みもの」は、各ページの題名と説明文から作る。手で書くと、ページを直したときに古い数字が残る
+    chi = ""
+    for slug in ["hakone", "arima", "beppu", "nyuto", "zao", "kusatsu", "noboribetsu", "yufuin"]:
+        s = yz.read(f"onsen-{slug}.html")
+        name, feat = html.unescape(re.search(r"<title>(.*?) \| ゆずかん</title>", s).group(1)).split("の泉質と特徴——")
+        desc = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1))
+        chi += item(f"../onsen-{slug}.html", name, f"{name} — {feat}", desc)
+    idx = re.sub(r'(<main class="art-body" id="articleList">).*?(</main>)', lambda m: m.group(1) + chi + m.group(2), idx, flags=re.S)
     put(yz, "articles/index.html", inject(idx, "senlist", block, '<main class="art-body" id="articleList">'))
     return len(items), len(visits)

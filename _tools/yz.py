@@ -792,6 +792,8 @@ def lint():
             titles.setdefault(tt, []).append(p)
             if len(tt) > 60:
                 W(f"title が長い（{len(tt)}字）")
+            if re.search(r"mg|ベクレル|溶存物質|イオン|リットル|pH ?\d", tt) and p != "articles/ph-toha.html":
+                W("title に単位や成分の数字がある（検索する人が知りたいことを先に書く）")
             if "温泉のトリセツ" in tt:
                 E("title に旧サイト名")
         if p not in NO_INDEX and 'name="robots" content="noindex' not in s:
