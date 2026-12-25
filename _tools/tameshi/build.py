@@ -129,9 +129,10 @@ HTML = f'''<section class="art-section" id="tameshi" aria-label="湯の色あそ
 </section>'''
 
 # 入口の札（読みものの一覧と、白くなる理由の記事に置く）。ゆずかんくんの絵は入れない（1画面に1人）
-def iri(href, cls=""):
+def iri(href, doko, cls=""):
+    # doko: どのページの入口が押されたか（GA4 の yu_iriguchi で数える。top・yomimono・kiji）
     e = "".join(f'<span>{E[k]}</span>' for k in ["s", "fe", "yo", "pl", "ke", "doro"])
-    return f'''<a class="tm-iri{cls}" href="{href}"><span class="tm-iri-e" aria-hidden="true">{e}</span><span class="tm-iri-t">湯の色あそび</span><span class="tm-iri-d"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></span><span class="tm-iri-b">あそんでみる　→</span></a>'''
+    return f'''<a class="tm-iri{cls}" href="{href}" onclick="if(window.gtag)gtag('event','yu_iriguchi',{{doko:'{doko}'}})"><span class="tm-iri-e" aria-hidden="true">{e}</span><span class="tm-iri-t">湯の色あそび</span><span class="tm-iri-d"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></span><span class="tm-iri-b">あそんでみる　→</span></a>'''
 IRI_CSS = '''/*tameshi*/
 .tm-iri{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px auto 0;max-width:460px;padding:28px 20px 30px;background:#f7f1e8;border-radius:20px;color:#1c1008;text-decoration:none;text-align:center;}
 .tm-iri-e{display:flex;justify-content:center;gap:10px;}
@@ -296,7 +297,7 @@ assert s.count(key) == 1
 s = s.replace(key, f"""<!--tameshi-->
 <section class="art-section" id="tameshi">
   <h2 class="art-h2">湯の色を、ためしてみる</h2>
-  {iri("yu-no-iro.html")}
+  {iri("yu-no-iro.html", "kiji")}
 </section>
 <!--/tameshi-->
 """ + key)
@@ -309,7 +310,7 @@ s = css_ireru(nuku(open(p, encoding="utf-8").read()), IRI_CSS)
 key = "<!--yz:senlist-->"
 assert s.count(key) == 1
 s = s.replace(key, f"""<!--tameshi-->
-<section class="art-body" id="asobi" style="padding-bottom:0;">{iri("yu-no-iro.html")}</section>
+<section class="art-body" id="asobi" style="padding-bottom:0;">{iri("yu-no-iro.html", "yomimono")}</section>
 <!--/tameshi-->
 """ + key)
 open(p, "w", encoding="utf-8").write(s)
@@ -320,7 +321,7 @@ s = css_ireru(nuku(open(p, encoding="utf-8").read()), IRI_CSS)
 key = '    <div class="sec-head"><h2>泉質から読む</h2>'
 assert s.count(key) == 1
 s = s.replace(key, f"""    <!--tameshi-->
-    <div id="asobi" style="margin:0 0 36px;">{iri("articles/yu-no-iro.html", " shiro")}</div>
+    <div id="asobi" style="margin:0 0 36px;">{iri("articles/yu-no-iro.html", "top", " shiro")}</div>
     <!--/tameshi-->
 """ + key)
 open(p, "w", encoding="utf-8").write(s)
