@@ -390,6 +390,7 @@ ONSEN_E = {
     "ginzan": "川ぞいの宿",
     "dogo": "道後温泉本館",
     "kinosaki": "川と柳",
+    "yufuin": "金鱗湖",
 }
 
 
