@@ -65,3 +65,5 @@
 .onsen-fig img{display:block;width:100%;height:auto;}
 .onsen-fig figcaption{margin-top:6px;font-size:15px;line-height:1.6;letter-spacing:2px;color:#5a3e1a;text-align:center;}
 .onsen-fig+.sq-card,.onsen-fig~.sq-card{margin-top:24px;}
+/* 泉質データの表の注（2026-12-25）。前は右はしの「備考」の列だった。パソコンでは本文の幅が約380pxなので、3列にすると1行に3〜4文字しか入らない。値の下に小さく置く */
+.art-main .td-note{display:block;margin-top:2px;font-size:15px;font-weight:400;line-height:1.8;color:var(--mist);}

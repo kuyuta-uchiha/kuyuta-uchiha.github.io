@@ -25,7 +25,10 @@ def load(yz):
 
 def onsen_cell(yz, url):
     m = re.search(r"<td>泉質</td>\s*<td>(.*?)</td>", yz.read(url), re.S)
-    return re.sub(r"<[^>]+>", "", m.group(1)) if m else ""
+    if not m:
+        return ""
+    v = re.sub(r'<span class="td-note">.*?</span>', "", m.group(1), flags=re.S)  # 値の下の注は、泉質の判定に使わない
+    return re.sub(r"<[^>]+>", "", v)
 
 
 def inject(s, tag, block, before):
