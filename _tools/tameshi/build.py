@@ -46,17 +46,18 @@ E = {
  "doro": e('<path fill="#a39f93" d="M3 51C5 39 13 36 18 39C20 28 34 28 36 38C43 34 49 41 49 51Z"/><path stroke-width="1.6" stroke-opacity=".55" d="M16 46H17M27 42H28M38 46H39"/>'),
  "oke": e('<path fill="#dcc9a2" d="M8 26H44L40 51H12Z"/><ellipse cx="26" cy="26" rx="18" ry="4.5" fill="#a8d3e6"/><path stroke-width="1.8" d="M9.3 34H42.7M10.8 44H41.2"/>'),
 }
-ISHI = '<svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="6.5" fill="#d6ccbc" stroke="#1c1008" stroke-width="2.2"/></svg>'
+ISHI = '<svg class="tm-ishi" viewBox="0 0 60 16" aria-hidden="true"><ellipse cx="30" cy="8" rx="27" ry="5" fill="#b9ad98" stroke="#1c1008" stroke-width="2.2"/></svg>'
 def mono(k, na, attr):
     return f'<button type="button" class="tm-mono" {attr}>{ISHI}<span class="tm-e">{E[k]}</span><span class="tm-na">{na}</span></button>'
-# 湯の奥の石の上に、一列でならべる。名前が2行のものを両はしに置く（両はしは少し下がるので、湯の肩のあいた所に入る）
+# 湯の奥の石の上に、一列でならべる。名前は1行にそろえる（正式な名前は、結果の文と読み上げ用の名前に書く）。
+# 左の3つは、ゆらすと色が変わるもの。右の3つは、入れたときから色がついているもの。
 NARABI = "\n      ".join([
-    mono("pl", "<span>大昔の</span><span>植物</span>", 'data-mono="pl" aria-pressed="false"'),
     mono("s", "硫黄", 'data-mono="s" aria-pressed="false"'),
     mono("fe", "鉄", 'data-mono="fe" aria-pressed="false"'),
     mono("yo", "よう素", 'data-mono="yo" aria-pressed="false"'),
+    mono("pl", "植物", 'data-mono="pl" aria-pressed="false" aria-label="大昔の植物"'),
+    mono("ke", "けい酸", 'data-mono="ke" aria-pressed="false" aria-label="メタけい酸"'),
     mono("doro", "泥", 'data-mono="doro" aria-pressed="false"'),
-    mono("ke", "<span>メタ</span><span>けい酸</span>", 'data-mono="ke" aria-pressed="false"'),
 ])
 OKE = f'<button type="button" class="tm-mono tm-oke" id="tmModosu"><span class="tm-e">{E["oke"]}</span><span class="tm-na1">湯をかえる</span></button>'
 
@@ -64,8 +65,8 @@ CSS = '''/*tameshi*/
 .tm{margin:8px auto 0;max-width:460px;}
 .tm-butai{background:#f7f1e8;border-radius:20px;padding:22px 8px 0;-webkit-user-select:none;user-select:none;}
 .tm-narabi{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;}
-.tm-narabi .tm-mono:nth-child(1),.tm-narabi .tm-mono:nth-child(6){transform:translateY(26px);}
-.tm-narabi .tm-mono:nth-child(2),.tm-narabi .tm-mono:nth-child(5){transform:translateY(8px);}
+.tm-narabi .tm-mono:nth-child(1),.tm-narabi .tm-mono:nth-child(6){transform:translateY(18px);}
+.tm-narabi .tm-mono:nth-child(2),.tm-narabi .tm-mono:nth-child(5){transform:translateY(6px);}
 .tm-ishi{position:absolute;left:50%;top:35px;width:54px;height:15px;margin-left:-27px;z-index:1;pointer-events:none;}
 .tm-shita{position:relative;z-index:2;display:flex;justify-content:flex-end;margin-top:-10px;padding:0 10px 8px;}
 .tm-mono.tm-oke{flex-direction:row;align-items:center;gap:6px;min-height:44px;}
@@ -77,10 +78,10 @@ CSS = '''/*tameshi*/
 .tm-e svg{display:block;width:44px;height:44px;overflow:visible;transition:opacity .3s ease;pointer-events:none;}
 .tm-mono[aria-pressed="true"] .tm-e svg{opacity:.16;}
 .tm-mono.tsukami .tm-e{cursor:grabbing;z-index:5;}
-.tm-na{display:block;margin-top:14px;height:42px;font-size:15px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap;}
+.tm-na{display:block;margin-top:14px;height:21px;font-size:15px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap;}
 .tm-na span{display:block;}
 .tm-mono:focus-visible{outline:2px solid #1c1008;outline-offset:2px;border-radius:8px;}
-.tm-zu{display:block;position:relative;z-index:1;width:100%;margin:-22px auto 0;touch-action:pan-y;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent;}
+.tm-zu{display:block;position:relative;z-index:1;width:100%;margin:2px auto 0;touch-action:pan-y;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent;}
 .tm-zu:focus-visible{outline:2px solid #1c1008;outline-offset:2px;border-radius:16px;}
 .tm-zu image{pointer-events:none;}
 .tm-yu,.tm-soko{transition:fill .5s ease,fill-opacity .5s ease,opacity .5s ease;}
