@@ -268,48 +268,39 @@ def build_ittou():
 
 
 def build_quiz():
-    """クイズのページ（quiz.html）の問題を、確認済みのデータだけから作る。
-    泉質の基準（senshitsu.json）と、温泉地の所在地（onsen-list.html の一覧）。
-    答えのあとに、その温泉地か泉質の解説のページへ1本つなぐ。
+    """クイズのページ（quiz.html）の問題を、元データ（_tools/quiz.json）から作る。
+    地理（どの都道府県か）の問題は作らない（2026-12-25 本人指示）。
+    問題は、サイトのページに出典つきで書いてある内容だけ。kakunin の文が、そのページに実際にあるかを照合する。
+    答えのあとに、そのページへ1本つなぐ。
     トップには、問題文だけを入れる（今日の1問の入口。答えるのはクイズのページ）。"""
-    items = json.loads(read("_tools/senshitsu.json"))["items"]
-    kijun = []
-    for it in items:
-        k = next(p for p in it["points"] if p.startswith("基準は"))
-        k = k[len("基準は、"):].rstrip("。")
-        k = re.sub(r"[^が]*キュリー（([^、）]+)、[^）]*）", r"\1", k)   # ラドン: 3つの単位のうち、ベクレルだけを出す
-        k = re.sub(r"（[^）]*）", "", k)                                  # かっこの補足は、選択肢には出さない
-        kijun.append((it["name"], k, it["lead"], it["slug"]))
-    sq = []
-    for i, (name, k, lead, slug) in enumerate(kijun):
-        others = [kijun[(i + d) % len(kijun)][1] for d in (3, 5, 7)]
-        c = others[:]
-        a = i % 4
-        c.insert(a, k)
-        sq.append({"q": f"「{name}」の基準として正しいのはどれ？", "c": c, "a": a, "ex": lead,
-                   "u": f"articles/{slug}.html", "l": f"{name}の解説を読む"})
-    ents = [e for e in onsen_entries() if e["name"] and e["pref"] and os.path.exists(os.path.join(ROOT, e["url"]))]
-    prefs = []
-    for e in ents:
-        if e["pref"] not in prefs:
-            prefs.append(e["pref"])
-    pq = []
-    for i, e in enumerate(ents):
-        n = prefs.index(e["pref"])
-        others = [prefs[(n + d) % len(prefs)] for d in (5, 11, 17)]
-        assert e["pref"] not in others and len(set(others)) == 3
-        c = others[:]
-        a = i % 4
-        c.insert(a, e["pref"])
-        pq.append({"q": f"{e['name']}があるのは、どの都道府県？", "c": c, "a": a,
-                   "ex": f"{e['name']}は、{e['pref']}の温泉地です。", "u": e["url"], "l": f"{e['name']}のページを見る"})
-    out, si = [], 0
-    for i, q in enumerate(pq):          # 所在地の問題9つごとに、泉質の問題を1つはさむ
-        if i % 9 == 0 and si < len(sq):
-            out.append(sq[si])
-            si += 1
-        out.append(q)
-    out += sq[si:]
+    items = json.loads(read("_tools/quiz.json"))["items"]
+    honbun = {}
+    def moji(u):
+        if u not in honbun:
+            t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", read(u), flags=re.S)
+            honbun[u] = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t))
+        return honbun[u]
+    groups = {}
+    for n, it in enumerate(items):
+        where = f"quiz.json の {n + 1}問目「{it['q']}」"
+        assert os.path.exists(os.path.join(ROOT, it["u"])), f"{where}: ページが無い {it['u']}"
+        assert 2 <= len(it["ng"]) <= 3 and it["ok"] not in it["ng"] and len(set(it["ng"])) == len(it["ng"]), f"{where}: 選択肢を見直す"
+        assert it["kakunin"], f"{where}: kakunin が空"
+        for k in it["kakunin"]:
+            assert re.sub(r"\s+", "", k) in moji(it["u"]), f"{where}: ページ {it['u']} に、確かめの文が無い → {k}"
+        assert "都道府県" not in it["q"], f"{where}: 地理の問題は作らない"
+        groups.setdefault(it["g"], []).append(it)
+    # 同じ種類の問題が続かないように、種類を順ぐりに回して並べる
+    out, n = [], 0
+    while any(groups.values()):
+        for g in list(groups):
+            if groups[g]:
+                it = groups[g].pop(0)
+                c = list(it["ng"])
+                a = n % (len(c) + 1)
+                c.insert(a, it["ok"])
+                out.append({"q": it["q"], "c": c, "a": a, "ex": it["ex"], "u": it["u"], "l": it["l"]})
+                n += 1
     J = lambda v: json.dumps(v, ensure_ascii=False)
     js = "const QUIZ=[\n" + "".join(
         "  {q:%s,c:%s,a:%d,ex:%s,u:%s,l:%s},\n" % (J(q["q"]), J(q["c"]), q["a"], J(q["ex"]), J(q["u"]), J(q["l"])) for q in out) + "];\n"
