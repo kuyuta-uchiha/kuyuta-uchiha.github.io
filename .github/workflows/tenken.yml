@@ -1,0 +1,61 @@
+# ゆずかんの点検（_tools/tenken.py）。毎朝、全ページを見る。出典は7日に1回、全部開く。
+# 結果は枝 tenken の kekka.md に置く。サイト（master）には何も書かない。
+name: tenken
+on:
+  schedule:
+    - cron: "17 0 * * *" # 日本時間 9:17
+  workflow_dispatch:
+    inputs:
+      net:
+        description: 出典も必ず開く
+        type: boolean
+        default: false
+permissions: {}
+concurrency: tenken
+jobs:
+  shiraberu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: 前回の結果を持ってくる
+        run: |
+          mkdir -p "$RUNNER_TEMP/oki"
+          if git fetch -q --depth 1 origin tenken; then
+            git show FETCH_HEAD:joutai.json > "$RUNNER_TEMP/oki/joutai.json"
+          fi
+      - name: 点検
+        env:
+          NET: ${{ inputs.net && '--net' || '' }}
+        run: python3 _tools/tenken.py "$RUNNER_TEMP/oki" $NET
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tenken
+          path: ${{ runner.temp }}/oki
+          retention-days: 7
+  oku:
+    needs: shiraberu
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: tenken
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tenken
+          path: ${{ runner.temp }}/oki
+      - run: |
+          cp "$RUNNER_TEMP/oki/kekka.md" "$RUNNER_TEMP/oki/joutai.json" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kekka.md joutai.json
+          git diff --cached --quiet || { git commit -q -m "点検の結果 $(TZ=Asia/Tokyo date +%F)"; git push -q; }
