@@ -87,7 +87,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .news-row:hover{opacity:.7;}
 .news-date{font-size:15px;color:var(--ink);flex-shrink:0;}
 .news-tag{font-size:15px;padding:3px 10px;border-radius:20px;background:rgba(138,58,26,.1);color:var(--sage);white-space:nowrap;flex-shrink:0;}
-.news-title{font-size:20px;line-height:1.7;font-weight:500;}
+.news-title{font-size:20px;line-height:1.7;font-weight:500;text-wrap:balance;}
 .news-src{font-size:15px;color:var(--ink);flex-shrink:0;margin-left:auto;}
 #shindan{background:var(--bg);padding:16vh 10vw;position:relative;overflow:hidden;}
 #shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg-usui.webp') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
@@ -818,6 +818,7 @@ function initJapanMap(){
 })();
 /* お知らせ（サイト更新情報） */
 const NEWS=[
+  {date:'2026-12-25',tag:'記事更新',title:'「湯の色あそび」を作りました。鉄や硫黄で、湯の色が変わります',src:'ゆずかん',url:'articles/yu-no-iro.html'},
   {date:'2026-12-23',tag:'記事更新',title:'6つの泉質を、絵と音の札でくらべるページを作りました',src:'ゆずかん',url:'articles/senshitsu-kankaku.html'},
   {date:'2026-12-23',tag:'記事更新',title:'温泉クイズのページを作りました。今日の1問は、トップにも出しています',src:'ゆずかん',url:'quiz.html'},
   {date:'2026-12-23',tag:'記事更新',title:'毒沢鉱泉（長野県下諏訪町）を追加。掲載は100か所になりました',src:'ゆずかん',url:'onsen-dokusawa.html'},
