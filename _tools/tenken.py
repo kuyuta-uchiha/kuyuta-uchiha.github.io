@@ -5,7 +5,7 @@
   python3 _tools/tenken.py 置き場所 --net      出典も必ず開く
   python3 _tools/tenken.py 置き場所 --no-net   出典は開かない
 
-置き場所に kekka.md（読む用）と joutai.json（次に見くらべる用）を書く。毎朝 .github/workflows/tenken.yml が動かし、
+置き場所に kekka.md（読む用）と joutai.json（次に見くらべる用）を書く。毎日0時すぎに .github/workflows/tenken.yml が動かし、
 結果を枝 tenken に置く。それを Claude の定期実行「ゆずかんの点検」が読んで、LINE で知らせる。
 
 機械で分かることだけをここで調べる（AI は使わない）。人か AI は kekka.md だけを読めばよい。
