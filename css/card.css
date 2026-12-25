@@ -57,3 +57,5 @@
 .art-wrap>.sidebar{grid-column:2;grid-row:1/span 2;}
 .art-ue .yuzukan-summary{margin-bottom:0;}
 @media(max-width:900px){.art-wrap>.art-main,.art-wrap>.sidebar{grid-column:1;grid-row:auto;}.art-wrap>.sidebar{margin-top:32px;}.art-wrap .toc{margin-bottom:16px;}}
+/* 目次から小さい見出しへ飛んだとき、上の帯（約69px）に隠れないようにする。大きい見出しは上に余白があるので要らない */
+.art-main h3[id]{scroll-margin-top:96px;}

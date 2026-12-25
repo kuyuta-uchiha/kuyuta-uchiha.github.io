@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 液性の区分（環境省「鉱泉分析法指針（平成26年改訂）」。articles/ph-toha.html と同じ区切り）
 ZONES = [(0, 3, "酸性"), (3, 6, "弱酸性"), (6, 7.5, "中性"), (7.5, 8.5, "弱アルカリ性"), (8.5, 14, "アルカリ性")]
 BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
-CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=3">\n'
+CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=4">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
