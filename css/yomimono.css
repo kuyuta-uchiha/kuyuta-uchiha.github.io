@@ -179,8 +179,6 @@ small{font-size:15px;}
   .art-table th,.art-table td,.kw-table th,.kw-table td{padding:10px 12px;overflow-wrap:anywhere;word-break:break-word;}
   .art-table td,.kw-table td{white-space:normal;}
   .art-table th:first-child,.art-table td:first-child{width:42%;}
-  .art-table-3 th:first-child,.art-table-3 td:first-child{width:22%;}
-  .art-table-3 th:not(:first-child){width:39%;}
 }
 .art-hero-lead+.art-btn{margin-top:28px;}
 .art-hero-lead>span{display:inline-block;}

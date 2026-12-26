@@ -56,10 +56,13 @@ def check(yz, it):
 def article(yz, it, tpl):
     a, b = it["a"]["name"], it["b"]["name"]
     P = lambda xs: "\n".join(f'    <p class="art-p">{rich(x)}</p>' for x in xs)
-    rows = "\n".join(f"        <tr><td>{e(k)}</td><td>{e(x)}</td><td>{e(y)}</td></tr>" for k, x, y in it["table"])
+    # 表のます目: ことばの切れ目で折る。「32,300」「94.5℃」の途中と、始めのかっこの後ろでは折らない
+    hanasanai = lambda t: re.sub(r"（?[0-9][0-9,.〜]*[0-9](?:℃|m|リットル|分|時間)?|（[^0-9<]|[^（）<>]）。", lambda m: ("<wbr>" if m[0][0] == "（" else "") + f'<span class="tani">{m[0]}</span>', t)
+    masu = lambda t: "".join(x if x.startswith("<") else hanasanai(x) for x in re.split(r"(<[^>]+>)", yz.kire(t)))
+    rows = "\n".join(f'        <tr role="row"><td role="rowheader">{e(k)}</td><td role="cell">{masu(x)}</td><td role="cell">{masu(y)}</td></tr>' for k, x, y in it["table"])
     table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n'
-             f'    <table class="art-table art-table-3">\n      <thead><tr><th>項目</th><th>{e(a)}</th><th>{e(b)}</th></tr></thead>\n'
-             f"      <tbody>\n{rows}\n      </tbody>\n    </table>\n"
+             f'    <table class="art-table art-table-3" role="table">\n      <thead role="rowgroup"><tr role="row"><th role="columnheader">項目</th><th role="columnheader">{e(a)}</th><th role="columnheader">{e(b)}</th></tr></thead>\n'
+             f"      <tbody role=\"rowgroup\">\n{rows}\n      </tbody>\n    </table>\n"
              f'    <p class="art-small">{rich(it["table_note"])}</p>\n  </section>')
     secs = []
     for s in it.get("mae", []) + it["sections"]:
