@@ -240,3 +240,5 @@ html{scroll-padding-top:88px;}
 /* パンくずの左はしを、本文の左はしにそろえる（広い画面） */
 @media(min-width:901px){body>.bread:has(~main.art-wrap){max-width:900px;margin:0 auto;padding-left:60px;padding-right:60px;box-sizing:border-box;}
 body>.bread:has(~.list-wrap){max-width:1200px;margin:0 auto;box-sizing:border-box;}}
+/* 見出しの折り返し: ことばの途中で折らない（折ってよい所は yz.py build が <wbr class="m"> で入れる） */
+h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m){word-break:keep-all;overflow-wrap:anywhere;}

@@ -111,6 +111,13 @@ def main():
                 run("cwebp", "-quiet", "-q", "80", "-m", "6", png, "-o", out)
             if os.path.getsize(out) <= LIMIT:
                 break
+    # スマホ用の小さい絵（幅780）
+    sp = os.path.join(os.path.dirname(os.path.dirname(out)), "hero-sp", os.path.basename(out))
+    os.makedirs(os.path.dirname(sp), exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, "s.png")
+        run("dwebp", "-quiet", out, "-o", png)
+        run("cwebp", "-quiet", "-q", "74", "-resize", "780", "0", png, "-o", sp)
     kb = os.path.getsize(out) / 1024
     print(f"置きました: img/hero/{name}.webp（{'透明の地' if alpha else '白い地'}、{kb:.0f}KB）")
     print("続けて python3 _tools/yz.py all を回してください。")

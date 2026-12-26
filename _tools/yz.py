@@ -357,6 +357,15 @@ def hero_file(page):
     return None
 
 
+def sp_srcset(pre, rel):
+    """スマホ用の小さい絵（img/hero-sp/ 幅780）があれば、スマホではそちらを使う。sizes の260pxは、3倍の画面で幅780になる数"""
+    sp = rel.replace("img/hero/", "img/hero-sp/")
+    info = webp_info(os.path.join(ROOT, rel))
+    if not info or not os.path.exists(os.path.join(ROOT, sp)):
+        return ""
+    return f' srcset="{pre}{sp} 780w, {pre}{rel} {info[0]}w" sizes="(max-width:600px) 260px, 700px"'
+
+
 def build_hero_figs():
     """題名の帯（art-hero）のあるページに、img/hero/名前.webp があれば題名の下へ入れる。無ければ外す。
     診断のタイプ別ページは、専用の絵が無ければ対応する泉質の絵（SHINDAN_HERO）。"""
@@ -371,7 +380,7 @@ def build_hero_figs():
             info = webp_info(os.path.join(ROOT, rel))
             wh = f' width="{info[0]}" height="{info[1]}"' if info else ""
             pre = "../" * p.count("/")
-            fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}" alt=""{wh}'
+            fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}"{sp_srcset(pre, rel)} fetchpriority="high" alt=""{wh}'
                    f' decoding="async" style="max-width:100%;height:auto"></figure><!--/yz:herofig-->')
             i = s2.index('<section class="art-hero">')
             j = s2.index("</section>", i)
@@ -436,7 +445,7 @@ def build_onsen_figs():
         if os.path.exists(os.path.join(ROOT, rel)):
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
-            fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}" alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
+            fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
                    f'<figcaption>{what}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
@@ -758,7 +767,54 @@ def build_sitemap(hi):
     return len(rows)
 
 
+# 見出しの中で、切ってはいけない言葉（ひらがなのあとに漢字が来ても、1つの言葉）
+MIDASHI_TOJI = re.compile(r"[ぁ-ん](?:方(?!角|向|針|言)|流し|流す|出る|出す|出した|出て|立ち|立つ|合わせ|伝え|上が|下が|込|切|始|続け|直|返し|替|花(?=と|が|の|」|を|$)|目)")
+
+
+def _midashi_ori(t):
+    """見出しの文に、折ってよい所（<wbr class="m">）を入れる。読点・句点・ダッシュの後ろ、かぎかっこの前、ひらがなから漢字・カタカナ・数字に変わる所。"""
+    toji = {m.start() for m in MIDASHI_TOJI.finditer(t)}
+    out = ""
+    for i, ch in enumerate(t):
+        out += ch
+        n = t[i + 1:i + 2]
+        if not n or n in "、。？！」』）—―":
+            continue
+        if ch in "、。？！—" or n in "「『（" or (ch in "」』）" and False) \
+                or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9]", n) and i not in toji and ch not in "おごっ"):
+            out += '<wbr class="m">'
+    # 1〜2文字だけのかたまりを作らない
+    segs = out.split('<wbr class="m">')
+    keep = [segs[0]]
+    for g in segs[1:]:
+        if len(g) < 3 or len(keep[-1]) < 3:
+            keep[-1] += g
+        else:
+            keep.append(g)
+    return '<wbr class="m">'.join(keep)
+
+
+def build_midashi(add):
+    """見出し（h2・h3）と目次を、ことばの途中で折らない（css/iro.css の「見出しの折り返し」と組）。
+    ほかの道具は見出しの文をそのまま探すので、組み立ての初めに外し、終わりに入れる。"""
+    n = 0
+    for p in pages():
+        s = read(p)
+        t = s.replace('<wbr class="m">', "")
+        if add:
+            body = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", t, flags=re.S)
+            for i in range(0, len(body), 2):
+                body[i] = re.sub(r"(<h[23][^>]*>)([^<>]{9,})(</h[23]>)", lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+            t = "".join(body)
+        if t != s:
+            write(p, t)
+            n += 1
+    return n
+
+
 def build():
+    build_midashi(False)
     import senshitsu
     total = build_static_list()
     sync_counts(total)
@@ -802,6 +858,7 @@ def build():
     build_oshirase()
     build_header()
     build_moji()
+    print(f"build: 見出しの折り返し {build_midashi(True)} ページ")
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
     print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")
