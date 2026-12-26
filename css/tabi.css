@@ -181,3 +181,4 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-yoru.asa{color:#1c1008;background:linear-gradient(#f7f1e8 0,#ead9c4 90px,#f3e6d3 60%,#f7f1e8);}
 .tb-yoru.asa .tb-s{padding-top:150px;padding-bottom:84px;}
 .tabi .tb-yoru.asa .tb-l{color:#5a3e1a;}
+.tb-maru-t small{word-break:keep-all;}

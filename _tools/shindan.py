@@ -93,6 +93,17 @@ def js_chi(rows):
         "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
 
 
+def ichiran(yz, rows):
+    """温泉地一覧の紹介文（copy）を、shindan.json の文にそろえる。片方だけ古い文が残らないように"""
+    f = "onsen-list.html"
+    s = s0 = yz.read(f)
+    for r in rows:
+        assert "'" not in r["t"], r["u"]
+        s = re.sub(rf"(url:'{re.escape(r['u'])}'[^}}]*?copy:')[^']*(')", lambda m: m[1] + r["t"] + m[2], s, count=1)
+    if s != s0:
+        yz.write(f, s)
+
+
 def nigori(yz, rows):
     """「温泉が白くなる理由」に、診断で「白くにごっている」に当たる温泉地を並べる"""
     f, a, b = "articles/hakudaku-riyu.html", "<!--yz:nigori-->", "<!--/yz:nigori-->"
@@ -170,7 +181,9 @@ def build(yz):
     i, j = s.index(a) + len(a), s.index(b)
     senshitsu.put(yz, "index.html", s[:i] + js(types) + js_chi(chi(yz, json.loads(yz.read("_tools/shindan.json")))) + s[j:])
     senshitsu.put(yz, "js/ichinichi.json", ichinichi(yz, json.loads(yz.read("_tools/shindan.json"))))
-    nigori(yz, chi(yz, json.loads(yz.read("_tools/shindan.json"))))
+    rows = chi(yz, json.loads(yz.read("_tools/shindan.json")))
+    ichiran(yz, rows)
+    nigori(yz, rows)
     sen = json.loads(yz.read("_tools/senshitsu.json"))
     sen_names = {it["slug"]: it["name"] for it in sen["items"]}
     tpl = yz.read("_tools/shindan_template.html")

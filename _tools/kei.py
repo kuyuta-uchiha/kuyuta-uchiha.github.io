@@ -6,7 +6,7 @@ import json
 import math
 import random
 
-YU = {"shiro": ("#f4f2e8", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
+YU = {"hai": ("#dcdad3", "#aeaba1"), "shiro": ("#f4f2e8", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
       "midori": ("#c6dfca", "#78a78b"), "sumi": ("#dfe9e4", "#a9c1bb"), "": ("#ece6d6", "#cbc3ae")}
 INK = "#2b2118"
 
