@@ -258,6 +258,8 @@ def build_ittou():
         assert not bad and len(it["line"]) <= 34, f"ittou.json の一言を直す: {it['line']} {bad}"
         e = ents[it["url"]]
         rows.append({"n": e["name"], "p": e["pref"], "l": it["line"], "s": it["src"], "u": it["url"], "region": e["region"]})
+        if os.path.exists(os.path.join(ROOT, "img", "hero-sp", it["url"][:-5] + ".webp")):
+            rows[-1]["e"] = 1   # その土地の絵がある日は、札の上に出す
     rows = ittou_order(rows)
     js = "const ITTOU=[\n" + "".join("  " + json.dumps({k: v for k, v in r.items() if k != "region"}, ensure_ascii=False) + ",\n" for r in rows) + "];\n"
     s = read("index.html")
