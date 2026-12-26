@@ -101,3 +101,8 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
   .art-wrap .art-main h2{margin:56px 0 24px;padding-top:56px;}
 }
 @media(max-width:480px){header nav a[href="index.html#shindan"],header nav a[href="index.html#shindan"]+a{padding-left:7px;padding-right:7px;letter-spacing:0;}}
+
+/* 押しやすさと読みやすさ（2026-12-26）。スマホの上下のリンクは、指で押しやすい44pxの高さにそろえる。うすい矢印は、読める濃さにする */
+.list-arrow,.art-related-link-arrow{color:#7a5a2a;}
+@media(max-width:800px){footer nav a,footer .ft-links a,header a.logo,header .art-header a,.page-hdr a,a.page-hdr-back{min-height:44px;display:inline-flex;align-items:center;}}
+@media(max-width:800px){footer .ft-links{gap:4px 24px;}}

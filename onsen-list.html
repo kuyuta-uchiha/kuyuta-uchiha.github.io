@@ -31,6 +31,8 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .list-counts li{display:flex;align-items:baseline;gap:10px;}
 .list-counts b{font-size:clamp(44px,10vw,64px);font-weight:700;line-height:1.15;color:var(--sage);font-variant-numeric:tabular-nums;letter-spacing:1px;}
 .list-counts span{font-size:17px;letter-spacing:2px;color:var(--ink);}
+/* 文字の読みこみの前と後で折れ方が変わると、画面がずれる。スマホでも必ず1行に収める */
+@media(max-width:480px){.list-counts{flex-wrap:nowrap;gap:18px;}.list-counts b{font-size:36px;letter-spacing:0;}.list-counts span{font-size:16px;letter-spacing:0;white-space:nowrap;}.list-counts li{gap:8px;}}
 .list-counts-note{font-size:15px;line-height:1.8;color:rgba(28,16,8,.62);margin:2px 0 14px;}
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;}
 .filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
@@ -58,7 +60,7 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .list-arrow{color:var(--sage-l);margin-left:auto;flex-shrink:0;padding-left:16px;}
 footer{background:var(--deep);padding:48px;text-align:center;}
 .ft-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
-.ft-links a{font-size:15px;color:rgba(248,252,250,.5);letter-spacing:2px;text-decoration:none;transition:color .2s;}
+.ft-links a{font-size:15px;color:rgba(248,252,250,.82);letter-spacing:2px;text-decoration:none;transition:color .2s;}
 .ft-links a:hover{color:rgba(248,252,250,.9);text-decoration:none;}
 .ft-copy{font-size:15px;color:rgba(247,241,232,.72);}
 @media(max-width:600px){header{padding:0 20px;}.bread,.list-wrap{padding-left:20px;padding-right:20px;}.list-name{min-width:110px;}.list-pref{display:none;}
@@ -151,8 +153,14 @@ footer{background:var(--deep);padding:48px;text-align:center;}
   <div class="ft-links">
     <a href="index.html">トップ</a>
     <a href="index.html#shindan">泉質診断</a>
-    <a href="gensen-kakehagashi.html">掛け流しとは</a>
-    <a href="about.html">ゆずかんについて</a><a href="yuzukan-kun.html">ゆずかんくん</a>
+    <a href="articles/">読みもの</a>
+    <a href="quiz.html">温泉クイズ</a>
+    <a href="yumeguri.html">湯めぐり帳</a>
+    <a href="about.html">ゆずかんについて</a>
+    <a href="yuzukan-kun.html">ゆずかんくん</a>
+    <a href="contact.html">お問い合わせ</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
   </div>
   <div class="ft-copy">© <script>document.write(new Date().getFullYear())</script> ゆずかん</div>
 </footer>

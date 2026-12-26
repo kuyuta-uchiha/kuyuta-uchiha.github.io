@@ -43,7 +43,7 @@ def footer(r, a):
     idx = a if a else "./"
     return ('<footer class="art-footer">\n  <nav aria-label="フッター">'
             f'<a href="{r}index.html">トップ</a><a href="{r}onsen-list.html">温泉地一覧</a><a href="{r}index.html#shindan">泉質診断</a>'
-            f'<a href="{idx}">読みもの</a><a href="{r}about.html">ゆずかんについて</a><a href="{r}yuzukan-kun.html">ゆずかんくん</a><a href="{r}faq.html">よくある質問</a>'
+            f'<a href="{idx}">読みもの</a><a href="{r}quiz.html">温泉クイズ</a><a href="{r}yumeguri.html">湯めぐり帳</a><a href="{r}about.html">ゆずかんについて</a><a href="{r}yuzukan-kun.html">ゆずかんくん</a><a href="{r}faq.html">よくある質問</a>'
             f'<a href="{r}contact.html">お問い合わせ</a><a href="{r}privacy.html">プライバシーポリシー</a>'
             f'<a href="{r}terms.html">利用規約</a></nav>\n  <p>© 2026 ゆずかん</p>\n</footer>')
 
