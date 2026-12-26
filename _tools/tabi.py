@@ -96,6 +96,24 @@ def _yomi(yz, k):
     return y[k]
 
 
+# 絵の無い温泉地の夜。湯船に月が映る
+TSUKI = '<div class="tb-tsuki" aria-hidden="true"></div>'
+
+
+def _maru(v, x):
+    """絵の無い温泉地の、丸い湯船。色がページに書いてある所は、その色（tabi.json の iro）。無い所は塗らずに、泉質の名前を入れる。"""
+    if v.get("iro"):
+        return f'<div class="tb-maru {v["iro"]["k"]}" aria-hidden="true"></div><p class="tb-maru-t">{e(v["iro"]["t"])}</p>'
+    n = x["type"]
+    if "確認中" in n:
+        r, t = ["泉質は", "確認中"], ""
+    elif n.endswith("他") or n.count("・") > 2:
+        r, t = ["いくつもの", "泉質"], "この温泉地の泉質"
+    else:
+        r, t = n.split("・"), "この湯の泉質" if "・" not in n else "この温泉地の泉質"
+    return f'<div class="tb-maru sen n{len(r)}"><span>' + "<br>".join(e(q) for q in r) + "</span></div>" + (f'<p class="tb-maru-t">{t}</p>' if t else "")
+
+
 def hodoku(yz):
     for x in yz.onsen_entries():
         s = yz.read(x["url"])
@@ -215,7 +233,7 @@ def _narabe(yz, x, k, v, ko, nue):
     # 扉
     o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
-             + "".join(P(i) for i in fig) + "</div></div>")
+             + ("".join(P(i) for i in fig) or _maru(v, x)) + "</div></div>")
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono)}。</span></h2>'
              f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
@@ -242,7 +260,7 @@ def _narabe(yz, x, k, v, ko, nue):
             wh = re.search(r'width="\d+" height="\d+"', ko[fig[0]])[0]
             pic = f'<div class="tb-yoru-e"><img src="{src}" alt="" {wh} loading="lazy" decoding="async"><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
-                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic}</section>")
+                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else TSUKI)}</section>")
     if ato["visit"]:
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
     o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + "</section>")
@@ -301,7 +319,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er
