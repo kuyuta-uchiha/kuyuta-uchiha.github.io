@@ -827,6 +827,8 @@ def _midashi_ori(t):
             out += '<wbr class="m">'
     # 14文字より長いかたまりは、「を」「ほうが」などの後ろでも折れるようにする
     out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 9 else g for g in out.split('<wbr class="m">'))
+    # まだ長いかたまりは、助詞のあとの「されています」「いわれます」「ご確認ください」などの前でも折れるようにする（前の行が半分で終わらないように）
+    out = '<wbr class="m">'.join(re.sub(r"(?<=[^<>]{3})([をにはがもでとて])(?=[^<>]{4})", lambda q: q[0] + '<wbr class="m">' if OWARI_KOTOBA.match(g, q.end()) else q[0], g) if len(g) > 8 else g for g in out.split('<wbr class="m">'))
     out = out.replace('か<wbr class="m">所', "か所")
     # 1〜2文字だけのかたまりを作らない
     segs = out.split('<wbr class="m">')
@@ -1195,6 +1197,10 @@ def lint():
         # 直すときの覚え書きが、文のまま公開されていないか（2026-12-27 万座の「（上野駅からの一文は、そのまま残す）」）
         for m in re.finditer(r"（[^（）]{0,40}(?:そのまま残す|一文は|変えない|差しかえる|要確認|未確認|TODO|メモ：|ここに)[^（）]{0,20}）", re.sub(r"<[^>]+>", "", s)):
             E(f"作業用の覚え書きに見える文「{m[0]}」")
+        # 酸性泉・硫黄泉は、肌の弱い人が「避ける場合」に当たる（環境省の基準）。試すようにすすめない（2026-12-27）
+        if "酸性泉" in vt or "硫黄泉" in vt:
+            for m in re.finditer(r"肌[のが][^。]{0,8}(?:弱い|敏感)[^。]{0,40}(?:ためし|試し|短めに|少しずつ)[^。]{0,20}", vt):
+                E(f"酸性泉・硫黄泉のページで、肌の弱い人に試すようすすめている「{m[0][:50]}」（医師に相談、にする）")
         if p != "404.html" and "<footer" not in s:
             E("フッターがない")
         for t in script_text(s):

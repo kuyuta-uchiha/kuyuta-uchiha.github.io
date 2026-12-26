@@ -72,7 +72,8 @@ def article(yz, data, it, onsens, tpl):
     if not care:
         care.append("入浴後は、体についた温泉成分を洗い流さずに、タオルで水分を拭き取るのが基本とされています。"
                     "肌の弱い方や、塩素消毒が行われている浴槽では、温水で洗い流したほうがよい場合があります。")
-    care.append(f"療養泉には、泉質を問わず共通する「一般的適応症」と、泉質ごとに定められた「泉質別適応症」があります。"
+    # 制度の説明は、開いて読む所へ（入る前に読む所には、体に関わることだけを置く）
+    seido = (f"療養泉には、泉質を問わず共通する「一般的適応症」と、泉質ごとに定められた「泉質別適応症」があります。"
                 f"{name}の泉質別適応症は、入浴先の掲示や、環境省の冊子で確かめられます。ゆずかんでは、病名を挙げた説明はしていません。")
     care.append("体調がすぐれないときや、持病のある方は、入浴の前に医師に相談してください。")
     if onsens:
@@ -104,7 +105,7 @@ def article(yz, data, it, onsens, tpl):
         sec("入るときに知っておきたいこと", P(care)),
         # 数値の基準と、名前の読み方は、くわしく知りたい人だけが開けば読める形にする（見出しは残す）
         f'  <section class="art-section">\n    <details class="sen-hoka"><summary>{e(name)}の基準と、泉質名の読み方</summary>\n'
-        f'    <h2 class="art-h2">{e(name)}の基準</h2>\n{P(it["def"])}\n{table}\n    <h2 class="art-h2">泉質名の読み方</h2>\n{P(it["names"])}\n    </details>\n  </section>',
+        f'    <h2 class="art-h2">{e(name)}の基準</h2>\n{P(it["def"])}\n{table}\n    <h2 class="art-h2">泉質名の読み方</h2>\n{P(it["names"])}\n    <h2 class="art-h2">適応症のこと</h2>\n{P([seido])}\n    </details>\n  </section>',
         sec("ほかの泉質", '    <p class="art-p">療養泉の泉質は、掲示用の名前で10種類に分けられます。</p>\n'
             f'    <div class="sen-list">{others}</div>\n'
             '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),
