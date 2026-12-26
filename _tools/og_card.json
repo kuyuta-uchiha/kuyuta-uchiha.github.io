@@ -925,5 +925,155 @@
 "name": "秘湯とは",
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
+},
+"kiji-toji-yuzuyu": {
+"label": "温泉文化",
+"name": "ゆず湯の由来",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-onsen-sento-chigai": {
+"label": "湯のしくみ",
+"name": "温泉と銭湯の違い",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-hakudaku-riyu": {
+"label": "湯のしくみ",
+"name": "白い湯のひみつ",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-ph-toha": {
+"label": "湯のしくみ",
+"name": "pHって何？",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-senshitsu-kankaku": {
+"label": "湯のしくみ",
+"name": "感触で知る泉質",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-yu-no-iro": {
+"label": "遊ぶ",
+"name": "湯の色あそび",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-kusatsu-manza-chigai": {
+"label": "くらべる",
+"name": "草津と万座",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-kusatsu-ikaho-chigai": {
+"label": "くらべる",
+"name": "草津と伊香保",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-beppu-yufuin-chigai": {
+"label": "くらべる",
+"name": "別府と由布院",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-tanjun-onsen": {
+"label": "泉質のはなし",
+"name": "単純温泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-enkabutsu-sen": {
+"label": "泉質のはなし",
+"name": "塩化物泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-tansansuisoen-sen": {
+"label": "泉質のはなし",
+"name": "炭酸水素塩泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-ryusanen-sen": {
+"label": "泉質のはなし",
+"name": "硫酸塩泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-nisankatanso-sen": {
+"label": "泉質のはなし",
+"name": "二酸化炭素泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-gantetsu-sen": {
+"label": "泉質のはなし",
+"name": "含鉄泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-sansei-sen": {
+"label": "泉質のはなし",
+"name": "酸性泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-ganyouso-sen": {
+"label": "泉質のはなし",
+"name": "含よう素泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-iou-sen": {
+"label": "泉質のはなし",
+"name": "硫黄泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"kiji-hoshano-sen": {
+"label": "泉質のはなし",
+"name": "放射能泉",
+"chips": [],
+"img": "img/yuzu-steam-mono.webp"
+},
+"page-onsen-list": {
+"label": "全国100か所",
+"name": "温泉地一覧",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-quiz": {
+"label": "遊ぶ",
+"name": "温泉クイズ",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-yumeguri": {
+"label": "残す",
+"name": "湯めぐり帳",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-yuzukan-kun": {
+"label": "案内役",
+"name": "ゆずかんくん",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-faq": {
+"label": "温泉の",
+"name": "よくある質問",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-articles-index": {
+"label": "温泉の",
+"name": "読みもの",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
 }
 }

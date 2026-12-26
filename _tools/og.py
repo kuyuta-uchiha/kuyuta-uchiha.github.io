@@ -16,7 +16,15 @@ import sys
 HIKAE = "_tools/og_card.json"
 # 記事のカード: 小さい見出し・大きい題
 KIJI = {"yukata-kikata": ["温泉の作法", "浴衣の着方"], "nyuyoku-manner": ["温泉の作法", "入浴マナー"],
-        "toji-toha": ["温泉文化", "湯治とは"], "hiyu-toha": ["温泉文化", "秘湯とは"]}
+        "toji-toha": ["温泉文化", "湯治とは"], "hiyu-toha": ["温泉文化", "秘湯とは"],
+        "toji-yuzuyu": ["温泉文化", "ゆず湯の由来"], "onsen-sento-chigai": ["湯のしくみ", "温泉と銭湯の違い"],
+        "hakudaku-riyu": ["湯のしくみ", "白い湯のひみつ"], "ph-toha": ["湯のしくみ", "pHって何？"],
+        "senshitsu-kankaku": ["湯のしくみ", "感触で知る泉質"], "yu-no-iro": ["遊ぶ", "湯の色あそび"],
+        "kusatsu-manza-chigai": ["くらべる", "草津と万座"], "kusatsu-ikaho-chigai": ["くらべる", "草津と伊香保"],
+        "beppu-yufuin-chigai": ["くらべる", "別府と由布院"]}
+# 記事のほかのページ
+PAGE = {"onsen-list.html": ["全国100か所", "温泉地一覧"], "quiz.html": ["遊ぶ", "温泉クイズ"], "yumeguri.html": ["残す", "湯めぐり帳"],
+        "yuzukan-kun.html": ["案内役", "ゆずかんくん"], "faq.html": ["温泉の", "よくある質問"], "articles/index.html": ["温泉の", "読みもの"]}
 
 
 def text(s):
@@ -41,11 +49,17 @@ def cards(yz):
         out[f[:-5]] = {"label": pref, "name": name, "chips": chips, "img": re.search(r"img/gotochi/[a-z]+\.webp", s).group(0)}
     for k, (label, name) in KIJI.items():
         out["kiji-" + k] = {"label": label, "name": name, "chips": [], "img": "img/yuzu-happy-mono.webp"}
+    for it in json.loads(yz.read("_tools/senshitsu.json"))["items"]:
+        out["kiji-" + it["slug"]] = {"label": "泉質のはなし", "name": it["name"], "chips": [], "img": "img/yuzu-steam-mono.webp"}
+    for f, (label, name) in PAGE.items():
+        out["page-" + f[:-5].replace("/", "-")] = {"label": label, "name": name, "chips": [], "img": "img/yuzu-happy-mono.webp"}
     return out
 
 
 def targets(yz):
-    return {**{f: f[:-5] for f in onsen_files(yz)}, **{f"articles/{k}.html": "kiji-" + k for k in KIJI}}
+    kiji = list(KIJI) + [it["slug"] for it in json.loads(yz.read("_tools/senshitsu.json"))["items"]]
+    return {**{f: f[:-5] for f in onsen_files(yz)}, **{f"articles/{k}.html": "kiji-" + k for k in kiji},
+            **{f: "page-" + f[:-5].replace("/", "-") for f in PAGE}}
 
 
 def build(yz):
