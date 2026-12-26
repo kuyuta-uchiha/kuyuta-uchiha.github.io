@@ -29,7 +29,7 @@
 /* 朱色のうすい地色・枠を、墨のうすい色に */
 .hint-box{background:rgba(28,16,8,.03);border-left-color:rgba(28,16,8,.35);}
 .yuzukan-summary{border-color:rgba(28,16,8,.12);}
-.yuzukan-bubble li::before{color:#5a3e1a;}
+.yuzukan-bubble li::before{content:none;}
 .feat-list li,.art-warn,.step-tip,.symptom-col.ok,.compare-card--a,.art-row-tag,.news-tag,.rplace-block{background:rgba(28,16,8,.04);}
 .symptom-col.ok,.quick-step,.tc-tag,.rplace-block{border-color:rgba(28,16,8,.2);}
 .analogy{background:rgba(28,16,8,.04);}
@@ -58,7 +58,7 @@ h1,h2,h3,h4,th,td,dt,summary,figcaption,button{text-wrap:balance;}
 .yuzukan-bubble li,.art-bread,.reason,.rule-label{text-wrap:balance;}
 /* 泉質の解説・くらべる記事への案内は、リンクの言葉の途中で折らない */
 .yz-sen a,.yz-hikaku a{display:inline-block;}
-.list-row,.art-related-link,.art-btn,.toc a,.yu-osu p,.yz-ad,.legal-date,.yuzukan-bubble-lead,.faq-q,.art-cta-title,.art-loc,.te-txt,.art-item-title,.art-hero-lead,.art-lead,.sec-lead,.page-hero-lead,.news-item-title,.kotae-a,.shindan-cta-sub,.symptom-col-label{text-wrap:balance;}
+.list-row,.art-related-link,.art-btn,.toc a,.yu-osu p,.yz-ad,.legal-date,.yuzukan-bubble-lead,.faq-q,.art-cta-title,.art-loc,.te-txt,.art-item-title,.art-hero-lead,.sec-lead,.page-hero-lead,.news-item-title,.kotae-a,.shindan-cta-sub,.symptom-col-label{text-wrap:balance;}
 
 /* 品の決まり（2026-12-26 本人と決定）。大人の女性のための、禅と癒し。足さずに、引いて整える。
    見出しは細めに、字の間をゆったり。線は細く、角は立てる。本文の太さは読みやすさのため変えない。
@@ -110,7 +110,7 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 :where(a){color:#1c1008;}
 
 /* ---- 上の帯（2026-12-26）。どのページも「ゆずかん」の字と、右のメニューだけ。小さな印は置かない ---- */
-.art-hdr{background:#f7f1e8;padding:24px max(20px,calc((100vw - 1040px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(28,16,8,.1);}
+.art-hdr{background:#f7f1e8;padding:24px max(6vw,calc((100vw - 1040px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(28,16,8,.1);}
 .art-hdr-logo{font-size:15px;letter-spacing:5px;color:#1c1008;text-decoration:none;}
 .art-hdr-logo:hover{color:#1c1008;text-decoration:none;}
 .nav-toggle{display:none;}
@@ -135,7 +135,7 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 header:not(.art-hdr) .logo-yuzu,#hdr .logo-yuzu{display:none;}
 .logo-name,.art-hdr-logo{letter-spacing:5px;font-weight:500;}
 header:not(#hdr){min-height:72px;box-sizing:border-box;}
-@media(max-width:900px){.art-hdr{padding-top:12px;padding-bottom:12px;}header:not(#hdr){padding-left:20px;padding-right:20px;}.art-hdr-logo{min-height:44px;display:inline-flex;align-items:center;}}
+@media(max-width:900px){.art-hdr{padding-top:12px;padding-bottom:12px;}header:not(#hdr){padding-left:6vw;padding-right:6vw;}.art-hdr-logo{min-height:44px;display:inline-flex;align-items:center;}}
 /* ---- 温泉地ページ：景色の言葉が先、湯ふだはそのあと ---- */
 .art-wrap{font-weight:500;}
 .art-ue .art-lead{border:0;padding:0;margin:0 0 40px;}
@@ -169,3 +169,32 @@ input::placeholder{color:#6b5f55;opacity:1;}
 .art-main .faq-section{margin-top:0;padding-top:0;border-top:0;}   /* 線は見出しの上の1本だけ */
 .yu-chiho li>span:last-child{white-space:nowrap;}.yu-chiho li>span:first-child{word-break:keep-all;overflow-wrap:anywhere;}
 .booking-hoka a:first-of-type{margin-left:16px;}
+@media(max-width:1008px){aside.disclaimer-bar{margin-left:6vw!important;margin-right:6vw!important;}}
+aside.disclaimer-bar{border-radius:0!important;}
+/* 一覧の泉質名は、名前の途中で折らない */
+.list-type{word-break:keep-all;overflow-wrap:anywhere;}
+.yu-kazu[hidden],.yu-chiho[hidden]{display:none;}
+
+/* ---- そろえる直し（2026-12-26。原の指摘を実測して）。足さずに、字の端・すき間・箱の色をそろえる ---- */
+/* 本文の右端。pretty だと Safari で行が短くなり、右だけ広く空く。最後の数文字は .ow（yz.py build が入れる）で離さない */
+.art-main p:not([class]),.art-main p.art-lead,.art-p{text-wrap:wrap;text-align:justify;}
+.ow{white-space:nowrap;}
+.art-wrap .art-main h2+h3{margin-top:0;}
+/* 箱の地色は生成り1色 */
+.toc,.hint-box,.art-note,.disclaimer-bar,.search-input{background:#f7f1e8;}
+.disclaimer-bar{border-color:rgba(28,16,8,.1);}
+.art-table tr:nth-child(even) td,.kw-table tr:nth-child(even) td{background:none;}
+/* 一覧の1行は、名前 → 一言 → 泉質 */
+.list-row.ari .list-name{flex:1;font-size:18px;font-weight:500;}
+.list-row.ari .list-arrow{order:2;}
+.list-row.ari .list-type{order:4;flex:0 0 100%;color:#5a3e1a;line-height:1.8;}
+/* 題と見出しは500 */
+.art-item-title,.region-name,.pref-sub,.tm-iri-t,.about-name-yu,.about-name-zukan,.about-quote-title,.about-values-title{font-weight:500;}
+.region-hd{border-bottom-width:1px;}
+.pref-sub,.list-counts-note{color:#5a3e1a;}
+.yuzukan-bubble li{padding-left:0;line-height:1.9;margin-bottom:10px;}
+.art-main p.yuzukan-bubble-lead{margin-bottom:12px;}
+.yuzukan-summary{border:0;padding:24px 20px;}
+.art-refs-list li{padding-left:0;}.art-refs-list li::before{content:none;}
+@media(max-width:800px){.art-wrap,.bread,.list-wrap{padding-left:6vw;padding-right:6vw;}}
+@media(max-width:420px){.filters .filter-btn{padding-left:13px;padding-right:13px;}}

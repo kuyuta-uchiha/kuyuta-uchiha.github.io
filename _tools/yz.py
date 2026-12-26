@@ -139,7 +139,7 @@ def build_static_list():
             slug = e["url"][6:-5]
             t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
             rows += (f'<a class="list-row ari" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
-                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"])}</span>'
+                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
                     f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
@@ -690,6 +690,17 @@ def build():
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     import og
     print(f"build: 共有カード {og.build(sys.modules[__name__])} ページ（img/og/ から。撮るのは _tools/og.py）")
+    # 本文の段落の最後の3文字は、離さない（最後の1〜2文字だけが次の行に落ちるのを防ぐ。css/iro.css の .ow と組）
+    on = 0
+    for p in pages():
+        s = read(p)
+        t = re.sub(r'<span class="ow">([^<]*)</span>', r"\1", s)
+        if p.startswith("articles/") or p.startswith("onsen-") or p == "about.html":
+            t = re.sub(r'(<p(?: class="(?:art-p|art-lead)")?>(?:(?!</p>).)*?)([^<>&\s]{3})</p>', r'\1<span class="ow">\2</span></p>', t, flags=re.S)
+        if s != t:
+            write(p, t)
+            on += 1
+    print(f"build: 段落の終わりをまとめたページ {on}")
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
     print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")

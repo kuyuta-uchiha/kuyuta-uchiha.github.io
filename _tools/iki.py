@@ -38,7 +38,7 @@ def build(yz):
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
                  + (f"      <dl>{rows}</dl>\n      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows else "")
                  + f'      <div class="iki-yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
-                 f'        <p class="iki-yado-s">開いた先で「{e(name)}」と入れると、宿を探せます。</p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
+                 f'        <p class="iki-yado-s">サイトが開いたら、「{e(name)}」と入力してください。</p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
         i = s.index(ANCHOR)
         i = s.rfind("\n", 0, i) + 1
@@ -47,6 +47,12 @@ def build(yz):
         j = s.rfind("</a>", 0, k)
         assert s.rfind('<div class="toc">', 0, j) > 0, f"{url}: 目次が無い"
         s = s[:j + 4] + f'\n<!--yz:ikitoc-->      <a href="#iki">{e(midashi)}</a><!--/yz:ikitoc-->' + s[j + 4:]
+        # 目次の中身は、本文の見出し（id のある h2）から毎回作る。手で直さない
+        h2 = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', s[s.index('<div class="art-main">'):s.index("<!--yz:iki-->")], re.S)
+        assert len(h2) > 1 and len({i for i, _ in h2}) == len(h2), f"{url}: 見出しの id が足りないか、重なっている"
+        t = s.index('<div class="toc-title">')
+        t = s.index("</div>", t) + 6
+        s = s[:t] + "".join(f'\n      <a href="#{i}">{re.sub("<[^>]+>", "", x).strip()}</a>' for i, x in h2) + "\n" + s[s.index("<!--yz:ikitoc-->"):]
         if s != s0:
             yz.write(url, s)
         n += bool(rows)

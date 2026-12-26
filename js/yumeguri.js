@@ -43,7 +43,7 @@ if(cho){
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
     cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
     cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length;
-    $('yuKazu').textContent=l.length;
+    $('yuKazu').textContent=l.length;$('yuSu').hidden=$('yuChiho').hidden=!l.length;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;});
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
     $('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');

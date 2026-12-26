@@ -161,13 +161,22 @@ def build(yz):
     for it in items:
         put(yz, f"articles/{it['slug']}.html", article(yz, data, it, by[it["slug"]], tpl))
 
+    # 温泉地ページから読みものへ1本。そのページの本文に出てくる言葉で選ぶ
+    YOMU = [(r"乳白色|白濁|白くにご|白く濁", "hakudaku-riyu", "温泉が白くなる理由"), (r"赤褐色|赤茶色|茶褐色", "yu-no-iro", "湯の色あそび"),
+            (r"浴衣", "yukata-kikata", "浴衣の着方と帯の結び方"), (r"秘湯(?!を守る)", "hiyu-toha", "秘湯とは"), (r"湯治", "toji-toha", "湯治とは"),
+            (r"共同浴場|外湯|公衆浴場", "onsen-sento-chigai", "温泉と銭湯の違い"), (r"", "senshitsu-kankaku", "6つの泉質を感触でくらべる")]
+
+    def yomu(s):
+        b = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style|header|footer|aside)\b.*?</\1>|<!--yz:sen-->.*?<!--/yz:sen-->|<!--yz:gotochi-->.*?<!--/yz:gotochi-->", "", s))
+        return next(f'<br>あわせて読む: <a href="articles/{u}.html" {LINK}>{n}</a>' for p, u, n in YOMU if re.search(p, b))
+
     visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}
     for url, ms in per_page.items():
         s = yz.read(url)
         links = " ／ ".join(f'<a href="articles/{it["slug"]}.html" {LINK}>{e(it["name"])}とは</a>' for it in ms) \
             or f'<a href="articles/#senshitsu" {LINK}>泉質の解説を読む</a>'
         t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:2px;'
-                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}</div>',
+                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}{yomu(s)}</div>',
                    "<!--yz:hikaku-->" if "<!--yz:hikaku-->" in s else '<div class="ref-section"')
         t = inject(t, "visit", visit_block(visits[url]) if url in visits else "", '<div class="faq-section"')
         put(yz, url, t)
@@ -181,7 +190,7 @@ def build(yz):
     mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}">'
                                            f'<p class="art-item-title">{mato(title)}</p><p class="art-item-desc">{e(desc)}</p></a>')
-    h2 = lambda t: f'<h2 style="font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
+    h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"]) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
     rest = kurabe = shikumi = ""
