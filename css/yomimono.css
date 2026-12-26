@@ -190,3 +190,5 @@ small{font-size:15px;}
 .nigori a{font-size:18px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
 .nigori small{font-size:15px;color:#5a3e1a;margin-left:12px;}
 .nigori p{font-size:16px;line-height:1.9;margin:4px 0 0;}
+/* 数字と単位を、途中で折らない */
+.tani{white-space:nowrap;}

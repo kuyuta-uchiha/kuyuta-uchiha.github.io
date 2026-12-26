@@ -795,8 +795,8 @@ def _midashi_ori(t):
             keep[-1] += g
         else:
             keep.append(g)
-    # Safari は keep-all でも「1,200m」のコンマの後ろで折ることがある
-    return '<wbr class="m">'.join(re.sub(r"[0-9]+,[0-9]{3}[^、。「」（）]{0,3}", r'<span class="ow">\g<0></span>', g) for g in keep)
+    # Safari は keep-all でも、「1,200m」のコンマの後ろや、始めのかっこの後ろで折ることがある
+    return '<wbr class="m">'.join(re.sub(r"[「『（]?[0-9]+,[0-9]{3}[^、。「」（）]{0,3}|[「『（](?:[0-9]+|[^&<「」『』（）])", r'<span class="ow">\g<0></span>', g) for g in keep)
 
 
 # 段落の終わりで、前から離してよい所の後ろに来ることば（ひらがなで始まるもの）
@@ -815,7 +815,12 @@ def _owari(m):
                 or re.match(r"[をにはがもでとのつくりてういる]", a) and OWARI_KOTOBA.match(q, i):
             return f'{m[1][:len(m[1]) - len(q) + i]}<span class="ow">{q[i:]}</span></p>'
     k = re.search(r"(?:(?<=と)伝え[ぁ-ん]{2,7}|[一-龥々ァ-ヴーA-Za-z0-9０-９,.・]{1,9}[ぁ-ん]{0,8})[。、）」]{0,3}$", q)
-    return f'{m[1][:len(m[1]) - len(k[0])]}<span class="ow">{k[0]}</span></p>' if k and 3 <= len(k[0]) <= 14 and len(q) > len(k[0]) else m[0]
+    if not k:
+        return m[0]
+    w = k[0]
+    while len(q) > len(w) and q[len(q) - len(w) - 1] in "（「『(":   # 始めのかっこだけを、前の行に残さない
+        w = q[len(q) - len(w) - 1] + w
+    return f'{m[1][:len(m[1]) - len(w)]}<span class="ow">{w}</span></p>' if 3 <= len(k[0]) <= 14 and len(q) > len(w) else m[0]
 
 
 def build_midashi(add):

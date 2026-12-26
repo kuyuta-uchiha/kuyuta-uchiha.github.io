@@ -23,10 +23,12 @@
 <style>
 #qzLabel{scroll-margin-top:20px;}
 /* クイズは、開いてすぐ答えられるように、題名まわりの余白をほかの読みものより詰める */
-body .art-hero{padding-top:5vh;padding-bottom:5vh;}
+body .art-hero{padding-top:28px;padding-bottom:28px;}
 body .art-hero-title{margin-bottom:16px;}
-body .art-body .art-h2{margin-bottom:28px;}
+body .art-body .art-h2{margin-bottom:20px;}
 body .art-section{margin-bottom:56px;}
+body main.art-body{padding-top:36px;}
+body main .art-section:first-child{border-top:0;padding-top:0;}
 /* このページだけの部品。幅・余白・文字の基本は css/yomimono.css で決める */
 /* クイズ: 色は、こげ茶・朱・クリームだけ。正解かどうかは、色ではなく文字の札でも伝える */
 .qz-nw{white-space:nowrap;}
@@ -53,7 +55,9 @@ body .art-section{margin-bottom:56px;}
 .qz-res-link{margin-top:12px;font-size:17px;line-height:1.7;}
 .qz-res-link a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:rgba(138,58,26,.55);text-underline-offset:5px;}
 .qz-res-link a:hover{color:var(--sage);}
-/* ゆずかんくんは白い丸に入れて見せる（このページでは、答えのあとのここだけ） */
+/* ゆずかんくんは白い丸に入れて見せる。答える前は問題の横、答えたあとは結果の横。いつも1人だけ */
+.qz-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.qz-maru[hidden]{display:none;}
 .qz-maru{flex:none;width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid rgba(138,58,26,.18);overflow:hidden;}
 .qz-maru img{width:142%;max-width:none;height:auto;margin:-23% 0 0 -21%;display:block;}
 .qz-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px;scroll-margin-bottom:20px;}
@@ -99,7 +103,10 @@ body .art-section{margin-bottom:56px;}
   <section class="art-section" aria-labelledby="qzLabel">
     <h2 class="art-h2" id="qzLabel">今日の1問</h2>
     <div id="qz">
-      <p class="qz-q" id="qzQ" tabindex="-1"></p>
+      <div class="qz-top">
+        <p class="qz-q" id="qzQ" tabindex="-1"></p>
+        <div class="qz-maru" id="qzMae"><img src="img/yuzu-normal-mono.webp" alt="" width="640" height="640"></div>
+      </div>
       <p class="qz-hint" id="qzHint">答えを1つ、えらんでください。</p>
       <div class="qz-choices" id="qzChoices"></div>
       <div class="qz-res" id="qzRes" hidden aria-live="polite">
@@ -176,13 +183,13 @@ const QUIZ=[
   {q:"浴室から脱衣所へもどる前に、することは？",c:["もう一度、髪を洗う", "タオルで体の水気を取る", "桶に湯をためる", "窓を開ける"],a:1,ex:"脱衣所に水滴を持ち込むと、床がすべりやすくなります。浴室を出る前に、タオルで体の水気を取ります。",u:"articles/nyuyoku-manner.html",l:"入浴マナーを読む"},
   {q:"ゆず湯に入る「冬至」。どんな日？",c:["夜が、いちばん短い日", "一年で、いちばん寒い日", "昼が、一年でいちばん短い日", "一年の、最後の日"],a:2,ex:"国立天文台は、冬至を「昼が一年中で一番短くなる」日と説明しています。",u:"articles/toji-yuzuyu.html",l:"冬至のゆず湯を読む"},
   {q:"有馬温泉の2つの湯。「金泉」と、もうひとつは？",c:["銅泉", "鉄泉", "白泉", "銀泉"],a:3,ex:"有馬温泉には、金泉と銀泉があります。同じ有馬から湧くのに、色も成分も違います。",u:"onsen-arima.html",l:"有馬温泉のページを見る"},
-  {q:"入ると、肌に小さな泡がつく泉質は？",c:["二酸化炭素泉", "硫酸塩泉", "酸性泉", "単純温泉"],a:0,ex:"二酸化炭素泉に入ると、全身に炭酸の泡がつきます。俗に「泡の湯」と呼ばれます。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
+  {q:"入ると、肌に小さな泡がつく泉質は？",c:["二酸化炭素泉", "硫酸塩泉", "酸性泉", "単純温泉"],a:0,ex:"二酸化炭素泉に入ると、全身に付くのが、この湯の特徴です。俗に「泡の湯」と呼ばれます。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
   {q:"澄んだ青い湯。多いとされる成分は？",c:["鉄", "メタけい酸", "硫黄", "塩"],a:1,ex:"澄んだ青は、メタけい酸が多い高温の温泉で見られ、光の反射などで色あいが変わるようだ、とされています。",u:"articles/hakudaku-riyu.html",l:"温泉が白くなる理由を読む"},
   {q:"温泉に入ると、かかることがある税金は？",c:["入浴税", "温泉税", "入湯税", "湯けむり税"],a:2,ex:"入湯税は、温泉に入ると市町村や東京23区に納める税金です。金額と、かからない条件は、場所によって違います。",u:"articles/onsen-sento-chigai.html",l:"温泉と銭湯の違いを読む"},
   {q:"浴衣のえり。先に体に合わせるのは、どちらの布？",c:["左の布", "どちらでもよい", "右の布"],a:2,ex:"着物は「右の布を先に合わせる」と定められました。いまも、男の人も女の人もこの着方です。",u:"articles/yukata-kikata.html",l:"浴衣の着方を読む"},
   {q:"家でゆず湯を楽しむとき。ゆずは、どうする？",c:["切らずに、丸ごと浮かべる", "細かくきざむ", "しぼって入れる", "皮だけ入れる"],a:0,ex:"切ったりつぶしたりすると、皮の精油が多く出ます。家で楽しむときは、切らずに丸ごと。数は少なめ、お湯はぬるめにします。",u:"articles/toji-yuzuyu.html",l:"冬至のゆず湯を読む"},
   {q:"別府にある8つの温泉地。まとめて、何と呼ぶ？",c:["別府八景", "別府八湯", "別府八泉", "別府八郷"],a:1,ex:"浜脇、別府、亀川、鉄輪、観海寺、堀田、柴石、明礬。別府市にある8つの温泉地をまとめて「別府八湯」と呼びます。",u:"onsen-beppu.html",l:"別府温泉のページを見る"},
-  {q:"空気にふれると、赤茶色に変わっていく泉質は？",c:["含よう素泉", "放射能泉", "含鉄泉", "塩化物泉"],a:2,ex:"含鉄泉は、空気にふれると鉄の酸化が進み、赤褐色になります。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
+  {q:"空気にふれると、赤茶色に変わっていく泉質は？",c:["含よう素泉", "放射能泉", "含鉄泉", "塩化物泉"],a:2,ex:"含鉄泉は、湧出して空気に触れると鉄の酸化が進み、赤褐色になります。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
   {q:"黒褐色の湯。色のもとといわれるのは？",c:["塩", "火山の灰", "細かい砂", "腐植質（ふしょくしつ）という成分"],a:3,ex:"黒褐色や茶褐色の湯は、フミン酸やフルボ酸などの腐植質をふくむ、といわれています。",u:"articles/hakudaku-riyu.html",l:"温泉が白くなる理由を読む"},
   {q:"東京都の銭湯。大人の料金の上限は？",c:["600円", "300円", "450円", "900円"],a:0,ex:"東京都の銭湯は、12歳以上が600円です。2026年8月1日からの金額です。",u:"articles/onsen-sento-chigai.html",l:"温泉と銭湯の違いを読む"},
   {q:"環境省の通知にある、湯治の期間の目安は？",c:["1泊2日", "2〜3週間", "3日", "半年"],a:1,ex:"環境省の通知は、湯治の期間を「通常2〜3週間が適当」としています。",u:"articles/toji-toha.html",l:"湯治とはを読む"},
@@ -190,7 +197,7 @@ const QUIZ=[
   {q:"硫黄泉の、あのにおい。正体は？",c:["二酸化炭素", "ラドン", "鉄", "硫化水素"],a:3,ex:"タマゴの腐敗臭に似たにおいは、硫化水素によるものです。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
   {q:"時間がたつと、黄色くなる泉質は？",c:["含よう素泉", "含鉄泉", "硫酸塩泉", "二酸化炭素泉"],a:0,ex:"含よう素泉は、時間がたつと黄色く変色します。非火山性の温泉に多い泉質です。",u:"articles/ganyouso-sen.html",l:"含よう素泉の解説を読む"},
   {q:"放射能泉は、何の量で決まる？",c:["硫黄", "ラドン", "鉄", "塩分"],a:1,ex:"放射能泉は、色やにおいではなく、ラドンの量で決まる泉質です。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
-  {q:"「芒硝泉」「石膏泉」「正苦味泉」。3つの昔の名前を持つ泉質は？",c:["硫黄泉", "塩化物泉", "硫酸塩泉", "酸性泉"],a:2,ex:"芒硝泉はナトリウム－、石膏泉はカルシウム－、正苦味泉はマグネシウム－硫酸塩泉のことです。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
+  {q:"「芒硝泉」「石膏泉」「正苦味泉」。3つの昔の名前を持つ泉質は？",c:["硫黄泉", "塩化物泉", "硫酸塩泉", "酸性泉"],a:2,ex:"正苦味泉（せいくみせん）はマグネシウム－硫酸塩泉にあたりますのことです。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
   {q:"俗に「熱の湯」と呼ばれる泉質は？",c:["二酸化炭素泉", "酸性泉", "放射能泉", "塩化物泉"],a:3,ex:"塩化物泉は、日本では比較的多い泉質で、俗に「熱の湯」と呼ばれます。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
   {q:"pHが8.5以上の単純温泉。何と呼ぶ？",c:["アルカリ性単純温泉", "強単純温泉", "弱酸性単純温泉", "単純硫黄温泉"],a:0,ex:"湧出地で測ったpHが8.5以上の単純温泉は、アルカリ性単純温泉と呼ばれます。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
 ];
@@ -212,7 +219,7 @@ const QUIZ=[
     const item=QUIZ[(d+k*step)%N],box=$('qzChoices');
     oku($('qzQ'),item.q);
     box.textContent='';
-    $('qzRes').hidden=true;$('qzFoot').hidden=true;$('qzHint').hidden=false;
+    $('qzRes').hidden=true;$('qzFoot').hidden=true;$('qzHint').hidden=false;$('qzMae').hidden=false;
     item.c.forEach((c,i)=>{
       const b=document.createElement('button');
       b.type='button';b.className='qz-btn';
@@ -224,7 +231,7 @@ const QUIZ=[
   function mark(b,text){const m=document.createElement('span');m.className='qz-mark';m.textContent=text;b.appendChild(m);}
   function answer(item,i){
     const bs=[...$('qzChoices').children],ok=i===item.a;
-    bs.forEach(b=>b.disabled=true);$('qzHint').hidden=true;
+    bs.forEach(b=>b.disabled=true);$('qzHint').hidden=true;$('qzMae').hidden=true;
     bs[item.a].classList.add('is-correct');mark(bs[item.a],'正解');
     if(!ok){bs[i].classList.add('is-wrong');mark(bs[i],'えらんだ答え');}
     done++;if(ok)right++;

@@ -92,8 +92,13 @@ def article(yz, data, it, onsens, tpl):
     others = "".join(f'<a href="{o["slug"]}.html">{e(o["name"])}</a>' for o in data["items"] if o["slug"] != it["slug"])
     faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(a)}</p>\n      </div>'
                     for q, a in it["faq"])
+    # 要点の1行目は、会える温泉地の数。温泉地の泉質名から数えるので、手では書かない。
+    # points の最後の「基準は〜」は、下の「基準」の節と表に同じ内容があるので、箱には出さない
+    points = [f"ゆずかんでは、{len(onsens)}か所を紹介。"] + it["points"][:-1] if onsens else list(it["points"])
+    # 「1mg/」と「kg」の間で行が変わらないように、単位までをひとかたまりにする
+    tani = lambda t: re.sub(r"([\d,]+mg/kg)", r'<span class="tani">\1</span>', t)
     content = "\n\n".join([
-        '  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>",
+        '  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{tani(e(x))}</li>" for x in points) + "\n  </ul>",
         sec("色・におい・肌ざわり", P(it["feel"]) + SHIKUMI_LINK.get(it["slug"], "")),
         sec(f"{name}の温泉地", P([it["examples"]]) + "\n" + mine),
         sec("入るときに知っておきたいこと", P(care)),
@@ -112,7 +117,7 @@ def article(yz, data, it, onsens, tpl):
     rep = {
         "title": e(title), "desc": e(it["desc"]), "slug": it["slug"], "name": e(name), "catch": e(it["catch"]),
         "yomi": e(it["yomi"]), "lead": e(it["lead"]), "content": content, "checked": e(data["checked"]),
-        "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in data["refs"]),
+        "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in data["refs"] + it.get("refs", [])),
         "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": headline,
                           "description": it["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "ja",
                           "dateModified": iso, "image": yz.BASE_URL + "img/ogp.jpg",
