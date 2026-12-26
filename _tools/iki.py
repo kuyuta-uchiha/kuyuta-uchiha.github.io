@@ -72,7 +72,7 @@ def build(yz):
         yoyaku = f'      <p class="iki-yoyaku"><a href="{e(yo["u"])}" target="_blank" rel="noopener">{e(yo["t"])}</a><small>{e(yo["s"])}</small></p>\n' if yo else ""
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
-                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">{src}<br>{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
+                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{koushiki}      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
@@ -95,8 +95,10 @@ def build(yz):
         # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
         i = s.rindex("参考・出典</h")
         j = s.index("</ul>", i)
+        a = zu.get(slug, {}).get("aji", {}) if zu.get(slug, {}).get("aji", {}).get("src") else None   # この町の味の出典（tabi.json）
+        aji = f'<a href="{e(a["src"])}">{e(a["src_name"])}</a>' if a else ""
         tasu, mita = "", set(re.findall(r'href="([^"]+)"', s[i:j]))
-        for u, t in re.findall(r'<a href="(http[^"]+)"[^>]*>(.*?)</a>', "".join(re.findall(r'<p class="iki-src">.*?</p>', s, re.S))):
+        for u, t in re.findall(r'<a href="(http[^"]+)"[^>]*>(.*?)</a>', "".join(re.findall(r'<p class="iki-src">.*?</p>', s, re.S)) + aji):
             kagi = lambda x: re.sub(r"^https?://(www\.)?", "", x).rstrip("/")   # http と https、www の有り無しは同じページとして数える
             if kagi(u) not in {kagi(x) for x in mita}:
                 mita.add(u)

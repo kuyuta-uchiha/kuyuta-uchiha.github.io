@@ -1,7 +1,7 @@
 """温泉地ページを「昼から夜へ歩く」旅の並びに組む（2026-12-27 本人の了承「最高にいいじゃん」「これで全ページいってよ」）。
 
 - 短い文（縦書きの一言・気分の3行・見せ場・夜・行き方の図）は _tools/tabi.json。ページには手で書かない。根拠（konkyo）はページの文から写したもの。
-- aji は、食べものの話が本文に埋もれている所だけに付ける（縦書きの見出しに出ている所には付けない）。moto はページの文から写したもの。
+- aji は、この町の味。n 品の名、b 食べたくなる1〜2文（45〜85字）、src・src_name 根拠の公式ページ（終わりの「参考・出典」に入る）、moto そのページから写した文。
 - もとの部品は1字も変えずに、置く場所だけを変える。部品ごとに <!--tb:番号--> の印を付けてあり、hodoku() で元の並びに戻る。
 - yz.py build は、初めに hodoku()（ほかの道具は元の並びで動く）、終わりに kumu() を呼ぶ。見た目は css/tabi.css。
 - ページの文（部品の中身）を直すときは、ふつうにその文を直してよい。印と <!--yz:tabi--> の外枠は手で直さない。
@@ -305,7 +305,7 @@ def _narabe(yz, x, k, v, ko, nue):
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
     o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _ma(ko[a_p])))}'
-             + (f'<div class="tb-aji"><p>この町の味</p><b>{_ori(yz, e(v["aji"]["n"]))}</b><span>{_ori(yz, e(v["aji"]["s"]))}</span></div>' if v.get("aji") else "") + "</section></div>")
+             + (f'<div class="tb-aji"><p>この町の味</p><b>{_ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section></div>")
     # 日が暮れたら
     if v["yoru"]:
         y = v["yoru"]
@@ -381,7 +381,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er

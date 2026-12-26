@@ -52,7 +52,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-aji{margin:44px 0 0;padding-top:16px;border-top:1px solid rgba(28,16,8,.3);word-break:keep-all;overflow-wrap:anywhere;}
 .tabi .tb-aji p{font-size:15px;line-height:1.7;letter-spacing:.18em;margin:0 0 6px;color:#5a3e1a;}
 .tb-aji b{display:block;font-size:22px;font-weight:500;line-height:1.7;}
-.tb-aji span:not(.ow){display:block;font-size:16px;line-height:1.8;color:#5a3e1a;}
+.tabi .tb-aji .tb-ajib{margin:8px 0 0;font-size:17px;line-height:2;letter-spacing:0;color:#1c1008;}
 
 /* 日が暮れたら。生成りから墨へ、下へ進むほど暗くなる */
 .tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#dcc4a8 44px,#6b5341 106px,#1c1008 180px);}
@@ -85,7 +85,9 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tabi .yz-iki dl{border-top:1px solid rgba(28,16,8,.18);margin:0 0 20px;}
 .tabi .yz-iki dt{padding-top:18px;font-size:15px;line-height:1.7;}
 .tabi .yz-iki dd{margin:0;padding:0 0 18px;border-bottom:1px solid rgba(28,16,8,.18);line-height:1.9;}
-.tabi .yz-iki .iki-src{margin:0 0 64px;}
+.tabi .yz-iki .iki-src{margin:0;}
+.tabi .iki-d{margin:0 0 56px;padding:0;border:0;background:none;}.tabi .iki-d summary{padding:0;}.iki-d summary{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none;}
+.iki-d summary::-webkit-details-marker{display:none;}.iki-d summary::after{content:'＋';margin-left:8px;}.iki-d[open] summary::after{content:'−';}
 .tabi .iki-yado{border:0;padding:0;}
 .tabi .yz-iki .iki-yado .iki-yado-t{font-size:22px;}
 .tabi .iki-yado-l .booking-link{min-height:58px;border-width:1px;border-radius:2px;font-size:17px;}
