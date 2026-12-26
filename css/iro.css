@@ -247,7 +247,7 @@ html{scroll-padding-top:88px;}
 @media(min-width:901px){body>.bread:has(~main.art-wrap){max-width:900px;margin:0 auto;padding-left:60px;padding-right:60px;box-sizing:border-box;}
 body>.bread:has(~.list-wrap){max-width:1200px;margin:0 auto;box-sizing:border-box;}}
 /* 見出しの折り返し: ことばの途中で折らない（折ってよい所は yz.py build が <wbr class="m"> で入れる） */
-h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
+h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>wbr.m),div:has(>wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
 /* 見出しの線は、温泉地ページと同じく上に1本だけ */
 .art-h2{border-bottom:0;padding-bottom:0;margin-bottom:28px;}
 .art-section{border-top:1px solid rgba(28,16,8,.08);padding-top:56px;}
@@ -293,3 +293,5 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 .art-table-3 td:first-child{grid-column:1/-1;padding:12px 8px 2px;color:#5a3e1a;font-weight:700;}
 .art-table-3 tbody tr{border-bottom:1px solid rgba(28,16,8,.12);}
 }
+
+.yu-chiho s{text-decoration:none;}.yu-chiho s[hidden]{display:none;}.yu-chiho small{font-size:15px;margin-left:2px;}

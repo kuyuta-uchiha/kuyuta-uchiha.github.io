@@ -30,6 +30,7 @@ def chi(yz, d):
     import senshitsu
     items = json.loads(yz.read("_tools/senshitsu.json"))["items"]
     _, per_page = senshitsu.classify(yz, items)
+    cards = json.loads(yz.read("_tools/cards.json"))
     out, errs = [], []
     for en in yz.onsen_entries():
         slug = en["url"][6:-5]
@@ -47,7 +48,12 @@ def chi(yz, d):
         s = main or [t["key"] for t in hit]
         if not s:
             errs.append(f"{en['url']}: 当てはまる泉質タイプがない")
-        out.append({"n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, [])})
+        # h: その温泉地で主な泉質。診断は、答えに合う泉質が主な所を先に出す（少しある所は、合う主な所が無いときだけ）
+        na = {t["key"]: t["sense"].replace("アルカリ性", "") for t in d["types"]}
+        f = cards.get(slug, {}).get("formal", "")
+        ichi = next((x for x in en["type"].split("・") if any(x.startswith(na[k]) for k in s)), "")
+        h = [k for k in s if (f.startswith("アルカリ性") if k == "alkali" else (ichi and ichi.startswith(na[k])) or f.startswith("含" + na[k][:4]) or (k == "iron" and f.startswith("含鉄")))] or s
+        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, [])})
     for t in d["types"]:
         if {x["k"] for x in out if t["key"] in x["s"]} != {"a", "b"}:
             errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
@@ -76,7 +82,7 @@ def ichinichi(yz, d):
 
 
 def js_chi(rows):
-    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月\nconst CHI=[\n" + "\n".join(
+    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
         "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
 
 

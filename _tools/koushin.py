@@ -22,8 +22,12 @@ def build(yz):
         s = yz.read(p)
         h = shimon(s)
         if d.get(p, {}).get("h") != h:
-            d[p] = {"h": h, "d": today}
+            d[p] = {**d.get(p, {}), "h": h, "d": today}
+        d[p].setdefault("p", d[p]["d"])   # はじめて公開した日
         t = re.sub(r'("dateModified"\s*:\s*")[^"]*(")', lambda m: m[1] + d[p]["d"] + m[2], s)
+        # ひな形から作り直す記事にも、公開した日を入れる
+        if '"datePublished"' not in t:
+            t = re.sub(r'("@type"\s*:\s*"Article".*?)("dateModified")', lambda m: f'{m[1]}"datePublished": "{d[p]["p"]}", {m[2]}', t, count=1, flags=re.S)
         if t != s:
             yz.write(p, t)
             n += 1

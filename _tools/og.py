@@ -24,7 +24,8 @@ KIJI = {"yukata-kikata": ["温泉の作法", "浴衣の着方"], "nyuyoku-manner
         "beppu-yufuin-chigai": ["くらべる", "別府と由布院"]}
 # 記事のほかのページ
 PAGE = {"onsen-list.html": ["全国100か所", "温泉地一覧"], "quiz.html": ["遊ぶ", "温泉クイズ"], "yumeguri.html": ["残す", "湯めぐり帳"],
-        "yuzukan-kun.html": ["案内役", "ゆずかんくん"], "faq.html": ["温泉の", "よくある質問"], "articles/index.html": ["温泉の", "読みもの"]}
+        "yuzukan-kun.html": ["案内役", "ゆずかんくん"], "faq.html": ["温泉の", "よくある質問"], "articles/index.html": ["温泉の", "読みもの"],
+        "gensen-kakehagashi.html": ["湯のしくみ", "源泉掛け流し"]}
 
 
 def text(s):

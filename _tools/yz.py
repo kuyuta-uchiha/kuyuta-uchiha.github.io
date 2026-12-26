@@ -303,17 +303,15 @@ def build_quiz():
             assert re.sub(r"\s+", "", k) in moji(it["u"]), f"{where}: ページ {it['u']} に、確かめの文が無い → {k}"
         assert "都道府県" not in it["q"], f"{where}: 地理の問題は作らない"
         groups.setdefault(it["g"], []).append(it)
-    # 同じ種類の問題が続かないように、種類を順ぐりに回して並べる
-    out, n = [], 0
-    while any(groups.values()):
-        for g in list(groups):
-            if groups[g]:
-                it = groups[g].pop(0)
-                c = list(it["ng"])
-                a = n % (len(c) + 1)
-                c.insert(a, it["ok"])
-                out.append({"q": it["q"], "c": c, "a": a, "ex": it["ex"], "u": it["u"], "l": it["l"]})
-                n += 1
+    # 種類ごとの問題を、全体に同じ間隔で散らす（同じ種類が続かず、旅の話が2〜3問に1度は出る）。同じ間隔なら温泉地の話を先に
+    narabi = sorted(((i + .5) / len(g), k != "温泉地", k, i) for k, g in groups.items() for i in range(len(g)))
+    out = []
+    for n, (_, _, k, i) in enumerate(narabi):
+        it = groups[k][i]
+        c = list(it["ng"])
+        a = n % (len(c) + 1)
+        c.insert(a, it["ok"])
+        out.append({"q": it["q"], "c": c, "a": a, "ex": it["ex"], "u": it["u"], "l": it["l"]})
     J = lambda v: json.dumps(v, ensure_ascii=False)
     js = "const QUIZ=[\n" + "".join(
         "  {q:%s,c:%s,a:%d,ex:%s,u:%s,l:%s},\n" % (J(q["q"]), J(q["c"]), q["a"], J(q["ex"]), J(q["u"]), J(q["l"])) for q in out) + "];\n"
@@ -847,7 +845,8 @@ def build_midashi(add):
         s = read(p)
         t = s.replace('<wbr class="m">', "")
         if not add:
-            t = re.sub(r'<span class="ow">([^<]*)</span>', r"\1", t)
+            while re.search(r'<span class="ow">[^<]*</span>', t):   # 重なって入っていることがあるので、無くなるまで外す
+                t = re.sub(r'<span class="ow">([^<]*)</span>', r"\1", t)
         if add:
             body = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", t, flags=re.S)
             for i in range(0, len(body), 2):
@@ -857,6 +856,10 @@ def build_midashi(add):
                                  lambda m: m[1] + re.sub(r"(<li>)([^<>]{12,})(</li>)", lambda q: q[1] + _midashi_ori(q[2]) + q[3], m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<(?:p|span|div) class="(?:page-hero-lead|art-item-desc|art-row-title|news-title|news-item-title)">)([^<>]{9,})(</(?:p|span|div)>)',
                                  lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                # 本文の段落・質問の答え・注意書き。中にリンクなどがあれば、タグの間の文ごとに入れる
+                if p.startswith(("articles/", "onsen-")) or p in ("about.html", "faq.html", "gensen-kakehagashi.html"):
+                    body[i] = re.sub(r'(<(p|div)(?: class="(?:art-[a-z-]*(?:p|lead|small|note)|faq-a|faq-q|faq-body|hint-box|tashika|[a-z-]+-(?:text|desc))")?>)((?:(?!</?(?:p|div|li|table)\b)[\s\S])+?)(</\2>)',
+                                     lambda m: m[0] if m[1] == "<div>" else m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[3]) + m[4], body[i])
                 # トップの「〇に行きたい温泉」の一言
                 body[i] = re.sub(r'(</(?:b|a)><span>)([^<>]{9,})(</span>(?:</a></li>|<button))', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
@@ -905,7 +908,7 @@ def build():
         s = read(p)
         t = re.sub(r'<span class="ow">([^<]*)</span>', r"\1", s)
         if p.startswith("articles/") or p.startswith("onsen-") or p == "about.html":
-            t = re.sub(r'(<p(?: class="(?:art-p|art-lead)")?>(?:(?!</p>).)*?[^<>&\s]*)</p>', _owari, t, flags=re.S)
+            t = re.sub(r'(<p(?: class="(?:art-p|art-lead|art-small)")?>(?:(?!</p>).)*?[^<>&\s]*)</p>', _owari, t, flags=re.S)
         if s != t:
             write(p, t)
             on += 1

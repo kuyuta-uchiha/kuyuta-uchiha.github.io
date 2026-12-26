@@ -1075,5 +1075,11 @@
 "name": "読みもの",
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
+},
+"page-gensen-kakehagashi": {
+"label": "湯のしくみ",
+"name": "源泉掛け流し",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
 }
 }

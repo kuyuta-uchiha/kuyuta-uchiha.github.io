@@ -82,9 +82,11 @@ small{font-size:15px;}
 .faq-list{margin-top:32px;}
 .faq-item{border-bottom:1px solid rgba(28,16,8,.08);padding:28px 0;}
 .faq-item:last-child{border-bottom:none;}
-.faq-q{font-size:18px;font-weight:700;color:var(--ink);line-height:1.8;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;}
+.faq-q{font-size:18px;font-weight:700;color:var(--ink);line-height:1.8;margin-bottom:14px;display:block;position:relative;padding-left:26px;}
+.faq-q::before{position:absolute;left:0;top:0;}
 .faq-q::before{content:'Q';color:var(--sage);font-size:15px;letter-spacing:2px;flex-shrink:0;padding-top:3px;}
-.faq-a{font-size:17px;color:var(--ink);line-height:2;display:flex;gap:14px;align-items:flex-start;}
+.faq-a{font-size:17px;color:var(--ink);line-height:2;display:block;position:relative;padding-left:26px;}
+.faq-a::before{position:absolute;left:0;top:.1em;}
 .faq-a::before{content:'A';color:var(--sage-l);font-size:15px;letter-spacing:2px;flex-shrink:0;padding-top:3px;}
 
 /* 泉質の解説で使う部品 */
@@ -190,3 +192,7 @@ small{font-size:15px;}
 .nigori p{font-size:16px;line-height:1.9;margin:4px 0 0;}
 /* 数字と単位を、途中で折らない */
 .tani{white-space:nowrap;}
+
+/* くらべる記事: 早見表の下の、2つの温泉地への道 */
+.hikaku-iku{display:grid;gap:12px;margin-top:24px;}
+.hikaku-iku .art-related-link{border-radius:0;justify-content:space-between;}

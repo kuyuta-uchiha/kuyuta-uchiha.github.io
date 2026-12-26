@@ -107,6 +107,9 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-d .art-main>div[style*="padding-top"]{border:0!important;padding-top:0!important;margin-top:32px!important;}
 .tb-d details:not([open])>summary::after{content:'＋';}
 .tb-d summary:has(wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
+/* 質問の題: 横並びの箱だと、文の途中の印の所で列に割れるので、ふつうの段落にする */
+.tb-d details>summary{display:block;position:relative;padding-right:40px;}
+.tb-d details>summary::after{position:absolute;right:16px;top:50%;transform:translateY(-50%);}
 .tb-d .art-loc{margin:0 0 12px!important;font-size:15px!important;color:#5a3e1a!important;}
 .tb-d p.iki-src{margin:20px 0 0;}
 .tabi #iki,.tabi #yado{scroll-margin-top:110px;}
