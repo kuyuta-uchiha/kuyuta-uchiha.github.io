@@ -799,14 +799,23 @@ def _midashi_ori(t):
     return '<wbr class="m">'.join(re.sub(r"[0-9]+,[0-9]{3}[^、。「」（）]{0,3}", r'<span class="ow">\g<0></span>', g) for g in keep)
 
 
-OWARI = re.compile(r"(?:[一-龥々ァ-ヴー]{1,4}[ぁ-ん]{1,6}|[ぁ-ん]{5})[。、！？」）]{0,2}$|[^<>&\s]{3}$")
+# 段落の終わりで、前から離してよい所の後ろに来ることば（ひらがなで始まるもの）
+OWARI_KOTOBA = re.compile(r"(?:と(?:さ|い|伝|呼|よば|し|の|も)|まと|いわ|よば|され|でき|あり|なり|なっ|くだ|くわ|ござ|ご[一-龥]|お[一-龥]|うれ|めず|おすす|たの|つか|つな|あた|わか|みら|ひと|さが|すご|ゆっ|ちょ|のん)")
 
 
 def _owari(m):
-    """段落の終わりの、最後のことばを離さない（「した。」「ます。」だけが次の行に落ちるのを防ぐ）"""
+    """段落の終わりの、最後のことばを離さない（「した。」「確認ください。」だけが、ことばの途中から次の行に落ちるのを防ぐ）。
+    切るのは、ことばの切れ目だけ。5〜14文字で、いちばん後ろの切れ目から包む。"""
     q = re.search(r"[^<>&\s]*$", m[1])[0]
-    k = OWARI.search(q)
-    return f'{m[1][:len(m[1]) - len(k[0])]}<span class="ow">{k[0]}</span></p>' if k else m[0]
+    toji = {x.start() for x in MIDASHI_TOJI.finditer(q)}
+    for i in range(len(q) - 5, max(len(q) - 15, 0), -1):
+        a, b = q[i - 1], q[i]
+        if a in "、。」）" and b not in "、。」）" and not re.match(r"[ぁ-ん]", b) \
+                or re.match(r"[ぁ-ん]", a) and a not in "おごっ" and re.match(r"[一-龥々ァ-ヴ0-9「]", b) and i - 1 not in toji \
+                or re.match(r"[をにはがもでとのつくりてういる]", a) and OWARI_KOTOBA.match(q, i):
+            return f'{m[1][:len(m[1]) - len(q) + i]}<span class="ow">{q[i:]}</span></p>'
+    k = re.search(r"(?:(?<=と)伝え[ぁ-ん]{2,7}|[一-龥々ァ-ヴーA-Za-z0-9０-９,.・]{1,9}[ぁ-ん]{0,8})[。、）」]{0,3}$", q)
+    return f'{m[1][:len(m[1]) - len(k[0])]}<span class="ow">{k[0]}</span></p>' if k and 3 <= len(k[0]) <= 14 and len(q) > len(k[0]) else m[0]
 
 
 def build_midashi(add):
@@ -828,7 +837,7 @@ def build_midashi(add):
                 body[i] = re.sub(r'(<(?:p|span|div) class="(?:page-hero-lead|art-item-desc|art-row-title|news-title|news-item-title)">)([^<>]{9,})(</(?:p|span|div)>)',
                                  lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 # トップの「〇に行きたい温泉」の一言
-                body[i] = re.sub(r'(</b><span>)([^<>]{9,})(</span></a></li>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                body[i] = re.sub(r'(</(?:b|a)><span>)([^<>]{9,})(</span>(?:</a></li>|<button))', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
             t = "".join(body)
         if t != s:

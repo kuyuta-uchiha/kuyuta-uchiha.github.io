@@ -37,9 +37,13 @@ if(ip){
   ip.hidden=false;ie();window.addEventListener('pageshow',ie);
 }
 
-/* 宿のサイトで打ち直さずにすむよう、温泉地の名前をコピーする */
-if(navigator.clipboard&&navigator.clipboard.writeText)[].forEach.call(document.querySelectorAll('.na-copy'),function(b){b.hidden=false;
-  b.addEventListener('click',function(){navigator.clipboard.writeText(b.getAttribute('data-na')).then(function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='名前をコピーする';},4000);},function(){b.hidden=true;});});});
+/* 宿のサイトで打ち直さずにすむよう、予約のボタンを押すと、温泉地の名前もコピーする（温泉地のページ） */
+var utsusu=function(n){var t=document.createElement('textarea'),ok=false;t.value=n;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(t);t.select();t.setSelectionRange(0,n.length);try{ok=document.execCommand('copy');}catch(e){}t.remove();
+  if(!ok&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(n).catch(function(){});};
+[].forEach.call(document.querySelectorAll('.iki-yado-s[data-na]'),function(p){var n=p.getAttribute('data-na');
+  p.innerHTML='押すと、<b class="ph">「'+n+'」の名前も</b><b class="ph">コピーします。</b><b class="ph">開いたサイトの</b><b class="ph">検索に、</b><b class="ph">貼り付けてください。</b>';
+  [].forEach.call(document.querySelectorAll('a.booking-link'),function(a){a.addEventListener('click',function(){utsusu(n);});});});
 
 /* 湯めぐり帳 */
 var cho=$('yuCho');
@@ -52,7 +56,11 @@ if(cho){
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;});
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
     var H=window.__yuh||{};$('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+y[1]+'<small>'+y[2]+'</small>'+(H[y[0]]?'<em>'+H[y[0]]+'</em>':'')+'</a></li>';}).join('');
-    $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;};
+    $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;
+    var g=new Date().getMonth(),ki=g<2||g>10?'winter':g<5?'spring':g<8?'summer':'autumn';
+    [].forEach.call(document.querySelectorAll('.yu-hajime'),function(u){u.hidden=!!w.length||u.getAttribute('data-k')!==ki;});};
+  [].forEach.call(document.querySelectorAll('.yu-hajime button'),function(b){b.addEventListener('click',function(){var a=ikis(),u=b.getAttribute('data-u');
+    if(a.indexOf(u)<0)a.unshift(u);try{localStorage.setItem(IKI,JSON.stringify(a));}catch(e){return;}kazoe('iki_nokosu');chomen();$('yuIki').scrollIntoView({block:'center'});});});
   var modosu=function(){var t=window.__yu||(location.hash.match(/^#c=(.+)$/)||[])[1];window.__yu='';if(!t)return;
     history.replaceState(null,'',location.pathname);
     var q=t.split('.'),d=dec(q[0]),e=q[1]?dec(q[1]):[],a=load(),k=ikis(),n=d.filter(function(s){return a.indexOf(s)<0;}),w=e.filter(function(s){return k.indexOf(s)<0;}),msg=$('yuMsg'),tasu=$('yuTasu');

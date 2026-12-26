@@ -121,7 +121,7 @@ BOX = '''      <div class="yu-osu%s" data-yu="%s" hidden>
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
 '''
-JS_LINE = '    <script src="js/yumeguri.js?v=4" defer></script>\n'
+JS_LINE = '    <script src="js/yumeguri.js?v=5" defer></script>\n'
 
 
 def _short(note):
@@ -168,7 +168,7 @@ def render(slug, name, types, c, sen_slug, tid="s1"):
         <span class="sq-k">泉質</span>
         <ul class="sq-chips">{chips}</ul>
       </div>
-{_rows(c)}      <p class="sq-foot"><span>湯は施設ごとに違います。浴場の温泉分析書でお確かめください。</span><span class="dt">資料を確かめた日：{_date(c["checked"])}</span><span><a href="#{tid}">くわしい表を見る</a></span></p>
+{_rows(c)}      <p class="sq-foot"><span><a href="#{tid}">くわしい表を見る</a></span></p>
 {BOX % ("", slug)}    </section>
 {JS_LINE}    <!--/yz:card-->
 '''
@@ -200,6 +200,7 @@ def build(yz):
         s = yz.read(e["url"])
         body = CSS_RE.sub("", BLOCK.sub("\n", s) if "<!--yz:card-->" in s else s)
         body = HITO.sub("", body)
+        body = re.sub(r"<!--yz:tashika-->.*?<!--/yz:tashika-->", "", body, flags=re.S)
         m = LOC.search(body)
         assert m and LEAD.search(body), f"{slug}: 所在地か書き出しの行が無い"
         body = body[:m.end()] + hitokoto(yz, slug) + body[m.end():].lstrip("\n")
@@ -210,6 +211,9 @@ def build(yz):
             body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug, table_id(body)) + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
             n += 1
+            # 注意書きと確かめた日は、泉質データの表のすぐ下に置く（湯ふだを短くする）
+            i = body.index("</table>", body.index(f'id="{table_id(body)}"')) + len("</table>")
+            body = body[:i] + f'<!--yz:tashika--><p class="tashika">湯は施設ごとに違います。浴場の温泉分析書でお確かめください。資料を確かめた日は、{_date(c["checked"])}です。</p><!--/yz:tashika-->' + body[i:]
         else:
             m = LEAD.search(body)
             body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
