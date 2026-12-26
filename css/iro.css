@@ -244,7 +244,7 @@ html{scroll-padding-top:88px;}
 .kisetsu span{display:block;font-size:16px;line-height:1.7;margin-top:2px;color:#5a3e1a;}
 @media(min-width:801px){.kisetsu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;}}
 .news-item-title{font-weight:500;}
-.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai a{padding:16px 0;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.7;color:#5a3e1a;margin-top:4px;}.yu-ikitai em span,#yuIkiKara span,#yuKara span,#yuSenT span{display:inline-block;}
+.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai a{padding:16px 0;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.7;color:#5a3e1a;margin-top:4px;}.yu-ikitai em span,#yuIkiKara span,#yuKara span,#yuSenT span,#yuSenT a{display:inline-block;}
 .iki-src{font-size:15px!important;line-height:1.8!important;color:#5a3e1a!important;margin-top:-8px;}
 .yz-iki .iki-src{margin-top:0;}
 /* メニュー: うしろの文字を透かさない。字の太さをそろえる */

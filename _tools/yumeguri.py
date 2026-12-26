@@ -56,7 +56,9 @@ def build(yz):
     # 泉質めぐり。その温泉地にある泉質（一覧の type から）。丸は9つで、入った湯・行ってみたい湯の分だけ湯が満ちる（動きは js/yumeguri.js）
     sen = [["単純温泉", "tanjun-onsen"], ["塩化物泉", "enkabutsu-sen"], ["炭酸水素塩泉", "tansansuisoen-sen"], ["硫酸塩泉", "ryusanen-sen"], ["二酸化炭素泉", "nisankatanso-sen"],
            ["含鉄泉", "gantetsu-sen"], ["酸性泉", "sansei-sen"], ["硫黄泉", "iou-sen"], ["放射能泉", "hoshano-sen"]]
-    mochi = {u: "".join(str(i) for i, (n, _) in enumerate(sen) if n in e["type"]) for u, e in ents.items()}
+    import senshitsu
+    per = senshitsu.classify(yz, json.loads(yz.read("_tools/senshitsu.json"))["items"])[1]   # 数え方は、泉質の解説と同じにする
+    mochi = {u: "".join(str(i) for i, (_, a) in enumerate(sen) if any(it["slug"] == a for it in per[e["url"]])) for u, e in ents.items()}
     assert all(any(str(i) in m for m in mochi.values()) for i in range(len(sen))), "泉質めぐり: どの温泉地にも無い泉質がある"
     q = re.sub(r"(<!--yz:yusen-->).*?(<!--/yz:yusen-->)", lambda m: m[1] + "".join(
         f'<li><a href="articles/{a}.html"><i aria-hidden="true"></i>{n.replace("素塩泉", "素<wbr>塩泉").replace("化炭素泉", "化<wbr>炭素泉")}<small>{sum(str(i) in m for m in mochi.values())}か所</small></a></li>' for i, (n, a) in enumerate(sen)) + m[2], q, flags=re.S)

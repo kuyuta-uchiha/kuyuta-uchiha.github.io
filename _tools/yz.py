@@ -810,7 +810,7 @@ def build_sitemap(hi):
 
 
 # 見出しの中で、切ってはいけない言葉（ひらがなのあとに漢字が来ても、1つの言葉）
-MIDASHI_TOJI = re.compile(r"[ぁ-ん](?:方(?!角|向|針|言)|(?<=食べ)歩き|流し|流す|出る|出す|出し|出て|立ち|立つ|合わせ|伝え|上が|下が|込|切|始|続け|直|返し|替|花(?=と|が|の|」|を|$)|目)")
+MIDASHI_TOJI = re.compile(r"[ぁ-ん](?:方(?!角|向|針|言)|(?<=食べ)歩き|流し|流す|出る|出す|出し|出て|立ち|立つ|(?<=埋め)立て|合わせ|伝え|上が|下が|込|切|始|続け|直|返し|替|花(?=と|が|の|」|を|$)|目)")
 
 
 def _midashi_ori(t):
@@ -877,6 +877,31 @@ def _owari(m):
     return f'{m[1][:len(m[1]) - len(w)]}<span class="ow">{w}</span></p>' if 3 <= len(w) <= 10 and len(q) > len(w) else m[0]
 
 
+# 出典・注意書き・はんこの説明・フッターなど、上の決まりに入らない箱（2026-12-27。「ペー／ジ」「注／意」のように、ことばの途中で折れていた）
+HAKO = re.compile(r'<(ul|div|p|aside|span|summary|footer|small|a|section|ol|dl|figcaption|h1)\b[^>]*class="(?:[^"]* )?(?:ref-section|art-refs|art-refs-list|art-notice|note-box|art-loc|tb-kotowari|iki-src|info-box|warn-box|tj-steps|tj-quote|art-small|art-note|art-related-link|faq-sub|kj-fuda-t|td-note|point-list|checklist|yz-footer|ph-ex|kotae)[" ][^>]*>|<footer\b[^>]*>|<summary\b[^>]*>')
+KARA = {"br", "img", "wbr", "input", "hr", "meta", "link", "path", "circle", "rect", "line", "source"}
+
+
+def _hako_ori(h):
+    """HAKO に当たる箱の中の文に、折ってよい所を入れる。もう印のある文には足さない。"""
+    out, fukasa, tag = [], 0, ""
+    parts = re.split(r"(<[^>]+>)", h)
+    for k, x in enumerate(parts):
+        if x.startswith("<"):
+            nm = re.match(r"</?([a-zA-Z0-9]+)", x)
+            nm = nm[1].lower() if nm else ""
+            if fukasa:
+                if nm == tag and not x.endswith("/>"):
+                    fukasa += -1 if x.startswith("</") else 1
+            elif HAKO.match(x):
+                fukasa, tag = 1, nm
+        elif fukasa and len(x.strip()) >= 7 and re.search(r"[ぁ-んァ-ヴ一-龥]", x) \
+                and 'class="m"' not in "".join(parts[max(0, k - 1):k + 2]) and 'class="ow"' not in "".join(parts[max(0, k - 1):k + 2]):
+            x = _midashi_ori(x)
+        out.append(x)
+    return "".join(out)
+
+
 def build_midashi(add):
     """見出し（h2・h3）と目次を、ことばの途中で折らない（css/iro.css の「見出しの折り返し」と組）。
     ほかの道具は見出しの文をそのまま探すので、組み立ての初めに外し、終わりに入れる。"""
@@ -916,6 +941,7 @@ def build_midashi(add):
                 # トップの「〇に行きたい温泉」の一言
                 body[i] = re.sub(r'(</(?:b|a)><span>)([^<>]{9,})(</span>(?:</a></li>|<button))', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                body[i] = _hako_ori(body[i])
             t = "".join(body)
         if t != s:
             write(p, t)
