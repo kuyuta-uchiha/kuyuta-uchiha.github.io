@@ -860,6 +860,10 @@ def lint():
             if os.path.exists(f) and os.path.getsize(f) > 400_000:
                 E(f"重い画像 {m.group(1)}（{os.path.getsize(f)//1000}KB）")
         vt = visible_text(s)
+        if re.search(r"\{\{|\}\}", vt):
+            E("雛形の印（{{ }}）が文字のまま出ている。_tools/ の雛形を直して build する")
+        if p != "404.html" and "<footer" not in s:
+            E("フッターがない")
         for t in script_text(s):
             for w in BANNED:
                 if w in t:
