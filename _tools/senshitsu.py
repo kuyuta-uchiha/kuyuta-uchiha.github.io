@@ -174,13 +174,14 @@ def build(yz):
         put(yz, f"articles/{it['slug']}.html", article(yz, data, it, by[it["slug"]], tpl))
 
     # 温泉地ページから読みものへ1本。そのページの本文に出てくる言葉で選ぶ
-    YOMU = [(r"乳白色|白濁|白くにご|白く濁", "hakudaku-riyu", "温泉が白くなる理由"), (r"赤褐色|赤茶色|茶褐色", "yu-no-iro", "湯の色あそび"),
+    YOMU = [(r"掛け流し|かけ流し", "../gensen-kakehagashi", "源泉掛け流しとは"), (r"乳白色|白濁|白くにご|白く濁", "hakudaku-riyu", "温泉が白くなる理由"), (r"赤褐色|赤茶色|茶褐色", "yu-no-iro", "湯の色あそび"),
             (r"浴衣", "yukata-kikata", "浴衣の着方と帯の結び方"), (r"秘湯(?!を守る)", "hiyu-toha", "秘湯とは"), (r"湯治", "toji-toha", "湯治とは"),
-            (r"共同浴場|外湯|公衆浴場", "onsen-sento-chigai", "温泉と銭湯の違い"), (r"", "senshitsu-kankaku", "6つの泉質を感触でくらべる")]
+            (r"外湯", "nyuyoku-manner", "温泉のマナー"), (r"共同浴場|公衆浴場", "onsen-sento-chigai", "温泉と銭湯の違い"), (r"", "senshitsu-kankaku", "6つの泉質を感触でくらべる")]
 
     def yomu(s):
         b = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style|header|footer|aside)\b.*?</\1>|<!--yz:sen-->.*?<!--/yz:sen-->|<!--yz:gotochi-->.*?<!--/yz:gotochi-->", "", s))
-        return next(f'<br>あわせて読む: <a href="articles/{u}.html" {LINK}>{n}</a>' for p, u, n in YOMU if re.search(p, b))
+        hit = [(os.path.normpath("articles/" + u), n) for p, u, n in YOMU if re.search(p, b)][:2]
+        return "<br>あわせて読む: " + " ／ ".join(f'<a href="{u}.html" {LINK}>{n}</a>' for u, n in hit)
 
     visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}
     for url, ms in per_page.items():
