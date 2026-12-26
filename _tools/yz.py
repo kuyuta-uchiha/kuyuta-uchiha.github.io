@@ -312,7 +312,8 @@ def build_quiz():
             honbun[u] = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t))
             v = tabi.get(u[6:-5]) if u.startswith("onsen-") else None   # 「着いたら」などの文は、このあとの組み立てで入る
             if v:
-                honbun[u] += "".join("".join(b) for b in (v["tsuku"]["bun"], (v["yoru"] or {}).get("bun", "")))
+                fu = lambda x: x if isinstance(x, str) else "".join(map(fu, x)) if isinstance(x, list) else "".join(fu(y) for z, y in x.items() if z not in ("konkyo", "moto", "h_moto", "mono_moto", "mae")) if isinstance(x, dict) else ""
+                honbun[u] += re.sub(r"\s+", "", fu(v))
         return honbun[u]
     groups = {}
     for n, it in enumerate(items):
@@ -735,7 +736,7 @@ def build_oshirase():
     d = json.loads(read("_tools/oshirase.json"))
     ire = lambda s, k, h: re.sub(f"(<!--yz:{k}-->).*?(<!--/yz:{k}-->)", lambda m: m[1] + h + m[2], s, count=1, flags=re.S)
     gyo = lambda c, dc, tc, l: "".join(f'<a class="{c}" href="{x["url"]}"><span class="{dc}">{x["date"].replace("-", ".")}</span><span class="{tc}">{esc(x["title"])}</span></a>' for x in l)
-    for p, l in (("news.html", d["news"]), ("index.html", d["news"][:3])):
+    for p, l in (("news.html", d["news"]), ("index.html", d["news"][:1])):
         s = read(p)
         t = ire(s, "oshirase", gyo("news-item", "news-item-date", "news-item-title", l) if p == "news.html" else gyo("news-row", "news-date", "news-title", l))
         if p == "index.html":
@@ -813,7 +814,32 @@ def build_sitemap(hi):
 MIDASHI_TOJI = re.compile(r"[ぁ-ん](?:方(?!角|向|針|言)|(?<=食べ)歩き|流し|流す|出る|出す|出し|出て|立ち|立つ|(?<=埋め)立て|合わせ|伝え|上が|下が|込|切|始|続け|直|返し|替|花(?=と|が|の|」|を|$)|目)")
 
 
-def _midashi_ori(t):
+# 文節分けが、ことばの途中で切りやすい、ひらがなのことば
+HIRA = re.compile(r"におい|にご[らりるっ]|にぎわ|にぎや|にがい|にが[みり]|かたまり|さがし|さがす|のび[てるま]|のんび|のせ|のぼ|とろっ|とろり|とろみ|さかのぼ|うつる|はがれ|がけ|なめらか|もとも|もともと|やわらか|あたた|さっぱり|しっとり|ひとつ|ふたつ|それぞれ|いちばん|まんなか|からくり|かならず|はじめ|ゆっくり|ゆずかん|ところ|おいし|おだや|おすすめ|にも|とも|では|には|ても|のに|でも|とは|のは|のが|のを|のも|なら|かわい|かわり|まわり|まち[づの]|みなさ|こちら|どちら|ふもと|ふくずみ|かくす|かずら|いわれ|といわ|とどま|とどこお|もどし|もどり|もみじ|よみがえ|またたき|ふくらはぎ|どおり|おものぬし|やりなお|はくたか|みじょうざん|においも|やせ|ひばり|かずかず")
+
+
+def _komakaku(g):
+    """9文字より長いかたまりを、文節の切れ目（_tools/bunsetsu.py）でも折れるようにする。どちらの側も3文字以上のこす。
+    「ている」「ことも」「なります」の前など、前のことばにつく所や、カタカナ・漢字・数字の途中では切らない。"""
+    if len(g) < 9 or re.search(r"[&<>]", g):
+        return g
+    import bunsetsu
+    toji = {m.start() + 1 for m in MIDASHI_TOJI.finditer(g)}
+    for k in range(len(g)):   # 重なりもひろう
+        m = HIRA.match(g, k)
+        if m:
+            toji.update(range(k + 1, m.end()))
+    out, mae = "", 0
+    for i in bunsetsu.wakeru(g):
+        a, b = g[i - 1], g[i:]
+        if i - mae < 3 or len(g) - i < 3 or i in toji or g[:i].count("「") != g[:i].count("」") or g[:i].count("（") != g[:i].count("）") \
+                or not re.match(r"[ぁ-ん]", a) or re.match(r"[\s、。」）｜|ーっゃゅょん]|(?:いる|いま|ある|あり|こと|もの|とき|ため|よう|ところ|ほど|くだ|しま|なる|なり|なっ|おり|ごろ|まし|ませ|です|みる|くる|きま|しれ|ごる)", b) or a in "おごっ":
+            continue
+        out, mae = out + g[mae:i] + '<wbr class="m">', i
+    return out + g[mae:]
+
+
+def _midashi_ori(t, komaka=True):
     """見出しの文に、折ってよい所（<wbr class="m">）を入れる。読点・句点・ダッシュの後ろ、かぎかっこの前、ひらがなから漢字・カタカナ・数字に変わる所。"""
     toji = {m.start() for m in MIDASHI_TOJI.finditer(t)}
     out = ""
@@ -829,6 +855,8 @@ def _midashi_ori(t):
     out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 9 else g for g in out.split('<wbr class="m">'))
     # まだ長いかたまりは、助詞のあとの「されています」「いわれます」「ご確認ください」などの前でも折れるようにする（前の行が半分で終わらないように）
     out = '<wbr class="m">'.join(re.sub(r"(?<=[^<>]{3})([をにはがもでとて])(?=[^<>]{4})", lambda q: q[0] + '<wbr class="m">' if OWARI_KOTOBA.match(g, q.end()) else q[0], g) if len(g) > 8 else g for g in out.split('<wbr class="m">'))
+    if komaka:
+        out = '<wbr class="m">'.join(_komakaku(g) for g in out.split('<wbr class="m">'))
     out = out.replace('か<wbr class="m">所', "か所")
     # 1〜2文字だけのかたまりを作らない
     segs = out.split('<wbr class="m">')
@@ -915,7 +943,7 @@ def build_midashi(add):
         if add:
             body = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", t, flags=re.S)
             for i in range(0, len(body), 2):
-                body[i] = re.sub(r"(<h[23][^>]*>)([^<>]{9,})(</h[23]>)", lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                body[i] = re.sub(r"(<h[23][^>]*>)([^<>]{9,})(</h[23]>)", lambda m: m[1] + _midashi_ori(m[2], False) + m[3], body[i])
                 # 短い文（ゆずかんくんの要点・まとめ・読みものの説明・お知らせ）も、ことばの切れ目で折る
                 body[i] = re.sub(r'(<ul(?: class="art-points"[^>]*)?>)((?:\s*<li>[^<>]*</li>)+)(\s*</ul>)',
                                  lambda m: m[1] + re.sub(r"(<li>)([^<>]{12,})(</li>)", lambda q: q[1] + _midashi_ori(q[2]) + q[3], m[2]) + m[3], body[i])
@@ -942,6 +970,7 @@ def build_midashi(add):
                 body[i] = re.sub(r'(</(?:b|a)><span>)([^<>]{9,})(</span>(?:</a></li>|<button))', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = _hako_ori(body[i])
+                body[i] = re.sub(r'(?<=[ぁ-ん、。」）])(?<![おご])<span class="ow">(?=[^<「『（]{3,10}</span></(?:p|div|li|dd|span)>)', '<wbr class="m"><span class="ow">', body[i])
             t = "".join(body)
         if t != s:
             write(p, t)

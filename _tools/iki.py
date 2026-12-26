@@ -91,7 +91,7 @@ def build(yz):
         s = s[:t] + "".join(f'\n      <a href="#{i}">{re.sub("<[^>]+>", "", x).strip()}</a>' for i, x in h2) + "\n" + s[s.index("<!--yz:ikitoc-->"):]
         k = "<!--/yz:card-->\n"
         assert s.count(k) == 1, f"{url}: 湯ふだが無い"
-        s = s.replace(k, k + f'    <!--yz:chika--><a class="chikamichi" href="#iki">{"行き方と宿を見る" if rows_m else "宿を見る"}</a><!--/yz:chika-->\n')
+        s = s.replace(k, k + f'    <!--yz:chika--><p class="chikamichi">{"<a href=%s>行き方を見る</a>" % chr(34).join(("", "#iki", "")) if rows_m else ""}<a href="#yado">宿をさがす</a></p><!--/yz:chika-->\n')
         # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
         i = s.rindex("参考・出典</h")
         j = s.index("</ul>", i)

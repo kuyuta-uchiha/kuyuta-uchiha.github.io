@@ -463,7 +463,7 @@ def kaku(slug, v, chiisai=False):
     g = E(slug, (v.get("iro") or {}).get("k", ""))
     m = v["kei"].get("mono", "")
     if m in ("hoshi", "hanabi"):   # 夜空
-        g.sora("#75818a", "#33404f")
+        g.sora("#9a8d7f", "#4d4238")   # 紺は浮くので、うすい墨色の夜
         g.tsuki_nashi = m == "hanabi"
         g.o.append(mono.sora(m, g.r))
     else:
@@ -473,7 +473,7 @@ def kaku(slug, v, chiisai=False):
     if m in mono.MONO:
         migi = g.r.random() < .6
         if chiisai:
-            z = YORI.get(m, 2.1)
+            z = YORI.get(m, 2.1) * .84
             g.o.append(f'<rect width="400" height="400" fill="#f6eddd" opacity=".34"/><g transform="translate(200 338) scale({z})">{mono.MONO[m]()}</g>')
         else:
             g.o.append(mono.oku(m, migi))
@@ -506,6 +506,6 @@ def build(yz):
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
     for p in glob.glob(os.path.join(yz.ROOT, "img/kei/*.svg")):
-        if os.path.relpath(p, yz.ROOT) not in aru:
+        if os.path.relpath(p, yz.ROOT) not in aru and not os.path.basename(p).startswith("y-"):   # y- は夜の絵（yoru.py）
             os.remove(p)
     return len(aru) // 2

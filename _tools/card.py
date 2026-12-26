@@ -217,7 +217,7 @@ def build(yz):
             # 硫黄泉・酸性泉は、環境省の基準で入浴を避ける場合が決まっている。本文に書いていないページには、ここで1文を足す
             kinki = [t for t in ("硫黄泉", "酸性泉") if t in types]
             kinki = "" if not kinki or "過敏" in body else (f'{"と".join(kinki)}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避ける泉質とされています（<a href="{KINKI}" target="_blank" rel="noopener">環境省の基準</a>）。')
-            body = body[:i] + f'<!--yz:tashika--><p class="tashika">湯は施設ごとに違います。浴場の温泉分析書でお確かめください。{kinki}資料を確かめた日は、{_date(c["checked"])}です。</p><!--/yz:tashika-->' + body[i:]
+            body = body[:i] + f'<!--yz:tashika--><p class="tashika">{html.escape(c.get("yu", "湯の成分は、源泉や浴場によって変わることがあります。"))}くわしくは、浴場の温泉分析書でお確かめください。{kinki}資料を確かめた日は、{_date(c["checked"])}です。</p><!--/yz:tashika-->' + body[i:]
         else:
             m = LEAD.search(body)
             body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")

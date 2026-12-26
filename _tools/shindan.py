@@ -84,6 +84,8 @@ def ichinichi(yz, d):
         m = m if m and m[2] else None
         if m:
             gyou.append(("michi", toku[k]["toku"]["lab"], [m[1] + "まで、", m[2]]))
+        if v.get("mae"):   # 知らずに行くと困ること（混浴など）。月に関わらず出す
+            gyou.append(("mae", "行く前に", v["mae"]))
         out[k] = [[lab, m] + ([ki[q][k]] if k in ki.get(q, {}) else []) for q, lab, m in gyou if ki.get(q, {}).get(k) != []]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 

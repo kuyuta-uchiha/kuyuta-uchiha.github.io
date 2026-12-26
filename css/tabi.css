@@ -32,7 +32,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-kun{display:flex;gap:18px;align-items:center;margin-top:44px;}
 .tb-kun img{width:84px;height:84px;flex:none;object-fit:contain;}
 .tb-kun p{font-size:16px;line-height:1.9;margin:0;}
-.tabi .chikamichi{margin-top:44px;min-height:58px;font-size:17px;}
+.tabi .chikamichi{margin-top:44px;}.tabi .chikamichi a{min-height:58px;font-size:16px;}
 
 /* 着いたら・歩いたら */
 .tb-hi{background:#f7f1e8;}
@@ -55,12 +55,12 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-aji span:not(.ow){display:block;font-size:16px;line-height:1.8;color:#5a3e1a;}
 
 /* 日が暮れたら。生成りから墨へ、下へ進むほど暗くなる */
-.tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#dcc4a8 70px,#6b5341 160px,#1c1008 270px);}
-.tb-yoru .tb-s{padding-top:330px;padding-bottom:130px;}
+.tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#dcc4a8 44px,#6b5341 106px,#1c1008 180px);}
+.tb-yoru .tb-s{padding-top:232px;padding-bottom:130px;}
 .tb-yoru.e .tb-s{padding-bottom:0;}
 .tabi .tb-yoru .tb-l{color:#d9c6ad;}
 .tb-yoru h2,.tb-yoru p{color:inherit;}
-.tb-yoru::after{content:"";position:absolute;inset:270px 0 0;pointer-events:none;background:radial-gradient(ellipse min(420px,70%) 46% at 50% 78%,rgba(240,190,110,.17),transparent);}
+.tb-yoru::after{content:"";position:absolute;inset:180px 0 0;pointer-events:none;background:radial-gradient(ellipse min(420px,70%) 46% at 50% 78%,rgba(240,190,110,.17),transparent);}
 .tb-yoru-e{position:relative;display:flex;justify-content:center;padding:26px 0 84px;}
 .tb-yoru-g{position:relative;flex:none;display:block;}.tb-akari{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.tb-akari{animation:tomoru linear both;animation-timeline:view();animation-range:entry 60% cover 48%;}}}@keyframes tomoru{from{opacity:0;}to{opacity:1;}}
@@ -140,7 +140,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-maru-t{position:absolute;left:20px;right:20px;top:calc(100% - 118px);margin:0;text-align:center;font-size:17px;letter-spacing:.08em;line-height:1.6;color:#1c1008;}.tb-maru-t small{display:block;font-size:15px;letter-spacing:.04em;color:#5a3e1a;}
 @media(max-width:350px){.tb-maru-t{left:8px;right:8px;letter-spacing:0;line-height:1.5;}.tb-maru-t small{letter-spacing:0;}}
 .tabi .tb-hayaku.yu-iki{margin:6px 0 0;padding:0;border:0;}.tabi .tb-hayaku.yu-iki button{min-height:48px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;}
-.tb-nokosu.tb-s{padding-top:56px;padding-bottom:0;}.tb-nokosu .yu-iki{margin:0;padding:0;border:0;}
+.tb-nokosu.tb-s{padding-top:0;padding-bottom:64px;}.tb-nokosu .yu-iki{margin:0;padding:0;border:0;}
 .tb-tsuki{position:relative;width:230px;height:230px;margin-bottom:84px;background:radial-gradient(circle at 50% 34%,rgba(250,226,170,.95) 0 10.4%,rgba(250,226,170,.28) 11.4%,transparent 30%),radial-gradient(circle at 50% 34%,transparent 0 44%,rgba(247,241,232,.16) 45% 45.6%,transparent 46.6%),radial-gradient(circle,#4a392b,#2a1b10);box-shadow:0 0 0 1px rgba(217,198,173,.55);}
 .tb-tsuki.hoshi{background:radial-gradient(circle at 43% 33%,rgba(255,240,200,.22) 0 7.8px,transparent 10.8px),radial-gradient(circle at 43% 33%,rgba(255,240,205,1) 0 2.6px,transparent 3.5px),radial-gradient(circle at 14% 55%,rgba(255,240,200,.22) 0 7.8px,transparent 10.8px),radial-gradient(circle at 14% 55%,rgba(255,240,205,1) 0 2.6px,transparent 3.5px),radial-gradient(circle at 56% 29%,rgba(255,240,200,.22) 0 7.8px,transparent 10.8px),radial-gradient(circle at 56% 29%,rgba(255,240,205,1) 0 2.6px,transparent 3.5px),radial-gradient(circle at 9% 47%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 53% 83%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 48% 52%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 82% 65%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 55% 91%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 71% 56%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 47% 4%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 18% 21%,rgba(255,240,205,1) 0 1.9px,transparent 2.8px),radial-gradient(circle at 46% 57%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 74% 72%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 20% 83%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 65% 43%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 21% 40%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 23% 53%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 60% 89%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 86% 22%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 53% 10%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 46% 15%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 34% 52%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 31% 72%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 15% 80%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 56% 54%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 89% 48%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 33% 36%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 25% 26%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 59% 67%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 74% 38%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 28% 34%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 70% 65%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 55% 39%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 33% 16%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 92% 39%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 79% 48%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 12% 26%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 7% 52%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 73% 87%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 90% 64%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 44% 73%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 64% 76%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 93% 45%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 72% 44%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 52% 58%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle at 62% 10%,rgba(255,240,205,0.8) 0 1.2px,transparent 2.1px),radial-gradient(circle,#4a392b,#2a1b10);}
 .tb-yoru:not(.e)::after{content:none;}
@@ -180,7 +180,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
   .tb-aruku>.tb-l{grid-column:1;}
   .tabi .tb-aruku>h2{grid-column:2;grid-row:1/span 2;font-size:34px;margin:0;}
   .tb-aruku>p:last-child{grid-column:1;align-self:start;}
-  .tb-yoru .tb-s{padding-top:380px;}
+  .tb-yoru .tb-s{padding-top:270px;}
   .tb-yoru-e img{height:480px;}
   .tb-yoru-e span{right:calc(50% - 320px);}
   .tb-pan .bread{max-width:696px;}
@@ -197,3 +197,5 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-maru-t b{display:block;font-weight:400;word-break:keep-all;overflow-wrap:anywhere;}
 .tabi .iki-yado .iki-yado-k a,.tabi .iki-yado .iki-yado-k a span,.tabi .yz-iki .iki-yoyaku a{text-decoration:none;border-bottom-width:1px;background-image:none;box-shadow:none;}
 .tabi .tb-mon{overflow-x:clip;}
+.tb-tsuki.hanabi{background:url(/img/kei/y-hanabi.svg) center/cover;}.tb-tsuki.hotaru{background:url(/img/kei/y-hotaru.svg) center/cover;}.tb-tsuki.akari{background:url(/img/kei/y-akari.svg) center/cover;}.tb-tsuki.yuhi{background:url(/img/kei/y-yuhi.svg) center/cover;}
+.tb-mon.tb-s{padding-top:72px;}

@@ -19,7 +19,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=6">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=7">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -187,6 +187,15 @@ def _tsugi(yz, d, xs):
     return out
 
 
+def _tsuki(y):
+    """夜の絵が無い町の、丸い小さな絵。見出しのことばに合うものだけを出す（絵は _tools/yoru.py）。合うものが無ければ、湯に映る月"""
+    t = "".join(y["midashi"])
+    for c, w in (("hanabi", "花火"), ("hotaru", "ホタル|蛍"), ("yuhi", "夕日|日が沈む|あかね色"), ("hoshi", "星|夜空"), ("akari", "灯り|灯籠|灯篭|明かり|ともる|ランタン|提灯|あかり")):
+        if re.search(w, t):
+            return TSUKI.replace("tb-tsuki", "tb-tsuki " + c)
+    return TSUKI.replace("tb-tsuki", "tb-tsuki hoshi") if "星" in "".join(y["bun"]) else TSUKI
+
+
 def _mon(yz):
     """その町の話のクイズを、ページの終わりに1問だけ。問題は quiz.html と同じもの（yz.build_quiz が先に js/kyou-quiz.json と quiz.html へ書く）。"""
     out = {}
@@ -230,7 +239,7 @@ def kumu(yz):
         assert m, f"{url}: 部品の外枠が、いつもの形でない"
         ue, shita = _buhin(m[2]), _buhin(m[4])
         ko = [m[1]] + ue + [m[3]] + shita
-        t = _narabe(yz, x, k, v, ko, len(ue)).replace('<div class="tb-pan">', _mon_html(yz, mon.get(url)) + _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
+        t = _narabe(yz, x, k, v, ko, len(ue)).replace('<section class="tb-s tb-fuda">', _mon_html(yz, mon.get(url)) + '<section class="tb-s tb-fuda">', 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
         used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
@@ -308,13 +317,13 @@ def _narabe(yz, x, k, v, ko, nue):
             import akari
             pic = f'<div class="tb-yoru-e"><i class="tb-yoru-g"><img src="{src}" alt="" {wh} loading="lazy" decoding="async">{akari.svg(k)}</i><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
-                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else TSUKI.replace('tb-tsuki', 'tb-tsuki hoshi') if '星' in ''.join(y['midashi']) + ''.join(y['bun']) else TSUKI)}</section>")
-    # 気持ちが動いたすぐあとに、残す所（はんこの下にも同じボタンがある。動きは js/yumeguri.js）
-    o.append('<div class="tb-s tb-nokosu"><p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></div>')
+                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else _tsuki(y))}</section>")
     if ato["visit"]:
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
     o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + _chui(x) + "</section>")
     o.append('<div class="tb-s tb-shitaku art-main"><p class="tb-l">旅のしたく</p>' + "".join(P(i, naoshi(naoshi(ko[i], "dd"), 'span class="iki-b"')) for i in ato["iki"]) + "</div>")
+    # 行き方と宿を見たあとに、残す所（はんこの下にも同じボタンがある。動きは js/yumeguri.js）
+    o.append('<div class="tb-s tb-nokosu"><p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></div>')
     # もっと知りたい人へ
     def hiraku(t, sub, naka):
         return (f'<details class="tb-d"><summary><span>{e(t)}' + (f"<small>{e(sub)}</small>" if sub else "") + f'</span></summary><div class="art-main">{naka}</div></details>') if naka else ""

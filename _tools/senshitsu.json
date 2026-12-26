@@ -337,7 +337,7 @@
     {
       "slug": "gantetsu-sen",
       "hajime": "空気にふれると、赤茶色に変わっていく湯です。",
-      "kuraberu": ["kusatsu-ikaho-chigai"],
+      "kuraberu": ["nigoriyu", "kusatsu-ikaho-chigai"],
       "name": "含鉄泉",
       "yomi": "がんてつせん",
       "keys": [
@@ -528,7 +528,7 @@
     {
       "slug": "iou-sen",
       "hajime": "着いたとたん、ふわっと香る、あの卵のようなにおいの湯です。",
-      "kuraberu": ["kusatsu-manza-chigai"],
+      "kuraberu": ["nigoriyu", "kusatsu-manza-chigai"],
       "name": "硫黄泉",
       "yomi": "いおうせん",
       "keys": [

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """丸窓の湯船のふちに置く、その町のもの1つ。ページに書いてあるものだけを描く（根拠は tabi.json の kei.mono の moto）。
 足もとが (0,0)、上がマイナス。大きさは高さ70くらい。kei.py から呼ぶ。"""
-INK, SHIRO, KI, CHA, AKA, MIDORI = "#2b2118", "#fbf7ee", "#e3b75c", "#8a6a45", "#a4512f", "#5f6f55"
+INK, SHIRO, KI, CHA, AKA, MIDORI = "#5b4331", "#fbf7ee", "#e3b75c", "#8a6a45", "#a4512f", "#5f6f55"
 
 
 def P(d, f="none", w=1.8, st=INK):
@@ -107,4 +107,4 @@ def sora(k, r):
 
 
 def oku(k, migi=True):
-    return f'<g transform="translate({296 if migi else 106} 313) scale(1.12)">{MONO[k]()}</g>'
+    return f'<g transform="translate({296 if migi else 106} 313) scale(.94)">{MONO[k]()}</g>'

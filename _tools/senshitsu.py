@@ -79,7 +79,7 @@ def article(yz, data, it, onsens, tpl):
     if onsens:
         hito = json.loads(yz.read("_tools/shindan.json"))["chi"]
         import shindan
-        kura = {"onsen-sento-chigai": "温泉と銭湯は、何が違う？", **{h["slug"]: f'{h["a"] if isinstance(h["a"], str) else h["a"]["name"]}と{h["b"] if isinstance(h["b"], str) else h["b"]["name"]}は、どう違う？' for h in json.loads(yz.read("_tools/hikaku.json"))["items"]}}
+        kura = {"onsen-sento-chigai": "温泉と銭湯は、何が違う？", "nigoriyu": "にごり湯の温泉地を、湯の色で選ぶ", **{h["slug"]: f'{h["a"] if isinstance(h["a"], str) else h["a"]["name"]}と{h["b"] if isinstance(h["b"], str) else h["b"]["name"]}は、どう違う？' for h in json.loads(yz.read("_tools/hikaku.json"))["items"]}}
         ue = [o for o in onsens if o["url"][6:-5] in hito][:6]
         gyo = "".join(f'<li>{shindan.maru_e(yz, o["url"])}<a href="../{e(o["url"])}">{e(o["name"])}</a><small>{e(o["pref"])}</small><p>{yz.kire(hito[o["url"][6:-5]]["t"])}</p></li>' for o in ue)
         nokori = [o for o in onsens if o not in ue]
@@ -221,7 +221,9 @@ def build(yz):
     idx = yz.read("articles/index.html")
     idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
     # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
-    mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
+    # 「箱根温泉 — 一言」は、温泉地の名前を1行目に小さく置き、一言を2行目から
+    mato = lambda t: ('<small class="na">' + e(t.split(" — ")[0]) + "</small>" + mato(t.split(" — ")[1])) if t.count(" — ") == 1 and t.split(" — ")[0].endswith(("温泉", "温泉郷")) \
+        else yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     # 題名の絵の丸い切り抜き（img/maru/。_tools/maru.py が作る。絵の無い記事は手で描いた svg）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
     KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho"}   # くらべる記事は、その温泉地の絵を使う
     def e_no(href):
