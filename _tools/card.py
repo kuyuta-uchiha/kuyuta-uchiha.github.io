@@ -153,13 +153,13 @@ def table_id(body):
     return "s1"
 
 
-def render(slug, name, types, c, sen_slug, tid="s1"):
+def render(slug, name, types, c, sen_slug, tid="s1", hito=""):
     chips = ""
     for t in types:
         sl = sen_slug(t)
         chips += f'<li><a href="articles/{sl}.html">{html.escape(t)}</a></li>' if sl else f"<li><span>{html.escape(t)}</span></li>"
     return f'''    <!--yz:card-->
-    <section class="sq-card" aria-label="{html.escape(name)}の湯ふだ">
+    {hito}<section class="sq-card" aria-label="{html.escape(name)}の湯ふだ">
       <p class="sq-label"><b>{html.escape(name)}</b><span>湯ふだ</span></p>
       <div class="sq-row">
         <span class="sq-k">泉質</span>
@@ -169,6 +169,15 @@ def render(slug, name, types, c, sen_slug, tid="s1"):
 {BOX % ("", slug)}    </section>
 {JS_LINE}    <!--/yz:card-->
 '''
+
+
+def hitokoto(yz, slug):
+    """絵の下の一言。診断と同じ文（_tools/shindan.json の chi）を使う"""
+    import json
+    d = json.loads(yz.read("_tools/shindan.json"))
+    t = d["chi"].get(slug, {}).get("t") or d["hito"].get(slug)
+    assert t, f"{slug}: _tools/shindan.json の chi か hito に、一言が無い"
+    return f'<p class="onsen-hito">{yz.kire(t)}</p>\n    '
 
 
 def build(yz):
@@ -191,12 +200,12 @@ def build(yz):
         types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
         if c and not check(slug, c, types) and LOC.search(body) and 'id="s1"' in body:
             m = LOC.search(body)
-            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug, table_id(body)) + body[m.end():].lstrip("\n")
+            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug, table_id(body), hitokoto(yz, slug)) + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
             n += 1
         elif LOC.search(body):
             m = LOC.search(body)
-            body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
+            body = body[:m.end()] + "    <!--yz:card-->\n    " + hitokoto(yz, slug) + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
         if body != s:
             yz.write(e["url"], body)

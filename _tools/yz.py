@@ -97,9 +97,18 @@ def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def kire(t):
+    """短い文に、折ってよい所の印（<wbr>）を入れる。かなから漢字・カタカナ・数字に変わる所と、開きかっこの前。CSS の word-break:keep-all と組で使う"""
+    t = re.sub(r"(?<=[ぁ-ん])(?<![おご])(?=[一-龥々ァ-ヴ0-9「])", "<wbr>", esc(t))
+    t = re.sub(r"(?<=[一-龥々ァ-ヴー、。])(?=「)", "<wbr>", t)
+    # 閉じかっこの次の「を」「は」などが、行の頭に落ちないようにする（Safari は keep-all でも、ここで折る）
+    return re.sub(r"」[ぁ-ん、。]+", lambda m: f'<span style="white-space:nowrap">{m.group()}</span>', t)
+
+
 def build_static_list():
     s = read("onsen-list.html")
     ents = onsen_entries()
+    hito = json.loads(read("_tools/shindan.json"))
     unknown = sorted({e["pref"] for e in ents} - set(PREF_ORDER))
     assert not unknown, f"都道府県の名前が正しくない温泉地があります: {unknown}"
     for e in ents:
@@ -120,9 +129,11 @@ def build_static_list():
             if multi and e["pref"] != last:
                 rows += f'<div class="pref-sub">{esc(e["pref"])}</div>'
             last = e["pref"]
-            rows += (f'<a class="list-row" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
+            slug = e["url"][6:-5]
+            t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
+            rows += (f'<a class="list-row ari" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"])}</span>'
-                     f'<span class="list-arrow">→</span></a>')
+                     f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
                     f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
                     f'<span class="region-count">{len(items)}か所</span></div>{rows}</div>')

@@ -84,3 +84,20 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
   .art-h2,.art-main h2,.art-wrap h2{letter-spacing:0;}
   .kan-more{padding-left:10px;padding-right:10px;letter-spacing:.02em;}
 }
+
+/* 温泉地ページ（2026-12-26 6人の会議）。絵のすぐ下に、その湯の一言。数字の前に、景色と気持ちを置く */
+.onsen-hito,.art-main p.onsen-hito{font-size:18px;font-weight:500;line-height:2;margin:28px 0;}
+/* 一言は、ことばの途中で折らない（切れ目の <wbr> は yz.phrase_title が入れる） */
+.onsen-hito,.list-t,.nigori p{word-break:keep-all;overflow-wrap:anywhere;}
+.booking-hoka{font-size:15px;line-height:2.2;color:#5a3e1a;margin:16px 4px 0;}
+.booking-hoka a{display:inline-block;margin-left:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+/* 一覧の一言。泉質は、その下に小さく残す */
+.list-row.ari{flex-wrap:wrap;}
+.list-t{order:3;flex:0 0 100%;font-size:16px;line-height:1.8;margin-top:4px;}
+/* 2行になっても、1つの題に見えるようにする */
+.art-wrap .art-main h2{line-height:1.5;}
+/* 温泉地ページのスマホの上のメニューと、見出しの上の空き */
+@media(max-width:800px){
+  .art-wrap .art-main h2{margin:56px 0 24px;padding-top:56px;}
+}
+@media(max-width:480px){header nav a[href="index.html#shindan"],header nav a[href="index.html#shindan"]+a{padding-left:7px;padding-right:7px;letter-spacing:0;}}

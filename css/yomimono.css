@@ -184,3 +184,9 @@ small{font-size:15px;}
 }
 .art-hero-lead+.art-btn{margin-top:28px;}
 .art-hero-lead>span{display:inline-block;}
+/* 白くにごる湯に会える温泉地（一言つきの並び） */
+.nigori{list-style:none;margin:20px 0 28px;padding:0;border-top:1px solid rgba(28,16,8,.12);}
+.nigori li{padding:18px 4px;border-bottom:1px solid rgba(28,16,8,.12);}
+.nigori a{font-size:18px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
+.nigori small{font-size:15px;color:#5a3e1a;margin-left:12px;}
+.nigori p{font-size:16px;line-height:1.9;margin:4px 0 0;}
