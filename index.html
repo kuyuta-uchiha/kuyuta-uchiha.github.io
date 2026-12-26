@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ゆずかん | 次はどの温泉に行く？ 泉質診断と全国100ヶ所の温泉地</title>
-<link rel="preload" as="image" href="img/hero-bg-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-bg-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E3%82%86%E3%81%9A%E3%81%8B%E3%82%93&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="fonts/yuji-syuku-yuzukan.woff2" crossorigin>
 <meta name="description" content="白くにごる湯、つるつるの湯、しょっぱい湯。5つの質問に答えると、9つのタイプから自分に合う温泉がわかります。草津、由布院、登別など全国100ヶ所の温泉地も、湯のちがいからやさしく紹介します。">
 <meta property="og:site_name" content="ゆずかん">
 <meta property="og:title" content="ゆずかん | 次はどの温泉に行く？ 泉質診断と全国100ヶ所の温泉地">
@@ -24,11 +24,12 @@
 <link rel="canonical" href="https://yuzukan.net/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <style>
+@font-face{font-family:'Yuji Syuku';font-weight:400;font-display:swap;src:url(fonts/yuji-syuku-yuzukan.woff2) format('woff2');}
 *{margin:0;padding:0;box-sizing:border-box;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 :root{--bg:#ffffff;--bg2:#f0ece3;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;}
 html{scroll-behavior:smooth;overflow-x:hidden;}
-body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
+body{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-weight:500;font-size:18px;}
 #hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;display:flex;align-items:center;justify-content:space-between;transform:translateY(-100%);background:rgba(247,241,232,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(28,16,8,.06);}
 .logo{display:flex;align-items:center;gap:14px;padding:16px 0;text-decoration:none;color:var(--ink);}
 .logo-yuzu{width:36px;height:36px;object-fit:contain;}
@@ -72,7 +73,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 @keyframes heroBg{from{opacity:0;}to{opacity:1;}}
-.hero-bg{animation:heroBg 2.5s .2s cubic-bezier(.455,.03,.515,.955) both;}
+.hero-bg{animation:heroBg .9s cubic-bezier(.455,.03,.515,.955) both;}
 #hTitle{animation:heroUp .9s .3s cubic-bezier(.165,.84,.44,1) both;}
 #hQ{animation:heroUp .9s .5s cubic-bezier(.165,.84,.44,1) both;}
 #hCta{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
@@ -94,7 +95,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg-usui.webp') center/cover no-repeat;opacity:.08;z-index:0;pointer-events:none;}
 #shindan>*{position:relative;z-index:1;}
 .sh-in{max-width:800px;margin:0 auto;}
-.sh-lead{font-size:clamp(23px,3.4vw,38px);font-weight:400;line-height:1.7;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;letter-spacing:.12em;margin-bottom:56px;opacity:0;transform:translateY(24px);}
+.sh-lead{font-size:clamp(23px,3.4vw,38px);font-weight:400;line-height:1.7;color:var(--ink);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;letter-spacing:.12em;margin-bottom:56px;opacity:0;transform:translateY(24px);}
 .sp-br{display:none;}
 .sh-lead em{color:var(--ink);font-style:normal;display:inline-block;}
 .quiz{opacity:0;transform:translateY(24px);}
@@ -364,7 +365,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 </header>
 
 <section id="hero">
-  <video class="hero-bg" id="heroBg" data-src="img/hero-bg.mp4" poster="img/hero-bg-poster.jpg" preload="none" muted loop playsinline></video>
+  <video class="hero-bg" id="heroBg" data-src="img/hero-bg.mp4" poster="img/hero-bg-poster.webp" preload="none" muted loop playsinline></video>
   <div class="hero-l">
     <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
     <h2 class="hero-sub" id="hSub">知ったら、もう戻れない。</h2>

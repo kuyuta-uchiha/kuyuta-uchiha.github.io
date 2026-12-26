@@ -8,7 +8,7 @@
   --gutter:10vw;          /* 画面の左右の最小の余白 */
   --side:max(var(--gutter),calc((100% - var(--col)) / 2));
 }
-body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:2.1;font-weight:500;}
+body{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:2.1;font-weight:500;}
 a{color:var(--sage);text-decoration:none;}
 a:hover{text-decoration:underline;}
 

@@ -640,6 +640,21 @@ def build_iro():
     return n
 
 
+MOJI = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+MOJI_LINK = (f'<link rel="stylesheet" href="{MOJI}" media="print" onload="this.media=\'all\'">'
+             f'<noscript><link rel="stylesheet" href="{MOJI}"></noscript>')
+
+
+def build_moji():
+    """文字の形（Google Fonts）を待たずに画面を出す。届くまでは、端末にある丸い字でつなぐ。"""
+    for p in pages():
+        s = o = read(p)
+        s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?family=Zen\+Maru[^>]*>', lambda m: MOJI_LINK, s)
+        s = s.replace("'Zen Maru Gothic',sans-serif", "'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif")
+        if s != o:
+            write(p, s)
+
+
 def build_sitemap(hi):
     rows = []
     for p in pages():
@@ -701,6 +716,7 @@ def build():
             write(p, t)
             on += 1
     print(f"build: 段落の終わりをまとめたページ {on}")
+    build_moji()
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
     print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")
