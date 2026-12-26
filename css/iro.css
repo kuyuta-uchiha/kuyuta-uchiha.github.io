@@ -379,3 +379,6 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .sibori{flex:0 0 100%;max-width:560px;}.sibori>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border:1px solid rgba(28,16,8,.45);border-radius:2px;background:#fff;color:#1c1008;font-size:16px;font-weight:500;cursor:pointer;list-style:none;}
 .sibori>summary::-webkit-details-marker{display:none;}.sibori>summary::after{content:"＋";font-size:18px;}.sibori[open]>summary::after{content:"−";}
 .sibori .erabu{margin-top:16px;}.sibori .search-input{margin-top:16px;}
+
+.kisetsu li .kp{font-size:15px;color:#5a3e1a;font-weight:400;margin-left:10px;}
+.art-body>.art-section:first-child{border-top:0;padding-top:0;}

@@ -26,7 +26,7 @@ CSS = '<link rel="stylesheet" href="/css/yomimono.css">'
 DISCLAIMER = ('<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とする'
               'ものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>')
 NOTICE = ('<div class="art-notice">温泉や施設の決まりは、場所によって異なります。訪れる先の案内をご確認ください。'
-          '<br>内容に誤りを見つけた場合は、<a href="{r}contact.html">お問い合わせ</a>からお知らせください。</div>')
+          '<br>誤りを見つけたら、<a href="{r}contact.html">お問い合わせ</a>からお知らせください。</div>')
 
 
 def menu(r, a):

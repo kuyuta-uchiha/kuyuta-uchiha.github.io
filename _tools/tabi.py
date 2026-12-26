@@ -177,8 +177,9 @@ def _tsugi(yz, d, xs):
     """ページの終わりの「つぎの一湯」。同じ泉質で、別の地方の温泉地を1つ。どのページからも1回ずつ選ばれるように、離して選ぶ。"""
     out, tsukatta = {}, {}
     kata = lambda x: set(x["type"].replace("（", "・").replace("）", "").split("・"))
+    fuyu = {f"onsen-{k}.html" for k in json.loads(yz.read("_tools/shindan.json"))["fuyu"]}   # 冬に休む所・道が閉まる所は、すすめない
     for x in xs:
-        kou = sorted((y for y in xs if y["url"] != x["url"] and y["region"] != x["region"] and kata(x) & kata(y)),
+        kou = sorted((y for y in xs if y["url"] not in fuyu and y["url"] != x["url"] and y["region"] != x["region"] and kata(x) & kata(y)),
                      key=lambda y: (tsukatta.get(y["url"], 0), -len(kata(x) & kata(y)) / len(kata(x) | kata(y)), y["url"]))
         kou = kou or [y for y in xs if y["url"] != x["url"] and y["region"] != x["region"]]
         y = kou[0]
@@ -208,6 +209,11 @@ def _mon(yz):
     out = {}
     for m in re.finditer(r'^  \{q:(".*?"),c:(\[.*?\]),a:(\d+),ex:(".*?"),u:"(onsen-[^"]+)",l:', yz.read("quiz.html"), re.M):
         out.setdefault(m[5], [json.loads(m[1]), json.loads(m[2]), int(m[3]), json.loads(m[4])])
+    # 同じ町に2問以上あるときは、ページの本文とくり返しにならない問題（quiz.json の machi）を出す
+    for it in json.loads(yz.read("_tools/quiz.json"))["items"]:
+        if it.get("machi"):
+            m = re.search(r'^  \{q:' + re.escape(json.dumps(it["q"], ensure_ascii=False)) + r',c:(\[.*?\]),a:(\d+),', yz.read("quiz.html"), re.M)
+            out[it["u"]] = [it["q"], json.loads(m[1]), int(m[2]), it["ex"]]
     return out
 
 
@@ -226,8 +232,10 @@ def _tsugi_html(yz, d, y, onaji):
     p = f"img/maru/onsen-{k}.webp"
     if not os.path.exists(os.path.join(yz.ROOT, p)):
         p = f"img/kei/s-onsen-{k}.svg"
+    h = (d[k].get("kei") or {}).get("h") if p.endswith(".svg") else ""   # 町のものの絵には、その絵の話を添える
+    hito = _ori(yz, e(h)) if h else "".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"])
     return (f'<section class="tb-s tb-tsugi"><p class="tb-l">つぎの一湯</p><a href="{y["url"]}"><img src="{p}" alt="" width="132" height="132" loading="lazy" decoding="async">'
-            f'<span><small>{"同じ泉質を、遠くの町で" if onaji else "ちがう泉質も、のぞいてみる"}</small><b>{e(y["name"])}</b><i>{"".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"])}</i></span></a></section>')
+            f'<span><small>{"同じ泉質を、遠くの町で" if onaji else "ちがう泉質も、のぞいてみる"}</small><b>{e(y["name"])}</b><i{" class=h" if h else ""}>{hito}</i></span></a></section>')
 
 
 def kumu(yz):
@@ -354,7 +362,7 @@ def _narabe(yz, x, k, v, ko, nue):
              + hiraku(mei + "の歴史" if mei != name else "歴史", next(iter(fukudai(reki)), ""), mina(reki))
              + hiraku("よくある質問", f"{q}つの答え", "".join(P(i, re.sub(r"(<summary>)([^<]{12,})(</summary>)", lambda m: m[1] + yz._midashi_ori(m[2]) + m[3], ko[i])) for i in ato["faq"]))
              + hiraku("似ている湯、近くの湯", "、".join(re.sub("温泉郷?$", "", w) or w for w in nite[:4]), "".join(P(i) for i in ato["nite"]))
-             + hiraku("参考・出典", f"{len(re.findall('<a ', ''.join(ko[i] for i in ato['ref'])))}件", "".join(P(i) for i in ato["ref"]) + P(a_src)) + "</section>")
+             + hiraku("参考・出典", f"{len(re.findall('<a ', ''.join(ko[i] for i in ato['ref'])))}件", "".join(P(i) for i in ato["ref"]) + P(a_src, re.sub(r"<a [^>]*>.*?</a>(?:<br>)?", "", ko[a_src]))) + "</section>")   # 見どころの出典は、上の並びに入っているので日付だけ残す
     o.append(f'<div class="tb-pan">{P(0)}</div><template class="tb-shimau">{P(1 + nue)}</template>{HIRAKU}</main><!--/yz:tabi-->')
     return "\n".join(o)
 

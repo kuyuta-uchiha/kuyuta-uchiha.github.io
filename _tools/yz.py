@@ -192,15 +192,16 @@ def build_counts():
     assert sum(1 for e in ents if e["region"] in REGION_ORDER) == total, "地方の分からない温泉地があります"
     m = re.search(r"<!-- yz:counts -->(.*?)<!-- /yz:counts -->", s, re.S)
     assert m, "onsen-list.html に掲載数の置き場（yz:counts）がありません"
-    old = re.search(r"<b>(\d+)</b>.*?<b>(\d+)</b>.*?（(\d+年\d+月\d+日)時点）", m.group(1), re.S)
+    hi = re.search(r"<!-- yz:counts-hi -->(.*?)<!-- /yz:counts-hi -->", s, re.S)   # 数えた日は、一覧の終わりに置く
+    old = re.search(r"<b>(\d+)</b>.*?<b>(\d+)</b>.*?(\d+年\d+月\d+日)", m.group(1) + re.sub("<[^>]+>", "", hi.group(1)), re.S)
     if old and (int(old.group(1)), int(old.group(2))) == (total, prefs):
         day = old.group(3)
     else:
         d = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
         day = f"{d.year}年{d.month}月{d.day}日"
     block = (f'<ul class="list-counts"><li><b>{total}</b><span>温泉地</span></li>'
-             f'<li><b>{prefs}</b><span>都道府県</span></li></ul>'
-             f'<p class="list-counts-note">いま掲載している数です（{day}時点）</p>')
+             f'<li><b>{prefs}</b><span>都道府県</span></li></ul>')
+    s = s[:hi.start(1)] + f"数は、{day}の時点です。" + s[hi.end(1):]
     write("onsen-list.html", s[:m.start(1)] + block + s[m.end(1):])
     return total, prefs
 

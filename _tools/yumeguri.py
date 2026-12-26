@@ -51,7 +51,7 @@ def build(yz):
     for k, body in re.findall(r'<div data-k="(\w+)"[^>]*>(.*?)</ul></div>', yz.read("index.html"), re.S):
         ki = {"winter": "冬に行きたい温泉"}.get(k) or re.search(r"<h3>(.*?)</h3>", body)[1]
         body = re.sub(r"<li[^>]* hidden>.*?</li>", "", body, flags=re.S)   # 冬は週替わり。はじめに見せる3か所だけを写す
-        rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>(.*?)</b><span>(.*?)</span>', body, re.S)
+        rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>([^<]*).*?</b><span>(.*?)</span>', body, re.S)
         assert len(rows3) == 3, f"index.html の季節の行き先が3か所ない: {k}"
         haj += f'<ul class="yu-hajime" data-k="{k}" aria-label="{ki}" hidden>' + "".join(
             f'<li><img src="img/{"maru/" if u in aru else "kei/s-"}onsen-{u}.{"webp" if u in aru else "svg"}" alt="" loading="lazy" width="76" height="76"><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"

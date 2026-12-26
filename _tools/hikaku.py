@@ -102,7 +102,7 @@ def article(yz, it, tpl):
     rep = {
         "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "a": e(a), "b": e(b), "catch": e(it["catch"]),
         "lead": e(it["lead"]), "content": content, "related": related, "booking": booking,
-        "tag": e(it.get("tag", "温泉地をくらべる")), "cta": e(it.get("cta", f"{a}・{b}の宿を探す")), "caveat": e(it.get("caveat", "道路とバスの情報は変わるため、出かける前に各出典でご確認ください。")), "checked": e(it["checked"]),
+        "tag": e(it.get("tag", "温泉地をくらべる")), "cta": e(it.get("cta", f"{a}・{b}の宿をさがす")), "caveat": e(it.get("caveat", "道路とバスの情報は変わるため、出かける前に各出典でご確認ください。")), "checked": e(it["checked"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in it["refs"]),
         "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": head, "description": it["desc"],
                           "url": url, "mainEntityOfPage": url, "inLanguage": "ja", "dateModified": iso,

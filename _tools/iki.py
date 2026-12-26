@@ -96,7 +96,7 @@ def build(yz):
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
                  + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
-                 + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
+                 + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿をさがす<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{koushiki and KOKO + koushiki}      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
         i = s.index(ANCHOR)
@@ -105,7 +105,7 @@ def build(yz):
         k = s.index('<div class="booking-box">')   # 目次は、宿の欄のすぐ上にある
         j = s.rfind("</a>", 0, k)
         assert s.rfind('<div class="toc">', 0, j) > 0, f"{url}: 目次が無い"
-        s = s[:j + 4] + f'\n<!--yz:ikitoc-->      <a href="#iki">{e(midashi)}</a>' + (f'\n      <a href="#yado">{e(name)}の宿を探す</a>' if rows_m else "") + "<!--/yz:ikitoc-->" + s[j + 4:]
+        s = s[:j + 4] + f'\n<!--yz:ikitoc-->      <a href="#iki">{e(midashi)}</a>' + (f'\n      <a href="#yado">{e(name)}の宿をさがす</a>' if rows_m else "") + "<!--/yz:ikitoc-->" + s[j + 4:]
         # 目次の中身は、本文の見出し（id のある h2）から毎回作る。手で直さない
         h2 = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', s[s.index('<div class="art-main">'):s.index("<!--yz:iki-->")], re.S)
         assert len(h2) > 1 and len({i for i, _ in h2}) == len(h2), f"{url}: 見出しの id が足りないか、重なっている"

@@ -95,11 +95,11 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 /* もっと知りたい人へ */
 .tb-tsugi{padding-top:0;padding-bottom:88px;}
 .tb-tsugi a{display:flex;gap:24px;align-items:center;color:#1c1008;text-decoration:none;}
-.tb-tsugi img{width:132px;height:132px;flex:none;border-radius:50%;}
+.tb-tsugi img{width:132px;height:132px;flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
 .tb-tsugi small{display:block;font-size:15px;line-height:1.7;color:#5a3e1a;}
 .tb-tsugi b{display:block;font-size:21px;font-weight:500;line-height:1.7;letter-spacing:.06em;margin:2px 0 6px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;}
 .tb-tsugi i{font-style:normal;font-size:16px;line-height:1.8;}
-.tb-tsugi i span{display:inline-block;}
+.tb-tsugi i:not(.h) span{display:inline-block;}
 .tb-motto{padding-top:0;}
 .tb-motto>.tb-d{border:0;border-top:1px solid rgba(28,16,8,.18);border-radius:0;margin:0;overflow:visible;}
 .tb-motto>.tb-d:last-of-type{border-bottom:1px solid rgba(28,16,8,.18);}

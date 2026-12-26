@@ -118,18 +118,23 @@ def ichiran(yz, rows):
         yz.write(f, s)
 
 
+def gyo(yz, t):
+    """一言が2文なら、文ごとに行を分ける"""
+    return "<br>".join(yz.kire(x + "。") for x in t.split("。") if x)
+
+
 def nigori(yz, rows):
     """「温泉が白くなる理由」に、診断で「白くにごっている」に当たる温泉地を並べる"""
     f, a, b = "articles/hakudaku-riyu.html", "<!--yz:nigori-->", "<!--/yz:nigori-->"
     s = yz.read(f)
-    li = "".join(f'<li>{maru_e(yz, r["u"])}<a href="../{e(r["u"])}">{e(r["n"])}</a><small>{e(r["p"])}</small><p>{yz.kire(r["t"])}</p></li>' for r in rows if r["c"] == "milky")
+    li = "".join(f'<li>{maru_e(yz, r["u"])}<a href="../{e(r["u"])}">{e(r["n"])}</a><small>{e(r["p"])}</small><p>{gyo(yz, r["t"])}</p></li>' for r in rows if r["c"] == "milky")
     yz.write(f, s[:s.index(a) + len(a)] + f'<ul class="nigori">{li}</ul>' + s[s.index(b):])
     # 読みものの中の <!--yz:yuku キー キー-->…<!--/yz:yuku--> に、その温泉地の丸い絵と一言を並べる
     by, z = {r["u"][6:-5]: r for r in rows}, 0
     for f in sorted(os.listdir(os.path.join(yz.ROOT, "articles"))):
         s = yz.read("articles/" + f) if f.endswith(".html") else ""
         t = re.sub(r"(<!--yz:yuku ([a-z0-9 -]+)-->).*?(<!--/yz:yuku-->)", lambda m: m[1] + '<ul class="nigori">' + "".join(
-            f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{yz.kire(by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[3], s, flags=re.S)
+            f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{gyo(yz, by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[3], s, flags=re.S)
         if "<!--yz:densha " in t:   # 「東京から2時間」の記事。乗る駅・おりる駅・時間は iki.json から写す
             iki, saki = json.loads(yz.read("_tools/iki.json")), json.loads(yz.read("_tools/densha.json"))
 
@@ -140,7 +145,7 @@ def nigori(yz, rows):
                 # 60分をこえる時間は、書き方をそろえる（75分 → 1時間15分）
                 m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
                 return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
-                        f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{yz.kire(by[k]["t"])}</p></li>')
+                        f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{gyo(yz, by[k]["t"])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         if t != s:
             yz.write("articles/" + f, t)
@@ -217,8 +222,10 @@ def build(yz):
     # トップの「今週末、行くなら」に、東京などからの時間を添える（行き方のデータと同じ数字）
     ik = json.loads(yz.read("_tools/iki.json"))
     top = re.sub(r'<small class="kj">.*?</small>', "", yz.read("index.html"))
+    ken = {en["url"]: en["pref"] for en in yz.onsen_entries()}
     def jikan(m):
         g = iki.michi_gyo(ik.get(m[1], {}))
+        m = [re.sub(r"(?:<small class=\"kp\">[^<]*</small>)?</b>(?:<small class=\"kp\">[^<]*</small>)?", f'<small class="kp">{ken["onsen-" + m[1] + ".html"]}</small></b>', m[0], count=1)]
         return m[0][:-len("</a></li>")] + (f'<small class="kj"><span class="nw">{g[0]}{g[1]}</span><wbr><span class="nw">{g[2]}</span></small>' if g else "") + "</a></li>"
     i, j = top.index('<div class="kisetsu"'), top.index("</div>\n  </div>", top.index('<div class="kisetsu"'))
     top = top[:i] + re.sub(r'<a href="onsen-([a-z-]+)\.html">(?:(?!</a>).)*</a></li>', jikan, top[i:j], flags=re.S) + top[j:]
