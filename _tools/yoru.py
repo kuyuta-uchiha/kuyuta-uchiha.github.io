@@ -1,4 +1,4 @@
-"""夜の場面の、丸い小さな絵（img/kei/y-*.svg）を描く。花火・蛍・灯籠・夕日。機械で描いた図で、色は夜の地色と灯りの色だけ。
+"""夜の場面の、丸い小さな絵（img/kei/y-*.svg）を描く。花火・蛍・灯籠・夕日と、月か星の下の宿の灯り（山・海や湖・町）。機械で描いた図で、色は夜の地色と灯りの色だけ。
 直したら python3 _tools/yoru.py。どの町に出すかは tabi.py の _tsuki が、夜の見出しのことばで決める。"""
 import math
 import os
@@ -74,6 +74,73 @@ def yuhi():
     return waku(o, hi)
 
 
+def _hoshi(r, n, y1, tsuki=None):
+    o = ""
+    for i in range(n):
+        x, y, R = r.uniform(22, 208), r.uniform(18, y1), r.choice((1, 1.2, 1.5, 2.1))
+        if tsuki and math.hypot(x - tsuki[0], y - tsuki[1]) < 44:
+            continue
+        if R > 2:
+            o += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="url(#h)" opacity=".7"/>'
+        o += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{R}" fill="{USU}" opacity="{.95 if R > 1.4 else .6}"/>'
+    return o
+
+
+def _tsuki(x, y, R=17):
+    return f'<circle cx="{x}" cy="{y}" r="{R * 2.6:.0f}" fill="url(#h)"/><circle cx="{x}" cy="{y}" r="{R}" fill="{AKARI}"/>'
+
+
+def _yado(x, y, k, mado=3):
+    """灯りのともった宿。屋根と、窓だけの影絵（どの宿かは描き分けない）"""
+    w, h = 26 * mado * k, 25 * k
+    o = f'<ellipse cx="{x}" cy="{y - h * .4:.0f}" rx="{w * .95:.0f}" ry="{h * 1.7:.0f}" fill="url(#h)" opacity=".75"/>'
+    o += (f'<path d="M{x - w / 2:.1f} {y - h:.1f}H{x + w / 2:.1f}V{y}H{x - w / 2:.1f}Z" fill="#1a0f07"/>'
+          f'<path d="M{x - w / 2 - 9 * k:.1f} {y - h + 1:.1f}L{x - w / 2 + 11 * k:.1f} {y - h - 17 * k:.1f}H{x + w / 2 - 11 * k:.1f}L{x + w / 2 + 9 * k:.1f} {y - h + 1:.1f}Z" fill="#1a0f07" stroke="{USU}" stroke-width="1.1" stroke-linejoin="round" stroke-opacity=".6"/>')
+    for i in range(mado):
+        a = x - w / 2 + 6 * k + i * 26 * k
+        o += f'<rect x="{a:.1f}" y="{y - h + 7 * k:.1f}" width="{14 * k:.1f}" height="{12 * k:.1f}" fill="{AKARI}"/><path d="M{a + 7 * k:.1f} {y - h + 7 * k:.1f}v{12 * k:.1f}" stroke="#6b5341" stroke-width="{1.2 * k:.1f}"/>'
+    return o
+
+
+def _yuge(x, y, k=1):
+    return "".join(f'<path d="M{x + d * k:.0f} {y}q{-7 * k:.0f} {-10 * k:.0f} 0 {-19 * k:.0f}t0 {-19 * k:.0f}" fill="none" stroke="{USU}" stroke-width="1.6" stroke-linecap="round" opacity=".42"/>' for d in (-9, 0, 9))
+
+
+def _yama(tane):
+    r = random.Random(tane)
+    a, b = r.uniform(-10, 10), r.uniform(-8, 8)
+    return (f'<path d="M-4 150L{52 + a:.0f} 92L{84 + a:.0f} 118L{138 + b:.0f} 76L{182 + b:.0f} 116L234 98V234H-4Z" fill="#33241a" stroke="{USU}" stroke-width="1" stroke-opacity=".3" stroke-linejoin="round"/>'
+            f'<path d="M-4 172Q46 142 104 158T234 142V234H-4Z" fill="#21140b"/>')
+
+
+def yama_hoshi():
+    r = random.Random(4)
+    return waku(_hoshi(r, 34, 84) + _yama(2) + _yuge(166, 150) + _yado(108, 186, 1) + f'<path d="M0 187H230V230H0Z" fill="#170d06"/>' + nami(199, 2, r))
+
+
+def yama_tsuki():
+    r = random.Random(9)
+    return waku(_tsuki(164, 54) + _hoshi(r, 16, 80, (164, 54)) + _yama(7) + _yuge(62, 152) + _yado(122, 186, 1) + f'<path d="M0 187H230V230H0Z" fill="#170d06"/>' + nami(199, 2, r))
+
+
+def umi_tsuki():
+    r = random.Random(6)
+    o = _tsuki(118, 62) + _hoshi(r, 15, 100, (118, 62)) + f'<path d="M0 138H230V230H0Z" fill="#1d120a"/><path d="M0 138H230" stroke="{USU}" stroke-width="1" opacity=".4"/>'
+    o += "".join(f'<path d="M{118 - w + d} {147 + i * 9}H{118 + w + d}" stroke="{AKARI}" stroke-width="2.2" stroke-linecap="round" opacity="{.75 - i * .1:.2f}"/>' for i, (w, d) in enumerate(((21, 0), (15, 3), (19, -3), (10, 2), (13, -1), (6, 1))))
+    o += '<path d="M-4 140Q22 112 60 126L82 140Z" fill="#2b1d12"/>' + _yado(42, 139, .55, 2)
+    return waku(o + nami(206, 2, r))
+
+
+def machi_tsuki():
+    r = random.Random(8)
+    o = _tsuki(70, 52) + _hoshi(r, 15, 84, (70, 52))
+    o += f'<path d="M-4 130Q60 96 120 116T234 104V234H-4Z" fill="#33241a"/>'
+    for x, y, k, m in ((38, 168, .8, 2), (196, 170, .85, 2), (118, 182, 1.05, 3)):
+        o += _yado(x, y, k, m)
+    return waku(o + f'<path d="M0 183H230V230H0Z" fill="#170d06"/>' + nami(198, 2, r))
+
+
 if __name__ == "__main__":
-    for n, f in (("hanabi", hanabi), ("hotaru", hotaru), ("akari", akari), ("yuhi", yuhi)):
+    for n, f in (("hanabi", hanabi), ("hotaru", hotaru), ("akari", akari), ("yuhi", yuhi),
+                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki)):
         open(os.path.join(ROOT, f"img/kei/y-{n}.svg"), "w").write(f())

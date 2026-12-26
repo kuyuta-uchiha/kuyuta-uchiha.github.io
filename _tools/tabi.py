@@ -187,13 +187,20 @@ def _tsugi(yz, d, xs):
     return out
 
 
-def _tsuki(y):
+def _tsuki(y, k, v):
     """夜の絵が無い町の、丸い小さな絵。見出しのことばに合うものだけを出す（絵は _tools/yoru.py）。合うものが無ければ、湯に映る月"""
     t = "".join(y["midashi"])
     for c, w in (("hanabi", "花火"), ("hotaru", "ホタル|蛍"), ("yuhi", "夕日|日が沈む|あかね色"), ("hoshi", "星|夜空"), ("akari", "灯り|灯籠|灯篭|明かり|ともる|ランタン|提灯|あかり")):
         if re.search(w, t):
-            return TSUKI.replace("tb-tsuki", "tb-tsuki " + c)
-    return TSUKI.replace("tb-tsuki", "tb-tsuki hoshi") if "星" in "".join(y["bun"]) else TSUKI
+            if c != "hoshi":
+                return TSUKI.replace("tb-tsuki", "tb-tsuki " + c)
+            break
+    else:
+        c = "hoshi" if "星" in "".join(y["bun"]) else "tsuki"
+    # 月か星の下の、宿の灯り。地形は丸窓と同じ（海・湖／町／ほかは山）
+    chi = (v.get("kei") or {}).get("k", "")
+    tokoro = "machi" if "machi" in chi.split()[:1] or k in ("nozawa",) else "umi" if re.match("umi|mizuumi", chi) else "yama"
+    return TSUKI.replace("tb-tsuki", "tb-tsuki " + ("yama-hoshi" if c == "hoshi" else tokoro + "-tsuki"))
 
 
 def _mon(yz):
@@ -317,7 +324,7 @@ def _narabe(yz, x, k, v, ko, nue):
             import akari
             pic = f'<div class="tb-yoru-e"><i class="tb-yoru-g"><img src="{src}" alt="" {wh} loading="lazy" decoding="async">{akari.svg(k)}</i><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
-                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else _tsuki(y))}</section>")
+                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else _tsuki(y, k, v))}</section>")
     if ato["visit"]:
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
     o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + _chui(x) + "</section>")

@@ -6,7 +6,7 @@
 
 /* 朱色を残す所: 予約 */
 .booking-box{border-color:rgba(138,58,26,.2);}
-.booking-link{color:var(--shu);border-color:rgba(138,58,26,.35);}
+.booking-link{color:var(--shu);border-color:var(--shu);}
 .booking-primary,.rbook-btn{background:var(--shu);}
 /* 黒い帯の上の予約ボタン: 墨色だと背景に沈むので、生成りの地に墨の字でそろえる */
 .art-cta-btns a,.art-cta-btns a:first-child{background:#f7f1e8;border-color:#f7f1e8;color:#1c1008;min-width:240px;justify-content:center;}
@@ -243,7 +243,7 @@ html{scroll-padding-top:88px;}
 .kisetsu ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(28,16,8,.16);}
 .kisetsu a{display:block;padding:14px 0;border-bottom:1px solid rgba(28,16,8,.1);color:#1c1008;text-decoration:none;}
 .kisetsu b{display:block;font-size:17px;font-weight:500;}
-.kisetsu span{display:block;font-size:16px;line-height:1.7;margin-top:2px;color:#5a3e1a;}
+.kisetsu span{display:block;word-break:keep-all;font-size:16px;line-height:1.7;margin-top:2px;color:#5a3e1a;}
 @media(min-width:801px){.kisetsu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;}}
 .news-item-title{font-weight:500;}
 .yu-ikitai a{flex-wrap:wrap;}.yu-ikitai a{padding:16px 0;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.7;color:#5a3e1a;margin-top:4px;}.yu-ikitai em span,#yuIkiKara span,#yuKara span,#yuSenT span,#yuSenT a{display:inline-block;}
@@ -270,7 +270,7 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 /* トップ: 季節の行き先と今日の一湯に、その土地の絵を小さく添える */
 .kisetsu li a{position:relative;}
 .kisetsu li img{position:absolute;right:0;top:50%;width:104px;height:auto;transform:translateY(-50%);filter:brightness(.9) contrast(1.6);}
-.kisetsu li a:has(img) span{padding-right:116px;}
+.kisetsu li a:has(img)>.kj{padding-right:100px;}.kisetsu li a:has(img)>span{padding-right:116px;}
 .ittou-e{display:block;width:100%;max-width:300px;height:auto;margin:4px auto 14px;}
 .ittou-e[hidden]{display:none;}
 /* 泉質データの表の下の注意書き */
@@ -350,7 +350,7 @@ h1.art-hero-title.shi em{font-size:.5em;letter-spacing:.12em;}
 .erabu-w{grid-column:1/-1;}.erabu-chu{word-break:keep-all;margin:12px 0 0;font-size:15px;line-height:1.8;color:#5a3e1a;max-width:560px;}.erabu-chu[hidden]{display:none;}
 .list-tk{display:none;}.tokyo .list-tk{display:block;margin-top:2px;color:#1c1008;font-weight:500;}
 .art-item .list-e.maru{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.art-item.e .list-e.maru{right:1px;}
-.kisetsu span .ow{display:inline-block;margin:0;font-size:inherit;}.disclaimer-bar~.kisetsu{margin-bottom:72px;}
+.kisetsu span .ow{display:inline;margin:0;font-size:inherit;padding:0;}.disclaimer-bar~.kisetsu{margin-bottom:72px;}
 div.disclaimer-bar{background:none!important;border:0!important;padding-top:56px!important;padding-bottom:64px!important;font-size:15px;line-height:1.9;color:#5a3e1a;}
 div.disclaimer-bar::before{content:"ご利用にあたって";display:block;margin-bottom:14px;font-weight:500;letter-spacing:.24em;}
 div.disclaimer-bar strong{font-weight:inherit;color:inherit;}
@@ -369,3 +369,9 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .hk-d>summary:focus-visible{outline:2px solid #1c1008;outline-offset:3px;}.hk-d[open]{padding-bottom:36px;}
 .hk-d .yomi{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .hk-d[open]>summary small{display:none;}
+/* 東京などからの時間（上の「行き方を見る」のすぐ上と、トップの「今週末、行くなら」） */
+.chikamichi{flex-wrap:wrap;}.chika-j{flex:0 0 100%;font-size:16px;line-height:1.8;color:#5a3e1a;}
+.kisetsu .kj{display:block;font-size:15px;line-height:1.7;margin-top:2px;color:#1c1008;}.kisetsu .kj .nw{display:inline;margin:0;color:inherit;font-size:inherit;white-space:nowrap;}
+.yz-iki .iki-yado .iki-koko{margin:24px 0 0;padding-top:16px;border-top:1px solid rgba(28,16,8,.16);font-size:15px;line-height:1.8;color:#5a3e1a;}
+.yu-ikitai em.yu-michi{font-size:15px;color:#1c1008;margin-top:2px;}
+.iki-koko b{font-weight:inherit;display:inline-block;}

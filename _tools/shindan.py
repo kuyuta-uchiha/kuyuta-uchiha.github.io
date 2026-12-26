@@ -10,6 +10,8 @@ import json
 import os
 import re
 
+import iki
+
 import yomimono
 
 
@@ -76,22 +78,19 @@ def ichinichi(yz, d):
         if k == "_note":
             continue
         gyou = [("tsuku", v["tsuku"]["lab"], v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
+        h = (v.get("kei") or {}).get("h")
+        if h:   # 丸窓の下の一言は、それだけで意味の分かる文。見出しだけの行のかわりに出す
+            gyou[0] = ("hanashi", "この町の話", [c for c in re.findall(r"[^、。]+[、。]?", h)])
+            kotoba = lambda t: set(re.findall(r"[一-龠々]{2,}|[ァ-ヶー]{2,}", t))
+            if kotoba(h) & kotoba("".join(v["aruku"])):   # 同じ話なら、くり返さない
+                gyou.pop(1)
         if v.get("yoru"):
             gyou.append(("yoru", v["yoru"].get("lab") or "日が暮れたら", v["yoru"]["midashi"]))
-        # 最初の文に、区間と時間が1つずつのときだけ出す（乗りかえのある行き方で、途中の区間の時間を出さない）
-        w = toku.get(k, {}).get("toku", {}).get("t", "").split("。")[0]
-        m = re.match(r"(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?((?:約|最速約|最速)?(?:\d+時間)?(?:\d+分)?)です$", w) if len(re.findall(r"\d+(?:時間|分)(?:\d+分)?", w)) == 1 else None
-        m = m if m and m[2] else None
-        if m:
-            gyou.append(("michi", toku[k]["toku"]["lab"], [m[1] + "まで、", m[2]]))
-        elif toku.get(k, {}).get("tokyo"):   # 駅までの時間（一覧の「東京から」と同じ数字）
-            de, tsuki, ji = toku[k]["tokyo"]
-            gyou.append(("michi", (de.removesuffix("駅") + "から"), [tsuki + "まで、", ji]))
+        mg = iki.michi_gyo(toku.get(k, {}))
+        if mg:
+            gyou.append(("michi", mg[0], [mg[1], mg[2]]))
         if v.get("mae"):   # 知らずに行くと困ること（混浴など）。月に関わらず出す
             gyou.append(("mae", "行く前に", v["mae"]))
-        # 60分をこえる時間は「1時間15分」の形にそろえる
-        jikan = lambda q: re.sub(r"(?<![時間\d])(\d{2,3})分", lambda m: m[0] if int(m[1]) < 60 else f"{int(m[1]) // 60}時間" + (f"{int(m[1]) % 60}分" if int(m[1]) % 60 else ""), q)
-        gyou = [(q, lab, list(map(jikan, m))) if q == "michi" else (q, lab, m) for q, lab, m in gyou]
         out[k] = [[lab, m] + ([ki[q][k]] if k in ki.get(q, {}) else []) for q, lab, m in gyou if ki.get(q, {}).get(k) != []]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
@@ -215,6 +214,15 @@ def build(yz):
     a, b = "/*yz:types*/\n", "/*/yz:types*/"
     i, j = s.index(a) + len(a), s.index(b)
     senshitsu.put(yz, "index.html", s[:i] + js(types) + js_chi(chi(yz, json.loads(yz.read("_tools/shindan.json")))) + s[j:])
+    # トップの「今週末、行くなら」に、東京などからの時間を添える（行き方のデータと同じ数字）
+    ik = json.loads(yz.read("_tools/iki.json"))
+    top = re.sub(r'<small class="kj">.*?</small>', "", yz.read("index.html"))
+    def jikan(m):
+        g = iki.michi_gyo(ik.get(m[1], {}))
+        return m[0][:-len("</a></li>")] + (f'<small class="kj"><span class="nw">{g[0]}{g[1]}</span><wbr><span class="nw">{g[2]}</span></small>' if g else "") + "</a></li>"
+    i, j = top.index('<div class="kisetsu"'), top.index("</div>\n  </div>", top.index('<div class="kisetsu"'))
+    top = top[:i] + re.sub(r'<a href="onsen-([a-z-]+)\.html">(?:(?!</a>).)*</a></li>', jikan, top[i:j], flags=re.S) + top[j:]
+    yz.write("index.html", top)
     senshitsu.put(yz, "js/ichinichi.json", ichinichi(yz, json.loads(yz.read("_tools/shindan.json"))))
     rows = chi(yz, json.loads(yz.read("_tools/shindan.json")))
     ichiran(yz, rows)

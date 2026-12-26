@@ -196,6 +196,8 @@ def build(yz):
     pref = {o["url"]: o["pref"] for o in yz.onsen_entries()}
     DEN = json.loads(yz.read("_tools/densha.json"))
 
+    SHIRO = set(re.findall(r"onsen-[a-z-]+\.html", yz.read("articles/hakudaku-riyu.html"))) - {"onsen-list.html"}
+
     def yomu(s, url):
         b = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style|header|footer|aside)\b.*?</\1>|<!--yz:sen-->.*?<!--/yz:sen-->|<!--yz:gotochi-->.*?<!--/yz:gotochi-->", "", s))
         hit = [(os.path.normpath("articles/" + u), n) for p, u, n in YOMU if re.search(p, b)][:2]
@@ -205,6 +207,12 @@ def build(yz):
             hit = hit[:1] + [kurabe]
         elif url[6:-5] in DEN:
             hit = hit[:1] + [("articles/tokyo-2jikan", "東京から2時間の温泉")]
+        # くらべる記事を足した町でも、東京から2時間の記事に載せているなら、その道を残す
+        if kurabe and url[6:-5] in DEN and "articles/tokyo-2jikan" not in [u for u, _ in hit]:
+            hit = hit + [("articles/tokyo-2jikan", "東京から2時間の温泉")]
+        # 「白い温泉は、なぜ白い？」で紹介している町からは、その記事へ戻れるようにする
+        if url in SHIRO:
+            hit = hit[:2] + [("articles/hakudaku-riyu", "温泉が白くなる理由")]
         return "<br>あわせて読む: " + " ／ ".join(f'<a href="{u}.html" {LINK}>{n}</a>' for u, n in hit)
 
     visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}

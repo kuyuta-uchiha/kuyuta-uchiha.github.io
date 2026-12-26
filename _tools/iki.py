@@ -16,6 +16,26 @@ ANCHOR = '<div class="faq-section"'
 e = html.escape
 
 
+def michi_gyo(v):
+    """東京などからの時間を1行で。(どこから, "◯◯駅まで、", "約1時間30分")。区間と時間が1つずつの、公式の案内の文があるときだけ"""
+    lab = (v.get("toku") or {}).get("lab", "")
+    w = (v.get("toku") or {}).get("t", "").split("。")[0]
+    haba = re.search(r"^(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?(約\d+時間)から(\d+時間\d+分)です$", w)
+    m = re.match(r"(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?((?:約|最速約|最速)?(?:\d+時間)?(?:\d+分)?)です$", w) if len(re.findall(r"\d+(?:時間|分)(?:\d+分)?", w)) == 1 else None
+    if haba:
+        g = (lab, haba[1], haba[2] + "〜" + haba[3])
+    elif m and m[2]:
+        g = (lab, m[1], m[2])
+    elif v.get("tokyo"):   # 駅までの時間（一覧の「東京から」と同じ数字）
+        de, tsuki, ji = v["tokyo"]
+        g = (de.removesuffix("駅") + "から", tsuki, ji)
+    else:
+        return None
+    # 60分をこえる時間は「1時間15分」の形にそろえる
+    ji = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda m: m[0] if int(m[1]) < 60 else f"{int(m[1]) // 60}時間" + (f"{int(m[1]) % 60}分" if int(m[1]) % 60 else ""), g[2])
+    return g[0], g[1] + "まで、", ji
+
+
 def _bun(t):
     """3つ以上の文が続くときは、1文ずつ間をあける（寝る前に、目で拾えるように）。かっこや「」の中の「。」では切らない。"""
     f, k, x = [], 0, ""
@@ -32,6 +52,9 @@ def _bun(t):
 def _date(d):
     y, m, dd = d.split("-")
     return f"{y}年{int(m)}月{int(dd)}日"
+
+
+KOKO = '        <p class="iki-koko"><b class="ph">ここから下は、</b><b class="ph">広告ではありません。</b></p>\n'
 
 
 def build(yz):
@@ -74,7 +97,7 @@ def build(yz):
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
                  + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
-                 f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{koushiki}      </div>\n'
+                 f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{koushiki and KOKO + koushiki}      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
         i = s.index(ANCHOR)
         i = s.rfind("\n", 0, i) + 1
@@ -91,7 +114,9 @@ def build(yz):
         s = s[:t] + "".join(f'\n      <a href="#{i}">{re.sub("<[^>]+>", "", x).strip()}</a>' for i, x in h2) + "\n" + s[s.index("<!--yz:ikitoc-->"):]
         k = "<!--/yz:card-->\n"
         assert s.count(k) == 1, f"{url}: 湯ふだが無い"
-        s = s.replace(k, k + f'    <!--yz:chika--><p class="chikamichi">{"<a href=%s>行き方を見る</a>" % chr(34).join(("", "#iki", "")) if rows_m else ""}<a href="#yado">宿をさがす</a></p><!--/yz:chika-->\n')
+        mg = michi_gyo(d)
+        mj = f'<span class="chika-j">{mg[0]}{mg[1]}{mg[2]}</span>' if mg else ""
+        s = s.replace(k, k + f'    <!--yz:chika--><p class="chikamichi">{mj}{"<a href=%s>行き方を見る</a>" % chr(34).join(("", "#iki", "")) if rows_m else ""}<a href="#yado">宿をさがす</a></p><!--/yz:chika-->\n')
         # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
         i = s.rindex("参考・出典</h")
         j = s.index("</ul>", i)

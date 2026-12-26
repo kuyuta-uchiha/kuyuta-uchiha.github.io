@@ -41,6 +41,9 @@ def build(yz):
     q = re.sub(r"(<!--yz:yuchiho-->).*?(<!--/yz:yuchiho-->)", lambda m: m[1] + li + m[2], p, flags=re.S)
     q = re.sub(r"(<!--yz:yukazu-->).*?(<!--/yz:yukazu-->)", lambda m: m[1] + str(len(ents)) + m[2], q)
     q = re.sub(r"(/\*yz:hitokoto\*/).*?(/\*/yz:hitokoto\*/)", lambda m: m[1] + hitokoto + m[2], q, flags=re.S)
+    import iki   # 「東京から◯◯駅まで、約…」。行き方の欄と同じ数字
+    michi = {u: ["".join(g[:2]), g[2]] for u, v in json.loads(yz.read("_tools/iki.json")).items() if u in ents and (g := iki.michi_gyo(v))}
+    q = re.sub(r"(/\*yz:yuj\*/).*?(/\*/yz:yuj\*/)", lambda m: m[1] + json.dumps(michi, ensure_ascii=False, separators=(",", ":")) + m[2], q, flags=re.S)
     aru = [u for u in ents if os.path.exists(os.path.join(yz.ROOT, f"img/maru/onsen-{u}.webp"))]
     q = re.sub(r"(/\*yz:yue\*/).*?(/\*/yz:yue\*/)", lambda m: m[1] + json.dumps(aru, separators=(",", ":")) + m[2], q, flags=re.S)
     # まだ何も残していない人に、いまの季節の3か所をすすめる（トップの「季節に行きたい温泉」と同じ）
