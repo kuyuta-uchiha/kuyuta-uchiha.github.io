@@ -142,7 +142,7 @@ def build_static_list():
     ikikata = json.loads(read("_tools/iki.json"))
     keys = json.loads(read("_tools/senshitsu.json"))["items"]
     yomi = json.loads(read("_tools/yomi.json"))
-    html = []
+    html, tobu = [], []
     for r in REGION_ORDER:
         items = sorted((e for e in ents if e["region"] == r), key=list_key)
         if not items:
@@ -165,10 +165,11 @@ def build_static_list():
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
-        html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
+        tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
+        html.append(f'<div class="region-block" id="r-{r}"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
                     f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
                     f'<span class="region-count">{len(items)}か所</span></div>{rows}</div>')
-    new = '<div id="onsenList">' + "".join(html) + "</div><!--/onsenList-->"
+    new = f'<div id="onsenList"><nav class="tobu" aria-label="地方へ飛ぶ">{"".join(tobu)}</nav>' + "".join(html) + "</div><!--/onsenList-->"
     s2, n = re.subn(r'<div id="onsenList">.*?</div><!--/onsenList-->|<div id="onsenList"></div>', lambda m: new, s, count=1, flags=re.S)
     assert n == 1, "onsenList の入れ物が見つかりません"
     # 検索エンジンに、載せている温泉地の並びを伝える
