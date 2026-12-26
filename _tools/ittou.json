@@ -204,6 +204,102 @@
    "line": "温泉の蒸気で野菜や卵を蒸す、「地獄蒸し」が食べられます。",
    "src": "別府たび",
    "src_url": "https://beppu-tourism.com/feature/jigokumushi/"
+  },
+  {
+   "url": "onsen-furofushi.html",
+   "line": "十二湖の「青池」は、底の倒木が見えるほど澄んだ青です。",
+   "src": "旅東北",
+   "src_url": "https://www.tohokukanko.jp/attractions/detail_1375.html"
+  },
+  {
+   "url": "onsen-hakone.html",
+   "line": "旧街道の石畳の道ぞいに、かやぶき屋根の甘酒茶屋があります。",
+   "src": "箱根町観光協会",
+   "src_url": "https://www.hakone.or.jp/504"
+  },
+  {
+   "url": "onsen-ibusuki.html",
+   "line": "12月下旬から2月上旬、町のあちこちに菜の花が咲きます。",
+   "src": "鹿児島県観光サイト",
+   "src_url": "https://www.kagoshima-kankou.com/feature/nanohana"
+  },
+  {
+   "url": "onsen-ikaho.html",
+   "line": "「湯の花まんじゅう」の茶色は、この町の湯の色からきました。",
+   "src": "心にググっと観光ぐんま",
+   "src_url": "https://gunma-kanko.jp/courses/1"
+  },
+  {
+   "url": "onsen-iya.html",
+   "line": "いもや豆腐を竹串に刺して炭火で焼く「でこまわし」が名物です。",
+   "src": "三好市公式観光サイト",
+   "src_url": "https://miyoshi-tourism.jp/speciality/"
+  },
+  {
+   "url": "onsen-nasu.html",
+   "line": "九尾の狐が姿を変えたと伝わる「殺生石」が、近くにあります。",
+   "src": "環境省",
+   "src_url": "https://www.env.go.jp/nature/nationalparks/list/nikko/course/07/"
+  },
+  {
+   "url": "onsen-noboribetsu.html",
+   "line": "「極楽通り」のあちこちに、鬼の像が立っています。",
+   "src": "登別国際観光コンベンション協会",
+   "src_url": "https://noboribetsu-spa.jp/spot/spot0112/"
+  },
+  {
+   "url": "onsen-nozawa.html",
+   "line": "村のあちこちにいる道祖神は、同じものが二つとありません。",
+   "src": "野沢温泉観光協会",
+   "src_url": "https://nozawakanko.jp/course/course-898/"
+  },
+  {
+   "url": "onsen-nyuto.html",
+   "line": "秋は、ブナの原生林が黄金色に染まります。",
+   "src": "田沢湖・角館観光協会",
+   "src_url": "https://tazawako-kakunodate.com/spots/15147/"
+  },
+  {
+   "url": "onsen-shima.html",
+   "line": "細い「落合通り」に、昭和の看板と遊技場が並びます。",
+   "src": "四万温泉協会",
+   "src_url": "https://nakanojo-kanko.jp/shima/course/route_kouyou02/"
+  },
+  {
+   "url": "onsen-shirahama.html",
+   "line": "真ん中に丸い穴のあいた「円月島」を、足湯からながめられます。",
+   "src": "南紀白浜観光協会",
+   "src_url": "https://www.nankishirahama.jp/course/1902/"
+  },
+  {
+   "url": "onsen-shuzenji.html",
+   "line": "川にかかる五つの橋に、それぞれ恋のご利益があるといわれます。",
+   "src": "修善寺温泉の公式サイト",
+   "src_url": "https://www.shuzenji-kankou.com/enjoy.html"
+  },
+  {
+   "url": "onsen-takeo.html",
+   "line": "竹林の奥に、樹齢3,000年以上といわれる大楠が立っています。",
+   "src": "武雄市観光協会",
+   "src_url": "https://www.takeo-kk.net/enjoy/powerspot.html"
+  },
+  {
+   "url": "onsen-tamagawa.html",
+   "line": "車で約40分の「宝仙湖」の瑠璃色は、この湯の成分からです。",
+   "src": "玉川温泉の公式サイト",
+   "src_url": "https://www.tamagawa-onsen.jp/sightseeing/"
+  },
+  {
+   "url": "onsen-yufuin.html",
+   "line": "にぎやかな通りの裏道に、由布の木でつくった箸の店があります。",
+   "src": "由布市公式旅ガイド",
+   "src_url": "https://yufuin.gr.jp/feature/feature-6303/"
+  },
+  {
+   "url": "onsen-yuhira.html",
+   "line": "石畳の坂は、映画「男はつらいよ」のロケ地にもなりました。",
+   "src": "由布市公式旅ガイド",
+   "src_url": "https://yufuin.gr.jp/yunohira"
   }
  ]
 }

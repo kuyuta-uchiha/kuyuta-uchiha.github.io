@@ -102,8 +102,9 @@ def article(yz, data, it, onsens, tpl):
         sec("色・におい・肌ざわり", P(it["feel"]) + SHIKUMI_LINK.get(it["slug"], "")),
         sec(f"{name}の温泉地", P([it["examples"]]) + "\n" + mine),
         sec("入るときに知っておきたいこと", P(care)),
-        sec(f"{name}の基準", P(it["def"]) + "\n" + table),
-        sec("泉質名の読み方", P(it["names"])),
+        # 数値の基準と、名前の読み方は、くわしく知りたい人だけが開けば読める形にする（見出しは残す）
+        f'  <section class="art-section">\n    <details class="sen-hoka"><summary>{e(name)}の基準と、泉質名の読み方</summary>\n'
+        f'    <h2 class="art-h2">{e(name)}の基準</h2>\n{P(it["def"])}\n{table}\n    <h2 class="art-h2">泉質名の読み方</h2>\n{P(it["names"])}\n    </details>\n  </section>',
         sec("ほかの泉質", '    <p class="art-p">療養泉の泉質は、掲示用の名前で10種類に分けられます。</p>\n'
             f'    <div class="sen-list">{others}</div>\n'
             '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),

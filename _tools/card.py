@@ -121,7 +121,7 @@ BOX = '''      <div class="yu-osu%s" data-yu="%s" hidden>
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
 '''
-JS_LINE = '    <script src="js/yumeguri.js?v=6" defer></script>\n'
+JS_LINE = '    <script src="js/yumeguri.js?v=7" defer></script>\n'
 
 
 def _short(note):

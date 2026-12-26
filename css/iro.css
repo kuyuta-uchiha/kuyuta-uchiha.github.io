@@ -218,6 +218,11 @@ html{scroll-padding-top:88px;}
 .erabu select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 36px 0 14px;border:1px solid rgba(28,16,8,.3);border-radius:2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1008' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;font:inherit;font-size:16px;color:#1c1008;-webkit-appearance:none;appearance:none;}
 .filters{margin-bottom:24px;}
 .list-row.ari.e .list-name{flex:0 1 auto;}
+/* 矢印は、絵のある行もない行も、右の端・行のまんなかにそろえる */
+.list-row.ari{position:relative;padding-right:34px;}.list-row.ari.e{padding-right:158px;}.list-row.ari .list-e{right:28px;}
+@media(max-width:800px){.list-row.ari.e{padding-right:126px;}.list-row.ari .list-e{width:92px;right:26px;}}
+@media(max-width:340px){.list-row.ari.e{padding-right:34px;}.list-row.ari .list-e{display:none;}}
+.list-row.ari .list-arrow{position:absolute;right:2px;top:50%;margin:0;padding:0;transform:translateY(-50%);}
 .kazu{margin:14px 0 0;font-size:16px;color:#5a3e1a;}
 /* 押す所の高さ */
 @media(max-width:800px){.yz-sen a,.yz-hikaku a,.sq-card .sq-more,.cat-btn{min-height:44px;display:inline-flex;align-items:center;}}
@@ -232,7 +237,7 @@ html{scroll-padding-top:88px;}
 .kisetsu span{display:block;font-size:16px;line-height:1.7;margin-top:2px;color:#5a3e1a;}
 @media(min-width:801px){.kisetsu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;}}
 .news-item-title{font-weight:500;}
-.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.6;color:#5a3e1a;margin-top:2px;}
+.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai a{padding:16px 0;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.7;color:#5a3e1a;margin-top:4px;}.yu-ikitai em span,#yuIkiKara span,#yuKara span{display:inline-block;}
 .iki-src{font-size:15px!important;line-height:1.8!important;color:#5a3e1a!important;margin-top:-8px;}
 .yz-iki .iki-src{margin-top:0;}
 /* メニュー: うしろの文字を透かさない。字の太さをそろえる */

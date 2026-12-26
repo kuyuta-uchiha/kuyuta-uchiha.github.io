@@ -109,7 +109,7 @@ def kire(t):
             hajime, _, ato = t.partition("<wbr>")
             return f'<span style="white-space:nowrap">{hajime}</span><wbr>{ato}' if ato else t
         return f'<span style="white-space:nowrap">{t.replace("<wbr>", "")}</span>'
-    return re.sub(r"「[^「」]+」[ぁ-ん、。]*", matome, t)
+    return re.sub(r"「[^「」]+」[ぁ-ん]*[、。]?", matome, t)   # 「、」のあとでは折ってよい
 
 
 def build_static_list():
@@ -154,6 +154,13 @@ def build_static_list():
     new = '<div id="onsenList">' + "".join(html) + "</div><!--/onsenList-->"
     s2, n = re.subn(r'<div id="onsenList">.*?</div><!--/onsenList-->|<div id="onsenList"></div>', lambda m: new, s, count=1, flags=re.S)
     assert n == 1, "onsenList の入れ物が見つかりません"
+    # 検索エンジンに、載せている温泉地の並びを伝える
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "温泉地一覧", "numberOfItems": len(ents),
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": e["name"], "url": BASE_URL + e["url"]}
+                              for i, e in enumerate(sorted(ents, key=list_key), 1)]}
+    tag = '<!--yz:itemlist--><script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script><!--/yz:itemlist-->\n"
+    s2 = re.sub(r"<!--yz:itemlist-->.*?<!--/yz:itemlist-->\n", "", s2, flags=re.S)
+    s2 = s2.replace("</body>", tag + "</body>", 1)
     write("onsen-list.html", s2)
     return len(ents)
 

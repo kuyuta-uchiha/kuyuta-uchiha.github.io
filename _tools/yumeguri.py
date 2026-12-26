@@ -27,7 +27,8 @@ def build(yz):
     if out != js:
         yz.write("js/yumeguri.js", out)
     chi = json.load(open(os.path.join(os.path.dirname(__file__), "shindan.json"), encoding="utf-8"))["chi"]
-    hitokoto = json.dumps({s: chi[s]["t"] for s in ents if s in chi}, ensure_ascii=False, separators=(",", ":"))
+    tabi = json.loads(yz.read("_tools/tabi.json"))   # 扉の一言（2つに分けた形のまま。その間で折れる）
+    hitokoto = json.dumps({s: tabi[s]["kotoba"] for s in ents if s in tabi}, ensure_ascii=False, separators=(",", ":"))
     # 湯めぐり帳の「地方ごとの数」
     src = yz.read("onsen-list.html")
     lab = dict(re.findall(r"(\w+):'([^']+)'", re.search(r"const REGION_LABEL=\{(.*?)\}", src).group(1)))
