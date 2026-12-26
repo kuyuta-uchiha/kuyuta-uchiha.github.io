@@ -89,6 +89,13 @@ def _modosu(s):
     return s[:m.start()] + t + s[m.end():]
 
 
+def _yomi(yz, k):
+    """題名の横のふりがな（_tools/yomi.json）。温泉地を足したら、ここにも要る。"""
+    y = json.loads(yz.read("_tools/yomi.json"))["onsen"]
+    assert k in y, f"yomi.json に {k} の読みが無い"
+    return y[k]
+
+
 def hodoku(yz):
     for x in yz.onsen_entries():
         s = yz.read(x["url"])
@@ -206,7 +213,7 @@ def _narabe(yz, x, k, v, ko, nue):
     kun = yz.gotochi_tag(x["region"])
     o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
     # 扉
-    o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-kotoba">'
+    o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
              + "".join(P(i) for i in fig) + "</div></div>")
     # 気分

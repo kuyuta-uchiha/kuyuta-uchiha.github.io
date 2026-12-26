@@ -127,6 +127,7 @@ def build_static_list():
     s = s[:s.index(a) + len(a)] + js + s[s.index(b):]
     import senshitsu
     keys = json.loads(read("_tools/senshitsu.json"))["items"]
+    yomi = json.loads(read("_tools/yomi.json"))
     html = []
     for r in REGION_ORDER:
         items = sorted((e for e in ents if e["region"] == r), key=list_key)
@@ -145,7 +146,7 @@ def build_static_list():
             pic = f'<img class="list-e" src="{e_file}" alt="" loading="lazy" width="84" height="52">' if os.path.exists(os.path.join(ROOT, e_file)) else ""
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
-            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}">{pic}<span class="list-name">{esc(e["name"])}</span>'
+            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}">{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
@@ -288,10 +289,14 @@ def build_quiz():
     トップには、問題文だけを入れる（今日の1問の入口。答えるのはクイズのページ）。"""
     items = json.loads(read("_tools/quiz.json"))["items"]
     honbun = {}
+    tabi = json.loads(read("_tools/tabi.json"))
     def moji(u):
         if u not in honbun:
             t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", read(u), flags=re.S)
             honbun[u] = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t))
+            v = tabi.get(u[6:-5]) if u.startswith("onsen-") else None   # 「着いたら」などの文は、このあとの組み立てで入る
+            if v:
+                honbun[u] += "".join("".join(b) for b in (v["tsuku"]["bun"], (v["yoru"] or {}).get("bun", "")))
         return honbun[u]
     groups = {}
     for n, it in enumerate(items):
