@@ -97,7 +97,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .sh-sub{font-size:15px;letter-spacing:3px;color:var(--ink);margin-bottom:16px;opacity:0;}
 .sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;letter-spacing:3px;margin-bottom:72px;opacity:0;transform:translateY(24px);}
 .sp-br{display:none;}
-.sh-lead em{color:var(--ink);font-style:normal;}
+.sh-lead em{color:var(--ink);font-style:normal;display:inline-block;}
 .quiz{opacity:0;transform:translateY(24px);}
 .qprog{display:flex;gap:6px;margin-bottom:40px;}
 .qd{height:3px;flex:1;background:rgba(28,16,8,.12);border-radius:3px;transition:background .5s;}
@@ -140,7 +140,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rsense-badge{display:inline-block;font-size:15px;padding:7px 22px;border:1px solid rgba(28,16,8,.2);border-radius:0;color:var(--ink);margin-bottom:20px;opacity:0;}
 .rcopy span{display:inline-block;}
 .rcopy{font-size:clamp(18px,2.5vw,24px);color:var(--ink);line-height:1.9;margin-bottom:28px;opacity:0;}
-.rwhy{font-size:16px;color:#5a3e1a;line-height:1.9;margin-bottom:40px;padding:10px 16px;border-left:2px solid rgba(28,16,8,.2);opacity:0;}
+.rwhy{text-wrap:pretty;font-size:16px;color:#5a3e1a;line-height:1.9;margin-bottom:40px;padding:10px 16px;border-left:2px solid rgba(28,16,8,.2);opacity:0;}
 .rplace-block{background:rgba(138,58,26,.1);border:1.5px solid rgba(138,58,26,.5);border-radius:20px;padding:32px 36px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(16px);}
 .rplace-label{font-size:15px;letter-spacing:4px;color:var(--ink);margin-bottom:10px;}
 .rplace-name{font-size:26px;font-weight:700;color:var(--ink);}
@@ -374,7 +374,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-sub">5つの質問から、9つの泉質タイプのどれに近いかを調べる診断です。体感や好みから選べます。決めにくい質問は「とくにこだわらない」で進めます。</p>
+    <p class="sh-sub">どの温泉に行けばいいか、迷ったら。今の気持ちとお湯の好みから、あなたに合う泉質と行き先がわかります。</p>
     <p class="sh-lead" id="shLead">5問でわかる、<br class="sp-br"><em>あなたの温泉タイプ</em></p>
     <div class="quiz" id="quiz">
       <div class="qprog">
@@ -386,14 +386,15 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div class="qstep active" id="q0">
         <div class="qn">01 / 05</div>
-        <div class="qt">次の旅は‥</div>
+        <div class="qt">今、どんな気持ち？</div>
         <div class="qopts">
-          <button class="qcard" onclick="ans(0,'solo',this)"><span class="qcard-txt">一人でゆったり、<br>誰とも話さない</span></button>
-          <button class="qcard" onclick="ans(0,'family',this)"><span class="qcard-txt">家族や仲間と、<br>賑やかに</span></button>
-          <button class="qcard" onclick="ans(0,'secret',this)"><span class="qcard-txt">秘境・秘湯を<br>めぐる</span></button>
-          <button class="qcard" onclick="ans(0,'luxury',this)"><span class="qcard-txt">旅館でとことん<br>豪遊する</span></button>
+          <button class="qcard" onclick="ans(0,'hada',this)"><span class="qcard-txt">お肌にごほうびを<br>あげたい</span></button>
+          <button class="qcard" onclick="ans(0,'iyasu',this)"><span class="qcard-txt">のんびり、<br>いやされたい</span></button>
+          <button class="qcard" onclick="ans(0,'hitori',this)"><span class="qcard-txt">静かに、<br>1人になりたい</span></button>
+          <button class="qcard" onclick="ans(0,'poka',this)"><span class="qcard-txt">芯から<br>ぽかぽかしたい</span></button>
+          <button class="qcard" onclick="ans(0,'kita',this)"><span class="qcard-txt">「温泉に来た！」と<br>感じたい</span></button>
+          <button class="qcard" onclick="ans(0,'odoroki',this)"><span class="qcard-txt">見たことのない湯に<br>入ってみたい</span></button>
         </div>
-        <button class="qcard qany" type="button" onclick="ans(0,'any',this)">とくにこだわらない</button>
       </div>
       <div class="qstep" id="q1">
         <div class="qn">02 / 05</div>
@@ -430,12 +431,10 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div class="qstep" id="q4">
         <div class="qn">05 / 05</div>
-        <div class="qt">温泉上がり、まず何したい？</div>
+        <div class="qt">次の旅は‥</div>
         <div class="qopts">
-          <button class="qcard" onclick="ans(4,'drink',this)"><span class="qcard-txt">ビール（地酒）<br>一択</span></button>
-          <button class="qcard" onclick="ans(4,'sleep',this)"><span class="qcard-txt">疲れを癒して<br>お布団に直行</span></button>
-          <button class="qcard" onclick="ans(4,'photo',this)"><span class="qcard-txt">縁側でぼんやり、<br>ただ過ごす</span></button>
-          <button class="qcard" onclick="ans(4,'skin',this)"><span class="qcard-txt">肌のしっとりを<br>たしかめる</span></button>
+          <button class="qcard" onclick="ans(4,'a',this)"><span class="qcard-txt">にぎやかな<br>観光地へ</span></button>
+          <button class="qcard" onclick="ans(4,'b',this)"><span class="qcard-txt">静かな<br>秘湯や湯治場へ</span></button>
         </div>
         <button class="qcard qany" type="button" onclick="ans(4,'any',this)">とくにこだわらない</button>
       </div>
@@ -462,8 +461,9 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         <div class="rwhy" id="rWhy"></div>
         <div class="rplace-block">
           <div>
-            <div class="rplace-label">おすすめ温泉地</div>
+            <div class="rplace-label" id="rPlaceLabel">おすすめ温泉地</div>
             <div class="rplace-name" id="rPlaceName"></div>
+            <p id="rPlaceTxt" style="font-size:16px;line-height:1.8;color:#5a3e1a;margin:8px 0 0;"></p>
           </div>
           <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
         </div>
@@ -823,6 +823,7 @@ function initJapanMap(){
 })();
 /* お知らせ（サイト更新情報） */
 const NEWS=[
+  {date:'2026-12-26',tag:'記事更新',title:'泉質診断の質問を新しくしました。今の気持ちから、合う泉質と行き先がわかります',src:'ゆずかん',url:'index.html#shindan'},
   {date:'2026-12-25',tag:'記事更新',title:'「湯の色あそび」を作りました。鉄や硫黄で、湯の色が変わります',src:'ゆずかん',url:'articles/yu-no-iro.html'},
   {date:'2026-12-23',tag:'記事更新',title:'6つの泉質を、絵と音の札でくらべるページを作りました',src:'ゆずかん',url:'articles/senshitsu-kankaku.html'},
   {date:'2026-12-23',tag:'記事更新',title:'温泉クイズのページを作りました。今日の1問は、トップにも出しています',src:'ゆずかん',url:'quiz.html'},
@@ -860,40 +861,43 @@ const ag=document.getElementById('articleGrid');
 if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 /*yz:types*/
 const TYPES={
-  sulfur:{name:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',why:'硫黄泉の基準は、総硫黄が湯1kgあたり2mg以上。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質とされています。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-sulfur.jpg'},
-  alkali:{name:'とろける系センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',why:'湧き出すときのpHが8.5以上の単純温泉を、アルカリ性単純温泉と呼びます。入浴すると肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'},{n:'飯坂温泉',u:'onsen-iizaka.html'}],img:'img/result-alkali.jpg'},
-  bicarb:{name:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',why:'炭酸水素塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が炭酸水素イオンの温泉。環境省の冊子は、俗にいう「美人の湯」と紹介しています。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'龍神温泉',u:'onsen-ryujin.html'},{n:'妙見温泉',u:'onsen-myoken.html'}],img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'塩化物泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が塩化物イオンの温泉。俗に「熱の湯」と呼ばれ、環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'}],img:'img/result-chloride.jpg'},
-  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'単純温泉は、溶けている成分が湯1kgあたり1,000mg未満で、泉温が25℃以上の温泉。日本温泉協会は、肌触りがやわらかく、癖がなく、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'山中温泉',u:'onsen-yamanaka.html'},{n:'鹿教湯温泉',u:'onsen-kakeyu.html'}],img:'img/result-simple.jpg'},
-  acid:{name:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'酸性泉の基準は、水素イオンが湯1kgあたり1mg以上。環境省の冊子は、酸性が強いと入浴で皮膚にしみ、口にすると酸味があると説明しています。日本では各地で見られる泉質です。',places:[{n:'玉川温泉',u:'onsen-tamagawa.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],img:'img/result-acid.jpg'},
-  iron:{name:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'含鉄泉の基準は、総鉄イオンが湯1kgあたり20mg以上。湧き出して空気にふれると鉄の酸化が進み、赤褐色に変わります。',places:[{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'有馬温泉',u:'onsen-arima.html'},{n:'毒沢鉱泉',u:'onsen-dokusawa.html'}],img:'img/result-chloride.jpg'},
-  co2:{name:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'二酸化炭素泉の基準は、遊離二酸化炭素が湯1kgあたり1,000mg以上。入浴すると全身に炭酸の泡がつくのが特徴で、俗に「泡の湯」と呼ばれます。日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'増富温泉',u:'onsen-masutomi.html'}],img:'img/result-simple.jpg'},
-  sulfate:{name:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'硫酸塩泉は、溶けている成分が湯1kgあたり1,000mg以上で、陰イオンの主成分が硫酸イオンの温泉。組み合わさる成分によって、昔は芒硝泉・石膏泉・正苦味泉と呼び分けられていました。',places:[{n:'法師温泉',u:'onsen-hoshi.html'},{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'}],img:'img/result-sulfur.jpg'},
+  sulfur:{name:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',why:'ふわっと香る、あの卵のようなにおい。においで「温泉に来た」とわかるお湯です。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。',places:[{n:'草津温泉',u:'onsen-kusatsu.html',k:'a',t:'湯畑のまわりを歩いて、名物の湯もみへ。'},{n:'蔵王温泉',u:'onsen-zao.html',k:'a',t:'冬は樹氷を見て、白くにごる湯へ。'},{n:'奥鬼怒温泉郷',u:'onsen-okukinu.html',k:'b',t:'電波も届かない山の中に、宿が4軒。宿ごとに湯が違います。'},{n:'万座温泉',u:'onsen-manza.html',k:'b',t:'標高1,800mの国立公園の中に、乳白色の湯が湧きます。'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html',k:'b',t:'広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。'}],img:'img/result-sulfur.jpg'},
+  alkali:{name:'とろける系センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',why:'単純温泉のなかでも、アルカリ性のお湯です。入ると、肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html',k:'a',t:'つるつるした肌ざわりといわれる湯です。'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html',k:'a',t:'日光東照宮を見たあとに寄れる、渓谷の温泉街です。'},{n:'飯坂温泉',u:'onsen-iizaka.html',k:'a',t:'8つの共同浴場をめぐれる、福島駅から近い温泉街です。'},{n:'鉛温泉',u:'onsen-namari.html',k:'b',t:'深い岩風呂に、立ったまま胸までつかる山あいの湯です。'}],img:'img/result-alkali.jpg'},
+  bicarb:{name:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',why:'環境省の冊子が、俗にいう「美人の湯」と紹介しているお湯です。湯上がりの肌ざわりを楽しみに、出かけたくなります。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html',k:'a',t:'絹のような肌ざわりとされる湯。名物は温泉豆腐です。'},{n:'龍神温泉',u:'onsen-ryujin.html',k:'b',t:'「日本三美人の湯」に数えられる、山あいの湯です。'},{n:'妙見温泉',u:'onsen-myoken.html',k:'b',t:'川のせせらぎを聞きながら、露天風呂につかれます。'}],img:'img/result-bicarb.jpg'},
+  chloride:{name:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'俗に「熱の湯」と呼ばれる、塩分をふくんだお湯です。環境省の冊子は、皮膚に塩分が付くことが保温につながると説明しています。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html',k:'a',t:'火口の跡「地獄谷」から、いくつもの泉質の湯が湧きます。'},{n:'熱海温泉',u:'onsen-atami.html',k:'a',t:'東京から新幹線で35分。将軍家が江戸城まで運ばせた湯です。'},{n:'和倉温泉',u:'onsen-wakura.html',k:'a',t:'海に湧く、塩の濃い湯。地震のあと休んでいる宿もあるので、行く前に確かめてください。'},{n:'肘折温泉',u:'onsen-hijiori.html',k:'b',t:'冬をのぞく毎朝、朝市が並ぶ山あいの湯です。'}],img:'img/result-chloride.jpg'},
+  simple:{name:'湯の良さがわかる、旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'くせがなく、肌ざわりがやわらかいお湯です。日本温泉協会は、肌への刺激が少ない泉質と説明しています。',places:[{n:'道後温泉',u:'onsen-dogo.html',k:'a',t:'国の重要文化財の本館で、湯につかれます。'},{n:'山中温泉',u:'onsen-yamanaka.html',k:'a',t:'渓谷の遊歩道を歩いて、総湯「菊の湯」へ。'},{n:'鹿教湯温泉',u:'onsen-kakeyu.html',k:'b',t:'鹿が教えてくれたと伝わる、古い湯治場です。'}],img:'img/result-simple.jpg'},
+  acid:{name:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'口にすると、すっぱいお湯。ヨーロッパではほとんど見られず、日本では各地で出会えます。酸性が強いと肌にしみることがあり、肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。',places:[{n:'蔵王温泉',u:'onsen-zao.html',k:'a',t:'冬は樹氷を見て、白くにごる湯へ。'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html',k:'b',t:'広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。'},{n:'玉川温泉',u:'onsen-tamagawa.html',k:'b',t:'98℃の湯が噴き出す湯治場。冬は休業します。'}],img:'img/result-acid.jpg'},
+  iron:{name:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'湧き出して空気にふれると、ふくまれている鉄の酸化が進んで、赤褐色に変わっていくお湯です。',places:[{n:'有馬温泉',u:'onsen-arima.html',k:'a',t:'赤茶色の「金泉」と、炭酸をふくむ「銀泉」。2つの湯があります。'},{n:'不老ふ死温泉',u:'onsen-furofushi.html',k:'b',t:'海辺の露天風呂で、黄金色の湯につかれます。'},{n:'十勝岳温泉',u:'onsen-tokachidake.html',k:'b',t:'標高1,270m、活火山の中腹に湧く湯です。'},{n:'毒沢鉱泉',u:'onsen-dokusawa.html',k:'b',t:'透明な源泉が、温めると赤茶色に変わる、ふしぎな湯です。'}],img:'img/result-chloride.jpg'},
+  co2:{name:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'入ると、全身に小さな炭酸の泡がつくお湯です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html',k:'a',t:'川に沿って外湯が並び、湯めぐりを楽しめます。'},{n:'増富温泉',u:'onsen-masutomi.html',k:'b',t:'瑞牆山のふもとに湧く、ぬるい湯の湯治場です。'}],img:'img/result-simple.jpg'},
+  sulfate:{name:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'名前は似ていますが、硫黄泉とは別のお湯です。湯船の底から湯が湧く一軒宿や、ガス灯のともる温泉街で出会えます。',places:[{n:'銀山温泉',u:'onsen-ginzan.html',k:'a',t:'夜はガス灯がともる、川沿いの木造旅館街です。'},{n:'箱根温泉',u:'onsen-hakone.html',k:'a',t:'17の温泉場で、場所ごとに湯が違います。'},{n:'法師温泉',u:'onsen-hoshi.html',k:'b',t:'湯船の底から湯が湧く、明治の木造建築の一軒宿です。'}],img:'img/result-sulfur.jpg'},
 };
 /*/yz:types*/
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
+// 気持ち（q0）は4点、お湯の好み（q1〜q3）は1〜3点。好みがそろったときは、気持ちより好みが勝つ
+const PT=[
+  {hada:{bicarb:4,alkali:3},iyasu:{simple:4,alkali:3,sulfate:1},hitori:{co2:4,sulfate:4},poka:{chloride:4,sulfate:1},kita:{sulfur:4,acid:3},odoroki:{iron:4,acid:3,co2:1}},
+  {clear:{simple:2,alkali:2,bicarb:1,sulfate:1,co2:1},milky:{sulfur:3,acid:2},brown:{iron:3,chloride:1},green:{sulfur:2,sulfate:2}},
+  {sulfur:{sulfur:3,acid:2},mild:{chloride:1,bicarb:1,sulfate:2},none:{simple:2,alkali:2,bicarb:1,co2:1,sulfur:-4,acid:-1},earthy:{iron:3,chloride:1}},
+  {silky:{alkali:3,bicarb:2},tingly:{acid:3,sulfur:1},warm:{chloride:3,sulfate:2},fresh:{co2:2,simple:2,bicarb:2}}];
+// 結果に「〇〇と答えたあなたに」と出すときの言い方
+const SAID=[{hada:'お肌にごほうび',iyasu:'いやされたい',hitori:'1人になりたい',poka:'芯からぽかぽか',kita:'温泉に来たと感じたい',odoroki:'見たことのない湯'},{clear:'透明な湯',milky:'白くにごる湯',brown:'茶褐色の湯',green:'緑がかった湯'},{sulfur:'硫黄のにおいが好き',mild:'ほんのりした香り',none:'においなし',earthy:'大地の香り'},{silky:'とろっとした感触',tingly:'ピリっとした刺激',warm:'続く温かさ',fresh:'さっぱり'}];
+const PLACE={a:'観光も楽しむなら',b:'静かに過ごすなら'};
 function calcType(){
-  const sc={sulfur:0,alkali:0,bicarb:0,chloride:0,simple:0,acid:0,iron:0,co2:0,sulfate:0};
-  const q0={solo:['acid','co2'],family:['simple','chloride'],secret:['sulfur','acid'],luxury:['bicarb','alkali']};
-  const q1={clear:['co2','bicarb'],milky:['alkali','sulfur'],brown:['iron','chloride'],green:['sulfate','acid']};
-  const q2={sulfur:['sulfur','acid'],mild:['alkali','bicarb'],none:['co2','simple'],earthy:['iron','chloride']};
-  const q3={silky:['bicarb','alkali'],tingly:['acid','sulfur'],warm:['sulfate','chloride'],fresh:['co2','simple']};
-  const q4={drink:['chloride','simple'],sleep:['simple','alkali'],photo:['sulfate','bicarb'],skin:['iron','bicarb']};
-  const picks=[q0[A[0]],q1[A[1]],q2[A[2]],q3[A[3]],q4[A[4]]];
-  picks.forEach(pair=>{if(pair)pair.forEach((k,i)=>sc[k]+=(2-i));});
-  const skips=picks.filter(pair=>!pair).length;
-  // 5問とも「とくにこだわらない」のときは、単純温泉を案内する
-  if(skips===5)return{top:'simple',near:[],skips:5,ties:0};
-  // 並び順（TYPES の順）は、同点のときの優先順
-  const order=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
-  const top=order[0][0],best=order[0][1];
-  // 同点のタイプは全部、1点差のタイプは合わせて2つまで添える
-  const tied=order.slice(1).filter(e=>e[1]===best).map(e=>e[0]);
-  const close=order.slice(1).filter(e=>e[1]===best-1&&e[1]>0).map(e=>e[0]);
-  const near=tied.concat(close.slice(0,Math.max(0,2-tied.length)));
-  return{top:top,near:near,skips:skips,ties:tied.length};
+  const sc={};typeKeys.forEach(k=>sc[k]=0);
+  const picks=PT.map((q,i)=>q[A[i]]);
+  picks.forEach(p=>{if(p)Object.keys(p).forEach(k=>sc[k]+=p[k]);});
+  const feel=picks[0]||{};
+  // 同点のときは、気持ちに近いほう。それも同じなら TYPES の順
+  const order=typeKeys.slice().sort((a,b)=>sc[b]-sc[a]||(feel[b]||0)-(feel[a]||0));
+  const top=order[0],best=sc[top];
+  const near=order.slice(1).filter(k=>sc[k]>=best-1&&sc[k]>0).slice(0,2);
+  const said=picks.map((p,i)=>p&&p[top]>0?'「'+SAID[i][A[i]]+'」':'').join('');
+  let note=said+'と答えたあなたに。';
+  // 好みで選ばれたときは、気持ちに近い泉質も必ず添える
+  if(!(feel[top]>0)){const f=Object.keys(feel)[0];if(f){if(!near.includes(f)){near.unshift(f);near.length=Math.min(near.length,2);}note+='気持ちにいちばん近いのは、'+TYPES[f].sense+'です。';}}
+  return{top:top,near:near,note:note,skips:[1,2,3,4].filter(i=>A[i]==='any').length,ties:order.filter(k=>k!==top&&sc[k]===best).length};
 }
 function getShareUrl(){return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html?s=1':location.origin+'/';}
 function shareText(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return'';return '温泉タイプ診断、わたしは「'+r.name+'」でした。\nあなたはどのタイプ？';}
@@ -917,15 +921,22 @@ function displayResult(key,opt){
   document.getElementById('rSense').textContent=r.sense;
   const rc=document.getElementById('rCopy');rc.innerHTML='';phr(rc,r.copy);
   const rWhy=document.getElementById('rWhy');if(rWhy)rWhy.textContent=r.why||'';
-  const rNote=document.getElementById('rNote');if(rNote){rNote.hidden=!opt.note;rNote.textContent=opt.note||'';}
+  const rNote=document.getElementById('rNote');if(rNote){rNote.hidden=!opt.note;rNote.innerHTML='';((opt.note||'').match(/「[^」]*」(?:と答えたあなたに。)?|[^「、。]+[、。]?/g)||[]).forEach(w=>{const sp=document.createElement('span');sp.style.display='inline-block';sp.textContent=w;rNote.appendChild(sp);});}
   const rNear=document.getElementById('rNear');const nearKeys=(opt.near||[]).filter(n=>TYPES[n]&&n!==k);
   if(rNear){rNear.hidden=!nearKeys.length;const box=document.getElementById('rNearList');box.innerHTML='';nearKeys.forEach(n=>{const a=document.createElement('a');a.href='shindan/'+n+'.html';a.className='rnear-link';a.dataset.type=n;a.textContent=TYPES[n].name+'（'+TYPES[n].sense+'）';box.appendChild(a);});}
-  const plIdx=Math.floor(Math.random()*r.places.length);
-  const plObj=r.places[plIdx];
+  const pool=r.places.filter(p=>p.k===opt.place);
+  const from=pool.length?pool:r.places;
+  const plObj=from[Math.floor(Math.random()*from.length)];
+  document.getElementById('rPlaceLabel').textContent=PLACE[plObj.k];
+  const plTxt=document.getElementById('rPlaceTxt');plTxt.innerHTML='';phr(plTxt,plObj.t);plTxt.querySelectorAll('span').forEach(x=>{x.style.display='inline-block';});
   document.getElementById('rPlaceName').textContent=plObj.n;
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
   const otherEl=document.getElementById('rOtherPlaces');
-  if(otherEl){otherEl.innerHTML='';const others=r.places.filter((_,i)=>i!==plIdx);if(others.length){const lbl=document.createElement('span');lbl.style.cssText='font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-right:8px;';lbl.textContent='他にも';otherEl.appendChild(lbl);others.forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});}}
+  if(otherEl){otherEl.innerHTML='';
+    // 選ばなかったほうの過ごし方を先に、同じ過ごし方のほかの所をあとに出す
+    [[PLACE[plObj.k==='a'?'b':'a'],r.places.filter(p=>p.k!==plObj.k)],['ほかにも',r.places.filter(p=>p.k===plObj.k&&p!==plObj)]].forEach((g,i)=>{if(!g[1].length)return;
+      const lbl=document.createElement('span');lbl.style.cssText='flex-basis:100%;font-size:15px;letter-spacing:2px;color:#5a3e1a;'+(i?'margin-top:8px;':'');lbl.textContent=g[0];otherEl.appendChild(lbl);
+      g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});});}
   const q=encodeURIComponent(plObj.n);
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
@@ -978,7 +989,7 @@ function ans(q,v,btn){
       ldr.classList.add('show');
       gsap.fromTo(['#steam1','#steam2','#steam3'],{y:0,opacity:0},{y:-12,opacity:1,duration:.8,ease:'power1.inOut',stagger:.15,repeat:1,yoyo:true});
     },420);
-    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const c=calcType();displayResult(c.top,{near:c.near,note:c.skips===5?'5問とも「とくにこだわらない」でしたので、溶けている成分が少なめの単純温泉をご案内します。':''});if(window.gtag)gtag('event','shindan_complete',{shindan_type:c.top,skip_count:c.skips,tie_count:c.ties});},420+1800);
+    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const c=calcType();displayResult(c.top,{near:c.near,note:c.note,place:A[4]});if(window.gtag)gtag('event','shindan_complete',{shindan_type:c.top,skip_count:c.skips,tie_count:c.ties});},420+1800);
   }
 }
 function restart(){

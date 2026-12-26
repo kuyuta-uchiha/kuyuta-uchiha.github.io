@@ -29,7 +29,7 @@ def js(types):
     q = lambda s: "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
     rows = []
     for t in types:
-        places = ",".join("{n:%s,u:%s}" % (q(p["n"]), q(p["u"])) for p in t["places"])
+        places = ",".join("{n:%s,u:%s,k:%s,t:%s}" % (q(p["n"]), q(p["u"]), q(p["k"]), q(p["t"])) for p in t["places"])
         rows.append(f"  {t['key']}:{{name:{q(t['name'])},sense:{q(t['sense'])},copy:{q(t['copy'])},why:{q(t['why'])},"
                     f"places:[{places}],img:{q(t['img'])}}},")
     return "const TYPES={\n" + "\n".join(rows) + "\n};\n"
@@ -66,6 +66,8 @@ def check(yz, types):
     _, per_page = senshitsu.classify(yz, items)
     ents = {en["url"]: en for en in yz.onsen_entries()}
     for t in types:
+        if {p["k"] for p in t["places"]} != {"a", "b"}:
+            errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
         for p in t["places"]:
             if not os.path.exists(os.path.join(yz.ROOT, p["u"])):
                 errs.append(f"{t['key']}: リンク先がない {p['u']}")
