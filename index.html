@@ -76,14 +76,15 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-q-sub{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.7;letter-spacing:.08em;margin:10px 0 28px;}
 .hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:#8a3a1a;color:#f7f1e8;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
 .hero-cta:hover{background:#a04420;}
+.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f7f1e8;font-size:16px;font-weight:500;letter-spacing:.06em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 @keyframes heroBg{from{opacity:0;}to{opacity:1;}}
 .hero-bg{animation:heroBg .9s cubic-bezier(.455,.03,.515,.955) both;}
 #hTitle{animation:heroUp .9s .3s cubic-bezier(.165,.84,.44,1) both;}
 #hQ{animation:heroUp .9s .5s cubic-bezier(.165,.84,.44,1) both;}
-#hCta{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
-@media(prefers-reduced-motion:reduce){.hero-bg,#hTitle,#hQ,#hCta{animation-duration:.01s;animation-delay:0s;}}
+#hCta,#hKyou{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
+@media(prefers-reduced-motion:reduce){.hero-bg,#hTitle,#hQ,#hCta,#hKyou{animation-duration:.01s;animation-delay:0s;}}
 
 
 
@@ -193,7 +194,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .sec-ey{font-size:15px;letter-spacing:6px;color:var(--sage);margin-bottom:16px;font-weight:400;}
 .sec-sh{font-size:clamp(36px,5.5vw,64px);font-weight:700;line-height:1.3;margin-bottom:80px;}
 #types{background:var(--bg);}
-#map-teaser{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);scroll-margin-top:56px;}
+#map-teaser{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);scroll-margin-top:-24px;}
 
 .jmap-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:center;}
 .jmap-svg-wrap{position:relative;}
@@ -214,7 +215,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .pin-core{fill:#8a3a1a;cursor:pointer;}
 .pin-wave{fill:none;stroke:#8a3a1a;stroke-width:1.2;}
 .onsen-pin{cursor:pointer;}
-#today{background:var(--cream);padding:40px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:80px;}
+#today{background:var(--cream);padding:40px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:-24px;}
 /* 今日の一湯・クイズ・豆知識: 1つずつ白い札に入れて、区切りをはっきりさせる（2026-12-25 本人が絵を見て決定）。
    3つとも「名前 → 文 → 押す所1つ」の同じ形。押す所は同じ大きさの白いボタン。ゆずかんくんは置かない（すぐ上の写真にいるため） */
 .ittou,.kq{max-width:700px;margin:16px auto 0;padding:28px 32px 30px;box-sizing:border-box;background:#fff;border-radius:18px;}
@@ -257,7 +258,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
   .hero-title{margin-bottom:180px;}
   .hero-q-main{font-size:clamp(20px,6.1vw,30px);}
   .hero-q-sub{margin:8px 0 22px;}
-  #shindan{padding-top:56px;scroll-margin-top:32px;}
+  #shindan{padding-top:56px;scroll-margin-top:-24px;}
   .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
   #hdr{padding:0 16px;flex-wrap:wrap;} .logo-name{white-space:nowrap;}
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
@@ -395,13 +396,14 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       <p class="hero-q-sub">気持ちとお湯の好みを選ぶだけ。</p>
     </div>
     <a class="hero-cta" id="hCta" href="#shindan">診断をはじめる</a>
+    <a class="hero-kyou" id="hKyou" href="#today">今日の一湯と、今日のクイズ</a>
   </div>
   <img class="hero-yuzu" src="img/yuzu-steam-mono.webp" alt="" loading="lazy">
 </section>
 
 <section id="shindan">
   <div class="sh-in">
-    <p class="sh-lead" id="shLead"><em>あなたの</em><em>温泉タイプは？</em></p>
+    <p class="sh-lead sr-only" id="shLead"><em>あなたの</em><em>温泉タイプは？</em></p>
     <div class="quiz" id="quiz">
       <div class="qprog">
         <div class="qd on" id="d0"></div>
