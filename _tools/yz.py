@@ -783,6 +783,8 @@ def _midashi_ori(t):
         if ch in "、。？！—" or n in "「『（" or (ch in "」』）" and False) \
                 or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9]", n) and i not in toji and ch not in "おごっ"):
             out += '<wbr class="m">'
+    # 14文字より長いかたまりは、「を」「ほうが」などの後ろでも折れるようにする
+    out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 14 else g for g in out.split('<wbr class="m">'))
     # 1〜2文字だけのかたまりを作らない
     segs = out.split('<wbr class="m">')
     keep = [segs[0]]
@@ -791,7 +793,18 @@ def _midashi_ori(t):
             keep[-1] += g
         else:
             keep.append(g)
-    return '<wbr class="m">'.join(keep)
+    # Safari は keep-all でも「1,200m」のコンマの後ろで折ることがある
+    return '<wbr class="m">'.join(re.sub(r"[0-9]+,[0-9]{3}[^、。「」（）]{0,3}", r'<span class="ow">\g<0></span>', g) for g in keep)
+
+
+OWARI = re.compile(r"(?:[一-龥々ァ-ヴー]{1,4}[ぁ-ん]{1,6}|[ぁ-ん]{5})[。、！？」）]{0,2}$|[^<>&\s]{3}$")
+
+
+def _owari(m):
+    """段落の終わりの、最後のことばを離さない（「した。」「ます。」だけが次の行に落ちるのを防ぐ）"""
+    q = re.search(r"[^<>&\s]*$", m[1])[0]
+    k = OWARI.search(q)
+    return f'{m[1][:len(m[1]) - len(k[0])]}<span class="ow">{k[0]}</span></p>' if k else m[0]
 
 
 def build_midashi(add):
@@ -801,10 +814,17 @@ def build_midashi(add):
     for p in pages():
         s = read(p)
         t = s.replace('<wbr class="m">', "")
+        if not add:
+            t = re.sub(r'<span class="ow">([^<]*)</span>', r"\1", t)
         if add:
             body = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", t, flags=re.S)
             for i in range(0, len(body), 2):
                 body[i] = re.sub(r"(<h[23][^>]*>)([^<>]{9,})(</h[23]>)", lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                # 短い文（ゆずかんくんの要点・まとめ・読みものの説明・お知らせ）も、ことばの切れ目で折る
+                body[i] = re.sub(r'(<ul(?: class="art-points"[^>]*)?>)((?:\s*<li>[^<>]*</li>)+)(\s*</ul>)',
+                                 lambda m: m[1] + re.sub(r"(<li>)([^<>]{12,})(</li>)", lambda q: q[1] + _midashi_ori(q[2]) + q[3], m[2]) + m[3], body[i])
+                body[i] = re.sub(r'(<(?:p|span|div) class="(?:page-hero-lead|art-item-desc|art-row-title|news-title|news-item-title)">)([^<>]{9,})(</(?:p|span|div)>)',
+                                 lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
             t = "".join(body)
         if t != s:
@@ -849,7 +869,7 @@ def build():
         s = read(p)
         t = re.sub(r'<span class="ow">([^<]*)</span>', r"\1", s)
         if p.startswith("articles/") or p.startswith("onsen-") or p == "about.html":
-            t = re.sub(r'(<p(?: class="(?:art-p|art-lead)")?>(?:(?!</p>).)*?)([^<>&\s]{3})</p>', r'\1<span class="ow">\2</span></p>', t, flags=re.S)
+            t = re.sub(r'(<p(?: class="(?:art-p|art-lead)")?>(?:(?!</p>).)*?[^<>&\s]*)</p>', _owari, t, flags=re.S)
         if s != t:
             write(p, t)
             on += 1
@@ -914,6 +934,23 @@ def script_text(s):
     return out
 
 
+def lint_js(ps):
+    """ページの中のプログラムと js/ の書き間違い（同じ名前を2回使うなど）を node で見る。1つでもあると、診断などが動かなくなる"""
+    import shutil
+    if not shutil.which("node"):
+        return []
+    seen = {}
+    for p in ps:
+        for m in re.finditer(r'<script(?![^>]*(?:ld\+json|\bsrc=|type="module"))[^>]*>(.*?)</script>', read(p), re.S):
+            seen.setdefault(m[1], p)
+    for f in glob.glob(os.path.join(ROOT, "js", "*.js")):
+        seen.setdefault(open(f, encoding="utf-8").read(), "js/" + os.path.basename(f))
+    code = ("const vm=require('vm');const a=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+            "for(const [s,p] of a){try{new vm.Script(s)}catch(e){console.log(p+': プログラムの書き間違い '+e.message)}}")
+    r = subprocess.run(["node", "-e", code], input=json.dumps(list(seen.items())), capture_output=True, text=True)
+    return [x for x in r.stdout.splitlines() if x]
+
+
 def lint():
     errs, warns = [], []
     ps = pages()
@@ -927,6 +964,7 @@ def lint():
     e, w = og.lint(sys.modules[__name__])
     errs += e
     warns += w
+    errs += lint_js(ps)
     for p in ps:
         if "<!--yz:iro-->" not in read(p):
             errs.append(f"{p}: 色の決まり（css/iro.css）を読みこんでいない。yz.py build を実行する")

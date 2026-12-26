@@ -39,7 +39,7 @@ def build(yz):
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
                  + (f"      <dl>{rows}</dl>\n      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
-                 f'        <p class="iki-yado-s">サイトが開いたら、「{e(name)}」と入力してください。</p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
+                 f'        <p class="iki-yado-s">サイトが開いたら、「{e(name)}」でさがしてください。<button type="button" class="na-copy" data-na="{e(name)}" hidden>名前をコピーする</button></p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
         i = s.index(ANCHOR)
         i = s.rfind("\n", 0, i) + 1

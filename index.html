@@ -402,7 +402,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div class="qstep" id="q1">
         <div class="qn">02 / 05</div>
-        <div class="qt">お湯の見た目、どれが好み？</div>
+        <div class="qt">お湯の見た目、<wbr>どれが好み？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(1,'clear',this)"><span class="qcard-txt">透明、<br>澄んでいる</span></button>
           <button class="qcard" onclick="ans(1,'milky',this)"><span class="qcard-txt">白濁、<br>乳白色</span></button>
@@ -413,7 +413,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div class="qstep" id="q2">
         <div class="qn">03 / 05</div>
-        <div class="qt">あの独特のにおい、どこまで好き？</div>
+        <div class="qt">あの独特のにおい、<wbr>どこまで好き？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(2,'sulfur',this)"><span class="qcard-txt">硫黄のにおい、<br>むしろすき</span></button>
           <button class="qcard" onclick="ans(2,'mild',this)"><span class="qcard-txt">ほんのりした<br>香りくらい</span></button>
@@ -423,7 +423,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div class="qstep" id="q3">
         <div class="qn">04 / 05</div>
-        <div class="qt">お湯の肌触り、好みはどれ？</div>
+        <div class="qt">お湯の肌触り、<wbr>好みはどれ？</div>
         <div class="qopts">
           <button class="qcard" onclick="ans(3,'silky',this)"><span class="qcard-txt">ぬるつる、<br>とろっとした感触</span></button>
           <button class="qcard" onclick="ans(3,'tingly',this)"><span class="qcard-txt">ピリっとした<br>刺激感</span></button>
@@ -469,7 +469,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <div class="rnear-list" id="rNearList"></div>
         </div>
         <p class="rbook-head">宿をさがす<span class="pr-tag" title="広告">PR</span></p>
-        <p class="rbook-s">サイトが開いたら、「<span id="rBookNa">温泉地の名前</span>」と入力してください。</p>
+        <p class="rbook-s">サイトが開いたら、「<span id="rBookNa">温泉地の名前</span>」でさがしてください。<button type="button" class="na-copy" id="rBookCopy" hidden>名前をコピーする</button></p>
         <div class="rbook-row" id="rBookRow">
           <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="sponsored nofollow noopener">じゃらん</a>
           <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="sponsored nofollow noopener">楽天トラベル</a>
@@ -696,15 +696,15 @@ const TRIVIA=[
 
 <section id="articles">
   <div class="art-in">
-    <div class="sec-head"><h2>記事</h2><a href="articles/index.html">記事一覧　→</a></div>
-    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">温泉が白くなる理由 — 透明な湯が、白くにごるまで</span></a><a class="art-row" href="articles/ph-toha.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">温泉のpHの読み方 — 酸性からアルカリ性まで、5つの区分</span></a><a class="art-row" href="articles/toji-yuzuyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">冬至にゆず湯に入る由来 — 1838年の本に残る「柚湯」</span></a><!--/yz:kiji--></div>
+    <div class="sec-head"><h2>読みもの</h2><a href="articles/">読みものを全部見る　→</a></div>
+    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">白い温泉は、なぜ<wbr class="m">白い？<wbr class="m"> 湧いたときは<wbr class="m">透明だった湯の話</span></a><a class="art-row" href="articles/yukata-kikata.html"><span class="art-row-date">2026.12.21</span><span class="art-row-title">浴衣の<wbr class="m">着方 —<wbr class="m"> どっちが上？<wbr class="m"> 帯の<wbr class="m">結び方も、絵で<wbr class="m">見ながら</span></a><a class="art-row" href="articles/ph-toha.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">温泉のpHって何？<wbr class="m"> 数字でわかる、湯の<wbr class="m">肌ざわり</span></a><!--/yz:kiji--></div>
   </div>
 </section>
 
 <section id="news">
   <div class="news-in">
     <div class="sec-head"><h2>お知らせ</h2><a href="news.html">お知らせ一覧　→</a></div>
-    <div id="newsList"><!--yz:oshirase--><a class="news-row" href="index.html#shindan"><span class="news-date">2026.12.26</span><span class="news-title">泉質診断の質問を新しくしました。今の気持ちから、合う泉質と行き先がわかります</span></a><a class="news-row" href="articles/yu-no-iro.html"><span class="news-date">2026.12.25</span><span class="news-title">「湯の色あそび」を作りました。鉄や硫黄で、湯の色が変わります</span></a><a class="news-row" href="articles/senshitsu-kankaku.html"><span class="news-date">2026.12.23</span><span class="news-title">6つの泉質を、絵と音の札でくらべるページを作りました</span></a><!--/yz:oshirase--></div>
+    <div id="newsList"><!--yz:oshirase--><a class="news-row" href="index.html#shindan"><span class="news-date">2026.12.26</span><span class="news-title">泉質診断の<wbr class="m">質問を<wbr class="m">新しくしました。今の<wbr class="m">気持ちから、合う<wbr class="m">泉質と行き<wbr class="m">先がわかります</span></a><a class="news-row" href="articles/yu-no-iro.html"><span class="news-date">2026.12.25</span><span class="news-title">「湯の<wbr class="m">色あそび」を<wbr class="m">作りました。鉄や<wbr class="m">硫黄で、湯の色が<wbr class="m">変わります</span></a><a class="news-row" href="articles/senshitsu-kankaku.html"><span class="news-date">2026.12.23</span><span class="news-title">6つの<wbr class="m">泉質を、絵と音の<wbr class="m">札でくらべる<wbr class="m">ページを<wbr class="m">作りました</span></a><!--/yz:oshirase--></div>
   </div>
 </section>
 
@@ -1019,6 +1019,7 @@ function displayResult(key,opt){
       g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t);otherEl.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}
   document.getElementById('rBookNa').textContent=plObj.n;
+  const rCp=document.getElementById('rBookCopy');rCp.textContent='名前をコピーする';rCp.hidden=!(navigator.clipboard&&navigator.clipboard.writeText);rCp.onclick=()=>navigator.clipboard.writeText(plObj.n).then(()=>{rCp.textContent='コピーしました';},()=>{rCp.hidden=true;});
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
   const biku=document.getElementById('rBookIkyu');if(biku)biku.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE';

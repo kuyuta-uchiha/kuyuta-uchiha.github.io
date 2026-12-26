@@ -80,13 +80,15 @@ def js(types):
 
 
 def page(yz, t, types, tpl, refs, sen_names):
+    hito = json.loads(yz.read("_tools/shindan.json"))["chi"]
+    prefs = {o["url"]: o["pref"] for o in yz.onsen_entries()}
     rep = {
         "title": e(f"「{t['name']}」に合う温泉は？ {t['sense']}タイプ｜温泉泉質診断 | ゆずかん"),
         "og_title": e(f"温泉泉質診断の結果は「{t['name']}」（{t['sense']}タイプ）でした"),
         "desc": e(f"{t['copy']} そんなあなたに合いそうなのは、{'、'.join(p['n'] for p in t['places'])}。5つの質問に答えるだけの温泉泉質診断です。友だちや家族は、どのタイプでしょう。"),
         "key": t["key"], "name": e(t["name"]), "sense": e(t["sense"]), "copy": "".join(f"<span>{e(x)}</span>" for x in re.findall("[^、。]+[、。]?", t["copy"])), "why": e(t["why"]),
         "sen": t["sen"], "sen_name": e(sen_names[t["sen"]]),
-        "places": "".join(f'<a href="../{e(p["u"])}">{e(p["n"])}</a>' for p in t["places"]),
+        "places": "".join(f'<li><a href="../{e(p["u"])}">{e(p["n"])}</a><small>{e(prefs[p["u"]])}</small><p>{yz.kire(hito[p["u"][6:-5]]["t"])}</p></li>' for p in t["places"]),
         "others": "".join(f'<a href="{o["key"]}.html">{e(o["name"])}<small>{e(o["sense"])}</small></a>' for o in types if o["key"] != t["key"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(x)}</a></li>' for x, u in refs),
         "header": yomimono.header("../", "../articles/"), "footer": yomimono.footer("../", "../articles/"),

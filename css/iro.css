@@ -167,7 +167,7 @@ header:not(#hdr){min-height:72px;box-sizing:border-box;}
 @media(max-width:800px){.filters button,.filter-btn{min-height:44px;}}
 input::placeholder{color:#6b5f55;opacity:1;}
 .art-main .faq-section{margin-top:0;padding-top:0;border-top:0;}   /* 線は見出しの上の1本だけ */
-.yu-chiho li>span:last-child{white-space:nowrap;}.yu-chiho li>span:first-child{word-break:keep-all;overflow-wrap:anywhere;}
+.yu-chiho li span:last-child{white-space:nowrap;}.yu-chiho li span:first-child{word-break:keep-all;overflow-wrap:anywhere;}
 .booking-hoka a:first-of-type{margin-left:16px;}
 @media(max-width:1008px){aside.disclaimer-bar{margin-left:6vw!important;margin-right:6vw!important;}}
 aside.disclaimer-bar{border-radius:0!important;}
@@ -241,4 +241,17 @@ html{scroll-padding-top:88px;}
 @media(min-width:901px){body>.bread:has(~main.art-wrap){max-width:900px;margin:0 auto;padding-left:60px;padding-right:60px;box-sizing:border-box;}
 body>.bread:has(~.list-wrap){max-width:1200px;margin:0 auto;box-sizing:border-box;}}
 /* 見出しの折り返し: ことばの途中で折らない（折ってよい所は yz.py build が <wbr class="m"> で入れる） */
-h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
+h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
+/* 宿のサイトで使う、名前のコピー */
+.na-copy{display:block;min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:500;color:#1c1008;text-decoration:underline;text-underline-offset:5px;cursor:pointer;}
+.na-copy[hidden]{display:none;}
+/* 見出しの線は、温泉地ページと同じく上に1本だけ */
+.art-h2{border-bottom:0;padding-bottom:0;margin-bottom:28px;}
+.art-section{border-top:1px solid rgba(28,16,8,.08);padding-top:56px;}
+/* 泉質の解説: ほかの温泉地は畳み、一覧への入口は枠のボタンに */
+.sen-hoka{margin:0 0 20px;}
+.sen-hoka summary{min-height:48px;display:flex;align-items:center;font-size:16px;font-weight:500;color:#1c1008;text-decoration:underline;text-underline-offset:5px;cursor:pointer;list-style:none;}
+.sen-hoka summary::-webkit-details-marker{display:none;}
+.sen-michi{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:8px 16px;margin:0 0 24px;border:1px solid #1c1008;border-radius:2px;background:#fff;color:#1c1008;font-size:16px;font-weight:500;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+.yuzukan-bubble li:has(>wbr.m),.art-points li:has(>wbr.m){text-wrap:wrap;}
+.qt{word-break:keep-all;overflow-wrap:anywhere;}

@@ -76,10 +76,15 @@ def article(yz, data, it, onsens, tpl):
                 f"{name}の泉質別適応症は、入浴先の掲示や、環境省の冊子で確かめられます。ゆずかんでは、病名を挙げた説明はしていません。")
     care.append("体調がすぐれないときや、持病のある方は、入浴の前に医師に相談してください。")
     if onsens:
-        chips = "".join(f'<a href="../{e(o["url"])}">{e(o["name"])}<small>{e(o["pref"])}</small></a>' for o in onsens)
-        mine = (f'    <p class="art-p">ゆずかんに掲載している温泉地のうち、泉質名に{e(name)}を含むのは、次の{len(onsens)}か所です。</p>\n'
-                f'    <div class="sen-list">{chips}</div>\n'
-                f'    <p class="art-p"><a href="../onsen-list.html?type={e(name)}">絵と一言を見ながら、{e(name)}の温泉地をえらぶ</a></p>\n'
+        hito = json.loads(yz.read("_tools/shindan.json"))["chi"]
+        ue = [o for o in onsens if o["url"][6:-5] in hito][:6]
+        gyo = "".join(f'<li><a href="../{e(o["url"])}">{e(o["name"])}</a><small>{e(o["pref"])}</small><p>{yz.kire(hito[o["url"][6:-5]]["t"])}</p></li>' for o in ue)
+        nokori = [o for o in onsens if o not in ue]
+        chips = "".join(f'<a href="../{e(o["url"])}">{e(o["name"])}<small>{e(o["pref"])}</small></a>' for o in nokori)
+        mine = (f'    <p class="art-p">ゆずかんに載せている温泉地のうち、泉質名に{e(name)}を含むのは{len(onsens)}か所です。</p>\n'
+                f'    <ul class="nigori">{gyo}</ul>\n'
+                + (f'    <details class="sen-hoka"><summary>ほかの{len(nokori)}か所の名前を見る</summary><div class="sen-list">{chips}</div></details>\n' if nokori else "")
+                + f'    <a class="sen-michi" href="../onsen-list.html?type={e(name)}">絵を見ながら、{e(name)}の温泉地をえらぶ</a>\n'
                 '    <p class="art-small">同じ温泉地でも、源泉や施設によって泉質は異なります。くわしくは各ページと、入浴先の温泉分析書をご確認ください。</p>')
     else:
         mine = (f'    <p class="art-p">ゆずかんには、泉質名に{e(name)}を含む温泉地の掲載が、まだありません。</p>\n'
@@ -178,9 +183,15 @@ def build(yz):
             (r"浴衣", "yukata-kikata", "浴衣の着方と帯の結び方"), (r"秘湯(?!を守る)", "hiyu-toha", "秘湯とは"), (r"湯治", "toji-toha", "湯治とは"),
             (r"外湯", "nyuyoku-manner", "温泉のマナー"), (r"共同浴場|公衆浴場", "onsen-sento-chigai", "温泉と銭湯の違い"), (r"", "senshitsu-kankaku", "6つの泉質を感触でくらべる")]
 
-    def yomu(s):
+    pref = {o["url"]: o["pref"] for o in yz.onsen_entries()}
+
+    def yomu(s, url):
         b = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style|header|footer|aside)\b.*?</\1>|<!--yz:sen-->.*?<!--/yz:sen-->|<!--yz:gotochi-->.*?<!--/yz:gotochi-->", "", s))
         hit = [(os.path.normpath("articles/" + u), n) for p, u, n in YOMU if re.search(p, b)][:2]
+        # 近くの温泉地には、くらべる記事への道も1つ足す（2つで迷う人のため）
+        kurabe = {"群馬県": ("articles/kusatsu-ikaho-chigai", "草津と伊香保の違い"), "大分県": ("articles/beppu-yufuin-chigai", "別府と由布院の違い")}.get(pref.get(url))
+        if kurabe and "<!--yz:hikaku-->" not in s:
+            hit = hit[:1] + [kurabe]
         return "<br>あわせて読む: " + " ／ ".join(f'<a href="{u}.html" {LINK}>{n}</a>' for u, n in hit)
 
     visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}
@@ -189,7 +200,7 @@ def build(yz):
         links = " ／ ".join(f'<a href="articles/{it["slug"]}.html" {LINK}>{e(it["name"])}とは</a>' for it in ms) \
             or f'<a href="articles/#senshitsu" {LINK}>泉質の解説を読む</a>'
         t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:2px;'
-                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}{yomu(s)}</div>',
+                   f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}{yomu(s, url)}</div>',
                    "<!--yz:hikaku-->" if "<!--yz:hikaku-->" in s else '<div class="ref-section"')
         t = inject(t, "visit", visit_block(visits[url]) if url in visits else "", '<div class="faq-section"')
         put(yz, url, t)
