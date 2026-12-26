@@ -79,8 +79,6 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 .art-main th,.art-table th,.kw-table th,.violation-table th,.zone-table th{background:#f7f1e8;color:#1c1008;border-bottom:1px solid rgba(28,16,8,.45);}
 /* 黒いボタンの字は白。段落の中に置いても、リンクの墨色に負けないようにする */
 .art-btn,.art-p a.art-btn,.art-main p a.art-btn,.art-body p a.art-btn{color:#fff;text-decoration:none;}
-/* 「さらさら？」の札は、色を使わず生成りにそろえる（色は各ページの style より優先する） */
-.kan-giongo,.tc-giongo{background:#f7f1e8!important;color:#1c1008!important;border-radius:var(--kado);box-shadow:none;border:1px solid rgba(28,16,8,.25);font-weight:500;}
 /* スマホ: 字の間を広げすぎると、見出しがことばの途中で折れるので、少しだけにする */
 @media(max-width:800px){
   .art-h2,.art-main h2,.art-wrap h2{letter-spacing:0;}
