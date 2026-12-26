@@ -1,114 +1,162 @@
-# ゆずかんの点検 2026-12-26
+# ゆずかんの点検 2026-12-27
 
 - 見たページ: 145（全ページ）
-- 見た出典: 505本（うち、機械からは見られないもの 16本）
+- 見た出典: なし（週に1回。前に開いたのは 2026-12-26）
 - 前回の点検: 2026-12-26
-- 機械の検査: lint: 146 ページ / エラー 0 / 注意 2
+- 機械の検査: lint: 146 ページ / エラー 0 / 注意 1
 
 ## 秘密の値が混じっているページ: 0件
 
-## 開けない出典: 1件
-404・410・住所なしは、読者も開けない。
-- TimeoutError https://houkokukan.com/hotspa/（articles/kusatsu-manza-chigai.html、onsen-manza.html）
+## 開けない出典: 0件
 
 ## 出典から消えた数字: 0件
 
-## ページどうしの食いちがい: 0件
+## ページどうしの食いちがい: 1件
+- onsen-yunotsu.html: 一覧の泉温「約46〜49.7℃」の 46 が、ページの表にない
 
-## 言いすぎかもしれない文: 0件
+## 言いすぎかもしれない文: 21件
+引っかかった言葉を [ ] に入れた。だめとは限らない。読んで決める。
+- articles/sansei-sen.html: [日本初] 霧島温泉郷鹿児島県坂本龍馬とおりょうが訪れた、「日本初の新婚旅行」の地とされています。
+- onsen-amihara.html: [必ず] 登る前に、盛岡森林管理署と気象庁の案内を必ずご確認ください。
+- onsen-dogo.html: [日本最古] 道後温泉——重要文化財の本館で入る、日本最古といわれる湯｜泉質と特徴 | ゆずかん
+- onsen-kawayu.html: [入らないでください] お酒を飲んだあとは、入らないでください。
+- onsen-kinosaki.html: [効果] 城崎の泉質である塩化物泉は、入浴後に皮膚表面にわずかな塩分の膜が残り、体温の放散（体から熱が逃げること）を緩やかにする「被覆効果（皮膚を膜で覆って熱を逃がしにくくする働き）」があるとされています。
+- onsen-kirishima.html: [日本初] 坂本龍馬とおりょうが訪れた、「日本初の新婚旅行」の地とされています。
+- onsen-kusatsu.html: [日本一] 自然に湧き出す湯の量は毎分32,300リットル以上で、草津町と観光協会は「自然湧出量日本一」と案内しています。
+- onsen-kusatsu.html: [日本一] 「自然湧出量日本一」の根拠に挙げられているのは、日本温泉協会による1995年の統計です。
+- onsen-list.html: [日本初] 霧島温泉郷鹿児島県硫黄泉・単純温泉・酸性泉・炭酸水素塩泉・塩化物泉・硫酸塩泉→坂本龍馬とおりょうが訪れた、「日本初の新婚旅行」の地とされています。
+- onsen-nakabusa.html: [必ず] 行く前に、必ず宿へご相談ください。
+- onsen-nakanosawa.html: [日本一] 「単一の自然湧出量では、日本一級の湧出量」と紹介されています（猪苗代観光協会）。
+- onsen-namari.html: [日本一] 床の岩盤から湯が直接湧くため、入浴者は深さ約125cmの浴槽に立ったまま浸かる——藤三旅館は、「日本一深い天然自噴岩風呂」と案内しています。
+- onsen-namari.html: [日本一] 藤三旅館は「日本一深い天然自噴岩風呂」と案内しています。
+- onsen-obama.html: [日本一] 小浜温泉旅館組合の公式サイトは、「熱量は日本一」としています（同じサイトの中に、源泉の温度を100度と書いた箇所もあります）。
+- onsen-obama.html: [日本一] 雲仙市は「日本一長い足湯」と紹介しています。
+- onsen-shima.html: [日本最古] 四万温泉協会は、日本最古の湯宿建築と紹介しています。
+- onsen-shima.html: [日本最古] 日本最古の湯宿建築と紹介されているよ
+- onsen-sujiyu.html: [日本一] 「日本一のうたせ湯」の異名があります（筋湯温泉観光協会）。
+- onsen-tamagawa.html: [日本一] 公式サイトは、これを「日本一の強酸性」、一か所から毎分9千リットルという湧出量も「日本一」と紹介しています。
+- onsen-yuda.html: [美肌] 山口県観光サイト「美肌の湯『湯田温泉』観光ガイド」、山口県観光サイト おいでませ山口へ「湯田温泉白狐まつり」（2026年12月26日に確認）
+- onsen-yudanaka.html: [効き] 650年ごろの発見と伝わり、若さを保ちたいと願う人びとが集まったと、観光庁の解説文は紹介しています（効き目を約束するものではありません）。
 
-## 前回から変わった文: 90件
-- onsen-aone.html: 仙台藩主・伊達政宗も訪れたと伝わる「御殿湯」なんだよ
-- onsen-aone.html: 伊達家ゆかりの品は、湯元不忘閣に伝わっています。
-- onsen-aone.html: 青根温泉は、伊達家が湯治（温泉地に長く滞在して保養すること）に使った温泉です。
-- onsen-aone.html: 日本秘湯を守る会によると、湯元不忘閣の先祖は、慶長年間（1596〜1615年）に伊達公から「湯別当」の役をもらい、代々、藩主の保養所を守ってきたと伝わります。
-- onsen-aone.html: 川崎町の宿の紹介では、「不忘」の名は、伊達政宗が「この地忘れまじ」という思いで付けたとされています。
-- onsen-aone.html: いまの「青根御殿」は、昭和7年（1932年）に、昔のままに再現された建物です。
-- onsen-aone.html: 作家の山本周五郎は、この宿で「樅の木は残った」の一部を書きました。
-- onsen-aone.html: 湯元不忘閣に、昭和7年（1932年）に昔のままに再現された「青根御殿」があります。
-- onsen-aone.html: るるぶの案内によると、泊まった人は、伊達政宗の書状などを見学できます。
-- onsen-aone.html: 見学の時間は、宿にお確かめください。
-- onsen-atami.html: 熱海市によると、熱海温泉は、西暦749年に、箱根権現の万巻上人が、海の中に湧いていた温泉を、いまの「大湯間歇泉」の場所へ移し、湯前神社をつくったのが始まりと伝わります。
-- onsen-atami.html: 1604年には、徳川家康が二人の息子を連れて湯治に訪れ、そのあと、江戸城に熱海の湯を運ばせました。
-- onsen-atami.html: 明治時代には、尾崎紅葉の小説「金色夜叉」の舞台にもなりました。
-- onsen-atami.html: 戦後は、社員旅行などの団体客でにぎわいました。
-- onsen-atami.html: 観光庁の観光白書によると、バブル崩壊のあとは団体客が減り、長いあいだ客足が落ちましたが、地元の取り組みもあって、2011年を底に回復に向かいました。
-- onsen-atami.html: 熱海市の統計を伝えた記事によると、2011年の宿泊客は246万人で、2015年には14年ぶりに300万人台に戻っています。
-- onsen-atami.html: 東京から新幹線で約35分と近く、日帰りや1泊の旅先としても親しまれています。
-- onsen-atami.html: 熱海のにぎわいは、どうやって戻った？
-- onsen-atami.html: 観光庁の観光白書は、熱海市が地元の人たちと観光の計画をつくり、若い人に向けて、そろって宣伝をしたことなどを紹介しています。
-- onsen-atami.html: 宿泊客は2011年を底に増え、2015年には14年ぶりに300万人台に戻りました。
-- onsen-bessho.html: 大正10年（1921年）に開業した歴史ある路線で、車窓から田園風景を楽しめます。
-- onsen-gero.html: 下呂市によると、下呂を名湯としてはじめて広く伝えたのは、室町時代の僧・万里集九です。
-- onsen-gero.html: 詩文集「梅花無尽蔵」に、とくにすぐれた湯として、草津・有馬・下呂の3つを挙げました。
-- onsen-gero.html: 江戸時代の儒学者・林羅山（1583〜1657年）も、詩集の中で同じ3つを挙げています。
-- onsen-gero.html: どちらも個人の評価で、公式な機関が決めたものではありませんが、いまの「日本三名泉」という呼び名につながっています。
-- onsen-gero.html: どちらも個人の評価で、公的な認定ではありません。
-- onsen-ginzan.html: 大正から昭和の初めの木造旅館がならび、国の登録有形文化財になっている宿もあるんだよ
-- onsen-ginzan.html: 夜になると、通りにガス灯がともります。
-- onsen-ginzan.html: 銀山川沿いには、大正から昭和の初めに建てられた木造の旅館が並び、国の登録有形文化財になっている建物もあります。
-- onsen-ginzan.html: 環境省の計画書によると、この地の銀山は、15世紀の中ごろに見つかったといわれます。
-- onsen-ginzan.html: 領主の名から「延沢（のべさわ）銀山」と呼ばれ、寛永8〜9年（1631〜1632年）ごろに、いちばん栄えました。
-- onsen-ginzan.html: 温泉は、銀山で働く人が鉱脈を探しているときに、偶然見つけたのが始まりです。
-- onsen-ginzan.html: 元禄2年（1689年）に坑道が大きく崩れて銀山は閉じましたが、温泉は湯治場（温泉地に長く滞在して保養する場所）として続きました。
-- onsen-ginzan.html: 大正2年（1913年）の大洪水で温泉街は壊滅的な被害を受け、そのあと、いまのような大きな木造旅館の町に生まれ変わりました。
-- onsen-ginzan.html: 銀山の跡は、昭和60年（1985年）に国の史跡に指定されています。
-- onsen-ginzan.html: 大正から昭和の初めの家並みは、昭和61年（1986年）にできた市の条例で守られてきました。
-- onsen-ginzan.html: 能登屋旅館は、平成9年（1997年）に国の登録有形文化財になっています。
-- onsen-ginzan.html: 夜にガス灯がともる銀山川沿いの景色は、冬の雪景色とともに、国内からも海外からも多くの人を集めています。
-- onsen-ginzan.html: 夜になるとともります。
-- onsen-ginzan.html: ともる時刻と消える時刻は、宿や観光案内所でお確かめください。
-- onsen-ginzan.html: 雪の季節は、灯りと雪景色をいっしょに楽しめます。
-- onsen-ginzan.html: 江戸時代に栄えた「延沢銀山」があったことからきています。
-- onsen-ginzan.html: 環境省の計画書によると、銀山で働く人が鉱脈を探しているときに温泉を見つけ、銀山が衰えたあとは湯治場として栄えました。
-- onsen-hitoyoshi.html: 人吉は、鎌倉時代から明治維新までの約700年、相良氏が治めつづけた城下町です。
-- onsen-hitoyoshi.html: 12世紀の末に、相良長頼（さがらながより）が鎌倉幕府の地頭に任命されたのが始まりです。
-- onsen-hitoyoshi.html: これほど長く一つの氏族が治めた所はめずらしく、その歴史は「相良700年」と呼ばれています。
-- onsen-hitoyoshi.html: 青井阿蘇神社は、大同元年（806年）に創建されたと伝わる、1200年以上の歴史を持つ神社です。
-- onsen-hitoyoshi.html: 本殿・廊・幣殿・拝殿・楼門の5棟は、慶長15年（1610年）から4年かけて造られ、平成20年（2008年）に国宝に指定されました。
-- onsen-ibusuki.html: 鉄道は、昭和11年（1936年）に、指宿の先の山川駅まで通じました。
-- onsen-ibusuki.html: 昭和38年（1963年）には枕崎駅までのび、いまの「指宿枕崎線」という名前になりました。
-- onsen-nasu.html: 白い鹿が傷を癒していたと伝わる温泉——那須湯本温泉の「鹿の湯」は、木造の湯小屋で、源泉かけ流しの熱湯に入る。
-- onsen-nasu.html: 国土交通省の解説文データベースによると、「鹿の湯」のいちばん古い記録は738年のものです。
-- onsen-nasu.html: 言い伝えでは、630年に、森の中で白い鹿を追っていた狩人が、温泉につかって傷を癒している鹿を見つけたといわれています。
-- onsen-seki.html: 上杉謙信のかくし湯としても知られ、日本秘湯を守る会の宿が集まる新潟の秘湯なんだよ
-- onsen-seki.html: 上杉謙信のかくし湯と伝わる温泉
-- onsen-seki.html: 環境省の計画書によると、関温泉は、戦国時代の武将・上杉謙信のかくし湯としても知られています。
-- onsen-seki.html: 江戸時代中期の享保13年（1728年）に本格的に開かれ、燕河原から湯を引いて、湯治場（温泉地に長く滞在して保養する所）として栄えました。
-- onsen-seki.html: 妙高・戸隠の一帯は、昭和31年（1956年）に上信越高原国立公園に加わり、平成27年（2015年）3月に、妙高戸隠連山国立公園として独立しました。
-- onsen-shirahama.html: 「日本書紀」や「万葉集」の時代から知られた湯——日本三古湯の一つ・白浜温泉は、白砂の「白良浜」と太平洋の青が目の前に広がる、海辺の温泉地です。
-- onsen-shirahama.html: 「日本書紀」や「万葉集」の時代から知られた、日本三古湯のひとつなんだよ
-- onsen-shirahama.html: 白浜温泉は、昔は「牟婁の湯（むろのゆ）」と呼ばれていました。
-- onsen-shirahama.html: 720年にまとめられた「日本書紀」に出てきて、斉明天皇も、658年にこの地を訪れたとされています。
-- onsen-shirahama.html: いまは、有馬・道後と並ぶ「日本三古湯」の一つとされています。
-- onsen-shirahama.html: 「万葉集」には、有間皇子（ありまのみこ）が、658年に牟婁の湯へ連れていかれる途中、磐代（いわしろ、いまのみなべ町）でよんだ歌が残っています。
-- onsen-shirahama.html: 江戸時代には、海辺の湯が「湯崎七湯」と呼ばれました。
-- onsen-shirahama.html: そのうち今も残るのが、波打ち際の露天風呂「崎の湯」です。
-- onsen-shirahama.html: いずれも「日本書紀」などの古い書物に出てくる温泉地で、天皇や貴族が訪れた記録を持っています。
-- onsen-shuzenji.html: 修善寺温泉の開湯伝説によれば、弘法大師（空海）が807年（大同2年）に修禅寺を建立した際、川で体を洗う老父を見て独鈷（密教の法具）で川岸の岩を砕き、温泉を湧かせたとされます。
-- onsen-tokachidake.html: 1926年（大正15年）5月の噴火では、泥流が麓の上富良野と美瑛をおそい、死者と行方不明者は144名にのぼりました（十勝岳大正泥流）。
-- onsen-tokachidake.html: その後も1962年と1988年に噴火し、今も常時監視が続けられています。
-- onsen-yamaga.html: 「山鹿灯籠まつり」と、昔の姿を木造でよみがえらせた共同浴場「さくら湯」が温泉地の象徴なんだよ
-- onsen-yamaga.html: 代表的な共同浴場「さくら湯」は、寛永17年（1640年）に肥後細川藩が置いた「山鹿御茶屋」が始まりです。
-- onsen-yamaga.html: 明治5年（1872年）に、町の人が入れる公衆浴場になりました。
-- onsen-yamaga.html: 明治31年（1898年）には、道後温泉の棟梁による大改修も受けています。
-- onsen-yamaga.html: 昭和48年（1973年）に取り壊されましたが、平成24年（2012年）に、昔の姿の木造の建物としてよみがえりました（熊本県議会・観光庁）。
-- onsen-yamaga.html: 山鹿温泉を代表する公衆浴場です。
-- onsen-yamaga.html: 明治5年（1872年）に公衆浴場になり、昭和48年に一度取り壊されたあと、平成24年に、昔の姿の木造の建物としてよみがえりました。
-- onsen-yamaga.html: 湯は源泉かけ流しで、地元の人と旅行者がいっしょに使う共同浴場として親しまれています。
-- onsen-yunotsu.html: 世界遺産の中にある温泉——島根・温泉津温泉は、「石見銀山遺跡とその文化的景観」にふくまれる港町、温泉津に湧いています。
-- onsen-yunotsu.html: 観光庁の解説文は、温泉街として日本でただ一つ、町並みの保存地区に選ばれた所だと紹介しています。
-- onsen-yunotsu.html: 銀山の時代から人を癒してきたお湯が、今も二つの共同浴場で湧き続けています。
-- onsen-yunotsu.html: 世界遺産「石見銀山遺跡とその文化的景観」にふくまれる港町にあって、国の町並みの保存地区にも選ばれているんだよ
-- onsen-yunotsu.html: 石見銀山を支えた港町の湯で、いまは「元湯」と「薬師湯」の二つの共同浴場に入れるんだよ
-- onsen-yunotsu.html: 温泉津は、鞆ケ浦・沖泊と並ぶ三つの港町の一つとして、その中に入っています。
-- onsen-yunotsu.html: 薬師湯には、大正8年（1919年）に建てられた木造洋館の旧館「震湯」が残っています。
-- onsen-yunotsu.html: 薬師湯の公式サイトによると、温泉津に残る温泉の建物では、いちばん古いものです。
-- onsen-yunotsu.html: いまは、ギャラリーとカフェになっています。
-- onsen-yunotsu.html: 銀山を支えた港町としての歴史と、今も残る町並みが評価されています。
-- onsen-yunotsu.html: なお、和歌山県の湯の峰温泉の「つぼ湯」も、別の世界遺産に登録されています。
-- onsen-yunotsu.html: 「薬師湯」は、大正時代の木造洋館の旧館が残る共同浴場で、町を見わたせる屋上のテラスがあります。
-
-## 出典に見つからない数字: 全部で 34件、新しいもの 1件
-本や、画像だけのページが出典のこともある。
-- onsen-aone.html: 年1615
+## 前回から変わった文: 7458件
+- about.html: 「泉質ってなに？」が気になって、作りました | ゆずかんについて
+- articles/beppu-yufuin-chigai.html: 別府温泉と由布院温泉の違い——地獄めぐりの町と、朝霧の里 | ゆずかん
+- articles/beppu-yufuin-chigai.html: いろいろな湯に入りくらべるなら別府。
+- articles/beppu-yufuin-chigai.html: 山の景色の中を散歩するなら由布院です。
+- articles/beppu-yufuin-chigai.html: 別府温泉へ行くなら→
+- articles/beppu-yufuin-chigai.html: 由布院温泉へ行くなら→
+- articles/enkabutsu-sen.html: 塩化物泉とは？ しょっぱい湯が「熱の湯」と呼ばれる理由 | ゆずかん
+- articles/enkabutsu-sen.html: 海の水のように、しょっぱい湯です。
+- articles/enkabutsu-sen.html: 塩分が肌に付くため湯冷めしにくいといわれ、俗に「熱の湯」と呼ばれます。
+- articles/enkabutsu-sen.html: 昔の名前は「食塩泉」です。
+- articles/enkabutsu-sen.html: ゆずかんでは、56か所を紹介。
+- articles/enkabutsu-sen.html: 名前の前に付く「ナトリウム」などは、いっしょに溶けている主な成分です。
+- articles/enkabutsu-sen.html: 塩分が濃い湯や、マグネシウムが多い湯は、しょっぱさに苦みがまじることもあります。
+- articles/enkabutsu-sen.html: 湯冷めしにくいといわれるのは、皮膚に付いた塩分が保温につながるためだと、環境省の冊子は説明しています。
+- articles/enkabutsu-sen.html: ゆずかんに載せている温泉地のうち、泉質名に塩化物泉を含むのは56か所です。
+- articles/enkabutsu-sen.html: 草津温泉群馬県湯畑のまわりを歩いて、名物の湯もみへ。
+- articles/enkabutsu-sen.html: 登別温泉北海道火口の跡「地獄谷」から、いくつもの泉質の湯が湧きます。
+- articles/enkabutsu-sen.html: 由布院温泉大分県冬の朝、金鱗湖から霧が立ちのぼる、由布岳のふもとの町です。
+- articles/enkabutsu-sen.html: 箱根温泉神奈川県17の温泉場で、場所ごとに湯が違います。
+- articles/enkabutsu-sen.html: 有馬温泉兵庫県赤茶色の「金泉」と、炭酸をふくむ「銀泉」。
+- articles/enkabutsu-sen.html: 2つの湯があります。
+- articles/enkabutsu-sen.html: 別府温泉大分県8つの温泉地が集まった「別府八湯」。
+- articles/enkabutsu-sen.html: 7つの地獄もめぐれます。
+- articles/enkabutsu-sen.html: ほかの50か所の名前を見る
+- articles/enkabutsu-sen.html: 蔵王温泉山形県伊香保温泉群馬県熱海温泉静岡県十津川温泉郷奈良県洞爺湖温泉北海道定山渓温泉北海道花巻温泉郷岩手県湯河原温泉神奈川県奥飛騨温泉郷岐阜県松之山温泉新潟県三朝温泉鳥取県城崎温泉兵庫県白浜温泉和歌山県黒川温泉熊本県指宿温泉鹿児島県霧島温泉郷鹿児島県嬉野温泉佐賀県増富温泉山梨県旭岳温泉北海道ニセコ温泉郷北海道支笏湖温泉北海道不老ふ死温泉青森県須川高原温泉岩手県肘折温泉山形県銀
+- articles/enkabutsu-sen.html: 塩化物泉の温泉地を、一覧からえらぶ
+- articles/enkabutsu-sen.html: 塩化物泉の基準と、泉質名の読み方
+- articles/enkabutsu-sen.html: 湯1kgに、とけている成分が1,000mg以上ある温泉を「塩類泉」といいます。
+- articles/enkabutsu-sen.html: 主役の成分（陰イオン）によって、塩化物泉・炭酸水素塩泉・硫酸塩泉に分けます。
+- articles/gantetsu-sen.html: 含鉄泉とは？ 空気にふれると赤茶色になる、ふしぎな湯 | ゆずかん
+- articles/gantetsu-sen.html: 湧き出したあと、空気にふれると赤茶色に変わっていく湯です。
+- articles/gantetsu-sen.html: 湯にとけた鉄が、さびるように色を変えます。
+- articles/gantetsu-sen.html: ゆずかんでは、6か所を紹介。
+- articles/gantetsu-sen.html: 昔の名前は、鉄泉・炭酸鉄泉・緑礬泉（りょくばんせん）。
+- articles/gantetsu-sen.html: 赤茶色のほかに、「金色」といわれることもあります。
+- articles/gantetsu-sen.html: 環境省の冊子は「空気に触れると、金色に変色します」と書いています。
+- articles/gantetsu-sen.html: ゆずかんに載せている温泉地のうち、泉質名に含鉄泉を含むのは6か所です。
+- articles/gantetsu-sen.html: 有馬温泉兵庫県赤茶色の「金泉」と、炭酸をふくむ「銀泉」。
+- articles/gantetsu-sen.html: 2つの湯があります。
+- articles/gantetsu-sen.html: 別府温泉大分県8つの温泉地が集まった「別府八湯」。
+- articles/gantetsu-sen.html: 7つの地獄もめぐれます。
+- articles/gantetsu-sen.html: 雲仙温泉長崎県蒸気が吹き出す「雲仙地獄」を、遊歩道で歩けます。
+- articles/gantetsu-sen.html: 十勝岳温泉北海道標高1,280m、活火山の中腹に湧く湯です。
+- articles/gantetsu-sen.html: 不老ふ死温泉青森県海辺の露天風呂で、黄金色の湯につかれます。
+- articles/gantetsu-sen.html: 毒沢鉱泉長野県透明な源泉が、温めると赤茶色に変わる、ふしぎな湯です。
+- articles/gantetsu-sen.html: 含鉄泉の温泉地を、一覧からえらぶ
+- articles/gantetsu-sen.html: 含鉄泉の基準と、泉質名の読み方
+- articles/ganyouso-sen.html: 含よう素泉とは？ 時間がたつと黄色くなる湯のひみつ | ゆずかん
+- articles/ganyouso-sen.html: 湧いてから時間がたつと、だんだん黄色く変わる湯です。
+- articles/ganyouso-sen.html: 火山と関係のない温泉に多い泉質です。
+- articles/ganyouso-sen.html: 温泉を飲むときは、許可を受けた場所で、掲示された量を守ってください。
+- articles/ganyouso-sen.html: 色が変わるのは、湧いてから時間がたったあとです。
+- articles/ganyouso-sen.html: だから、湧いたばかりの湯と、時間のたった湯では、見た目が違うことがあります。
+- articles/ganyouso-sen.html: 環境省の冊子は「日本は、よう素の主要生産国です」とも紹介しています。
+- articles/ganyouso-sen.html: 含よう素泉の基準と、泉質名の読み方
+- articles/hakudaku-riyu.html: 白い温泉は、なぜ白い？ 湧いたときは透明だった湯の話 | ゆずかん
+- articles/hakudaku-riyu.html: 白くにごる湯に会える温泉地
+- articles/hakudaku-riyu.html: 診断で「白くにごっている」を選んだ方におすすめしている所です。
+- articles/hakudaku-riyu.html: 色は、日や湯船によって変わります。
+- articles/hakudaku-riyu.html: 蔵王温泉山形県冬は樹氷を見て、白くにごる湯へ。
+- articles/hakudaku-riyu.html: 万座温泉群馬県標高1,800mの国立公園の中に、乳白色の湯が湧きます。
+- articles/hakudaku-riyu.html: 白骨温泉長野県湧いたときは透明なのに、空気にふれると乳白色に変わる湯です。
+- articles/hakudaku-riyu.html: 那須温泉郷栃木県木造の湯小屋「鹿の湯」で、熱い硫黄の湯に入れます。
+- articles/hakudaku-riyu.html: 雲仙温泉長崎県蒸気が吹き出す「雲仙地獄」を、遊歩道で歩けます。
+- articles/hakudaku-riyu.html: 地獄温泉熊本県湯船の底から湧く「すずめの湯」は、空気にふれて白くにごります。
+- articles/hakudaku-riyu.html: 酸ヶ湯温泉青森県広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。
+- articles/hakudaku-riyu.html: 谷地温泉青森県足元から湧く湯と、白くにごる湯。
+- articles/hakudaku-riyu.html: 日本三大秘湯のひとつとされます。
+- articles/hakudaku-riyu.html: 網張温泉岩手県標高760m。
+- articles/hakudaku-riyu.html: 田園を見わたす露天風呂で、にごり湯につかれます。
+- articles/hakudaku-riyu.html: 滑川温泉山形県山奥に、宿は一軒だけ。
+- articles/hakudaku-riyu.html: 日によって色が変わる青白い湯です。
+- articles/hakudaku-riyu.html: 冬は閉まります。
+- articles/hakudaku-riyu.html: 高湯温泉福島県加温も加水もしていない、白くにごる山の湯です。
+- articles/hakudaku-riyu.html: 奥鬼怒温泉郷栃木県歩いて1時間あまりの山の中に、宿が4軒。
+- articles/hakudaku-riyu.html: 宿ごとに湯が違います。
+- articles/hakudaku-riyu.html: 吹上温泉鹿児島県ウミガメが卵を産みに来る浜の近くに、硫黄のほのかに香る湯が湧きます。
+- articles/hakudaku-riyu.html: 自分に合う泉質を、5つの質問で調べる
+- articles/hiyu-toha.html: 秘湯とは？ はじめて行く前に読む話 | ゆずかん
+- articles/hiyu-toha.html: 秘湯に、公式の定義はありません
+- articles/hiyu-toha.html: この記事では、山あいの静かな場所にあり、宿の数が少ない温泉を「秘湯」と呼びます。
+- articles/hiyu-toha.html: 「秘境温泉」という言い方もありますが、こちらも法律で決められた言葉ではありません。
+- articles/hiyu-toha.html: 秘湯らしさの、3つの目安
+- articles/hiyu-toha.html: この記事では、次の3つを目安にしています。
+- articles/hiyu-toha.html: 山道や林道の先など、行くのに手間がかかる場所にある。
+- articles/hiyu-toha.html: 宿が1軒から数軒で、大きな温泉街になっていない。
+- articles/hiyu-toha.html: 森や山、川に囲まれている。
+- articles/hiyu-toha.html: はっきりした線引きはありません。
+- articles/hiyu-toha.html: ひとつ欠けていても、秘湯らしいと感じる場所はあります。
+- articles/hiyu-toha.html: にぎやかな温泉地は、湯のほかに町歩きや買い物も楽しめます。
+- articles/hiyu-toha.html: 秘湯は、湯と自然のなかで静かに過ごしたいときに向いています。
+- articles/hiyu-toha.html: どちらが上ということはなく、そのときの気分で選べます。
+- articles/hiyu-toha.html: 電車やバスで行ける所が多い
+- articles/hiyu-toha.html: 車や送迎、徒歩が要ることがある
+- articles/hiyu-toha.html: たくさんの宿から選べる
+- articles/hiyu-toha.html: お店や食べ歩きも楽しめる
+- articles/hiyu-toha.html: 山や川など、自然が中心
+- articles/hiyu-toha.html: 気にせず使える所が多い
+- articles/hiyu-toha.html: つながりにくいことがある。
+- articles/hiyu-toha.html: 予約サイトに載っていない宿もあります。
+- articles/hiyu-toha.html: そのときは、宿の公式サイトか電話で予約します。
+- articles/hiyu-toha.html: スタンプ帳の対象になるのは、宿への電話予約か、会の公式サイトからの予約です。
+- articles/hiyu-toha.html: 2026年12月の時点では会の予約サイトが準備中なので、スタンプがほしいときは電話で予約します。
+- articles/hiyu-toha.html: 行きたい日が決まっているときは、早めに空きを確かめると安心です。
+- articles/hiyu-toha.html: 玉川温泉のように、冬のあいだ休む所もあります。
+- articles/hiyu-toha.html: 営業している期間も見ておきます。
+- articles/hiyu-toha.html: 常備薬（近くに薬局がないことがある）
+- articles/hiyu-toha.html: 充電器・モバイルバッテリー
+- articles/hiyu-toha.html: レインウェア上下（山の天気は変わりやすい）
+- articles/hiyu-toha.html: 紙の地図・宿の電話番号のメモ（電波が届かないときのため）
+- articles/hiyu-toha.html: 現金（カードを使えない宿もある）
+- articles/hiyu-toha.html: 一人で行くときは、先に確かめる
+- articles/hiyu-toha.html: 一人での宿泊を受けているかは、宿や日によって違います。
+- articles/hiyu-toha.html: 予約の前に、宿の公式サイトか電話で確かめておくと安心です。
+- articles/hiyu-toha.html: 河原や山中に自然に湧き出している「野湯（のゆ）」もありますが、見回りや案内のない所では、安全は自分で確かめるしかありません。
+- articles/hiyu-toha.html: はじめは、宿の露天風呂から楽しむのが安心です。
+- articles/hiyu-toha.html: ゆずかんの記事では、山あいの静かな場所にあり、宿の数が少ない温泉を「秘湯」と呼んでいます。
+- articles/hiyu-toha.html: 行き方と、宿の数です。
+- articles/hiyu-toha.html: にぎやかな温泉地は、たくさんの宿から選べて、町歩きや買い物も楽しめます。
+- articles/hiyu-toha.html: 秘湯は、車や送迎、徒歩が要ることがあり、宿は1軒から数軒です。
+- ほか 7338件
