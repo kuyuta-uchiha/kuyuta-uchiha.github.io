@@ -1198,6 +1198,8 @@ def lint():
                 E("sitemap に未掲載")
             if "G-RBK9D4LMJ1" not in s:
                 E("GA4 タグがない")
+            elif "ga-disable-G-RBK9D4LMJ1" not in s:
+                E("手元での確認がアクセス数に入る（GA4 の設定の前に ga-disable の1文を入れる）")
         if len(re.findall(r"<h1[\s>]", s)) != 1:
             E("h1 が1つでない")
         if 'name="viewport"' not in s:

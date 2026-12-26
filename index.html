@@ -351,7 +351,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
+  if(location.hostname!=='yuzukan.net'||navigator.webdriver)window['ga-disable-G-RBK9D4LMJ1']=true;window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-RBK9D4LMJ1');
