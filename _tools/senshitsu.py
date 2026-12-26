@@ -212,10 +212,17 @@ def build(yz):
     idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
     # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
     mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
-    item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}">'
-                                           f'<p class="art-item-title">{mato(title)}</p><p class="art-item-desc">{e(mijikaku(desc))}</p></a>')
+    # 題名の短い「泉質の解説」と「温泉地の読みもの」にだけ、題名の絵（img/hero-sp/）を小さく添える。長い題名に添えると、変な所で折れる
+    def e_no(href):
+        na = os.path.basename(href)[:-5]
+        return f'<img class="list-e" src="../img/hero-sp/{na}.webp" alt="" width="124" height="63" loading="lazy" decoding="async">' \
+            if os.path.exists(os.path.join(yz.ROOT, f"img/hero-sp/{na}.webp")) else ""
+    def item(href, tag, title, desc, ga=False):
+        g = e_no(href) if ga else ""
+        d = f'<p class="art-item-desc">{e(mijikaku(desc))}</p>' if desc else ""
+        return f'<a class="art-item{" e" if g else ""}" href="{href}"><p class="art-item-title">{mato(title)}</p>{d}{g}</a>'
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
-    sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"]) for it in items)
+    sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"], True) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
     rest = kurabe = shikumi = ""
     for p in ["gensen-kakehagashi.html"] + sorted(x for x in yz.pages() if x.startswith("articles/") and os.path.basename(x) not in slugs):
@@ -239,8 +246,7 @@ def build(yz):
     for slug in ["hakone", "arima", "beppu", "nyuto", "zao", "kusatsu", "noboribetsu", "yufuin"]:
         s = yz.read(f"onsen-{slug}.html")
         name, feat = html.unescape(re.search(r"<title>(.*?) \| ゆずかん</title>", s).group(1)).removesuffix("｜泉質と特徴").split("——", 1)
-        desc = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1))
-        chi += item(f"../onsen-{slug}.html", name, f"{name} — {feat}", desc)
+        chi += item(f"../onsen-{slug}.html", name, f"{name} — {feat}", "", True)
     idx = re.sub(r'(<main class="art-body" id="articleList">).*?(</main>)', lambda m: m.group(1) + chi + m.group(2), idx, flags=re.S)
     put(yz, "articles/index.html", inject(idx, "senlist", block, '<main class="art-body" id="articleList">'))
     return len(items), len(visits)
