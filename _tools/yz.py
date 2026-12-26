@@ -827,6 +827,8 @@ def build_midashi(add):
                                  lambda m: m[1] + re.sub(r"(<li>)([^<>]{12,})(</li>)", lambda q: q[1] + _midashi_ori(q[2]) + q[3], m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<(?:p|span|div) class="(?:page-hero-lead|art-item-desc|art-row-title|news-title|news-item-title)">)([^<>]{9,})(</(?:p|span|div)>)',
                                  lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
+                # トップの「〇に行きたい温泉」の一言
+                body[i] = re.sub(r'(</b><span>)([^<>]{9,})(</span></a></li>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
             t = "".join(body)
         if t != s:

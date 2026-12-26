@@ -21,27 +21,27 @@
   },
   {
    "url": "onsen-akiu.html",
-   "line": "「名取の御湯」の名を、天皇から賜ったと伝わります。",
-   "src": "秋保温泉旅館組合",
-   "src_url": "https://akiuonsenkumiai.com/whats.html"
+   "line": "磊々峡の橋から、ハートの形をした岩のくぼみが見えます。",
+   "src": "秋保・里センター",
+   "src_url": "https://akiusato.jp/seeing/meishou.html"
   },
   {
    "url": "onsen-asamushi.html",
-   "line": "麻を蒸すのに湯を使ったことが、名の由来と伝わります。",
+   "line": "近くの「湯の島」のそばに、夕日が沈みます。",
    "src": "浅虫温泉観光協会",
-   "src_url": "https://www.asamushi.com/about/"
+   "src_url": "https://www.asamushi.com/map/"
   },
   {
    "url": "onsen-sakunami.html",
-   "line": "寛政8年（1796年）に開かれた、「仙台の奥座敷」です。",
+   "line": "岩山を割って道を開き、8年かけてできた湯と伝わります。",
    "src": "作並温泉旅館組合",
    "src_url": "https://www.sakunami-spa.jp/history"
   },
   {
    "url": "onsen-sukayu.html",
-   "line": "名物は「ヒバ千人風呂」。広さは160畳もあります。",
-   "src": "酸ヶ湯温泉",
-   "src_url": "https://www.sukayu.jp/"
+   "line": "160畳の「ヒバ千人風呂」には、柱が1本もありません。",
+   "src": "青森県観光情報サイト",
+   "src_url": "https://aomori-tourism.com/spot/detail_16.html"
   },
   {
    "url": "onsen-ginzan.html",
@@ -57,15 +57,15 @@
   },
   {
    "url": "onsen-zao.html",
-   "line": "日本武尊の遠征に従った人が見つけた、と伝わります。",
-   "src": "蔵王温泉観光協会",
-   "src_url": "https://zao-spa.or.jp/onsen/"
+   "line": "温泉街を歩くと、あん入りの名物「稲花餅」に出会えます。",
+   "src": "蔵王温泉公式サイト",
+   "src_url": "https://zaomountainresort.com/shopping/"
   },
   {
    "url": "onsen-naruko.html",
-   "line": "鳴子・東鳴子・川渡・中山平・鬼首、5つの温泉地の集まりです。",
+   "line": "首を回すと「キュッキュッ」と鳴る、鳴子こけしの里です。",
    "src": "鳴子温泉郷観光協会",
-   "src_url": "https://www.naruko.gr.jp/"
+   "src_url": "https://www.naruko.gr.jp/%e5%b7%a5%e8%8a%b8%e5%93%81%e3%80%94%e3%81%93%e3%81%91%e3%81%97%e3%83%bb%e6%bc%86%e5%99%a8%e3%80%95/"
   },
   {
    "url": "onsen-kakeyu.html",
@@ -87,9 +87,9 @@
   },
   {
    "url": "onsen-yudanaka.html",
-   "line": "650年ごろ、智由という僧が見つけたと伝わる温泉地です。",
-   "src": "観光庁の解説文",
-   "src_url": "https://www.mlit.go.jp/tagengo-db/common/001555232.pdf"
+   "line": "温泉に入るニホンザルを見られる公苑が、同じ町にあります。",
+   "src": "地獄谷野猿公苑",
+   "src_url": "https://jigokudani-yaenkoen.co.jp/about/"
   },
   {
    "url": "onsen-shibu.html",
@@ -111,15 +111,15 @@
   },
   {
    "url": "onsen-bessho.html",
-   "line": "『枕草子』の「七久里の湯」は、ここだという説があります。",
+   "line": "歩いて行ける安楽寺に、八角形の三重塔が立っています。",
    "src": "別所温泉観光協会",
    "src_url": "https://www.bessho-spa.jp/history/"
   },
   {
    "url": "onsen-unazuki.html",
-   "line": "四季の黒部峡谷を望む、透明な湯の温泉地です。",
-   "src": "宇奈月温泉旅館協同組合",
-   "src_url": "https://www.unazuki-onsen.com/"
+   "line": "黒部川の上流の黒薙から、100年あまり湯を引いています。",
+   "src": "黒部・宇奈月温泉観光局",
+   "src_url": "https://www.unazuki-onsen.com/about"
   },
   {
    "url": "onsen-yamashiro.html",
@@ -129,8 +129,8 @@
   },
   {
    "url": "onsen-dogo.html",
-   "line": "道後温泉本館は、国の重要文化財の公衆浴場です。",
-   "src": "道後温泉事務所",
+   "line": "朝6時、本館の屋上で太鼓が鳴り、湯の一日が始まります。",
+   "src": "道後温泉の公式サイト",
    "src_url": "https://dogo.jp/onsen/honkan"
   },
   {
@@ -141,7 +141,7 @@
   },
   {
    "url": "onsen-yunomi.html",
-   "line": "世界遺産に登録された「つぼ湯」に、入ることができます。",
+   "line": "日によっては7回、湯の色が変わるといわれる湯があります。",
    "src": "熊野本宮観光協会",
    "src_url": "https://www.hongu.jp/onsen/yunomine/tuboyu/"
   },
@@ -153,9 +153,9 @@
   },
   {
    "url": "onsen-misasa.html",
-   "line": "白い狼の伝説が残る、開湯850年以上の温泉地です。",
+   "line": "白い狼を見逃した侍が、夢で教わったと伝わる湯です。",
    "src": "三朝温泉観光協会",
-   "src_url": "https://misasaonsen.jp/"
+   "src_url": "https://misasaonsen.jp/about"
   },
   {
    "url": "onsen-arima.html",
@@ -165,9 +165,9 @@
   },
   {
    "url": "onsen-jozankei.html",
-   "line": "慶応2年（1866年）に開かれた、渓谷の温泉地です。",
+   "line": "かっぱの頭の皿に湯を注ぐと、口から湯が流れ出します。",
    "src": "定山渓観光協会",
-   "src_url": "https://jozankei.jp/"
+   "src_url": "https://jozankei.jp/spot/1094/"
   },
   {
    "url": "onsen-toyako.html",
@@ -183,9 +183,9 @@
   },
   {
    "url": "onsen-kurokawa.html",
-   "line": "「入湯手形」を手に、湯めぐりを楽しむ温泉地です。",
-   "src": "環境省の国民保養温泉地計画書",
-   "src_url": "https://www.kurokawaonsen.or.jp/"
+   "line": "冬の夜、川につるした約300個の竹の灯籠がともります。",
+   "src": "黒川温泉公式サイト",
+   "src_url": "https://www.kurokawaonsen.or.jp/schedule/"
   },
   {
    "url": "onsen-obama.html",
@@ -201,9 +201,9 @@
   },
   {
    "url": "onsen-beppu.html",
-   "line": "市内で、7種類の泉質が確認されています。",
-   "src": "別府市",
-   "src_url": "https://www.city.beppu.oita.jp/sangyou/onsen/detail4.html"
+   "line": "温泉の蒸気で野菜や卵を蒸す、「地獄蒸し」が食べられます。",
+   "src": "別府たび",
+   "src_url": "https://beppu-tourism.com/feature/jigokumushi/"
   }
  ]
 }
