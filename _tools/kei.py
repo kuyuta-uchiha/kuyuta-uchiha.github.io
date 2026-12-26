@@ -452,6 +452,7 @@ KATA = {"umi": umi, "mizuumi": mizuumi, "tani": tani, "taki": takiba, "kazan": k
 
 
 # 小さな丸（一覧など）では、町のものに寄る。大きさは、ふつう 2.1 倍。町のものが景色の中にある所は、景色のほうを切り出す（左, 上, 幅）
+YOKO, TATE = {}, {}   # 小さな丸での置き場所の直し
 YORI = {"kame": 2, "shika": 1.75, "nobori": 1.9, "naginata": 1.75, "sagi": 1.9, "tsuru": 1.9, "tsuribashi": 1.8}
 KIRI = {"kinugawa": (90, 90, 220), "jigoku": (60, 40, 300), "natsuse": (90, 90, 220), "namerikawa": (150, 90, 240), "aone": (40, 90, 230), "shiriaki": (80, 90, 240),
         "okukinu": (90, 90, 220), "sakihana": (0, 120, 240), "awara": (90, 130, 220), "nagato-yumoto": (110, 110, 240), "yuda": (120, 170, 165), "yamaga": (100, 170, 190),
@@ -472,9 +473,12 @@ def kaku(slug, v, chiisai=False):
     g.yubune()
     if m in mono.MONO:
         migi = g.r.random() < .6
-        if chiisai:
-            z = YORI.get(m, 2.1) * .84
-            g.o.append(f'<rect width="400" height="400" fill="#f6eddd" opacity=".34"/><g transform="translate(200 338) scale({z})">{mono.MONO[m]()}</g>')
+        if chiisai:   # 小さな丸では、背景の山と月を外して、その町のものを大きく1つだけ置く（どの丸も似て見えるため）
+            z = YORI.get(m, 2.1) * 1.36
+            g.o.clear()
+            g.o.append('<rect width="400" height="400" fill="#f4ecdc"/><path d="M-10 318Q200 304 410 318V410H-10Z" fill="#e2d5bb"/>'
+                       f'<path d="M-10 318Q200 304 410 318" fill="none" stroke="{INK}" stroke-width="3" opacity=".55"/>'
+                       f'<g transform="translate({200 + YOKO.get(m, 0)} {TATE.get(m, 330)}) scale({_f(z)})">{mono.MONO[m]()}</g>')
         else:
             g.o.append(mono.oku(m, migi))
     if chiisai and slug in KIRI:

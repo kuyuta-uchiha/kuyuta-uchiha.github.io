@@ -375,3 +375,7 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .yz-iki .iki-yado .iki-koko{margin:24px 0 0;padding-top:16px;border-top:1px solid rgba(28,16,8,.16);font-size:15px;line-height:1.8;color:#5a3e1a;}
 .yu-ikitai em.yu-michi{font-size:15px;color:#1c1008;margin-top:2px;}
 .iki-koko b{font-weight:inherit;display:inline-block;}
+/* 一覧の「しぼる」。はじめは畳んで、最初の温泉地を早く見せる */
+.sibori{flex:0 0 100%;max-width:560px;}.sibori>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border:1px solid rgba(28,16,8,.45);border-radius:2px;background:#fff;color:#1c1008;font-size:16px;font-weight:500;cursor:pointer;list-style:none;}
+.sibori>summary::-webkit-details-marker{display:none;}.sibori>summary::after{content:"＋";font-size:18px;}.sibori[open]>summary::after{content:"−";}
+.sibori .erabu{margin-top:16px;}.sibori .search-input{margin-top:16px;}
