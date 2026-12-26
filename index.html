@@ -55,18 +55,18 @@ nav a.nav-onsen:hover{color:var(--ink);}
 }
 #hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#1c1008;}
 #hero::after{content:'';position:absolute;inset:0;background:rgba(247,241,232,0.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='transparent'/%3E%3Ccircle cx='1' cy='1' r='.35' fill='%23c4a87a' opacity='.18'/%3E%3Ccircle cx='3' cy='3' r='.25' fill='%23c4a87a' opacity='.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:grayscale(80%) contrast(1.05);}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:grayscale(42%) sepia(20%) brightness(1.14) contrast(.97);}
 #hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(28,16,8,.6),rgba(28,16,8,.12) 70%);}
 #hero .hero-l{position:relative;z-index:2;}
 .hero-l{padding:14vh 60px 10vh 10vw;display:flex;flex-direction:column;justify-content:center;z-index:2;}
 .hero-en{display:none;}
-.hero-title{font-size:clamp(30px,3.6vw,52px);font-weight:400;line-height:1.05;color:#f7f1e8;margin-bottom:44px;opacity:0;white-space:nowrap;font-family:'Yuji Syuku',serif;letter-spacing:8px;}
+.hero-title{font-size:clamp(26px,3vw,42px);font-weight:400;line-height:1.05;color:#f7f1e8;margin-bottom:44px;opacity:0;white-space:nowrap;font-family:'Yuji Syuku',serif;letter-spacing:12px;}
 .hero-sub{display:none;}
 .hero-q{color:#fff;opacity:0;text-shadow:0 1px 8px rgba(28,16,8,.7);}
-.hero-q-main{font-size:clamp(24px,3.6vw,48px);font-weight:500;line-height:1.55;}
+.hero-q-main{font-size:clamp(21px,3vw,40px);font-weight:400;line-height:1.8;letter-spacing:.09em;}
 .hero-q-main span{display:inline-block;}
-.hero-q-sub{font-size:clamp(17px,1.4vw,19px);font-weight:500;line-height:1.7;margin:10px 0 28px;}
-.hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:64px;border-radius:40px;background:#8a3a1a;color:#f7f1e8;text-decoration:none;font-size:20px;font-weight:700;letter-spacing:3px;transition:background .25s;opacity:0;}
+.hero-q-sub{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.7;letter-spacing:.08em;margin:10px 0 28px;}
+.hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:#8a3a1a;color:#f7f1e8;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
 .hero-cta:hover{background:#a04420;}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
@@ -89,17 +89,17 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .news-tag{font-size:15px;padding:3px 10px;border-radius:20px;background:rgba(138,58,26,.1);color:var(--sage);white-space:nowrap;flex-shrink:0;}
 .news-title{font-size:20px;line-height:1.7;font-weight:500;text-wrap:balance;}
 .news-src{font-size:15px;color:var(--ink);flex-shrink:0;margin-left:auto;}
-#shindan{background:var(--bg);padding:16vh 10vw;position:relative;overflow:hidden;}
-#shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg-usui.webp') center/cover no-repeat;opacity:.18;z-index:0;pointer-events:none;}
+#shindan{background:#fbf8f3;padding:16vh 10vw;position:relative;overflow:hidden;}
+#shindan::before{content:'';position:absolute;inset:0;background:url('img/shindan-bg-usui.webp') center/cover no-repeat;opacity:.08;z-index:0;pointer-events:none;}
 #shindan>*{position:relative;z-index:1;}
 .sh-in{max-width:800px;margin:0 auto;}
-.sh-lead{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.7;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;letter-spacing:3px;margin-bottom:72px;opacity:0;transform:translateY(24px);}
+.sh-lead{font-size:clamp(23px,3.4vw,38px);font-weight:400;line-height:1.7;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;letter-spacing:.12em;margin-bottom:56px;opacity:0;transform:translateY(24px);}
 .sp-br{display:none;}
 .sh-lead em{color:var(--ink);font-style:normal;display:inline-block;}
 .quiz{opacity:0;transform:translateY(24px);}
-.qprog{display:flex;gap:6px;margin-bottom:40px;}
-.qd{height:3px;flex:1;background:rgba(28,16,8,.12);border-radius:3px;transition:background .5s;}
-.qd.on{background:var(--sage-l);}
+.qprog{display:flex;gap:0;margin-bottom:44px;}
+.qd{height:1px;flex:1;background:rgba(28,16,8,.18);transition:background .5s;}
+.qd.on{height:2px;background:var(--ink);}
 .qstep{display:none;}
 .qstep.active{display:block;animation:qin .4s ease;}
 @keyframes qin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -107,18 +107,19 @@ nav a.nav-onsen:hover{color:var(--ink);}
 @keyframes cardpop{0%{transform:scale(1)}40%{transform:scale(1.06)}70%{transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes rippleani{to{transform:scale(4);opacity:0}}
 .qn{font-size:15px;letter-spacing:2px;color:var(--ink);margin-bottom:20px;}
-.qt{font-size:clamp(20px,3.5vw,30px);color:var(--ink);line-height:1.8;margin-bottom:36px;font-weight:500;}
-.qopts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.qcard{background:rgba(255,255,255,.82);border:1.5px solid rgba(28,16,8,.45);box-shadow:0 1px 4px rgba(28,16,8,.08);border-radius:4px;padding:28px 20px 24px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;}
-.qopts .qcard:last-child:nth-child(odd){grid-column:1/-1;}
-.qcard:hover{transform:translateY(-2px);border-color:var(--sage);background:#f6e9e1;}
-.qcard.selected{border-color:var(--sage);border-width:2px;background:#efd9cc;animation:cardpop .35s ease;}
+.qt{font-size:clamp(21px,2.6vw,28px);color:var(--ink);line-height:1.8;margin-bottom:36px;font-weight:400;letter-spacing:.08em;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;}
+.qcard{background:transparent;border:0;border-bottom:1px solid rgba(28,16,8,.38);border-radius:0;padding:21px 36px 21px 4px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s;position:relative;overflow:hidden;}
+.qcard::after{content:'';position:absolute;right:10px;top:50%;width:9px;height:9px;border:solid var(--ink);border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg);}
+.qcard-txt br{display:none;}
+@media(hover:hover){.qcard:hover{background:rgba(28,16,8,.04);border-color:var(--ink);}}
+.qcard.selected{background:rgba(28,16,8,.08);border-color:var(--ink);}
 .qcard:disabled{pointer-events:none;}
-.qany{display:block;width:100%;margin-top:16px;padding:16px 20px;min-height:56px;background:rgba(255,255,255,.6);border-color:rgba(28,16,8,.45);font-size:16px;line-height:1.6;color:var(--ink);font-weight:500;letter-spacing:.5px;}
+.qany{display:block;width:100%;}
 .qany:hover{color:var(--ink);}
-.qany.selected{background:#efd9cc;}
+.qany.selected{background:rgba(28,16,8,.08);}
 .qcard .ripple{position:absolute;border-radius:50%;background:rgba(138,58,26,.25);transform:scale(0);animation:rippleani .6s ease-out forwards;pointer-events:none;}
-.qcard-txt{font-size:17px;color:var(--ink);line-height:1.6;font-weight:500;padding:4px 0;}
+.qcard-txt,.qany{font-size:18px;line-height:1.7;font-weight:500;letter-spacing:.06em;}
 .res-loading{display:none;text-align:center;padding:60px 0 48px;}
 .res-loading.show{display:block;}
 .steam-wrap{width:160px;height:160px;margin:0 auto 28px;border-radius:50%;overflow:hidden;}
@@ -226,8 +227,8 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
   #hero{min-height:600px;align-items:flex-end;}
   #hero::before{background:linear-gradient(180deg,rgba(28,16,8,.15) 30%,rgba(28,16,8,.72) 75%);}
   .hero-l{width:100%;box-sizing:border-box;padding:96px 24px 36px;}
-  .hero-title{margin-bottom:156px;}
-  .hero-q-main{font-size:clamp(24px,7.4vw,34px);}
+  .hero-title{margin-bottom:180px;}
+  .hero-q-main{font-size:clamp(20px,6.1vw,30px);}
   .hero-q-sub{margin:8px 0 22px;}
   #shindan{padding-top:56px;scroll-margin-top:32px;}
   .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
@@ -256,7 +257,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 .disclaimer-bar strong{color:#a03a1a;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
 .hero-yuzu{position:absolute;bottom:0;right:6vw;width:320px;z-index:3;pointer-events:none;}
-@media(max-width:800px){.hero-yuzu{width:clamp(160px,54vw,210px);right:-8px;bottom:285px;}}
+@media(max-width:800px){.hero-yuzu{width:clamp(140px,40vw,160px);right:4px;bottom:305px;}}
 /* 見出し（地図・泉質・記事・お知らせで共通） */
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;margin:0 auto 20px;max-width:1100px;}
 .sec-head h2{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:1px;line-height:1.4;}
@@ -487,21 +488,21 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 
 <div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。</div>
 
-<section style="background:var(--deep);padding:40px 10vw 48px;">
+<section style="background:#fbf8f3;padding:28px 10vw 32px;">
   <details style="max-width:720px;margin:0 auto;">
-    <summary style="font-size:15px;letter-spacing:4px;color:rgba(247,241,232,.5);cursor:pointer;list-style:none;user-select:none;">この診断ツールについて ▾</summary>
+    <summary style="font-size:15px;letter-spacing:.1em;color:#5a3e1a;cursor:pointer;list-style:none;user-select:none;">この診断ツールについて ▾</summary>
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
-        <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">精度の根拠</p>
-        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、各問の「とくにこだわらない」を含めて3,125通りあり、各タイプが出る割合は7.6〜17.2%です。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの各温泉地ページ（100か所）の泉質の記載と照らし合わせています。</p>
+        <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">精度の根拠</p>
+        <p style="font-size:15px;color:#1c1008;line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、「とくにこだわらない」も含めて1,500通りあり、各タイプが出る割合は6.6〜15.4%です。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの各温泉地ページ（100か所）の泉質の記載と照らし合わせています。</p>
       </div>
       <div>
-        <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">他の診断との違い</p>
-        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">「病気・症状ベース（医療的適応症）」の診断ツールとは設計が異なります。ゆずかんは体感・旅スタイルの好みから泉質を選ぶ設計で、温泉旅行を検討しているすべての人が使えることを目指しています。</p>
+        <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">他の診断との違い</p>
+        <p style="font-size:15px;color:#1c1008;line-height:1.8;">「病気・症状ベース（医療的適応症）」の診断ツールとは設計が異なります。ゆずかんは体感・旅スタイルの好みから泉質を選ぶ設計で、温泉旅行を検討しているすべての人が使えることを目指しています。</p>
       </div>
       <div>
-        <p style="font-size:15px;letter-spacing:3px;color:rgba(247,241,232,.5);margin-bottom:10px;">データソース</p>
-        <p style="font-size:15px;color:rgba(247,241,232,.75);line-height:1.8;">泉質の基準値は環境省「温泉の保護と利用」（2014年改訂）に準拠しています。各温泉地のpH・成分量は各温泉地の記事ページに出典とともに掲載しています。</p>
+        <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">データソース</p>
+        <p style="font-size:15px;color:#1c1008;line-height:1.8;">泉質の基準値は環境省「温泉の保護と利用」（2014年改訂）に準拠しています。各温泉地のpH・成分量は各温泉地の記事ページに出典とともに掲載しています。</p>
       </div>
     </div>
   </details>

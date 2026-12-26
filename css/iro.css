@@ -59,3 +59,30 @@ h1,h2,h3,h4,th,td,dt,summary,figcaption,button{text-wrap:balance;}
 /* 泉質の解説・くらべる記事への案内は、リンクの言葉の途中で折らない */
 .yz-sen a,.yz-hikaku a{display:inline-block;}
 .list-row,.art-related-link,.art-btn,.toc a,.yu-osu p,.yz-ad,.legal-date,.yuzukan-bubble-lead,.faq-q,.art-cta-title,.art-loc,.te-txt,.art-item-title,.art-hero-lead,.art-lead,.sec-lead,.page-hero-lead,.news-item-title,.kotae-a,.shindan-cta-sub,.symptom-col-label{text-wrap:balance;}
+
+/* 品の決まり（2026-12-26 本人と決定）。大人の女性のための、禅と癒し。足さずに、引いて整える。
+   見出しは細めに、字の間をゆったり。線は細く、角は立てる。本文の太さは読みやすさのため変えない。
+   診断の結果の画面は、本人が気に入っているので対象にしない。 */
+:root{--kado:2px;}
+.art-hero-title,.page-title,.page-hero-title,.art-wrap h1,.art-main h1,.faq-main h1,h1{font-weight:500;letter-spacing:.05em;}
+.art-h2,.art-main h2,.art-wrap h2,.sec-head h2,.sec-sh{font-weight:500;letter-spacing:.06em;}
+.art-h2{border-bottom-width:1px;}
+/* 押せる所と箱の角 */
+details,.search-input,.ittou,.kq,.ittou-btn,.kq-btn,.mame-link,.kan-fig,.kan-more,.types-nav a,.jmap-chip,.jmap-all,
+.tm-iri,.tm-iri-b,.submit-btn,.done-back,.nf-btn,.qz-btn,.qz-next,.filter-btn,.cat-btn,.popular-box,.booking-box,.booking-link,.info-box,
+.ct-card,.kw-chip,.diag-wrap,.compare-card,.note-box,.art-related-link,.art-points,.sen-list a,.art-cta-btns a,.art-btn,.shindan-cta,
+.schedule-card,.symptom-col,.region-card,.checklist-item,.cond-card,.foreigner-box,.kakariyu-steps,.news-tag,.news-item-tag,.art-item-tag,.tc-tag,
+input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado);}
+.ittou-btn,.kq-btn,.mame-link,.kan-more,.types-nav a,.jmap-chip,.qz-btn{border-width:1px;}
+.ittou-btn,.kq-btn,.mame-link,.kan-more,.jmap-all,.tm-iri-b,.submit-btn,.nf-btn,.qz-next,.art-btn,.art-cta-btns a{font-weight:500;letter-spacing:.1em;}
+/* 黒い面はフッターなど少しだけにする。表の見出しは、生成りの地に墨の字と細い線 */
+.art-main th,.art-table th,.kw-table th,.violation-table th,.zone-table th{background:#f7f1e8;color:#1c1008;border-bottom:1px solid rgba(28,16,8,.45);}
+/* 黒いボタンの字は白。段落の中に置いても、リンクの墨色に負けないようにする */
+.art-btn,.art-p a.art-btn,.art-main p a.art-btn,.art-body p a.art-btn{color:#fff;text-decoration:none;}
+/* 「さらさら？」の札は、色を使わず生成りにそろえる（色は各ページの style より優先する） */
+.kan-giongo,.tc-giongo{background:#f7f1e8!important;color:#1c1008!important;border-radius:var(--kado);box-shadow:none;border:1px solid rgba(28,16,8,.25);font-weight:500;}
+/* スマホ: 字の間を広げすぎると、見出しがことばの途中で折れるので、少しだけにする */
+@media(max-width:800px){
+  .art-h2,.art-main h2,.art-wrap h2{letter-spacing:0;}
+  .kan-more{padding-left:10px;padding-right:10px;letter-spacing:.02em;}
+}
