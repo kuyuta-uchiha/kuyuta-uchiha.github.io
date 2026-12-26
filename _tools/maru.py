@@ -17,7 +17,7 @@ SORA = (((227, 212, 186), (246, 237, 221)), ((205, 211, 205), (243, 238, 226)), 
 
 
 def tsukuru(f, out, s=228):
-    from PIL import Image, ImageFilter, ImageOps
+    from PIL import Image, ImageFilter, ImageOps, ImageStat
     i = Image.open(f).convert("RGBA")
     b = Image.new("RGBA", i.size, (255, 255, 255, 255))
     b.alpha_composite(i)
@@ -35,7 +35,13 @@ def tsukuru(f, out, s=228):
     for n in range(s):
         t = min(1, n / (s * .7))
         ji.putpixel((0, n), tuple(round(a + (b - a) * t) for a, b in zip(ue, shita)))
-    Image.composite(ji.resize((s, s)), Image.new("RGB", (s, s), (66, 49, 33)), c).save(out, quality=84)
+    # 線の多い絵は重く見えるので、線の色を少しずつ淡くして、まん中の明るさをそろえる（丸窓の絵と並んでも沈まないように）
+    for n in range(0, 11):
+        sen = tuple(round(a + (b - a) * n / 10) for a, b in zip((66, 49, 33), (142, 118, 90)))
+        e = Image.composite(ji.resize((s, s)), Image.new("RGB", (s, s), sen), c)
+        if ImageStat.Stat(e.convert("L").crop((s // 5, s // 5, s * 4 // 5, s * 4 // 5))).mean[0] >= 162:
+            break
+    e.save(out, quality=84)
 
 
 if __name__ == "__main__":

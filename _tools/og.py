@@ -63,6 +63,18 @@ def targets(yz):
             **{f: "page-" + f[:-5].replace("/", "-") for f in PAGE}}
 
 
+def _setsumei(t):
+    """画像の説明と、サイトの名前。画像の説明は、ページの題名から作る（読み上げと、共有先での説明に使われる）"""
+    dai = re.search(r'<meta property="og:title" content="([^"]*)"', t)
+    if dai:
+        alt = f'<meta property="og:image:alt" content="ゆずかんのカード「{re.split("——|—|｜| [|] |(?<=とは)？|(?<=pH)って", dai.group(1))[0].strip(" 「」")}」">'
+        t = re.sub(r'<meta property="og:image:alt" content="[^"]*">', lambda m: alt, t, count=1) if "og:image:alt" in t \
+            else re.sub(r'(<meta property="og:image" content="[^"]*">\n)', lambda m: m.group(1) + alt + "\n", t, count=1)
+    if 'property="og:site_name"' not in t:
+        t = re.sub(r'(<meta property="og:title")', r'<meta property="og:site_name" content="ゆずかん">\n\1', t, count=1)
+    return t
+
+
 def build(yz):
     n = 0
     for f, k in targets(yz).items():
@@ -74,8 +86,14 @@ def build(yz):
         t = re.sub(r'("image":\s*")' + re.escape(yz.BASE_URL) + r'img/(?:shindan-bg\.jpg|ogp[a-z-]*\.(?:jpg|png)|og/[a-z0-9-]+\.jpg)"', lambda m: m.group(1) + yz.BASE_URL + rel + '"', t)
         if "og:image:width" not in t:
             t = re.sub(r'(<meta property="og:image" content="[^"]*">\n)', r'\1<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', t, count=1)
+        t = _setsumei(t)
         if t != s:
             yz.write(f, t)
+    # カードを個別に作らないページ（トップ・診断のタイプ・このサイトについて など）
+    for f in sorted(set(yz.pages()) - set(targets(yz))):
+        s = yz.read(f)
+        if 'property="og:image"' in s and _setsumei(s) != s:
+            yz.write(f, _setsumei(s))
     return n
 
 

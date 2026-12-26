@@ -17,6 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuzukan.net/">
 <meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image:alt" content="ゆずかんのカード「ゆずかん」">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -1115,8 +1116,10 @@ function displayResult(key,opt){
     ib.onclick=()=>{const a=yomu(),i=a.indexOf(iu);if(i>=0)a.splice(i,1);else a.unshift(iu);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){it.textContent='このブラウザでは、記録を残せませんでした。';return;}ka();if(i<0&&window.gtag)gtag('event','iki_nokosu');};ka();}
   const otherEl=document.getElementById('rOtherPlaces');
   if(otherEl){otherEl.innerHTML='';
+    // 出た温泉地と同じ地方を先に。同じ地方の中では、毎回ちがう順
+    const CHIHO=['北海道','青森県岩手県宮城県秋田県山形県福島県','茨城県栃木県群馬県埼玉県千葉県東京都神奈川県山梨県長野県新潟県静岡県','富山県石川県福井県岐阜県愛知県三重県滋賀県京都府大阪府兵庫県奈良県和歌山県','鳥取県島根県岡山県広島県山口県徳島県香川県愛媛県高知県','福岡県佐賀県長崎県熊本県大分県宮崎県鹿児島県沖縄県'],chihou=p=>CHIHO.findIndex(c=>c.includes(p.p)),chika=a=>{const l=shuf(a),d=p=>Math.abs(chihou(p)-chihou(plObj));return l.map((p,i)=>[d(p),i,p]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);};
     // 選ばなかったほうの過ごし方を先に、同じ過ごし方のほかの所をあとに出す
-    [[PLACE[plObj.k==='a'?'b':'a'],shuf(all.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',shuf(all.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
+    [[PLACE[plObj.k==='a'?'b':'a'],chika(all.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',chika(all.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
       const lbl=document.createElement('span');lbl.style.cssText='flex-basis:100%;font-size:15px;letter-spacing:2px;color:#5a3e1a;'+(i?'margin-top:8px;':'');lbl.textContent=g[0];otherEl.appendChild(lbl);
       g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;const kn=document.createElement('small');kn.style.cssText='display:inline-block;margin-left:8px;font-size:15px;';kn.textContent=p.p;a.appendChild(kn);otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t+(fu(p)?'冬のあいだは、行けないことがあります。':''));otherEl.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}

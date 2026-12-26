@@ -148,11 +148,11 @@ SHIKUMI = {"onsen-sento-chigai.html", "senshitsu-kankaku.html", "hakudaku-riyu.h
 
 # 泉質の解説から「湯のしくみ」の読みものへつなぐ1行（関係のある泉質だけ）
 SHIKUMI_LINK = {
-    "iou-sen": '\n    <p class="art-p">白くにごるしくみは<a href="hakudaku-riyu.html">温泉が白くなる理由</a>に、酸性・アルカリ性の区分は<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>',
+    "iou-sen": '\n    <p class="art-p">白くにごるしくみは<a href="hakudaku-riyu.html">温泉が白くなる理由</a>に、酸性・アルカリ性の区分は<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。湯が白くなるようすは、<a href="yu-no-iro.html">湯の色あそび</a>で、画面の湯船でためせます。</p>',
     "sansei-sen": '\n    <p class="art-p">pHによる区分と、泉質名としての酸性泉のちがいは、<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>',
     "tanjun-onsen": '\n    <p class="art-p">アルカリ性単純温泉の基準になるpHの区分は、<a href="ph-toha.html">温泉のpHの読み方</a>にまとめています。</p>',
-    "gantetsu-sen": '\n    <p class="art-p">湯の色が変わるしくみは、<a href="hakudaku-riyu.html">温泉が白くなる理由</a>で、ほかの色とあわせて紹介しています。</p>',
-    "ganyouso-sen": '\n    <p class="art-p">湯の色が変わるしくみは、<a href="hakudaku-riyu.html">温泉が白くなる理由</a>で、ほかの色とあわせて紹介しています。</p>',
+    "gantetsu-sen": '\n    <p class="art-p">湯の色が変わるしくみは、<a href="hakudaku-riyu.html">温泉が白くなる理由</a>で、ほかの色とあわせて紹介しています。画面の湯船で色の変わり方を見る<a href="yu-no-iro.html">湯の色あそび</a>もあります。</p>',
+    "ganyouso-sen": '\n    <p class="art-p">湯の色が変わるしくみは、<a href="hakudaku-riyu.html">温泉が白くなる理由</a>で、ほかの色とあわせて紹介しています。画面の湯船で色の変わり方を見る<a href="yu-no-iro.html">湯の色あそび</a>もあります。</p>',
 }
 
 

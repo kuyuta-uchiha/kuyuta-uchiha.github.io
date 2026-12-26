@@ -84,8 +84,14 @@ def ichinichi(yz, d):
         m = m if m and m[2] else None
         if m:
             gyou.append(("michi", toku[k]["toku"]["lab"], [m[1] + "まで、", m[2]]))
+        elif toku.get(k, {}).get("tokyo"):   # 駅までの時間（一覧の「東京から」と同じ数字）
+            de, tsuki, ji = toku[k]["tokyo"]
+            gyou.append(("michi", (de.removesuffix("駅") + "から"), [tsuki + "まで、", ji]))
         if v.get("mae"):   # 知らずに行くと困ること（混浴など）。月に関わらず出す
             gyou.append(("mae", "行く前に", v["mae"]))
+        # 60分をこえる時間は「1時間15分」の形にそろえる
+        jikan = lambda q: re.sub(r"(?<![時間\d])(\d{2,3})分", lambda m: m[0] if int(m[1]) < 60 else f"{int(m[1]) // 60}時間" + (f"{int(m[1]) % 60}分" if int(m[1]) % 60 else ""), q)
+        gyou = [(q, lab, list(map(jikan, m))) if q == "michi" else (q, lab, m) for q, lab, m in gyou]
         out[k] = [[lab, m] + ([ki[q][k]] if k in ki.get(q, {}) else []) for q, lab, m in gyou if ki.get(q, {}).get(k) != []]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
