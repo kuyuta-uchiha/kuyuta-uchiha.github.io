@@ -2,7 +2,7 @@
    朱色は「印」と「押してほしい大事な所」だけ: はんこ、予約のボタン、「診断する」ボタン、地図の点。
    例外: 「湯の色を、ためしてみる」の「家でまねをしない」の注意は、ふつうの赤い字 #d32f2f（2026-12-25 本人指示。安全の注意なので）。
    ほかは墨色。リンクは墨色＋下線で見分ける。入れるのは _tools/yz.py（<!--yz:iro--> の行は手で直さない）。 */
-:root{--shu:#8a3a1a;--sage:#1c1008;}
+:root{--shu:#8a3a1a;--sage:#1c1008;--sage-l:#7d5f34;}
 
 /* 朱色を残す所: 予約 */
 .booking-box{border-color:rgba(138,58,26,.2);}
@@ -314,3 +314,12 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 .list-row.ari .list-e.maru{right:42px;}.kisetsu li img.maru{right:14px;}
 @media(max-width:800px){.list-row.ari .list-e.maru{width:72px;height:72px;right:36px;}}
 .ittou-e.maru{max-width:200px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+/* 診断のタイプのページ：タイプ名を大きく、泉質の名前を小さく */
+h1.art-hero-title.shi>.ph:first-child:has(+br+em){font-size:1em;letter-spacing:.05em;line-height:1.35;margin-bottom:.2em;}
+h1.art-hero-title.shi em{font-size:.5em;letter-spacing:.12em;}
+/* トップの今日のクイズ：その場で答える */
+.kq-c{display:grid;gap:10px;margin-top:18px;max-width:440px;}
+.kq-c button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 18px;border:1px solid rgba(28,16,8,.35);border-radius:2px;background:#fff;font:inherit;font-size:17px;line-height:1.5;color:#1c1008;text-align:left;cursor:pointer;}
+.kq-c button:disabled{cursor:default;color:#5a3e1a;}.kq-c button.ok{border:2px solid #1c1008;color:#1c1008;font-weight:500;}
+.kq-c small{flex:none;font-size:15px;}
+.kq-ex{margin-top:18px;font-size:17px;line-height:1.85;max-width:440px;}.kq-ex a{display:inline-block;margin-top:8px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}

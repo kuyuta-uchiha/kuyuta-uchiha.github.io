@@ -287,7 +287,7 @@ def build_quiz():
     地理（どの都道府県か）の問題は作らない（2026-12-25 本人指示）。
     問題は、サイトのページに出典つきで書いてある内容だけ。kakunin の文が、そのページに実際にあるかを照合する。
     答えのあとに、そのページへ1本つなぐ。
-    トップには、問題文だけを入れる（今日の1問の入口。答えるのはクイズのページ）。"""
+    トップには、今日の1問を入れる。その場で答えられて、続きはクイズのページ（#tsuzuki で2問目から）。"""
     items = json.loads(read("_tools/quiz.json"))["items"]
     honbun = {}
     tabi = json.loads(read("_tools/tabi.json"))
@@ -327,7 +327,10 @@ def build_quiz():
     a, b = "/*yz:quiz*/\n", "/*/yz:quiz*/"
     i, j = s.index(a) + len(a), s.index(b)
     write(QUIZ_PAGE, s[:i] + js + s[j:])
-    # トップの入口には問題文だけ。並びはクイズのページと同じにする（同じ日に、同じ問題が出る）
+    # トップには問題文だけを書いておき、選ぶ言葉と答えは js/kyou-quiz.json から読む（その場で答えられる）。並びはクイズのページと同じにする
+    kj = J([{k: out[i][k] for k in ("q", "c", "a", "ex", "u", "l")} for i in kyou]) + "\n"
+    if not os.path.exists(os.path.join(ROOT, "js/kyou-quiz.json")) or read("js/kyou-quiz.json") != kj:
+        write("js/kyou-quiz.json", kj)
     s = read("index.html")
     a, b = "/*yz:quizq*/\n", "/*/yz:quizq*/"
     i, j = s.index(a) + len(a), s.index(b)

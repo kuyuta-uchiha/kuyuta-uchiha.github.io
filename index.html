@@ -217,7 +217,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .nokoshi b{display:block;font-size:18px;font-weight:500;color:#1c1008;}
 .nokoshi i{font-style:normal;display:inline-block;}
 .nokoshi a{display:inline-block;margin-right:16px;padding:8px 0;color:#1c1008;text-decoration:underline;text-underline-offset:5px;}
-.ittou[hidden],.kq[hidden]{display:none;}
+.ittou[hidden],.kq[hidden],.kq-btn[hidden]{display:none;}
 .ittou-label{font-size:15px;letter-spacing:3px;color:var(--ink);font-weight:700;line-height:1.6;margin-bottom:10px;}
 .ittou-name{font-size:clamp(24px,2.6vw,28px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:6px;}
 .ittou-name small{font-size:16px;font-weight:500;color:var(--mist);margin-left:12px;white-space:nowrap;}
@@ -638,8 +638,23 @@ const QUIZ_Q=["草津温泉の「湯もみ」。何のために、湯をもむ�
   if(!e||!QUIZ_Q.length)return;
   const d=Math.floor((Date.now()+10800000)/86400000);
   yzBun(document.getElementById('kqQ'),QUIZ_Q[d%QUIZ_Q.length]);
-  document.getElementById('kqBtn').addEventListener('click',()=>{if(window.gtag)gtag('event','quiz_teaser_click');});
+  const kb=document.getElementById('kqBtn');
+  kb.addEventListener('click',()=>{if(window.gtag)gtag('event','quiz_teaser_click');});
   e.hidden=false;
+  /* その場で答える。読みこめないときは、いままでどおりクイズのページへ */
+  fetch('js/kyou-quiz.json').then(r=>r.json()).then(L=>{
+    const it=L.find(x=>x.q===QUIZ_Q[d%QUIZ_Q.length]);if(!it)return;
+    const c=document.createElement('div'),ex=document.createElement('p');c.className='kq-c';ex.className='kq-ex';ex.hidden=true;ex.setAttribute('role','status');
+    const siru=(b,t)=>{const s=document.createElement('small');s.textContent=t;b.appendChild(s);};
+    it.c.forEach((t,i)=>{const b=document.createElement('button');b.type='button';const s=document.createElement('span');yzBun(s,t);b.appendChild(s);c.appendChild(b);
+      b.addEventListener('click',()=>{const bs=[...c.children],ok=i===it.a;bs.forEach(x=>x.disabled=true);bs[it.a].classList.add('ok');siru(bs[it.a],'正解');if(!ok)siru(b,'えらんだ答え');
+        const w=document.createElement('span');yzBun(w,it.ex);const a=document.createElement('a');a.href=it.u;a.textContent=it.l;ex.append(w,document.createElement('br'),a);ex.hidden=false;
+        kb.textContent='つづけて、もう1問　→';kb.href='quiz.html#tsuzuki';kb.hidden=false;
+        /* 正解の数は、クイズのページと同じ所に残す（このブラウザの中だけ） */
+        if(ok)try{let h=5381;for(const z of it.q)h=(h*33^z.codePointAt(0))>>>0;h=h.toString(36);const m=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');if(Array.isArray(m)&&!m.includes(h)){m.push(h);localStorage.setItem('quiz_seikai',JSON.stringify(m));}}catch(z){}
+        if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:1});});});
+    kb.hidden=true;kb.before(c,ex);
+  }).catch(()=>{});
 })();
 /* 今日の温泉豆知識（日付で1つずつ）。中身は _tools/senshitsu.json（出典つきで確認済みの泉質データ）から yz.py build が作る。手で書き足さない */
 /*yz:trivia*/

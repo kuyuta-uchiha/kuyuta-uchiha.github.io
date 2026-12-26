@@ -260,7 +260,7 @@ def _narabe(yz, x, k, v, ko, nue):
             wh = re.search(r'width="\d+" height="\d+"', ko[fig[0]])[0]
             pic = f'<div class="tb-yoru-e"><img src="{src}" alt="" {wh} loading="lazy" decoding="async"><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
-                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else TSUKI)}</section>")
+                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else TSUKI.replace('tb-tsuki', 'tb-tsuki hoshi') if '星' in ''.join(y['midashi']) + ''.join(y['bun']) else TSUKI)}</section>")
     # 気持ちが動いたすぐあとに、残す所（はんこの下にも同じボタンがある。動きは js/yumeguri.js）
     o.append('<div class="tb-s tb-nokosu"><p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></div>')
     if ato["visit"]:
