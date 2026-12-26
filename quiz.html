@@ -60,6 +60,11 @@ body main .art-section:first-child{border-top:0;padding-top:0;}
 .qz-maru[hidden]{display:none;}
 .qz-maru{flex:none;width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid rgba(138,58,26,.18);overflow:hidden;}
 .qz-maru img{width:142%;max-width:none;height:auto;margin:-23% 0 0 -21%;display:block;}
+.qz-yu{display:flex;align-items:center;gap:20px;margin-top:28px;}
+.qz-yu svg{flex:none;}
+.qz-yu .qz-tamari{margin:0;}
+.qz-yu-mizu{transition:transform 1.4s cubic-bezier(.3,.7,.3,1),fill .6s;}
+@media(prefers-reduced-motion:reduce){.qz-yu-mizu{transition:none;}}
 .qz-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px;scroll-margin-bottom:20px;}
 .qz-foot[hidden]{display:none;}
 .qz-next{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:230px;padding:10px 32px;border:0;border-radius:8px;background:var(--sage);color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;}
@@ -108,7 +113,6 @@ body main .art-section:first-child{border-top:0;padding-top:0;}
         <div class="qz-maru" id="qzMae"><img src="img/yuzu-normal-mono.webp" alt="" width="640" height="640"></div>
       </div>
       <p class="qz-hint" id="qzHint">答えを1つ、えらんでください。</p>
-      <p class="qz-hint qz-tamari" id="qzTamari" hidden></p>
       <div class="qz-choices" id="qzChoices"></div>
       <div class="qz-res" id="qzRes" hidden aria-live="polite">
         <div class="qz-res-top">
@@ -117,6 +121,10 @@ body main .art-section:first-child{border-top:0;padding-top:0;}
         </div>
         <p class="qz-res-ex" id="qzEx"></p>
         <p class="qz-res-link"><a id="qzLink" href="onsen-list.html"></a></p>
+      </div>
+      <div class="qz-yu" id="qzYu" hidden>
+        <svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><defs><clipPath id="qzFuchi"><circle cx="48" cy="48" r="41"/></clipPath></defs><circle cx="48" cy="48" r="46" fill="#fbf6ea" stroke="#6d563c" stroke-width="3"/><g clip-path="url(#qzFuchi)"><g class="qz-yu-mizu" id="qzMizu"><path d="M-48 6q12 -7 24 0t24 0t24 0t24 0t24 0t24 0t24 0V110H-48Z"/><path d="M8 24q8 -4 16 0t16 0M44 42q8 -4 16 0t16 0M20 62q8 -4 16 0t16 0" fill="none" stroke="#fffdf6" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></g></svg>
+        <p class="qz-hint qz-tamari" id="qzTamari"></p>
       </div>
       <div class="qz-foot" id="qzFoot" hidden>
         <p class="qz-score" id="qzScore" hidden></p>
@@ -242,7 +250,7 @@ const QUIZ=[
   function oku(el,t){el.textContent='';if(t.length<12){el.textContent=t;return;}
     const H=/[ぁ-ゖ]/,E=/[、。？・」]/,S=/[一-龠々ァ-ヶA-Za-z0-9「]/,c=[];let cur='',q=-1;
     for(let i=0;i<t.length;i++){const a=t[i-1],b=t[i];
-      if(cur&&i>q&&!/[ごお]/.test(a)&&!(b==='出'&&/[きし]/.test(a))&&(((H.test(a)||E.test(a))&&S.test(b))||(/[、。？]/.test(a)&&!/[、。？」]/.test(b))||(b==='「'&&a!=='（'))){c.push(cur);cur='';}
+      if(cur&&i>q&&!/[ごお]/.test(a)&&!(b==='出'&&/[きし]/.test(a))&&b!=='日'&&(((H.test(a)||E.test(a))&&S.test(b))||(/[、。？]/.test(a)&&!/[、。？」]/.test(b))||(b==='「'&&a!=='（'))){c.push(cur);cur='';}
       if(b==='「'){const j=t.indexOf('」',i);if(j-i<=10)q=j;}
       cur+=b;}
     c.push(cur);if(c.length>1&&c[c.length-1].length<5){const z=c.pop();c[c.length-1]+=z;}
@@ -259,7 +267,12 @@ const QUIZ=[
   const sirusi=q=>{let h=5381;for(const c of q)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36);};
   const ima=new Set(QUIZ.map(x=>sirusi(x.q)));
   const toita=()=>{try{const a=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');return Array.isArray(a)?a.filter(x=>ima.has(x)):[];}catch(e){return [];}};
-  function tamari(){const n=toita().length,e=$('qzTamari');oku(e,n>=N?'全'+N+'問、すべてに正解しました。':n?'全'+N+'問のうち、'+n+'問に正解しています。':'全'+N+'問。何問でも、つづけて遊べます。');e.hidden=false;}
+  /* 正解すると湯船に湯がたまる。10問でいっぱいになり、呼び名がつく。次の湯船は、湯の色が変わる */
+  const YOBINA=['足湯の人','朝風呂の人','外湯めぐりの人','長湯の人','湯治の人','秘湯の人','湯けむりの人'],IRO=['#cfe0da','#e2dcc6','#cb8a55','#a9cfb3','#c9dfe2','#b9b6ae','#e3c98f','#9fc3c6'];
+  function tamari(ima){const n=toita().length,zen=n>=N,hai=Math.floor(n/10),mitu=zen||(ima&&n>0&&n%10===0),m=mitu?10:n%10,e=$('qzTamari'),na=zen?'湯守（ゆもり）':YOBINA[Math.min(hai,YOBINA.length)-1];
+    $('qzMizu').style.fill=IRO[(mitu?Math.max(0,hai-1):hai)%IRO.length];$('qzMizu').style.transform='translateY('+(m>9?0:m?84-m*7.6:100)+'px)';
+    const bun=zen?['全'+N+'問、すべてに正解しました。','呼び名は「'+na+'」です。']:mitu?['湯船が、いっぱいになりました。','呼び名は「'+na+'」です。']:!n?['全'+N+'問。','正解すると、湯船に湯がたまります。']:['全'+N+'問のうち、'+n+'問に正解。'].concat(hai?['呼び名は「'+na+'」。']:[],['あと'+(Math.min(10*(hai+1),N)-n)+'問で、いっぱい。']);
+    e.textContent='';bun.forEach(t=>{const g=document.createElement('span');g.style.display='block';oku(g,t);e.appendChild(g);});$('qzYu').hidden=false;}
   const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(){
     const item=QUIZ[(QUIZ_KYOU[d%QUIZ_KYOU.length]+k*step)%N],box=$('qzChoices');
@@ -281,7 +294,7 @@ const QUIZ=[
     bs[item.a].classList.add('is-correct');mark(bs[item.a],'正解');
     if(!ok){bs[i].classList.add('is-wrong');mark(bs[i],'えらんだ答え');}
     done++;if(ok){right++;const a=toita(),h=sirusi(item.q);if(!a.includes(h)){a.push(h);try{localStorage.setItem('quiz_seikai',JSON.stringify(a));}catch(e){}}}
-    tamari();
+    tamari(ok);
     const h=$('qzHead');h.textContent='';(ok?['正解です。']:['ざんねん、','不正解です。']).forEach(x=>{const e=document.createElement('span');e.textContent=x;h.appendChild(e);});
     oku($('qzEx'),item.ex);
     const a=$('qzLink');a.href=item.u;a.textContent=item.l+'　→';
@@ -289,7 +302,6 @@ const QUIZ=[
     $('qzYuzu').src=ok?'img/yuzu-happy-mono.webp':'img/yuzu-sad-mono.webp';
     $('qzRes').hidden=false;
     const s=$('qzScore');
-    if(done>=2){s.textContent='ここまで '+done+'問中、'+right+'問正解';s.hidden=false;}
     if(done>=N){$('qzNext').hidden=true;s.textContent='すべての問題に答えました。'+done+'問中、'+right+'問正解';s.hidden=false;}
     $('qzFoot').hidden=false;
     if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:done});

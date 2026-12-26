@@ -6,6 +6,8 @@ import json
 import math
 import random
 
+import mono
+
 YU = {"hai": ("#dcdad3", "#aeaba1"), "shiro": ("#f4f2e8", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
       "midori": ("#c6dfca", "#78a78b"), "sumi": ("#dfe9e4", "#a9c1bb"), "": ("#ece6d6", "#cbc3ae")}
 INK = "#2b2118"
@@ -19,7 +21,7 @@ class E:
     """1枚の絵。400×400。"""
     def __init__(s, slug, yu):
         s.r = random.Random("kei-" + slug)
-        s.o, s.yu = [], yu
+        s.o, s.yu, s.tsuki_nashi = [], yu, False
 
     def p(s, d, fill="none", st="", w=0, op=1, x=""):
         s.o.append(f'<path d="{d}" fill="{fill}"' + (f' stroke="{st}" stroke-width="{_f(w)}" stroke-linecap="round" stroke-linejoin="round"' if st else "") + (f' opacity="{op}"' if op != 1 else "") + x + "/>")
@@ -37,7 +39,8 @@ class E:
                    '<rect width="400" height="400" fill="url(#s)"/>')
 
     def hi(s, x, y, r=26):
-        s.c(x, y, r, "#fbf5e9")
+        if not s.tsuki_nashi:
+            s.c(x, y, r, "#fbf5e9")
 
     def kiri(s, y, h=46):
         s.o.append(f'<rect y="{_f(y)}" width="400" height="{_f(h)}" fill="url(#k)"/>')
@@ -216,6 +219,9 @@ def tani(g, a):
             x = g.r.uniform(0, 118) if m else g.r.uniform(282, 400)
             y = (150 + x * .5 if m else 146 + (400 - x) * .5) + g.r.uniform(8, 96)
             g.maru(x, y, g.r.uniform(8, 14), g.r.choice(("#b5673a", "#c98a45", "#a4512f", "#d2a45c", "#8d6a3c")))
+    if "yuki" in a:
+        for _ in range(60):
+            g.c(g.r.uniform(10, 390), g.r.uniform(30, 290), g.r.uniform(1.8, 4), "#fffdf6", .95)
     if "yuge" in a:
         for x, y in ((176, 286), (204, 268), (236, 290), (214, 300)):
             g.kemuri(x, y, 66, .8, 18)
@@ -226,7 +232,7 @@ def tani(g, a):
         y = 226
         if "tsuri" in a:
             g.p(f"M112 {y - 26}Q203 {y + 34} 292 {y - 26}", "none", INK, 2.6)
-            g.p(f"M112 {y - 6}Q203 {y + 46} 292 {y - 6}", "none", INK, 4)
+            g.p(f"M112 {y - 6}Q203 {y + 46} 292 {y - 6}", "none", "#a4512f" if "aka" in a else INK, 6 if "aka" in a else 4)
             for i in range(1, 12):
                 t = i / 12
                 x = 112 + 180 * t
@@ -272,6 +278,8 @@ def takiba(g, a):
     g.nami(278, 300, 7)
     for x, y, r in ((66, 288, 24), (108, 296, 15), (342, 290, 26), (300, 298, 14)):
         g.p(f"M{x - r} {y + 8}q{_f(r * .2)} {-r} {r} {-r}t{r} {r}Z", "#5a5446", INK, 1.2)
+    if "yado" in a:
+        g.ie(252, 288, 62, 34)
     t = 150 if "hiroi" in a else 136 if "san" in a else 96
     g.mori(0, 9, (26, 46), (-4, 118), "#3f3d30", lambda x: t + 8)
     g.mori(0, 9, (26, 46), (282, 404), "#3f3d30", lambda x: t + 6)
@@ -446,9 +454,17 @@ KATA = {"umi": umi, "mizuumi": mizuumi, "tani": tani, "taki": takiba, "kazan": k
 def kaku(slug, v):
     k, *a = v["kei"]["k"].split()
     g = E(slug, (v.get("iro") or {}).get("k", ""))
-    g.sora()
+    m = v["kei"].get("mono", "")
+    if m in ("hoshi", "hanabi"):   # 夜空
+        g.sora("#75818a", "#33404f")
+        g.tsuki_nashi = m == "hanabi"
+        g.o.append(mono.sora(m, g.r))
+    else:
+        g.sora()
     KATA[k](g, a)
     g.yubune()
+    if m in mono.MONO:
+        g.o.append(mono.oku(m, g.r.random() < .6))
     return g.svg()
 
 

@@ -4,13 +4,16 @@
   python3 _tools/maru.py            まだ無い分だけ作る
   python3 _tools/maru.py kusatsu    作り直す
 Pillow（python3 -m pip install pillow）が要る。組み立て（yz.py）では使わない。
-線の多い所を自動でさがして四角く切り取り、墨と生成りの2色にする。よその絵は使わない。
+線の多い所を自動でさがして四角く切り取り、焦茶の線と、淡い空の色の地にする。よその絵は使わない。
 """
 import glob
 import os
+import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+SORA = (((227, 212, 186), (246, 237, 221)), ((205, 211, 205), (243, 238, 226)), ((226, 200, 174), (247, 234, 217)), ((215, 211, 189), (245, 239, 223)))
 
 
 def tsukuru(f, out, s=228):
@@ -26,7 +29,13 @@ def tsukuru(f, out, s=228):
                   for x in range(0, w - q + 1, 2) for y in range(0, h - q + 1, 2))
     c = g.crop((x * 8, y * 8, (x + q) * 8, (y + q) * 8)).filter(ImageFilter.MinFilter(3)).resize((s, s), Image.LANCZOS)
     c = ImageOps.autocontrast(c, cutoff=(1, 20)).point(lambda v: int(255 * (v / 255) ** 1.7))
-    ImageOps.colorize(c, (40, 26, 14), (247, 241, 232)).save(out, quality=82)
+    # 地の色は、丸窓の景色（kei.py）と同じ空の色。上から下へ淡くする。どの色かは名前で決まり、毎回おなじ
+    ue, shita = random.Random("maru-" + os.path.basename(f)).choice(SORA)
+    ji = Image.new("RGB", (1, s))
+    for n in range(s):
+        t = min(1, n / (s * .7))
+        ji.putpixel((0, n), tuple(round(a + (b - a) * t) for a, b in zip(ue, shita)))
+    Image.composite(ji.resize((s, s)), Image.new("RGB", (s, s), (66, 49, 33)), c).save(out, quality=84)
 
 
 if __name__ == "__main__":

@@ -44,14 +44,16 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #articles{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);}
 .art-in{max-width:1100px;margin:0 auto;}
 .art-list{}
-.art-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(28,16,8,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
+.art-row{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid rgba(28,16,8,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
 .art-row:hover{opacity:.7;}
+.art-row img{flex:none;width:76px;height:76px;border-radius:50%;}
+.art-row-m{display:flex;flex-direction:column;gap:2px;}
 .art-row-date{font-size:15px;color:var(--ink);flex-shrink:0;}
 .art-row-tag{font-size:15px;padding:3px 10px;border-radius:0;background:rgba(138,58,26,.1);color:var(--sage);white-space:nowrap;flex-shrink:0;}
 .art-row-title{font-size:20px;line-height:1.7;font-weight:500;}
 @media(max-width:800px){
   #articles{padding-left:6vw;padding-right:6vw;}
-  .art-row{flex-wrap:wrap;align-items:flex-start;gap:6px 10px;}
+  .art-row{gap:16px;}
   .art-row-title{font-size:17px;width:100%;order:3;line-height:1.6;}
   .art-row-date{font-size:15px;}
   .art-row-tag{font-size:15px;}
@@ -750,7 +752,7 @@ const TRIVIA=[
 <section id="articles">
   <div class="art-in">
     <div class="sec-head"><h2>読みもの</h2><a href="articles/">読みものを全部見る　→</a></div>
-    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">白い温泉は、なぜ<wbr class="m">白い？<wbr class="m"> 湧いたときは<wbr class="m">透明だった湯の話</span></a><a class="art-row" href="articles/kusatsu-manza-chigai.html"><span class="art-row-date">2026.12.22</span><span class="art-row-title">草津と<wbr class="m">万座の<wbr class="m">違いは？<wbr class="m"> 白くにごる<wbr class="m">湯なら、<wbr class="m">どっち？</span></a><a class="art-row" href="articles/yukata-kikata.html"><span class="art-row-date">2026.12.21</span><span class="art-row-title">浴衣の<wbr class="m">着方 —<wbr class="m"> どっちが上？<wbr class="m"> 帯の<wbr class="m">結び方も、絵で<wbr class="m">見ながら</span></a><!--/yz:kiji--></div>
+    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><img src="img/maru/hakudaku-riyu.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.23</span><span class="art-row-title">白い温泉は、なぜ<wbr class="m">白い？<wbr class="m"> 湧いたときは<wbr class="m">透明だった湯の話</span></span></a><a class="art-row" href="articles/kusatsu-manza-chigai.html"><img src="img/maru/kusatsu-manza-chigai.webp" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.22</span><span class="art-row-title">草津と<wbr class="m">万座の<wbr class="m">違いは？<wbr class="m"> 白くにごる<wbr class="m">湯なら、<wbr class="m">どっち？</span></span></a><a class="art-row" href="articles/yukata-kikata.html"><img src="img/maru/yukata-kikata.webp" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.21</span><span class="art-row-title">浴衣の<wbr class="m">着方 —<wbr class="m"> どっちが上？<wbr class="m"> 帯の<wbr class="m">結び方も、絵で<wbr class="m">見ながら</span></span></a><!--/yz:kiji--></div>
   </div>
 </section>
 
@@ -1091,7 +1093,7 @@ function displayResult(key,opt){
     // 選ばなかったほうの過ごし方を先に、同じ過ごし方のほかの所をあとに出す
     [[PLACE[plObj.k==='a'?'b':'a'],shuf(all.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',shuf(all.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
       const lbl=document.createElement('span');lbl.style.cssText='flex-basis:100%;font-size:15px;letter-spacing:2px;color:#5a3e1a;'+(i?'margin-top:8px;':'');lbl.textContent=g[0];otherEl.appendChild(lbl);
-      g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t+(fu(p)?'冬のあいだは、行けないことがあります。':''));otherEl.appendChild(h);});});
+      g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;const kn=document.createElement('small');kn.style.cssText='display:inline-block;margin-left:8px;font-size:15px;';kn.textContent=p.p;a.appendChild(kn);otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t+(fu(p)?'冬のあいだは、行けないことがあります。':''));otherEl.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}
   document.getElementById('rBookNa').textContent=plObj.n;
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';

@@ -75,7 +75,7 @@ def ichinichi(yz, d):
     for k, v in t.items():
         if k == "_note":
             continue
-        gyou = [("tsuku", "着いたら", v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
+        gyou = [("tsuku", v["tsuku"]["lab"], v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
         if v.get("yoru"):
             gyou.append(("yoru", v["yoru"].get("lab") or "日が暮れたら", v["yoru"]["midashi"]))
         # 最初の文に、区間と時間が1つずつのときだけ出す（乗りかえのある行き方で、途中の区間の時間を出さない）
@@ -86,6 +86,13 @@ def ichinichi(yz, d):
             gyou.append(("michi", toku[k]["toku"]["lab"], [m[1] + "まで、", m[2]]))
         out[k] = [[lab, m] + ([ki[q][k]] if k in ki.get(q, {}) else []) for q, lab, m in gyou if ki.get(q, {}).get(k) != []]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def maru_e(yz, u):
+    """温泉地の丸い絵。その土地の絵の切り抜き（img/maru）か、丸窓の景色（img/kei）"""
+    f = f"img/maru/{u[:-5]}.webp"
+    f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/{u[:-5]}.svg"
+    return f'<img src="../{f}" alt="" width="84" height="84" loading="lazy" decoding="async">'
 
 
 def js_chi(rows):
@@ -108,7 +115,7 @@ def nigori(yz, rows):
     """「温泉が白くなる理由」に、診断で「白くにごっている」に当たる温泉地を並べる"""
     f, a, b = "articles/hakudaku-riyu.html", "<!--yz:nigori-->", "<!--/yz:nigori-->"
     s = yz.read(f)
-    li = "".join(f'<li><a href="../{e(r["u"])}">{e(r["n"])}</a><small>{e(r["p"])}</small><p>{yz.kire(r["t"])}</p></li>' for r in rows if r["c"] == "milky")
+    li = "".join(f'<li>{maru_e(yz, r["u"])}<a href="../{e(r["u"])}">{e(r["n"])}</a><small>{e(r["p"])}</small><p>{yz.kire(r["t"])}</p></li>' for r in rows if r["c"] == "milky")
     yz.write(f, s[:s.index(a) + len(a)] + f'<ul class="nigori">{li}</ul>' + s[s.index(b):])
 
 
@@ -131,7 +138,7 @@ def page(yz, t, types, tpl, refs, sen_names):
         "desc": e(f"{t['copy']} そんなあなたに合いそうなのは、{'、'.join(p['n'] for p in t['places'])}。5つの質問に答えるだけの温泉泉質診断です。友だちや家族は、どのタイプでしょう。"),
         "key": t["key"], "name": e(t["name"]), "sense": e(t["sense"]), "copy": "".join(f"<span>{e(x)}</span>" for x in re.findall("[^、。]+[、。]?", t["copy"])), "why": e(t["why"]),
         "sen": t["sen"], "sen_name": e(sen_names[t["sen"]]),
-        "places": "".join(f'<li><a href="../{e(p["u"])}">{e(p["n"])}</a><small>{e(prefs[p["u"]])}</small><p>{yz.kire(hito[p["u"][6:-5]]["t"])}</p></li>' for p in t["places"]),
+        "places": "".join(f'<li>{maru_e(yz, p["u"])}<a href="../{e(p["u"])}">{e(p["n"])}</a><small>{e(prefs[p["u"]])}</small><p>{yz.kire(hito[p["u"][6:-5]]["t"])}</p></li>' for p in t["places"]),
         "others": "".join(f'<a href="{o["key"]}.html">{e(o["name"])}<small>{e(o["sense"])}</small></a>' for o in types if o["key"] != t["key"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(x)}</a></li>' for x, u in refs),
         "header": yomimono.header("../", "../articles/"), "footer": yomimono.footer("../", "../articles/"),

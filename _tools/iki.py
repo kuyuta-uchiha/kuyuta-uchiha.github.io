@@ -90,7 +90,8 @@ def build(yz):
         j = s.index("</ul>", i)
         tasu, mita = "", set(re.findall(r'href="([^"]+)"', s[i:j]))
         for u, t in re.findall(r'<a href="(http[^"]+)"[^>]*>(.*?)</a>', "".join(re.findall(r'<p class="iki-src">.*?</p>', s, re.S))):
-            if u not in mita:
+            kagi = lambda x: re.sub(r"^https?://(www\.)?", "", x).rstrip("/")   # http と https、www の有り無しは同じページとして数える
+            if kagi(u) not in {kagi(x) for x in mita}:
                 mita.add(u)
                 tasu += f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>'
         if tasu:

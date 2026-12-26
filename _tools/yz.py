@@ -739,7 +739,12 @@ def build_oshirase():
         s = read(p)
         t = ire(s, "oshirase", gyo("news-item", "news-item-date", "news-item-title", l) if p == "news.html" else gyo("news-row", "news-date", "news-title", l))
         if p == "index.html":
-            t = ire(t, "kiji", gyo("art-row", "art-row-date", "art-row-title", d["articles"][:3]))
+            def maru(u):   # 読みもの一覧と同じ、丸い絵
+                na = os.path.basename(u)[:-5]
+                na = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho"}.get(na, na)
+                f = next((f"img/maru/{na}.{z}" for z in ("webp", "svg") if os.path.exists(os.path.join(ROOT, f"img/maru/{na}.{z}"))), "")
+                return f'<img src="{f}" alt="" width="76" height="76" loading="lazy" decoding="async">' if f else ""
+            t = ire(t, "kiji", "".join(f'<a class="art-row" href="{x["url"]}">{maru(x["url"])}<span class="art-row-m"><span class="art-row-date">{x["date"].replace("-", ".")}</span><span class="art-row-title">{esc(x["title"])}</span></span></a>' for x in d["articles"][:3]))
         if t != s:
             write(p, t)
 

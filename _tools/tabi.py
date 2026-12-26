@@ -8,6 +8,7 @@
 """
 import html
 import json
+import os
 import re
 from html.parser import HTMLParser
 
@@ -18,7 +19,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=2">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=3">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -103,6 +104,9 @@ TSUKI = '<div class="tb-tsuki" aria-hidden="true"></div>'
 def _chui(x):
     """酸性泉と硫黄泉は、避けるとされる人への断りを、折りたたみの外にも出す（環境省の基準）。"""
     y = "と".join(n for n in ("酸性泉", "硫黄泉") if n in x["type"])
+    # 泉質の一覧に「酸性泉」と書いていなくても、酸性の強い湯がある温泉地（根拠はその温泉地のページの表）
+    y = {"onsen-naruko.html": "酸性泉と硫黄泉", "onsen-noboribetsu.html": "酸性泉と硫黄泉", "onsen-nyuto.html": "硫黄泉と、酸性の強い湯", "onsen-hakone.html": "硫黄泉と、酸性の強い湯",
+         "onsen-dokusawa.html": "酸性の強い湯"}.get(x.get("url"), y)
     return f'<p class="tb-kotowari">{y}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。</p>' if y else ""
 
 
@@ -169,8 +173,32 @@ def michi(v):
     return f'<ol class="tb-michi">{out}</ol>'
 
 
+def _tsugi(yz, d, xs):
+    """ページの終わりの「つぎの一湯」。同じ泉質で、別の地方の温泉地を1つ。どのページからも1回ずつ選ばれるように、離して選ぶ。"""
+    out, tsukatta = {}, {}
+    kata = lambda x: set(x["type"].replace("（", "・").replace("）", "").split("・"))
+    for x in xs:
+        kou = sorted((y for y in xs if y["url"] != x["url"] and y["region"] != x["region"] and kata(x) & kata(y)),
+                     key=lambda y: (tsukatta.get(y["url"], 0), -len(kata(x) & kata(y)) / len(kata(x) | kata(y)), y["url"]))
+        kou = kou or [y for y in xs if y["url"] != x["url"] and y["region"] != x["region"]]
+        y = kou[0]
+        tsukatta[y["url"]] = tsukatta.get(y["url"], 0) + 1
+        out[x["url"]] = (y, bool(kata(x) & kata(y)))
+    return out
+
+
+def _tsugi_html(yz, d, y, onaji):
+    k = y["url"][len("onsen-"):-len(".html")]
+    p = f"img/maru/onsen-{k}.webp"
+    if not os.path.exists(os.path.join(yz.ROOT, p)):
+        p = f"img/kei/onsen-{k}.svg"
+    return (f'<section class="tb-s tb-tsugi"><p class="tb-l">つぎの一湯</p><a href="{y["url"]}"><img src="{p}" alt="" width="132" height="132" loading="lazy" decoding="async">'
+            f'<span><small>{"同じ泉質を、遠くの町で" if onaji else "ちがう泉質も、のぞいてみる"}</small><b>{e(y["name"])}</b><i>{"".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"])}</i></span></a></section>')
+
+
 def kumu(yz):
     d, n = load(yz), 0
+    tsugi = _tsugi(yz, d, yz.onsen_entries())
     for x in yz.onsen_entries():
         url, k = x["url"], x["url"][len("onsen-"):-len(".html")]
         s = yz.read(url)
@@ -184,7 +212,7 @@ def kumu(yz):
         assert m, f"{url}: 部品の外枠が、いつもの形でない"
         ue, shita = _buhin(m[2]), _buhin(m[4])
         ko = [m[1]] + ue + [m[3]] + shita
-        t = _narabe(yz, x, k, v, ko, len(ue))
+        t = _narabe(yz, x, k, v, ko, len(ue)).replace('<div class="tb-pan">', _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
         used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
@@ -324,7 +352,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] if v.get("kei") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"]["mono_moto"]] if v["kei"].get("mono_moto") else []) if v.get("kei") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er
