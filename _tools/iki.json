@@ -382,7 +382,7 @@
  "shima": {
   "densha": "JR中之条駅から路線バスで約40分。東京駅からは高速バスで約3時間30分です。",
   "kuruma": "関越道の渋川伊香保インターから、約40分です。",
-  "chui": "上毛高原駅からは四万温泉への路線バスがありません。",
+  "chui": "上毛高原駅からは四万温泉への路線バスがありません。奥四万湖のまわりの道は、2027年3月26日まで冬の閉鎖中です。",
   "src": "https://nakanojo-kanko.jp/access/",
   "src_name": "中之条町観光協会「アクセス」",
   "src2": "https://www.sekizenkan.co.jp/access/",
@@ -542,7 +542,7 @@
  "masutomi": {
   "densha": "中央線の韮崎駅から「増富温泉」行きのバスに約60分乗って、終点で降ります。",
   "kuruma": "中央道の須玉インターから、約30分です。",
-  "chui": "",
+  "chui": "日帰りの「増富の湯」は休業中で、2027年1月19日に再開の予定です。",
   "src": "https://www.hokuto-kanko.jp/spot/masutomino_yu/",
   "src_name": "北杜市観光協会「増富の湯」",
   "src2": "https://www.city.hokuto.yamanashi.jp/docs/1310.html",

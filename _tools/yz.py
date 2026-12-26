@@ -861,6 +861,8 @@ def build_midashi(add):
 
 
 def build():
+    import tabi
+    tabi.hodoku(sys.modules[__name__])   # 温泉地ページを、もとの並びに戻してから始める（ほかの道具は、もとの並びで動く）
     build_midashi(False)
     import senshitsu
     total = build_static_list()
@@ -906,6 +908,7 @@ def build():
     build_header()
     build_moji()
     print(f"build: 見出しの折り返し {build_midashi(True)} ページ")
+    print(f"build: 旅の並び {tabi.kumu(sys.modules[__name__])} ページ（_tools/tabi.json から）")
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
     print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")
@@ -1030,6 +1033,8 @@ def lint():
     errs += yumeguri.lint(sys.modules[__name__])
     import sugoshi
     errs += sugoshi.lint(sys.modules[__name__])
+    import tabi
+    errs += tabi.lint(sys.modules[__name__])
     import og
     e, w = og.lint(sys.modules[__name__])
     errs += e

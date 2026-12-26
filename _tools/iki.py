@@ -22,6 +22,8 @@ def _date(d):
 
 def build(yz):
     data = json.loads(yz.read("_tools/iki.json"))
+    import tabi
+    zu = tabi.load(yz)
     n = 0
     for ent in yz.onsen_entries():
         url, name = ent["url"], ent["name"]
@@ -29,15 +31,20 @@ def build(yz):
         s0 = yz.read(url)
         s = re.sub(r"<!--yz:ikiref-->.*?<!--/yz:ikiref-->", "", CHIKA.sub("", MOKUJI.sub("", BLOCK.sub("", s0))), flags=re.S)
         d = data.get(slug, {})
-        rows = "".join(f"<dt>{t}</dt><dd>{e(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k))
+        # 電車とバスは、駅と乗り物の図にできる所は図で出す（_tools/tabi.json の michi。数字が元の文と同じことを確かめる）
+        m = zu.get(slug, {}).get("michi")
+        kazu = lambda t: sorted(set(re.findall(r"\d+", t)))
+        assert not m or kazu("".join(a + b for a, b in m)) == kazu(d.get("densha", "")), f"{slug}: michi の数字が、行き方の文とちがう"
+        rows = "".join(f"<dt>{t}</dt><dd>{e(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and not (m and k == "densha"))
         yado = re.search(r'<div class="booking-box">(.*?)</div>\s*(?:<p class="booking-hoka">.*?</p>|</aside>)', s, re.S)
         assert yado and s.count(ANCHOR) == 1, f"{url}: 宿の欄か、よくある質問の置き場が無い"
         links = "".join(re.findall(r'<a class="booking-link".*?</a>', yado[1], re.S))
         hoka = re.search(r'<p class="booking-hoka">.*?</p>', s, re.S)
         src = "、".join(f'<a href="{e(d[u])}" target="_blank" rel="noopener">{e(d[u + "_name"])}</a>' for u in ("src", "src2") if d.get(u))
-        midashi = f"{name}への行き方" if rows else f"{name}の宿"
+        rows_m = rows or m
+        midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
-                 + (f"      <dl>{rows}</dl>\n      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows else "")
+                 + ((f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + f"      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
@@ -47,7 +54,7 @@ def build(yz):
         k = s.index('<div class="booking-box">')   # 目次は、宿の欄のすぐ上にある
         j = s.rfind("</a>", 0, k)
         assert s.rfind('<div class="toc">', 0, j) > 0, f"{url}: 目次が無い"
-        s = s[:j + 4] + f'\n<!--yz:ikitoc-->      <a href="#iki">{e(midashi)}</a>' + (f'\n      <a href="#yado">{e(name)}の宿を探す</a>' if rows else "") + "<!--/yz:ikitoc-->" + s[j + 4:]
+        s = s[:j + 4] + f'\n<!--yz:ikitoc-->      <a href="#iki">{e(midashi)}</a>' + (f'\n      <a href="#yado">{e(name)}の宿を探す</a>' if rows_m else "") + "<!--/yz:ikitoc-->" + s[j + 4:]
         # 目次の中身は、本文の見出し（id のある h2）から毎回作る。手で直さない
         h2 = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', s[s.index('<div class="art-main">'):s.index("<!--yz:iki-->")], re.S)
         assert len(h2) > 1 and len({i for i, _ in h2}) == len(h2), f"{url}: 見出しの id が足りないか、重なっている"
@@ -56,7 +63,7 @@ def build(yz):
         s = s[:t] + "".join(f'\n      <a href="#{i}">{re.sub("<[^>]+>", "", x).strip()}</a>' for i, x in h2) + "\n" + s[s.index("<!--yz:ikitoc-->"):]
         k = "<!--/yz:card-->\n"
         assert s.count(k) == 1, f"{url}: 湯ふだが無い"
-        s = s.replace(k, k + f'    <!--yz:chika--><a class="chikamichi" href="#iki">{"行き方と宿を見る" if rows else "宿を見る"}</a><!--/yz:chika-->\n')
+        s = s.replace(k, k + f'    <!--yz:chika--><a class="chikamichi" href="#iki">{"行き方と宿を見る" if rows_m else "宿を見る"}</a><!--/yz:chika-->\n')
         # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
         i = s.rindex("参考・出典</h")
         j = s.index("</ul>", i)
@@ -69,5 +76,5 @@ def build(yz):
             s = s[:j] + f"<!--yz:ikiref-->{tasu}<!--/yz:ikiref-->" + s[j:]
         if s != s0:
             yz.write(url, s)
-        n += bool(rows)
+        n += bool(rows_m)
     return n

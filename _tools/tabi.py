@@ -1,0 +1,298 @@
+"""温泉地ページを「昼から夜へ歩く」旅の並びに組む（2026-12-27 本人の了承「最高にいいじゃん」「これで全ページいってよ」）。
+
+- 短い文（縦書きの一言・気分の3行・見せ場・夜・行き方の図）は _tools/tabi.json。ページには手で書かない。根拠（konkyo）はページの文から写したもの。
+- もとの部品は1字も変えずに、置く場所だけを変える。部品ごとに <!--tb:番号--> の印を付けてあり、hodoku() で元の並びに戻る。
+- yz.py build は、初めに hodoku()（ほかの道具は元の並びで動く）、終わりに kumu() を呼ぶ。見た目は css/tabi.css。
+- ページの文（部品の中身）を直すときは、ふつうにその文を直してよい。印と <!--yz:tabi--> の外枠は手で直さない。
+"""
+import html
+import json
+import re
+from html.parser import HTMLParser
+
+e = html.escape
+VOID = {"img", "br", "wbr", "link", "meta", "input", "hr", "source"}
+OPEN_MAIN = '<main class="art-wrap">\n  <div class="art-main art-ue">\n    '
+G1 = "\n  </div>\n\n  "
+G2 = '\n\n  <div class="art-main">\n    '
+G3 = "\n  </div>\n</main>"
+SEP = "\n    "
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=1">\n'
+KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
+HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
+          'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
+          'addEventListener("hashchange",f);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');'
+          'if(a&&a.hash==location.hash)setTimeout(f,0)});f()})()</script>')
+
+
+def load(yz):
+    return {k: v for k, v in json.loads(yz.read("_tools/tabi.json")).items() if not k.startswith("_")}
+
+
+class _Ko(HTMLParser):
+    """いちばん外側の部品の、始まりの位置を集める。"""
+
+    def __init__(self, src):
+        super().__init__(convert_charrefs=False)
+        self.fukasa, self.out, self.gyo = 0, [], [0]
+        for x in src.split("\n"):
+            self.gyo.append(self.gyo[-1] + len(x) + 1)
+        self.feed(src)
+        self.close()
+        assert self.fukasa == 0, "タグの数が合わない"
+
+    def _p(self):
+        a, b = self.getpos()
+        return self.gyo[a - 1] + b
+
+    def handle_starttag(self, t, a):
+        if self.fukasa == 0:
+            self.out.append(self._p())
+        if t not in VOID:
+            self.fukasa += 1
+
+    def handle_startendtag(self, t, a):
+        if self.fukasa == 0:
+            self.out.append(self._p())
+
+    def handle_endtag(self, t):
+        if t not in VOID:
+            self.fukasa -= 1
+
+
+def _buhin(src):
+    """部品に分ける。すぐ前にある始まりの印（<!--yz:x-->）は、その部品に付ける。"""
+    at = []
+    for p in _Ko(src).out:
+        m = re.search(r"(?:<!--(?!/)[^>]*-->\s*)+$", src[:p])
+        at.append(m.start() if m else p)
+    assert not at or not src[:at[0]].strip(), "部品の前に文字がある: " + src[:at[0]][:80]
+    return [src[a:b].strip() for a, b in zip(at, at[1:] + [len(src)])]
+
+
+def _hazusu(s):
+    """並べるときに足した印を外す。"""
+    s = re.sub(r'<span class="tb-r">(.*?)</span>', r"\1", s, flags=re.S)
+    return s.replace('<i class="tb-ma"></i>', "")
+
+
+def _modosu(s):
+    m = KUMI.search(s)
+    if not m:
+        return s
+    ko = {int(a): _hazusu(b) for a, b in re.findall(r"<!--tb:(\d+)-->(.*?)<!--/tb:\1-->", m[0], re.S)}
+    n = [int(x) for x in re.search(r'data-tb="([\d,]+)"', m[0])[1].split(",")]   # 上の部品の数, 全部の数
+    assert sorted(ko) == list(range(n[1])), f"部品の番号がそろわない（{len(ko)}/{n[1]}）"
+    ue, naka = [ko[i] for i in range(1, 1 + n[0])], [ko[i] for i in range(2 + n[0], n[1])]
+    t = ko[0] + "\n\n" + OPEN_MAIN + SEP.join(ue) + G1 + ko[1 + n[0]] + G2 + SEP.join(naka) + G3
+    return s[:m.start()] + t + s[m.end():]
+
+
+def hodoku(yz):
+    for x in yz.onsen_entries():
+        s = yz.read(x["url"])
+        t = re.sub(r"<!--yz:tabicss-->[^\n]*\n", "", _modosu(s))
+        if t != s:
+            yz.write(x["url"], t)
+
+
+def tokoro(loc):
+    """最初の画面に出す所在地。県と市町村だけ（くわしい所在地は、下の表にある）。"""
+    t = re.sub(r"（.*?）", "", loc).strip()
+    t = re.sub(r"^(北海道|.{2,3}?[都府県])[^市町村]*?郡", r"\1", t)
+    m = re.match(r"(?:北海道|.{2,3}?[都府県]) ?(?:四日市市|廿日市市|十日町市|.+?[市町村](?:・[^・]+?[市町村])*)", t)
+    return (m[0] if m else t).replace(" ", "")
+
+
+def _orif(xs):
+    return "".join(f'<span class="tb-n">{e(x)}</span>' for x in xs)
+
+
+def _ori(yz, h):
+    """ことばの途中で折れないように、切れ目に印（<wbr class="m">）を入れる。印は build の初めに外れる（yz.build_midashi）。"""
+    out = "".join(x if x.startswith("<") else yz._midashi_ori(x) for x in re.split(r"(<[^>]+>)", h) if x)
+    # keep-all でも、とじかっこの後ろでは折れる。「が」「の」などが行の頭に落ちないように、かっこの前の字からひとまとまりにする
+    # （長いかたまりは、小さい画面で「。」だけが落ちるので、かっこの後ろで折れるままにする）
+    W = '<wbr class="m">'
+    # 「泊まる日」「凍った日」のように、短い名詞にかかる言葉との間では切らない
+    g = out.split(W)
+    i = 0
+    while i < len(g) - 1:
+        if re.search(r"[るたいうくぐすつぬむぶんなの]$", g[i]) and re.match(r"(?:日|所|人|時|町|村|湯|道|店|宿|前|間|頃|山|川|色|話|名|水|石)(?:[ぁ-ん、。]|$)", g[i + 1]) and len(g[i] + g[i + 1]) <= 14:
+            g[i:i + 2] = [g[i] + g[i + 1]]
+        else:
+            i += 1
+    out = W.join(g)
+    # 短いかぎかっこの中では切らない
+    out = re.sub(r"[「『][^「『」』]{1,40}[」』]", lambda m: m[0].replace(W, "") if len(re.sub(r"<[^>]+>", "", m[0])) <= 11 else m[0], out)
+    maru = lambda g: re.sub(r"[^<>「『（、。」』）]{1,2}[」』）]+[ぁ-ん]{1,2}(?![^<]*</span>)", r'<span class="ow">\g<0></span>', g)
+    return W.join(g if len(re.sub(r"<[^>]+>", "", g)) > 15 else maru(g) for g in out.split(W))
+
+
+def _dan(yz, t):
+    return f"<p>{_ori(yz, e(t))}</p>"
+
+
+def michi(v):
+    """行き方の図（駅と乗り物）。iki.py が使う。"""
+    out = ""
+    for i, (a, b) in enumerate(v):
+        owari = i == len(v) - 1
+        c = ' class="tsuki"' if owari else ""
+        out += f'<li{c}><b>{e(a)}</b>' + (f"<span>{e(b)}</span>" if b else "") + "</li>"
+    return f'<ol class="tb-michi">{out}</ol>'
+
+
+def kumu(yz):
+    d, n = load(yz), 0
+    for x in yz.onsen_entries():
+        url, k = x["url"], x["url"][len("onsen-"):-len(".html")]
+        s = yz.read(url)
+        v = d.get(k)
+        if not v or "<!--yz:tabi-->" in s:
+            continue
+        a = s.index('<div class="bread">')
+        z = s.index("</main>") + len("</main>")
+        m = re.fullmatch(r'(<div class="bread">.*?</div>)\s*<main class="art-wrap">\s*<div class="art-main art-ue">(.*?)</div>\s*(<aside class="sidebar">.*?</aside>)'
+                         r'\s*<div class="art-main">(.*)</div>\s*</main>', s[a:z], re.S)
+        assert m, f"{url}: 部品の外枠が、いつもの形でない"
+        ue, shita = _buhin(m[2]), _buhin(m[4])
+        ko = [m[1]] + ue + [m[3]] + shita
+        t = _narabe(yz, x, k, v, ko, len(ue))
+        used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
+        assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
+        s = s[:a] + t + s[z:]
+        s = s.replace("</head>", CSS + "</head>", 1)
+        yz.write(url, s)
+        n += 1
+    return n
+
+
+def _narabe(yz, x, k, v, ko, nue):
+    name = x["name"]
+    mei = re.sub(r"温泉郷?$", "", name)
+    kono = "この湯" if "湯" in mei or mei == name else mei + "の湯"
+    P = lambda i, t=None: f"<!--tb:{i}-->{ko[i] if t is None else t}<!--/tb:{i}-->"
+    cls = lambda i, c: re.match(r"(?:<!--[^>]*-->\s*)*<\w+[^>]*\b" + c, ko[i])
+    ue = list(range(1, 1 + nue))
+    pick = lambda c: [i for i in ue if cls(i, c)]
+    h1 = [i for i in ue if re.match(r"<h1", ko[i])]
+    loc, fig, hito, lead, chika, matome = (pick(c) for c in ("art-loc", "onsen-fig", "onsen-hito", "art-lead", "chikamichi", "yuzukan-summary"))
+    fuda = [i for i in ue if i not in h1 + loc + fig + hito + lead + chika + matome]
+    # 本文を、見出しごとのまとまりに分ける
+    gun, ato, ima = [], {"visit": [], "iki": [], "faq": [], "nite": [], "ref": []}, None
+    for i in range(2 + nue, len(ko)):
+        b = ko[i]
+        w = ("visit" if cls(i, "yz-visit") else "iki" if cls(i, "yz-iki") else "faq" if cls(i, "faq-section") else "ref" if cls(i, "ref-section")
+             else "nite" if cls(i, "yz-sen") or cls(i, "yz-hikaku") or re.match(r"<div style=", b) else None)
+        if w:
+            ato[w].append(i)
+            continue
+        h = re.match(r'(?:<!--[^>]*-->\s*)*<h2(?: id="([^"]+)")?', b)
+        if h:
+            ima = [h[1] or "", []]
+            gun.append(ima)
+        assert ima, f"{k}: 見出しの前に部品がある"
+        ima[1].append(i)
+    aruku = [g for g in gun if g[0] == "sugoshi"]
+    reki = [g for g in gun if g[0] in v["rekishi"]]
+    yu = [g for g in gun if g not in aruku and g not in reki]
+    assert len(aruku) == 1 and len(aruku[0][1]) == 3, f"{k}: 過ごし方の形がちがう"
+    a_h, a_p, a_src = aruku[0][1]
+
+    # 短い文（行き方、訪問メモ）も、ことばの途中で折れないようにする
+    naoshi = lambda h, g: re.sub(rf"(<{g}>)([^<]+)(</{g}>)", lambda m: m[1] + _ori(yz, m[2].replace('<wbr class="m">', "")) + m[3], h)
+    kun = yz.gotochi_tag(x["region"])
+    o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
+    # 扉
+    o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-kotoba">'
+             + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
+             + "".join(P(i) for i in fig) + "</div></div>")
+    # 気分
+    o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono)}。</span></h2>'
+             f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
+             f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika) + "</section>")
+    # 着いたら
+    t = v["tsuku"]
+    kazu = "".join(f'<div><b>{e(z["n"])}<small>{e(z["t"])}</small></b><span>{_ori(yz, e(z["s"]))}</span></div>' for z in t["kazu"])
+    naga = " naga" if any(len(z["n"] + z["t"]) > 4 for z in t["kazu"]) else ""
+    o.append(f'<div class="tb-hi"><section class="tb-s"><p class="tb-l">{e(t["lab"])}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in t["midashi"]) + "</h2>"
+             + "".join(_dan(yz, b) for b in t["bun"])
+             + (f'<div class="tb-kazu{naga}">{kazu}</div>' + (f'<p class="tb-kotowari">{e(t["kazu_chu"])}</p>' if t["kazu_chu"] else "") if kazu else "") + "</section>")
+    # 歩いたら（過ごし方。文はもとのまま、縦書きの列と、段落の間だけを足す）
+    midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
+    assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
+    o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _ma(ko[a_p])))}</section></div>')
+    # 日が暮れたら
+    if v["yoru"]:
+        y = v["yoru"]
+        pic = ""
+        if y["e"] and fig:
+            src = re.search(r'<img src="([^"]+)"', ko[fig[0]])[1].replace("img/hero/", "img/hero-sp/")
+            cap = re.search(r"<figcaption>(.*?)</figcaption>", ko[fig[0]])[1]
+            wh = re.search(r'width="\d+" height="\d+"', ko[fig[0]])[0]
+            pic = f'<div class="tb-yoru-e"><img src="{src}" alt="" {wh} loading="lazy" decoding="async"><span>{cap}</span></div>'
+        o.append(f'<section class="tb-yoru{" e" if pic else ""}"><div class="tb-s"><p class="tb-l">日が暮れたら</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
+                 + f"</h2>{_dan(yz, y['bun'])}</div>{pic}</section>")
+    if ato["visit"]:
+        o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
+    o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + "</section>")
+    o.append('<div class="tb-s tb-shitaku art-main"><p class="tb-l">旅のしたく</p>' + "".join(P(i, naoshi(ko[i], "dd")) for i in ato["iki"]) + "</div>")
+    # もっと知りたい人へ
+    def hiraku(t, sub, naka):
+        return (f'<details class="tb-d"><summary><span>{e(t)}' + (f"<small>{e(sub)}</small>" if sub else "") + f'</span></summary><div class="art-main">{naka}</div></details>') if naka else ""
+    moji = lambda i: html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h2[^>]*>(.*?)</h2>", ko[i], re.S)[1])).strip()
+    def fukudai(g):
+        xs = [moji(b[1][0]) for b in g]
+        xs = [re.sub("^" + re.escape(name) + "の", "", q) for q in xs]
+        xs = [re.sub(r"——.*$", "", q) for q in xs]
+        return [q for q in xs if q not in ("泉質データ", "歴史", mei + "の歴史", name + "の歴史")]
+    # 「泉質と成分」の下に出す言葉は、湯の話の見出しだけから選ぶ
+    yudai = lambda g: next((q for q in fukudai(g) if re.search(r"湯(?!田|平|河|布|の峰)|泉質|硫黄|塩化|金泉|とろり|つるつる|お風呂|共同浴場|pH", q)), "")
+    mina = lambda g: "".join(P(i) for b in g for i in b[1])
+    q = len(re.findall(r"<summary>", ko[ato["faq"][0]]))
+    nite = list(dict.fromkeys(re.findall(r'href="onsen-[a-z0-9-]+\.html"[^>]*>([^<]+)', "".join(ko[i] for i in ato["nite"] if ko[i].startswith("<div style")))))
+    o.append('<section class="tb-s tb-motto"><p class="tb-l">もっと知りたい人へ</p>'
+             + hiraku("まず知っておきたいこと", "短いまとめ", "".join(P(i) for i in loc + hito + lead + matome))
+             + hiraku("泉質と成分", yudai(yu) or "表と数字", mina(yu))
+             + hiraku(mei + "の歴史" if mei != name else "歴史", next(iter(fukudai(reki)), ""), mina(reki))
+             + hiraku("よくある質問", f"{q}つの答え", "".join(P(i, re.sub(r"(<summary>)([^<]{12,})(</summary>)", lambda m: m[1] + yz._midashi_ori(m[2]) + m[3], ko[i])) for i in ato["faq"]))
+             + hiraku("似ている湯、近くの湯", "、".join(re.sub("温泉郷?$", "", w) or w for w in nite[:4]), "".join(P(i) for i in ato["nite"]))
+             + hiraku("参考・出典", f"{len(re.findall('<a ', ''.join(ko[i] for i in ato['ref'])))}件", "".join(P(i) for i in ato["ref"]) + P(a_src)) + "</section>")
+    o.append(f'<div class="tb-pan">{P(0)}</div><template class="tb-shimau">{P(1 + nue)}</template>{HIRAKU}</main><!--/yz:tabi-->')
+    return "\n".join(o)
+
+
+def _ma(p):
+    """長い段落のまんなか近くの「。」の後ろに、一息の間を入れる。"""
+    t = re.sub(r"<[^>]+>", "", p)
+    if len(t) < 90:
+        return p
+    at = [m.end() for m in re.finditer(r"。(?![」）<])", p)]
+    at = [i for i in at if 30 < len(re.sub(r"<[^>]+>", "", p[:i])) < len(t) - 25 and p.count("<span", 0, i) == p.count("</span", 0, i)]
+    if not at:
+        return p
+    i = min(at, key=lambda i: abs(i - len(p) / 2))
+    return p[:i] + '<i class="tb-ma"></i>' + p[i:]
+
+
+def lint(yz):
+    d, er = load(yz), []
+    for x in yz.onsen_entries():
+        k = x["url"][len("onsen-"):-len(".html")]
+        v, s = d.get(k), yz.read(x["url"])
+        if not v:
+            er.append(f"{x['url']}: _tools/tabi.json に短い文が無い")
+            continue
+        if "<!--yz:tabi-->" not in s:
+            er.append(f"{x['url']}: 旅の並びに組まれていない（yz.py build を実行する）")
+            continue
+        # 根拠にした文が、いまもページにあるか（ページの文を直したら、短い文も見直す）
+        t = html.unescape(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", "", s[s.index("<title>"):], flags=re.S))))
+        moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
+        moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
+        c = v["konkyo"]
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []):
+            if re.sub(r"\s+", "", q) not in moto:
+                er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
+    return er

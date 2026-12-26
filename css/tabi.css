@@ -1,0 +1,158 @@
+/* 温泉地ページの「昼から夜へ歩く」見た目（2026-12-27）。並べるのは _tools/tabi.py。css/iro.css の後に読む。
+   余白と字だけで見せる。色は生成り・白・墨。朱色は、はんこと予約のボタンだけ。 */
+.tabi{display:block;color:#1c1008;font-weight:500;}
+.tabi .tb-n{display:inline-block;}
+body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
+.tb-s{max-width:640px;margin:0 auto;padding:104px 28px;}
+.tabi .tb-l{font-size:15px;font-weight:500;letter-spacing:.24em;line-height:1.6;color:#5a3e1a;margin:0 0 22px;}
+.tabi .tb-s>h2{font-size:28px;font-weight:500;line-height:1.65;letter-spacing:.04em;margin:0 0 34px;padding:0;border:0;}
+.tb-s>p{font-size:18px;line-height:2.1;margin:0 0 30px;}
+.tb-hi p,.tb-yoru p,.tb-kazu span,.tb-yu,.tabi .yz-iki dd,.tb-visit p{word-break:keep-all;overflow-wrap:anywhere;}
+.tb-hi p,.tb-yoru p{text-wrap:wrap;}
+
+/* 扉 */
+.tb-tobira{position:relative;overflow:hidden;background:linear-gradient(#f7f1e8 0 76%,#fff);}
+.tb-in{position:relative;max-width:1080px;margin:0 auto;min-height:480px;}
+.tb-tobira.e .tb-in{min-height:clamp(690px,calc(100svh - 68px),800px);}
+.tb-in h1,.tb-kotoba,.tb-chi{position:absolute;margin:0;writing-mode:vertical-rl;white-space:nowrap;}
+.tb-in h1{top:36px;right:34px;font-size:clamp(34px,calc(262px / var(--ji,5)),52px);font-weight:400;letter-spacing:.2em;line-height:1.1;}
+.tb-kotoba{top:44px;right:124px;font-size:20px;letter-spacing:.14em;line-height:2.1;}
+.tb-chi{top:44px;left:28px;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#5a3e1a;}
+.tb-tobira .onsen-fig{position:absolute;left:0;right:0;bottom:62px;margin:0;max-width:none;display:flex;justify-content:center;}
+.tb-tobira .onsen-fig img{flex:none;width:auto;height:clamp(270px,38svh,340px);max-width:none;max-height:none;mix-blend-mode:multiply;}
+.tb-tobira .onsen-fig figcaption{position:absolute;right:28px;bottom:-42px;margin:0;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#5a3e1a;}
+.tb-in::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:44px;background:#1c1008;}
+
+/* こんな気分の日に */
+.tb-kibun .tb-yu{margin:-8px 0 34px;line-height:2;}
+.tb-kibun ul{list-style:none;margin:0;padding:0;}
+.tb-kibun li{font-size:20px;line-height:1.9;padding:22px 0;border-top:1px solid rgba(28,16,8,.18);}
+.tb-kibun li:last-child{border-bottom:1px solid rgba(28,16,8,.18);}
+.tb-kun{display:flex;gap:18px;align-items:center;margin-top:44px;}
+.tb-kun img{width:84px;height:84px;flex:none;object-fit:contain;}
+.tb-kun p{font-size:16px;line-height:1.9;margin:0;}
+.tabi .chikamichi{margin-top:44px;min-height:58px;font-size:17px;}
+
+/* 着いたら・歩いたら */
+.tb-hi{background:#f7f1e8;}
+.tb-kazu{display:flex;gap:26px;margin:28px 0 0;}
+.tb-kazu div{flex:1;border-top:1px solid rgba(28,16,8,.3);padding-top:16px;}
+.tb-kazu b{display:block;font-weight:400;font-size:64px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;}
+.tb-kazu b small{font-size:22px;letter-spacing:0;margin-left:4px;}
+.tb-kazu span{display:block;font-size:16px;line-height:1.7;margin-top:6px;color:#5a3e1a;text-wrap:balance;}
+.tb-kazu.naga{flex-direction:column;gap:24px;}
+.tb-kazu.naga b{font-size:52px;}
+.tb-s>p.tb-kotowari{font-size:15px;line-height:1.8;color:#5a3e1a;margin:44px 0 0;}
+.tb-aruku{padding-top:0;}
+.tabi .tb-aruku>h2{writing-mode:vertical-rl;font-size:30px;font-weight:400;letter-spacing:.16em;line-height:1.75;margin:0 0 40px auto;white-space:nowrap;}
+.tb-r{display:block;}
+.tb-ma{display:block;height:28px;}
+.tb-aruku>p:last-child{margin-bottom:0;}
+
+/* 日が暮れたら。生成りから墨へ、下へ進むほど暗くなる */
+.tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#dcc4a8 70px,#6b5341 160px,#1c1008 270px);}
+.tb-yoru .tb-s{padding-top:330px;padding-bottom:130px;}
+.tb-yoru.e .tb-s{padding-bottom:0;}
+.tabi .tb-yoru .tb-l{color:#d9c6ad;}
+.tb-yoru h2,.tb-yoru p{color:inherit;}
+.tb-yoru::after{content:"";position:absolute;inset:270px 0 0;pointer-events:none;background:radial-gradient(ellipse min(420px,70%) 46% at 50% 78%,rgba(240,190,110,.17),transparent);}
+.tb-yoru-e{position:relative;display:flex;justify-content:center;padding:26px 0 84px;}
+.tb-yoru-e img{flex:none;width:auto;height:clamp(290px,40svh,360px);filter:invert(1) sepia(.35) brightness(.92);mix-blend-mode:screen;}
+.tb-yoru-e span{position:absolute;right:28px;bottom:26px;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#d9c6ad;}
+
+/* 湯ふだ・旅のしたく */
+.tb-visit{padding-bottom:0;}
+.tb-visit .yz-visit{margin:0!important;border-radius:2px!important;}
+.tb-fuda{padding-bottom:40px;}
+.tb-fuda .sq-card{margin:0;max-width:none;}
+.tb-shitaku{padding-top:64px;}
+.tb-shitaku .yz-iki{margin:0;}
+.tabi .tb-shitaku .yz-iki>h2{font-size:28px;font-weight:500;line-height:1.65;letter-spacing:.04em;margin:0 0 30px;padding:0;border:0;}
+.tb-michi{list-style:none;position:relative;margin:0 0 40px;padding:0 0 0 34px;}
+.tb-michi li{position:relative;}
+.tb-michi b{display:block;font-size:20px;font-weight:500;line-height:1.9;}
+.tb-michi b::before{content:"";position:absolute;z-index:1;left:-34px;top:13px;width:11px;height:11px;border:1px solid #1c1008;border-radius:50%;background:#fff;}
+.tb-michi li:not(.tsuki)::before{content:"";position:absolute;left:-28px;top:20px;bottom:-20px;width:1px;background:#1c1008;}
+.tb-michi .tsuki b::before{background:#1c1008;}
+.tb-michi span{display:block;padding:12px 0 14px;font-size:16px;line-height:1.7;color:#5a3e1a;}
+.tabi .yz-iki dl{border-top:1px solid rgba(28,16,8,.18);margin:0 0 20px;}
+.tabi .yz-iki dt{padding-top:18px;font-size:15px;line-height:1.7;}
+.tabi .yz-iki dd{margin:0;padding:0 0 18px;border-bottom:1px solid rgba(28,16,8,.18);line-height:1.9;}
+.tabi .yz-iki .iki-src{margin:0 0 64px;}
+.tabi .iki-yado{border:0;padding:0;}
+.tabi .yz-iki .iki-yado .iki-yado-t{font-size:22px;}
+.tabi .iki-yado-l .booking-link{min-height:58px;border-width:1px;border-radius:2px;font-size:17px;}
+
+/* もっと知りたい人へ */
+.tb-motto{padding-top:0;}
+.tb-motto>.tb-d{border:0;border-top:1px solid rgba(28,16,8,.18);border-radius:0;margin:0;overflow:visible;}
+.tb-motto>.tb-d:last-of-type{border-bottom:1px solid rgba(28,16,8,.18);}
+.tb-d>summary{min-height:76px;padding:16px 0;font-size:18px;font-weight:500;line-height:1.7;}
+.tb-d>summary small{display:block;font-size:15px;color:#5a3e1a;}
+.tb-d>summary::after,.tb-d[open]>summary::after{color:#1c1008;margin-left:16px;}
+.tb-d>.art-main{padding:12px 0 56px;}
+.tb-d>.art-main>h2,.tb-d .faq-section h2{font-size:21px!important;line-height:1.6;margin:48px 0 20px!important;padding:0!important;border:0!important;}
+.tb-d>.art-main>h2:first-child{margin-top:12px!important;}
+.tb-d .faq-section h2,.tb-d .ref-section h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.tb-d .faq-section,.tb-d .ref-section{position:relative;margin:0;padding:0;border:0;}
+.tb-d>.art-main>h3{margin:36px 0 14px;}
+.tb-d>.art-main>p:not([class]){margin-bottom:28px;font-size:17px;}
+.tb-d .yuzukan-summary{margin:8px 0 24px;padding:0;border:0;background:none;}
+.tb-d .yuzukan-char,.tb-d .yuzukan-bubble-lead{display:none;}
+.tb-d .yuzukan-bubble li{font-size:17px;line-height:1.9;padding:10px 0 10px 20px;}
+.tb-d .yuzukan-bubble li::before{content:"";left:2px;top:25px;width:6px;height:6px;border-radius:50%;background:#1c1008;}
+.tb-d .art-lead{margin:0 0 16px!important;padding:0;border:0;}
+.tb-d .onsen-hito{margin:0 0 8px!important;}
+.tb-d .yz-sen{margin-top:8px!important;}
+.tb-d .art-main>div[style*="padding-top"]{border:0!important;padding-top:0!important;margin-top:32px!important;}
+.tb-d details:not([open])>summary::after{content:'＋';}
+.tb-d summary:has(wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
+.tb-d .art-loc{margin:0 0 12px!important;font-size:15px!important;color:#5a3e1a!important;}
+.tb-d p.iki-src{margin:20px 0 0;}
+.tabi #iki,.tabi #yado{scroll-margin-top:110px;}
+.tb-pan .bread{max-width:640px;margin:0 auto;padding:0 28px 24px;}
+
+/* 広い画面 */
+/* 絵のないページは、絵の名残（白いぼかし、夜の光）を出さない。生成り一色の表紙にする */
+.tb-tobira:not(.e){background:#f7f1e8;}
+.tb-tobira:not(.e) .tb-in{min-height:450px;}
+.tb-yoru:not(.e)::after{content:none;}
+.tb-yoru:not(.e) .tb-s{padding-bottom:104px;}
+.tb-s>p.tb-kotowari{margin:24px 0 0;}
+/* 湯ふだ：上の細い字とそろえる。まだ行っていない人のほうが多いので「行ってみたい」を先に置く。無い pH の行は出さない（下の表にある） */
+.tb-fuda .sq-card{display:flex;flex-direction:column;border-width:1px;border-color:rgba(28,16,8,.3);}
+.tb-fuda .sq-card .yu-iki{order:1;}
+.tb-fuda .sq-card .yu-osu{order:2;}
+.tb-fuda .sq-card .sq-none{display:none;}
+.tb-fuda .sq-card .sq-label b,.tb-fuda .sq-card .sq-chips a,.tb-fuda .sq-card .sq-chips span,.tb-fuda .sq-card .sq-v small,.tb-fuda .sq-card .sq-v a,.tb-fuda .yu-osu b{font-weight:500;}
+.tb-fuda .sq-card .sq-v{font-weight:400;}
+.tb-fuda .sq-card .sq-chips a,.tb-fuda .sq-card .sq-chips span{border-width:1px;}
+/* ご利用にあたって：文はそのまま、囲みと地の色を外して、静かに終わる */
+aside.disclaimer-bar{max-width:640px!important;margin:0 auto!important;padding:28px 28px 0!important;background:none!important;border:0!important;line-height:1.9!important;}
+aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!important;color:#5a3e1a!important;margin-bottom:14px!important;}
+@media(min-width:900px){
+  aside.disclaimer-bar{max-width:696px!important;}
+  .tb-s{padding:150px 28px;max-width:696px;}
+  .tb-tobira .tb-in{min-height:620px;}
+  .tb-tobira:not(.e) .tb-in{max-width:410px;min-height:620px;}
+  .tb-tobira.e .tb-in{min-height:clamp(600px,calc(100svh - 74px),760px);}
+  .tb-in h1{top:64px;right:60px;font-size:clamp(48px,calc(400px / var(--ji,5)),68px);}
+  .tb-kotoba{top:76px;right:190px;font-size:24px;}
+  .tb-chi{top:76px;left:auto;right:330px;}
+  .tb-tobira .onsen-fig{right:400px;left:0;bottom:84px;justify-content:flex-start;}
+  .tb-tobira .onsen-fig img{height:auto;width:100%;max-height:60svh;object-fit:contain;object-position:left bottom;}
+  .tb-tobira .onsen-fig figcaption{right:auto;left:0;}
+  .tabi .tb-s>h2,.tabi .tb-shitaku .yz-iki>h2{font-size:34px;}
+  .tb-kibun li{font-size:22px;}
+  .tb-kazu b{font-size:80px;}
+  .tb-kazu.naga{flex-direction:row;}.tb-kazu.naga b{font-size:52px;}
+  .tb-aruku{display:grid;grid-template-columns:1fr auto;column-gap:80px;padding-top:0;}
+  .tb-aruku>.tb-l{grid-column:1;}
+  .tabi .tb-aruku>h2{grid-column:2;grid-row:1/span 2;font-size:34px;margin:0;}
+  .tb-aruku>p:last-child{grid-column:1;align-self:start;}
+  .tb-yoru .tb-s{padding-top:380px;}
+  .tb-yoru-e img{height:480px;}
+  .tb-yoru-e span{right:calc(50% - 320px);}
+  .tb-pan .bread{max-width:696px;}
+  .tb-fuda{padding-bottom:60px;}.tb-shitaku{padding-top:90px;}.tb-motto{padding-top:0;}
+}
