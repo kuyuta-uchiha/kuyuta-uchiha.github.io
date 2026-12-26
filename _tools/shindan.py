@@ -25,13 +25,49 @@ def pages(yz):
     return [f"shindan/{t['key']}.html" for t in load(yz)]
 
 
+def chi(yz, d):
+    """診断の結果に出す温泉地。当てはまるタイプは、一覧の泉質欄とページの泉質の記載の両方で決める"""
+    import senshitsu
+    items = json.loads(yz.read("_tools/senshitsu.json"))["items"]
+    _, per_page = senshitsu.classify(yz, items)
+    out, errs = [], []
+    for en in yz.onsen_entries():
+        slug = en["url"][6:-5]
+        if slug in d["chi_nashi"]:
+            continue
+        c = d["chi"].get(slug)
+        if not c:
+            errs.append(f"{en['url']}: _tools/shindan.json の chi に、過ごし方（k）と一言（t）を足す")
+            continue
+        sen = {it["slug"] for it in per_page.get(en["url"], [])}
+        alk = re.search("アルカリ性単純(高?温泉|泉)|アルカリ性・低張性", senshitsu.onsen_cell(yz, en["url"]))
+        hit = [t for t in d["types"] if t["sen"] in sen and (t["key"] != "alkali" or alk)]
+        # 泉質欄に名前がある泉質を優先する。1つも無いときだけ、ページの記載で決める
+        main = [t["key"] for t in hit if t["sense"].replace("アルカリ性", "") in en["type"] or t["key"] in c.get("mo", [])]
+        s = main or [t["key"] for t in hit]
+        if not s:
+            errs.append(f"{en['url']}: 当てはまる泉質タイプがない")
+        out.append({"n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"]})
+    for t in d["types"]:
+        if {x["k"] for x in out if t["key"] in x["s"]} != {"a", "b"}:
+            errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
+        errs += [f"{t['key']}: 代表の {p['n']} が chi で当てはまらない" for p in t["places"] if not any(x["u"] == p["u"] and t["key"] in x["s"] for x in out)]
+    assert not errs, errs
+    return out
+
+
+def js_chi(rows):
+    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上\nconst CHI=[\n" + "\n".join(
+        "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
+
+
 def js(types):
     q = lambda s: "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
     rows = []
     for t in types:
-        places = ",".join("{n:%s,u:%s,k:%s,t:%s}" % (q(p["n"]), q(p["u"]), q(p["k"]), q(p["t"])) for p in t["places"])
-        rows.append(f"  {t['key']}:{{name:{q(t['name'])},sense:{q(t['sense'])},copy:{q(t['copy'])},why:{q(t['why'])},"
-                    f"places:[{places}],img:{q(t['img'])}}},")
+        places = ",".join("{n:%s,u:%s}" % (q(p["n"]), q(p["u"])) for p in t["places"])
+        rows.append(f"  {t['key']}:{{name:{q(t['name'])},ore:{q(t.get('card_name', t['name']))},sense:{q(t['sense'])},copy:{q(t['copy'])},why:{q(t['why'])},"
+                    f"places:[{places}],sen:{q(t['sen'])},img:{q(t['img'])}}},")
     return "const TYPES={\n" + "\n".join(rows) + "\n};\n"
 
 
@@ -56,7 +92,7 @@ def page(yz, t, types, tpl, refs, sen_names):
 
 def check(yz, types):
     errs = []
-    blob = json.dumps(types, ensure_ascii=False)
+    blob = json.dumps([types, json.loads(yz.read("_tools/shindan.json"))["chi"]], ensure_ascii=False)
     errs += [f"断定的な効能表現: {w}" for w in yz.BANNED if w in blob]
     errs += [f"病名がある: {w}" for w in yz.DISEASE if w in blob]
     if yz.EMOJI.search(blob):
@@ -66,8 +102,6 @@ def check(yz, types):
     _, per_page = senshitsu.classify(yz, items)
     ents = {en["url"]: en for en in yz.onsen_entries()}
     for t in types:
-        if {p["k"] for p in t["places"]} != {"a", "b"}:
-            errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
         for p in t["places"]:
             if not os.path.exists(os.path.join(yz.ROOT, p["u"])):
                 errs.append(f"{t['key']}: リンク先がない {p['u']}")
@@ -92,7 +126,7 @@ def build(yz):
     s = yz.read("index.html")
     a, b = "/*yz:types*/\n", "/*/yz:types*/"
     i, j = s.index(a) + len(a), s.index(b)
-    senshitsu.put(yz, "index.html", s[:i] + js(types) + s[j:])
+    senshitsu.put(yz, "index.html", s[:i] + js(types) + js_chi(chi(yz, json.loads(yz.read("_tools/shindan.json")))) + s[j:])
     sen = json.loads(yz.read("_tools/senshitsu.json"))
     sen_names = {it["slug"]: it["name"] for it in sen["items"]}
     tpl = yz.read("_tools/shindan_template.html")
