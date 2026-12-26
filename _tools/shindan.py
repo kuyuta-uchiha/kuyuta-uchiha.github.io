@@ -47,7 +47,7 @@ def chi(yz, d):
         s = main or [t["key"] for t in hit]
         if not s:
             errs.append(f"{en['url']}: 当てはまる泉質タイプがない")
-        out.append({"n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"]})
+        out.append({"n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, [])})
     for t in d["types"]:
         if {x["k"] for x in out if t["key"] in x["s"]} != {"a", "b"}:
             errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
@@ -56,8 +56,27 @@ def chi(yz, d):
     return out
 
 
+def ichinichi(yz, d):
+    """結果のカードに出す、その温泉地の一日。文は tabi.json の見出しのまま。時期が決まっている行には月を付ける"""
+    t = json.loads(yz.read("_tools/tabi.json"))
+    ki, out, errs = d["kisetsu"], {}, []
+    for q in ("tsuku", "aruku", "yoru"):
+        errs += [f"shindan.json の kisetsu.{q} に、知らない温泉地 {k}" for k in ki[q] if k not in t]
+    errs += [f"shindan.json の fuyu に、知らない温泉地 {k}" for k in d["fuyu"] if k not in t and k != "_note"]
+    if errs:
+        raise SystemExit("\n".join(errs))
+    for k, v in t.items():
+        if k == "_note":
+            continue
+        gyou = [("tsuku", "着いたら", v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
+        if v.get("yoru"):
+            gyou.append(("yoru", "日が暮れたら", v["yoru"]["midashi"]))
+        out[k] = [[lab, m] + ([ki[q][k]] if k in ki[q] else []) for q, lab, m in gyou if ki[q].get(k) != []]
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def js_chi(rows):
-    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上\nconst CHI=[\n" + "\n".join(
+    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月\nconst CHI=[\n" + "\n".join(
         "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
 
 
@@ -137,6 +156,7 @@ def build(yz):
     a, b = "/*yz:types*/\n", "/*/yz:types*/"
     i, j = s.index(a) + len(a), s.index(b)
     senshitsu.put(yz, "index.html", s[:i] + js(types) + js_chi(chi(yz, json.loads(yz.read("_tools/shindan.json")))) + s[j:])
+    senshitsu.put(yz, "js/ichinichi.json", ichinichi(yz, json.loads(yz.read("_tools/shindan.json"))))
     nigori(yz, chi(yz, json.loads(yz.read("_tools/shindan.json"))))
     sen = json.loads(yz.read("_tools/senshitsu.json"))
     sen_names = {it["slug"]: it["name"] for it in sen["items"]}
