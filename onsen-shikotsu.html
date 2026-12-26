@@ -92,13 +92,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>支笏湖温泉</div>
 
 <main class="art-wrap">
@@ -127,8 +125,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/hokkaido.webp" alt="北海道のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -150,7 +149,8 @@ details[open] summary::after{content:'−';}
       <a href="#s2">凍らない湖のほとりに湧く湯</a>
       <a href="#s1">支笏湖温泉の泉質データ</a>
       <a href="#s3">支笏湖温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">支笏湖温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">支笏湖温泉への行き方</a>
+      <a href="#yado">支笏湖温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">支笏湖温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -188,7 +188,7 @@ details[open] summary::after{content:'−';}
       <h2>支笏湖温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>千歳駅から路線バスで約45分です。新千歳空港からのバスは約55分です。</dd><dt>車</dt><dd>道央道の千歳インターから、車で約35分です。</dd></dl>
       <p class="iki-src"><a href="https://lake-shikotsu.jp/access.html" target="_blank" rel="noopener">支笏湖観光情報サイト「アクセス」</a>、<a href="https://www.1000sai-chitose.or.jp/spot/detail_1062.html" target="_blank" rel="noopener">千歳観光連盟</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">支笏湖温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「支笏湖温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -198,7 +198,7 @@ details[open] summary::after{content:'−';}
       <h2>よくある質問</h2>
       <details><summary>支笏湖はなぜ凍らないのですか？</summary><div class="faq-body">国立公園支笏湖運営協議会は、最大水深363メートルという深さのために湖面が凍ることはまれで、「日本最北の不凍湖と言われています」と説明しています。</div></details>
       <details><summary>支笏湖温泉の泉質は？</summary><div class="faq-body">国立公園支笏湖運営協議会の案内では、平成26年4月から各宿に配られている湯は、ナトリウム－炭酸水素塩・塩化物泉です。休暇村支笏湖の公式サイトは「ナトリウム－炭酸水素塩温泉」と表記しています。湖畔の丸駒温泉は別の源泉で、公式サイトによると源泉は54度です。</div></details>
-      <details><summary>支笏湖温泉への行き方は？</summary><div class="faq-body">千歳観光連盟の案内によると、JR千歳駅からバスで約45分、車では千歳ICから約35分、新千歳空港から約50分です。</div></details>
+      <details><summary>支笏湖温泉への行き方は？</summary><div class="faq-body">支笏湖観光情報サイトによると、千歳駅からバスで約45分です。車では、千歳観光連盟の案内で、千歳ICから約35分、新千歳空港から約50分です。</div></details>
     </div>
 
 <!--yz:sen--><div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:2px;font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: <a href="articles/enkabutsu-sen.html" style="color:#1c1008;text-decoration:underline;">塩化物泉とは</a> ／ <a href="articles/tansansuisoen-sen.html" style="color:#1c1008;text-decoration:underline;">炭酸水素塩泉とは</a><br>あわせて読む: <a href="articles/senshitsu-kankaku.html" style="color:#1c1008;text-decoration:underline;">6つの泉質を感触でくらべる</a></div><!--/yz:sen-->
@@ -232,9 +232,9 @@ details[open] summary::after{content:'−';}
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-hijiori.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">肘折温泉<span style="font-size:15px;background:rgba(28,16,8,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・炭酸水素塩泉</span></a></li>
-        <li><a href="onsen-ureshino.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">嬉野温泉<span style="font-size:15px;background:rgba(28,16,8,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉</span></a></li>
-        <li><a href="onsen-ryujin.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">龍神温泉<span style="font-size:15px;background:rgba(28,16,8,.1);padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉</span></a></li>
+        <li><a href="onsen-hijiori.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">肘折温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉・塩化物泉</span></a></li>
+        <li><a href="onsen-ureshino.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">嬉野温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉・塩化物泉</span></a></li>
+        <li><a href="onsen-ryujin.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">龍神温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉</span></a></li>
       </ul>
     </div>
   </div>
@@ -244,7 +244,7 @@ details[open] summary::after{content:'−';}
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://yuzukan.net/"}, {"@type": "ListItem", "position": 2, "name": "温泉地一覧", "item": "https://yuzukan.net/onsen-list.html"}, {"@type": "ListItem", "position": 3, "name": "支笏湖温泉", "item": "https://yuzukan.net/onsen-shikotsu.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "支笏湖はなぜ凍らないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "国立公園支笏湖運営協議会は、最大水深363メートルという深さのために湖面が凍ることはまれで、「日本最北の不凍湖と言われています」と説明しています。"}},{"@type": "Question", "name": "支笏湖温泉の泉質は？", "acceptedAnswer": {"@type": "Answer", "text": "国立公園支笏湖運営協議会の案内では、平成26年4月から各宿に配られている湯は、ナトリウム－炭酸水素塩・塩化物泉です。休暇村支笏湖の公式サイトは「ナトリウム－炭酸水素塩温泉」と表記しています。湖畔の丸駒温泉は別の源泉で、公式サイトによると源泉は54度です。"}},{"@type": "Question", "name": "支笏湖温泉への行き方は？", "acceptedAnswer": {"@type": "Answer", "text": "千歳観光連盟の案内によると、JR千歳駅からバスで約45分、車では千歳ICから約35分、新千歳空港から約50分です。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "支笏湖はなぜ凍らないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "国立公園支笏湖運営協議会は、最大水深363メートルという深さのために湖面が凍ることはまれで、「日本最北の不凍湖と言われています」と説明しています。"}},{"@type": "Question", "name": "支笏湖温泉の泉質は？", "acceptedAnswer": {"@type": "Answer", "text": "国立公園支笏湖運営協議会の案内では、平成26年4月から各宿に配られている湯は、ナトリウム－炭酸水素塩・塩化物泉です。休暇村支笏湖の公式サイトは「ナトリウム－炭酸水素塩温泉」と表記しています。湖畔の丸駒温泉は別の源泉で、公式サイトによると源泉は54度です。"}},{"@type": "Question", "name": "支笏湖温泉への行き方は？", "acceptedAnswer": {"@type": "Answer", "text": "支笏湖観光情報サイトによると、千歳駅からバスで約45分です。車では、千歳観光連盟の案内で、千歳ICから約35分、新千歳空港から約50分です。"}}]}
 </script>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>

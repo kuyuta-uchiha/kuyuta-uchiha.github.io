@@ -42,22 +42,24 @@ var cho=$('yuCho');
 if(cho){
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
     cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
-    cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length;
+    cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length&&!ikis().length;
     $('yuKazu').textContent=l.length;$('yuSu').hidden=$('yuChiho').hidden=!l.length;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;});
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
-    $('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
+    var H=window.__yuh||{};$('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+y[1]+'<small>'+y[2]+'</small>'+(H[y[0]]?'<em>'+H[y[0]]+'</em>':'')+'</a></li>';}).join('');
     $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;};
   var modosu=function(){var t=window.__yu||(location.hash.match(/^#c=(.+)$/)||[])[1];window.__yu='';if(!t)return;
     history.replaceState(null,'',location.pathname);
-    var d=dec(t),a=load(),n=d.filter(function(s){return a.indexOf(s)<0;}),msg=$('yuMsg'),tasu=$('yuTasu');
+    var q=t.split('.'),d=dec(q[0]),e=q[1]?dec(q[1]):[],a=load(),k=ikis(),n=d.filter(function(s){return a.indexOf(s)<0;}),w=e.filter(function(s){return k.indexOf(s)<0;}),msg=$('yuMsg'),tasu=$('yuTasu');
+    var na=function(l){return YU.filter(function(y){return l.indexOf(y[0])>=0;}).map(function(y){return y[1];}).join('、');};
     $('yuModosu').hidden=false;tasu.hidden=true;
-    if(!d.length){msg.textContent='このリンクからは戻せませんでした。リンクが途中で切れていないか、お確かめください。';return;}
-    if(!n.length){msg.textContent='写しにあるはんこは、すべてこの帳面に押してあります。';return;}
-    msg.textContent='写しに、この帳面に無いはんこがあります。'+YU.filter(function(y){return n.indexOf(y[0])>=0;}).map(function(y){return y[1];}).join('、');
-    tasu.hidden=false;tasu.onclick=function(){tasu.hidden=true;if(!save(load().concat(n))){msg.textContent='このブラウザでは、記録を残せませんでした。';return;}
-      msg.textContent='はんこを帳面に戻しました。';kazoe('yumeguri_modosu');chomen();};};
-  $('yuCopy').addEventListener('click',function(){var u=location.origin+location.pathname+'#c='+enc(load()),k=$('yuKekka'),r=$('yuUrl');
+    if(!d.length&&!e.length){msg.textContent='このリンクからは戻せませんでした。リンクが途中で切れていないか、お確かめください。';return;}
+    if(!n.length&&!w.length){msg.textContent='写しにあるものは、すべてこの帳面に入っています。';return;}
+    msg.textContent='写しに、この帳面に無いものがあります。'+(n.length?'はんこは、'+na(n)+'。':'')+(w.length?'行ってみたい湯は、'+na(w)+'。':'');
+    tasu.hidden=false;tasu.onclick=function(){tasu.hidden=true;try{localStorage.setItem(IKI,JSON.stringify(ikis().concat(w)));}catch(x){}
+      if(!save(load().concat(n))){msg.textContent='このブラウザでは、記録を残せませんでした。';return;}
+      msg.textContent='帳面に戻しました。';kazoe('yumeguri_modosu');chomen();};};
+  $('yuCopy').addEventListener('click',function(){var u=location.origin+location.pathname+'#c='+enc(load())+(ikis().length?'.'+enc(ikis()):''),k=$('yuKekka'),r=$('yuUrl');
     var ok=function(){k.textContent='コピーしました。LINEの自分用トークやメモに貼って、とっておいてください。';};
     var ng=function(){r.hidden=false;r.value=u;r.focus();r.select();k.textContent='上のリンクを長押しでコピーして、メモなどに貼っておいてください。';};
     try{navigator.clipboard.writeText(u).then(ok,ng);}catch(e){ng();}});

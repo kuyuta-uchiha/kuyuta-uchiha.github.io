@@ -89,13 +89,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>山代温泉</div>
 
 <main class="art-wrap">
@@ -125,8 +123,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -149,7 +148,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">宿や浴場で少しずつちがう湯</a>
       <a href="#s2">泉質データ</a>
       <a href="#s3">山代温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">山代温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">山代温泉への行き方</a>
+      <a href="#yado">山代温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">山代温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -187,7 +187,7 @@ details[open] summary::after{content:'−';}
       <h2>山代温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>金沢駅から北陸新幹線で加賀温泉駅へ最速16分。駅からは路線バスで約12分です。</dd><dt>車</dt><dd>車なら加賀温泉駅から山代温泉まで約10分です。</dd></dl>
       <p class="iki-src"><a href="https://www.tabimati.net/access/inside_1_14_3.html" target="_blank" rel="noopener">加賀温泉郷「アクセス」</a>、<a href="https://yamashiro-spa.or.jp/access/" target="_blank" rel="noopener">山代温泉観光協会「交通アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">山代温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「山代温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -207,7 +207,6 @@ details[open] summary::after{content:'−';}
       <ul>
         <li><a href="https://yamashiro-spa.or.jp/introduction/" target="_blank" rel="noopener">山代温泉観光協会「山代温泉について」</a></li>
         <li><a href="https://iroha.kagashi-ss.com/yamasiro_rosanjin/" target="_blank" rel="noopener">魯山人寓居跡 いろは草庵「山代温泉と魯山人」</a></li>
-        <li>環境省「温泉利用状況」（温泉法に基づく公示データ）</li>
         <li><a href="https://yamashiro-spa.or.jp/spa/" target="_blank" rel="noopener">山代温泉観光協会「温泉」</a></li>
       </ul>
     </div>
@@ -223,8 +222,8 @@ details[open] summary::after{content:'−';}
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-ginzan.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">銀山温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫酸塩泉</span></a></li>
-        <li><a href="onsen-hakone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">箱根温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫酸塩泉</span></a></li>
+        <li><a href="onsen-ginzan.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">銀山温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫酸塩泉・塩化物泉</span></a></li>
+        <li><a href="onsen-hakone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">箱根温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫酸塩泉・塩化物泉</span></a></li>
         <li><a href="onsen-hoshi.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">法師温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫酸塩泉</span></a></li>
       </ul>
     </div>
@@ -240,16 +239,6 @@ details[open] summary::after{content:'−';}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"魯山人ゆかりの場所は温泉街にありますか？","acceptedAnswer":{"@type":"Answer","text":"「魯山人寓居跡 いろは草庵」があります。1915年に魯山人が暮らし、看板を彫った、旅館の別荘だった建物です。魯山人にちなんだ企画展も開かれています。開館は9時から17時、水曜日は休み（祝日は開館）です。"}},{"@type":"Question","name":"古総湯と総湯はどう違いますか？","acceptedAnswer":{"@type":"Answer","text":"「古総湯」は明治時代の共同浴場を忠実に復元した建物で、シャンプーや石鹸が使えない「湯治（温泉地に長く滞在して保養すること）スタイル」。浴室の壁には九谷焼のタイルが並んでいます。「総湯」は現代的な設備を備えた共同浴場で洗い場もあります。両方入って比べるのがおすすめです。"}},{"@type":"Question","name":"加賀三湯（山代・山中・片山津）をすべてめぐるには？","acceptedAnswer":{"@type":"Answer","text":"3つの温泉地はいずれも石川県加賀市内にあり、車で15〜20分の距離です。JR加賀温泉駅からバスでも各温泉へアクセスできます。1泊ずつ転々とする「湯めぐり旅」が定番の楽しみ方です。"}}]}
 </script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第18条に基づく泉質分析</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」制度（環境大臣が指定）</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各都道府県・市区町村観光課の公開情報</li>
-    </ul>
-  </div>
-</section>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>

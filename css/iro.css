@@ -177,7 +177,7 @@ aside.disclaimer-bar{border-radius:0!important;}
 
 /* ---- そろえる直し（2026-12-26。原の指摘を実測して）。足さずに、字の端・すき間・箱の色をそろえる ---- */
 /* 本文の右端。pretty だと Safari で行が短くなり、右だけ広く空く。最後の数文字は .ow（yz.py build が入れる）で離さない */
-.art-main p:not([class]),.art-main p.art-lead,.art-p{text-wrap:wrap;text-align:justify;}
+.art-main p:not([class]),.art-main p.art-lead,.art-p{text-wrap:wrap;text-align:start;}
 .ow{white-space:nowrap;}
 .art-wrap .art-main h2+h3{margin-top:0;}
 /* 箱の地色は生成り1色 */
@@ -198,3 +198,37 @@ aside.disclaimer-bar{border-radius:0!important;}
 .art-refs-list li{padding-left:0;}.art-refs-list li::before{content:none;}
 @media(max-width:800px){.art-wrap,.bread,.list-wrap{padding-left:6vw;padding-right:6vw;}}
 @media(max-width:420px){.filters .filter-btn{padding-left:13px;padding-right:13px;}}
+
+/* ---- 2回目の採点を受けた直し（2026-12-26） ---- */
+/* 上の帯: 全ページ同じ形で、ついてくる */
+header.art-hdr{position:sticky;top:0;z-index:100;background:rgba(247,241,232,.96);}
+#hdrNav .nav-onsen{font-weight:500;}
+@media(max-width:900px){#hdrNav a{min-height:44px;box-sizing:border-box;}}
+html{scroll-padding-top:88px;}
+/* 湯ふだの下: 行き方と宿への近道 */
+.chikamichi{display:flex;align-items:center;justify-content:center;min-height:52px;margin:16px 0 0;border:1px solid #1c1008;border-radius:2px;background:#fff;color:#1c1008;font-size:16px;font-weight:500;letter-spacing:.04em;text-decoration:none;}
+.chikamichi::after{content:'';width:7px;height:7px;margin:-4px 0 0 14px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);}
+/* 一覧: 行に、その土地の絵を小さく添える */
+.list-row[hidden],.region-block[hidden],.pref-sub[hidden]{display:none;}
+.list-row.ari.e{position:relative;padding-right:136px;min-height:104px;align-content:center;}
+.list-e{position:absolute;right:0;top:50%;width:124px;height:auto;transform:translateY(-50%);filter:brightness(.9) contrast(1.6);}
+.erabu{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:560px;}
+.erabu label{font-size:15px;color:#5a3e1a;}
+.erabu select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 36px 0 14px;border:1px solid rgba(28,16,8,.3);border-radius:2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1008' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;font:inherit;font-size:16px;color:#1c1008;-webkit-appearance:none;appearance:none;}
+.filters{margin-bottom:24px;}
+.list-row.ari.e .list-arrow{display:none;}
+.kazu{margin:14px 0 0;font-size:16px;color:#5a3e1a;}
+/* 押す所の高さ */
+@media(max-width:800px){.yz-sen a,.yz-hikaku a,.sq-card .sq-more,.cat-btn{min-height:44px;display:inline-flex;align-items:center;}}
+/* 題と見出しの大きさ（スマホ） */
+@media(max-width:800px){.page-title,.page-hero-title,.faq-main h1{font-size:32px;line-height:1.45;}.art-h2{font-size:24px;line-height:1.5;}.sec-head h2,.sec-sh{font-size:24px;font-weight:500;}}
+/* トップの「季節に行きたい温泉」 */
+.kisetsu{max-width:1080px;margin:40px auto 0;}
+.kisetsu h3{font-size:20px;font-weight:500;letter-spacing:.06em;margin:0 0 6px;}
+.kisetsu ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(28,16,8,.16);}
+.kisetsu a{display:block;padding:14px 0;border-bottom:1px solid rgba(28,16,8,.1);color:#1c1008;text-decoration:none;}
+.kisetsu b{display:block;font-size:17px;font-weight:500;}
+.kisetsu span{font-size:16px;color:#5a3e1a;}
+@media(min-width:801px){.kisetsu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;}}
+.news-item-title{font-weight:500;}
+.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.6;color:#5a3e1a;margin-top:2px;}

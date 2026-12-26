@@ -89,13 +89,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>十勝岳温泉</div>
 
 <main class="art-wrap">
@@ -124,8 +122,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/hokkaido.webp" alt="北海道のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -148,7 +147,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">なぜお湯が赤茶色になるのか</a>
       <a href="#s2">泉質データ</a>
       <a href="#s3">十勝岳温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">十勝岳温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">十勝岳温泉への行き方</a>
+      <a href="#yado">十勝岳温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">十勝岳温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -165,7 +165,7 @@ details[open] summary::after{content:'−';}
     <p>十勝岳温泉の宿・凌雲閣には、泉質の違う2つの源泉があります。1号井は「酸性・含鉄（Ⅱ）-水素-硫酸塩温泉」で、温度の低い酸性の湯です。2号井は「含鉄（Ⅱ）-カルシウム・ナトリウム-硫酸塩温泉」で、中性の高温の湯です。どちらも鉄を含みます。鉄を含むお湯が赤茶色に見える理由は、鉄の酸化にあります。温泉水中の鉄イオン（Fe²⁺）は、空気に触れると酸化されて水に溶けにくい鉄の化合物になります。これが錆びた鉄と同じ赤茶色の色素で、お湯や浴槽の表面を染め<span class="ow">ます。</span></p>
     <p>十勝岳（標高2,077m）は、今も噴気が上がる活火山で、地下には高温の熱水と火山性ガス（火山から出る硫黄などのガス）があります。火山のそばでは、火山性ガスの成分や岩石の成分が地下水に溶け込み、酸性の湯や鉄を含む湯が湧くことがあり<span class="ow">ます。</span></p>
     <p>凌雲閣では、内風呂と露天風呂に中性の2号井を、「酸性湯」に1号井を使っています。酸性の湯は刺激が強いため、肌の弱い方は合わない場合があると宿も案内してい<span class="ow">ます。</span></p>
-    <div class="hint-box">十勝岳は活火山のため、気象庁が噴火警戒レベルを設定しています。2026年12月26日の時点では、レベル2（火口のまわりに入れない段階）と、地元の宿が案内しています。出かける前に、最新のレベルをご確認ください。酸性の湯は傷口や粘膜にしみることがあります。肌の弱い方は、入浴後にシャワーで軽く流すと安心です。</div>
+    <div class="hint-box">十勝岳は活火山のため、気象庁が噴火警戒レベルを設定しています。2026年12月26日の時点では、レベル2（火口のまわりに入れない段階）です。出かける前に、気象庁のページで、いまのレベルをご確認ください。酸性の湯は傷口や粘膜にしみることがあります。肌の弱い方は、入浴後にシャワーで軽く流すと安心です。</div>
 
     <h2 id="s2">泉質データ</h2>
     <table>
@@ -187,7 +187,7 @@ details[open] summary::after{content:'−';}
       <h2>十勝岳温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>JR上富良野駅前から、町営バスで約45分です。</dd><dt>出かける前に</dt><dd>町営バスは本数が少ないので、行きと帰りの時刻を先に確かめてください。</dd></dl>
       <p class="iki-src"><a href="https://www.kamifurano.jp/access/" target="_blank" rel="noopener">かみふらの十勝岳観光協会「交通・アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">十勝岳温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「十勝岳温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -207,9 +207,9 @@ details[open] summary::after{content:'−';}
       <ul>
         <li><a href="https://www.data.jma.go.jp/vois/data/sapporo/108_Tokachi/108_history.html" target="_blank" rel="noopener">気象庁「十勝岳 有史以降の火山活動」</a></li>
         <li><a href="https://www.data.jma.go.jp/asahikawa/shosai/kazan/taisholahar100.html" target="_blank" rel="noopener">旭川地方気象台「大正泥流」</a></li>
-        <li>環境省「温泉利用状況」（温泉法に基づく公示データ）</li>
         <li>北海道温泉協会資料</li>
         <li><a href="https://www.ryounkaku.jp/onsen" target="_blank" rel="noopener">十勝岳温泉 湯元 凌雲閣「温泉」（公式サイト）</a></li>
+        <li><a href="https://www.data.jma.go.jp/vois/data/report/activity_info/108.html" target="_blank" rel="noopener">気象庁「十勝岳の活動状況」</a></li>
       </ul>
     </div>
 
@@ -225,9 +225,9 @@ details[open] summary::after{content:'−';}
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-arima.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">有馬温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・含鉄泉</span></a></li>
-        <li><a href="onsen-furofushi.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">不老ふ死温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・含鉄泉</span></a></li>
-        <li><a href="onsen-beppu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">別府温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫酸塩泉・含鉄泉</span></a></li>
+        <li><a href="onsen-arima.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">有馬温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">含鉄泉</span></a></li>
+        <li><a href="onsen-furofushi.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">不老ふ死温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">含鉄泉</span></a></li>
+        <li><a href="onsen-beppu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">別府温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">含鉄泉・硫酸塩泉</span></a></li>
       </ul>
     </div>
   </div>
@@ -242,16 +242,6 @@ details[open] summary::after{content:'−';}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"活火山なのに入浴して大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"十勝岳には気象庁の噴火警戒レベルが設定されており、レベルに応じて、火口のまわりや登山道への立ち入りが規制されます。訪問前に最新の警戒レベルを気象庁や地元観光協会で確認してください。"}},{"@type":"Question","name":"なぜお湯が赤茶色なのですか？","acceptedAnswer":{"@type":"Answer","text":"温泉水に溶けた鉄イオン（Fe²⁺）が空気に触れて酸化し、赤茶色の鉄の化合物になるためです。鉄が錆びるのと似た反応です。凌雲閣の2つの源泉は、どちらも泉質名に「含鉄」とつく、鉄を含む湯です。"}},{"@type":"Question","name":"富良野・美瑛との組み合わせはできますか？","acceptedAnswer":{"@type":"Answer","text":"十勝岳温泉から富良野市内まで車で約30〜40分です。夏（7〜8月）はラベンダー畑が見頃で、美瑛のパッチワークの路と合わせた観光が定番です。富良野・美瑛に宿泊して十勝岳温泉に日帰り入浴するコースもおすすめです。"}}]}
 </script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第18条に基づく泉質分析</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」制度（環境大臣が指定）</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各都道府県・市区町村観光課の公開情報</li>
-    </ul>
-  </div>
-</section>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>

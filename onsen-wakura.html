@@ -89,13 +89,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>和倉温泉</div>
 
 <main class="art-wrap">
@@ -129,8 +127,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -153,7 +152,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">なぜ海底から温泉が湧くのか</a>
       <a href="#s2">泉質データ</a>
       <a href="#s3">和倉温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">和倉温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">和倉温泉への行き方</a>
+      <a href="#yado">和倉温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">和倉温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -186,13 +186,13 @@ details[open] summary::after{content:'−';}
 
     <h2 id="s3">和倉温泉の歴史</h2>
     <p>和倉温泉の始まりは、約1200年前の大同年間（806〜810年）。はじめは、薬師嶽の西がわの「湯の谷」で湧いていました。その後、永承年間（1046〜1053年）に地面が動き、湯の口は沖合60mの海の中へ移ったといいます。ある日、漁師の夫婦が、泡立つ海で傷ついたシラサギが身を癒しているのを見て、そこに熱い湯が湧いているのを見つけました。1641年には、加賀藩の三代藩主・前田利常が、湯の口を整えてまわりを埋め立てさせ、「湯島」が造られます。その後、宿が建ちならぶ温泉地になりま<span class="ow">した。</span></p>
-    <p>2024年1月の能登半島地震では、多くの旅館が被害を受けました。営業している宿は、和倉温泉観光協会の旅館ページ「最新の営業状況」でご確認ください。全国に知られる旅館「加賀屋」も休業中で、2026年8月に新しい建物の工事が始まり、2028年度末の再開を目指しています。最新の状況は、観光協会や各宿の案内でご確認くだ<span class="ow">さい。</span></p>
+    <p>2024年1月の能登半島地震では、多くの旅館が被害を受けました。営業している宿は、和倉温泉観光協会の旅館ページ「最新の営業状況」でご確認ください。全国に知られる旅館「加賀屋」も休業中で、2026年8月に新しい建物の地鎮祭があり、2028年度末の再開を目指しています。最新の状況は、観光協会や各宿の案内でご確認くだ<span class="ow">さい。</span></p>
 
     <!--yz:iki--><section class="yz-iki" id="iki">
       <h2>和倉温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>金沢駅から特急で約1時間で和倉温泉駅へ。宿の送迎があるかは予約のときに確認を。</dd><dt>車</dt><dd>のと里山海道の和倉インターから、温泉街まで約5分です。</dd><dt>出かける前に</dt><dd>能登半島地震の影響で、休んでいる宿があります。</dd></dl>
       <p class="iki-src"><a href="https://www.kaibo.co.jp/access/" target="_blank" rel="noopener">ホテル海望「アクセス」</a>、<a href="https://www.wakura.or.jp/access/" target="_blank" rel="noopener">和倉温泉観光協会「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">和倉温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「和倉温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -210,9 +210,8 @@ details[open] summary::after{content:'−';}
     <div class="ref-section">
       <h3>参考文献</h3>
       <ul>
-        <li><a href="https://onsenland.com/wakura-kagaya-new-building-2026/" target="_blank" rel="noopener">温泉ランド.com「和倉温泉の加賀屋、新館の工事が始まりました」（2026年10月更新）</a></li>
+        <li><a href="https://www.travelvoice.jp/20261223-161083" target="_blank" rel="noopener">トラベルボイス「和倉温泉『加賀屋』社長が語った再建計画」（2026年12月23日）</a></li>
         <li><a href="https://www.wakura.or.jp/about/" target="_blank" rel="noopener">和倉温泉観光協会・和倉温泉旅館協同組合「和倉温泉について」</a></li>
-        <li>環境省「温泉利用状況」（温泉法に基づく公示データ）</li>
       </ul>
     </div>
 
@@ -244,16 +243,6 @@ details[open] summary::after{content:'−';}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"なぜ海中から温泉が湧くのですか？","acceptedAnswer":{"@type":"Answer","text":"言い伝えでは、約1200年前に陸で湧いた湯が、11世紀の中ごろの地殻の動きで、沖合60mの海の中へ移ったとされています。傷ついたシラサギが海で身を癒しているのを、漁師の夫婦が見つけたという伝説です。"}},{"@type":"Question","name":"和倉温泉の泉質と温度は？","acceptedAnswer":{"@type":"Answer","text":"ナトリウム・カルシウム-塩化物泉（高張性弱アルカリ性高温泉）で、各旅館に配られる湯の泉温は82.7℃です（和倉温泉観光協会の公式サイト）。浴槽の湯は、各宿で適温に調整されています。"}},{"@type":"Question","name":"2024年の地震後、和倉温泉は訪問できますか？","acceptedAnswer":{"@type":"Answer","text":"訪問できます。営業している宿は、和倉温泉観光協会の旅館ページ「最新の営業状況」でご確認ください。休業中の宿もあるので、予約の前に、観光協会や各宿の公式サイトで最新の状況をご確認ください。"}}]}
 </script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第18条に基づく泉質分析</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」制度（環境大臣が指定）</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各都道府県・市区町村観光課の公開情報</li>
-    </ul>
-  </div>
-</section>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>

@@ -66,9 +66,9 @@ details[open] summary::after{content:'−';}
 @media(max-width:600px){.yuzukan-summary{flex-direction:column;gap:12px;}.yuzukan-char{flex-direction:row;}}
 .yz-ad{font-size:15px;color:rgba(247,241,232,.6);margin:0 0 10px;}.yz-footer{background:#1c1008;padding:56px 6vw 44px;margin-top:48px;text-align:center;}.yz-footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:center;max-width:900px;margin:0 auto 24px;}.yz-footer a{font-size:15px;color:rgba(247,241,232,.72);text-decoration:none;letter-spacing:1px;padding:6px 0;}.yz-footer a:hover{color:#f7f1e8;}.yz-footer p{font-size:15px;color:rgba(247,241,232,.5);letter-spacing:1.5px;margin:0;}
 </style>
-<meta name="description" content="由布院から4kmの谷あいに、石畳の坂道が続く。湯平温泉（大分県由布市）は、明治や大正の風情が残る旅館のある、静かな温泉街です。22の源泉で違う湯のこと、石畳と湯治の歴史を紹介します。">
+<meta name="description" content="湯平駅から約4kmの谷あいに、石畳の坂道が続く。湯平温泉（大分県由布市）は、明治や大正の風情が残る旅館のある、静かな温泉街です。22の源泉で違う湯のこと、石畳と湯治の歴史を紹介します。">
 <meta property="og:title" content="湯平温泉——由布院のとなり、石畳の坂に旅館が残る湯｜泉質と特徴 | ゆずかん">
-<meta property="og:description" content="由布院から4kmの谷あいに、石畳の坂道が続く。湯平温泉（大分県由布市）は、明治や大正の風情が残る旅館のある、静かな温泉街です。22の源泉で違う湯のこと、石畳と湯治の歴史を紹介します。">
+<meta property="og:description" content="湯平駅から約4kmの谷あいに、石畳の坂道が続く。湯平温泉（大分県由布市）は、明治や大正の風情が残る旅館のある、静かな温泉街です。22の源泉で違う湯のこと、石畳と湯治の歴史を紹介します。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yuzukan.net/onsen-yuhira.html">
 <meta property="og:image" content="https://yuzukan.net/img/og/onsen-yuhira.jpg">
@@ -89,13 +89,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>湯平温泉</div>
 
 <main class="art-wrap">
@@ -129,8 +127,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/kyushu.webp" alt="九州のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -139,7 +138,7 @@ details[open] summary::after{content:'−';}
       <div class="yuzukan-bubble">
         <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
         <ul>
-          <li>由布院から4kmの谷あいにある静かな温泉地で、石畳の坂道と明治・大正時代の風情ある旅館が今も残るんだよ</li>
+          <li>湯平駅から約4kmの谷あいにある静かな温泉地で、石畳の坂道と明治・大正時代の風情ある旅館が今も残るんだよ</li>
           <li>塩化物泉が中心で、源泉によって泉質が違うんだよ。22の源泉の泉温は33.2〜91.8℃と幅があるんだよ</li>
           <li>坂道の石畳は、約300年前に作られたものなんだよ</li>
         </ul>
@@ -153,7 +152,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">源泉ごとに違う湯平の湯</a>
       <a href="#s2">湯平温泉の泉質データ</a>
       <a href="#s3">湯平温泉の歴史——石畳と湯治の文化</a>
-<!--yz:ikitoc-->      <a href="#iki">湯平温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">湯平温泉への行き方</a>
+      <a href="#yado">湯平温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">湯平温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -192,7 +192,7 @@ details[open] summary::after{content:'−';}
       <h2>湯平温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>由布院駅から電車で湯平駅へ約20分。駅から温泉街までは約4キロ、車で約10分です。</dd><dt>出かける前に</dt><dd>湯平駅はタクシーが少なめです。宿の送迎か、タクシーの予約を確かめましょう。</dd></dl>
       <p class="iki-src"><a href="http://www.yunohira-onsen.jp/info-access.html" target="_blank" rel="noopener">湯平温泉観光案内所「交通アクセス」</a>、<a href="https://yufuin.gr.jp/access/" target="_blank" rel="noopener">由布市の観光サイト「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">湯平温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「湯平温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -203,7 +203,7 @@ details[open] summary::after{content:'−';}
       <h2>よくある質問</h2>
       <details><summary>由布院との違いは何か？</summary><div class="faq-body">湯平温泉は、由布院と同じ由布市の谷あいにある、石畳の坂道と共同浴場の小さな温泉街です。泉質は塩化物泉が中心で、源泉によって違います。</div></details>
       <details><summary>石畳の坂道はどのくらい急か？</summary><div class="faq-body">温泉街の坂道は急で、雨の日や湯上がりは滑りやすいので、歩きやすい靴でお出かけください。共同浴場は、銀の湯と橋本温泉の2か所が営業しています（2026年5月15日時点）。銀の湯は大人300円です。</div></details>
-      <details><summary>由布岳・くじゅう連山との組み合わせは？</summary><div class="faq-body">湯平温泉は由布岳（標高1583m）の登山口から車で約15分。くじゅう連山（久住山など）は車で約1時間。</div></details>
+      <details><summary>由布岳・くじゅう連山との組み合わせは？</summary><div class="faq-body">湯平温泉は由布市の南の谷あいにあります。由布岳やくじゅう連山へは車が便利です。時間は道や季節で変わるので、出かける前に地図でお確かめください。</div></details>
     </div>
 
 <!--yz:sen--><div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:2px;font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: <a href="articles/tanjun-onsen.html" style="color:#1c1008;text-decoration:underline;">単純温泉とは</a> ／ <a href="articles/enkabutsu-sen.html" style="color:#1c1008;text-decoration:underline;">塩化物泉とは</a> ／ <a href="articles/ryusanen-sen.html" style="color:#1c1008;text-decoration:underline;">硫酸塩泉とは</a><br>あわせて読む: <a href="articles/toji-toha.html" style="color:#1c1008;text-decoration:underline;">湯治とは</a></div><!--/yz:sen-->
@@ -211,10 +211,8 @@ details[open] summary::after{content:'−';}
       <h3>参考文献</h3>
       <ul>
         <li><a href="https://www.env.go.jp/nature/onsen/area/pdf/hoyo_067.pdf" target="_blank" rel="noopener">環境省「湯布院温泉郷（由布院温泉、湯平温泉ほか）国民保養温泉地計画書」（2026年4月）</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li><a href="http://www.yunohira-onsen.jp/hotspring.html" target="_blank" rel="noopener">湯平温泉 公式サイト「共同浴場の一覧」</a>（2026年5月15日更新）</li>
         <li>由布市「湯平温泉の紹介」市公式情報</li>
-        <li>環境省「温泉利用状況」最新版</li>
       </ul>
     </div>
       <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">
@@ -228,22 +226,22 @@ details[open] summary::after{content:'−';}
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-hijiori.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">肘折温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・重曹泉</span></a></li>
-        <li><a href="onsen-masutomi.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">増富温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・重曹泉</span></a></li>
-        <li><a href="onsen-naruko.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">鳴子温泉郷<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・重曹泉</span></a></li>
+        <li><a href="onsen-hijiori.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">肘折温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉</span></a></li>
+        <li><a href="onsen-masutomi.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">増富温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉</span></a></li>
+        <li><a href="onsen-naruko.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">鳴子温泉郷<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・単純温泉</span></a></li>
       </ul>
     </div>
   </div>
 </main>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"湯平温泉——由布院のとなり、石畳の坂に旅館が残る湯｜泉質と特徴","description":"由布院から4kmの谷あいに、石畳の坂道が続く。湯平温泉（大分県由布市）は、明治や大正の風情が残る旅館のある、静かな温泉街です。22の源泉で違う湯のこと、石畳と湯治の歴史を紹介します。","url":"https://yuzukan.net/onsen-yuhira.html","image":"https://yuzukan.net/img/og/onsen-yuhira.jpg","datePublished":"2026-12-22","dateModified":"2026-12-26","author":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"},"publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net","logo":{"@type":"ImageObject","url":"https://yuzukan.net/img/ogp.jpg"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"湯平温泉——由布院のとなり、石畳の坂に旅館が残る湯｜泉質と特徴","description":"湯平駅から約4kmの谷あいに、石畳の坂道が続く。湯平温泉（大分県由布市）は、明治や大正の風情が残る旅館のある、静かな温泉街です。22の源泉で違う湯のこと、石畳と湯治の歴史を紹介します。","url":"https://yuzukan.net/onsen-yuhira.html","image":"https://yuzukan.net/img/og/onsen-yuhira.jpg","datePublished":"2026-12-22","dateModified":"2026-12-26","author":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"},"publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net","logo":{"@type":"ImageObject","url":"https://yuzukan.net/img/ogp.jpg"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"温泉地一覧","item":"https://yuzukan.net/onsen-list.html"},{"@type":"ListItem","position":3,"name":"湯平温泉","item":"https://yuzukan.net/onsen-yuhira.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"由布院との違いは何か？","acceptedAnswer":{"@type":"Answer","text":"湯平温泉は、由布院と同じ由布市の谷あいにある、石畳の坂道と共同浴場の小さな温泉街です。泉質は塩化物泉が中心で、源泉によって違います。"}},{"@type":"Question","name":"石畳の坂道はどのくらい急か？","acceptedAnswer":{"@type":"Answer","text":"温泉街の坂道は急で、雨の日や湯上がりは滑りやすいので、歩きやすい靴でお出かけください。共同浴場は、銀の湯と橋本温泉の2か所が営業しています（2026年5月15日時点）。銀の湯は大人300円です。"}},{"@type":"Question","name":"由布岳・くじゅう連山との組み合わせは？","acceptedAnswer":{"@type":"Answer","text":"湯平温泉は由布岳（標高1583m）の登山口から車で約15分。くじゅう連山（久住山など）は車で約1時間。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"由布院との違いは何か？","acceptedAnswer":{"@type":"Answer","text":"湯平温泉は、由布院と同じ由布市の谷あいにある、石畳の坂道と共同浴場の小さな温泉街です。泉質は塩化物泉が中心で、源泉によって違います。"}},{"@type":"Question","name":"石畳の坂道はどのくらい急か？","acceptedAnswer":{"@type":"Answer","text":"温泉街の坂道は急で、雨の日や湯上がりは滑りやすいので、歩きやすい靴でお出かけください。共同浴場は、銀の湯と橋本温泉の2か所が営業しています（2026年5月15日時点）。銀の湯は大人300円です。"}},{"@type":"Question","name":"由布岳・くじゅう連山との組み合わせは？","acceptedAnswer":{"@type":"Answer","text":"湯平温泉は由布市の南の谷あいにあります。由布岳やくじゅう連山へは車が便利です。時間は道や季節で変わるので、出かける前に地図でお確かめください。"}}]}
 </script>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>

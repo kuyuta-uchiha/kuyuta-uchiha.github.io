@@ -98,13 +98,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>洞爺湖温泉</div>
 
 <main class="art-wrap">
@@ -128,8 +126,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/hokkaido.webp" alt="北海道のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -153,7 +152,8 @@ details[open] summary::after{content:'−';}
       <a href="#s2">泉質データ</a>
       <a href="#s3">洞爺湖温泉の歴史</a>
       <a href="#s4">洞爺湖温泉の塩化物泉</a>
-<!--yz:ikitoc-->      <a href="#iki">洞爺湖温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">洞爺湖温泉への行き方</a>
+      <a href="#yado">洞爺湖温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">洞爺湖温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -184,7 +184,7 @@ details[open] summary::after{content:'−';}
     </table>
 
     <h2 id="s3">洞爺湖温泉の歴史</h2>
-    <p>温泉が見つかったのは、1910年の有珠山の噴火のあとです。湖のほとりで湯が湧いているのが確かめられ、1917年に温泉宿が開業しました。湖のまん中にうかぶ中島は、もっと古く、約5万年前の噴火でできた島<span class="ow">です。</span></p>
+    <p>温泉が見つかったのは、1910年の有珠山の噴火のあとです。1917年に、湖のほとりで湯が見つかったとされ、やがて温泉宿が開きました。湖のまん中にうかぶ中島は、もっと古く、約5万年前の噴火でできた島<span class="ow">です。</span></p>
     <p>1943〜45年の噴火で「昭和新山」（溶岩ドーム）が生まれました。1977年にも噴火してい<span class="ow">ます。</span></p>
     <p>2008年には洞爺湖サミット（主要国首脳会議）が開かれま<span class="ow">した。</span></p>
 
@@ -195,7 +195,7 @@ details[open] summary::after{content:'−';}
       <h2>洞爺湖温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>新千歳空港から特急を使って洞爺駅まで約1時間30分。駅からバスで約20分です。</dd><dt>車</dt><dd>札幌から国道230号で中山峠をこえて、約2時間10分です。</dd><dt>出かける前に</dt><dd>札幌から直行バスを使う場合は、予約が必要です。</dd></dl>
       <p class="iki-src"><a href="https://www.laketoya.com/access/" target="_blank" rel="noopener">洞爺湖温泉観光協会「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">洞爺湖温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「洞爺湖温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -215,10 +215,9 @@ details[open] summary::after{content:'−';}
       <ul>
         <li><a href="https://www.toya-usu-geopark.org/about" target="_blank" rel="noopener">洞爺湖有珠山ジオパーク「ジオパークとは」</a></li>
         <li><a href="https://www.laketoya.com/event/fireworks/" target="_blank" rel="noopener">洞爺湖温泉観光協会「洞爺湖ロングラン花火大会」</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li>北海道大学・気象庁「有珠山火山防災マップ」2000年改訂版</li>
-        <li>環境省「温泉利用状況等調査」2022年</li>
         <li><a href="https://www.visit-hokkaido.jp/spa/spot/detail_10616.html" target="_blank" rel="noopener">北海道観光機構「洞爺湖温泉」</a></li>
+        <li><a href="https://kotobank.jp/word/%E6%B4%9E%E7%88%BA%E6%B9%96%E6%B8%A9%E6%B3%89-104270" target="_blank" rel="noopener">コトバンク「洞爺湖温泉」</a></li>
       </ul>
     </div>
 

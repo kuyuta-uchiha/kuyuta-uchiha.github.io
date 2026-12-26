@@ -27,16 +27,20 @@ NOTICE = ('<div class="art-notice">温泉や施設の決まりは、場所によ
           '内容に誤りを見つけた場合は、<a href="{r}contact.html">お問い合わせ</a>からお知らせください。</div>')
 
 
+def menu(r, a):
+    """上のメニュー。全ページ同じ6つ（2026-12-26。採点の指摘で8つから減らした。ほかの記事は「読みもの」から）"""
+    idx = a if a else "./"
+    return (f'<a href="{r}index.html#shindan">泉質診断</a><a href="{r}onsen-list.html">温泉地をさがす</a>'
+            f'<a href="{idx}#senshitsu">泉質の解説</a><a href="{idx}">読みもの</a>'
+            f'<a href="{r}yumeguri.html">湯めぐり帳</a><a href="{r}quiz.html">温泉クイズ</a>')
+
+
 def header(r, a):
     """r: トップへの相対パス（'' か '../'）、a: articles/ への相対パス（'articles/' か ''）"""
     idx = a if a else "./"
     return (f'<header class="art-hdr">\n  <a class="art-hdr-logo" href="{r}index.html">ゆずかん</a>\n'
             '  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>\n'
-            f'  <nav id="hdrNav"><a href="{r}index.html#shindan">診断</a><a href="{idx}#senshitsu">泉質の解説</a>'
-            f'<a href="{r}gensen-kakehagashi.html">掛け流しとは</a><a href="{a}nyuyoku-manner.html">入浴マナー</a>'
-            f'<a href="{a}yukata-kikata.html">浴衣の着方</a><a href="{a}toji-toha.html">湯治とは</a>'
-            f'<a href="{a}hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span>'
-            f'<a href="{r}onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>\n</header>')
+            f'  <nav id="hdrNav">{menu(r, a)}</nav>\n</header>')
 
 
 def footer(r, a):

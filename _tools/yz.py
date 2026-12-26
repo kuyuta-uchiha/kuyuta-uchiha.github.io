@@ -138,7 +138,10 @@ def build_static_list():
             last = e["pref"]
             slug = e["url"][6:-5]
             t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
-            rows += (f'<a class="list-row ari" href="{e["url"]}"><span class="list-name">{esc(e["name"])}</span>'
+            c = hito["chi"].get(slug, {})
+            e_file = f"img/komono/onsen-{slug}.webp"
+            pic = f'<img class="list-e" src="{e_file}" alt="" loading="lazy" width="84" height="52">' if os.path.exists(os.path.join(ROOT, e_file)) else ""
+            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(e["type"])}" data-k="{c.get("k", "")}">{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
@@ -640,6 +643,83 @@ def build_iro():
     return n
 
 
+KANREN = re.compile(r'(<h3[^>]*>)([^<]*の温泉地)(</h3>\s*<ul[^>]*>)(.*?)(\n\s*</ul>)', re.S)
+
+
+KANREN_LI = ('\n        <li><a href="%s" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;'
+             'text-decoration:none;color:#1c1008;font-size:15px;">%s<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;'
+             'border-radius:3px;margin-left:6px;">%s</span></a></li>')
+
+
+def build_kanren():
+    """「同じ泉質の温泉地」を、一覧の泉質から作り直す。泉質が合わない行き先は外し、3つに足りなければ近い地方から足す。"""
+    ents = {e["url"]: e for e in onsen_entries()}
+    kata = lambda u: [t for t in re.sub("他$", "", ents[u]["type"]).split("・") if t.endswith("泉") or t == "単純温泉"]
+    n = 0
+    for p in ents:
+        s = o = read(p)
+        i = s.index('<div class="ref-section')
+        ms = list(KANREN.finditer(s, i))
+        if not ms:
+            continue
+        aru = set(re.findall(r'href="(onsen-[a-z-]+\.html)"', s[i:ms[-1].end()])) | {p}
+        for m in reversed(ms):
+            urls = re.findall(r'href="(onsen-[a-z-]+\.html)"', m[4])
+            mine = kata(p)
+            onaji = m[2] != "ほかの温泉地" and mine
+            if onaji:
+                urls = [u for u in urls if set(kata(u)) & set(mine)]
+                r = REGION_ORDER.index(ents[p]["region"])
+                more = sorted((u for u in ents if u not in aru and set(kata(u)) & set(mine)),
+                              key=lambda u: (mine[0] not in kata(u), abs(REGION_ORDER.index(ents[u]["region"]) - r), list_key(ents[u])))
+                urls = (urls + [u for u in more if u not in urls])[:max(3, len(urls))]
+            rows = ""
+            for u in urls:
+                t = ([x for x in mine if x in kata(u)] if onaji else kata(u))[:2] or ["泉質は確認中"]
+                rows += KANREN_LI % (u, esc(ents[u]["name"]), "・".join(t))
+            s = s[:m.start()] + m[1] + ("同じ泉質の温泉地" if onaji else m[2]) + m[3] + rows + m[5] + s[m.end():]
+        if s != o:
+            write(p, s)
+            n += 1
+    return n
+
+
+def build_oshirase():
+    """お知らせ一覧と、トップの記事・お知らせを、_tools/oshirase.json からHTMLに書く（検索から読めるように）。"""
+    d = json.loads(read("_tools/oshirase.json"))
+    ire = lambda s, k, h: re.sub(f"(<!--yz:{k}-->).*?(<!--/yz:{k}-->)", lambda m: m[1] + h + m[2], s, count=1, flags=re.S)
+    gyo = lambda c, dc, tc, l: "".join(f'<a class="{c}" href="{x["url"]}"><span class="{dc}">{x["date"].replace("-", ".")}</span><span class="{tc}">{esc(x["title"])}</span></a>' for x in l)
+    for p, l in (("news.html", d["news"]), ("index.html", d["news"][:3])):
+        s = read(p)
+        t = ire(s, "oshirase", gyo("news-item", "news-item-date", "news-item-title", l) if p == "news.html" else gyo("news-row", "news-date", "news-title", l))
+        if p == "index.html":
+            t = ire(t, "kiji", gyo("art-row", "art-row-date", "art-row-title", d["articles"][:3]))
+        if t != s:
+            write(p, t)
+
+
+NAV_JS = ("<!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');"
+          "if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->")
+
+
+def build_header():
+    """上の帯とメニューを、全ページ同じにする（トップは帯の動きがあるので、メニューの中身だけ）。"""
+    import yomimono
+    for p in pages():
+        s = o = read(p)
+        r = "../" if "/" in p else ""
+        a = "" if p.startswith("articles/") else r + "articles/"
+        if p == "index.html":
+            s = re.sub(r'(<nav id="hdrNav">).*?(</nav>)', lambda m: m[1] + yomimono.menu("", a).replace("index.html#", "#") + m[2], s, count=1, flags=re.S)
+        else:
+            s = re.sub(r"<!--yz:nav-->.*?<!--/yz:nav-->", "", s, flags=re.S)
+            s = re.sub(r"<header\b.*?</header>", lambda m: yomimono.header(r, a), s, count=1, flags=re.S)
+            if "getElementById('navToggle')" not in s:
+                s = s.replace("</header>", "</header>" + NAV_JS, 1)
+        if s != o:
+            write(p, s)
+
+
 MOJI = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
 MOJI_LINK = (f'<link rel="stylesheet" href="{MOJI}" media="print" onload="this.media=\'all\'">'
              f'<noscript><link rel="stylesheet" href="{MOJI}"></noscript>')
@@ -716,6 +796,9 @@ def build():
             write(p, t)
             on += 1
     print(f"build: 段落の終わりをまとめたページ {on}")
+    print(f"build: 同じ泉質の温泉地を直したページ {build_kanren()}")
+    build_oshirase()
+    build_header()
     build_moji()
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])

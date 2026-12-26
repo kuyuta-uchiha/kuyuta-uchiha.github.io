@@ -92,13 +92,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>銀山温泉</div>
 
 <main class="art-wrap">
@@ -133,8 +131,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/tohoku.webp" alt="東北のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -157,7 +156,8 @@ details[open] summary::after{content:'−';}
       <a href="#s2">なぜ湯冷めしにくいのか</a>
       <a href="#s1">銀山温泉の泉質データ</a>
       <a href="#s3">銀山温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">銀山温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">銀山温泉への行き方</a>
+      <a href="#yado">銀山温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">銀山温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -173,7 +173,7 @@ details[open] summary::after{content:'−';}
     <p>銀山川沿いには、大正から昭和の初めに建てられた木造の旅館が並び、国の登録有形文化財になっている建物もあります。夕方、宿の明かりとガス灯がともるころは、通りごと絵になり<span class="ow">ます。</span></p>
 
     
-    <div class="hint-box">夜になると、通りにガス灯がともります。雪の降る冬は特に幻想的な景色になります。2026年12月19日から2027年3月7日までは、日帰りの車は「大正ろまん館」に停め、予約したシャトルバスに乗りかえます。路線バスの人について、市の事務局は「直接行ける」、温泉組合は「事前の入場予約が無いと乗りかえてもらう予定」と案内しています。出かける前にご確認ください。大正ろまん館から歩いて向かうのは危ないので、やめてほしいと案内されています。予約は<a href="https://www.ginzanonsen.jp/winter/2026/" target="_blank" rel="noopener">銀山温泉の冬の案内</a>からできます。</div>
+    <p>雪の降る冬は、灯りが雪に映って、とくに幻想的な景色になります。冬の車とバスの決まりは、<a href="#iki">行き方</a>にまとめてい<span class="ow">ます。</span></p>
 
     <h2 id="s2">なぜ湯冷めしにくいのか</h2>
     <h3 id="s2-1">塩分をふくむ湯</h3>
@@ -199,9 +199,9 @@ details[open] summary::after{content:'−';}
 
     <!--yz:iki--><section class="yz-iki" id="iki">
       <h2>銀山温泉への行き方</h2>
-      <dl><dt>電車とバス</dt><dd>山形新幹線の大石田駅から、路線バスの銀山はながさ号で約40分です。</dd><dt>車</dt><dd>東北中央道の尾花沢インターから、約30分です。</dd><dt>出かける前に</dt><dd>3月7日までの冬は、車は大正ろまん館に停めてシャトルバスへ。路線バスの人も、事前の入場予約が無いと、乗りかえを案内されることがあります。</dd></dl>
+      <dl><dt>電車とバス</dt><dd>山形新幹線の大石田駅から、路線バスの銀山はながさ号で約40分です。</dd><dt>車</dt><dd>東北中央道の尾花沢インターから、約30分です。</dd><dt>出かける前に</dt><dd>2026年12月19日から2027年3月7日まで、日帰りの車は「大正ろまん館」に停めて、予約したシャトルバスに乗りかえます。路線バスは、市の事務局は「直接行ける」、温泉組合は「事前の入場予約が無いと乗りかえてもらう予定」と案内しています。大正ろまん館から歩くのは危ないので、やめてほしいとのことです。予約は、下の「冬の銀山温泉」からできます。</dd></dl>
       <p class="iki-src"><a href="https://ginzan-artmuseum.com/access/" target="_blank" rel="noopener">尾花沢市銀山温泉マイカー規制実証事業事務局「アクセス」</a>、<a href="https://www.ginzanonsen.jp/winter/2026/" target="_blank" rel="noopener">銀山温泉組合「冬の銀山温泉」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">銀山温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「銀山温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -221,7 +221,6 @@ details[open] summary::after{content:'−';}
       <ul>
         <li><a href="https://www.mlit.go.jp/tagengo-db/R3-00448.html" target="_blank" rel="noopener">観光庁 地域観光資源の多言語解説文データベース「銀山温泉／大正時代の家並」</a></li>
         <li><a href="https://www.env.go.jp/nature/onsen/area/pdf/hoyo_074.pdf" target="_blank" rel="noopener">環境省「銀山温泉 国民保養温泉地計画書」（令和3年1月）</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li>尾花沢市教育委員会「延沢銀山と銀山温泉の歴史」</li>
         <li><a href="https://www.ginzanonsen.jp/" target="_blank" rel="noopener">銀山温泉 公式サイト</a></li>
       </ul>

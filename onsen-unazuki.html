@@ -89,13 +89,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>宇奈月温泉</div>
 
 <main class="art-wrap">
@@ -130,8 +128,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -140,7 +139,7 @@ details[open] summary::after{content:'−';}
       <div class="yuzukan-bubble">
         <p class="yuzukan-bubble-lead">ここだけ読んでもわかるよ！</p>
         <ul>
-          <li>黒部峡谷トロッコ電車（大正時代からの渓谷鉄道）の玄関口で、紅葉シーズンが最人気なんだよ</li>
+          <li>黒部峡谷トロッコ電車（大正時代からの渓谷鉄道）の玄関口で、次の運転は2027年4月20日からの予定だよ</li>
           <li>自分の源泉を持たず黒部峡谷奥の黒薙温泉から7km引き湯するユニークな仕組みなんだよ</li>
           <li>pH7.93の単純温泉（成分の濃度が低く、刺激の少ない温泉）で、弱アルカリ性のお湯だよ</li>
         </ul>
@@ -154,7 +153,8 @@ details[open] summary::after{content:'−';}
       <a href="#s3">黒部峡谷トロッコ電車との組み合わせ</a>
       <a href="#s1">泉質データ</a>
       <a href="#s2">7kmの引き湯で届く黒部の源泉</a>
-<!--yz:ikitoc-->      <a href="#iki">宇奈月温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">宇奈月温泉への行き方</a>
+      <a href="#yado">宇奈月温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">宇奈月温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -162,14 +162,14 @@ details[open] summary::after{content:'−';}
       <a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a>
       <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a>
     </div>
-    <p class="booking-hoka">ほかの探し方<a href="https://travel.yahoo.co.jp/bin/stickySearch?q=%E5%AE%87%E5%A5%88%E6%9C%88%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">Yahoo!トラベル</a><a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
+    <p class="booking-hoka">ほかの探し方<a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
   </aside>
 
   <div class="art-main">
     <h2 id="s3">黒部峡谷トロッコ電車との組み合わせ</h2>
     <h3>大正時代から続く渓谷の旅</h3>
     <p>黒部峡谷鉄道（いわゆるトロッコ電車）は、宇奈月駅から欅平駅まで、黒部峡谷の中を走る鉄道です。もとは、黒部川の発電所を建てる資材を運ぶための鉄道でした。大正15年に宇奈月〜猫又間、昭和12年に欅平までの運転が始まり、昭和28年に、お客を乗せる鉄道として営業を始めました。V字谷の断崖・吊り橋・原生林の緑・河床の青い流れが次々と現れ<span class="ow">ます。</span></p>
-    <p>紅葉シーズン（10月中旬〜11月上旬）はもっとも人気が高く、朱と黄に染まった峡谷の色彩が圧倒的な景観をつくります。宇奈月温泉の宿に宿泊してトロッコに乗り、帰りに温泉に入るルートが定番の旅行スタイルです。なおトロッコは冬季運休となり<span class="ow">ます。</span></p>
+    <p>紅葉シーズン（10月中旬〜11月上旬）は、峡谷が朱と黄に染まります。冬は運休します。2026年の運転は終わり、次は2027年4月20日から始まる予定です（黒部峡谷鉄道、2026年12月26日に確<span class="ow">認）。</span></p>
 
     <h2 id="s1">泉質データ</h2>
     <table>
@@ -193,12 +193,12 @@ details[open] summary::after{content:'−';}
       <h2>宇奈月温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>北陸新幹線の黒部宇奈月温泉駅で降りて、富山地方鉄道の電車に乗りかえ約25分です。</dd><dt>車</dt><dd>北陸道の黒部インターから、約20分です。</dd></dl>
       <p class="iki-src"><a href="https://www.unazuki-onsen.com/access" target="_blank" rel="noopener">宇奈月温泉「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">宇奈月温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「宇奈月温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
       </div>
-      <p class="booking-hoka">ほかの探し方<a href="https://travel.yahoo.co.jp/bin/stickySearch?q=%E5%AE%87%E5%A5%88%E6%9C%88%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">Yahoo!トラベル</a><a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
+      <p class="booking-hoka">ほかの探し方<a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
     </section><!--/yz:iki-->
     <div class="faq-section">
     <h2>よくある質問</h2>
@@ -214,7 +214,6 @@ details[open] summary::after{content:'−';}
       <ul>
         <li><a href="https://www.unazuki-onsen.com/about" target="_blank" rel="noopener">黒部・宇奈月温泉観光局「宇奈月温泉について」</a></li>
         <li><a href="https://www.kurotetu.co.jp/about_kurobe/" target="_blank" rel="noopener">黒部峡谷鉄道「黒部峡谷とは？歴史や沿革」</a></li>
-        <li>環境省「温泉利用状況」</li>
         <li><a href="https://www.pref.toyama.jp/documents/2904/r8toyamakennoonsen.pdf" target="_blank" rel="noopener">富山県「富山県の温泉」（源泉の一覧表、令和8年3月末現在）</a></li>
       </ul>
     </div>
@@ -247,16 +246,6 @@ details[open] summary::after{content:'−';}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"引き湯という方式は温泉の質に影響しますか？","acceptedAnswer":{"@type":"Answer","text":"湯の温度や成分は、運ぶ間に変わることがあります。どのくらい変わるかを示す公式の資料は確かめられませんでした。富山県の一覧表では、宇奈月温泉の湯は70.3℃、pH7.93の単純温泉です。浴槽の湯については、入浴先の温泉分析書でご確認ください。"}},{"@type":"Question","name":"トロッコ電車の予約は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"繁忙期（夏休み・紅葉シーズン）は予約が推奨されます。黒部峡谷鉄道の公式ウェブサイトから事前に座席予約ができます。乗車時は防寒着・雨具の用意をお勧めします（峡谷内は温泉地より気温が低い場合があります）。"}},{"@type":"Question","name":"単純温泉は効能が弱いですか？","acceptedAnswer":{"@type":"Answer","text":"「単純」は、溶けている成分の濃度が低いことを表す名前で、湯の良し悪しを表すものではありません。刺激の少ない泉質です。適応症は、入浴先の掲示でご確認ください。"}},{"@type":"Question","name":"アクセス方法を教えてください","acceptedAnswer":{"@type":"Answer","text":"富山地方鉄道「宇奈月温泉駅」が最寄り駅です。北陸新幹線「黒部宇奈月温泉駅」からは、となりの新黒部駅から地鉄電車で約25分。北陸自動車道「黒部IC」からは車で約20分です。"}}]}
 </script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第18条に基づく泉質分析</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」制度（環境大臣が指定）</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各都道府県・市区町村観光課の公開情報</li>
-    </ul>
-  </div>
-</section>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>

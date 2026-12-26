@@ -26,6 +26,8 @@ def build(yz):
     out = DATA_RE.sub(lambda m: "/*yz:yu*/" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "/*/yz:yu*/", js)
     if out != js:
         yz.write("js/yumeguri.js", out)
+    chi = json.load(open(os.path.join(os.path.dirname(__file__), "shindan.json"), encoding="utf-8"))["chi"]
+    hitokoto = json.dumps({s: chi[s]["t"] for s in ents if s in chi}, ensure_ascii=False, separators=(",", ":"))
     # 湯めぐり帳の「地方ごとの数」
     src = yz.read("onsen-list.html")
     lab = dict(re.findall(r"(\w+):'([^']+)'", re.search(r"const REGION_LABEL=\{(.*?)\}", src).group(1)))
@@ -37,6 +39,7 @@ def build(yz):
     p = yz.read("yumeguri.html")
     q = re.sub(r"(<!--yz:yuchiho-->).*?(<!--/yz:yuchiho-->)", lambda m: m[1] + li + m[2], p, flags=re.S)
     q = re.sub(r"(<!--yz:yukazu-->).*?(<!--/yz:yukazu-->)", lambda m: m[1] + str(len(ents)) + m[2], q)
+    q = re.sub(r"(/\*yz:hitokoto\*/).*?(/\*/yz:hitokoto\*/)", lambda m: m[1] + hitokoto + m[2], q, flags=re.S)
     if p != q:
         yz.write("yumeguri.html", q)
     return len(order)

@@ -95,13 +95,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>有馬温泉</div>
 
 <main class="art-wrap">
@@ -131,8 +129,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/kansai.webp" alt="近畿・四国・中国のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -143,7 +142,7 @@ details[open] summary::after{content:'−';}
         <ul>
           <li>豊臣秀吉がくり返し湯治に訪れた日本三古湯（道後・白浜・有馬）のひとつだよ</li>
           <li>金泉の赤褐色の正体は、地下の二価鉄（Fe²⁺）が地上で酸素と反応して酸化鉄に変わるからだよ</li>
-          <li>近くに火山がないのに熱い湯が湧くのは、地下深くのプレートが、取り込んだ海水をはき出しているからだよ</li>
+          <li>近くに火山がないのに熱い湯が湧くのは、地下深くのプレートが、取り込んだ海水をはき出すから、という研究があるんだよ</li>
         </ul>
       </div>
     </div>
@@ -155,7 +154,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">金泉が赤褐色に染まる理由</a>
       <a href="#s2">有馬温泉の泉質データ</a>
       <a href="#s3">日本三古湯としての歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">有馬温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">有馬温泉への行き方</a>
+      <a href="#yado">有馬温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">有馬温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -201,7 +201,7 @@ details[open] summary::after{content:'−';}
       <h2>有馬温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>三宮駅から地下鉄と神戸電鉄で約30分です。大阪駅からは約1時間で着きます。</dd><dt>車</dt><dd>神戸の三宮から車で約30分、大阪からは約60分です。</dd></dl>
       <p class="iki-src"><a href="https://www.arima-onsen.com/access/osaka" target="_blank" rel="noopener">有馬温泉観光協会「大阪からお越しの方」</a>、<a href="https://www.hyoe.co.jp/access/" target="_blank" rel="noopener">兵衛向陽閣「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">有馬温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「有馬温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -210,8 +210,8 @@ details[open] summary::after{content:'−';}
     </section><!--/yz:iki-->
     <div class="faq-section">
       <h2>よくある質問</h2>
-      <details><summary>金泉と銀泉、どちらに入ればいいですか？</summary><div class="faq-body">目的によって異なります。温まりを重視するなら塩分を多く含む金泉、さっぱりした入浴感なら銀泉がおすすめです。両方楽しめる施設では金泉→銀泉の順が一般的です。</div></details>
-      <details><summary>金泉は衣類や浴槽を染めますか？</summary><div class="faq-body">はい、金泉の鉄分は白いタオルや水着を赤茶色に染めることがあります。多くの施設では茶色いタオルの貸し出しがあります。また、浴槽や壁も時間とともに着色されます。</div></details>
+      <details><summary>金泉と銀泉、どちらに入ればいいですか？</summary><div class="faq-body">赤茶色で塩からい湯なら金泉、透明な湯なら銀泉です。両方に入ると、違いがよくわかります。</div></details>
+      <details><summary>金泉は衣類や浴槽を染めますか？</summary><div class="faq-body">はい、金泉の鉄分は白いタオルや水着を赤茶色に染めることがあります。また、浴槽や壁も時間とともに着色されます。</div></details>
       <details><summary>有馬温泉への交通アクセスは？</summary><div class="faq-body">神戸電鉄有馬線「有馬温泉駅」が最寄り。新神戸駅からタクシーで約30分、三宮から地下鉄と神戸電鉄で約30分です。大阪・京都からも1時間程度でアクセスできます。</div></details>
       <details><summary>日帰り入浴はできますか？</summary><div class="faq-body">公共の日帰り浴場「金の湯」（金泉）・「銀の湯」（銀泉）があり、リーズナブルに入浴できます。多くの旅館でも日帰りプランを提供しています。</div></details>
     </div>
@@ -224,8 +224,6 @@ details[open] summary::after{content:'−';}
         <li><a href="https://www.kobe-np.co.jp/news/sougou/202009/sp/0013694684.shtml?pg=amp" target="_blank" rel="noopener">神戸新聞「有馬に温泉が湧出するメカニズム解明」（2020年9月）</a></li>
         <li>「小倉百人一首」58番（大弐三位）</li>
         <li><a href="https://www.city.kobe.lg.jp/a64051/arimasengen.html" target="_blank" rel="noopener">神戸市「有馬温泉の泉源」</a></li>
-        <li>環境省自然環境局「温泉利用状況」2023年度</li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
       </ul>
     </div>
 
@@ -257,7 +255,7 @@ details[open] summary::after{content:'−';}
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"温泉地一覧","item":"https://yuzukan.net/onsen-list.html"},{"@type":"ListItem","position":3,"name":"有馬温泉","item":"https://yuzukan.net/onsen-arima.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"金泉と銀泉、どちらに入ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"目的によって異なります。温まりを重視するなら塩分を多く含む金泉、さっぱりした入浴感なら銀泉がおすすめです。両方楽しめる施設では金泉→銀泉の順が一般的です。"}},{"@type":"Question","name":"金泉は衣類や浴槽を染めますか？","acceptedAnswer":{"@type":"Answer","text":"はい、金泉の鉄分は白いタオルや水着を赤茶色に染めることがあります。多くの施設では茶色いタオルの貸し出しがあります。また、浴槽や壁も時間とともに着色されます。"}},{"@type":"Question","name":"有馬温泉への交通アクセスは？","acceptedAnswer":{"@type":"Answer","text":"神戸電鉄有馬線「有馬温泉駅」が最寄り。新神戸駅からタクシーで約30分、三宮から地下鉄と神戸電鉄で約30分です。大阪・京都からも1時間程度でアクセスできます。"}},{"@type":"Question","name":"日帰り入浴はできますか？","acceptedAnswer":{"@type":"Answer","text":"公共の日帰り浴場「金の湯」（金泉）・「銀の湯」（銀泉）があり、リーズナブルに入浴できます。多くの旅館でも日帰りプランを提供しています。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"金泉と銀泉、どちらに入ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"赤茶色で塩からい湯なら金泉、透明な湯なら銀泉です。両方に入ると、違いがよくわかります。"}},{"@type":"Question","name":"金泉は衣類や浴槽を染めますか？","acceptedAnswer":{"@type":"Answer","text":"はい、金泉の鉄分は白いタオルや水着を赤茶色に染めることがあります。また、浴槽や壁も時間とともに着色されます。"}},{"@type":"Question","name":"有馬温泉への交通アクセスは？","acceptedAnswer":{"@type":"Answer","text":"神戸電鉄有馬線「有馬温泉駅」が最寄り。新神戸駅からタクシーで約30分、三宮から地下鉄と神戸電鉄で約30分です。大阪・京都からも1時間程度でアクセスできます。"}},{"@type":"Question","name":"日帰り入浴はできますか？","acceptedAnswer":{"@type":"Answer","text":"公共の日帰り浴場「金の湯」（金泉）・「銀の湯」（銀泉）があり、リーズナブルに入浴できます。多くの旅館でも日帰りプランを提供しています。"}}]}
 </script>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>

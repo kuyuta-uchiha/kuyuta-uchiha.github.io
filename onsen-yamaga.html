@@ -89,13 +89,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>山鹿温泉</div>
 
 <main class="art-wrap">
@@ -129,8 +127,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/kyushu.webp" alt="九州のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -153,7 +152,8 @@ details[open] summary::after{content:'−';}
       <a href="#s3">山鹿温泉と山鹿灯籠まつりの歴史</a>
       <a href="#s2">なぜ山鹿のお湯は「肌がすべすべになる」と言われるのか</a>
       <a href="#s1">山鹿温泉の泉質データ</a>
-<!--yz:ikitoc-->      <a href="#iki">山鹿温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">山鹿温泉への行き方</a>
+      <a href="#yado">山鹿温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">山鹿温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -191,7 +191,7 @@ details[open] summary::after{content:'−';}
       <h2>山鹿温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>新玉名駅から産交バスで山鹿へ約50分。熊本桜町バスターミナルからは約70分です。</dd><dt>車</dt><dd>九州自動車道の菊水インターから、車で約15分です。</dd></dl>
       <p class="iki-src"><a href="https://yamaga-tanbou.jp/access/" target="_blank" rel="noopener">山鹿探訪なび「交通アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">山鹿温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「山鹿温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -210,7 +210,6 @@ details[open] summary::after{content:'−';}
       <h3>参考文献</h3>
       <ul>
         <li><a href="https://www.pref.kumamoto.jp/site/gikai/177325.html" target="_blank" rel="noopener">熊本県議会「くまもと県議会報 第219号」（表紙の「山鹿市さくら湯」の説明）</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li>山鹿市観光協会「山鹿温泉・山鹿灯籠まつり案内」</li>
         <li><a href="https://yamaga.site/?page_id=4862" target="_blank" rel="noopener">山鹿温泉 さくら湯 公式ホームページ「温泉（泉質）」</a></li>
         <li><a href="https://www.mlit.go.jp/tagengo-db/common/001781354.pdf" target="_blank" rel="noopener">観光庁 地域観光資源の多言語解説文データベース「さくら湯」</a></li>

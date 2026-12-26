@@ -92,13 +92,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>関温泉</div>
 
 <main class="art-wrap">
@@ -127,8 +125,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -150,7 +149,8 @@ details[open] summary::after{content:'−';}
       <a href="#s2">湯が赤くなる理由——鉄イオンの酸化</a>
       <a href="#s1">泉質データ</a>
       <a href="#s3">関温泉の歴史と妙高山の登山基地</a>
-<!--yz:ikitoc-->      <a href="#iki">関温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">関温泉への行き方</a>
+      <a href="#yado">関温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">関温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -158,7 +158,7 @@ details[open] summary::after{content:'−';}
       <a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a>
       <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a>
     </div>
-    <p class="booking-hoka">ほかの探し方<a href="https://travel.yahoo.co.jp/bin/stickySearch?q=%E9%96%A2%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">Yahoo!トラベル</a><a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
+    <p class="booking-hoka">ほかの探し方<a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
   </aside>
 
   <div class="art-main">
@@ -189,12 +189,12 @@ details[open] summary::after{content:'−';}
       <h2>関温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>えちごトキめき鉄道の関山駅から、妙高市営の関・燕温泉線バスに乗ります。</dd><dt>出かける前に</dt><dd>市営バスは本数が少なく、朝の始発は土日祝と年末年始に運休します。</dd></dl>
       <p class="iki-src"><a href="https://www.city.myoko.niigata.jp/fs/2/8/5/9/6/8/_/R8_03_sekitsubame.pdf" target="_blank" rel="noopener">妙高市「関・燕温泉線 時刻表」</a>、<a href="https://www.city.myoko.niigata.jp/docs/892.html" target="_blank" rel="noopener">妙高市「市営バス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">関温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「関温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
       </div>
-      <p class="booking-hoka">ほかの探し方<a href="https://travel.yahoo.co.jp/bin/stickySearch?q=%E9%96%A2%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">Yahoo!トラベル</a><a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
+      <p class="booking-hoka">ほかの探し方<a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
     </section><!--/yz:iki-->
     <div class="faq-section">
     <h2>よくある質問</h2>
@@ -211,7 +211,6 @@ details[open] summary::after{content:'−';}
         <li><a href="https://eic.or.jp/library/pickup/241/" target="_blank" rel="noopener">環境情報センター EICネット「妙高戸隠連山国立公園」</a></li>
       <li><a href="https://www.env.go.jp/nature/onsen/area/pdf/hoyo_027.pdf" target="_blank" rel="noopener">環境省「国民保養温泉地計画書」（関温泉を含む地域）2026年3月</a></li>
       <li><a href="https://www.mlit.go.jp/tagengo-db/common/001552102.pdf" target="_blank" rel="noopener">観光庁「地域観光資源の多言語解説文データベース」妙高市の温泉</a></li>
-        <li>環境省「温泉利用状況」</li>
       </ul>
     </div>
       <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">
@@ -227,9 +226,9 @@ details[open] summary::after{content:'−';}
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-kawayu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">川湯温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉・塩化物泉</span></a></li>
-        <li><a href="onsen-konpira.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">こんぴら温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉・塩化物泉</span></a></li>
-        <li><a href="onsen-kirishima.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">霧島温泉郷<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">炭酸水素塩泉・塩化物泉</span></a></li>
+        <li><a href="onsen-kawayu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">川湯温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・炭酸水素塩泉</span></a></li>
+        <li><a href="onsen-konpira.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">こんぴら温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・炭酸水素塩泉</span></a></li>
+        <li><a href="onsen-kirishima.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">霧島温泉郷<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">塩化物泉・炭酸水素塩泉</span></a></li>
       </ul>
     </div>
   </div>
@@ -241,16 +240,6 @@ details[open] summary::after{content:'−';}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"なぜ湯が赤茶色になるのですか？","acceptedAnswer":{"@type":"Answer","text":"温泉水に含まれる二価鉄イオン（Fe²⁺）が空気中の酸素に触れて三価鉄（Fe³⁺）に酸化し、水酸化鉄として沈殿・着色するためです。"}},{"@type":"Question","name":"関温泉は「含鉄泉」ですか？","acceptedAnswer":{"@type":"Answer","text":"環境省の計画書では、関温泉の泉質はナトリウム-塩化物・炭酸水素塩温泉で、含鉄泉とは書かれていません。鉄分で赤く色づく湯として知られていますが、泉質名は施設の温泉分析書でご確認ください。"}},{"@type":"Question","name":"衣類が染まることへの対策はありますか？","acceptedAnswer":{"@type":"Answer","text":"鉄分を含む湯で、衣類・タオルが赤茶色に染まる場合があります。宿のタオル・浴衣を使用し、個人の衣類は濡らさないよう注意してください。万一染みた場合は、市販の鉄サビ落とし（クエン酸・シュウ酸系）が有効な場合があります。"}},{"@type":"Question","name":"アクセス方法を教えてください","acceptedAnswer":{"@type":"Answer","text":"最寄り駅は、えちごトキめき鉄道の関山駅です。駅から市営バス（関・燕温泉線）で約20分です。冬は雪が深いので、冬用のタイヤを付け、道路の情報を確かめてからお出かけください。"}}]}
 </script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第18条に基づく泉質分析</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」制度（環境大臣が指定）</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各都道府県・市区町村観光課の公開情報</li>
-    </ul>
-  </div>
-</section>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>

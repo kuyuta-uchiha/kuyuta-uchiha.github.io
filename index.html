@@ -342,9 +342,6 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 {"@context":"https://schema.org","@type":"WebApplication","name":"ゆずかん 温泉泉質診断","url":"https://yuzukan.net/","description":"5問に答えると、9つの泉質タイプから自分に合うタイプと、おすすめの温泉地がわかる診断ツール。","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"ゆずかん"},"inLanguage":"ja-JP"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉の泉質とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"温泉に含まれる成分の種類と量による分類です。環境省の鉱泉分析法指針は、療養泉の泉質を、単純温泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・含よう素泉・硫黄泉・放射能泉の10種類に分けています。"}},{"@type":"Question","name":"自分に合う温泉の泉質はどうやって選べばいいですか？","acceptedAnswer":{"@type":"Answer","text":"ゆずかんの5問診断で選べます。旅のスタイル・湯の見た目・におい・肌触りの好み・旅に求めるものを答えると、9つの泉質タイプから、いちばん近いタイプとおすすめの温泉地が表示されます。"}},{"@type":"Question","name":"草津温泉と万座温泉の泉質の違いは？","acceptedAnswer":{"@type":"Answer","text":"草津温泉は、主な泉質がpH2.0前後の強い酸性です（草津町の案内）。万座温泉は標高1,800mにあり、pHは宿ごとの公表で、確かめられた値は2.3と3.1です。ゆずかんの「草津温泉と万座温泉の違い」で、泉温・湯量・行き方までくらべています。"}}]}
-</script>
-<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ゆずかん","url":"https://yuzukan.net/","description":"100か所の温泉地を泉質から解説する情報サイト","inLanguage":"ja-JP"}
 </script>
 <script type="application/ld+json">
@@ -363,7 +360,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <span class="logo-name">ゆずかん</span>
   </a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
-  <nav id="hdrNav"><a href="#shindan">診断</a><a href="articles/#senshitsu">泉質の解説</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
+  <nav id="hdrNav"><a href="#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
 </header>
 
 <section id="hero">
@@ -431,7 +428,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(3,'silky',this)"><span class="qcard-txt">ぬるつる、<br>とろっとした感触</span></button>
           <button class="qcard" onclick="ans(3,'tingly',this)"><span class="qcard-txt">ピリっとした<br>刺激感</span></button>
           <button class="qcard" onclick="ans(3,'warm',this)"><span class="qcard-txt">じんわり温かさが<br>続く感じ</span></button>
-          <button class="qcard" onclick="ans(3,'fresh',this)"><span class="qcard-txt">さっぱりした<br>後感</span></button>
+          <button class="qcard" onclick="ans(3,'fresh',this)"><span class="qcard-txt">湯上がりの<br>さっぱり感</span></button>
         </div>
         <button class="qcard qany" type="button" onclick="ans(3,'any',this)">とくにこだわらない</button>
       </div>
@@ -671,6 +668,13 @@ const TRIVIA=[
       <div id="jmapCards" aria-live="polite"></div>
     </div>
   </div>
+  <div class="kisetsu" id="kisetsu">
+    <div data-k="winter"><h3>冬に行きたい温泉</h3><ul><li><a href="onsen-ginzan.html"><b>銀山温泉</b><span>雪の夜、川沿いにガス灯がともる町</span></a></li><li><a href="onsen-zao.html"><b>蔵王温泉</b><span>樹氷を見て、白くにごる湯へ</span></a></li><li><a href="onsen-kurokawa.html"><b>黒川温泉</b><span>竹の「湯あかり」が川沿いを照らす里</span></a></li></ul></div>
+    <div data-k="spring" hidden><h3>春に行きたい温泉</h3><ul><li><a href="onsen-sakihana.html"><b>咲花温泉</b><span>4月の中ごろ、川のほとりに桜が咲く湯</span></a></li><li><a href="onsen-amihara.html"><b>網張温泉</b><span>残雪の岩手山と、山桜の見える露天風呂</span></a></li><li><a href="onsen-unazuki.html"><b>宇奈月温泉</b><span>4月の終わり、トロッコ電車が走り出す峡谷</span></a></li></ul></div>
+    <div data-k="summer" hidden><h3>夏に行きたい温泉</h3><ul><li><a href="onsen-toyako.html"><b>洞爺湖温泉</b><span>湖の上に、毎晩花火が上がる町</span></a></li><li><a href="onsen-yamaga.html"><b>山鹿温泉</b><span>和紙の灯籠をのせて踊る、8月の夜</span></a></li><li><a href="onsen-okukinu.html"><b>奥鬼怒温泉郷</b><span>山の中で、夏も涼しい4軒の宿</span></a></li></ul></div>
+    <div data-k="autumn" hidden><h3>秋に行きたい温泉</h3><ul><li><a href="onsen-ryujin.html"><b>龍神温泉</b><span>紅葉の山道を走った先の、山あいの湯</span></a></li><li><a href="onsen-jozankei.html"><b>定山渓温泉</b><span>10月、渓谷が赤く染まる札幌の奥座敷</span></a></li><li><a href="onsen-nagato-yumoto.html"><b>長門湯本温泉</b><span>寺の境内のもみじと、川べりの散歩</span></a></li></ul></div>
+  </div>
+  <script>(function(){var m=new Date().getMonth(),k=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'autumn';document.querySelectorAll('#kisetsu>div').forEach(function(d){d.hidden=d.getAttribute('data-k')!==k;});})();</script>
 </section>
 
 <section id="types">
@@ -683,7 +687,7 @@ const TRIVIA=[
     <!--/tameshi-->
     <div class="sec-head"><h2>泉質から読む</h2><a href="articles/#senshitsu">泉質一覧　→</a></div>
     <p class="sec-lead">からだの感触で知る、6つの泉質。</p>
-    <div class="kan-grid"><a class="kan" href="articles/senshitsu-kankaku.html#tc0"><span class="kan-fig"><img loading="lazy" src="img/tanjun-onsen.webp" alt="単純温泉の露天風呂"><span class="kan-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></span><span class="kan-name">単純温泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc1"><span class="kan-fig"><img loading="lazy" src="img/4.webp" alt="炭酸水素塩泉の泡"><span class="kan-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></span><span class="kan-name">炭酸水素塩泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc2"><span class="kan-fig"><img loading="lazy" src="img/5.webp" alt="塩化物泉のヒノキ風呂"><span class="kan-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></span><span class="kan-name">塩化物泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc3"><span class="kan-fig"><img loading="lazy" src="img/3.webp" alt="硫黄泉の白濁した岩風呂"><span class="kan-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></span><span class="kan-name">硫黄泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc4"><span class="kan-fig"><img loading="lazy" src="img/2.webp" alt="アルカリ性単純温泉の滑らかな水面"><span class="kan-giongo" style="background:#eee8ff;color:#4a3488;animation-delay:1.6s">とろとろ？</span></span><span class="kan-name"><span>アルカリ性</span><span>単純温泉</span></span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc5"><span class="kan-fig"><img loading="lazy" src="img/6.webp" alt="酸性泉のエメラルドグリーンの温泉"><span class="kan-giongo" style="background:#ffe8e0;color:#8c2a14;animation-delay:2s">ぴりぴり？</span></span><span class="kan-name">酸性泉</span></a></div>
+    <div class="kan-grid"><a class="kan" href="articles/senshitsu-kankaku.html#tc0"><span class="kan-fig"><img loading="lazy" src="img/tanjun-onsen.webp" alt="単純温泉の露天風呂"><span class="kan-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></span><span class="kan-name">単純温泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc1"><span class="kan-fig"><img loading="lazy" src="img/4.webp" alt="二酸化炭素泉の泡"><span class="kan-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></span><span class="kan-name">二酸化炭素泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc2"><span class="kan-fig"><img loading="lazy" src="img/5.webp" alt="塩化物泉のヒノキ風呂"><span class="kan-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></span><span class="kan-name">塩化物泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc3"><span class="kan-fig"><img loading="lazy" src="img/3.webp" alt="硫黄泉の白濁した岩風呂"><span class="kan-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></span><span class="kan-name">硫黄泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc4"><span class="kan-fig"><img loading="lazy" src="img/2.webp" alt="アルカリ性単純温泉の滑らかな水面"><span class="kan-giongo" style="background:#eee8ff;color:#4a3488;animation-delay:1.6s">とろとろ？</span></span><span class="kan-name"><span>アルカリ性</span><span>単純温泉</span></span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc5"><span class="kan-fig"><img loading="lazy" src="img/6.webp" alt="酸性泉のエメラルドグリーンの温泉"><span class="kan-giongo" style="background:#ffe8e0;color:#8c2a14;animation-delay:2s">ぴりぴり？</span></span><span class="kan-name">酸性泉</span></a></div>
     <a class="kan-more" href="articles/senshitsu-kankaku.html">6つの泉質を、絵と音でくらべる　→</a>
     <p class="types-all-label">10の泉質の解説</p>
     <!--yz:senlinks--><div class="types-nav"><a href="articles/tanjun-onsen.html">単純温泉</a><a href="articles/enkabutsu-sen.html">塩化物泉</a><a href="articles/tansansuisoen-sen.html">炭酸水素塩泉</a><a href="articles/ryusanen-sen.html">硫酸塩泉</a><a href="articles/nisankatanso-sen.html">二酸化炭素泉</a><a href="articles/gantetsu-sen.html">含鉄泉</a><a href="articles/sansei-sen.html">酸性泉</a><a href="articles/ganyouso-sen.html">含よう素泉</a><a href="articles/iou-sen.html">硫黄泉</a><a href="articles/hoshano-sen.html">放射能泉</a></div><!--/yz:senlinks-->
@@ -693,14 +697,14 @@ const TRIVIA=[
 <section id="articles">
   <div class="art-in">
     <div class="sec-head"><h2>記事</h2><a href="articles/index.html">記事一覧　→</a></div>
-    <div class="art-list" id="articleGrid"></div>
+    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">温泉が白くなる理由 — 透明な湯が、白くにごるまで</span></a><a class="art-row" href="articles/ph-toha.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">温泉のpHの読み方 — 酸性からアルカリ性まで、5つの区分</span></a><a class="art-row" href="articles/toji-yuzuyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">冬至にゆず湯に入る由来 — 1838年の本に残る「柚湯」</span></a><!--/yz:kiji--></div>
   </div>
 </section>
 
 <section id="news">
   <div class="news-in">
     <div class="sec-head"><h2>お知らせ</h2><a href="news.html">お知らせ一覧　→</a></div>
-    <div id="newsList"></div>
+    <div id="newsList"><!--yz:oshirase--><a class="news-row" href="index.html#shindan"><span class="news-date">2026.12.26</span><span class="news-title">泉質診断の質問を新しくしました。今の気持ちから、合う泉質と行き先がわかります</span></a><a class="news-row" href="articles/yu-no-iro.html"><span class="news-date">2026.12.25</span><span class="news-title">「湯の色あそび」を作りました。鉄や硫黄で、湯の色が変わります</span></a><a class="news-row" href="articles/senshitsu-kankaku.html"><span class="news-date">2026.12.23</span><span class="news-title">6つの泉質を、絵と音の札でくらべるページを作りました</span></a><!--/yz:oshirase--></div>
   </div>
 </section>
 
@@ -830,43 +834,6 @@ function initJapanMap(){
 }
 })();
 /* お知らせ（サイト更新情報） */
-const NEWS=[
-  {date:'2026-12-26',tag:'記事更新',title:'泉質診断の質問を新しくしました。今の気持ちから、合う泉質と行き先がわかります',src:'ゆずかん',url:'index.html#shindan'},
-  {date:'2026-12-25',tag:'記事更新',title:'「湯の色あそび」を作りました。鉄や硫黄で、湯の色が変わります',src:'ゆずかん',url:'articles/yu-no-iro.html'},
-  {date:'2026-12-23',tag:'記事更新',title:'6つの泉質を、絵と音の札でくらべるページを作りました',src:'ゆずかん',url:'articles/senshitsu-kankaku.html'},
-  {date:'2026-12-23',tag:'記事更新',title:'温泉クイズのページを作りました。今日の1問は、トップにも出しています',src:'ゆずかん',url:'quiz.html'},
-  {date:'2026-12-23',tag:'記事更新',title:'毒沢鉱泉（長野県下諏訪町）を追加。掲載は100か所になりました',src:'ゆずかん',url:'onsen-dokusawa.html'},
-  {date:'2026-12-22',tag:'記事更新',title:'泉質診断に「とくにこだわらない」を追加。近いタイプもあわせて表示します',src:'ゆずかん',url:'index.html#shindan'},
-  {date:'2026-12-22',tag:'記事更新',title:'案内役「ゆずかんくん」の紹介ページを作りました',src:'ゆずかん',url:'yuzukan-kun.html'},
-  {date:'2026-12-22',tag:'記事更新',title:'泉質の解説を10本そろえました。硫黄泉・塩化物泉・酸性泉など、基準と呼び名を環境省の資料で確認しています',src:'ゆずかん',url:'articles/#senshitsu'},
-  {date:'2026-12-22',tag:'記事更新',title:'秋保・作並・月岡など7温泉地を追加。掲載は全国99か所になりました',src:'ゆずかん',url:'onsen-list.html'},
-  {date:'2026-12-20',tag:'記事更新',title:'尻焼温泉を追加。群馬・川底から湧く野湯を全国92件目として掲載しました',src:'ゆずかん',url:'onsen-list.html'},
-  {date:'2026-12-21',tag:'記事更新',title:'泉質診断を強化。5問・9タイプで硫酸塩泉など新タイプ追加',src:'ゆずかん',url:'#shindan'},
-  {date:'2026-12-10',tag:'記事更新',title:'草津・由布院・登別の記事をリニューアル。よくある質問コーナーを追加しました',src:'ゆずかん',url:'onsen-kusatsu.html'},
-];
-/* 記事（サイト内コンテンツ） */
-const ARTICLES=[
-  {date:'2026-12-23',tag:'湯のしくみ',title:'温泉が白くなる理由 — 透明な湯が、白くにごるまで',img:'img/yuzu-steam-mono.webp',url:'articles/hakudaku-riyu.html'},
-  {date:'2026-12-23',tag:'湯のしくみ',title:'温泉のpHの読み方 — 酸性からアルカリ性まで、5つの区分',img:'img/yuzu-steam-mono.webp',url:'articles/ph-toha.html'},
-  {date:'2026-12-23',tag:'温泉文化',title:'冬至にゆず湯に入る由来 — 1838年の本に残る「柚湯」',img:'img/yuzu-steam-mono.webp',url:'articles/toji-yuzuyu.html'},
-  {date:'2026-12-21',tag:'温泉の作法',title:'見ながら着られる、浴衣の着方 — 帯の結び方も、絵でひとつずつ',img:'img/tanjun-onsen.webp',url:'articles/yukata-kikata.html'},
-  {date:'2026-12-21',tag:'温泉の作法',title:'入浴マナー — 知らないと恥をかく22のルール',img:'img/3.png',url:'articles/nyuyoku-manner.html'},
-  {date:'2026-12-21',tag:'温泉文化',title:'湯治とは — 江戸時代から続く温泉に泊まって体を休める文化と、現代の実践',img:'img/5.png',url:'articles/toji-toha.html'},
-  {date:'2026-12-21',tag:'温泉文化',title:'秘湯とは — 日本秘湯を守る会・3つの条件・全国の秘湯ゾーン',img:'img/tanjun-onsen.webp',url:'articles/hiyu-toha.html'},
-  {date:'2026-12-20',tag:'箱根温泉',title:'箱根温泉 — 17の温泉地、多彩な泉質が生まれる理由',img:'img/3.png',url:'onsen-hakone.html'},
-  {date:'2026-12-20',tag:'有馬温泉',title:'有馬温泉 — 金泉が赤い理由、銀泉が炭酸な理由',img:'img/5.png',url:'onsen-arima.html'},
-  {date:'2026-12-20',tag:'別府温泉',title:'別府温泉 — 8つの温泉地に、7種類の泉質が湧く',img:'img/tanjun-onsen.webp',url:'onsen-beppu.html'},
-  {date:'2026-12-20',tag:'乳頭温泉',title:'乳頭温泉郷 — 乳頭山のふもとに点在する七つの湯',img:'img/3.png',url:'onsen-nyuto.html'},
-  {date:'2026-12-20',tag:'蔵王温泉',title:'蔵王温泉 — 樹氷の山に湧く「姫の湯」が、強い酸性になる理由',img:'img/5.png',url:'onsen-zao.html'},
-  {date:'2026-12-10',tag:'草津温泉',title:'草津温泉 — 湯畑に湧く強い酸性の湯と、熱い湯を冷ます「湯もみ」',img:'img/3.png',url:'onsen-kusatsu.html'},
-  {date:'2026-11-28',tag:'登別温泉',title:'登別温泉 — 地獄谷から、1日1万トンの湯',img:'img/5.png',url:'onsen-noboribetsu.html'},
-  {date:'2026-11-15',tag:'由布院温泉',title:'由布院温泉 — 由布岳のふもとに湧く単純温泉と金鱗湖の朝霧',img:'img/tanjun-onsen.webp',url:'onsen-yufuin.html'},
-];
-const tagColors={'温泉研究':'rgba(138,58,26,.1);color:var(--sage);','新着情報':'rgba(80,120,170,.1);color:#486e88;','開業・閉業':'rgba(180,80,60,.08);color:#a05040;','記事更新':'rgba(28,16,8,.06);color:var(--ink);','温泉の作法':'rgba(138,58,26,.12);color:var(--sage);','温泉文化':'rgba(160,128,80,.15);color:#7a5a2a;'};
-const nl=document.getElementById('newsList');
-if(nl)NEWS.slice(0,3).forEach(n=>{const el=document.createElement(n.url?'a':'div');if(n.url){el.href=n.url;if(n.url.startsWith('http'))el.target='_blank',el.rel='noopener';}el.className='news-row';el.innerHTML=`<span class="news-date">${n.date}</span><span class="news-tag" style="background:${tagColors[n.tag]||tagColors['記事更新']}">${n.tag}</span><span class="news-title">${n.title}</span><span class="news-src">${n.src}</span>`;nl.appendChild(el);});
-const ag=document.getElementById('articleGrid');
-if(ag)ARTICLES.slice(0,3).forEach(a=>{const el=document.createElement('a');el.href=a.url;el.className='art-row';el.innerHTML=`<span class="art-row-date">${a.date}</span><span class="art-row-tag">${a.tag}</span><span class="art-row-title">${a.title}</span>`;ag.appendChild(el);});
 /*yz:types*/
 const TYPES={
   sulfur:{name:'白濁の孤高派',ore:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',why:'ふわっと香る、あの卵のようなにおい。においで「温泉に来た」とわかるお湯です。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'奥鬼怒温泉郷',u:'onsen-okukinu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],sen:'iou-sen',img:'img/result-sulfur.jpg'},
@@ -943,7 +910,7 @@ const CHI=[
   {"n":"法師温泉","u":"onsen-hoshi.html","p":"群馬県","k":"b","s":["sulfate"],"t":"湯船の底から湯が湧く、明治の木造建築の一軒宿です。"},
   {"n":"老神温泉","u":"onsen-oigami.html","p":"群馬県","k":"b","s":["sulfur","simple"],"t":"片品川の渓谷に湧く、大蛇の物語が残る湯です。"},
   {"n":"尻焼温泉","u":"onsen-shiriaki.html","p":"群馬県","k":"b","s":["chloride","sulfate"],"t":"川底から湯が湧き、川がそのままお風呂になります。"},
-  {"n":"奥鬼怒温泉郷","u":"onsen-okukinu.html","p":"栃木県","k":"b","c":"milky","s":["sulfur","bicarb","chloride","simple"],"t":"電波も届かない山の中に、宿が4軒。宿ごとに湯が違います。","m":true},
+  {"n":"奥鬼怒温泉郷","u":"onsen-okukinu.html","p":"栃木県","k":"b","c":"milky","s":["sulfur","bicarb","chloride","simple"],"t":"歩いて1時間あまりの山の中に、宿が4軒。宿ごとに湯が違います。","m":true},
   {"n":"中房温泉","u":"onsen-nakabusa.html","p":"長野県","k":"b","s":["sulfur","simple"],"t":"標高1,462m、燕岳の登山口に建つ一軒宿。29もの源泉があります。冬は道が閉まり、歩いて4時間かかります。"},
   {"n":"渋温泉","u":"onsen-shibu.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"浴衣と下駄で、石畳の道を九つの外湯へ。泊まった人が入れます。"},
   {"n":"別所温泉","u":"onsen-bessho.html","p":"長野県","k":"a","s":["sulfur"],"t":"国宝の八角三重塔を見て、古いお寺をまわって、3つの外湯へ。"},

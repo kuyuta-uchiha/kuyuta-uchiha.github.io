@@ -98,13 +98,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>鬼怒川温泉</div>
 
 <main class="art-wrap">
@@ -138,8 +136,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/kanto.webp" alt="関東のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -162,7 +161,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">「とろり」とした湯のわけ</a>
       <a href="#s2">泉質データ</a>
       <a href="#s3">鬼怒川温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">鬼怒川温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">鬼怒川温泉への行き方</a>
+      <a href="#yado">鬼怒川温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">鬼怒川温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -177,7 +177,7 @@ details[open] summary::after{content:'−';}
     <h2 id="s1">「とろり」とした湯のわけ</h2>
     <h3>水酸化物イオンが皮脂に作用する</h3>
     <p>鬼怒川温泉の泉質はアルカリ性（酸性と逆の性質。石けんや重曹もアルカリ性です）単純温泉です。宿が公表しているあさや源泉の値は pH 8.8 です。アルカリ性のお湯に含まれる水酸化物イオン（OH⁻）は、皮膚表面の皮脂（皮膚を守る油分）と反応して石けんに似た物質をつくります。石けんが油脂とアルカリを反応させてつくられるのと同じ仕組み（鹸化反応・けんかはんのう）で、これが「とろり感」「ぬるぬる感」の理由といわれてい<span class="ow">ます。</span></p>
-    <p>アルカリ性の湯では、入浴後に肌がすべすべするのを感じる方が多いです。刺激成分が少なく、子どもから高齢者まで入浴しやすいのも特徴<span class="ow">です。</span></p>
+    <p>アルカリ性の湯では、入浴後に肌がすべすべするのを感じる方が多い<span class="ow">です。</span></p>
 
     <h3>廃墟ホテルが物語る経済の変遷</h3>
     <p>鬼怒川温泉には廃業したままの大型ホテルが残っています。これらは主に1960〜80年代の高度経済成長期・バブル期（好景気の時代）に建てられ、企業の社員旅行や団体旅行の需要を見込んで次々と建設されました。バブル崩壊後（1990年代以降）に旅行スタイルが変わり、団体旅行から個人旅行へ移ったことで需要が大きく落ち込みました。資金難で廃業し、解体費用も出せないまま放置されるケースが相次ぎま<span class="ow">した。</span></p>
@@ -204,7 +204,7 @@ details[open] summary::after{content:'−';}
       <h2>鬼怒川温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>浅草駅から東武鉄道の特急に乗ると、鬼怒川温泉駅まで約2時間で着きます。</dd><dt>車</dt><dd>日光宇都宮道路の今市インターから、約25分です。</dd><dt>出かける前に</dt><dd>特急に乗るには、運賃のほかに特急料金がかかります。</dd></dl>
       <p class="iki-src"><a href="https://www.mikazuki.co.jp/kinugawa/access/" target="_blank" rel="noopener">日光きぬ川スパホテル三日月「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">鬼怒川温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「鬼怒川温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -225,7 +225,6 @@ details[open] summary::after{content:'−';}
         <li><a href="https://tabi-mag.jp/kinugawa-line/" target="_blank" rel="noopener">ニッポン旅マガジン「鬼怒川ライン下りに知る、鬼怒川舟運の歴史」</a></li>
         <li><a href="https://www.gltjp.com/ja/article/item/20481/" target="_blank" rel="noopener">GOOD LUCK TRIP「鬼怒川温泉の観光ガイド」</a></li>
       <li><a href="https://www.asaya-hotel.co.jp/spa/seibun.php" target="_blank" rel="noopener">あさや公式サイト（温泉の成分）</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
       </ul>
     </div>
     <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">

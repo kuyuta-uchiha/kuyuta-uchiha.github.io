@@ -98,13 +98,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>城崎温泉</div>
 
 <main class="art-wrap">
@@ -129,8 +127,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/kansai.webp" alt="近畿・四国・中国のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -153,7 +152,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">外湯文化と「城の崎にて」</a>
       <a href="#s2">泉質データ</a>
       <a href="#s3">城崎温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">城崎温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">城崎温泉への行き方</a>
+      <a href="#yado">城崎温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">城崎温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -169,7 +169,7 @@ details[open] summary::after{content:'−';}
     <h3>外湯をめぐる楽しみ</h3>
     <p>城崎温泉で入れる外湯は、一の湯・御所の湯・まんだら湯・柳湯・鴻の湯・地蔵湯の6つです。「7つの外湯」と親しまれてきましたが、豊岡市の資料によると、さとの湯は建物の古さなどを理由に、2024年3月末で休館しました。旅館に泊まると、浴衣で外湯をめぐれます。浴衣姿で外湯をめぐる姿は、いまも温泉街の風景<span class="ow">です。</span></p>
     <p>外湯は、建物のつくりがそれぞれ違います。一方、泉質と湯の温度は共通で、城崎温泉観光協会はナトリウム・カルシウム-塩化物泉（高温泉）、42℃と案内しています。一の湯はアーチ形の建物で有名です。鴻の湯には、足をけがしたコウノトリが傷をいやしていた所から湯が見つかった、という言い伝えがあります。城崎温泉のはじまりは、道智上人が祈って湧いた「まんだら湯」と伝わります。外湯めぐりは「入湯手形」1枚で1日中可能で、温泉街を散策しながら複数の湯を楽しむ設計になってい<span class="ow">ます。</span></p>
-    <p>城崎の泉質である塩化物泉は、入浴後に皮膚表面にわずかな塩分の膜が残り、体温の放散（体から熱が逃げること）を緩やかにする「被覆効果（皮膚を膜で覆って熱を逃がしにくくする働き）」が特徴です。いわゆる「湯冷めしにくい温泉」といわれる泉質<span class="ow">です。</span></p>
+    <p>城崎の泉質である塩化物泉は、入浴後に皮膚表面にわずかな塩分の膜が残り、体温の放散（体から熱が逃げること）を緩やかにする「被覆効果（皮膚を膜で覆って熱を逃がしにくくする働き）」があるとされています。いわゆる「湯冷めしにくい温泉」といわれる泉質<span class="ow">です。</span></p>
 
     <div class="hint-box">外湯は旅館への宿泊特典として入湯手形が発行されます（日帰りの方は、外湯ごとの入浴料か、外湯1日券「ゆめぱ」（大人1,500円、小人750円）で入ります）。石けん・シャンプーの使用は可能ですが、洗い場を使う場合は他の入浴客への配慮を忘れないようにしてください。</div>
 
@@ -193,7 +193,7 @@ details[open] summary::after{content:'−';}
       <h2>城崎温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>大阪駅から特急こうのとりで約2時間40分、京都駅からは特急きのさきで約2時間20分です。</dd><dt>車</dt><dd>大阪から豊岡出石インターを通って、約2時間30分です。</dd><dt>出かける前に</dt><dd>冬は出かける前に、道路と鉄道の情報を確かめてください。</dd></dl>
       <p class="iki-src"><a href="https://kinosaki-spa.gr.jp/access/" target="_blank" rel="noopener">城崎温泉観光協会「交通案内」</a>、<a href="https://kinosaki-spa.gr.jp/news/31003/" target="_blank" rel="noopener">城崎温泉観光協会「冬期道路・公共交通機関情報」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">城崎温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「城崎温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -212,12 +212,10 @@ details[open] summary::after{content:'−';}
       <h3>参考文献</h3>
       <ul>
         <li><a href="https://kinosaki-spa.gr.jp/about/spa/" target="_blank" rel="noopener">城崎温泉観光協会「温泉・泉質の案内」</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li><a href="https://www.bousai.go.jp/kohou/kouhoubousai/h30/93/bbb_01.html" target="_blank" rel="noopener">内閣府「広報ぼうさい」第93号（北但大震災からの復興）</a></li>
         <li><a href="https://www.city.toyooka.lg.jp/_res/projects/default_project/_page_/001/033/493/11.pdf" target="_blank" rel="noopener">豊岡市「さとの湯」の基本計画概要書（2025年、PDF。休館の時期と理由）</a></li>
         <li><a href="https://www.mlit.go.jp/tagengo-db/common/001554206.pdf" target="_blank" rel="noopener">観光庁 多言語解説文「鴻の湯（外湯）」</a></li>
         <li>志賀直哉「城の崎にて」1917年（初出：白樺）</li>
-        <li>環境省「温泉利用状況等調査」2022年</li>
       </ul>
     </div>
     <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">

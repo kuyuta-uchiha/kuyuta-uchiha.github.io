@@ -101,13 +101,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>修善寺温泉</div>
 
 <main class="art-wrap">
@@ -138,8 +136,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -161,7 +160,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">なぜ川の中から温泉が湧くのか</a>
       <a href="#s2">泉質データ</a>
       <a href="#s3">修善寺温泉の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">修善寺温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">修善寺温泉への行き方</a>
+      <a href="#yado">修善寺温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">修善寺温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -196,13 +196,13 @@ details[open] summary::after{content:'−';}
 
     <h2 id="s3">修善寺温泉の歴史</h2>
     <p>修善寺温泉の開湯伝説によれば、弘法大師（空海）が807年（大同2年）に修禅寺を建立した際、桂川で病気の父の体を洗う少年を見て心をうたれ、独鈷（仏具）で川の岩を打ち、湯を湧かせたとされます。これが独鈷の湯（とっこのゆ）の起源<span class="ow">です。</span></p>
-    <p>鎌倉時代には源頼朝の嫡男・源頼家が修善寺に幽閉され（1203年）、翌年暗殺されるという歴史的事件の地でもあります。修善寺は「鎌倉殿の13人」（源頼家と北条氏の権力抗争）の重要な舞台として、歴史好きにも知られています。江戸時代には伊豆を統治した幕府の下で湯治場（温泉地に長く滞在して保養する場所）として発展しました。明治以降は漱石をはじめ多くの文人が訪れま<span class="ow">した。</span></p>
+    <p>鎌倉時代には源頼朝の嫡男・源頼家が修善寺に幽閉され（1203年）、翌年暗殺されるという歴史的事件の地でもあります。江戸時代には伊豆を統治した幕府の下で湯治場（温泉地に長く滞在して保養する場所）として発展しました。明治以降は漱石をはじめ多くの文人が訪れま<span class="ow">した。</span></p>
 
     <!--yz:iki--><section class="yz-iki" id="iki">
       <h2>修善寺温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>三島駅で伊豆箱根鉄道に乗り換え、修善寺駅まで約32分。駅からバスで約10分です。</dd><dt>車</dt><dd>東名の沼津インターから、有料道路を通って約30分です。</dd></dl>
       <p class="iki-src"><a href="https://www.shuzenji-kankou.com/access2.html" target="_blank" rel="noopener">伊豆市観光協会修善寺支部「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">修善寺温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「修善寺温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -223,7 +223,6 @@ details[open] summary::after{content:'−';}
         <li><a href="https://www.nippon.com/ja/japan-topics/c10511/" target="_blank" rel="noopener">nippon.com「伊豆修善寺：源範頼と頼家惨劇の痕跡を歩く」</a></li>
         <li><a href="https://www.yagyu-no-sho.com/hotspring/" target="_blank" rel="noopener">柳生の庄 公式サイト「湯」（泉質・pH）</a></li>
         <li><a href="https://www.akari-et-kaori.com/notice/2022/01/31/%E5%AF%BE%E5%B1%B1%E8%8D%98%E3%81%AE%E6%B8%A9%E6%B3%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%94%E7%B4%B9%E4%BB%8B%E2%99%A8/" target="_blank" rel="noopener">修善寺温泉 AKARI et KAORI 公式サイト（泉質・pH、2022年1月）</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li>伊豆市観光協会「修善寺温泉の歴史と文化」</li>
         <li><a href="https://www.shuzenji-kankou.com/enjoy.html" target="_blank" rel="noopener">修善寺温泉 公式サイト「観光・見どころ」（独鈷の湯）</a></li>
         <li><a href="https://kanko.city.izu.shizuoka.jp/sightseeing/tokkonoyu/" target="_blank" rel="noopener">伊豆市の観光サイト「独鈷の湯」</a></li>
@@ -239,7 +238,7 @@ details[open] summary::after{content:'−';}
       </ul>
     </div>
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
-      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">単純温泉の温泉地</h3>
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
         <li><a href="onsen-aone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">青根温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">単純温泉</span></a></li>
         <li><a href="onsen-kakeyu.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">鹿教湯温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">単純温泉</span></a></li>

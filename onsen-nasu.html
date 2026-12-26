@@ -101,13 +101,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>那須温泉郷</div>
 
 <main class="art-wrap">
@@ -142,8 +140,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/kanto.webp" alt="関東のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -166,7 +165,8 @@ details[open] summary::after{content:'−';}
       <a href="#s1">茶臼岳がつくる、硫黄の湯</a>
       <a href="#s2">泉質データ（那須湯本「鹿の湯」の値）</a>
       <a href="#s3">那須温泉郷の歴史</a>
-<!--yz:ikitoc-->      <a href="#iki">那須温泉郷への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">那須温泉郷への行き方</a>
+      <a href="#yado">那須温泉郷の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">那須温泉郷の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -207,7 +207,7 @@ details[open] summary::after{content:'−';}
       <h2>那須温泉郷への行き方</h2>
       <dl><dt>電車とバス</dt><dd>東北新幹線の那須塩原駅から、路線バスで約50分。那須湯本で降ります。</dd><dt>車</dt><dd>東北道の那須インターから、車で約20分です。</dd></dl>
       <p class="iki-src"><a href="https://www.spa.or.jp/search_p/detail_p/?F_ID=90640" target="_blank" rel="noopener">日本温泉協会「那須湯本」</a>、<a href="https://nigoriyu-sankai.com/access.html" target="_blank" rel="noopener">旅館 山快「アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">那須温泉郷の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「那須温泉郷」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
@@ -227,7 +227,6 @@ details[open] summary::after{content:'−';}
       <ul>
         <li><a href="https://www.shikanoyu.jp/hotspa/" target="_blank" rel="noopener">那須温泉 鹿の湯「温泉」</a></li>
         <li><a href="https://www.mlit.go.jp/tagengo-db/common/001556789.pdf" target="_blank" rel="noopener">国土交通省 観光庁 多言語解説文データベース「那須温泉」（PDF）</a></li>
-        <li>阿岸祐幸（編集委員代表）「温泉の百科事典」丸善出版、2012年</li>
         <li>那須町観光商工課「那須温泉郷ガイド」</li>
         <li>気象庁「活火山の噴火警戒レベル情報」</li>
       </ul>
@@ -245,8 +244,8 @@ details[open] summary::after{content:'−';}
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">同じ泉質の温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
         <li><a href="onsen-hakone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">箱根温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉</span></a></li>
-        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">万座温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉</span></a></li>
-        <li><a href="onsen-nakanosawa.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">中ノ沢温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉</span></a></li>
+        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">万座温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・酸性泉</span></a></li>
+        <li><a href="onsen-nakanosawa.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">中ノ沢温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・酸性泉</span></a></li>
       </ul>
     </div>
   </div>

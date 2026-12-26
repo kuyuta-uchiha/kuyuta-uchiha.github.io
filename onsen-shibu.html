@@ -92,13 +92,11 @@ details[open] summary::after{content:'−';}
 <!--yz:iro--><link rel="stylesheet" href="/css/iro.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">
-    <img loading="eager" class="logo-yuzu" src="img/yuzu-normal-mono.webp" alt="ゆずかん">
-    <span class="logo-name">ゆずかん</span>
-  </a>
-  <nav><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地一覧</a></nav>
-</header>
+<header class="art-hdr">
+  <a class="art-hdr-logo" href="index.html">ゆずかん</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+</header><!--yz:nav--><script>(function(){var t=document.getElementById('navToggle'),n=document.getElementById('hdrNav');if(t&&n)t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});})();</script><!--/yz:nav-->
 <div class="bread"><a href="index.html">トップ</a><span>/</span><a href="onsen-list.html">温泉地一覧</a><span>/</span>渋温泉</div>
 
 <main class="art-wrap">
@@ -131,8 +129,9 @@ details[open] summary::after{content:'−';}
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
     </section>
-    <script src="js/yumeguri.js?v=3" defer></script>
+    <script src="js/yumeguri.js?v=4" defer></script>
     <!--/yz:card-->
+    <!--yz:chika--><a class="chikamichi" href="#iki">行き方と宿を見る</a><!--/yz:chika-->
     <div class="yuzukan-summary">
       <div class="yuzukan-char">
         <img loading="lazy" src="img/gotochi/chubu.webp" alt="中部のゆずかんくん" width="88" height="88" style="mix-blend-mode:multiply;">
@@ -154,7 +153,8 @@ details[open] summary::after{content:'−';}
       <a href="#s2">9つの外湯をめぐる仕組み</a>
       <a href="#s1">泉質データ</a>
       <a href="#s3">世界が注目した温泉に入る野猿</a>
-<!--yz:ikitoc-->      <a href="#iki">渋温泉への行き方</a><!--/yz:ikitoc-->
+<!--yz:ikitoc-->      <a href="#iki">渋温泉への行き方</a>
+      <a href="#yado">渋温泉の宿を探す</a><!--/yz:ikitoc-->
     </div>
     <div class="booking-box">
       <div class="booking-title">渋温泉の宿を探す<span class="pr-tag" title="広告">PR</span></div>
@@ -162,7 +162,7 @@ details[open] summary::after{content:'−';}
       <a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a>
       <a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a>
     </div>
-    <p class="booking-hoka">ほかの探し方<a href="https://travel.yahoo.co.jp/bin/stickySearch?q=%E6%B8%8B%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">Yahoo!トラベル</a><a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
+    <p class="booking-hoka">ほかの探し方<a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
   </aside>
 
   <div class="art-main">
@@ -193,12 +193,12 @@ details[open] summary::after{content:'−';}
       <h2>渋温泉への行き方</h2>
       <dl><dt>電車とバス</dt><dd>長野駅から長野電鉄の特急で湯田中駅へ約45分。駅からはバスで約10分です。</dd><dt>車</dt><dd>上信越道の信州中野インターから、約20分です。</dd></dl>
       <p class="iki-src"><a href="https://www.shibuhotel.com/access/" target="_blank" rel="noopener">渋温泉 渋ホテル「交通案内」</a>、<a href="https://kanaguya.com/access/cartrain" target="_blank" rel="noopener">渋温泉 金具屋「交通アクセス」</a>（2026年12月26日に確認）。時刻や運休は、出かける前にもお確かめください。</p>
-      <div class="iki-yado">
+      <div class="iki-yado" id="yado">
         <p class="iki-yado-t">渋温泉の宿を探す<span class="pr-tag" title="広告">PR</span></p>
         <p class="iki-yado-s">サイトが開いたら、「渋温泉」と入力してください。</p>
         <div class="iki-yado-l"><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" rel="sponsored nofollow noopener" target="_blank">じゃらん</a><a class="booking-link" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" rel="sponsored nofollow noopener" target="_blank">楽天トラベル</a><a class="booking-link" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" rel="sponsored nofollow noopener" target="_blank">一休.com</a></div>
       </div>
-      <p class="booking-hoka">ほかの探し方<a href="https://travel.yahoo.co.jp/bin/stickySearch?q=%E6%B8%8B%E6%B8%A9%E6%B3%89" target="_blank" rel="noopener">Yahoo!トラベル</a><a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
+      <p class="booking-hoka">ほかの探し方<a href="https://www.hitou.or.jp/" target="_blank" rel="noopener">秘湯を守る会</a><a href="https://www.yukoyuko.net" target="_blank" rel="noopener">ゆこゆこネット</a></p>
     </section><!--/yz:iki-->
     <div class="faq-section">
     <h2>よくある質問</h2>
@@ -215,8 +215,8 @@ details[open] summary::after{content:'−';}
         <li><a href="https://shibuonsen.net/" target="_blank" rel="noopener">渋温泉 公式サイト</a></li>
         <li><a href="https://www.shibuonsen.net/sotoyu/" target="_blank" rel="noopener">渋温泉旅館組合「外湯について」</a></li>
         <li><a href="https://jigokudani-yaenkoen.co.jp/about/" target="_blank" rel="noopener">地獄谷野猿公苑「地獄谷野猿公苑について」</a></li>
-        <li>環境省「温泉利用状況」</li>
         <li><a href="https://www.kanaguya.com/spring/" target="_blank" rel="noopener">渋温泉 歴史の宿 金具屋「温泉」（公式サイト）</a></li>
+        <li><a href="https://shibuonsen.net/onsen/sotoyu/" target="_blank" rel="noopener">渋温泉旅館組合「外湯の紹介」</a></li>
       </ul>
     </div>
       <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(28,16,8,.08);">
@@ -231,9 +231,9 @@ details[open] summary::after{content:'−';}
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(28,16,8,.08);">
       <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:#1c1008;">ほかの温泉地</h3>
       <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;">
-        <li><a href="onsen-hakone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">箱根温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・硫酸塩泉</span></a></li>
-        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">万座温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・硫酸塩泉</span></a></li>
-        <li><a href="onsen-nakanosawa.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">中ノ沢温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">硫黄泉・硫酸塩泉</span></a></li>
+        <li><a href="onsen-hakone.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">箱根温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">単純温泉・塩化物泉</span></a></li>
+        <li><a href="onsen-manza.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">万座温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">酸性泉・硫黄泉</span></a></li>
+        <li><a href="onsen-nakanosawa.html" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">中ノ沢温泉<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;border-radius:3px;margin-left:6px;">酸性泉・硫黄泉</span></a></li>
       </ul>
     </div>
   </div>
@@ -245,17 +245,6 @@ details[open] summary::after{content:'−';}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"外湯めぐりは宿泊しないとできませんか？","acceptedAnswer":{"@type":"Answer","text":"九つの外湯は、渋温泉に泊まった人に開かれています。九つをめぐりたいときは、温泉街の宿に泊まるのがおすすめです。日帰りの人は、九番湯の「大湯」だけ入れます。10時〜17時、大人800円です（渋温泉の公式サイト）。"}},{"@type":"Question","name":"地獄谷野猿公苑へのアクセスは？","acceptedAnswer":{"@type":"Answer","text":"渋温泉から近く、駐車場からは山道を歩いて向かいます。冬は雪が積もるので、すべりにくい靴と暖かい服で出かけてください。サルが温泉に入る姿は、寒い時期によく見られます。"}},{"@type":"Question","name":"渋温泉の泉質は何ですか？","acceptedAnswer":{"@type":"Answer","text":"渋温泉旅館組合によると、九つの外湯の多くはナトリウム・カルシウム-硫酸塩・塩化物温泉です。液性は外湯によって弱酸性・中性・弱アルカリ性と違い、泉温は約50〜86.5℃です。旅館の金具屋は、硫黄分を含む湯や鉄分の多い湯など、浴場によって違う湯があると紹介しています。くわしくは、入浴先に掲示されている温泉分析書でご確認ください。"}},{"@type":"Question","name":"渋温泉へのアクセス方法を教えてください","acceptedAnswer":{"@type":"Answer","text":"長野駅から長野電鉄の特急で約45分、「湯田中駅」で降ります。湯田中駅からは、バスで約10分です。車では、上信越自動車道「信州中野IC」から国道292号で向かいます。"}}]}
 </script>
-<section style="padding:40px 10vw;border-top:1px solid rgba(28,16,8,.08);background:var(--cream,#f7f1e8);">
-  <div style="max-width:900px;margin:0 auto;">
-    <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li><a href="https://shibuonsen.net/onsen/sotoyu/" target="_blank" rel="noopener">渋温泉旅館組合 各外湯紹介</a></li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉法（昭和23年法律第125号）第18条に基づく泉質分析</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>環境省「国民保養温泉地」制度（環境大臣が指定）</li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>各都道府県・市区町村観光課の公開情報</li>
-    </ul>
-  </div>
-</section>
 <aside class="disclaimer-bar" style="max-width:960px;margin:48px auto 0;padding:16px 24px;background:var(--cream,#f7f1e8);border:1px solid rgba(28,16,8,.2);font-size:15px;line-height:2.2;color:#5a3e1a;border-radius:3px;"><strong style="font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px;">ご利用にあたって</strong>本サイトの情報は、一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではなく、医療的な診断・治療・アドバイスの代わりになるものでもありません。温泉の効能・効果には個人差があります。高血圧・心疾患・糖尿病・腎疾患・皮膚疾患などの持病がある方、妊娠中・術後の方、体調不良の方は入浴前に必ず医師にご相談ください。入浴中に気分不良・動悸・めまいを感じた場合はすぐに入浴を中止してください。当サイトは温泉の利用に起因するいかなる損害についても一切の責任を負いかねます。</aside>
 <div style="text-align:center;padding:32px 0 24px;"><img loading="lazy" src="img/yuzu-zzz-mono.webp" alt="" style="width:120px;opacity:.85;"></div>
 <script>(function(){var s=document.querySelector(".sidebar");if(!s)return;var H=80,p=window.scrollY,c=H;function u(){var sH=s.offsetHeight,vH=window.innerHeight,y=window.scrollY,d=y-p;p=y;if(sH<=vH-H){s.style.top=H+"px";}else{c-=d;c=Math.min(H,c);c=Math.max(vH-sH,c);s.style.top=c+"px";}}window.addEventListener("scroll",u,{passive:true});})();</script>
