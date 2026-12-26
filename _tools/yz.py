@@ -143,7 +143,8 @@ def build_static_list():
             t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
             c = hito["chi"].get(slug, {})
             e_file = f"img/komono/onsen-{slug}.webp"
-            pic = f'<img class="list-e" src="{e_file}" alt="" loading="lazy" width="84" height="52">' if os.path.exists(os.path.join(ROOT, e_file)) else ""
+            pic = f'<img class="list-e" src="{e_file}" alt="" loading="lazy" width="84" height="52">' if os.path.exists(os.path.join(ROOT, e_file)) \
+                else f'<img class="list-e maru" src="img/kei/onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}">{pic}<span class="list-name">{esc(e["name"])}</span>'
@@ -901,6 +902,8 @@ def build():
     import tabi
     tabi.hodoku(sys.modules[__name__])   # 温泉地ページを、もとの並びに戻してから始める（ほかの道具は、もとの並びで動く）
     build_midashi(False)
+    import kei
+    print(f"build: 丸窓の景色 {kei.build(sys.modules[__name__])} か所（_tools/tabi.json の kei から img/kei/ へ）")
     import senshitsu
     total = build_static_list()
     sync_counts(total)

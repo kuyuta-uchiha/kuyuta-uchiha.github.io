@@ -309,3 +309,8 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 /* 「くわしく見る」の枠の中は、線と文字のあいだをあける */
 .tb-d .sen-hoka[open]>:not(summary){margin-left:20px;margin-right:16px;}
 .tb-d .sen-hoka[open]>:last-child{margin-bottom:20px;}
+/* 絵の無い温泉地の、丸窓の景色（img/kei/）。一覧と季節の行に小さく添える */
+.list-e.maru,.kisetsu li img.maru,.list-row.ari .list-e.maru{width:76px;height:76px;border-radius:50%;filter:none;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+.list-row.ari .list-e.maru{right:42px;}.kisetsu li img.maru{right:14px;}
+@media(max-width:800px){.list-row.ari .list-e.maru{width:72px;height:72px;right:36px;}}
+.ittou-e.maru{max-width:200px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}

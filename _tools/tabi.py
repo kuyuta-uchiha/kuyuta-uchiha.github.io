@@ -18,7 +18,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=1">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=2">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -100,18 +100,18 @@ def _yomi(yz, k):
 TSUKI = '<div class="tb-tsuki" aria-hidden="true"></div>'
 
 
-def _maru(v, x):
-    """絵の無い温泉地の、丸い湯船。色がページに書いてある所は、その色（tabi.json の iro）。無い所は塗らずに、泉質の名前を入れる。"""
-    if v.get("iro"):
-        return f'<div class="tb-maru {v["iro"]["k"]}" aria-hidden="true"></div><p class="tb-maru-t">{e(v["iro"]["t"])}</p>'
+def _chui(x):
+    """酸性泉と硫黄泉は、避けるとされる人への断りを、折りたたみの外にも出す（環境省の基準）。"""
+    y = "と".join(n for n in ("酸性泉", "硫黄泉") if n in x["type"])
+    return f'<p class="tb-kotowari">{y}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。</p>' if y else ""
+
+
+def _maru(k, v, x):
+    """絵の無い温泉地の、丸窓。湯船ごしの景色（kei.py が img/kei/ に描く）と、泉質の名前。"""
+    import kei
     n = x["type"]
-    if "確認中" in n:
-        r, t = ["泉質は", "確認中"], ""
-    elif n.endswith("他") or n.count("・") > 2:
-        r, t = ["いくつもの", "泉質"], "この温泉地の泉質"
-    else:
-        r, t = n.split("・"), "この湯の泉質" if "・" not in n else "この温泉地の泉質"
-    return f'<div class="tb-maru sen n{len(r)}"><span>' + "<br>".join(e(q) for q in r) + "</span></div>" + (f'<p class="tb-maru-t">{t}</p>' if t else "")
+    return (f'<div class="tb-maru"><img src="{kei.rel(k)}" alt="" width="400" height="400" decoding="async"></div>'
+            f'<p class="tb-maru-t">{e(v["kei"]["t"])}<small>{"泉質は確認中" if "確認中" in n else e(n)}（絵はイメージ）</small></p>')
 
 
 def hodoku(yz):
@@ -233,7 +233,7 @@ def _narabe(yz, x, k, v, ko, nue):
     # 扉
     o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
-             + ("".join(P(i) for i in fig) or _maru(v, x)) + "</div></div>")
+             + ("".join(P(i) for i in fig) or _maru(k, v, x)) + "</div></div>")
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono)}。</span></h2>'
              f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
@@ -261,9 +261,11 @@ def _narabe(yz, x, k, v, ko, nue):
             pic = f'<div class="tb-yoru-e"><img src="{src}" alt="" {wh} loading="lazy" decoding="async"><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
                  + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else TSUKI)}</section>")
+    # 気持ちが動いたすぐあとに、残す所（はんこの下にも同じボタンがある。動きは js/yumeguri.js）
+    o.append('<div class="tb-s tb-nokosu"><p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></div>')
     if ato["visit"]:
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
-    o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + "</section>")
+    o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + _chui(x) + "</section>")
     o.append('<div class="tb-s tb-shitaku art-main"><p class="tb-l">旅のしたく</p>' + "".join(P(i, naoshi(naoshi(ko[i], "dd"), 'span class="iki-b"')) for i in ato["iki"]) + "</div>")
     # もっと知りたい人へ
     def hiraku(t, sub, naka):
@@ -278,7 +280,10 @@ def _narabe(yz, x, k, v, ko, nue):
     yudai = lambda g: next((q for q in fukudai(g) if re.search(r"湯(?!田|平|河|布|の峰)|泉質|硫黄|塩化|金泉|とろり|つるつる|お風呂|共同浴場|pH", q)), "")
     mina = lambda g: "".join(P(i) for b in g for i in b[1])
     q = len(re.findall(r"<summary>", ko[ato["faq"][0]]))
-    nite = list(dict.fromkeys(re.findall(r'href="onsen-[a-z0-9-]+\.html"[^>]*>([^<]+)', "".join(ko[i] for i in ato["nite"] if ko[i].startswith("<div style")))))
+    nite = {}
+    for u, t in re.findall(r'href="(onsen-[a-z0-9-]+\.html)"[^>]*>([^<]+)', "".join(ko[i] for i in ato["nite"] if ko[i].startswith("<div style"))):
+        nite.setdefault(u, t)
+    nite = list(nite.values())
     o.append('<section class="tb-s tb-motto"><p class="tb-l">もっと知りたい人へ</p>'
              + hiraku("まず知っておきたいこと", "短いまとめ", "".join(P(i) for i in loc + hito + lead + matome))
              + hiraku("泉質と成分", yudai(yu) or "表と数字", mina(yu))
@@ -319,7 +324,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] if v.get("kei") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er

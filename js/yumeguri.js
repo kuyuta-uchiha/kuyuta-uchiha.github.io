@@ -26,16 +26,16 @@ if(box){
 
 /* 行ってみたい湯。記録はこのブラウザの中だけ */
 var IKI='yumeguri_iki',ikis=function(){try{var a=JSON.parse(localStorage.getItem(IKI)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
-var ip=document.querySelector('.yu-iki');
-if(ip){
-  var iu=document.querySelector('.yu-osu').getAttribute('data-yu'),ib=ip.querySelector('button'),im=ip.querySelector('span');
+var ies=[];
+document.querySelectorAll('.yu-iki').forEach(function(ip){
+  var iu=box.getAttribute('data-yu'),ib=ip.querySelector('button'),im=ip.querySelector('span');
   var ie=function(){var on=ikis().indexOf(iu)>=0;ib.textContent=on?'行ってみたい湯から外す':'行ってみたい湯に残す';ib.setAttribute('aria-pressed',on);
     im.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳</a>に残しました。':'';};
   ib.addEventListener('click',function(){var a=ikis(),i=a.indexOf(iu);if(i>=0)a.splice(i,1);else a.unshift(iu);
     try{localStorage.setItem(IKI,JSON.stringify(a));}catch(e){im.textContent='このブラウザでは、記録を残せませんでした。';return;}
-    ie();if(i<0)kazoe('iki_nokosu');});
-  ip.hidden=false;ie();window.addEventListener('pageshow',ie);
-}
+    ies.forEach(function(f){f();});if(i<0)kazoe('iki_nokosu');});
+  ies.push(ie);ip.hidden=false;ie();window.addEventListener('pageshow',ie);
+});
 
 /* 湯めぐり帳 */
 var cho=$('yuCho');

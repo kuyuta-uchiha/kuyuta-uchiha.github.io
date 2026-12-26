@@ -53,7 +53,7 @@ def chi(yz, d):
         f = cards.get(slug, {}).get("formal", "")
         ichi = next((x for x in en["type"].split("・") if any(x.startswith(na[k]) for k in s)), "")
         h = [k for k in s if (f.startswith("アルカリ性") if k == "alkali" else (ichi and ichi.startswith(na[k])) or f.startswith("含" + na[k][:4]) or (k == "iron" and f.startswith("含鉄")))] or s
-        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, [])})
+        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, []), "z": 1 if slug in d["nuru"] else 0})
     for t in d["types"]:
         if {x["k"] for x in out if t["key"] in x["s"]} != {"a", "b"}:
             errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
@@ -71,18 +71,25 @@ def ichinichi(yz, d):
     errs += [f"shindan.json の fuyu に、知らない温泉地 {k}" for k in d["fuyu"] if k not in t and k != "_note"]
     if errs:
         raise SystemExit("\n".join(errs))
+    toku = json.loads(yz.read("_tools/iki.json"))
     for k, v in t.items():
         if k == "_note":
             continue
         gyou = [("tsuku", "着いたら", v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
         if v.get("yoru"):
             gyou.append(("yoru", v["yoru"].get("lab") or "日が暮れたら", v["yoru"]["midashi"]))
-        out[k] = [[lab, m] + ([ki[q][k]] if k in ki[q] else []) for q, lab, m in gyou if ki[q].get(k) != []]
+        # 最初の文に、区間と時間が1つずつのときだけ出す（乗りかえのある行き方で、途中の区間の時間を出さない）
+        w = toku.get(k, {}).get("toku", {}).get("t", "").split("。")[0]
+        m = re.match(r"(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?((?:約|最速約|最速)?(?:\d+時間)?(?:\d+分)?)です$", w) if len(re.findall(r"\d+(?:時間|分)(?:\d+分)?", w)) == 1 else None
+        m = m if m and m[2] else None
+        if m:
+            gyou.append(("michi", toku[k]["toku"]["lab"], [m[1] + "まで、", m[2]]))
+        out[k] = [[lab, m] + ([ki[q][k]] if k in ki.get(q, {}) else []) for q, lab, m in gyou if ki.get(q, {}).get(k) != []]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def js_chi(rows):
-    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
+    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
         "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
 
 
