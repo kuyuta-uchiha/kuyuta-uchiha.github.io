@@ -75,12 +75,19 @@ def article(yz, it, tpl):
             body += "\n" + P(s["after"])
         if s.get("kuwashi"):   # 数字と出典の細かい話は、開くと読める形にする
             body += f'\n    <details class="sen-hoka"><summary>{e(s["kuwashi"][0])}</summary>\n{P(s["kuwashi"][1:])}\n    </details>'
-        secs.append(f'  <section class="art-section">\n    <h2 class="art-h2">{e(s["h"])}</h2>\n{body}\n  </section>')
+        # 2つの温泉地をくらべる記事は、早見表と目安だけを開いておき、あとは見出しを押すと開く（寝る前に、文が長くて重くならないように）
+        if it["a"].get("url") and s["h"] != "選ぶときの目安":
+            ichi = re.split(r"(?<=。)", plain(s["p"][0]))[0]
+            secs.append(f'  <details class="hk-d"><summary><span><b>{e(s["h"])}</b><small>{e(ichi)}</small></span></summary><h2 class="yomi">{e(s["h"])}</h2>\n{body}\n  </details>')
+        else:
+            secs.append(f'  <section class="art-section">\n    <h2 class="art-h2">{e(s["h"])}</h2>\n{body}\n  </section>')
+    hiraku = [x for x in secs if x.startswith("  <details")]
+    hk = [x for x in secs if x not in hiraku] + (['  <section class="art-section hk">\n    <p class="hk-l">もっとくわしく、くらべる</p>\n' + "\n".join(hiraku) + "\n  </section>"] if hiraku else [])
     faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(ans)}</p>\n      </div>'
                     for q, ans in it["faq"])
     content = "\n\n".join(
         ['  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>"]
-        + [table] + secs + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
+        + [table] + hk + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
                   + "\n    </div>\n  </section>"])
     # 言葉どうしの記事（温泉と銭湯など）は、a・b に url を書かない。温泉地ページへのリンクは作らない
     rel = [(f'{x["name"]}の泉質と特徴', "../" + x["url"]) for x in (it["a"], it["b"]) if x.get("url")] + [tuple(x) for x in it["related"]]

@@ -359,3 +359,13 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .art-item-title .na{display:block;font-size:15px;font-weight:400;letter-spacing:.06em;color:#5a3e1a;margin-bottom:4px;}
 /* 本文の長い文は、行の長さをそろえようとして早く折れることがあるので、ふつうに流す（最後の1〜2文字が落ちるのは .ow で防ぐ） */
 .tabi .yz-iki dd,.faq-a,.faq-body,.rule-list li,.tashika,.art-refs-list li,.ref-section li,.art-small,.art-note,.art-notice,.hint-box,.legal-wrap p,.legal-wrap li{text-wrap:wrap;}
+/* くらべる記事: 早見表のあとは、見出しを押すと開く */
+.hk-l{margin:0 0 14px;font-size:15px;letter-spacing:.12em;color:#5a3e1a;}
+.hk-d{border-top:1px solid rgba(28,16,8,.2);}.hk-d:last-child{border-bottom:1px solid rgba(28,16,8,.2);}
+.hk-d>summary{display:flex;align-items:center;gap:16px;min-height:72px;padding:16px 0;list-style:none;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;}
+.hk-d>summary::-webkit-details-marker{display:none;}.hk-d>summary>span{flex:1;}
+.hk-d>summary b{display:block;font-size:18px;font-weight:500;line-height:1.6;color:#1c1008;}.hk-d>summary small{display:block;margin-top:4px;font-size:15px;line-height:1.7;color:#5a3e1a;}
+.hk-d>summary::after{content:'+';flex:none;font-size:22px;font-weight:400;color:#1c1008;}.hk-d[open]>summary::after{content:'−';}
+.hk-d>summary:focus-visible{outline:2px solid #1c1008;outline-offset:3px;}.hk-d[open]{padding-bottom:36px;}
+.hk-d .yomi{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.hk-d[open]>summary small{display:none;}
