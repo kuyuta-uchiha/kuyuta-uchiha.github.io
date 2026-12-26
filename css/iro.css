@@ -185,8 +185,8 @@ aside.disclaimer-bar{border-radius:0!important;}
 .disclaimer-bar{border-color:rgba(28,16,8,.1);}
 .art-table tr:nth-child(even) td,.kw-table tr:nth-child(even) td{background:none;}
 /* 一覧の1行は、名前 → 一言 → 泉質 */
-.list-row.ari .list-name{flex:1;font-size:18px;font-weight:500;}
-.list-row.ari .list-arrow{order:2;}
+.list-row.ari .list-name{flex:0 1 auto;font-size:18px;font-weight:500;}
+.list-row.ari .list-arrow{order:2;margin-left:0;padding-left:10px;}
 .list-row.ari .list-type{order:4;flex:0 0 100%;text-wrap:wrap;color:#5a3e1a;line-height:1.8;}
 /* 題と見出しは500 */
 .art-item-title,.region-name,.pref-sub,.tm-iri-t,.about-name-yu,.about-name-zukan,.about-quote-title,.about-values-title{font-weight:500;}

@@ -770,7 +770,7 @@ def build_sitemap(hi):
 
 
 # 見出しの中で、切ってはいけない言葉（ひらがなのあとに漢字が来ても、1つの言葉）
-MIDASHI_TOJI = re.compile(r"[ぁ-ん](?:方(?!角|向|針|言)|流し|流す|出る|出す|出した|出て|立ち|立つ|合わせ|伝え|上が|下が|込|切|始|続け|直|返し|替|花(?=と|が|の|」|を|$)|目)")
+MIDASHI_TOJI = re.compile(r"[ぁ-ん](?:方(?!角|向|針|言)|流し|流す|出る|出す|出し|出て|立ち|立つ|合わせ|伝え|上が|下が|込|切|始|続け|直|返し|替|花(?=と|が|の|」|を|$)|目)")
 
 
 def _midashi_ori(t):
@@ -811,7 +811,7 @@ def _owari(m):
     for i in range(len(q) - 5, max(len(q) - 15, 0), -1):
         a, b = q[i - 1], q[i]
         if a in "、。」）" and b not in "、。」）" and not re.match(r"[ぁ-ん]", b) \
-                or re.match(r"[ぁ-ん]", a) and a not in "おごっ" and re.match(r"[一-龥々ァ-ヴ0-9「]", b) and i - 1 not in toji \
+                or re.match(r"[ぁ-ん]", a) and a not in "おごっ" and re.match(r"[一-龥々ァ-ヴ0-9「]", b) and (i - 1 not in toji or a in "をがは") \
                 or re.match(r"[をにはがもでとのつくりてういる]", a) and OWARI_KOTOBA.match(q, i):
             return f'{m[1][:len(m[1]) - len(q) + i]}<span class="ow">{q[i:]}</span></p>'
     k = re.search(r"(?:(?<=と)伝え[ぁ-ん]{2,7}|[一-龥々ァ-ヴーA-Za-z0-9０-９,.・]{1,9}[ぁ-ん]{0,8})[。、）」]{0,3}$", q)
@@ -964,6 +964,42 @@ def lint_js(ps):
     return [x for x in r.stdout.splitlines() if x]
 
 
+def kurikaeshi(t):
+    """温泉地ページの書き出しが、すぐ下の本文とほぼ同じ文になっていないかを見る（11文字以上の同じ並びが20か所以上）。"""
+    t = re.sub(r'<wbr[^>]*>|<details class="sen-hoka.*?</details>', "", t, flags=re.S)
+    a = re.search(r'<p class="art-lead">(.*?)</p>', t, re.S)
+    if not a:
+        return ""
+    x = re.sub(r"<[^>]+>", "", a[1]).strip()
+    g = {x[i:i + 11] for i in range(len(x) - 10)}
+    for y in re.findall(r"<p>(.*?)</p>", t[a.end():].split("よくある質問</h2>")[0], re.S):
+        y = re.sub(r"<[^>]+>", "", y)
+        if sum(y[i:i + 11] in g for i in range(len(y) - 10)) >= 20:
+            return y[:30]
+    return ""
+
+
+def sugita(t):
+    """「〇年〇月〇日まで休業」「〇月〇日に再開」のような、先の予定として書いた日付が過ぎていないかを見る。確かめた日や歴史の年は対象外。"""
+    import datetime
+    kyou = datetime.date.today()
+    t = re.sub(r"<!--.*?-->|<script.*?</script>|<[^>]+>", "", t, flags=re.S)
+    # 「2027年1月12日から2月末ごろまで」は、終わりの日で見る
+    t = re.sub(r"(20\d\d)年\d{1,2}月\d{1,2}日から(\d{1,2}月(?:\d{1,2}日|上旬|中旬|下旬|末)?(?:ごろ|頃)?まで)", r"\1年\2", t)
+    out = []
+    for m in re.finditer(r"(20\d\d)年(\d{1,2})月(?:(\d{1,2})日|(上旬|中旬|下旬|末))?(?:ごろ|頃)?(まで|から|に(?:再開|リニューアル|予定)|の予定)", t):
+        y, mo = int(m[1]), int(m[2])
+        d = int(m[3]) if m[3] else {"上旬": 10, "中旬": 20}.get(m[4], 28)
+        if m[5] == "から" and not re.match(r"[^。]{0,8}予定|始まる予定", t[m.end():]):
+            continue
+        ato = t[m.end():m.end() + 30]
+        if re.search(r"でした|だった|いました|ました|しています。定休", ato):
+            continue
+        if datetime.date(y, mo, min(d, 28) if mo == 2 else d) < kyou:
+            out.append(t[max(0, m.start() - 12):m.end() + 14].replace("\n", " ").strip())
+    return out
+
+
 def lint():
     errs, warns = [], []
     ps = pages()
@@ -1006,6 +1042,10 @@ def lint():
         s = read(p)
         E = lambda m: errs.append(f"{p}: {m}")
         W = lambda m: warns.append(f"{p}: {m}")
+        if p.startswith("onsen-") and p != "onsen-list.html" and kurikaeshi(s):
+            W(f"書き出しが本文と同じ文「{kurikaeshi(s)}」。書き出しは、どんな所かだけを短く書く")
+        for m in sugita(read(p)):
+            W(f"日付が過ぎた文「{m}」。いまの案内を公式で確かめて直す")
         t = re.search(r"<title>(.*?)</title>", s, re.S)
         d = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
         c = re.search(r'<link rel="canonical" href="(.*?)"', s)
