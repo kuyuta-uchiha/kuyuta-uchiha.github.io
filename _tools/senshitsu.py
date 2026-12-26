@@ -217,14 +217,18 @@ def build(yz):
     idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
     # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
     mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
-    # 題名の短い「泉質の解説」と「温泉地の読みもの」にだけ、題名の絵（img/hero-sp/）を小さく添える。長い題名に添えると、変な所で折れる
+    # 題名の絵（img/hero-sp/）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
+    KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho"}   # くらべる記事は、その温泉地の絵を使う
     def e_no(href):
         na = os.path.basename(href)[:-5]
+        na = KARI.get(na, na)
         return f'<img class="list-e" src="../img/hero-sp/{na}.webp" alt="" width="124" height="63" loading="lazy" decoding="async">' \
             if os.path.exists(os.path.join(yz.ROOT, f"img/hero-sp/{na}.webp")) else ""
     def item(href, tag, title, desc, ga=False):
-        g = e_no(href) if ga else ""
+        g = e_no(href)
         d = f'<p class="art-item-desc">{e(mijikaku(desc))}</p>' if desc else ""
+        if g and not ga:
+            return f'<a class="art-item s" href="{href}"><p class="art-item-title">{mato(title)}</p><div class="yoko">{d}{g}</div></a>'
         return f'<a class="art-item{" e" if g else ""}" href="{href}"><p class="art-item-title">{mato(title)}</p>{d}{g}</a>'
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"], True) for it in items)
