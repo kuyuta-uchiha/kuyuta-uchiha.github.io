@@ -469,7 +469,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <div class="rnear-list" id="rNearList"></div>
         </div>
         <p class="rbook-head">宿をさがす<span class="pr-tag" title="広告">PR</span></p>
-        <p class="rbook-s">押すと、<b class="ph">「<span id="rBookNa">温泉地の名前</span>」の名前も</b><b class="ph">コピーします。</b><b class="ph">開いたサイトの</b><b class="ph">検索に、</b><b class="ph">貼り付けてください。</b></p>
+        <p class="rbook-s"><b class="ph">サイトが開いたら、</b><b class="ph">「<span id="rBookNa">温泉地の名前</span>」で</b><b class="ph">さがしてください。</b></p>
         <div class="rbook-row" id="rBookRow">
           <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="sponsored nofollow noopener">じゃらん</a>
           <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="sponsored nofollow noopener">楽天トラベル</a>
@@ -1021,7 +1021,6 @@ function displayResult(key,opt){
       g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t);otherEl.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}
   document.getElementById('rBookNa').textContent=plObj.n;
-  ['rBookJal','rBookRakuten','rBookIkyu'].forEach(i=>{document.getElementById(i).onclick=()=>{const t=document.createElement('textarea');let ok=false;t.value=plObj.n;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy');}catch(e){}t.remove();if(!ok&&navigator.clipboard)navigator.clipboard.writeText(plObj.n).catch(()=>{});};});
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
   const biku=document.getElementById('rBookIkyu');if(biku)biku.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE';

@@ -37,14 +37,6 @@ if(ip){
   ip.hidden=false;ie();window.addEventListener('pageshow',ie);
 }
 
-/* 宿のサイトで打ち直さずにすむよう、予約のボタンを押すと、温泉地の名前もコピーする（温泉地のページ） */
-var utsusu=function(n){var t=document.createElement('textarea'),ok=false;t.value=n;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
-  document.body.appendChild(t);t.select();t.setSelectionRange(0,n.length);try{ok=document.execCommand('copy');}catch(e){}t.remove();
-  if(!ok&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(n).catch(function(){});};
-[].forEach.call(document.querySelectorAll('.iki-yado-s[data-na]'),function(p){var n=p.getAttribute('data-na');
-  p.innerHTML='押すと、<b class="ph">「'+n+'」の名前も</b><b class="ph">コピーします。</b><b class="ph">開いたサイトの</b><b class="ph">検索に、</b><b class="ph">貼り付けてください。</b>';
-  [].forEach.call(document.querySelectorAll('a.booking-link'),function(a){a.addEventListener('click',function(){utsusu(n);});});});
-
 /* 湯めぐり帳 */
 var cho=$('yuCho');
 if(cho){
