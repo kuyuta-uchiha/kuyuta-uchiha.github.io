@@ -171,8 +171,9 @@ input::placeholder{color:#6b5f55;opacity:1;}
 .art-main .faq-section{margin-top:0;padding-top:0;border-top:0;}   /* 線は見出しの上の1本だけ */
 .yu-chiho li span:last-child{white-space:nowrap;}.yu-chiho li span:first-child{word-break:keep-all;overflow-wrap:anywhere;}
 .booking-hoka a{margin-left:16px;margin-right:0;}
-@media(max-width:1008px){aside.disclaimer-bar{margin-left:6vw!important;margin-right:6vw!important;}}
-aside.disclaimer-bar{border-radius:0!important;}
+/* ご利用にあたって：どのページも、囲みと地の色を外して、静かに終わる（温泉地ページは css/tabi.css） */
+aside.disclaimer-bar{max-width:640px!important;margin:0 auto!important;padding:48px 24px 56px!important;background:none!important;border:0!important;line-height:1.9!important;box-sizing:border-box;}
+aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!important;color:#5a3e1a!important;margin-bottom:14px!important;}
 /* 一覧の泉質名は、名前の途中で折らない */
 .list-type{word-break:keep-all;overflow-wrap:anywhere;}
 .yu-kazu[hidden],.yu-chiho[hidden]{display:none;}
@@ -339,3 +340,12 @@ h1.art-hero-title.shi em{font-size:.5em;letter-spacing:.12em;}
 .kisetsu li a:has(img.maru){min-height:104px;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;}
 @media(max-width:800px){.yu-chiho{grid-template-columns:1fr;}}
 .kq-asu{margin-top:14px;font-size:16px;line-height:1.7;color:#5a3e1a;}
+/* 一覧：東京からの時間でしぼる。しぼったときだけ、行に時間を出す */
+.erabu-w{grid-column:1/-1;}.erabu-chu{word-break:keep-all;margin:12px 0 0;font-size:15px;line-height:1.8;color:#5a3e1a;max-width:560px;}.erabu-chu[hidden]{display:none;}
+.list-tk{display:none;}.tokyo .list-tk{display:block;margin-top:2px;color:#1c1008;font-weight:500;}
+.art-item .list-e.maru{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.art-item.e .list-e.maru{right:1px;}
+.kisetsu span .ow{display:inline-block;margin:0;font-size:inherit;}.disclaimer-bar~.kisetsu{margin-bottom:72px;}
+div.disclaimer-bar{background:none!important;border:0!important;padding-top:56px!important;padding-bottom:64px!important;font-size:15px;line-height:1.9;color:#5a3e1a;}
+div.disclaimer-bar::before{content:"ご利用にあたって";display:block;margin-bottom:14px;font-weight:500;letter-spacing:.24em;}
+div.disclaimer-bar strong{font-weight:inherit;color:inherit;}
+body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-offset:3px;}

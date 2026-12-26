@@ -218,13 +218,16 @@ def build(yz):
     idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
     # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
     mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
-    # 題名の絵（img/hero-sp/）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
+    # 題名の絵の丸い切り抜き（img/maru/。_tools/maru.py が作る。絵の無い記事は手で描いた svg）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
     KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho"}   # くらべる記事は、その温泉地の絵を使う
     def e_no(href):
         na = os.path.basename(href)[:-5]
         na = KARI.get(na, na)
-        return f'<img class="list-e" src="../img/hero-sp/{na}.webp" alt="" width="124" height="63" loading="lazy" decoding="async">' \
-            if os.path.exists(os.path.join(yz.ROOT, f"img/hero-sp/{na}.webp")) else ""
+        for x in ("webp", "svg"):
+            if os.path.exists(os.path.join(yz.ROOT, f"img/maru/{na}.{x}")):
+                return f'<img class="list-e maru" src="../img/maru/{na}.{x}" alt="" width="84" height="84" loading="lazy" decoding="async">'
+        assert not os.path.exists(os.path.join(yz.ROOT, f"img/hero/{na}.webp")), f"img/maru/{na}.webp が無い。python3 _tools/maru.py を動かす"
+        return ""
     def item(href, tag, title, desc, ga=False):
         g = e_no(href)
         d = f'<p class="art-item-desc">{e(mijikaku(desc))}</p>' if desc else ""

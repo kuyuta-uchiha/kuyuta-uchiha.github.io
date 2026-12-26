@@ -80,7 +80,7 @@ def article(yz, it, tpl):
                     for q, ans in it["faq"])
     content = "\n\n".join(
         ['  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>"]
-        + secs[:len(it.get("mae", []))] + [table] + secs[len(it.get("mae", [])):] + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
+        + [table] + secs + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
                   + "\n    </div>\n  </section>"])
     # 言葉どうしの記事（温泉と銭湯など）は、a・b に url を書かない。温泉地ページへのリンクは作らない
     rel = [(f'{x["name"]}の泉質と特徴', "../" + x["url"]) for x in (it["a"], it["b"]) if x.get("url")] + [tuple(x) for x in it["related"]]

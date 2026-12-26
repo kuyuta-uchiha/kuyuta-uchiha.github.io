@@ -113,6 +113,18 @@ def kire(t):
     return re.sub(r"([、。](?:</span>)?)(?!</|<wbr>|$)", r"\1<wbr>", t).replace("のひとつと", "の<wbr>ひとつと")
 
 
+def tokyo(slug, d):
+    """東京からの時間（iki.json の tokyo=[乗る駅, おりる駅, 時間]）。一覧のしぼりこみに使う。時間は、行き方の文と同じことを確かめる"""
+    q = d.get("tokyo")
+    if not q:
+        return ""
+    t = d["densha"] + (d.get("toku") or {}).get("t", "")
+    assert q[0] in t and q[2] in t, f"iki.json の {slug}: tokyo の駅か時間が、行き方の文とちがう"
+    h, m = re.search(r"(\d+)時間", q[2]), re.search(r"(\d+)分", q[2])
+    fun = (int(h[1]) * 60 if h else 0) + (int(m[1]) if m else 0)
+    return f' data-m="{fun}" data-e="{esc(q[0].removesuffix("駅"))}から{esc(q[1])}まで、{esc(q[2])}"'
+
+
 def build_static_list():
     s = read("onsen-list.html")
     ents = onsen_entries()
@@ -127,6 +139,7 @@ def build_static_list():
     assert a in s and b in s, "onsen-list.html に都道府県の順の置き場（yz:preforder）がありません"
     s = s[:s.index(a) + len(a)] + js + s[s.index(b):]
     import senshitsu
+    ikikata = json.loads(read("_tools/iki.json"))
     keys = json.loads(read("_tools/senshitsu.json"))["items"]
     yomi = json.loads(read("_tools/yomi.json"))
     html = []
@@ -149,7 +162,7 @@ def build_static_list():
                 else f'<img class="list-e maru" src="img/kei/onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
-            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}">{pic}<span class="list-name">{esc(e["name"])}</span>'
+            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'

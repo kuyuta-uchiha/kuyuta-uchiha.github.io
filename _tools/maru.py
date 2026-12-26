@@ -1,4 +1,4 @@
-"""温泉地の絵から、一覧などに出す小さな丸い絵（img/maru/onsen-<slug>.webp）を作る。
+"""温泉地の絵から、一覧などに出す小さな丸い絵（img/maru/）を作る。記事の題名の絵からも作る。
 
 使い方: 温泉地の絵（img/hero/onsen-<slug>.webp）を足したら、1回だけ動かす。
   python3 _tools/maru.py            まだ無い分だけ作る
@@ -31,9 +31,9 @@ def tsukuru(f, out, s=228):
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "img/maru"), exist_ok=True)
-    for f in sorted(glob.glob(os.path.join(ROOT, "img/hero/onsen-*.webp"))):
+    for f in sorted(glob.glob(os.path.join(ROOT, "img/hero/*.webp"))):
         k = os.path.basename(f)
         out = os.path.join(ROOT, "img/maru", k)
-        if not os.path.exists(out) or k[6:-5] in sys.argv[1:]:
+        if not os.path.exists(out) or k[:-5].removeprefix("onsen-") in sys.argv[1:]:
             tsukuru(f, out)
             print("作った", k)
