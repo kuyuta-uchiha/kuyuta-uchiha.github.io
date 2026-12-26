@@ -19,7 +19,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=4">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=6">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -110,12 +110,12 @@ def _chui(x):
     return f'<p class="tb-kotowari">{y}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。</p>'.replace('敏感な人と、','敏感な人と、<wbr class="m">').replace('肌の乾燥が','肌の<wbr class="m">乾燥が<wbr class="m">').replace('気になる高齢の','気になる<wbr class="m">高齢の<wbr class="m">').replace('人は、入浴を','人は、<wbr class="m">入浴を<wbr class="m">').replace('避けると','避けると<wbr class="m">').replace('います。気に','います。<wbr class="m">気に').replace('先に医師に相談','<wbr class="m">先に<wbr class="m">医師に<wbr class="m">相談') if y else ""
 
 
-def _maru(k, v, x):
+def _maru(yz, k, v, x):
     """絵の無い温泉地の、丸窓。湯船ごしの景色（kei.py が img/kei/ に描く）と、泉質の名前。"""
     import kei
     n = x["type"]
     return (f'<div class="tb-maru"><img src="{kei.rel(k)}" alt="" width="400" height="400" decoding="async"></div>'
-            f'<p class="tb-maru-t">{e(v["kei"]["t"])}<small>{"泉質は確認中" if "確認中" in n else e(n).replace("・", "・<wbr>")}<wbr>（絵はイメージ）</small></p>')
+            f'<p class="tb-maru-t"><b>{_ori(yz, e(v["kei"].get("h") or v["kei"]["t"]))}</b><small>{"泉質は確認中" if "確認中" in n else e(n).replace("・", "・<wbr>")}<wbr>（絵はイメージ）</small></p>')
 
 
 def hodoku(yz):
@@ -187,6 +187,24 @@ def _tsugi(yz, d, xs):
     return out
 
 
+def _mon(yz):
+    """その町の話のクイズを、ページの終わりに1問だけ。問題は quiz.html と同じもの（yz.build_quiz が先に js/kyou-quiz.json と quiz.html へ書く）。"""
+    out = {}
+    for m in re.finditer(r'^  \{q:(".*?"),c:(\[.*?\]),a:(\d+),ex:(".*?"),u:"(onsen-[^"]+)",l:', yz.read("quiz.html"), re.M):
+        out.setdefault(m[5], [json.loads(m[1]), json.loads(m[2]), int(m[3]), json.loads(m[4])])
+    return out
+
+
+def _mon_html(yz, q):
+    if not q:
+        return ""
+    t, c, a, ex = q
+    return (f'<section class="tb-s tb-mon"><p class="tb-l">この町から、1問</p><h2>{_ori(yz, e(t))}</h2><div class="kq-c">'
+            + "".join(f'<button type="button"><span>{_ori(yz, e(x))}</span></button>' for x in c)
+            + f'</div><p class="kq-ex" role="status" hidden><b></b>{_ori(yz, e(ex))}<br><a href="/quiz.html">温泉クイズを、もっと</a></p>'
+            + f'<script type="application/json" class="tb-mon-q">{json.dumps([t, a], ensure_ascii=False)}</script></section>\n')
+
+
 def _tsugi_html(yz, d, y, onaji):
     k = y["url"][len("onsen-"):-len(".html")]
     p = f"img/maru/onsen-{k}.webp"
@@ -198,7 +216,7 @@ def _tsugi_html(yz, d, y, onaji):
 
 def kumu(yz):
     d, n = load(yz), 0
-    tsugi = _tsugi(yz, d, yz.onsen_entries())
+    tsugi, mon = _tsugi(yz, d, yz.onsen_entries()), _mon(yz)
     for x in yz.onsen_entries():
         url, k = x["url"], x["url"][len("onsen-"):-len(".html")]
         s = yz.read(url)
@@ -212,7 +230,7 @@ def kumu(yz):
         assert m, f"{url}: 部品の外枠が、いつもの形でない"
         ue, shita = _buhin(m[2]), _buhin(m[4])
         ko = [m[1]] + ue + [m[3]] + shita
-        t = _narabe(yz, x, k, v, ko, len(ue)).replace('<div class="tb-pan">', _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
+        t = _narabe(yz, x, k, v, ko, len(ue)).replace('<div class="tb-pan">', _mon_html(yz, mon.get(url)) + _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
         used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
@@ -261,7 +279,7 @@ def _narabe(yz, x, k, v, ko, nue):
     # 扉
     o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
-             + ("".join(P(i) for i in fig) or _maru(k, v, x)) + "</div></div>")
+             + ("".join(P(i) for i in fig) or _maru(yz, k, v, x)) + "</div></div>")
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono)}。</span></h2>'
              f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
@@ -287,7 +305,8 @@ def _narabe(yz, x, k, v, ko, nue):
             src = re.search(r'<img src="([^"]+)"', ko[fig[0]])[1].replace("img/hero/", "img/hero-sp/")
             cap = re.search(r"<figcaption>(.*?)</figcaption>", ko[fig[0]])[1]
             wh = re.search(r'width="\d+" height="\d+"', ko[fig[0]])[0]
-            pic = f'<div class="tb-yoru-e"><img src="{src}" alt="" {wh} loading="lazy" decoding="async"><span>{cap}</span></div>'
+            import akari
+            pic = f'<div class="tb-yoru-e"><i class="tb-yoru-g"><img src="{src}" alt="" {wh} loading="lazy" decoding="async">{akari.svg(k)}</i><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
                  + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else TSUKI.replace('tb-tsuki', 'tb-tsuki hoshi') if '星' in ''.join(y['midashi']) + ''.join(y['bun']) else TSUKI)}</section>")
     # 気持ちが動いたすぐあとに、残す所（はんこの下にも同じボタンがある。動きは js/yumeguri.js）
@@ -353,7 +372,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"]["mono_moto"]] if v["kei"].get("mono_moto") else []) if v.get("kei") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er

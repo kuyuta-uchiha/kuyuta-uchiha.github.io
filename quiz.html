@@ -270,8 +270,8 @@ const QUIZ=[
   /* 正解すると湯船に湯がたまる。10問でいっぱいになり、呼び名がつく。次の湯船は、湯の色が変わる */
   const YOBINA=['足湯の人','朝風呂の人','外湯めぐりの人','長湯の人','湯治の人','秘湯の人','湯けむりの人'],IRO=['#cfe0da','#e2dcc6','#cb8a55','#a9cfb3','#c9dfe2','#b9b6ae','#e3c98f','#9fc3c6'];
   function tamari(ima){const n=toita().length,zen=n>=N,hai=Math.floor(n/10),mitu=zen||(ima&&n>0&&n%10===0),m=mitu?10:n%10,e=$('qzTamari'),na=zen?'湯守（ゆもり）':YOBINA[Math.min(hai,YOBINA.length)-1];
-    $('qzMizu').style.fill=IRO[(mitu?Math.max(0,hai-1):hai)%IRO.length];$('qzMizu').style.transform='translateY('+(m>9?0:m?84-m*7.6:100)+'px)';
-    const bun=zen?['全'+N+'問、すべてに正解しました。','呼び名は「'+na+'」です。']:mitu?['湯船が、いっぱいになりました。','呼び名は「'+na+'」です。']:!n?['全'+N+'問。','正解すると、湯船に湯がたまります。']:['全'+N+'問のうち、'+n+'問に正解。'].concat(hai?['呼び名は「'+na+'」。']:[],['あと'+(Math.min(10*(hai+1),N)-n)+'問で、いっぱい。']);
+    $('qzMizu').style.fill=IRO[(mitu?Math.max(0,hai-1):hai)%IRO.length];$('qzMizu').style.transform='translateY('+(m>9?0:m?70-m*6.2:100)+'px)';
+    const bun=zen?['全'+N+'問、すべてに正解しました。','呼び名は「'+na+'」です。']:mitu?['湯船が、いっぱいになりました。','呼び名は「'+na+'」です。']:!n?['全'+N+'問。','正解すると、湯船に湯がたまります。']:['全'+N+'問のうち、'+n+'問に正解。'].concat(hai?['呼び名は「'+na+'」。']:[],['あと'+(Math.min(10*(hai+1),N)-n)+'問で、いっぱい。'].concat(hai?[]:['いっぱいになると、呼び名がつきます。']));
     e.textContent='';bun.forEach(t=>{const g=document.createElement('span');g.style.display='block';oku(g,t);e.appendChild(g);});$('qzYu').hidden=false;}
   const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(){

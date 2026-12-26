@@ -17,6 +17,7 @@ PAGES = {
     "articles/hiyu-toha.html": "秘湯とは",
     "articles/toji-yuzuyu.html": "冬至のゆず湯",
     "articles/hakudaku-riyu.html": "白くなる理由",
+    "articles/nigoriyu.html": "にごり湯の温泉地",
     "articles/ph-toha.html": "pHの読み方",
     "articles/senshitsu-kankaku.html": "からだの感触で知る、泉質",
 }

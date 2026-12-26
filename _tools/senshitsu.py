@@ -78,13 +78,16 @@ def article(yz, data, it, onsens, tpl):
     care.append("体調がすぐれないときや、持病のある方は、入浴の前に医師に相談してください。")
     if onsens:
         hito = json.loads(yz.read("_tools/shindan.json"))["chi"]
+        import shindan
+        kura = {"onsen-sento-chigai": "温泉と銭湯は、何が違う？", **{h["slug"]: f'{h["a"] if isinstance(h["a"], str) else h["a"]["name"]}と{h["b"] if isinstance(h["b"], str) else h["b"]["name"]}は、どう違う？' for h in json.loads(yz.read("_tools/hikaku.json"))["items"]}}
         ue = [o for o in onsens if o["url"][6:-5] in hito][:6]
-        gyo = "".join(f'<li><a href="../{e(o["url"])}">{e(o["name"])}</a><small>{e(o["pref"])}</small><p>{yz.kire(hito[o["url"][6:-5]]["t"])}</p></li>' for o in ue)
+        gyo = "".join(f'<li>{shindan.maru_e(yz, o["url"])}<a href="../{e(o["url"])}">{e(o["name"])}</a><small>{e(o["pref"])}</small><p>{yz.kire(hito[o["url"][6:-5]]["t"])}</p></li>' for o in ue)
         nokori = [o for o in onsens if o not in ue]
         chips = "".join(f'<a href="../{e(o["url"])}">{e(o["name"])}<small>{e(o["pref"])}</small></a>' for o in nokori)
         mine = (f'    <p class="art-p">ゆずかんに載せている温泉地のうち、泉質名に{e(name)}を含むのは{len(onsens)}か所です。</p>\n'
                 f'    <ul class="nigori">{gyo}</ul>\n'
                 + (f'    <details class="sen-hoka"><summary>ほかの{len(nokori)}か所の名前を見る</summary><div class="sen-list">{chips}</div></details>\n' if nokori else "")
+                + "".join(f'    <a class="sen-michi" href="{q}.html">{e(kura[q])}</a>\n' for q in it.get("kuraberu", []))
                 + f'    <a class="sen-michi" href="../onsen-list.html?type={e(name)}">{e(name)}の温泉地を、一覧からえらぶ</a>\n'
                 '    <p class="art-small">同じ温泉地でも、源泉や施設によって泉質は異なります。くわしくは各ページと、入浴先の温泉分析書をご確認ください。</p>')
     else:
@@ -93,9 +96,9 @@ def article(yz, data, it, onsens, tpl):
     others = "".join(f'<a href="{o["slug"]}.html">{e(o["name"])}</a>' for o in data["items"] if o["slug"] != it["slug"])
     faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(a)}</p>\n      </div>'
                     for q, a in it["faq"])
-    # 要点の1行目は、会える温泉地の数。温泉地の泉質名から数えるので、手では書かない。
+    # 要点の1行目は、入ったときの感じ（hajime）。会える温泉地の数は、下の「温泉地」の節に出る。
     # points の最後の「基準は〜」は、下の「基準」の節と表に同じ内容があるので、箱には出さない
-    points = [f"ゆずかんでは、{len(onsens)}か所を紹介。"] + it["points"][:-1] if onsens else list(it["points"])
+    points = [it["hajime"]] + (it["points"][:-1] if onsens else list(it["points"]))
     # 「1mg/」と「kg」の間で行が変わらないように、単位までをひとかたまりにする
     tani = lambda t: re.sub(r"([\d,]+mg/kg)", r'<span class="tani">\1</span>', t)
     content = "\n\n".join([
@@ -186,7 +189,7 @@ def build(yz):
         put(yz, f"articles/{it['slug']}.html", article(yz, data, it, by[it["slug"]], tpl))
 
     # 温泉地ページから読みものへ1本。そのページの本文に出てくる言葉で選ぶ
-    YOMU = [(r"掛け流し|かけ流し", "../gensen-kakehagashi", "源泉掛け流しとは"), (r"乳白色|白濁|白くにご|白く濁", "hakudaku-riyu", "温泉が白くなる理由"), (r"赤褐色|赤茶色|茶褐色", "yu-no-iro", "湯の色あそび"),
+    YOMU = [(r"掛け流し|かけ流し", "../gensen-kakehagashi", "源泉掛け流しとは"), (r"乳白色|白濁|白くにご|白く濁|赤褐色|赤茶色|茶褐色|エメラルド", "nigoriyu", "にごり湯の温泉地"),
             (r"浴衣", "yukata-kikata", "浴衣の着方と帯の結び方"), (r"秘湯(?!を守る)", "hiyu-toha", "秘湯とは"), (r"湯治", "toji-toha", "湯治とは"),
             (r"外湯", "nyuyoku-manner", "温泉のマナー"), (r"共同浴場|公衆浴場", "onsen-sento-chigai", "温泉と銭湯の違い"), (r"", "senshitsu-kankaku", "6つの泉質を感触でくらべる")]
 

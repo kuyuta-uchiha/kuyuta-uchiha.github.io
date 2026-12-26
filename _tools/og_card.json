@@ -964,6 +964,12 @@
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
+"kiji-nigoriyu": {
+"label": "湯の色で選ぶ",
+"name": "にごり湯の温泉地",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "kiji-kusatsu-manza-chigai": {
 "label": "くらべる",
 "name": "草津と万座",

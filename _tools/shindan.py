@@ -117,6 +117,14 @@ def nigori(yz, rows):
     s = yz.read(f)
     li = "".join(f'<li>{maru_e(yz, r["u"])}<a href="../{e(r["u"])}">{e(r["n"])}</a><small>{e(r["p"])}</small><p>{yz.kire(r["t"])}</p></li>' for r in rows if r["c"] == "milky")
     yz.write(f, s[:s.index(a) + len(a)] + f'<ul class="nigori">{li}</ul>' + s[s.index(b):])
+    # 読みものの中の <!--yz:yuku キー キー-->…<!--/yz:yuku--> に、その温泉地の丸い絵と一言を並べる
+    by, z = {r["u"][6:-5]: r for r in rows}, 0
+    for f in sorted(os.listdir(os.path.join(yz.ROOT, "articles"))):
+        s = yz.read("articles/" + f) if f.endswith(".html") else ""
+        t = re.sub(r"(<!--yz:yuku ([a-z0-9 -]+)-->).*?(<!--/yz:yuku-->)", lambda m: m[1] + '<ul class="nigori">' + "".join(
+            f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{yz.kire(by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[3], s, flags=re.S)
+        if t != s:
+            yz.write("articles/" + f, t)
 
 
 def js(types):

@@ -56,6 +56,7 @@ MONO = {
     "gyoza": lambda: O(0, -8, 46, 13, SHIRO) + O(0, -14, 36, 10, "#c98a45") + "".join(P(f"M{x} -10Q{x + 5} -26 {x + 12} -12", "#e2ad62", 1.4) for x in (-34, -22, -10, 2, 14, 24)) + YUGE(-8, -30) + YUGE(12, -32),
     "ume": lambda: eda(_ume),
     "sakura": lambda: eda(lambda x, y: "".join(C(x + a, y + b, 6.4, f, 0) for a, b, f in ((0, -7, "#efd6cf"), (7, -2, "#f6e6e0"), (4, 6, "#e9cbc3"), (-5, 5, "#f6e6e0"), (-7, -2, "#efd6cf"))) + C(x, y, 2, AKA)),
+    "ropeway": lambda: P("M-90 -72L90 -112", w=2) + P("M0 -92V-66", w=3) + P("M-32 -66H32Q38 -66 37 -56L33 -22Q32 -16 26 -16H-26Q-32 -16 -33 -22L-37 -56Q-38 -66 -32 -66Z", "#a4512f") + P("M-28 -57H-4V-38H-26ZM4 -57H28L26 -38H4Z", "#dfe9e6", 1.4),
     "momiji": lambda: eda(lambda x, y: _momi(x, y, ("#b5673a", "#c98a45", "#a4512f")[(x + y) % 3])),
     "yukimomiji": lambda: eda(lambda x, y: _momi(x, y) + P(f"M{x - 9} {y - 5}Q{x} {y - 18} {x + 9} {y - 5}Q{x} {y - 9} {x - 9} {y - 5}Z", SHIRO, 0)),
     "saru": lambda: P("M-26 4Q-30 -26 0 -28Q30 -26 26 4Z", "#f2ece0") + C(0, -42, 21, "#f2ece0", 1.8) + C(-21, -44, 5, "#e2b8a4", 1.4) + C(21, -44, 5, "#e2b8a4", 1.4) + P("M0 -52Q-16 -60 -14 -42Q-12 -28 0 -28Q12 -28 14 -42Q16 -60 0 -52Z", "#e2b8a4", 1.4) + P("M-9 -43q3 3 5 0M4 -43q3 3 5 0M-3 -34h6", w=1.6),

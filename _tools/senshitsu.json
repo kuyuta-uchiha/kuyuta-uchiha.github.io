@@ -26,6 +26,8 @@
   "items": [
     {
       "slug": "tanjun-onsen",
+      "hajime": "くせがなく、肌ざわりのやわらかい湯です。",
+      "kuraberu": ["beppu-yufuin-chigai", "onsen-sento-chigai"],
       "name": "単純温泉",
       "yomi": "たんじゅんおんせん",
       "keys": [
@@ -91,6 +93,8 @@
     },
     {
       "slug": "enkabutsu-sen",
+      "hajime": "海の水のように、しょっぱい湯です。",
+      "kuraberu": ["beppu-yufuin-chigai"],
       "name": "塩化物泉",
       "yomi": "えんかぶつせん",
       "keys": [
@@ -157,6 +161,7 @@
     },
     {
       "slug": "tansansuisoen-sen",
+      "hajime": "旅館の案内で見かける「美人の湯」は、この湯のことです。",
       "name": "炭酸水素塩泉",
       "yomi": "たんさんすいそえんせん",
       "keys": [
@@ -214,6 +219,8 @@
     },
     {
       "slug": "ryusanen-sen",
+      "hajime": "箱根や伊香保にも湧いている湯です。",
+      "kuraberu": ["kusatsu-ikaho-chigai"],
       "name": "硫酸塩泉",
       "yomi": "りゅうさんえんせん",
       "keys": [
@@ -272,6 +279,7 @@
     },
     {
       "slug": "nisankatanso-sen",
+      "hajime": "入ると、肌に小さな泡がつきます。",
       "name": "二酸化炭素泉",
       "yomi": "にさんかたんそせん",
       "keys": [
@@ -328,6 +336,8 @@
     },
     {
       "slug": "gantetsu-sen",
+      "hajime": "空気にふれると、赤茶色に変わっていく湯です。",
+      "kuraberu": ["kusatsu-ikaho-chigai"],
       "name": "含鉄泉",
       "yomi": "がんてつせん",
       "keys": [
@@ -383,6 +393,8 @@
     },
     {
       "slug": "sansei-sen",
+      "hajime": "草津や蔵王に湧く、すっぱい湯。飲めるのは、決められた飲泉場だけです。",
+      "kuraberu": ["kusatsu-manza-chigai", "kusatsu-ikaho-chigai"],
       "name": "酸性泉",
       "yomi": "さんせいせん",
       "keys": [
@@ -457,6 +469,7 @@
     },
     {
       "slug": "ganyouso-sen",
+      "hajime": "時間がたつと、だんだん黄色くなる湯です。",
       "name": "含よう素泉",
       "yomi": "がんようそせん",
       "keys": [
@@ -514,6 +527,8 @@
     },
     {
       "slug": "iou-sen",
+      "hajime": "着いたとたん、ふわっと香る、あの卵のようなにおいの湯です。",
+      "kuraberu": ["kusatsu-manza-chigai"],
       "name": "硫黄泉",
       "yomi": "いおうせん",
       "keys": [
@@ -583,6 +598,7 @@
     },
     {
       "slug": "hoshano-sen",
+      "hajime": "色やにおいでは見分けられない、静かな湯です。",
       "name": "放射能泉",
       "yomi": "ほうしゃのうせん",
       "keys": [
@@ -595,7 +611,7 @@
       "catch": "基準は、ラドンの量で決まります。",
       "lead": "名前を見て、どきっとするかもしれません。日本温泉協会は、この湯の放射線量を「レントゲン等の放射線量よりずっと少ない量」と説明しています。色やにおいでは、見分けられません。",
       "points": [
-        "色やにおいではなく、ラドンの量で決まる泉質です。",
+        "決め手は、ラドンの量です。",
         "ラドンの量で、「弱放射能」と「放射能」に呼び分けます。",
         "基準は、ラドンが30×10⁻¹⁰キュリー（111ベクレル、8.25マッヘ単位）以上。"
       ],

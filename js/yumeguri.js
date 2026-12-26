@@ -37,6 +37,17 @@ document.querySelectorAll('.yu-iki').forEach(function(ip){
   ies.push(ie);ip.hidden=false;ie();window.addEventListener('pageshow',ie);
 });
 
+/* 温泉地のページの「この町から、1問」。正解した印は、温泉クイズの湯船と同じ所（このブラウザの中だけ） */
+[].forEach.call(document.querySelectorAll('.tb-mon'),function(s){
+  var q=JSON.parse(s.querySelector('.tb-mon-q').textContent),bs=[].slice.call(s.querySelectorAll('.kq-c button')),x=s.querySelector('.kq-ex');
+  var siru=function(b,t){var m=document.createElement('small');m.textContent=t;b.appendChild(m);};
+  bs.forEach(function(b,i){b.addEventListener('click',function(){var ok=i===q[1];
+    bs.forEach(function(z){z.disabled=true;});bs[q[1]].classList.add('ok');siru(bs[q[1]],'正解');if(!ok)siru(b,'えらんだ答え');
+    x.querySelector('b').textContent=ok?'正解です。':'ざんねん。';x.hidden=false;
+    if(ok)try{var h=5381,c=Array.from(q[0]);for(var n=0;n<c.length;n++)h=(h*33^c[n].codePointAt(0))>>>0;h=h.toString(36);var m=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');if(Array.isArray(m)&&m.indexOf(h)<0){m.push(h);localStorage.setItem('quiz_seikai',JSON.stringify(m));}}catch(e){}
+    if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:1});});});
+});
+
 /* 湯めぐり帳 */
 var cho=$('yuCho');
 if(cho){
