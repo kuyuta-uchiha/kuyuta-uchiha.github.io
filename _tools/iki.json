@@ -7,7 +7,13 @@
   "src_name": "旭川電気軌道「旭岳線」",
   "src2": "https://asahidake.hokkaido.jp/ja/",
   "src2_name": "大雪山旭岳ロープウェイ「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "札幌から",
+   "t": "札幌駅から旭川駅までは、特急で約1時間25分です。",
+   "src": "https://sounkyo.net/go/detail.html?content=62",
+   "name": "層雲峡観光協会「アクセス」"
+  }
  },
  "shikotsu": {
   "densha": "千歳駅から路線バスで約45分です。新千歳空港からのバスは約55分です。",
@@ -37,7 +43,13 @@
   "src_name": "層雲峡観光協会「アクセス」",
   "src2": "https://sounkaku.co.jp/access/",
   "src2_name": "層雲閣「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "札幌から",
+   "t": "札幌駅から旭川駅までは、特急で約1時間25分です。",
+   "src": "https://sounkyo.net/go/detail.html?content=62",
+   "name": "層雲峡観光協会「アクセス」"
+  }
  },
  "toyako": {
   "densha": "新千歳空港から特急を使って洞爺駅まで約1時間30分。駅からバスで約20分です。",
@@ -57,7 +69,13 @@
   "src_name": "かみふらの十勝岳観光協会「交通・アクセス」",
   "src2": "https://www.ryounkaku.jp/",
   "src2_name": "凌雲閣 公式サイト",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "札幌から",
+   "t": "札幌駅から上富良野駅まで、旭川駅で乗りかえて行けます。旭川まで約1時間20分、そこから約55分です。",
+   "src": "https://www.kamifurano.jp/access/",
+   "name": "かみふらの十勝岳観光協会「交通・アクセス」"
+  }
  },
  "niseko": {
   "densha": "札幌駅から小樽駅へ。普通列車に乗りかえて、ニセコ駅まで約90分です。",
@@ -87,7 +105,13 @@
   "src_name": "青森県観光情報サイト",
   "src2": "https://www.asamushi.com/access/",
   "src2_name": "浅虫温泉「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京から新青森駅までは、東北新幹線で約3時間です。",
+   "src": "https://aomori-tourism.com/access/index_1_1_10.html",
+   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」"
+  }
  },
  "sukayu": {
   "densha": "青森駅東口からJRバスで約1時間10分。新青森駅東口からは約1時間20分です。",
@@ -97,7 +121,13 @@
   "src_name": "酸ヶ湯温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京から新青森駅までは、東北新幹線で約3時間です。",
+   "src": "https://aomori-tourism.com/access/index_1_1_10.html",
+   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」"
+  }
  },
  "furofushi": {
   "densha": "JR五能線のウェスパ椿山駅から、列車の時刻に合わせた宿の送迎バスがあります。",
@@ -107,7 +137,13 @@
   "src_name": "不老ふ死温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から新青森駅まで、東北新幹線で約3時間20分。観光列車のリゾートしらかみに乗りかえて約3時間です。走る日は、先にお確かめください。",
+   "src": "https://www.furofushi.com/access/",
+   "name": "黄金崎不老ふ死温泉「アクセス」"
+  }
  },
  "yachi": {
   "densha": "宿の無料送迎が1日1便。11〜3月は八戸駅13時45分発、4〜10月は青森駅13時30分発です。",
@@ -117,7 +153,13 @@
   "src_name": "谷地温泉「アクセス」",
   "src2": "https://www.yachionsen.com/news/%e2%80%bb%e8%bb%8a%e3%81%a7%e3%81%8a%e8%b6%8a%e3%81%97%e3%81%ae%e3%81%8a%e5%ae%a2%e6%a7%98%e3%81%af%e8%a6%81%e7%a2%ba%e8%aa%8d%e2%80%bb%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e9%9d%92/",
   "src2_name": "谷地温泉「青森県内交通規制情報」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京から東北新幹線で、八戸駅まで約2時間45分、新青森駅まで約3時間です。",
+   "src": "https://aomori-tourism.com/access/index_1_1_2.html",
+   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」"
+  }
  },
  "amihara": {
   "densha": "盛岡駅西口から、休暇村の無料送迎バスで約1時間です。宿に泊まる人が対象です。",
@@ -137,7 +179,13 @@
   "src_name": "一関市観光協会「須川高原温泉」",
   "src2": "https://sukawaonsen.jp/",
   "src2_name": "須川高原温泉",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から一ノ関駅までは、東北新幹線で最速約1時間54分です。",
+   "src": "https://www.ichitabi.jp/access/",
+   "name": "一関市観光協会「交通アクセス」"
+  }
  },
  "namari": {
   "densha": "新花巻駅や花巻駅から、宿に寄る送迎シャトルバスがあります。予約が要り、協力金は片道100円です。行きは1日3便、帰りは1日1便です（藤三旅館の案内）。",
@@ -147,7 +195,13 @@
   "src_name": "鉛温泉 藤三旅館「アクセス」",
   "src2": "https://www.kanko-hanamaki.ne.jp/spa/article.php?p=255",
   "src2_name": "花巻観光協会",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から新花巻駅までは、東北新幹線で約3時間です。",
+   "src": "https://www.hanamakionsen.co.jp/access/",
+   "name": "花巻温泉「アクセス」"
+  }
  },
  "hanamaki": {
   "densha": "花巻温泉へは、新花巻駅や花巻駅から無料送迎バスがあります。新花巻から約20〜30分です。",
@@ -157,7 +211,13 @@
   "src_name": "花巻温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から新花巻駅までは、東北新幹線で約3時間です。",
+   "src": "https://www.hanamakionsen.co.jp/access/",
+   "name": "花巻温泉「アクセス」"
+  }
  },
  "aone": {
   "densha": "仙台駅から路線バスで川崎町へ行き、町民バスの青根前川線に乗りかえます。",
@@ -207,7 +267,13 @@
   "src_name": "田沢湖・角館観光協会「アクセス」",
   "src2": "https://www.shintamagawa.jp/access/",
   "src2_name": "新玉川温泉「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から田沢湖駅までは、秋田新幹線で約2時間55分です。",
+   "src": "http://www.nyuto-onsenkyo.com/access.html",
+   "name": "乳頭温泉郷「アクセス」"
+  }
  },
  "natsuse": {
   "densha": "秋田新幹線の角館駅から、宿の無料送迎車で約30分です。送迎は予約制です。",
@@ -217,7 +283,13 @@
   "src_name": "夏瀬温泉 都わすれ「アクセス」",
   "src2": "https://taenoyu.com/miyakowasure/",
   "src2_name": "夏瀬温泉 都わすれ 公式サイト",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から角館駅までは、秋田新幹線で最速約3時間12分です。",
+   "src": "https://tazawako-kakunodate.com/access/",
+   "name": "田沢湖・角館観光協会「アクセス」"
+  }
  },
  "nyuto": {
   "densha": "秋田新幹線の田沢湖駅から、羽後交通の路線バス乳頭線に乗って約45分です。",
@@ -227,7 +299,13 @@
   "src_name": "休暇村乳頭温泉郷「交通アクセス」",
   "src2": "https://tazawako-kakunodate.com/access/",
   "src2_name": "田沢湖・角館観光協会「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から田沢湖駅までは、秋田新幹線で約2時間55分です。",
+   "src": "http://www.nyuto-onsenkyo.com/access.html",
+   "name": "乳頭温泉郷「アクセス」"
+  }
  },
  "ginzan": {
   "densha": "山形新幹線の大石田駅から、路線バスの銀山はながさ号で約30〜40分です。",
@@ -237,7 +315,15 @@
   "src_name": "尾花沢市銀山温泉マイカー規制実証事業事務局「アクセス」",
   "src2": "https://www.ginzanonsen.jp/winter/2026/",
   "src2_name": "銀山温泉組合「冬の銀山温泉」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から大石田駅までは、山形新幹線で約3時間から3時間30分です。",
+   "src": "https://yamagatakanko.com/attractions/detail_2832.html",
+   "name": "山形県公式観光サイト やまがたへの旅「銀山温泉」",
+   "src2": "https://www.town.oishida.yamagata.jp/kankou/trafic.html",
+   "name2": "大石田町「交通アクセス」"
+  }
  },
  "zao": {
   "densha": "山形新幹線の山形駅から、バスで蔵王温泉バスターミナルまで約40分です。",
@@ -247,7 +333,13 @@
   "src_name": "蔵王国際ホテル「アクセス」",
   "src2": "https://www.oohira.co.jp/access/",
   "src2_name": "最上高湯 善七乃湯「交通アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京から山形駅までは、山形新幹線で約2時間30分です。",
+   "src": "https://zaomountainresort.com/access/",
+   "name": "蔵王温泉観光協会「アクセス」"
+  }
  },
  "semi": {
   "densha": "新庄駅から列車の代わりに走るバスで瀬見温泉駅へ。駅から歩いて約10分です。",
@@ -257,7 +349,13 @@
   "src_name": "最上町「陸羽東線 代行バス時刻表」",
   "src2": "http://yado-magoroku.com/access/",
   "src2_name": "四季の宿まごろく「交通案内」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から新庄駅までは、山形新幹線で最速3時間11分です。",
+   "src": "https://kanko-mogami.jp/helpful-tips/access/",
+   "name": "最上地域観光協議会「最上へのアクセス」"
+  }
  },
  "namerikawa": {
   "densha": "米沢駅からJR奥羽本線で峠駅まで約20分です。泊まる人は駅まで迎えがあります。",
@@ -267,7 +365,13 @@
   "src_name": "滑川温泉 福島屋 公式サイト",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から米沢駅までは、山形新幹線で約2時間10分です。",
+   "src": "https://www.city.yonezawa.yamagata.jp/promotion/access.html",
+   "name": "米沢市「米沢への行き方」"
+  }
  },
  "hijiori": {
   "densha": "山形新幹線の終点、新庄駅で村営バスに乗ります。肘折温泉までは約55分です。",
@@ -277,7 +381,13 @@
   "src_name": "大蔵村「交通アクセス」",
   "src2": "https://www.rokusuke.jp/map.html",
   "src2_name": "肘折温泉の宿「交通案内」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から新庄駅までは、山形新幹線で約3時間35分です。",
+   "src": "https://www.vill.ohkura.yamagata.jp/soshikikarasagasu/somuka/gyomuannai/19/1/668.html",
+   "name": "大蔵村「交通アクセス」"
+  }
  },
  "iizaka": {
   "densha": "東北新幹線の福島駅で福島交通飯坂線に乗りかえ、約25分で飯坂温泉駅です。",
@@ -287,7 +397,13 @@
   "src_name": "飯坂温泉観光協会「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から福島駅までは、東北新幹線で約1時間40分です。",
+   "src": "https://iizaka.com/access/",
+   "name": "飯坂温泉オフィシャルサイト「アクセス」"
+  }
  },
  "takayu": {
   "densha": "東北新幹線の福島駅から、福島交通のバスで約40分です。降りるのは高湯です。",
@@ -297,7 +413,13 @@
   "src_name": "福島市観光ノート「高湯温泉」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から福島駅までは、東北新幹線で約1時間40分です。",
+   "src": "https://iizaka.com/access/",
+   "name": "飯坂温泉オフィシャルサイト「アクセス」"
+  }
  },
  "nakanosawa": {
   "densha": "郡山駅からJR磐越西線で猪苗代駅へ。駅から中ノ沢温泉行きのバスで約30分です。",
@@ -307,7 +429,13 @@
   "src_name": "猪苗代観光協会「中ノ沢温泉」",
   "src2": "https://hirasawaya.net/access/",
   "src2_name": "平澤屋旅館「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から郡山駅までは、東北新幹線で約1時間30分です。",
+   "src": "https://www.bandaisan.or.jp/access/",
+   "name": "猪苗代観光協会「アクセス」"
+  }
  },
  "hinoemata": {
   "densha": "浅草駅から東武線などで会津田島駅へ。そこから会津バスで約1時間30分です。",
@@ -327,7 +455,13 @@
   "src_name": "日光市「奥鬼怒温泉」",
   "src2": "https://www.8tyo-no-yu.co.jp/access/",
   "src2_name": "八丁の湯「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "浅草から",
+   "t": "浅草駅から鬼怒川温泉駅までは、東武の特急で約2時間です。",
+   "src": "https://www.nikko-kankou.org/features/68",
+   "name": "日光市観光協会「東武特急スペーシアXの見どころ徹底ガイド」"
+  }
  },
  "kinugawa": {
   "densha": "浅草駅から東武鉄道の特急に乗ると、鬼怒川温泉駅まで約2時間で着きます。",
@@ -347,7 +481,13 @@
   "src_name": "日本温泉協会「那須湯本」",
   "src2": "https://nigoriyu-sankai.com/access.html",
   "src2_name": "旅館 山快「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から那須塩原駅までは、新幹線「なすの」で約75分です。",
+   "src": "https://www.nasukogen.org/access/",
+   "name": "那須町観光協会「アクセス」"
+  }
  },
  "ikaho": {
   "densha": "JR渋川駅から関越交通バスで約25分。高崎駅からは群馬バスで約1時間20分です。",
@@ -357,7 +497,13 @@
   "src_name": "渋川市「交通アクセス」",
   "src2": "https://www.ikaho-kankou.com/access/",
   "src2_name": "渋川伊香保温泉観光協会「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から渋川駅までは、高崎駅で乗りかえて約1時間30分です。",
+   "src": "http://www.city.shibukawa.lg.jp/kankou-site/shisei/000233/000235/p000133.html",
+   "name": "渋川市「渋川交通アクセス」"
+  }
  },
  "oigami": {
   "densha": "JR沼田駅からバスで約50分、上越新幹線の上毛高原駅からは約70分です。",
@@ -367,7 +513,13 @@
   "src_name": "老神温泉観光協会「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から上毛高原駅までは、上越新幹線で約80分です。",
+   "src": "https://www.oigami.net/access/",
+   "name": "老神温泉観光協会「アクセス」"
+  }
  },
  "kusatsu": {
   "densha": "上野駅から特急で長野原草津口駅へ約2時間30分。駅からJRバスで約25分です。",
@@ -397,7 +549,13 @@
   "src_name": "群馬県の観光サイト「尻焼温泉」",
   "src2": "https://hoshigaokasanso.com/access",
   "src2_name": "星ヶ岡山荘「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "上野から",
+   "t": "上野駅から長野原草津口駅までは、特急で約2時間33分です。",
+   "src": "https://www.kusatsu-onsen.ne.jp/access/train.php",
+   "name": "草津温泉観光協会「アクセス-電車」"
+  }
  },
  "hoshi": {
   "densha": "上毛高原駅から路線バスで猿ヶ京へ。町営バスに乗りかえて、約15分で法師温泉です。",
@@ -407,7 +565,13 @@
   "src_name": "法師温泉 長寿館「アクセス」",
   "src2": "https://www.enjoy-minakami.jp/access/",
   "src2_name": "みなかみ町観光協会「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から上毛高原駅までは、上越新幹線で最速62分です。",
+   "src": "https://www.enjoy-minakami.jp/access.php",
+   "name": "みなかみ町観光協会「交通アクセス」"
+  }
  },
  "manza": {
   "densha": "上野駅から特急で長野原草津口駅へ。吾妻線に乗りかえ、万座・鹿沢口駅からバスで約40分です。",
@@ -457,7 +621,13 @@
   "src_name": "妙高市「関・燕温泉線 時刻表」",
   "src2": "https://www.city.myoko.niigata.jp/docs/892.html",
   "src2_name": "妙高市「市営バス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から上越妙高駅までは、北陸新幹線で最速1時間50分です。",
+   "src": "https://myokotourism.jp/access/",
+   "name": "妙高観光局「妙高へのアクセス」"
+  }
  },
  "tsukioka": {
   "densha": "新潟駅から直通バスで約60分です。新発田駅からの直通バスなら約25分です。",
@@ -477,7 +647,13 @@
   "src_name": "松之山温泉「松之山へのアクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から越後湯沢駅へ約1時間30分、ほくほく線で約50分です。",
+   "src": "https://www.matsunoyama.com/%e6%9d%be%e4%b9%8b%e5%b1%b1%e3%81%b8%e3%81%ae%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
+   "name": "松之山ドットコム「松之山へのアクセス」"
+  }
  },
  "unazuki": {
   "densha": "北陸新幹線の黒部宇奈月温泉駅で降りて、富山地方鉄道の電車に乗りかえ約25分です。",
@@ -487,7 +663,13 @@
   "src_name": "宇奈月温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から黒部宇奈月温泉駅までは、北陸新幹線で約2時間20分です。",
+   "src": "https://www.unazuki-onsen.com/access",
+   "name": "宇奈月温泉旅館協同組合「アクセス」"
+  }
  },
  "yamashiro": {
   "densha": "金沢駅から北陸新幹線で加賀温泉駅へ最速16分。駅からは路線バスで約12分です。",
@@ -507,7 +689,13 @@
   "src_name": "山中温泉観光協会「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から加賀温泉駅までは、北陸新幹線の「かがやき」で2時間43分です。",
+   "src": "https://www.yamanaka-spa.or.jp/access/",
+   "name": "山中温泉観光協会「アクセス」"
+  }
  },
  "wakura": {
   "densha": "金沢駅から特急で約1時間で和倉温泉駅へ。宿の送迎があるかは予約のときに確認を。",
@@ -547,7 +735,13 @@
   "src_name": "北杜市観光協会「増富の湯」",
   "src2": "https://www.city.hokuto.yamanashi.jp/docs/1310.html",
   "src2_name": "北杜市「民間バス路線 時刻表」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "新宿から",
+   "t": "新宿駅から韮崎駅までは、特急あずさで約1時間30分です。",
+   "src": "https://www.nirasaki-kankou.jp/access.html",
+   "name": "韮崎市観光協会「交通アクセス」"
+  }
  },
  "kakeyu": {
   "densha": "上田駅から千曲バスで約70分です。上田駅を出るのは13時12分、16時17分、17時32分の3本です。平日なら松本駅からもバスがあり、約50分です。",
@@ -557,7 +751,13 @@
   "src_name": "鹿教湯温泉「アクセス」",
   "src2": "https://www.city.ueda.nagano.jp/kotu/kurashi/kotsu/chiikikotsu/kotujoho/ueda_matsumoto_bus.html",
   "src2_name": "上田市「上田-松本間直行バス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から上田駅までは、北陸新幹線で約1時間30分です。",
+   "src": "https://ueda-kanko.or.jp/access/",
+   "name": "信州上田観光協会「アクセス」"
+  }
  },
  "shibu": {
   "densha": "長野駅から長野電鉄の特急で湯田中駅へ約45分。駅からはバスで約10分です。",
@@ -577,7 +777,13 @@
   "src_name": "松本市公式観光サイト「松本旅のしらべ」",
   "src2": "https://www.alpico.co.jp/traffic/datas/files/2026/10/06/33003a29471919e2e1a0d5ec55a79bd86da0f0f9.pdf",
   "src2_name": "アルピコ交通「冬期時刻表」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "新宿から",
+   "t": "新宿駅から松本駅までは、中央本線の特急で約2時間50分です。",
+   "src": "https://www.shirahone.org/access/",
+   "name": "白骨温泉公式サイト「交通アクセス」"
+  }
  },
  "dokusawa": {
   "densha": "中央本線の下諏訪駅で降りて、そこからタクシーで約10分の場所にあります。",
@@ -587,7 +793,13 @@
   "src_name": "毒沢鉱泉 神乃湯「交通アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "新宿から",
+   "t": "新宿駅から下諏訪駅までは、直通の特急あずさで約2時間10分です。",
+   "src": "https://shimosuwaonsen.jp/access/",
+   "name": "下諏訪観光協会「下諏訪へのアクセス」"
+  }
  },
  "nakabusa": {
   "densha": "穂高駅から中房温泉行きの定期バスがあります。走るのは4月下旬から11月上旬までです。",
@@ -597,7 +809,13 @@
   "src_name": "南安タクシー「中房温泉行き定期バス」",
   "src2": "https://nakabusa.com/access.html",
   "src2_name": "中房温泉 公式サイト",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "新宿から",
+   "t": "新宿駅から特急あずさで松本駅へ約2時間35分、乗りかえて穂高駅へ約25分です。",
+   "src": "https://azumino-e-tabi.net/access",
+   "name": "安曇野市観光協会「アクセス」"
+  }
  },
  "nozawa": {
   "densha": "北陸新幹線の飯山駅から、直通バスの野沢温泉ライナーで約25分で着きます。",
@@ -607,7 +825,13 @@
   "src_name": "野沢温泉観光協会「アクセス」",
   "src2": "https://ryokan-sakaya.co.jp/access.html",
   "src2_name": "旅館さかや「アクセスマップ」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から飯山駅までは、北陸新幹線はくたかで最速1時間41分です。",
+   "src": "https://www.iiyama-ouendan.net/access/",
+   "name": "信州いいやま観光局「アクセス」"
+  }
  },
  "bessho": {
   "densha": "東京から新幹線で上田駅へ約1時間15分。上田電鉄別所線に乗り換えて約30分です。",
@@ -622,11 +846,11 @@
  "yudanaka": {
   "densha": "東京駅から北陸新幹線で長野駅へ。長野電鉄に乗りかえ、あわせて約2時間15分です。",
   "kuruma": "信州中野インターで降ります。東京からは約3時間30分です。",
-  "chui": "",
+  "chui": "地獄谷野猿公苑は、12月から4月までは、WEBチケットを買った人が優先です。サルが来ない日もあるので、出かける前に公式サイトをご確認ください。",
   "src": "https://www.info-yamanouchi.net/access/",
   "src_name": "山ノ内町オフィシャルサイト「交通アクセス」",
-  "src2": "",
-  "src2_name": "",
+  "src2": "https://jigokudani-yaenkoen.co.jp/",
+  "src2_name": "地獄谷野猿公苑 公式サイト",
   "checked": "2026-12-26"
  },
  "okuhida": {
@@ -637,7 +861,13 @@
   "src_name": "奥飛騨温泉郷観光協会「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "関東から",
+   "t": "関東からは、電車とバスを乗りついで4時間30分ほどからです。",
+   "src": "https://okuhida.or.jp/access/",
+   "name": "奥飛騨温泉郷観光協会「アクセス」"
+  }
  },
  "gero": {
   "densha": "名古屋駅からJRの特急ひだで、下呂駅まで約1時間30分です。東京や大阪からは名古屋で乗り換えます。",
@@ -667,7 +897,13 @@
   "src_name": "伊豆市観光協会修善寺支部「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から修善寺駅までは、特急踊り子で約2時間6分です。",
+   "src": "https://kanko.city.izu.shizuoka.jp/access/",
+   "name": "伊豆市観光情報サイト「アクセス」"
+  }
  },
  "arima": {
   "densha": "三宮駅から地下鉄と神戸電鉄で約30分です。大阪駅からは約1時間で着きます。",
@@ -697,7 +933,13 @@
   "src_name": "十津川村「アクセス」",
   "src2": "https://www.vill.totsukawa.lg.jp/traveling_guide/blog/index.php?c=blog_view&pk=1642724877",
   "src2_name": "十津川村観光サイト「よくあるご質問」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "大阪・京都から",
+   "t": "大和八木駅までは、近鉄特急で大阪のなんば駅から30分、京都駅から45分です。",
+   "src": "https://www.hotel-subaru.jp/access/",
+   "name": "十津川温泉 ホテル昴「アクセス・周辺の見どころ」"
+  }
  },
  "kawayu": {
   "densha": "新大阪駅から特急で紀伊田辺駅へ約2時間。駅から龍神バスで約1時間50分です。",
@@ -727,7 +969,13 @@
   "src_name": "湯の峰温泉 あづまや「アクセス」",
   "src2": "https://www.hongu.jp/access/osaka-hongu/",
   "src2_name": "熊野本宮観光協会「京阪神から熊野本宮へ」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "新大阪から",
+   "t": "新大阪駅から紀伊田辺駅までは、特急くろしおで約130分です。",
+   "src": "https://www.hongu.jp/access/osaka-hongu/",
+   "name": "熊野本宮観光協会「京阪神から熊野本宮へ」"
+  }
  },
  "ryujin": {
   "densha": "JR紀伊田辺駅から龍神バスで約1時間20分です。大阪からは特急くろしおで紀伊田辺駅へ向かいます。",
@@ -747,7 +995,13 @@
   "src_name": "三朝温泉観光協会「アクセス」",
   "src2": "https://www.tottori-guide.jp/tourism/tour/view/178",
   "src2_name": "鳥取県観光連盟 とっとり旅「河原風呂」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から三朝温泉までは、新幹線などを乗りついで約5時間です。",
+   "src": "https://misasaonsen.jp/access/",
+   "name": "三朝温泉ポータルサイト（公式）「アクセス」"
+  }
  },
  "yunotsu": {
   "densha": "JR山陰線の温泉津駅から、大田市の生活バスで約5分。温泉前で降ります。",
@@ -767,7 +1021,13 @@
   "src_name": "長門湯本温泉公式観光サイト",
   "src2": "https://www.otanisanso.co.jp/access/",
   "src2_name": "大谷山荘「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "博多から",
+   "t": "博多駅からは、直行の高速バスで約3時間5分です。1日2往復あります。",
+   "src": "https://otanisanso.co.jp/access/",
+   "name": "大谷山荘「交通アクセス」"
+  }
  },
  "yuda": {
   "densha": "新山口駅から約20分、山口宇部空港から約40分です。新山口駅からは防長交通のバスもあります。",
@@ -777,7 +1037,13 @@
   "src_name": "山口県観光サイト「湯田温泉」",
   "src2": "https://chuyakan.jp/access/",
   "src2_name": "中原中也記念館「アクセス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京から山口県までは、新幹線で約4時間30分です。",
+   "src": "https://yamaguchi-tourism.jp/access",
+   "name": "山口県観光連盟「山口県外からのアクセス」"
+  }
  },
  "iya": {
   "densha": "JR大歩危駅から、ホテル祖谷温泉の予約制の送迎で約30分です。送迎は1日1便です。",
@@ -787,7 +1053,13 @@
   "src_name": "ホテル祖谷温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "東京から",
+   "t": "東京駅から阿波池田駅まで、新幹線と特急で約5時間。大歩危駅までは、さらに特急で20分です。",
+   "src": "https://miyoshi-tourism.jp/access/",
+   "name": "三好市公式観光サイト 大歩危祖谷ナビ「アクセス」"
+  }
  },
  "konpira": {
   "densha": "岡山駅から瀬戸大橋線と土讃線で約60分。高松空港からはバスで約45〜53分です。1日6往復で、片道2,000円です（琴平町観光協会）。",
@@ -877,7 +1149,13 @@
   "src_name": "地獄温泉 青風荘「Q&A」",
   "src2": "https://jigoku-onsen.co.jp/access/",
   "src2_name": "地獄温泉 青風荘「交通案内」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "熊本から",
+   "t": "熊本駅から立野駅まで、肥後大津駅で乗りかえて行けます。肥後大津まで約33分、そこから約11分です。",
+   "src": "https://minamiaso.info/blog/access/",
+   "name": "みなみあそ観光局「【2024年7月更新】南阿蘇への交通アクセス」"
+  }
  },
  "hitoyoshi": {
   "densha": "博多駅から新幹線と新八代からの高速バスで最短約1時間40分。熊本桜町からはバスで約1時間50分です。",
@@ -977,7 +1255,13 @@
   "src_name": "鹿児島県観光サイト「霧島温泉郷」",
   "src2": "https://www.city-kirishima.jp/kirikan/kanko/bus/kirishimajingubus.html",
   "src2_name": "霧島市「霧島神宮アクセスバス」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "羽田から",
+   "t": "羽田空港から鹿児島空港までは、飛行機で約1時間45分です。",
+   "src": "https://www.m-ishiharaso.com/access/",
+   "name": "妙見石原荘「アクセス」"
+  }
  },
  "fukiage": {
   "densha": "鹿児島中央駅から鹿児島交通の伊作方面のバスへ。温泉郷は伊作バス停から東へ約3キロです。",
@@ -997,6 +1281,12 @@
   "src_name": "妙見石原荘「アクセス」",
   "src2": "https://www.city-kirishima.jp/kirikan/kanko/bus/myokenrosenbus.html",
   "src2_name": "霧島市「妙見路線バスの運行について」",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "toku": {
+   "lab": "羽田から",
+   "t": "羽田空港から鹿児島空港までは、飛行機で約1時間45分です。",
+   "src": "https://www.m-ishiharaso.com/access/",
+   "name": "妙見石原荘「アクセス」"
+  }
  }
 }

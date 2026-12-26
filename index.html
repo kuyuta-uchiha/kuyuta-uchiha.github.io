@@ -671,7 +671,11 @@ const TRIVIA=[
 (function(){
   const e=document.getElementById('mame');
   if(!e||!TRIVIA.length)return;
-  const d=Math.floor((Date.now()+10800000)/86400000),t=TRIVIA[d%TRIVIA.length],a=document.getElementById('mameLink');
+  const d=Math.floor((Date.now()+10800000)/86400000),a=document.getElementById('mameLink');
+  /* 今日のクイズや一湯と同じ温泉地の話は、重ねて出さない */
+  const kyo=(QUIZ_Q.length?QUIZ_Q[d%QUIZ_Q.length]:'')+document.getElementById('ittou').textContent;
+  let t=TRIVIA[d%TRIVIA.length];
+  for(let i=1;i<TRIVIA.length&&/^onsen-/.test(t.u)&&kyo.includes(t.l.split(/温泉|鉱泉/)[0]);i++)t=TRIVIA[(d+i*5)%TRIVIA.length];
   yzBun(document.getElementById('mameBody'),t.t);
   a.href=t.u;a.textContent='解説を読む　→';a.setAttribute('aria-label',t.l);
   a.addEventListener('click',()=>{if(window.gtag)gtag('event','trivia_link_click',{link_url:t.u});});
@@ -1161,7 +1165,7 @@ if(navToggle&&hdrNav){
   }catch(e){}
 })();
 </script>
-<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。</div>
+<div class="disclaimer-bar">本サイトの<wbr class="m">情報は<wbr class="m">一般的な<wbr class="m">入浴の<wbr class="m">参考情報です。<wbr class="m">病気の<wbr class="m">治癒・治療を目的とするものでは<wbr class="m">ありません。</div>
 <footer style="background:#1c1008;color:rgba(247,241,232,.72);padding:32px 48px;font-size:15px;line-height:2;text-align:center;">
   <p style="margin:0 0 8px;">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</p>
   <p style="margin:0 0 8px;">本サイトはアフィリエイト広告を利用しています。</p>

@@ -1,6 +1,7 @@
 """温泉地ページの「行き方と宿」。_tools/iki.json（公式で確かめた行き方）から作り、よくある質問の前に置く。
 
 - densha＝電車とバス、kuruma＝車、chui＝知らないと困ること、src＝確かめたページ、checked＝確かめた日
+- toku＝大きな駅や空港からの時間（lab＝見出し、t＝文、src・name＝公式の出典。src2・name2 もあれば出す）。いちばん上に出す。自分で足し算をしない
 - 宿のリンクは、そのページの横の欄（.booking-box）と同じものを使う。スマホでは横の欄を出さず、ここだけに出す（css/iro.css）
 <!--yz:iki--> の間は手で直さない。
 """
@@ -49,15 +50,22 @@ def build(yz):
         kazu = lambda t: sorted(set(re.findall(r"\d+", t)))
         assert not m or kazu("".join(a + b for a, b in m)) == kazu(d.get("densha", "")), f"{slug}: michi の数字が、行き方の文とちがう"
         rows = "".join(f"<dt>{t}</dt><dd>{_bun(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and not (m and k == "densha"))
+        q = d.get("toku")
+        toku = f'<dt>{e(q["lab"])}</dt><dd>{_bun(q["t"])}</dd>' if q else ""
+        if toku and not m:   # 図が無い所は、下の表の1行目に入れる（線が二重にならない）
+            rows, toku = toku + rows, ""
+        toku = toku and f"<dl>{toku}</dl>"
         yado = re.search(r'<div class="booking-box">(.*?)</div>\s*(?:<p class="booking-hoka">.*?</p>|</aside>)', s, re.S)
         assert yado and s.count(ANCHOR) == 1, f"{url}: 宿の欄か、よくある質問の置き場が無い"
         links = "".join(re.findall(r'<a class="booking-link".*?</a>', yado[1], re.S))
         hoka = re.search(r'<p class="booking-hoka">.*?</p>', s, re.S)
         src = "、".join(f'<a href="{e(d[u])}" target="_blank" rel="noopener">{e(d[u + "_name"])}</a>' for u in ("src", "src2") if d.get(u))
+        if q:
+            src += "".join(f'、<a href="{e(q[u])}" target="_blank" rel="noopener">{e(q[t])}</a>' for u, t in (("src", "name"), ("src2", "name2")) if q.get(u) and q[u] not in (d.get("src"), d.get("src2")))
         rows_m = rows or m
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
-                 + ((f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + f"      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
+                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + f"      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")

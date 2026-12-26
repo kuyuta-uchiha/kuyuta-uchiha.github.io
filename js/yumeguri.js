@@ -43,7 +43,8 @@ if(cho){
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
     cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
     if(l.length)for(var s=l.length;s<3||s%3;s++)cho.insertAdjacentHTML('beforeend','<li class="yu-kara" aria-hidden="true"><span class="yu-han"></span></li>');
-    cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length&&!ikis().length;
+    if(!l.length)cho.innerHTML='<li class="yu-mihon"><span class="yu-han" aria-hidden="true"><i></i></span>はんこの見本</li>'+'<li class="yu-kara" aria-hidden="true"><span class="yu-han"></span></li>'.repeat(2);
+    cho.hidden=false;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length&&!ikis().length;
     $('yuKazu').textContent=l.length;$('yuSu').hidden=!l.length;$('yuChiho').hidden=false;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;li.querySelector('s').hidden=!l.length;});
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);

@@ -794,7 +794,7 @@ def _midashi_ori(t):
         if not n or n in "、。？！」』）—―":
             continue
         if ch in "、。？！—" or n in "「『（" or (ch in "」』）" and False) \
-                or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9]", n) and i not in toji and ch not in "おごっ"):
+                or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9A-Za-z]", n) and i not in toji and ch not in "おごっ"):
             out += '<wbr class="m">'
     # 14文字より長いかたまりは、「を」「ほうが」などの後ろでも折れるようにする
     out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 9 else g for g in out.split('<wbr class="m">'))
@@ -809,6 +809,11 @@ def _midashi_ori(t):
             keep.append(g)
     # Safari は keep-all でも、「1,200m」のコンマの後ろや、始めのかっこの後ろで折ることがある
     return '<wbr class="m">'.join(re.sub(r"[「『（]?(?:pH)?[0-9]+(?:[.,][0-9]+)+(?:〜[0-9]+(?:[.,][0-9]+)*)?[^、。「」（）0-9&<]{0,2}|[数何]?[0-9十百]+か所|[「『（](?:[0-9]+|[^&<「」『』（）])", r'<span class="ow">\g<0></span>', g) for g in keep)
+
+
+def _hyo_ori(t):
+    """表の中の文。本文と同じ切れ目に、「・」「－」の後ろと、かっこの後ろを足す。"""
+    return re.sub(r"(?<=[^<>]{3}[・－-])(?=[^<>0-9]{3})|(?<=[^<>]{3}）)(?=[^<>、。）」]{3})", '<wbr class="m">', _midashi_ori(t))
 
 
 # 段落の終わりで、前から離してよい所の後ろに来ることば（ひらがなで始まるもの）
@@ -857,12 +862,21 @@ def build_midashi(add):
                 # 短い文（ゆずかんくんの要点・まとめ・読みものの説明・お知らせ）も、ことばの切れ目で折る
                 body[i] = re.sub(r'(<ul(?: class="art-points"[^>]*)?>)((?:\s*<li>[^<>]*</li>)+)(\s*</ul>)',
                                  lambda m: m[1] + re.sub(r"(<li>)([^<>]{12,})(</li>)", lambda q: q[1] + _midashi_ori(q[2]) + q[3], m[2]) + m[3], body[i])
+                body[i] = re.sub(r"(<li>)((?:<b>[^<>]*</b>|[^<>])*</b>(?:<b>[^<>]*</b>|[^<>])*|[^<>]{12,})(</li>)",
+                                 lambda m: m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<(?:p|span|div) class="(?:page-hero-lead|art-item-desc|art-row-title|news-title|news-item-title)">)([^<>]{9,})(</(?:p|span|div)>)',
                                  lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 # 本文の段落・質問の答え・注意書き。中にリンクなどがあれば、タグの間の文ごとに入れる
-                if p.startswith(("articles/", "onsen-")) or p in ("about.html", "faq.html", "gensen-kakehagashi.html"):
-                    body[i] = re.sub(r'(<(p|div)(?: class="(?:art-[a-z-]*(?:p|lead|small|note)|faq-a|faq-q|faq-body|hint-box|tashika|[a-z-]+-(?:text|desc))")?>)((?:(?!</?(?:p|div|li|table)\b)[\s\S])+?)(</\2>)',
-                                     lambda m: m[0] if m[1] == "<div>" else m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[3]) + m[4], body[i])
+                if p.startswith(("articles/", "onsen-", "shindan/")) or p in ("about.html", "faq.html", "gensen-kakehagashi.html", "yuzukan-kun.html", "yumeguri.html"):
+                    body[i] = re.sub(r'(<(p|div)(?: class="(?:art-[a-z-]*(?:p|lead|small|note)|faq-a|faq-q|faq-body|hint-box|tashika|kun-[a-z-]+|shindan-cta-sub|[a-z-]+-(?:text|desc|body|note|lead))")?>)((?:(?!</?(?:p|div|li|table)\b)[\s\S])+?)(</\2>)',
+                                     lambda m: m[0] if m[1] == "<div>" and "rule-label" not in m[3] else m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[3]) + m[4], body[i])
+                # 表の中（泉質名・場所・適応症など）。長い泉質名は「・」や「－」の後ろでも折る
+                if p.startswith(("articles/", "onsen-")) and p != "onsen-list.html" or p in ("faq.html", "gensen-kakehagashi.html"):
+                    body[i] = re.sub(r"(<t[dh][^>]*>)((?:(?!</?t[dh]|<t[rd]|<table|<ul|<p\b|<div)[\s\S])+?)(</t[dh]>)",
+                                     lambda m: m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _hyo_ori(q[2]), m[2]) + m[3], body[i])
+                # 全ページの下の注意書き
+                body[i] = re.sub(r'(<(aside|div) class="disclaimer-bar"[^>]*>)([\s\S]+?)(</\2>)',
+                                 lambda m: m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[3]) + m[4], body[i])
                 # トップの「〇に行きたい温泉」の一言
                 body[i] = re.sub(r'(</(?:b|a)><span>)([^<>]{9,})(</span>(?:</a></li>|<button))', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 body[i] = re.sub(r'(<a href="#[a-z0-9]+"[^>]*>)([^<>]{12,})(</a>)', lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
@@ -1083,7 +1097,7 @@ def lint():
         if p.startswith("onsen-") and p != "onsen-list.html" and "参考・出典" in s:
             _r = s[s.rindex("参考・出典"):]
             for _l in re.findall(r"<li[^>]*>.*?</li>", _r[:_r.find("</ul>")], re.S):
-                if 'href="http' not in _l and not re.search("小倉百人一首|万葉集|志賀直哉|日本書紀|ユネスコ世界遺産|文化庁「|気象庁", _l):
+                if 'href="http' not in _l and not re.search("小倉百人一首|万葉集|志賀直哉|日本書紀|ユネスコ世界遺産|文化庁「|気象庁", re.sub("<[^>]+>", "", _l)):
                     errs.append(f"{p}: リンクの無い出典「{re.sub('<[^>]+>', '', _l).strip()[:40]}」")
         E = lambda m: errs.append(f"{p}: {m}")
         W = lambda m: warns.append(f"{p}: {m}")
