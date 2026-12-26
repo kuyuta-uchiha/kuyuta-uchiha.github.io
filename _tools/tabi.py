@@ -19,7 +19,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=3">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=4">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -265,7 +265,8 @@ def _narabe(yz, x, k, v, ko, nue):
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono)}。</span></h2>'
              f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
-             f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika) + "</section>")
+             f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika)
+             + '<p class="yu-iki tb-hayaku" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></section>')
     # 着いたら
     t = v["tsuku"]
     kazu = "".join(f'<div><b>{e(z["n"])}<small>{e(z["t"])}</small></b><span>{_ori(yz, e(z["s"]))}</span></div>' for z in t["kazu"])

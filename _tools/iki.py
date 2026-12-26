@@ -63,11 +63,15 @@ def build(yz):
         if q:
             src += "".join(f'<br><a href="{e(q[u])}" target="_blank" rel="noopener">{e(q[t])}</a>' for u, t in (("src", "name"), ("src2", "name2")) if q.get(u) and q[u] not in (d.get("src"), d.get("src2")))
         rows_m = rows or m
+        # 予約サイトのほかに、町の公式の「宿の一覧」か、宿の公式サイト（広告ではない）
+        y = d.get("yado")
+        koushiki = (f'        <p class="iki-yado-k"><b class="ph">町の宿を</b><b class="ph">見くらべるなら、</b><a href="{e(y[0])}" target="_blank" rel="noopener">{e(y[1])}の<wbr>「宿の案内」</a></p>\n' if y and y[2] == "i"
+                    else f'        <p class="iki-yado-k"><a href="{e(y[0])}" target="_blank" rel="noopener">宿の公式サイトを見る</a></p>\n' if y else "")
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
                  + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + f"      <p class=\"iki-src\">{src}<br>{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
-                 f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
+                 f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{koushiki}      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
         i = s.index(ANCHOR)
         i = s.rfind("\n", 0, i) + 1

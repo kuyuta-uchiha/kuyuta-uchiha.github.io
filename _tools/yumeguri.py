@@ -46,7 +46,8 @@ def build(yz):
     # まだ何も残していない人に、いまの季節の3か所をすすめる（トップの「季節に行きたい温泉」と同じ）
     haj = ""
     for k, body in re.findall(r'<div data-k="(\w+)"[^>]*>(.*?)</ul></div>', yz.read("index.html"), re.S):
-        ki = re.search(r"<h3>(.*?)</h3>", body)[1]
+        ki = {"winter": "冬に行きたい温泉"}.get(k) or re.search(r"<h3>(.*?)</h3>", body)[1]
+        body = re.sub(r"<li[^>]* hidden>.*?</li>", "", body, flags=re.S)   # 冬は週替わり。はじめに見せる3か所だけを写す
         rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>(.*?)</b><span>(.*?)</span>', body, re.S)
         assert len(rows3) == 3, f"index.html の季節の行き先が3か所ない: {k}"
         haj += f'<ul class="yu-hajime" data-k="{k}" aria-label="{ki}" hidden>' + "".join(

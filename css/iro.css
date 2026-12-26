@@ -159,6 +159,9 @@ header:not(#hdr){min-height:72px;box-sizing:border-box;}
 .iki-yado .pr-tag{display:inline-block;margin-left:10px;padding:0 7px;border:1px solid currentColor;border-radius:3px;font-size:15px;line-height:1.5;}
 .yz-iki .booking-hoka{margin:16px 0 0;}
 @media(max-width:900px){.sidebar .booking-box,.sidebar .booking-hoka{display:none;}}
+.yz-iki .iki-yado .iki-yado-k{margin:18px 0 0;font-size:16px;line-height:1.9;color:#5a3e1a;}
+.iki-yado-k a{color:#1c1008;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;display:inline-block;padding:8px 0;}
+.iki-yado-k b{font-weight:inherit;display:inline-block;}
 @media(max-width:600px){.iki-yado-l{grid-template-columns:1fr;}}
 /* 行ってみたい湯 */
 .sq-card .yu-iki,.yu-iki{margin:24px 0 0;padding-top:14px;border-top:1px solid rgba(28,16,8,.12);font-size:15px;line-height:1.8;color:#5a3e1a;}
@@ -234,6 +237,7 @@ html{scroll-padding-top:88px;}
 /* トップの「季節に行きたい温泉」 */
 .kisetsu{max-width:1080px;margin:40px auto 0;}
 .kisetsu h3{font-size:20px;font-weight:500;letter-spacing:.06em;margin:0 0 6px;}
+.kisetsu .kisetsu-s{margin:0 0 14px;font-size:16px;line-height:1.8;color:#5a3e1a;}.kisetsu li[hidden]{display:none;}
 .kisetsu ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(28,16,8,.16);}
 .kisetsu a{display:block;padding:14px 0;border-bottom:1px solid rgba(28,16,8,.1);color:#1c1008;text-decoration:none;}
 .kisetsu b{display:block;font-size:17px;font-weight:500;}
@@ -293,7 +297,7 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 .art-table-3 tr>:first-child,.art-table-3 tr>:not(:first-child){width:auto;box-sizing:border-box;}
 .art-table-3 thead th{border-bottom:0;padding:12px 6px 12px 8px;}
 .art-table-3 thead tr{border-bottom:1px solid #1c1008;}
-.art-table-3 td{border-bottom:0;padding:2px 6px 14px 8px;}
+.art-table-3 td{border-bottom:0;padding:2px 14px 14px 8px;}
 .art-table-3 td:first-child{grid-column:1/-1;padding:12px 8px 2px;color:#5a3e1a;font-weight:700;}
 .art-table-3 tbody tr{border-bottom:1px solid rgba(28,16,8,.12);}
 }
