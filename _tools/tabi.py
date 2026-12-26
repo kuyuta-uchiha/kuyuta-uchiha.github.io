@@ -239,7 +239,7 @@ def kumu(yz):
         assert m, f"{url}: 部品の外枠が、いつもの形でない"
         ue, shita = _buhin(m[2]), _buhin(m[4])
         ko = [m[1]] + ue + [m[3]] + shita
-        t = _narabe(yz, x, k, v, ko, len(ue)).replace('<section class="tb-s tb-fuda">', _mon_html(yz, mon.get(url)) + '<section class="tb-s tb-fuda">', 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
+        t = _narabe(yz, x, k, v, ko, len(ue)).replace("<!--mon-->", _mon_html(yz, mon.get(url)), 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
         used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
@@ -252,7 +252,7 @@ def kumu(yz):
 def _narabe(yz, x, k, v, ko, nue):
     name = x["name"]
     mei = re.sub(r"温泉郷?$", "", name)
-    kono = "この湯" if "湯" in mei or mei == name else mei + "の湯"
+    kono = name if "湯" in mei or mei == name else mei + "の湯"
     P = lambda i, t=None: f"<!--tb:{i}-->{ko[i] if t is None else t}<!--/tb:{i}-->"
     cls = lambda i, c: re.match(r"(?:<!--[^>]*-->\s*)*<\w+[^>]*\b" + c, ko[i])
     ue = list(range(1, 1 + nue))
@@ -290,10 +290,10 @@ def _narabe(yz, x, k, v, ko, nue):
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
              + ("".join(P(i) for i in fig) or _maru(yz, k, v, x)) + "</div></div>")
     # 気分
-    o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono)}。</span></h2>'
+    o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono + ("へ" if kono == name else ""))}。</span></h2>'
              f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
              f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika)
-             + '<p class="yu-iki tb-hayaku" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></section>')
+             + '<p class="yu-iki tb-hayaku" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></section><!--mon-->')   # この場所に「この町から、1問」が入る（答えは、このあとの文で分かる）
     # 着いたら
     t = v["tsuku"]
     kazu = "".join(f'<div><b>{e(z["n"])}<small>{e(z["t"])}</small></b><span>{_ori(yz, e(z["s"]))}</span></div>' for z in t["kazu"])

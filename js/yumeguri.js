@@ -65,9 +65,9 @@ if(cho){
     $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};
-      a.forEach(function(u){(S[u]||'').split('').forEach(function(i){ha[i]=1;});});k.forEach(function(u){(S[u]||'').split('').forEach(function(i){ik[i]=1;});});
-      var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta':ik[i]?'iki':'';if(ha[i])nh++;else if(!ik[i])na.push(i);});
-      var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。']:k.length?['行ってみたい湯の、','泉質の丸に湯が入りました。','入った湯に','はんこを押すと、満ちます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
+      a.forEach(function(u){(S[u]||'').split('').forEach(function(i){ha[i]=(ha[i]||0)+1;});});k.forEach(function(u){(S[u]||'').split('').forEach(function(i){ik[i]=1;});});
+      var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta h'+Math.min(ha[i],3):ik[i]?'iki':'';if(ha[i])nh++;else if(!ik[i])na.push(i);});
+      var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。','同じ泉質の湯に','3か所入ると、','丸がいっぱいになります。']:k.length?['行ってみたい湯の、','泉質の丸に湯が入りました。','入った湯に','はんこを押すと、','少しずつ満ちます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
       T.textContent='';bun.forEach(function(x){var s=document.createElement('span');s.textContent=x;T.appendChild(s);});
       if((nh||k.length)&&na.length){var d=Math.floor((Date.now()+32400000)/86400000),t=na[d%na.length],o=YU.filter(function(y){return y[1]&&(S[y[0]]||'').indexOf(t)>=0;}),y=o[d%o.length],s=document.createElement('span'),l=document.createElement('a');
         s.textContent='まだの泉質なら、';l.href='onsen-'+y[0]+'.html';l.textContent=y[1];T.appendChild(s);T.appendChild(l);var z=document.createElement('span');z.textContent='（'+li[t].querySelector('a').firstChild.nextSibling.textContent+(li[t].querySelector('wbr')?li[t].querySelector('wbr').nextSibling.textContent:'')+'）';T.appendChild(z);}}
