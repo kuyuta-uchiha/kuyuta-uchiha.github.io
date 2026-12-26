@@ -79,6 +79,7 @@ def article(yz, data, it, onsens, tpl):
         chips = "".join(f'<a href="../{e(o["url"])}">{e(o["name"])}<small>{e(o["pref"])}</small></a>' for o in onsens)
         mine = (f'    <p class="art-p">ゆずかんに掲載している温泉地のうち、泉質名に{e(name)}を含むのは、次の{len(onsens)}か所です。</p>\n'
                 f'    <div class="sen-list">{chips}</div>\n'
+                f'    <p class="art-p"><a href="../onsen-list.html?type={e(name)}">絵と一言を見ながら、{e(name)}の温泉地をえらぶ</a></p>\n'
                 '    <p class="art-small">同じ温泉地でも、源泉や施設によって泉質は異なります。くわしくは各ページと、入浴先の温泉分析書をご確認ください。</p>')
     else:
         mine = (f'    <p class="art-p">ゆずかんには、泉質名に{e(name)}を含む温泉地の掲載が、まだありません。</p>\n'
@@ -88,11 +89,11 @@ def article(yz, data, it, onsens, tpl):
                     for q, a in it["faq"])
     content = "\n\n".join([
         '  <ul class="art-points" aria-label="まとめ">\n' + "\n".join(f"    <li>{e(x)}</li>" for x in it["points"]) + "\n  </ul>",
-        sec(f"{name}の基準", P(it["def"]) + "\n" + table),
         sec("色・におい・肌ざわり", P(it["feel"]) + SHIKUMI_LINK.get(it["slug"], "")),
-        sec("泉質名の読み方", P(it["names"])),
-        sec("入るときに知っておきたいこと", P(care)),
         sec(f"{name}の温泉地", P([it["examples"]]) + "\n" + mine),
+        sec("入るときに知っておきたいこと", P(care)),
+        sec(f"{name}の基準", P(it["def"]) + "\n" + table),
+        sec("泉質名の読み方", P(it["names"])),
         sec("ほかの泉質", '    <p class="art-p">療養泉の泉質は、掲示用の名前で10種類に分けられます。</p>\n'
             f'    <div class="sen-list">{others}</div>\n'
             '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),

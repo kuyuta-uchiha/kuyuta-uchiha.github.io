@@ -771,6 +771,8 @@ def build():
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
     import iki
+    import sugoshi
+    print(f"build: 過ごし方 {sugoshi.build(sys.modules[__name__])} ページ（_tools/sugoshi.json から）")
     print(f"build: 行き方 {iki.build(sys.modules[__name__])} ページ（_tools/iki.json から）")
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
@@ -862,6 +864,8 @@ def lint():
     errs += card.lint(sys.modules[__name__])
     import yumeguri
     errs += yumeguri.lint(sys.modules[__name__])
+    import sugoshi
+    errs += sugoshi.lint(sys.modules[__name__])
     import og
     e, w = og.lint(sys.modules[__name__])
     errs += e
