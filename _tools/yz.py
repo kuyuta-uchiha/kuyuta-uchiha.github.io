@@ -867,9 +867,13 @@ def build_midashi(add):
                 body[i] = re.sub(r'(<(?:p|span|div) class="(?:page-hero-lead|art-item-desc|art-row-title|news-title|news-item-title)">)([^<>]{9,})(</(?:p|span|div)>)',
                                  lambda m: m[1] + _midashi_ori(m[2]) + m[3], body[i])
                 # 本文の段落・質問の答え・注意書き。中にリンクなどがあれば、タグの間の文ごとに入れる
-                if p.startswith(("articles/", "onsen-", "shindan/")) or p in ("about.html", "faq.html", "gensen-kakehagashi.html", "yuzukan-kun.html", "yumeguri.html"):
+                if p.startswith(("articles/", "onsen-", "shindan/")) or p in ("about.html", "faq.html", "gensen-kakehagashi.html", "yuzukan-kun.html", "yumeguri.html", "privacy.html", "terms.html", "contact.html"):
                     body[i] = re.sub(r'(<(p|div)(?: class="(?:art-[a-z-]*(?:p|lead|small|note)|faq-a|faq-q|faq-body|hint-box|tashika|kun-[a-z-]+|shindan-cta-sub|[a-z-]+-(?:text|desc|body|note|lead))")?>)((?:(?!</?(?:p|div|li|table)\b)[\s\S])+?)(</\2>)',
                                      lambda m: m[0] if m[1] == "<div>" and "rule-label" not in m[3] else m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[3]) + m[4], body[i])
+                # 規約とプライバシーポリシーの、太字やリンクの入った項目
+                if p in ("privacy.html", "terms.html"):
+                    body[i] = re.sub(r"(<li>)((?:(?!</?li>|<ul)[\s\S])+?)(</li>)",
+                                     lambda m: m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[2]) + m[3] if "<strong" in m[2] else m[0], body[i])
                 # 表の中（泉質名・場所・適応症など）。長い泉質名は「・」や「－」の後ろでも折る
                 if p.startswith(("articles/", "onsen-")) and p != "onsen-list.html" or p in ("faq.html", "gensen-kakehagashi.html"):
                     body[i] = re.sub(r"(<t[dh][^>]*>)((?:(?!</?t[dh]|<t[rd]|<table|<ul|<p\b|<div)[\s\S])+?)(</t[dh]>)",

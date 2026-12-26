@@ -48,6 +48,10 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-r{display:block;}
 .tb-ma{display:block;height:28px;}
 .tb-aruku>p:last-child{margin-bottom:0;}
+.tb-aji{margin:44px 0 0;padding-top:16px;border-top:1px solid rgba(28,16,8,.3);word-break:keep-all;overflow-wrap:anywhere;}
+.tabi .tb-aji p{font-size:15px;line-height:1.7;letter-spacing:.18em;margin:0 0 6px;color:#5a3e1a;}
+.tb-aji b{display:block;font-size:22px;font-weight:500;line-height:1.7;}
+.tb-aji span:not(.ow){display:block;font-size:16px;line-height:1.8;color:#5a3e1a;}
 
 /* 日が暮れたら。生成りから墨へ、下へ進むほど暗くなる */
 .tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#dcc4a8 70px,#6b5341 160px,#1c1008 270px);}

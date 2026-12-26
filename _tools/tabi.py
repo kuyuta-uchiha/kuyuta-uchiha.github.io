@@ -1,6 +1,7 @@
 """温泉地ページを「昼から夜へ歩く」旅の並びに組む（2026-12-27 本人の了承「最高にいいじゃん」「これで全ページいってよ」）。
 
 - 短い文（縦書きの一言・気分の3行・見せ場・夜・行き方の図）は _tools/tabi.json。ページには手で書かない。根拠（konkyo）はページの文から写したもの。
+- aji は、食べものの話が本文に埋もれている所だけに付ける（縦書きの見出しに出ている所には付けない）。moto はページの文から写したもの。
 - もとの部品は1字も変えずに、置く場所だけを変える。部品ごとに <!--tb:番号--> の印を付けてあり、hodoku() で元の並びに戻る。
 - yz.py build は、初めに hodoku()（ほかの道具は元の並びで動く）、終わりに kumu() を呼ぶ。見た目は css/tabi.css。
 - ページの文（部品の中身）を直すときは、ふつうにその文を直してよい。印と <!--yz:tabi--> の外枠は手で直さない。
@@ -124,7 +125,7 @@ def _ori(yz, h):
             i += 1
     out = W.join(g)
     # 短いかぎかっこの中では切らない
-    out = re.sub(r"[「『][^「『」』]{1,40}[」』]", lambda m: m[0].replace(W, "") if len(re.sub(r"<[^>]+>", "", m[0])) <= 11 else m[0], out)
+    out = re.sub(r"[「『][^「『」』]{1,200}[」』]", lambda m: m[0].replace(W, "") if len(re.sub(r"<[^>]+>", "", m[0])) <= 13 else m[0], out)
     maru = lambda g: re.sub(r"[^<>「『（、。」』）]{1,2}[」』）]+[ぁ-ん]{1,2}(?![^<]*</span>)", r'<span class="ow">\g<0></span>', g)
     return W.join(g if len(re.sub(r"<[^>]+>", "", g)) > 15 else maru(g) for g in out.split(W))
 
@@ -222,7 +223,8 @@ def _narabe(yz, x, k, v, ko, nue):
     # 歩いたら（過ごし方。文はもとのまま、縦書きの列と、段落の間だけを足す）
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
-    o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _ma(ko[a_p])))}</section></div>')
+    o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _ma(ko[a_p])))}'
+             + (f'<div class="tb-aji"><p>この町の味</p><b>{_ori(yz, e(v["aji"]["n"]))}</b><span>{_ori(yz, e(v["aji"]["s"]))}</span></div>' if v.get("aji") else "") + "</section></div>")
     # 日が暮れたら
     if v["yoru"]:
         y = v["yoru"]
@@ -292,7 +294,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["aji"]["moto"]] if v.get("aji") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er

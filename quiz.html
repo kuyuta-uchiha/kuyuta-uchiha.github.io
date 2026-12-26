@@ -108,6 +108,7 @@ body main .art-section:first-child{border-top:0;padding-top:0;}
         <div class="qz-maru" id="qzMae"><img src="img/yuzu-normal-mono.webp" alt="" width="640" height="640"></div>
       </div>
       <p class="qz-hint" id="qzHint">答えを1つ、えらんでください。</p>
+      <p class="qz-hint qz-tamari" id="qzTamari" hidden></p>
       <div class="qz-choices" id="qzChoices"></div>
       <div class="qz-res" id="qzRes" hidden aria-live="polite">
         <div class="qz-res-top">
@@ -236,6 +237,11 @@ const QUIZ=[
   const gcd=(a,b)=>b?gcd(b,a%b):a;
   let step=37;while(gcd(step,N)!==1)step++;
   let k=0,done=0,right=0;
+  /* 正解したことのある問題を、このブラウザの中だけに覚えておく（運営者には送らない） */
+  const sirusi=q=>{let h=5381;for(const c of q)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36);};
+  const ima=new Set(QUIZ.map(x=>sirusi(x.q)));
+  const toita=()=>{try{const a=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');return Array.isArray(a)?a.filter(x=>ima.has(x)):[];}catch(e){return [];}};
+  function tamari(){const n=toita().length,e=$('qzTamari');oku(e,n>=N?'全'+N+'問、すべてに正解しました。':n?'全'+N+'問のうち、'+n+'問に正解しています。':'全'+N+'問。何問でも、つづけて遊べます。');e.hidden=false;}
   const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(){
     const item=QUIZ[(QUIZ_KYOU[d%QUIZ_KYOU.length]+k*step)%N],box=$('qzChoices');
@@ -256,7 +262,8 @@ const QUIZ=[
     bs.forEach(b=>b.disabled=true);$('qzHint').hidden=true;$('qzMae').hidden=true;
     bs[item.a].classList.add('is-correct');mark(bs[item.a],'正解');
     if(!ok){bs[i].classList.add('is-wrong');mark(bs[i],'えらんだ答え');}
-    done++;if(ok)right++;
+    done++;if(ok){right++;const a=toita(),h=sirusi(item.q);if(!a.includes(h)){a.push(h);try{localStorage.setItem('quiz_seikai',JSON.stringify(a));}catch(e){}}}
+    tamari();
     const h=$('qzHead');h.textContent='';(ok?['正解です。']:['ざんねん、','不正解です。']).forEach(x=>{const e=document.createElement('span');e.textContent=x;h.appendChild(e);});
     oku($('qzEx'),item.ex);
     const a=$('qzLink');a.href=item.u;a.textContent=item.l+'　→';
@@ -279,7 +286,7 @@ const QUIZ=[
     $('qzLabel').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
     $('qzQ').focus({preventScroll:true});
   });
-  show();
+  show();tamari();
 })();
 </script>
 </body>
