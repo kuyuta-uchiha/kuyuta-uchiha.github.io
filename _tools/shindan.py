@@ -125,6 +125,18 @@ def nigori(yz, rows):
         s = yz.read("articles/" + f) if f.endswith(".html") else ""
         t = re.sub(r"(<!--yz:yuku ([a-z0-9 -]+)-->).*?(<!--/yz:yuku-->)", lambda m: m[1] + '<ul class="nigori">' + "".join(
             f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{yz.kire(by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[3], s, flags=re.S)
+        if "<!--yz:densha " in t:   # 「東京から2時間」の記事。乗る駅・おりる駅・時間は iki.json から写す
+            iki, saki = json.loads(yz.read("_tools/iki.json")), json.loads(yz.read("_tools/densha.json"))
+
+            def gyou(k):
+                a, b, m = iki[k]["tokyo"]
+                for x in re.findall(r"\d+(?:時間(?:\d+分)?|分|本)", saki[k]):
+                    assert x in iki[k]["densha"], f"densha.json の {k}: 「{x}」が iki.json の行き方に無い"
+                # 60分をこえる時間は、書き方をそろえる（75分 → 1時間15分）
+                m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
+                return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                        f'<p class="dn-t"><b>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{yz.kire(by[k]["t"])}</p></li>')
+            t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         if t != s:
             yz.write("articles/" + f, t)
 

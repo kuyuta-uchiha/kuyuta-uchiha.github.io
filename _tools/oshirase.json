@@ -2,6 +2,11 @@
  "note": "お知らせ（news）と、トップの記事欄（articles。上から3本）。ここを直して yz.py build。ページには手で書かない",
  "news": [
   {
+   "date": "2026-12-27",
+   "title": "湯の色で選ぶ記事と、東京から2時間の温泉を集めた記事を足しました",
+   "url": "articles/tokyo-2jikan.html"
+  },
+  {
    "date": "2026-12-26",
    "title": "泉質診断の質問を新しくしました。今の気持ちから、合う泉質と行き先がわかります",
    "url": "index.html#shindan"
@@ -68,6 +73,12 @@
    "tag": "温泉地をえらぶ",
    "title": "白、赤茶、緑、灰色。湯の色で選ぶ、にごり湯の温泉地",
    "url": "articles/nigoriyu.html"
+  },
+  {
+   "date": "2026-12-27",
+   "tag": "温泉地をえらぶ",
+   "title": "東京から2時間の湯。新幹線と特急で行く、週末の17か所",
+   "url": "articles/tokyo-2jikan.html"
   },
   {
    "date": "2026-12-23",

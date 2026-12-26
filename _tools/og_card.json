@@ -970,6 +970,12 @@
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
+"kiji-tokyo-2jikan": {
+"label": "時間で選ぶ",
+"name": "東京から2時間の湯",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "kiji-kusatsu-manza-chigai": {
 "label": "くらべる",
 "name": "草津と万座",

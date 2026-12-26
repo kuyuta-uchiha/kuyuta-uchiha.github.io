@@ -194,6 +194,7 @@ def build(yz):
             (r"外湯", "nyuyoku-manner", "温泉のマナー"), (r"共同浴場|公衆浴場", "onsen-sento-chigai", "温泉と銭湯の違い"), (r"", "senshitsu-kankaku", "6つの泉質を感触でくらべる")]
 
     pref = {o["url"]: o["pref"] for o in yz.onsen_entries()}
+    DEN = json.loads(yz.read("_tools/densha.json"))
 
     def yomu(s, url):
         b = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style|header|footer|aside)\b.*?</\1>|<!--yz:sen-->.*?<!--/yz:sen-->|<!--yz:gotochi-->.*?<!--/yz:gotochi-->", "", s))
@@ -202,6 +203,8 @@ def build(yz):
         kurabe = {"群馬県": ("articles/kusatsu-ikaho-chigai", "草津と伊香保の違い"), "大分県": ("articles/beppu-yufuin-chigai", "別府と由布院の違い")}.get(pref.get(url))
         if kurabe and "<!--yz:hikaku-->" not in s:
             hit = hit[:1] + [kurabe]
+        elif url[6:-5] in DEN:
+            hit = hit[:1] + [("articles/tokyo-2jikan", "東京から2時間の温泉")]
         return "<br>あわせて読む: " + " ／ ".join(f'<a href="{u}.html" {LINK}>{n}</a>' for u, n in hit)
 
     visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}
@@ -243,7 +246,7 @@ def build(yz):
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"], True) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html", "yu-no-iro.html"}   # 湯の色あそびは、いちばん上に大きな入口がある
-    rest = kurabe = shikumi = ""
+    rest = kurabe = shikumi = erabu = ""
     for p in ["gensen-kakehagashi.html"] + sorted(x for x in yz.pages() if x.startswith("articles/") and os.path.basename(x) not in slugs):
         s = yz.read(p)
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).split("|")[0].strip()
@@ -251,11 +254,14 @@ def build(yz):
         href = os.path.basename(p) if p.startswith("articles/") else "../" + p
         if os.path.basename(p) in SHIKUMI:
             shikumi += item(href, "湯のしくみ", html.unescape(title), html.unescape(desc))
+        elif os.path.basename(p) in ("nigoriyu.html", "tokyo-2jikan.html"):
+            erabu += item(href, "温泉地をえらぶ", html.unescape(title), html.unescape(desc))
         elif p.endswith("-chigai.html"):
             kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
         else:
             rest += item(href, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
-    block = ((f'<section class="art-body" id="shikumi" style="padding-bottom:0;">{h2("湯のしくみ")}{shikumi}</section>' if shikumi else "")
+    # 行き先をさがす人のために、「温泉地をえらぶ」をいちばん上に置く
+    block = (f'<section class="art-body" id="erabu" style="padding-bottom:0;">{h2("温泉地をえらぶ")}{erabu}</section>' + (f'<section class="art-body" id="shikumi" style="padding-bottom:0;">{h2("湯のしくみ")}{shikumi}</section>' if shikumi else "")
              + (f'<section class="art-body" id="kuraberu" style="padding-bottom:0;">{h2("温泉地をくらべる")}{kurabe}</section>' if kurabe else "")
              + f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
              + f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
