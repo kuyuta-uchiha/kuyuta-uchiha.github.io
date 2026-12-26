@@ -311,9 +311,11 @@ def build_quiz():
         c = list(it["ng"])
         a = n % (len(c) + 1)
         c.insert(a, it["ok"])
-        out.append({"q": it["q"], "c": c, "a": a, "ex": it["ex"], "u": it["u"], "l": it["l"]})
+        out.append({"q": it["q"], "c": c, "a": a, "ex": it["ex"], "u": it["u"], "l": it["l"], "kyou": bool(it.get("kyou"))})
+    # 今日の1問（トップの入口と、クイズのページの1問目）は、旅の話と意外な答えの問題からだけ選ぶ。作法や決まりの確かめは「つづけて、もう1問」で出る
+    kyou = [i for i, q in enumerate(out) if q["kyou"]]
     J = lambda v: json.dumps(v, ensure_ascii=False)
-    js = "const QUIZ=[\n" + "".join(
+    js = "const QUIZ_KYOU=" + J(kyou) + ";\nconst QUIZ=[\n" + "".join(
         "  {q:%s,c:%s,a:%d,ex:%s,u:%s,l:%s},\n" % (J(q["q"]), J(q["c"]), q["a"], J(q["ex"]), J(q["u"]), J(q["l"])) for q in out) + "];\n"
     s = read(QUIZ_PAGE)
     a, b = "/*yz:quiz*/\n", "/*/yz:quiz*/"
@@ -323,7 +325,7 @@ def build_quiz():
     s = read("index.html")
     a, b = "/*yz:quizq*/\n", "/*/yz:quizq*/"
     i, j = s.index(a) + len(a), s.index(b)
-    write("index.html", s[:i] + "const QUIZ_Q=" + J([q["q"] for q in out]) + ";\n" + s[j:])
+    write("index.html", s[:i] + "const QUIZ_Q=" + J([out[i]["q"] for i in kyou]) + ";\n" + s[j:])
     return len(out)
 
 
@@ -795,7 +797,8 @@ def _midashi_ori(t):
                 or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9]", n) and i not in toji and ch not in "おごっ"):
             out += '<wbr class="m">'
     # 14文字より長いかたまりは、「を」「ほうが」などの後ろでも折れるようにする
-    out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 14 else g for g in out.split('<wbr class="m">'))
+    out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 9 else g for g in out.split('<wbr class="m">'))
+    out = out.replace('か<wbr class="m">所', "か所")
     # 1〜2文字だけのかたまりを作らない
     segs = out.split('<wbr class="m">')
     keep = [segs[0]]
@@ -805,7 +808,7 @@ def _midashi_ori(t):
         else:
             keep.append(g)
     # Safari は keep-all でも、「1,200m」のコンマの後ろや、始めのかっこの後ろで折ることがある
-    return '<wbr class="m">'.join(re.sub(r"[「『（]?[0-9]+,[0-9]{3}[^、。「」（）]{0,3}|[「『（](?:[0-9]+|[^&<「」『』（）])", r'<span class="ow">\g<0></span>', g) for g in keep)
+    return '<wbr class="m">'.join(re.sub(r"[「『（]?(?:pH)?[0-9]+(?:[.,][0-9]+)+(?:〜[0-9]+(?:[.,][0-9]+)*)?[^、。「」（）0-9&<]{0,2}|[数何]?[0-9十百]+か所|[「『（](?:[0-9]+|[^&<「」『』（）])", r'<span class="ow">\g<0></span>', g) for g in keep)
 
 
 # 段落の終わりで、前から離してよい所の後ろに来ることば（ひらがなで始まるもの）
@@ -1139,6 +1142,9 @@ def lint():
         vt = visible_text(s)
         if re.search(r"\{\{|\}\}", vt):
             E("雛形の印（{{ }}）が文字のまま出ている。_tools/ の雛形を直して build する")
+        # 直すときの覚え書きが、文のまま公開されていないか（2026-12-27 万座の「（上野駅からの一文は、そのまま残す）」）
+        for m in re.finditer(r"（[^（）]{0,40}(?:そのまま残す|一文は|変えない|差しかえる|要確認|未確認|TODO|メモ：|ここに)[^（）]{0,20}）", re.sub(r"<[^>]+>", "", s)):
+            E(f"作業用の覚え書きに見える文「{m[0]}」")
         if p != "404.html" and "<footer" not in s:
             E("フッターがない")
         for t in script_text(s):

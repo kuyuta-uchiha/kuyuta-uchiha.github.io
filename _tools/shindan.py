@@ -76,7 +76,7 @@ def ichinichi(yz, d):
             continue
         gyou = [("tsuku", "着いたら", v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
         if v.get("yoru"):
-            gyou.append(("yoru", "日が暮れたら", v["yoru"]["midashi"]))
+            gyou.append(("yoru", v["yoru"].get("lab") or "日が暮れたら", v["yoru"]["midashi"]))
         out[k] = [[lab, m] + ([ki[q][k]] if k in ki[q] else []) for q, lab, m in gyou if ki[q].get(k) != []]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 

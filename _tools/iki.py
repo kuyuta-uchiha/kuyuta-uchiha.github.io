@@ -15,6 +15,19 @@ ANCHOR = '<div class="faq-section"'
 e = html.escape
 
 
+def _bun(t):
+    """3つ以上の文が続くときは、1文ずつ間をあける（寝る前に、目で拾えるように）。かっこや「」の中の「。」では切らない。"""
+    f, k, x = [], 0, ""
+    for c in t:
+        x += c
+        k += (c in "（「") - (c in "）」")
+        if c == "。" and k == 0:
+            f.append(x)
+            x = ""
+    f += [x] if x else []
+    return e(t) if len(f) < 3 else "".join(f'<span class="iki-b">{e(q)}</span>' for q in f)
+
+
 def _date(d):
     y, m, dd = d.split("-")
     return f"{y}年{int(m)}月{int(dd)}日"
@@ -35,7 +48,7 @@ def build(yz):
         m = zu.get(slug, {}).get("michi")
         kazu = lambda t: sorted(set(re.findall(r"\d+", t)))
         assert not m or kazu("".join(a + b for a, b in m)) == kazu(d.get("densha", "")), f"{slug}: michi の数字が、行き方の文とちがう"
-        rows = "".join(f"<dt>{t}</dt><dd>{e(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and not (m and k == "densha"))
+        rows = "".join(f"<dt>{t}</dt><dd>{_bun(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and not (m and k == "densha"))
         yado = re.search(r'<div class="booking-box">(.*?)</div>\s*(?:<p class="booking-hoka">.*?</p>|</aside>)', s, re.S)
         assert yado and s.count(ANCHOR) == 1, f"{url}: 宿の欄か、よくある質問の置き場が無い"
         links = "".join(re.findall(r'<a class="booking-link".*?</a>', yado[1], re.S))

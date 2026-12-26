@@ -210,6 +210,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
    3つとも「名前 → 文 → 押す所1つ」の同じ形。押す所は同じ大きさの白いボタン。ゆずかんくんは置かない（すぐ上の写真にいるため） */
 .ittou,.kq{max-width:700px;margin:16px auto 0;padding:28px 32px 30px;box-sizing:border-box;background:#fff;border-radius:18px;}
 .ittou{margin-top:0;}
+.nokoshi{max-width:700px;margin:0 auto 18px;font-size:16px;line-height:1.6;color:#5a3e1a;}
+.nokoshi[hidden]{display:none;}
+.nokoshi a{display:inline-block;margin-left:16px;padding:8px 0;color:#1c1008;text-decoration:underline;text-underline-offset:5px;}
 .ittou[hidden],.kq[hidden]{display:none;}
 .ittou-label{font-size:15px;letter-spacing:3px;color:var(--ink);font-weight:700;line-height:1.6;margin-bottom:10px;}
 .ittou-name{font-size:clamp(24px,2.6vw,28px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:6px;}
@@ -503,7 +506,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">精度の根拠</p>
-        <p style="font-size:15px;color:#1c1008;line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、「とくにこだわらない」も含めて1,500通りあり、各タイプが出る割合は6.6〜15.4%です。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの各温泉地ページ（100か所）の泉質の記載と照らし合わせ、その泉質が主な所を先に選んでいます。冬に宿が休む所や、道が閉まる所は、そのあいだ、いちばん上には出しません。</p>
+        <p style="font-size:15px;color:#1c1008;line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、「とくにこだわらない」も含めて1,500通りあり、各タイプが出る割合は6.6〜15.4%です。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの温泉地ページ（泉質を確かめている途中の夏瀬温泉を除く99か所）の泉質の記載と照らし合わせ、その泉質が主な所を先に選んでいます。冬に宿が休む所や、道が閉まる所は、そのあいだ、いちばん上には出しません。</p>
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">他の診断との違い</p>
@@ -518,6 +521,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 </section>
 
 <section id="today">
+  <p class="nokoshi" id="nokoshi" hidden></p>
   <div class="ittou" id="ittou" hidden>
     <h2 class="ittou-label">今日の一湯</h2>
     <img class="ittou-e" id="ittouE" alt="" width="780" height="480" hidden>
@@ -623,7 +627,7 @@ const ITTOU=[
 })();
 /* 今日のクイズ（入口）。問題文は yz.py build が、クイズのページ（quiz.html）と同じ並びで入れる。手で書き足さない */
 /*yz:quizq*/
-const QUIZ_Q=["草津温泉の「湯もみ」。何のために、湯をもむ？", "硫黄泉の、あのにおい。正体は？", "伊香保温泉の石段。いま、何段？", "「温泉」は、何の名前？", "「秘湯」という言葉。法律に、決まった定義は？", "白くにごる湯。湧き出したときは？", "湯船に入る前に、体に湯をかけること。何と呼ぶ？", "空気にふれると、赤茶色に変わっていく泉質は？", "pHの数字が小さいほど、湯は？", "「源泉掛け流し」。浴槽からあふれた湯は、どうなる？", "伊香保温泉の2つの湯。「黄金の湯」と、もうひとつは？", "入ると、肌に小さな泡がつく泉質は？", "有馬温泉の2つの湯。「金泉」と、もうひとつは？", "別府にある8つの温泉地。まとめて、何と呼ぶ？", "地中からわいた湯。何℃以上なら、温泉になる？", "「日本秘湯を守る会」。はじめは、何軒の宿で始まった？", "湯の白いにごり。その正体と考えられているのは？", "時間がたつと、黄色くなる泉質は？", "かかり湯。体のどこから、かける？", "月岡温泉の湯。大正4年、何を掘っていて見つかった？", "名前が似ている「炭酸水素塩泉」と「炭酸泉」。この2つは？", "玉川温泉の湯の川で育つ石「北投石」。1ミリ厚くなるのに、何年かかる？", "pHの区分で「アルカリ性」になるのは、いくつ以上？", "温泉の「加水」とは？", "広さ160畳の、酸ヶ湯温泉「ヒバ千人風呂」。柱は、何本ある？", "25℃より冷たい湯。温泉になれる？", "冬至のゆず湯。1838年の本にも出てきます。何時代の本？", "硫黄をふくむ温泉は、かならず白くにごる？", "放射能泉は、何の量で決まる？", "湯の峰温泉の「つぼ湯」。日によって7回変わるといわれるのは？", "湯船に入るとき、タオルはどうする？", "「単純温泉」の「単純」。どういう意味？", "嬉野温泉の名物。温泉水で煮ると、とろとろになる食べ物は？", "酸性泉の湯。口にすると、どんな味？", "朝6時。道後温泉本館の屋上から聞こえてくる音は？", "水道の水をわかした、とても広いお風呂。これは温泉？", "ゆず湯に入る「冬至」。どんな日？", "鉄をふくむ湯。湧き出したときの色は？", "草津温泉のpHは、どのくらい？", "温泉の「加温」をするのは、どんなとき？", "小浜温泉の足湯は、長さ105メートル。この「105」は、何の数字？", "俗に「熱の湯」と呼ばれる泉質は？", "鳴子こけしの首を回すと、どうなる？", "浴室から脱衣所へもどる前に、することは？", "pHが8.5以上の単純温泉。何と呼ぶ？", "三朝温泉の言い伝え。侍が弓で射ようとして、やめた動物は？", "温泉に入ると、かかることがある税金は？", "家でゆず湯を楽しむとき。ゆずは、どうする？", "澄んだ青い湯。多いとされる成分は？", "定山渓温泉のかっぱ。頭の皿に湯を注ぐと、どうなる？", "昔は「食塩泉」と呼ばれていた泉質は？", "法師温泉の「足元湧出」。湯は、どこから湧いてくる？", "湯のpHや成分。浴場の、どこを見ると分かる？", "加水や加温をしている浴場。どうする決まり？", "昔は「重曹泉」と呼ばれていた泉質は？", "浴衣のえり。先に体に合わせるのは、どちらの布？", "野沢温泉で「麻釜」と書く場所。何と読む？", "東京都の銭湯。大人の料金の上限は？", "環境省の通知にある、湯治の期間の目安は？", "黒褐色の湯。色のもとといわれるのは？", "「芒硝泉」「石膏泉」「正苦味泉」。3つの昔の名前を持つ泉質は？", "あわら温泉は、井戸を掘ったら塩からい湯が出たのが始まり。掘った人たちは、どうした？"];
+const QUIZ_Q=["草津温泉の「湯もみ」。何のために、湯をもむ？", "硫黄泉の、あのにおい。正体は？", "伊香保温泉の石段。いま、何段？", "「温泉」は、何の名前？", "白くにごる湯。湧き出したときは？", "伊香保温泉の2つの湯。「黄金の湯」と、もうひとつは？", "入ると、肌に小さな泡がつく泉質は？", "有馬温泉の2つの湯。「金泉」と、もうひとつは？", "別府にある8つの温泉地。まとめて、何と呼ぶ？", "「日本秘湯を守る会」。はじめは、何軒の宿で始まった？", "湯の白いにごり。その正体と考えられているのは？", "時間がたつと、黄色くなる泉質は？", "月岡温泉の湯。大正4年、何を掘っていて見つかった？", "名前が似ている「炭酸水素塩泉」と「炭酸泉」。この2つは？", "玉川温泉の湯の川で育つ石「北投石」。1ミリ厚くなるのに、何年かかる？", "広さ160畳の、酸ヶ湯温泉「ヒバ千人風呂」。柱は、何本ある？", "25℃より冷たい湯。温泉になれる？", "冬至のゆず湯。1838年の本にも出てきます。何時代の本？", "硫黄をふくむ温泉は、かならず白くにごる？", "放射能泉は、何の量で決まる？", "湯の峰温泉の「つぼ湯」。日によって7回変わるといわれるのは？", "「単純温泉」の「単純」。どういう意味？", "嬉野温泉の名物。温泉水で煮ると、とろとろになる食べ物は？", "朝6時。道後温泉本館の屋上から聞こえてくる音は？", "鉄をふくむ湯。湧き出したときの色は？", "小浜温泉の足湯は、長さ105メートル。この「105」は、何の数字？", "鳴子こけしの首を回すと、どうなる？", "三朝温泉の言い伝え。侍が弓で射ようとして、やめた動物は？", "澄んだ青い湯。多いとされる成分は？", "定山渓温泉のかっぱ。頭の皿に湯を注ぐと、どうなる？", "法師温泉の「足元湧出」。湯は、どこから湧いてくる？", "野沢温泉で「麻釜」と書く場所。何と読む？", "黒褐色の湯。色のもとといわれるのは？", "あわら温泉は、井戸を掘ったら塩からい湯が出たのが始まり。掘った人たちは、どうした？"];
 /*/yz:quizq*/
 (function(){
   const e=document.getElementById('kq');
@@ -720,7 +724,7 @@ const TRIVIA=[
 <section id="articles">
   <div class="art-in">
     <div class="sec-head"><h2>読みもの</h2><a href="articles/">読みものを全部見る　→</a></div>
-    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">白い温泉は、なぜ<wbr class="m">白い？<wbr class="m"> 湧いたときは<wbr class="m">透明だった湯の話</span></a><a class="art-row" href="articles/yukata-kikata.html"><span class="art-row-date">2026.12.21</span><span class="art-row-title">浴衣の<wbr class="m">着方 —<wbr class="m"> どっちが上？<wbr class="m"> 帯の<wbr class="m">結び方も、絵で<wbr class="m">見ながら</span></a><a class="art-row" href="articles/ph-toha.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">温泉のpHって何？<wbr class="m"> 数字でわかる、湯の<wbr class="m">肌ざわり</span></a><!--/yz:kiji--></div>
+    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hakudaku-riyu.html"><span class="art-row-date">2026.12.23</span><span class="art-row-title">白い温泉は、なぜ<wbr class="m">白い？<wbr class="m"> 湧いたときは<wbr class="m">透明だった湯の話</span></a><a class="art-row" href="articles/kusatsu-manza-chigai.html"><span class="art-row-date">2026.12.22</span><span class="art-row-title">草津と<wbr class="m">万座の<wbr class="m">違いは？<wbr class="m"> 白くにごる<wbr class="m">湯なら、<wbr class="m">どっち？</span></a><a class="art-row" href="articles/yukata-kikata.html"><span class="art-row-date">2026.12.21</span><span class="art-row-title">浴衣の<wbr class="m">着方 —<wbr class="m"> どっちが上？<wbr class="m"> 帯の<wbr class="m">結び方も、絵で<wbr class="m">見ながら</span></a><!--/yz:kiji--></div>
   </div>
 </section>
 
@@ -910,7 +914,7 @@ const CHI=[
   {"h":["sulfur"],"n":"地獄温泉","u":"onsen-jigoku.html","p":"熊本県","k":"b","c":"milky","s":["sulfur","acid"],"t":"湯船の底から湧く「すずめの湯」は、空気にふれて白くにごります。"},
   {"h":["chloride"],"n":"増富温泉","u":"onsen-masutomi.html","p":"山梨県","k":"b","s":["chloride","co2"],"t":"瑞牆山のふもとに湧く、ぬるい湯の湯治場です。"},
   {"h":["sulfate"],"n":"旭岳温泉","u":"onsen-asahidake.html","p":"北海道","k":"b","s":["chloride","sulfate"],"t":"旭岳ロープウェイの出るふもとに、宿が点々と建っています。","m":true},
-  {"h":["iron"],"n":"十勝岳温泉","u":"onsen-tokachidake.html","p":"北海道","k":"b","c":"brown","s":["acid","iron","sulfate"],"t":"標高1,270m、活火山の中腹に湧く湯です。","m":true},
+  {"h":["iron"],"n":"十勝岳温泉","u":"onsen-tokachidake.html","p":"北海道","k":"b","c":"brown","s":["acid","iron","sulfate"],"t":"標高1,280m、活火山の中腹に湧く湯です。","m":true},
   {"h":["chloride"],"n":"ニセコ温泉郷","u":"onsen-niseko.html","p":"北海道","k":"b","s":["sulfur","chloride","sulfate"],"t":"ニセコ連山の中腹に、泉質の違う5つの地区があります。","m":true},
   {"h":["bicarb"],"n":"支笏湖温泉","u":"onsen-shikotsu.html","p":"北海道","k":"b","s":["bicarb","chloride"],"t":"冬でもめったに凍らない湖のほとりに、数軒の宿が集まっています。"},
   {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。"},
@@ -1144,6 +1148,18 @@ if(navToggle&&hdrNav){
     });
   });
 }
+(function(){
+  /* 「行ってみたい湯に残す」を押した湯があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
+  try{
+    const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]'),r=(Array.isArray(a)?a:[]).map(k=>CHI.find(x=>x.u==='onsen-'+k+'.html')).filter(Boolean),p=document.getElementById('nokoshi');
+    if(r.length){
+      p.append('行ってみたい湯');
+      r.slice(0,3).forEach(x=>{const l=document.createElement('a');l.href=x.u;l.textContent=x.n;p.append(l);});
+      if(a.length>3){const l=document.createElement('a');l.href='yumeguri.html';l.textContent='ぜんぶ見る';p.append(l);}
+      p.hidden=false;
+    }
+  }catch(e){}
+})();
 </script>
 <div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。</div>
 <footer style="background:#1c1008;color:rgba(247,241,232,.72);padding:32px 48px;font-size:15px;line-height:2;text-align:center;">

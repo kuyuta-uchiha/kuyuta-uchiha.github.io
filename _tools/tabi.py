@@ -201,7 +201,7 @@ def _narabe(yz, x, k, v, ko, nue):
     a_h, a_p, a_src = aruku[0][1]
 
     # 短い文（行き方、訪問メモ）も、ことばの途中で折れないようにする
-    naoshi = lambda h, g: re.sub(rf"(<{g}>)([^<]+)(</{g}>)", lambda m: m[1] + _ori(yz, m[2].replace('<wbr class="m">', "")) + m[3], h)
+    naoshi = lambda h, g: re.sub(rf"(<{g}>)([^<]+)(</{g.split()[0]}>)", lambda m: m[1] + _ori(yz, m[2].replace('<wbr class="m">', "")) + m[3], h)
     kun = yz.gotochi_tag(x["region"])
     o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
     # 扉
@@ -232,12 +232,12 @@ def _narabe(yz, x, k, v, ko, nue):
             cap = re.search(r"<figcaption>(.*?)</figcaption>", ko[fig[0]])[1]
             wh = re.search(r'width="\d+" height="\d+"', ko[fig[0]])[0]
             pic = f'<div class="tb-yoru-e"><img src="{src}" alt="" {wh} loading="lazy" decoding="async"><span>{cap}</span></div>'
-        o.append(f'<section class="tb-yoru{" e" if pic else ""}"><div class="tb-s"><p class="tb-l">日が暮れたら</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
+        o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
                  + f"</h2>{_dan(yz, y['bun'])}</div>{pic}</section>")
     if ato["visit"]:
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
     o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + "</section>")
-    o.append('<div class="tb-s tb-shitaku art-main"><p class="tb-l">旅のしたく</p>' + "".join(P(i, naoshi(ko[i], "dd")) for i in ato["iki"]) + "</div>")
+    o.append('<div class="tb-s tb-shitaku art-main"><p class="tb-l">旅のしたく</p>' + "".join(P(i, naoshi(naoshi(ko[i], "dd"), 'span class="iki-b"')) for i in ato["iki"]) + "</div>")
     # もっと知りたい人へ
     def hiraku(t, sub, naka):
         return (f'<details class="tb-d"><summary><span>{e(t)}' + (f"<small>{e(sub)}</small>" if sub else "") + f'</span></summary><div class="art-main">{naka}</div></details>') if naka else ""

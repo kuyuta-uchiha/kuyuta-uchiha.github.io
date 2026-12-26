@@ -16,6 +16,7 @@ LEAD = re.compile(r'<p class="art-lead">.*?</p>\n', re.S)   # 書き出し。湯
 BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
 CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=7">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
+KINKI = "https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf"
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
 SCOPE = re.compile(r"幅|平均|源泉|分析|測定|時点|宿|浴場|分類|案内|計画書|施設|調べ|の値|の湯|の泉温|混合泉|外湯|号井|数値なし|最高|記載なし")
@@ -213,7 +214,10 @@ def build(yz):
             n += 1
             # 注意書きと確かめた日は、泉質データの表のすぐ下に置く（湯ふだを短くする）
             i = body.index("</table>", body.index(f'id="{table_id(body)}"')) + len("</table>")
-            body = body[:i] + f'<!--yz:tashika--><p class="tashika">湯は施設ごとに違います。浴場の温泉分析書でお確かめください。資料を確かめた日は、{_date(c["checked"])}です。</p><!--/yz:tashika-->' + body[i:]
+            # 硫黄泉・酸性泉は、環境省の基準で入浴を避ける場合が決まっている。本文に書いていないページには、ここで1文を足す
+            kinki = [t for t in ("硫黄泉", "酸性泉") if t in types]
+            kinki = "" if not kinki or "過敏" in body else (f'{"と".join(kinki)}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避ける泉質とされています（<a href="{KINKI}" target="_blank" rel="noopener">環境省の基準</a>）。')
+            body = body[:i] + f'<!--yz:tashika--><p class="tashika">湯は施設ごとに違います。浴場の温泉分析書でお確かめください。{kinki}資料を確かめた日は、{_date(c["checked"])}です。</p><!--/yz:tashika-->' + body[i:]
         else:
             m = LEAD.search(body)
             body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")

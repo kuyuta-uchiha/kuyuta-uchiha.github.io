@@ -295,3 +295,14 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 }
 
 .yu-chiho s{text-decoration:none;}.yu-chiho s[hidden]{display:none;}.yu-chiho small{font-size:15px;margin-left:2px;}
+
+/* 「出かける前に」など、文が3つ以上続く所は、1文ずつ間をあける */
+.iki-b{display:block;}.iki-b+.iki-b{margin-top:10px;}
+/* 「行ってみたい湯に残す」は、湯めぐり帳の「残す」と同じ枠つきにそろえる */
+.yu-iki button{min-height:48px;padding:0 18px;border:1px solid #1c1008;border-radius:2px;background:#fff;font-size:16px;text-decoration:none;}
+.yu-iki button[aria-pressed="true"]{border-color:rgba(28,16,8,.35);}
+/* 記事の大見出し: 何の話か（「秘湯とは」など）を小さく上に、ひとことを大きく下に */
+.art-hero-title>.ph:first-child:has(+br+em){font-size:.62em;letter-spacing:.12em;line-height:1.5;margin-bottom:.35em;}
+/* 「くわしく見る」の枠の中は、線と文字のあいだをあける */
+.tb-d .sen-hoka[open]>:not(summary){margin-left:20px;margin-right:16px;}
+.tb-d .sen-hoka[open]>:last-child{margin-bottom:20px;}
