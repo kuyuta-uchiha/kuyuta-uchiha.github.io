@@ -154,6 +154,17 @@ def visit_block(v):
             f'{img}{ps}{sub}</div>')
 
 
+def mijikaku(t, n=50):
+    """一覧の説明は、説明文のはじめの1〜2文だけ（50字まで）。全部のせると、一覧が長くて選べない"""
+    bun = re.findall(r"[^。？]+[。？]\s*", t) or [t]
+    out = bun[0]
+    for b in bun[1:]:
+        if len((out + b).strip()) > n:
+            break
+        out += b
+    return out.strip()
+
+
 def build(yz):
     data = load(yz)
     items = data["items"]
@@ -190,7 +201,7 @@ def build(yz):
     # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
     mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}">'
-                                           f'<p class="art-item-title">{mato(title)}</p><p class="art-item-desc">{e(desc)}</p></a>')
+                                           f'<p class="art-item-title">{mato(title)}</p><p class="art-item-desc">{e(mijikaku(desc))}</p></a>')
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"]) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}

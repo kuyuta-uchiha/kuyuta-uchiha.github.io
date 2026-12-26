@@ -14,7 +14,7 @@ ZONES = [(0, 3, "酸性"), (3, 6, "弱酸性"), (6, 7.5, "中性"), (7.5, 8.5, "
 HITO = re.compile(r"[ \t]*<!--yz:hito-->.*?<!--/yz:hito-->\n?", re.S)
 LEAD = re.compile(r'<p class="art-lead">.*?</p>\n', re.S)   # 書き出し。湯ふだは、このすぐ下に置く（景色が先、数字はあと）
 BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
-CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=6">\n'
+CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=7">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
@@ -69,7 +69,7 @@ def _scale(ph):
 def _ph_big(ph):
     if ph in NO_NUM:
         return f'<small>{ph}</small>'
-    link = f'<a href="articles/ph-toha.html">{ph_label(ph)}</a>'
+    link = f' <a href="articles/ph-toha.html">{ph_label(ph)}</a>'
     return link.replace("<a ", '<a style="margin-left:0" ') if ph in ZONE_NAMES else _big(ph) + link
 
 

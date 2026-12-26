@@ -15,7 +15,8 @@
 .sq-card .sq-chips a,.sq-card .sq-chips span{display:inline-block;padding:6px 11px;border:1.5px solid rgba(28,16,8,.4);color:#1c1008;font-size:16px;font-weight:700;line-height:1.6;text-decoration:none;background:#fff;white-space:nowrap;}
 .sq-card .sq-v{display:block;font-size:30px;font-weight:700;line-height:1.35;color:#1c1008;}
 .sq-card .sq-v small{font-size:17px;font-weight:700;margin-left:2px;}
-.sq-card .sq-v a{font-size:17px;font-weight:700;color:#1c1008;margin-left:12px;padding:10px 0;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;}
+.sq-card .sq-v{word-spacing:6px;}
+.sq-card .sq-v a{font-size:17px;font-weight:700;color:#1c1008;margin-left:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;}
 .sq-card .sq-n{display:block;font-size:15px;line-height:1.7;color:#5a3e1a;}
 .sq-card .sq-scale{margin:12px 0 0;}
 .sq-card .sq-scale .seg{display:flex;gap:3px;height:8px;}
