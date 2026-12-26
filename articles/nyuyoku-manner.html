@@ -183,9 +183,6 @@ a:hover{text-decoration:underline;}
 .art-footer{background:var(--deep);padding:40px 10vw;text-align:center;}
 .art-footer p{font-size:15px;color:rgba(248,252,250,.3);letter-spacing:2px;}
 
-.art-hero-eyebrow,.art-hero-title,.art-hero-lead{opacity:0;transform:translateY(16px);}
-.art-section{opacity:0;transform:translateY(24px);}
-.art-section img{opacity:0;}
 
 @media(max-width:800px){
   .art-hdr{padding:20px 6vw;flex-wrap:wrap;}
@@ -225,8 +222,6 @@ a:hover{text-decoration:underline;}
 .art-refs-list li{font-size:15px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
 .art-refs-list li::before{content:'—';position:absolute;left:0;color:rgba(28,16,8,.2);}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://yuzukan.net/articles/"},{"@type":"ListItem","position":3,"name":"温泉の入浴マナー","item":"https://yuzukan.net/articles/nyuyoku-manner.html"}]}
 </script>
@@ -622,23 +617,6 @@ a:hover{text-decoration:underline;}
     n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');n.classList.remove('open');});});
   }
 })();
-</script>
-<script>
-gsap.registerPlugin(ScrollTrigger);
-gsap.set(['.art-hero-eyebrow','.art-hero-title','.art-hero-lead'],{opacity:0,y:16});
-const htl=gsap.timeline({delay:.3});
-htl.to('.art-hero-eyebrow',{opacity:1,y:0,duration:.7,ease:'power3.out'})
-   .to('.art-hero-title',{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.4')
-   .to('.art-hero-lead',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.5');
-document.querySelectorAll('.art-section').forEach(function(section){
-  ScrollTrigger.create({trigger:section,start:'top 80%',once:true,onEnter:function(){
-    gsap.to(section,{opacity:1,y:0,duration:.8,ease:'power3.out'});
-    var steps=section.querySelectorAll('.step-item,.rule-item,.manner-item');
-    if(steps.length) gsap.to(steps,{opacity:1,y:0,duration:.6,stagger:.1,delay:.2,ease:'power2.out'});
-    var imgs=section.querySelectorAll('img');
-    if(imgs.length) gsap.to(imgs,{opacity:1,duration:.9,delay:.3,ease:'power2.out'});
-  }});
-});
 </script>
 </body>
 </html>

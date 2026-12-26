@@ -33,7 +33,7 @@
       "name": "秘湯の定義は何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "法律上の定義はありません。ふつうは「山奥にあり、公共交通機関だけでは行きにくく、大きな観光開発がされていない温泉」を指します。日本秘湯を守る会は、会を提唱した岩木一二三氏が「秘湯」という造語を生み出した、と紹介しています。"
+        "text": "法律上の定義はありません。ゆずかんの記事では、山あいの静かな場所にあり、宿の数が少ない温泉を「秘湯」と呼んでいます。日本秘湯を守る会は、会を提唱した岩木一二三氏が「秘湯」という造語を生み出した、と紹介しています。"
       }
     },
     {
@@ -49,7 +49,7 @@
       "name": "秘湯と普通の温泉地は何が違いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "最大の違いはアクセスと規模です。草津・別府のような有名温泉地は多くのホテル・旅館が立ち並び、公共交通機関でも行きやすい。一方、秘湯は山道を数時間かけて行くか、自家用車でしか行けないことが多く、宿の数も1〜数軒程度。その「辿り着いた達成感」と「人混みのなさ」が秘湯ならではの魅力です。"
+        "text": "行き方と、宿の数です。にぎやかな温泉地は、たくさんの宿から選べて、町歩きや買い物も楽しめます。秘湯は、車や送迎、徒歩が要ることがあり、宿は1軒から数軒です。湯と自然のなかで静かに過ごしたいときに向いています。"
       }
     },
     {
@@ -57,7 +57,7 @@
       "name": "秘湯初心者でも一人で行けますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "行けます。まずは「日本秘湯を守る会」の加盟宿から選ぶのがおすすめです。公式サイトで検索でき、電話やメールで予約できます。一人旅対応の宿も多い。車がなければ、宿が最寄り駅や道の駅まで送迎してくれる場合もあります。事前に宿へ交通手段を確認するのが第一歩です。"
+        "text": "一人で泊まれる宿なら、行けます。一人での宿泊を受けているかは、宿や日によって違うので、予約の前に確かめてください。車がないときは、送迎があるかも聞いておくと安心です。「日本秘湯を守る会」の公式サイトでは、会員の宿を都道府県や泉質から探せます。"
       }
     },
     {
@@ -73,7 +73,7 @@
       "name": "秘湯旅に必要な持ち物はありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "宿の規模によっては売店がないため、常備薬・充電器・レインウェアは必携です。山道を歩く場合はトレッキングシューズも用意しましょう。携帯電波がない宿も多いため、紙の地図や宿の電話番号のメモも有効です。冬季は積雪・通行止めの確認が必須で、スタッドレスタイヤやタイヤチェーンが求められます。"
+        "text": "常備薬、充電器、レインウェア、現金があると安心です。山道を歩く場合は、トレッキングシューズも用意します。電波が届かないときのために、紙の地図や宿の電話番号のメモも持っていきます。冬に車で行くときは、通行止めの情報を確かめ、スタッドレスタイヤやタイヤチェーンを用意します。"
       }
     }
   ]
@@ -173,9 +173,6 @@ a:hover{text-decoration:underline;}
 .art-footer{background:var(--deep);padding:40px 10vw;text-align:center;}
 .art-footer p{font-size:15px;color:rgba(248,252,250,.3);letter-spacing:2px;}
 
-.art-hero-eyebrow,.art-hero-title,.art-hero-lead{opacity:0;transform:translateY(16px);}
-.art-section{opacity:0;transform:translateY(24px);}
-.art-section img{opacity:0;}
 
 @media(max-width:800px){
   .art-hdr{padding:20px 6vw;flex-wrap:wrap;}
@@ -210,8 +207,6 @@ a:hover{text-decoration:underline;}
 .art-refs-list li{font-size:15px;color:var(--mist);line-height:1.8;padding-left:14px;position:relative;}
 .art-refs-list li::before{content:'—';position:absolute;left:0;color:rgba(28,16,8,.2);}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://yuzukan.net/articles/"},{"@type":"ListItem","position":3,"name":"秘湯とは","item":"https://yuzukan.net/articles/hiyu-toha.html"}]}
 </script>
@@ -249,12 +244,10 @@ a:hover{text-decoration:underline;}
   </div>
 
   <section class="art-section">
-    <h2 class="art-h2"><span class="ow">「秘</span>湯」の<wbr class="m">定義——<wbr class="m">法的・慣用的の違い</h2>
+    <h2 class="art-h2">秘湯に、<wbr class="m">公式の<wbr class="m">定義はありません</h2>
     <p class="art-p">「秘湯」という言葉は、温泉法には出てきません。温泉法が定めているのは「温泉」にあたる条件で、「秘湯かどうか」を決める公式の定義は<span class="ow">ありません。</span></p>
-    <p class="art-p">ふつうは「山奥・秘境にあり、バスや電車だけではたどり着けず、大きな観光開発が行われていない温泉」を指すことがほとんどです。旅館の数が少なく、自然の中に静かに佇む湯——そのイメージが「秘湯」という言葉の核心に<span class="ow">あります。</span></p>
+    <p class="art-p">この記事では、山あいの静かな場所にあり、宿の数が少ない温泉を「秘湯」と呼びます。「秘境温泉」という言い方もありますが、こちらも法律で決められた言葉では<span class="ow">ありません。</span></p>
 
-    <h3 class="art-h3"><span class="ow">「秘</span>境温泉」との違い</h3>
-    <p class="art-p">「秘湯」と「秘境温泉」は混同されることがありますが、少し意味が違います。秘境温泉はアクセスしにくさを前面に出した言葉で、徒歩や山岳列車でしか行けない場所にある温泉を指すことが多い。一方、秘湯は「人に知られていない」「ひっそりとしている」という静けさも含む<span class="ow">言葉です。</span></p>
     <div class="art-note">日本秘湯を守る会は、会を提唱した岩木一二三氏が「秘湯」という造語を生み出した、と紹介しています。</div>
   </section>
 
@@ -288,47 +281,45 @@ a:hover{text-decoration:underline;}
   </div>
 
   <section class="art-section">
-    <h2 class="art-h2">秘湯の3つの条件</h2>
-    <p class="art-p">慣用的な「秘湯」の定義を整理すると、3つの軸で<span class="ow">語れます。</span></p>
+    <h2 class="art-h2">秘湯らしさの、<wbr class="m">3つの目安</h2>
+    <p class="art-p">この記事では、次の3つを<span class="ow">目安にしています。</span></p>
 
     <div class="cond-grid">
       <div class="cond-card">
-        <p class="cond-num">条件 01</p>
+        <p class="cond-num">目安 01</p>
         <p class="cond-title">アクセス</p>
-        <p class="cond-desc">公共交通機関だけでは行けない。山道・林道・徒歩ルートを経る必要がある。</p>
+        <p class="cond-desc">山道や林道の先など、行くのに手間がかかる場所にある。</p>
       </div>
       <div class="cond-card">
-        <p class="cond-num">条件 02</p>
+        <p class="cond-num">目安 02</p>
         <p class="cond-title">規模</p>
-        <p class="cond-desc">宿が1〜数軒程度。大規模なホテル街や温泉街を形成していない。</p>
+        <p class="cond-desc">宿が1軒から数軒で、大きな温泉街になっていない。</p>
       </div>
       <div class="cond-card">
-        <p class="cond-num">条件 03</p>
+        <p class="cond-num">目安 03</p>
         <p class="cond-title">自然</p>
-        <p class="cond-desc">森・山・川に囲まれ、観光施設や土産物屋による「観光地化」がされていない。</p>
+        <p class="cond-desc">森や山、川に囲まれている。</p>
       </div>
     </div>
 
-    <p class="art-p">どれかひとつが欠けていても「秘湯らしさ」を感じる場所もあります——人によって「秘湯の閾値」は少し<span class="ow">違います。</span></p>
+    <p class="art-p">はっきりした線引きはありません。ひとつ欠けていても、秘湯らしいと感じる場所は<span class="ow">あります。</span></p>
     <img loading="lazy" src="../img/hiyu-road.webp" alt="" style="width:100%;max-width:600px;display:block;margin:24px auto;opacity:.9;">
   </section>
 
   <section class="art-section">
     <h2 class="art-h2">秘湯と<wbr class="m">温泉地の違い</h2>
-    <p class="art-p">草津・別府・箱根のような「温泉地」と秘湯の違いを一言で言うなら、「観光産業が主体か、湯が<span class="ow">主体か」です。</span></p>
+    <p class="art-p">にぎやかな温泉地は、湯のほかに町歩きや買い物も楽しめます。秘湯は、湯と自然のなかで静かに過ごしたいときに向いています。どちらが上ということはなく、そのときの気分で<span class="ow">選べます。</span></p>
     <table class="art-table">
       <thead>
-        <tr><th></th><th>有名温泉地</th><th>秘湯</th></tr>
+        <tr><th></th><th>にぎやかな<br>温泉地</th><th>秘湯</th></tr>
       </thead>
       <tbody>
-        <tr><td>アクセス</td><td>電車・バスで容易</td><td>車・徒歩が必要なことが多い</td></tr>
-        <tr><td>宿の数</td><td>数十〜数百軒</td><td>1〜数軒</td></tr>
-        <tr><td>周辺施設</td><td>土産物屋・飲食店が充実</td><td>自然のみ。施設はほぼない</td></tr>
-        <tr><td>混雑</td><td>繁忙期は行列も</td><td>静けさが保たれている</td></tr>
-        <tr><td>携帯電波</td><td>ほぼ問題なし</td><td>不通エリアも多い</td></tr>
+        <tr><td>行き方</td><td>電車やバスで行ける所が多い</td><td>車や送迎、徒歩が要ることがある</td></tr>
+        <tr><td>宿の数</td><td>たくさんの宿から選べる</td><td>1軒から数軒</td></tr>
+        <tr><td>まわり</td><td>お店や食べ歩きも楽しめる</td><td>山や川など、自然が中心</td></tr>
+        <tr><td>電波</td><td>気にせず使える所が多い</td><td>つながりにくいことがある。宿に確かめる</td></tr>
       </tbody>
     </table>
-    <p class="art-p">温泉地は「温泉を中心とした観光地」であり、秘湯は「湯そのものが目的地」です。旅の目的がリゾートや観光なら温泉地、湯と静寂だけを求めるなら秘湯——と使い分けるのが<span class="ow">自然です。</span></p>
   </section>
 
   <section class="art-section">
@@ -392,9 +383,9 @@ a:hover{text-decoration:underline;}
     <h2 class="art-h2">秘湯旅の準備</h2>
 
     <h3 class="art-h3">宿の予約</h3>
-    <p class="art-p">秘湯の宿はほとんどが小規模で、楽天トラベルやじゃらんに掲載していない宿も珍しくありません。宿の公式サイトまたは電話・メールで直接予約するのが基本です。「日本秘湯を守る会」の会員の宿は、会の公式サイトから<span class="ow">探せます。</span></p>
+    <p class="art-p">予約サイトに載っていない宿もあります。そのときは、宿の公式サイトか電話で予約します。「日本秘湯を守る会」の会員の宿は、会の公式サイトから<span class="ow">探せます。</span></p>
     <p class="art-p">スタンプ帳の対象になるのは、宿への電話予約か、会の公式サイトからの予約です。2026年12月の時点では会の予約サイトが準備中なので、スタンプがほしいときは電話で<span class="ow">予約します。</span></p>
-    <p class="art-p">人気宿は週末・連休が数か月前から満室になります。とくに紅葉（10月）・冬（雪見露天）・GW・お盆は早めに予約しましょう。平日や「はしご湯」（複数の温泉地を巡ること）をする愛好家は、逆に空きを見つけやすい傾向が<span class="ow">あります。</span></p>
+    <p class="art-p">行きたい日が決まっているときは、早めに空きを確かめると安心です。<a href="../onsen-tamagawa.html">玉川温泉</a>のように、冬のあいだ休む所もあります。営業している期間も<span class="ow">見ておきます。</span></p>
 
     <h3 class="art-h3">アクセスの確認</h3>
     <p class="art-p">宿のウェブサイトに書かれた「アクセス」は必ず事前に読んでください。林道の通行可能期間、冬季閉鎖の有無、送迎バスの時刻、徒歩区間の距離と難易度——これらを把握せずに出発すると、宿に辿り着けないことが<span class="ow">あります。</span></p>
@@ -402,13 +393,13 @@ a:hover{text-decoration:underline;}
 
     <h3 class="art-h3">持ち物チェックリスト</h3>
     <ul class="checklist">
-      <li>常備薬（山奥では薬局がない）</li>
-      <li>充電器・モバイルバッテリー（電波なし・コンセント少の宿もある）</li>
-      <li>レインウェア上下（天候急変に対応）</li>
+      <li>常備薬（近くに薬局がないことがある）</li>
+      <li>充電器・モバイルバッテリー</li>
+      <li>レインウェア上下（山の天気は変わりやすい）</li>
       <li>トレッキングシューズ（徒歩ルートがある場合）</li>
-      <li>紙の地図・宿の電話番号のメモ（電波不通に備える）</li>
+      <li>紙の地図・宿の電話番号のメモ（電波が届かないときのため）</li>
       <li>冬季：スタッドレスタイヤまたはタイヤチェーン</li>
-      <li>現金（カード不可の宿が多い）</li>
+      <li>現金（カードを使えない宿もある）</li>
       <li>温泉手拭い（携行すると便利）</li>
     </ul>
 
@@ -421,12 +412,12 @@ a:hover{text-decoration:underline;}
     <h3 class="art-h3">まずは<wbr class="m"><span class="ow">「準</span>秘湯」から始める</h3>
     <p class="art-p">いきなり長い徒歩のルートを目指すより、車や送迎で行ける宿から始めると安心です。「日本秘湯を守る会」の公式サイトでは、会員の宿を都道府県や泉質から探せます。たとえば<a href="../onsen-hoshi.html">法師温泉</a>（群馬県）の長寿館は、会の<span class="ow">初代会長の宿です。</span></p>
 
-    <h3 class="art-h3">一人旅も<wbr class="m">歓迎の宿が多い</h3>
-    <p class="art-p">秘湯の宿は「湯を求めてひとりで来る客」を昔から受け入れてきた文化があります。一人旅を明記しているサイトも多く、一人専用の「湯治（温泉地に長く滞在して保養すること）プラン」を用意している宿もあります。予約時に「一人での利用が可能か」を確認するだけで、ハードルは<span class="ow">大幅に下がります。</span></p>
+    <h3 class="art-h3">一人で<wbr class="m">行くときは、先に<wbr class="m">確かめる</h3>
+    <p class="art-p">一人での宿泊を受けているかは、宿や日によって違います。予約の前に、宿の公式サイトか電話で確かめておくと<span class="ow">安心です。</span></p>
 
     <h3 class="art-h3"><span class="ow">「野</span>湯」は<wbr class="m">上級者向け</h3>
-    <p class="art-p">河原や山中に自然に湧き出している「野湯（のゆ）」は秘湯の究極の形ですが、安全面は自己責任となります。お湯の温度の確認・硫化水素（有毒なガス）の濃度・入浴マナーなど、事前の知識なしに立ち入るのは<span class="ow">避けましょう。</span></p>
-    <p class="art-p">また、野湯は私有地・国有地内にある場合があります。許可なく立ち入ると不法侵入になる可能性があるため、事前に土地の管理者に確認してください。まず宿に付属した露天風呂で秘湯気分を味わうのが最初の一歩として<span class="ow">最適です。</span></p>
+    <p class="art-p">河原や山中に自然に湧き出している「野湯（のゆ）」もありますが、見回りや案内のない所では、安全は自分で確かめるしかありません。お湯の温度の確認・硫化水素（有毒なガス）の濃度・入浴マナーなど、事前の知識なしに立ち入るのは<span class="ow">避けましょう。</span></p>
+    <p class="art-p">また、野湯は私有地・国有地内にある場合があります。許可なく立ち入ると不法侵入になる可能性があるため、事前に土地の管理者に確認してください。はじめは、宿の露天風呂から楽しむのが<span class="ow">安心です。</span></p>
   </section>
 
   <!-- ゆずかんくん 3個目 -->
@@ -439,7 +430,7 @@ a:hover{text-decoration:underline;}
     <div class="faq-list">
       <div class="faq-item">
         <p class="faq-q">秘湯の定義は何ですか？</p>
-        <p class="faq-a">法律上の定義はありません。ふつうは「山奥にあり、公共交通機関だけでは行きにくく、大きな観光開発がされていない温泉」を指します。日本秘湯を守る会は、会を提唱した岩木一二三氏が「秘湯」という造語を生み出した、と紹介しています。</p>
+        <p class="faq-a">法律上の定義はありません。ゆずかんの記事では、山あいの静かな場所にあり、宿の数が少ない温泉を「秘湯」と呼んでいます。日本秘湯を守る会は、会を提唱した岩木一二三氏が「秘湯」という造語を生み出した、と紹介しています。</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">日本秘湯を守る会とは何ですか？</p>
@@ -447,11 +438,11 @@ a:hover{text-decoration:underline;}
       </div>
       <div class="faq-item">
         <p class="faq-q">秘湯と普通の温泉地は何が違いますか？</p>
-        <p class="faq-a">最大の違いはアクセスと規模です。草津・別府のような有名温泉地は多くのホテル・旅館が立ち並び、公共交通機関でも行きやすい。一方、秘湯は山道を数時間かけて行くか、自家用車でしか行けないことが多く、宿の数も1〜数軒程度。その「辿り着いた達成感」と「人混みのなさ」が秘湯ならではの魅力です。</p>
+        <p class="faq-a">行き方と、宿の数です。にぎやかな温泉地は、たくさんの宿から選べて、町歩きや買い物も楽しめます。秘湯は、車や送迎、徒歩が要ることがあり、宿は1軒から数軒です。湯と自然のなかで静かに過ごしたいときに向いています。</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">秘湯初心者でも一人で行けますか？</p>
-        <p class="faq-a">行けます。まずは「日本秘湯を守る会」の加盟宿から選ぶのがおすすめです。公式サイトで検索でき、電話やメールで予約できます。一人旅対応の宿も多い。車がなければ、宿が最寄り駅や道の駅まで送迎してくれる場合もあります。事前に宿へ交通手段を確認するのが第一歩です。</p>
+        <p class="faq-a">一人で泊まれる宿なら、行けます。一人での宿泊を受けているかは、宿や日によって違うので、予約の前に確かめてください。車がないときは、送迎があるかも聞いておくと安心です。「日本秘湯を守る会」の公式サイトでは、会員の宿を都道府県や泉質から探せます。</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">秘湯の泉質は何ですか？</p>
@@ -459,7 +450,7 @@ a:hover{text-decoration:underline;}
       </div>
       <div class="faq-item">
         <p class="faq-q">秘湯旅に必要な持ち物はありますか？</p>
-        <p class="faq-a">宿の規模によっては売店がないため、常備薬・充電器・レインウェアは必携です。山道を歩く場合はトレッキングシューズも用意しましょう。携帯電波がない宿も多いため、紙の地図や宿の電話番号のメモも有効です。冬季は積雪・通行止めの確認が必須で、スタッドレスタイヤやタイヤチェーンが求められます。</p>
+        <p class="faq-a">常備薬、充電器、レインウェア、現金があると安心です。山道を歩く場合は、トレッキングシューズも用意します。電波が届かないときのために、紙の地図や宿の電話番号のメモも持っていきます。冬に車で行くときは、通行止めの情報を確かめ、スタッドレスタイヤやタイヤチェーンを用意します。</p>
       </div>
     </div>
   </section>
@@ -511,23 +502,6 @@ a:hover{text-decoration:underline;}
     n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');n.classList.remove('open');});});
   }
 })();
-</script>
-<script>
-gsap.registerPlugin(ScrollTrigger);
-gsap.set(['.art-hero-eyebrow','.art-hero-title','.art-hero-lead'],{opacity:0,y:16});
-const htl=gsap.timeline({delay:.3});
-htl.to('.art-hero-eyebrow',{opacity:1,y:0,duration:.7,ease:'power3.out'})
-   .to('.art-hero-title',{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.4')
-   .to('.art-hero-lead',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.5');
-document.querySelectorAll('.art-section').forEach(function(section){
-  ScrollTrigger.create({trigger:section,start:'top 80%',once:true,onEnter:function(){
-    gsap.to(section,{opacity:1,y:0,duration:.8,ease:'power3.out'});
-    var steps=section.querySelectorAll('.step-item,.hiyu-item,.cond-item');
-    if(steps.length) gsap.to(steps,{opacity:1,y:0,duration:.6,stagger:.1,delay:.2,ease:'power2.out'});
-    var imgs=section.querySelectorAll('img');
-    if(imgs.length) gsap.to(imgs,{opacity:1,duration:.9,delay:.3,ease:'power2.out'});
-  }});
-});
 </script>
 </body>
 </html>
