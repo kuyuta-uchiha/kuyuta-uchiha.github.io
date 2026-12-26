@@ -102,7 +102,14 @@ def kire(t):
     t = re.sub(r"(?<=[ぁ-ん])(?<![おご])(?=[一-龥々ァ-ヴ0-9「])", "<wbr>", esc(t))
     t = re.sub(r"(?<=[一-龥々ァ-ヴー、。])(?=「)", "<wbr>", t)
     # 閉じかっこの次の「を」「は」などが、行の頭に落ちないようにする（Safari は keep-all でも、ここで折る）
-    return re.sub(r"」[ぁ-ん、。]+", lambda m: f'<span style="white-space:nowrap">{m.group()}</span>', t)
+    # 短い「…」は、かっこごと1つにまとめる（Safari は「 の直後でも折ることがある）
+    def matome(m):
+        t = m.group()
+        if t.startswith("「") and len(t.replace("<wbr>", "")) > 14:   # 長い「…」は、初めの部分と終わりだけをまとめる
+            hajime, _, ato = t.partition("<wbr>")
+            return f'<span style="white-space:nowrap">{hajime}</span><wbr>{ato}' if ato else t
+        return f'<span style="white-space:nowrap">{t.replace("<wbr>", "")}</span>'
+    return re.sub(r"「[^「」]+」[ぁ-ん、。]*", matome, t)
 
 
 def build_static_list():

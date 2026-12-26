@@ -106,3 +106,5 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 .list-arrow,.art-related-link-arrow{color:#7a5a2a;}
 @media(max-width:800px){footer nav a,footer .ft-links a,header a.logo,header .art-header a,.page-hdr a,a.page-hdr-back{min-height:44px;display:inline-flex;align-items:center;}}
 @media(max-width:800px){footer .ft-links{gap:4px 24px;}}
+/* 色の決まっていないリンクが、ブラウザの青のままにならないように */
+:where(a){color:#1c1008;}
