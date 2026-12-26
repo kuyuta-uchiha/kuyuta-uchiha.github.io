@@ -27,7 +27,7 @@ def build(yz):
         url, name = ent["url"], ent["name"]
         slug = url[len("onsen-"):-len(".html")]
         s0 = yz.read(url)
-        s = CHIKA.sub("", MOKUJI.sub("", BLOCK.sub("", s0)))
+        s = re.sub(r"<!--yz:ikiref-->.*?<!--/yz:ikiref-->", "", CHIKA.sub("", MOKUJI.sub("", BLOCK.sub("", s0))), flags=re.S)
         d = data.get(slug, {})
         rows = "".join(f"<dt>{t}</dt><dd>{e(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k))
         yado = re.search(r'<div class="booking-box">(.*?)</div>\s*(?:<p class="booking-hoka">.*?</p>|</aside>)', s, re.S)
@@ -57,6 +57,16 @@ def build(yz):
         k = "<!--/yz:card-->\n"
         assert s.count(k) == 1, f"{url}: 湯ふだが無い"
         s = s.replace(k, k + f'    <!--yz:chika--><a class="chikamichi" href="#iki">{"行き方と宿を見る" if rows else "宿を見る"}</a><!--/yz:chika-->\n')
+        # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
+        i = s.rindex("参考・出典</h")
+        j = s.index("</ul>", i)
+        tasu, mita = "", set(re.findall(r'href="([^"]+)"', s[i:j]))
+        for u, t in re.findall(r'<a href="(http[^"]+)"[^>]*>(.*?)</a>', "".join(re.findall(r'<p class="iki-src">.*?</p>', s, re.S))):
+            if u not in mita:
+                mita.add(u)
+                tasu += f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>'
+        if tasu:
+            s = s[:j] + f"<!--yz:ikiref-->{tasu}<!--/yz:ikiref-->" + s[j:]
         if s != s0:
             yz.write(url, s)
         n += bool(rows)

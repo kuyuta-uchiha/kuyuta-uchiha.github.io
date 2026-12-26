@@ -71,6 +71,8 @@ def article(yz, it, tpl):
             body += f'\n    <div class="art-note">{rich(s["note"])}</div>'
         if s.get("after"):
             body += "\n" + P(s["after"])
+        if s.get("kuwashi"):   # 数字と出典の細かい話は、開くと読める形にする
+            body += f'\n    <details class="sen-hoka"><summary>{e(s["kuwashi"][0])}</summary>\n{P(s["kuwashi"][1:])}\n    </details>'
         secs.append(f'  <section class="art-section">\n    <h2 class="art-h2">{e(s["h"])}</h2>\n{body}\n  </section>')
     faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(ans)}</p>\n      </div>'
                     for q, ans in it["faq"])

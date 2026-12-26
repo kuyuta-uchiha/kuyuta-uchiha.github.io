@@ -84,7 +84,7 @@ def article(yz, data, it, onsens, tpl):
         mine = (f'    <p class="art-p">ゆずかんに載せている温泉地のうち、泉質名に{e(name)}を含むのは{len(onsens)}か所です。</p>\n'
                 f'    <ul class="nigori">{gyo}</ul>\n'
                 + (f'    <details class="sen-hoka"><summary>ほかの{len(nokori)}か所の名前を見る</summary><div class="sen-list">{chips}</div></details>\n' if nokori else "")
-                + f'    <a class="sen-michi" href="../onsen-list.html?type={e(name)}">絵を見ながら、{e(name)}の温泉地をえらぶ</a>\n'
+                + f'    <a class="sen-michi" href="../onsen-list.html?type={e(name)}">{e(name)}の温泉地を、一覧からえらぶ</a>\n'
                 '    <p class="art-small">同じ温泉地でも、源泉や施設によって泉質は異なります。くわしくは各ページと、入浴先の温泉分析書をご確認ください。</p>')
     else:
         mine = (f'    <p class="art-p">ゆずかんには、泉質名に{e(name)}を含む温泉地の掲載が、まだありません。</p>\n'

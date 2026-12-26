@@ -186,7 +186,7 @@ aside.disclaimer-bar{border-radius:0!important;}
 .art-table tr:nth-child(even) td,.kw-table tr:nth-child(even) td{background:none;}
 /* 一覧の1行は、名前 → 一言 → 泉質 */
 .list-row.ari .list-name{flex:0 1 auto;font-size:18px;font-weight:500;}
-.list-row.ari .list-arrow{order:2;margin-left:0;padding-left:10px;}
+.list-row.ari .list-arrow{order:2;margin-left:auto;padding-left:10px;}
 .list-row.ari .list-type{order:4;flex:0 0 100%;text-wrap:wrap;color:#5a3e1a;line-height:1.8;}
 /* 題と見出しは500 */
 .art-item-title,.region-name,.pref-sub,.tm-iri-t,.about-name-yu,.about-name-zukan,.about-quote-title,.about-values-title{font-weight:500;}
@@ -217,7 +217,7 @@ html{scroll-padding-top:88px;}
 .erabu label{font-size:15px;color:#5a3e1a;}
 .erabu select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 36px 0 14px;border:1px solid rgba(28,16,8,.3);border-radius:2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1008' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;font:inherit;font-size:16px;color:#1c1008;-webkit-appearance:none;appearance:none;}
 .filters{margin-bottom:24px;}
-.list-row.ari.e .list-name{flex:0 1 auto;}.list-row.ari.e .list-arrow{margin-left:0;padding-left:10px;}
+.list-row.ari.e .list-name{flex:0 1 auto;}
 .kazu{margin:14px 0 0;font-size:16px;color:#5a3e1a;}
 /* 押す所の高さ */
 @media(max-width:800px){.yz-sen a,.yz-hikaku a,.sq-card .sq-more,.cat-btn{min-height:44px;display:inline-flex;align-items:center;}}

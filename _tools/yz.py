@@ -125,6 +125,8 @@ def build_static_list():
     a, b = "/*yz:preforder*/\n", "/*/yz:preforder*/"
     assert a in s and b in s, "onsen-list.html に都道府県の順の置き場（yz:preforder）がありません"
     s = s[:s.index(a) + len(a)] + js + s[s.index(b):]
+    import senshitsu
+    keys = json.loads(read("_tools/senshitsu.json"))["items"]
     html = []
     for r in REGION_ORDER:
         items = sorted((e for e in ents if e["region"] == r), key=list_key)
@@ -141,7 +143,9 @@ def build_static_list():
             c = hito["chi"].get(slug, {})
             e_file = f"img/komono/onsen-{slug}.webp"
             pic = f'<img class="list-e" src="{e_file}" alt="" loading="lazy" width="84" height="52">' if os.path.exists(os.path.join(ROOT, e_file)) else ""
-            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(e["type"])}" data-k="{c.get("k", "")}">{pic}<span class="list-name">{esc(e["name"])}</span>'
+            # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
+            y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
+            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}">{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t)}</span></a>')
         html.append(f'<div class="region-block"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
@@ -805,10 +809,10 @@ OWARI_KOTOBA = re.compile(r"(?:と(?:さ|い|伝|呼|よば|し|の|も)|まと|
 
 def _owari(m):
     """段落の終わりの、最後のことばを離さない（「した。」「確認ください。」だけが、ことばの途中から次の行に落ちるのを防ぐ）。
-    切るのは、ことばの切れ目だけ。5〜14文字で、いちばん後ろの切れ目から包む。"""
+    切るのは、ことばの切れ目だけ。5〜9文字で、いちばん後ろの切れ目から包む。長いと、前の行の終わりに大きな穴があく。"""
     q = re.search(r"[^<>&\s]*$", m[1])[0]
     toji = {x.start() for x in MIDASHI_TOJI.finditer(q)}
-    for i in range(len(q) - 5, max(len(q) - 15, 0), -1):
+    for i in range(len(q) - 5, max(len(q) - 10, 0), -1):
         a, b = q[i - 1], q[i]
         if a in "、。」）" and b not in "、。」）" and not re.match(r"[ぁ-ん]", b) \
                 or re.match(r"[ぁ-ん]", a) and a not in "おごっ" and re.match(r"[一-龥々ァ-ヴ0-9「]", b) and (i - 1 not in toji or a in "をがは") \
@@ -818,9 +822,14 @@ def _owari(m):
     if not k:
         return m[0]
     w = k[0]
+    if len(w) > 9:   # 長いことばは「伝えられて｜います。」のように、自然な切れ目で分ける
+        t = re.search(r"(?<=て)(?:いま|くだ|きま)[ぁ-ん]+。$|(?:です|ます|でした|ました)。$", w)
+        if not t:
+            return m[0]
+        w = t[0]
     while len(q) > len(w) and q[len(q) - len(w) - 1] in "（「『(":   # 始めのかっこだけを、前の行に残さない
         w = q[len(q) - len(w) - 1] + w
-    return f'{m[1][:len(m[1]) - len(w)]}<span class="ow">{w}</span></p>' if 3 <= len(k[0]) <= 14 and len(q) > len(w) else m[0]
+    return f'{m[1][:len(m[1]) - len(w)]}<span class="ow">{w}</span></p>' if 3 <= len(w) <= 10 and len(q) > len(w) else m[0]
 
 
 def build_midashi(add):
