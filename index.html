@@ -112,6 +112,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .qt{font-size:clamp(20px,3.5vw,30px);color:var(--ink);line-height:1.8;margin-bottom:36px;font-weight:500;}
 .qopts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .qcard{background:rgba(255,255,255,.82);border:1.5px solid rgba(28,16,8,.45);box-shadow:0 1px 4px rgba(28,16,8,.08);border-radius:4px;padding:28px 20px 24px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;}
+.qopts .qcard:last-child:nth-child(odd){grid-column:1/-1;}
 .qcard:hover{transform:translateY(-2px);border-color:var(--sage);background:#f6e9e1;}
 .qcard.selected{border-color:var(--sage);border-width:2px;background:#efd9cc;animation:cardpop .35s ease;}
 .qcard:disabled{pointer-events:none;}
@@ -392,7 +393,6 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(0,'iyasu',this)"><span class="qcard-txt">のんびり、<br>いやされたい</span></button>
           <button class="qcard" onclick="ans(0,'hitori',this)"><span class="qcard-txt">静かに、<br>1人になりたい</span></button>
           <button class="qcard" onclick="ans(0,'poka',this)"><span class="qcard-txt">芯から<br>ぽかぽかしたい</span></button>
-          <button class="qcard" onclick="ans(0,'kita',this)"><span class="qcard-txt">「温泉に来た！」と<br>感じたい</span></button>
           <button class="qcard" onclick="ans(0,'odoroki',this)"><span class="qcard-txt">見たことのない湯に<br>入ってみたい</span></button>
         </div>
       </div>
@@ -402,7 +402,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         <div class="qopts">
           <button class="qcard" onclick="ans(1,'clear',this)"><span class="qcard-txt">透明、<br>澄んでいる</span></button>
           <button class="qcard" onclick="ans(1,'milky',this)"><span class="qcard-txt">白濁、<br>乳白色</span></button>
-          <button class="qcard" onclick="ans(1,'brown',this)"><span class="qcard-txt">茶褐色か<br>黒い湯</span></button>
+          <button class="qcard" onclick="ans(1,'brown',this)"><span class="qcard-txt">茶褐色や、<br>赤茶色の湯</span></button>
           <button class="qcard" onclick="ans(1,'green',this)"><span class="qcard-txt">緑がかった、<br>不思議な色</span></button>
         </div>
         <button class="qcard qany" type="button" onclick="ans(1,'any',this)">とくにこだわらない</button>
@@ -414,7 +414,6 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(2,'sulfur',this)"><span class="qcard-txt">硫黄のにおい、<br>むしろすき</span></button>
           <button class="qcard" onclick="ans(2,'mild',this)"><span class="qcard-txt">ほんのりした<br>香りくらい</span></button>
           <button class="qcard" onclick="ans(2,'none',this)"><span class="qcard-txt">においなし<br>すっきり</span></button>
-          <button class="qcard" onclick="ans(2,'earthy',this)"><span class="qcard-txt">土っぽい<br>大地の香り</span></button>
         </div>
         <button class="qcard qany" type="button" onclick="ans(2,'any',this)">とくにこだわらない</button>
       </div>
@@ -480,6 +479,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         </div>
         <p class="res-disclaimer">※この診断は泉質の特徴に基づく参考情報です。医療的効果を保証するものではありません。</p>
         <img src="img/yuzu-happy-mono.webp" alt="" width="640" height="640" style="width:120px;height:auto;display:block;margin:28px auto 16px;opacity:0;" id="yuzuHappy">
+        <p class="res-disclaimer"><span style="display:inline-block">同じ答えでも、やり直すと</span><span style="display:inline-block">違う温泉地が出ることがあります。</span></p>
         <button class="retry" onclick="restart()">もう一度やってみる</button>
       </div>
     </div>
@@ -977,14 +977,14 @@ const CHI=[
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
-// 気持ち（q0）は4点、お湯の好み（q1〜q3）は1〜3点。好みがそろったときは、気持ちより好みが勝つ
+// 気持ち（q0）は4点、お湯の好み（q1〜q3）は1〜5点。好みがそろったときは、気持ちより好みが勝つ
 const PT=[
-  {hada:{bicarb:4,alkali:3},iyasu:{simple:4,alkali:3,sulfate:1},hitori:{co2:4,sulfate:4},poka:{chloride:4,sulfate:1},kita:{sulfur:4,acid:3},odoroki:{iron:4,acid:3,co2:1}},
-  {clear:{simple:2,alkali:2,bicarb:1,sulfate:1,co2:1},milky:{sulfur:3,acid:2},brown:{iron:3,chloride:1},green:{sulfur:2,sulfate:2}},
-  {sulfur:{sulfur:3,acid:2},mild:{chloride:1,bicarb:1,sulfate:2},none:{simple:2,alkali:2,bicarb:1,co2:1,sulfur:-4,acid:-1},earthy:{iron:3,chloride:1}},
+  {hada:{bicarb:4,alkali:3},iyasu:{simple:4,alkali:3,sulfate:1},hitori:{co2:4,sulfate:4},poka:{chloride:4,sulfate:1},odoroki:{iron:4,acid:3,co2:1}},
+  {clear:{simple:2,alkali:2,bicarb:1,sulfate:1,co2:1},milky:{sulfur:5,acid:2},brown:{iron:3,chloride:1},green:{sulfur:2,sulfate:2}},
+  {sulfur:{sulfur:4,acid:2},mild:{chloride:1,bicarb:1,sulfate:2},none:{simple:2,alkali:2,bicarb:1,co2:1,sulfur:-4,acid:-1}},
   {silky:{alkali:3,bicarb:2},tingly:{acid:3,sulfur:1},warm:{chloride:3,sulfate:2},fresh:{co2:2,simple:2,bicarb:2}}];
 // 結果に「〇〇と答えたあなたに」と出すときの言い方
-const SAID=[{hada:'お肌にごほうび',iyasu:'いやされたい',hitori:'1人になりたい',poka:'芯からぽかぽか',kita:'温泉に来たと感じたい',odoroki:'見たことのない湯'},{clear:'透明な湯',milky:'白くにごる湯',brown:'茶褐色の湯',green:'緑がかった湯'},{sulfur:'硫黄のにおいが好き',mild:'ほんのりした香り',none:'においなし',earthy:'大地の香り'},{silky:'とろっとした感触',tingly:'ピリっとした刺激',warm:'続く温かさ',fresh:'さっぱり'}];
+const SAID=[{hada:'お肌にごほうび',iyasu:'いやされたい',hitori:'1人になりたい',poka:'芯からぽかぽか',odoroki:'見たことのない湯'},{clear:'透明な湯',milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},{sulfur:'硫黄のにおいが好き',mild:'ほんのりした香り',none:'においなし'},{silky:'とろっとした感触',tingly:'ピリっとした刺激',warm:'続く温かさ',fresh:'さっぱり'}];
 const PLACE={a:'観光も楽しむなら',b:'静かに過ごすなら'};
 function calcType(){
   const sc={};typeKeys.forEach(k=>sc[k]=0);
