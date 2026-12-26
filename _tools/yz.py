@@ -1061,6 +1061,12 @@ def lint():
             errs.append(f'{e["url"]}: 要約の箱の絵が、その地方（{REGION_LABEL[e["region"]]}）のゆずかんくんになっていない（yz.py build で直る）')
     for p in ps:
         s = read(p)
+        # 開いて確かめられない「題名だけの出典」を混ぜない（古典・法律・国の公表資料など、実在がはっきりしているものだけ別）
+        if p.startswith("onsen-") and p != "onsen-list.html" and "参考・出典" in s:
+            _r = s[s.rindex("参考・出典"):]
+            for _l in re.findall(r"<li[^>]*>.*?</li>", _r[:_r.find("</ul>")], re.S):
+                if 'href="http' not in _l and not re.search("小倉百人一首|万葉集|志賀直哉|日本書紀|ユネスコ世界遺産|文化庁「|気象庁", _l):
+                    errs.append(f"{p}: リンクの無い出典「{re.sub('<[^>]+>', '', _l).strip()[:40]}」")
         E = lambda m: errs.append(f"{p}: {m}")
         W = lambda m: warns.append(f"{p}: {m}")
         if p.startswith("onsen-") and p != "onsen-list.html" and kurikaeshi(s):
