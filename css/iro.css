@@ -53,7 +53,9 @@ h1,h2,h3,.sh-lead{text-wrap:balance;word-break:auto-phrase;}
    本文にも当てることにした（2026-12-25）。ページの長さは Safari で約1%のび、Chrome では変わらない。古いブラウザでは今までどおりに見える。
    ゆずかんくんの吹き出しの箇条書きは、Chrome では pretty だけだと残るので、行の長さをならす。
    数え方は、全ページを 390px と 320px で開いて、最後の行が2文字以下の所を数える。残るのは、幅のせまい表のます目。 */
+/* 行に入りきらない句点・読点は、次の行に落とさず、行の外に少しはみ出させる（ぶら下げ。Safari で効く。幅の狭い画面では、横にはみ出すので使わない） */
 body{text-wrap:pretty;}
+@media(min-width:360px){body{hanging-punctuation:allow-end;}}
 h1,h2,h3,h4,th,td,dt,summary,figcaption,button{text-wrap:balance;}
 .yuzukan-bubble li,.art-bread,.reason,.rule-label{text-wrap:balance;}
 /* 泉質の解説・くらべる記事への案内は、リンクの言葉の途中で折らない */
