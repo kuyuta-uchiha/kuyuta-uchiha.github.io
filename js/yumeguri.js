@@ -24,12 +24,30 @@ if(box){
   box.hidden=false;egaku();window.addEventListener('pageshow',egaku);
 }
 
+/* 行ってみたい湯。記録はこのブラウザの中だけ */
+var IKI='yumeguri_iki',ikis=function(){try{var a=JSON.parse(localStorage.getItem(IKI)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
+var ip=document.querySelector('.yu-iki');
+if(ip){
+  var iu=document.querySelector('.yu-osu').getAttribute('data-yu'),ib=ip.querySelector('button'),im=ip.querySelector('span');
+  var ie=function(){var on=ikis().indexOf(iu)>=0;ib.textContent=on?'行ってみたい湯から外す':'行ってみたい湯に残す';ib.setAttribute('aria-pressed',on);
+    im.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳</a>に残しました。':'';};
+  ib.addEventListener('click',function(){var a=ikis(),i=a.indexOf(iu);if(i>=0)a.splice(i,1);else a.unshift(iu);
+    try{localStorage.setItem(IKI,JSON.stringify(a));}catch(e){im.textContent='このブラウザでは、記録を残せませんでした。';return;}
+    ie();if(i<0)kazoe('iki_nokosu');});
+  ip.hidden=false;ie();window.addEventListener('pageshow',ie);
+}
+
 /* 湯めぐり帳 */
 var cho=$('yuCho');
 if(cho){
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
     cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
-    cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length;};
+    cho.hidden=!l.length;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length;
+    $('yuKazu').textContent=l.length;
+    [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;});
+    var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
+    $('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
+    $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;};
   var modosu=function(){var t=window.__yu||(location.hash.match(/^#c=(.+)$/)||[])[1];window.__yu='';if(!t)return;
     history.replaceState(null,'',location.pathname);
     var d=dec(t),a=load(),n=d.filter(function(s){return a.indexOf(s)<0;}),msg=$('yuMsg'),tasu=$('yuTasu');

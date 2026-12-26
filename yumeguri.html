@@ -29,6 +29,9 @@
 .yu-han{display:block;width:84px;height:84px;margin:0 auto 10px;border:3px solid #8a3a1a;border-radius:50%;overflow:hidden;box-sizing:border-box;transform:rotate(-8deg);}
 .yu-cho li:nth-child(3n+2) .yu-han{transform:rotate(5deg);}.yu-cho li:nth-child(4n) .yu-han{transform:rotate(-3deg);}
 .yu-han i{display:block;width:100%;height:100%;background:#8a3a1a;filter:drop-shadow(0 0 .7px #8a3a1a) drop-shadow(0 0 .7px #8a3a1a);-webkit-mask:url(img/yuzu-normal-mono.webp) center/135% no-repeat;mask:url(img/yuzu-normal-mono.webp) center/135% no-repeat;}
+.yu-h{font-size:22px;font-weight:500;line-height:1.6;margin:0 0 12px;}.yu-chiho+.yu-h,.yu-cho+.yu-h{margin-top:56px;}.yu-kazu{margin:0 0 24px;font-size:17px;color:#5a3e1a;}.yu-kazu b{font-size:44px;font-weight:500;line-height:1.2;color:#1c1008;margin-right:6px;}
+.yu-chiho{list-style:none;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;}.yu-chiho li{margin:0;padding:12px 0;display:flex;justify-content:space-between;border-bottom:1px solid rgba(28,16,8,.12);font-size:16px;line-height:1.7;}.yu-chiho li::before,.yu-ikitai li::before{content:none;}.yu-chiho b{font-weight:500;}
+.yu-ikitai{list-style:none;margin:0 0 32px;padding:0;}.yu-ikitai li{margin:0;padding:0;border-bottom:1px solid rgba(28,16,8,.12);}.yu-ikitai a{display:flex;align-items:center;justify-content:space-between;min-height:56px;color:#1c1008;text-decoration:none;font-size:17px;}.yu-ikitai small{font-size:15px;color:#5a3e1a;}
 .yu-btn{display:block;width:100%;max-width:420px;min-height:54px;margin:20px 0;padding:8px 16px;background:#fff;color:#1c1008;border:1.5px solid #1c1008;font-family:inherit;font-size:17px;font-weight:700;line-height:1.6;cursor:pointer;}
 .yu-url{display:block;width:100%;min-height:50px;padding:8px 12px;font-size:16px;font-family:inherit;color:#1c1008;background:#fff;border:1px solid rgba(28,16,8,.3);box-sizing:border-box;}
 .yu-modosu{background:#f7f1e8;padding:18px 20px;margin:0 0 40px;}.yu-modosu p{margin:0!important;}.yu-modosu .yu-btn{margin:16px 0 0;}
@@ -47,33 +50,40 @@
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   <nav id="hdrNav"><a href="index.html#shindan">診断</a><a href="articles/#senshitsu">泉質の解説</a><a href="gensen-kakehagashi.html">掛け流しとは</a><a href="articles/nyuyoku-manner.html">入浴マナー</a><a href="articles/yukata-kikata.html">浴衣の着方</a><a href="articles/toji-toha.html">湯治とは</a><a href="articles/hiyu-toha.html">秘湯とは</a><span class="nav-sep"></span><a href="onsen-list.html" class="nav-onsen">温泉地を探す</a></nav>
 </header>
-<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
 <nav class="art-bread" aria-label="パンくず"><a href="index.html">トップ</a><span>/</span>湯めぐり帳</nav>
 
 <section class="art-hero">
   <div class="art-hero-in">
     <h1 class="art-hero-title"><b class="ph">湯めぐり帳</b></h1>
-    <p class="art-hero-lead"><span>入った温泉に、</span><span>はんこを押して残します。</span></p>
+    <p class="art-hero-lead"><span>入った湯にはんこを押して、</span><span>行ってみたい湯も残せます。</span></p>
   </div>
 </section>
 
 <main class="art-body">
   <div class="yu-modosu" id="yuModosu" hidden><p id="yuMsg" role="status"></p><button type="button" class="yu-btn" id="yuTasu" hidden>この帳面に戻す</button></div>
+  <h2 class="yu-h">入った湯</h2>
+  <p class="yu-kazu"><b id="yuKazu">0</b><span>／<!--yz:yukazu-->100<!--/yz:yukazu--> か所</span></p>
   <ul class="yu-cho" id="yuCho" hidden></ul>
-  <p class="art-p" id="yuKara">まだ、はんこがありません。温泉地のページの「湯ふだ」にはんこを押すと、ここに並びます。</p>
+  <p class="art-p" id="yuKara">入ったことのある温泉はありますか。温泉地のページにある「湯ふだ」で丸を押すと、ここにはんこが並びます。</p>
+  <ul class="yu-chiho" id="yuChiho"><!--yz:yuchiho--><li data-p="北海道"><span>北海道</span><span><b>0</b>／8</span></li><li data-p="宮城県 山形県 岩手県 福島県 秋田県 青森県"><span>東北</span><span><b>0</b>／24</span></li><li data-p="栃木県 神奈川県 群馬県"><span>関東</span><span><b>0</b>／12</span></li><li data-p="富山県 山梨県 岐阜県 新潟県 石川県 福井県 長野県 静岡県"><span>中部</span><span><b>0</b>／23</span></li><li data-p="兵庫県 和歌山県 奈良県 山口県 島根県 徳島県 愛媛県 香川県 鳥取県"><span>近畿・四国・中国</span><span><b>0</b>／15</span></li><li data-p="佐賀県 大分県 熊本県 長崎県 鹿児島県"><span>九州</span><span><b>0</b>／18</span></li><!--/yz:yuchiho--></ul>
+  <h2 class="yu-h">行ってみたい湯</h2>
+  <ul class="yu-ikitai" id="yuIki" hidden></ul>
+  <p class="art-p" id="yuIkiKara">気になる温泉地のページで「行ってみたい湯に残す」を押すと、ここにたまります。</p>
   <p class="art-p"><a href="onsen-list.html">温泉地一覧から探す</a></p>
+  <p class="art-p"><a href="index.html#shindan">診断で合う湯を見つける</a></p>
   <section id="yuUtsushi" hidden>
     <h2>写しをとっておく</h2>
     <p class="art-p">はんこは、いまお使いのブラウザの中だけに残ります。ブラウザのデータを消したり、スマホを替えたりすると消えます。写しのリンクをとっておけば、開いてはんこを戻せます。</p>
     <button type="button" class="yu-btn" id="yuCopy">写しのリンクをコピーする</button>
     <input class="yu-url" id="yuUrl" readonly aria-label="写しのリンク" hidden>
     <p class="art-note" id="yuKekka" role="status"></p>
-    <p class="art-note">リンクには、はんこを押した温泉地の記録が入ります。ほかの人に送ると、その人にも見えます。写しのあとに押したはんこは、とり直すと入ります。</p>
+    <p class="art-note">リンクには、はんこを押した温泉地の記録が入ります。ほかの人に送ると、その人にも見えます。写しのあとに押したはんこは、とり直すと入ります。「行ってみたい湯」は、写しに入りません。</p>
   </section>
   <p class="art-note">記録の扱いは<a href="privacy.html">プライバシーポリシー</a>に、温泉地の情報の出典は各温泉地のページにあります。</p>
   <noscript><p class="art-p">湯めぐり帳を使うには、ブラウザの JavaScript を有効にしてください。</p></noscript>
 </main>
 
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とするものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>
 <footer class="art-footer">
   <nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="quiz.html">温泉クイズ</a><a href="yumeguri.html">湯めぐり帳</a><a href="about.html">ゆずかんについて</a><a href="yuzukan-kun.html">ゆずかんくん</a><a href="faq.html">よくある質問</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
   <p>© 2026 ゆずかん</p>
@@ -84,6 +94,6 @@
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
 })();
 </script>
-<script src="js/yumeguri.js?v=2"></script>
+<script src="js/yumeguri.js?v=3"></script>
 </body>
 </html>

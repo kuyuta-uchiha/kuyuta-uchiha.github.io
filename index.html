@@ -158,6 +158,8 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rother-place-link:hover{border-color:var(--sage);color:var(--cream);}
 .rbook-head{font-size:16px;font-weight:700;color:var(--ink);margin:18px 0 12px;line-height:1.6;}
 .pr-tag{display:inline-block;margin-left:10px;padding:0 7px;border:1px solid currentColor;border-radius:3px;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1.5;vertical-align:1px;}
+.rbook-s{font-size:16px;line-height:1.8;color:#5a3e1a;margin:-6px 0 14px;}
+.rother-hito{flex-basis:100%;font-size:15px;line-height:1.8;color:#5a3e1a;margin:0 0 10px;}.rother-hito span{display:inline-block;}
 .rbook-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;opacity:0;}
 /* 結果の画面のボタンは、すべて同じ大きさ（2列のます目、高さ54px）にそろえる */
 .rbook-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:4px 8px;font-size:15px;line-height:1.4;letter-spacing:.5px;transition:background .2s;}
@@ -451,13 +453,6 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         <div class="rsense-badge" id="rSense"></div>
         <div class="rcopy" id="rCopy"></div>
         <p class="rnote" id="rNote" hidden></p>
-        <div class="res-share">
-          <button class="share-main" type="button" onclick="shareMain()">友だちに送る</button>
-          <button class="share-btn" type="button" onclick="shareLine()">LINE</button>
-          <button class="share-btn" type="button" onclick="shareX()">X</button>
-          <button class="share-btn" type="button" onclick="shareCopy()">コピー</button>
-          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
-        </div>
         <div class="rwhy" id="rWhy"></div>
         <div class="rplace-block">
           <div>
@@ -473,10 +468,18 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <div class="rnear-list" id="rNearList"></div>
         </div>
         <p class="rbook-head">宿をさがす<span class="pr-tag" title="広告">PR</span></p>
+        <p class="rbook-s">開いた先で「<span id="rBookNa">温泉地の名前</span>」と入れると、宿を探せます。</p>
         <div class="rbook-row" id="rBookRow">
           <a class="rbook-btn" id="rBookJal" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE" target="_blank" rel="sponsored nofollow noopener">じゃらん</a>
           <a class="rbook-btn" id="rBookRakuten" href="https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F" target="_blank" rel="sponsored nofollow noopener">楽天トラベル</a>
           <a class="rbook-btn" id="rBookIkyu" href="https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE" target="_blank" rel="sponsored nofollow noopener">一休.com</a>
+        </div>
+        <div class="res-share">
+          <button class="share-main" type="button" onclick="shareMain()">友だちに送る</button>
+          <button class="share-btn" type="button" onclick="shareLine()">LINE</button>
+          <button class="share-btn" type="button" onclick="shareX()">X</button>
+          <button class="share-btn" type="button" onclick="shareCopy()">コピー</button>
+          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
         </div>
         <p class="res-disclaimer">※この診断は泉質の特徴に基づく参考情報です。医療的効果を保証するものではありません。</p>
         <img src="img/yuzu-happy-mono.webp" alt="" width="640" height="640" style="width:120px;height:auto;display:block;margin:28px auto 16px;opacity:0;" id="yuzuHappy">
@@ -487,7 +490,6 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
   </div>
 </section>
 
-<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。</div>
 
 <section style="background:#fbf8f3;padding:28px 10vw 32px;">
   <details style="max-width:720px;margin:0 auto;">
@@ -610,33 +612,32 @@ const QUIZ_Q=["「単純温泉」の「単純」。どういう意味？", "pH�
 /* 今日の温泉豆知識（日付で1つずつ）。中身は _tools/senshitsu.json（出典つきで確認済みの泉質データ）から yz.py build が作る。手で書き足さない */
 /*yz:trivia*/
 const TRIVIA=[
-  {t:"単純温泉は、湯に溶けている成分の合計が1kgあたり1,000mgに満たず、湧き出すときの温度が25℃以上ある温泉です。成分が無いわけではなく、分類のうえでの名前です。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
-  {t:"単純温泉の話。湧出地で測ったpHが8.5以上なら「アルカリ性単純温泉」と呼ばれます。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
-  {t:"単純温泉の話。肌ざわりがやわらかく、刺激が少ない泉質と説明されています。",u:"articles/tanjun-onsen.html",l:"単純温泉の解説を読む"},
-  {t:"塩化物泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が塩化物イオンの温泉です。昔は「食塩泉」と呼ばれていました。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
-  {t:"塩化物泉の話。陽イオンの主成分によって、ナトリウム－、カルシウム－、マグネシウム－塩化物泉に分かれます。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
-  {t:"塩化物泉の話。日本では比較的多い泉質で、俗に「熱の湯」と呼ばれます。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
-  {t:"炭酸水素塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が炭酸水素イオンの温泉です。環境省の冊子は、俗にいう「美人の湯」と紹介しています。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
-  {t:"炭酸水素塩泉の話。旧泉質名は「重曹泉」と「重炭酸土類泉」。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
-  {t:"炭酸水素塩泉の話。名前の似た二酸化炭素泉（炭酸泉）とは、別の泉質です。",u:"articles/tansansuisoen-sen.html",l:"炭酸水素塩泉の解説を読む"},
-  {t:"硫酸塩泉は、湯に溶けている成分が1kgあたり1,000mg以上あり、陰イオンの主成分が硫酸イオンの温泉です。組み合わさる陽イオンによって、昔は別々の名前で呼ばれていました。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
-  {t:"硫酸塩泉の話。芒硝泉はナトリウム－、石膏泉はカルシウム－、正苦味泉はマグネシウム－硫酸塩泉のこと。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
-  {t:"硫酸塩泉の話。名前の似た硫黄泉とは、別の泉質です。",u:"articles/ryusanen-sen.html",l:"硫酸塩泉の解説を読む"},
-  {t:"二酸化炭素泉は、湯1kgに遊離二酸化炭素（炭酸ガス）が1,000mg以上溶けている温泉です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
-  {t:"二酸化炭素泉の話。入浴すると、全身に炭酸の泡がつきます。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
-  {t:"二酸化炭素泉の話。加温すると、炭酸ガスが抜けることがあります。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
-  {t:"含鉄泉は、湯1kgに鉄イオン（鉄（Ⅱ）と鉄（Ⅲ）の合計）を20mg以上含む温泉です。湧き出して空気にふれると鉄の酸化が進み、赤褐色になります。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
-  {t:"含鉄泉の話。旧泉質名は、鉄泉・炭酸鉄泉・緑礬泉。",u:"articles/gantetsu-sen.html",l:"含鉄泉の解説を読む"},
-  {t:"酸性泉は、湯1kgに水素イオンを1mg以上含む温泉です。日本温泉協会によると、ヨーロッパ諸国ではほとんど見られず、日本では各地で見られます。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
-  {t:"酸性泉の話。口にすると酸味があり、酸性が強いと肌にしみることがあります。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
-  {t:"酸性泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
-  {t:"含よう素泉は、湯1kgによう化物イオンを10mg以上含む温泉です。非火山性の温泉に多く、時間がたつと黄色く変色します。",u:"articles/ganyouso-sen.html",l:"含よう素泉の解説を読む"},
-  {t:"硫黄泉は、湯1kgに総硫黄を2mg以上含む温泉です。タマゴの腐敗臭に似たにおいは、硫化水素によるものです。日本では比較的多い泉質です。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
-  {t:"硫黄泉の話。硫黄型と硫化水素型に分かれます。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
-  {t:"硫黄泉の話。肌の弱い方は、入浴後に温水で洗い流したほうがよいとされています。",u:"articles/iou-sen.html",l:"硫黄泉の解説を読む"},
-  {t:"放射能泉は、湯1kgにラドンを111ベクレル（8.25マッヘ単位）以上含む温泉です。日本温泉協会は、その放射線量を「レントゲン等の放射線量よりずっと少ない量」と説明しています。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
-  {t:"放射能泉の話。8.25以上50マッヘ単位未満は「弱放射能」、50マッヘ単位以上は「放射能」と呼び分けます。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
-  {t:"放射能泉の話。色やにおいではなく、ラドンの量で決まる泉質です。",u:"articles/hoshano-sen.html",l:"放射能泉の解説を読む"},
+  {t:"湯が白くにごって見えるのは、細かい硫黄の粒が、湯の中に浮かんでいるからです。",u:"articles/hakudaku-riyu.html",l:"温泉が白くなる理由を読む"},
+  {t:"赤茶色の鉄の湯も、湧き出したときは無色透明に近いとされています。空気にふれて、だんだん色が変わります。",u:"articles/hakudaku-riyu.html",l:"温泉が白くなる理由を読む"},
+  {t:"黒い温泉があります。色のもとは、腐植質という成分といわれています。",u:"articles/hakudaku-riyu.html",l:"温泉が白くなる理由を読む"},
+  {t:"入ると、肌に小さな泡がつく温泉があります。俗に「泡の湯」と呼ばれます。",u:"articles/nisankatanso-sen.html",l:"二酸化炭素泉の解説を読む"},
+  {t:"湧いてから時間がたつと、黄色く変わっていく温泉があります。",u:"articles/ganyouso-sen.html",l:"含よう素泉の解説を読む"},
+  {t:"海の水のように、しょっぱい温泉があります。昔の名前は「食塩泉」です。",u:"articles/enkabutsu-sen.html",l:"塩化物泉の解説を読む"},
+  {t:"口にすると、すっぱい温泉があります。日本では各地で見られる、酸性泉です。",u:"articles/sansei-sen.html",l:"酸性泉の解説を読む"},
+  {t:"温泉はお湯の名前、銭湯はお店の名前。だから、温泉に入れる銭湯もあります。",u:"articles/onsen-sento-chigai.html",l:"温泉と銭湯の違いを読む"},
+  {t:"25℃より冷たくても、決められた成分をふくんでいれば、温泉です。",u:"articles/onsen-sento-chigai.html",l:"温泉と銭湯の違いを読む"},
+  {t:"「秘湯」が何のことか、法律には決まりがありません。",u:"articles/hiyu-toha.html",l:"秘湯とはを読む"},
+  {t:"冬至のゆず湯は、江戸時代の本にも出てきます。銭湯で「柚湯を焚く」と書かれています。",u:"articles/toji-yuzuyu.html",l:"冬至のゆず湯を読む"},
+  {t:"浴衣の合わせ方は、男の人も女の人も同じです。先に合わせるのは、右の布です。",u:"articles/yukata-kikata.html",l:"浴衣の着方を読む"},
+  {t:"草津の「湯もみ」は、水を足さずに熱い湯を冷ますために、考え出されました。",u:"onsen-kusatsu.html",l:"草津温泉のページを見る"},
+  {t:"伊香保の石段は365段。「1年365日、にぎわうように」という願いがこもっています。",u:"onsen-ikaho.html",l:"伊香保温泉のページを見る"},
+  {t:"有馬の金泉は、地下では透明です。空気にふれると、赤茶色に変わります。",u:"onsen-arima.html",l:"有馬温泉のページを見る"},
+  {t:"月岡の湯は緑色。天気や季節で少しずつ変わり、乳白色になる日もあります。",u:"onsen-tsukioka.html",l:"月岡温泉のページを見る"},
+  {t:"玉川温泉では、噴き出した湯が、幅3メートルの川になって流れます。",u:"onsen-tamagawa.html",l:"玉川温泉のページを見る"},
+  {t:"作並の湯壺は、岩山を割って谷底まで階段をつくり、できるまで8年かかったと伝わります。",u:"onsen-sakunami.html",l:"作並温泉のページを見る"},
+  {t:"三朝の湯のありかを教えたのは、白い狼を見のがした侍の夢だった、と伝わります。",u:"onsen-misasa.html",l:"三朝温泉のページを見る"},
+  {t:"道後温泉本館では、朝6時に太鼓が鳴ります。湯の一日の始まりです。",u:"onsen-dogo.html",l:"道後温泉のページを見る"},
+  {t:"城崎の湯は、足をけがしたコウノトリのいた所から見つかった、と伝わります。",u:"onsen-kinosaki.html",l:"城崎温泉のページを見る"},
+  {t:"鬼怒川の湯は、昔、日光にお参りする大名や僧侶だけが入れました。",u:"onsen-kinugawa.html",l:"鬼怒川温泉のページを見る"},
+  {t:"那須の湯は、森で白い鹿を追っていた狩人が見つけた、と伝わります。",u:"onsen-nasu.html",l:"那須温泉郷のページを見る"},
+  {t:"熱海の湯は、はじめ海の中に湧いていた、と伝わります。",u:"onsen-atami.html",l:"熱海温泉のページを見る"},
+  {t:"浅虫温泉では、卵をざるに入れて湯にひたすと、20分ほどで温泉たまごになります。",u:"onsen-asamushi.html",l:"浅虫温泉のページを見る"},
+  {t:"「どくさわ」という名前。金の出る場所を隠すために付けた、という話が残ります。",u:"onsen-dokusawa.html",l:"毒沢鉱泉のページを見る"},
 ];
 /*/yz:trivia*/
 (function(){
@@ -1044,9 +1045,9 @@ function displayResult(key,opt){
     // 選ばなかったほうの過ごし方を先に、同じ過ごし方のほかの所をあとに出す
     [[PLACE[plObj.k==='a'?'b':'a'],shuf(all.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',shuf(all.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
       const lbl=document.createElement('span');lbl.style.cssText='flex-basis:100%;font-size:15px;letter-spacing:2px;color:#5a3e1a;'+(i?'margin-top:8px;':'');lbl.textContent=g[0];otherEl.appendChild(lbl);
-      g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);});});
+      g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t);otherEl.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}
-  const q=encodeURIComponent(plObj.n);
+  document.getElementById('rBookNa').textContent=plObj.n;
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
   const brak=document.getElementById('rBookRakuten');if(brak)brak.href='https://rpx.a8.net/svt/ejp?a8mat=4BIWSA+E8M8MQ+2HOM+6KESY&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0eb4779e.5d30c5ba.0eb4779f.b871e4e3%2Fa26122205255_4BIWSA_E8M8MQ_2HOM_6KESY%3Fpc%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Ftravel.rakuten.co.jp%252F';
   const biku=document.getElementById('rBookIkyu');if(biku)biku.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+DFFZZM+1OK+5YRHE';
@@ -1131,6 +1132,7 @@ if(navToggle&&hdrNav){
   });
 }
 </script>
+<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。</div>
 <footer style="background:#1c1008;color:rgba(247,241,232,.72);padding:32px 48px;font-size:15px;line-height:2;text-align:center;">
   <p style="margin:0 0 8px;">本サイトの情報は一般的な入浴の参考情報です。病気の治癒・治療を目的とするものではありません。疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</p>
   <p style="margin:0 0 8px;">本サイトはアフィリエイト広告を利用しています。</p>

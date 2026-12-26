@@ -1,0 +1,1002 @@
+{
+ "asahidake": {
+  "densha": "旭川駅から路線バス「いで湯号」に乗ると、乗りかえなしで旭岳に着きます。",
+  "kuruma": "旭川北インターから約1時間20分です。旭川空港からは約60分です。",
+  "chui": "いで湯号は1日4往復です。出かける前に時刻を確かめてください。",
+  "src": "http://www.asahikawa-denkikidou.jp/asahidaek_line/",
+  "src_name": "旭川電気軌道「旭岳線」",
+  "src2": "https://asahidake.hokkaido.jp/ja/",
+  "src2_name": "大雪山旭岳ロープウェイ「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "shikotsu": {
+  "densha": "千歳駅から路線バスで約45分です。新千歳空港からのバスは約55分です。",
+  "kuruma": "道央道の千歳インターから、車で約35分です。",
+  "chui": "",
+  "src": "https://lake-shikotsu.jp/access.html",
+  "src_name": "支笏湖観光情報サイト「アクセス」",
+  "src2": "https://www.1000sai-chitose.or.jp/spot/detail_1062.html",
+  "src2_name": "千歳観光連盟",
+  "checked": "2026-12-26"
+ },
+ "jozankei": {
+  "densha": "札幌駅から直行バスで約60分です。地下鉄の真駒内駅から出る路線バスもあります。",
+  "kuruma": "札幌の中心部からは、車で約50分で着きます。",
+  "chui": "直行バスは予約制で、前日17時まで受け付けます。空席があれば予約なしでも乗れます。",
+  "src": "https://www.jotetsu.co.jp/bus/kappa_liner/index.html",
+  "src_name": "じょうてつバス「かっぱライナー号」",
+  "src2": "https://jozankei.jp/access/",
+  "src2_name": "定山渓観光協会「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "sounkyo": {
+  "densha": "旭川駅から特急で上川駅まで45分です。道北バスに乗りかえて約35分です。",
+  "kuruma": "旭川から約95分です。札幌からは上川層雲峡インターを通ります。",
+  "chui": "道北バスの時刻は2026年7月から変わりました。新しい時刻表を確かめてください。",
+  "src": "https://sounkyo.net/go/detail.html?content=62",
+  "src_name": "層雲峡観光協会「アクセス」",
+  "src2": "https://sounkaku.co.jp/access/",
+  "src2_name": "層雲閣「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "toyako": {
+  "densha": "新千歳空港から特急を使って洞爺駅まで約1時間30分。駅からバスで約20分です。",
+  "kuruma": "札幌から国道230号で中山峠をこえて、約2時間10分です。",
+  "chui": "札幌から直行バスを使う場合は、予約が必要です。",
+  "src": "https://www.laketoya.com/access/",
+  "src_name": "洞爺湖温泉観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "tokachidake": {
+  "densha": "JR上富良野駅前から、町営バスで約45分です。",
+  "kuruma": "",
+  "chui": "町営バスは本数が少ないので、行きと帰りの時刻を先に確かめてください。",
+  "src": "https://www.kamifurano.jp/access/",
+  "src_name": "かみふらの十勝岳観光協会「交通・アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "niseko": {
+  "densha": "札幌駅から小樽駅へ。普通列車に乗りかえて、ニセコ駅まで約90分です。",
+  "kuruma": "札幌から国道230号を通って、約120分です。",
+  "chui": "列車は本数が少ないので、事前に時刻を確かめてください。",
+  "src": "https://www.niseko-ta.jp/knowledge/access/",
+  "src_name": "ニセコリゾート観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "noboribetsu": {
+  "densha": "札幌方面から特急で約1時間10分の登別駅へ。新千歳空港からは直行バスで約1時間です。",
+  "kuruma": "道央道の登別東インターから、温泉まで約6kmです。",
+  "chui": "新千歳空港からの直行バスは、予約が必要です。",
+  "src": "https://noboribetsu-spa.jp/access/",
+  "src_name": "登別国際観光コンベンション協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "asamushi": {
+  "densha": "青森駅から青い森鉄道で約20分。浅虫温泉駅を降りると、すぐ温泉街です。",
+  "kuruma": "青森自動車道の青森東インターから、国道4号で約15分です。",
+  "chui": "",
+  "src": "https://aomori-tourism.com/spot/detail_101.html",
+  "src_name": "青森県観光情報サイト",
+  "src2": "https://www.asamushi.com/access/",
+  "src2_name": "浅虫温泉「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "sukayu": {
+  "densha": "青森駅東口からJRバスで約1時間10分。新青森駅東口からは約1時間20分です。",
+  "kuruma": "東北道の青森中央インターから、約40分です。",
+  "chui": "冬の夜は途中のゲートが閉まります。無料送迎は宿泊者だけで、予約が必要です。",
+  "src": "https://sukayu.jp/access/",
+  "src_name": "酸ヶ湯温泉「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "furofushi": {
+  "densha": "JR五能線のウェスパ椿山駅から、列車の時刻に合わせた宿の送迎バスがあります。",
+  "kuruma": "青森や弘前からは、海沿いの国道101号を通ってください。",
+  "chui": "普通列車の送迎は予約が必要です。冬の新青森駅からの送迎は運行日が限られます。",
+  "src": "https://www.furofushi.com/access/",
+  "src_name": "不老ふ死温泉「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "yachi": {
+  "densha": "宿の無料送迎が1日1便。11〜3月は八戸駅13時45分発、4〜10月は青森駅13時30分発です。",
+  "kuruma": "",
+  "chui": "送迎は7日前までに電話で予約します。冬は車で通れなくなる道があります。",
+  "src": "https://yachionsen.com/wp/access/",
+  "src_name": "谷地温泉「アクセス」",
+  "src2": "https://www.yachionsen.com/news/%e2%80%bb%e8%bb%8a%e3%81%a7%e3%81%8a%e8%b6%8a%e3%81%97%e3%81%ae%e3%81%8a%e5%ae%a2%e6%a7%98%e3%81%af%e8%a6%81%e7%a2%ba%e8%aa%8d%e2%80%bb%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e9%9d%92/",
+  "src2_name": "谷地温泉「青森県内交通規制情報」",
+  "checked": "2026-12-26"
+ },
+ "amihara": {
+  "densha": "盛岡駅西口から、休暇村の無料送迎バスで約1時間です。宿に泊まる人が対象です。",
+  "kuruma": "東北道の盛岡インターから約40分、滝沢インターから約35分です。",
+  "chui": "送迎は前日17時までに電話で予約します。冬はスタッドレスタイヤなどが必要です。",
+  "src": "https://www.qkamura.or.jp/iwate/access/",
+  "src_name": "休暇村岩手網張温泉「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "sukawa": {
+  "densha": "JR一ノ関駅から、岩手県交通の路線バス須川温泉線があります。冬は運休です。",
+  "kuruma": "東北道の一関インターから約42km、車で約57分です。",
+  "chui": "バスも宿も、冬は休みです。2026年の営業は11月3日で終わりました。",
+  "src": "https://www.ichitabi.jp/stay/onsen/sukawa.html",
+  "src_name": "一関市観光協会「須川高原温泉」",
+  "src2": "https://sukawaonsen.jp/",
+  "src2_name": "須川高原温泉",
+  "checked": "2026-12-26"
+ },
+ "namari": {
+  "densha": "東北新幹線の新花巻駅や花巻駅から、花巻南温泉峡の無料送迎バスがあります。",
+  "kuruma": "東北道の花巻南インターからは、車で約20分です。",
+  "chui": "送迎バスの時刻や予約のしかたは、出かける前に宿に確かめてください。",
+  "src": "https://namari-onsen-ryokan.com/access/",
+  "src_name": "鉛温泉 藤三旅館「アクセス」",
+  "src2": "https://www.kanko-hanamaki.ne.jp/spa/article.php?p=255",
+  "src2_name": "花巻観光協会",
+  "checked": "2026-12-26"
+ },
+ "hanamaki": {
+  "densha": "花巻温泉へは、新花巻駅や花巻駅から無料送迎バスがあります。新花巻から約20〜30分です。",
+  "kuruma": "東北道の花巻インターから、花巻温泉まで約5分です。",
+  "chui": "無料送迎バスは完全予約制です。予約がないと走りません。",
+  "src": "https://www.hanamakionsen.co.jp/access/",
+  "src_name": "花巻温泉「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "aone": {
+  "densha": "仙台駅から路線バスで川崎町へ行き、町民バスの青根前川線に乗りかえます。",
+  "kuruma": "",
+  "chui": "町民バスは平日だけです。土日祝と年末年始は走りません。",
+  "src": "https://www.town.kawasaki.miyagi.jp/soshiki/chomin/314.html",
+  "src_name": "川崎町「町民バス路線図」",
+  "src2": "https://www.town.kawasaki.miyagi.jp/soshiki/chishin/525.html",
+  "src2_name": "川崎町「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "akiu": {
+  "densha": "仙台駅前8番のりばから、宮城交通の路線バスで約55分です。",
+  "kuruma": "東北道の仙台南インターからは、車で約15分です。",
+  "chui": "",
+  "src": "https://akiusato.jp/kannai/pdf/jikoku_miyako.pdf",
+  "src_name": "宮城交通「秋保線 時刻表」",
+  "src2": "https://akiusato.jp/kannai/access01.html",
+  "src2_name": "秋保・里センター「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "sakunami": {
+  "densha": "仙台駅からJR仙山線で作並駅まで約40分。仙台市営バスなら約50分です。",
+  "kuruma": "東北道の仙台宮城インターから、国道48号で約25分です。",
+  "chui": "駅からの送迎バスは宿ごとに違います。事前の予約が必要な宿もあります。",
+  "src": "https://www.sakunami-spa.jp/access",
+  "src_name": "作並温泉旅館組合「アクセス」",
+  "src2": "https://ichinobo.com/sakunami/access/",
+  "src2_name": "ゆづくしSalon一の坊「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "naruko": {
+  "densha": "仙台駅から新幹線で古川駅まで約15分。陸羽東線で鳴子温泉駅まで約45分です。",
+  "kuruma": "東北道の古川インターから、国道47号で約28.5kmです。",
+  "chui": "陸羽東線の鳴子温泉から新庄の間は運休中で、代わりのバスが走っています。",
+  "src": "https://www.naruko.gr.jp/%e4%ba%a4%e9%80%9a%e3%83%bb%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/",
+  "src_name": "鳴子温泉郷観光協会「交通・アクセス」",
+  "src2": "https://narukoonsenkyo.web.fc2.com/JR-rikutousen/index.html",
+  "src2_name": "鳴子温泉郷観光協会「陸羽東線の運休」",
+  "checked": "2026-12-26"
+ },
+ "tamagawa": {
+  "densha": "秋田新幹線の田沢湖駅から、路線バスで約80分です。冬は新玉川温泉行きのバスになります。",
+  "kuruma": "盛岡インターから国道46号と341号を通ります。冬は車で入れません。",
+  "chui": "玉川温泉は11月30日から4月15日まで休業です。冬の新玉川温泉へは路線バスだけです。",
+  "src": "https://tazawako-kakunodate.com/access/",
+  "src_name": "田沢湖・角館観光協会「アクセス」",
+  "src2": "https://www.shintamagawa.jp/access/",
+  "src2_name": "新玉川温泉「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "natsuse": {
+  "densha": "秋田新幹線の角館駅から、宿の無料送迎車で約30分です。送迎は予約制です。",
+  "kuruma": "盛岡インターから約90分、秋田道の協和インターから約60分です。",
+  "chui": "12月下旬から3月下旬は交通規制があり、車で来た人も送迎車に乗りかえます。",
+  "src": "https://taenoyu.com/miyakowasure/access/",
+  "src_name": "夏瀬温泉 都わすれ「アクセス」",
+  "src2": "https://taenoyu.com/miyakowasure/",
+  "src2_name": "夏瀬温泉 都わすれ 公式サイト",
+  "checked": "2026-12-26"
+ },
+ "nyuto": {
+  "densha": "秋田新幹線の田沢湖駅から、羽後交通の路線バス乳頭線に乗って約45分です。",
+  "kuruma": "盛岡インターから国道46号と341号を通り、田沢湖高原温泉を経由します。",
+  "chui": "宿によって降りるバス停が違います。冬の車は冬用タイヤが必要です。",
+  "src": "https://www.qkamura.or.jp/nyuto/access/",
+  "src_name": "休暇村乳頭温泉郷「交通アクセス」",
+  "src2": "https://tazawako-kakunodate.com/access/",
+  "src2_name": "田沢湖・角館観光協会「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "ginzan": {
+  "densha": "山形新幹線の大石田駅から、路線バスの銀山はながさ号で約40分です。",
+  "kuruma": "東北中央道の尾花沢インターから、約30分です。",
+  "chui": "3月7日までの冬は、車は大正ろまん館に停めてシャトルバスへ。路線バスの人も、事前の入場予約が無いと、乗りかえを案内されることがあります。",
+  "src": "https://ginzan-artmuseum.com/access/",
+  "src_name": "尾花沢市銀山温泉マイカー規制実証事業事務局「アクセス」",
+  "src2": "https://www.ginzanonsen.jp/winter/2026/",
+  "src2_name": "銀山温泉組合「冬の銀山温泉」",
+  "checked": "2026-12-26"
+ },
+ "zao": {
+  "densha": "山形新幹線の山形駅から、バスで蔵王温泉バスターミナルまで約40分です。",
+  "kuruma": "山形蔵王インターから約30分、山形上山インターからは約20分です。",
+  "chui": "冬は雪道になります。車はスタッドレスタイヤで出かけてください。",
+  "src": "https://www.zao-kokusaihotel.jp/access/",
+  "src_name": "蔵王国際ホテル「アクセス」",
+  "src2": "https://www.oohira.co.jp/access/",
+  "src2_name": "最上高湯 善七乃湯「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "semi": {
+  "densha": "新庄駅から列車の代わりに走るバスで瀬見温泉駅へ。駅から歩いて約10分です。",
+  "kuruma": "新庄駅から車で向かう場合は、約15分で着きます。",
+  "chui": "陸羽東線は大雨の被害で運休中で、代行バスが走っています。",
+  "src": "https://town.mogami.lg.jp/data/upload/2026-12-01_13-22-34_6.pdf",
+  "src_name": "最上町「陸羽東線 代行バス時刻表」",
+  "src2": "http://yado-magoroku.com/access/",
+  "src2_name": "四季の宿まごろく「交通案内」",
+  "checked": "2026-12-26"
+ },
+ "namerikawa": {
+  "densha": "米沢駅からJR奥羽本線で峠駅まで約20分です。泊まる人は駅まで迎えがあります。",
+  "kuruma": "米沢市内から約50分、福島飯坂インターから約1時間です。",
+  "chui": "冬は休業します。迎えは8時から20時に峠駅へ着く電車が対象です。",
+  "src": "http://www.namegawa-fukushimaya.com/",
+  "src_name": "滑川温泉 福島屋 公式サイト",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "hijiori": {
+  "densha": "山形新幹線の終点、新庄駅で村営バスに乗ります。肘折温泉までは約55分です。",
+  "kuruma": "新庄市から国道47号と458号を通り、約40分です。",
+  "chui": "国道458号の寒河江と肘折の間は通行止めです。",
+  "src": "https://www.vill.ohkura.yamagata.jp/soshikikarasagasu/somuka/gyomuannai/19/1/668.html",
+  "src_name": "大蔵村「交通アクセス」",
+  "src2": "https://www.rokusuke.jp/map.html",
+  "src2_name": "肘折温泉の宿「交通案内」",
+  "checked": "2026-12-26"
+ },
+ "iizaka": {
+  "densha": "東北新幹線の福島駅で福島交通飯坂線に乗りかえ、約25分で飯坂温泉駅です。",
+  "kuruma": "東北道の福島飯坂インターから、国道13号と県道3号を通ります。",
+  "chui": "",
+  "src": "https://iizaka.com/access/",
+  "src_name": "飯坂温泉観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "takayu": {
+  "densha": "東北新幹線の福島駅から、福島交通のバスで約40分です。降りるのは高湯です。",
+  "kuruma": "東北道の福島西インターか福島飯坂インターから、約30分です。",
+  "chui": "磐梯吾妻スカイラインは、冬のあいだ通行止めです。",
+  "src": "https://www.f-kankou.jp/modelcourse/35545",
+  "src_name": "福島市観光ノート「高湯温泉」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "nakanosawa": {
+  "densha": "郡山駅からJR磐越西線で猪苗代駅へ。駅から中ノ沢温泉行きのバスで約30分です。",
+  "kuruma": "磐越道の猪苗代磐梯高原インターから、約30分です。",
+  "chui": "",
+  "src": "https://www.bandaisan.or.jp/tag/nakanosawa_onsen/",
+  "src_name": "猪苗代観光協会「中ノ沢温泉」",
+  "src2": "https://hirasawaya.net/access/",
+  "src2_name": "平澤屋旅館「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "hinoemata": {
+  "densha": "浅草駅から東武線などで会津田島駅へ。そこから会津バスで約1時間30分です。",
+  "kuruma": "西那須野塩原インターか白河インターから、約2時間です。",
+  "chui": "冬は通行止めになる道があります。出かける前に村の交通情報を確かめてください。",
+  "src": "https://www.fukushima-iju.jp/city/HINOEMATA",
+  "src_name": "福島県移住ポータル「檜枝岐村」",
+  "src2": "https://www.oze-info.jp/news-cat/traffic/",
+  "src2_name": "尾瀬檜枝岐温泉観光協会「交通」",
+  "checked": "2026-12-26"
+ },
+ "okukinu": {
+  "densha": "鬼怒川温泉駅から日光市営バスで約1時間40分、女夫渕から歩くか宿の送迎です。",
+  "kuruma": "女夫渕の駐車場まで行けます。その先は一般の車は入れません。",
+  "chui": "送迎は予約制です。冬に歩く場合は登山の装備が必要です。",
+  "src": "https://www.city.nikko.lg.jp/soshiki/6/1028/8/628.html",
+  "src_name": "日光市「奥鬼怒温泉」",
+  "src2": "https://www.8tyo-no-yu.co.jp/access/",
+  "src2_name": "八丁の湯「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "kinugawa": {
+  "densha": "浅草駅から東武鉄道の特急に乗ると、鬼怒川温泉駅まで約2時間で着きます。",
+  "kuruma": "日光宇都宮道路の今市インターから、約25分です。",
+  "chui": "特急に乗るには、運賃のほかに特急料金がかかります。",
+  "src": "https://www.mikazuki.co.jp/kinugawa/access/",
+  "src_name": "日光きぬ川スパホテル三日月「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "nasu": {
+  "densha": "東北新幹線の那須塩原駅から、路線バスで約50分。那須湯本で降ります。",
+  "kuruma": "東北道の那須インターから、車で約20分です。",
+  "chui": "",
+  "src": "https://www.spa.or.jp/search_p/detail_p/?F_ID=90640",
+  "src_name": "日本温泉協会「那須湯本」",
+  "src2": "https://nigoriyu-sankai.com/access.html",
+  "src2_name": "旅館 山快「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "ikaho": {
+  "densha": "JR渋川駅から関越交通バスで約25分。高崎駅からは群馬バスで約1時間20分です。",
+  "kuruma": "関越道の渋川伊香保インターから、約20分です。",
+  "chui": "",
+  "src": "http://www.city.shibukawa.lg.jp/kankou-site/shisei/000233/000235/p000133.html",
+  "src_name": "渋川市「交通アクセス」",
+  "src2": "https://www.ikaho-kankou.com/access/",
+  "src2_name": "渋川伊香保温泉観光協会「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "oigami": {
+  "densha": "JR沼田駅からバスで約50分、上越新幹線の上毛高原駅からは約70分です。",
+  "kuruma": "関越道の沼田インターから、車で約20分です。",
+  "chui": "一部の宿の無料送迎バスは、前日16時までの予約制です。",
+  "src": "https://www.oigami.net/access/",
+  "src_name": "老神温泉観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "kusatsu": {
+  "densha": "上野駅から特急で長野原草津口駅へ約2時間30分。駅からJRバスで約25分です。",
+  "kuruma": "関越道の渋川伊香保インターから、約1時間30分です。",
+  "chui": "草津と万座を結ぶ志賀草津道路は、冬のあいだ通れません。",
+  "src": "https://www.kusatsu-onsen.ne.jp/access/train.php",
+  "src_name": "草津温泉観光協会「アクセス」",
+  "src2": "https://www.hotel-sakurai.co.jp/access/",
+  "src2_name": "ホテル櫻井「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "shima": {
+  "densha": "JR中之条駅から路線バスで約40分。東京駅からは高速バスで約3時間30分です。",
+  "kuruma": "関越道の渋川伊香保インターから、約40分です。",
+  "chui": "上毛高原駅からは四万温泉への路線バスがありません。",
+  "src": "https://nakanojo-kanko.jp/access/",
+  "src_name": "中之条町観光協会「アクセス」",
+  "src2": "https://www.sekizenkan.co.jp/access/",
+  "src2_name": "積善館「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "shiriaki": {
+  "densha": "JR長野原草津口駅からバスで約35分、花敷温泉で降りて歩いて約10分です。",
+  "kuruma": "関越道の渋川伊香保インターから、約90分です。",
+  "chui": "川の湯は、増水や水温の低下で入れないことがあります。",
+  "src": "https://gunma-kanko.jp/spots/706",
+  "src_name": "群馬県の観光サイト「尻焼温泉」",
+  "src2": "https://hoshigaokasanso.com/access",
+  "src2_name": "星ヶ岡山荘「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "hoshi": {
+  "densha": "上毛高原駅から路線バスで猿ヶ京へ。町営バスに乗りかえて、約15分で法師温泉です。",
+  "kuruma": "関越道の月夜野インターか、湯沢インターで降ります。",
+  "chui": "町営バスは午前2便、午後2便だけです。冬は車に滑り止めの用意を。",
+  "src": "https://hoshi-onsen.com/access/",
+  "src_name": "法師温泉 長寿館「アクセス」",
+  "src2": "https://www.enjoy-minakami.jp/access/",
+  "src2_name": "みなかみ町観光協会「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "manza": {
+  "densha": "上野駅から特急で長野原草津口駅へ。吾妻線に乗りかえ、万座・鹿沢口駅からバスで約40分です。",
+  "kuruma": "関越道の渋川伊香保インターから万座ハイウェー経由で、約1時間50分です。",
+  "chui": "冬は草津や志賀高原からの道が通行止めです。車は万座ハイウェーを通ります。",
+  "src": "https://www.manzanc.jp/access",
+  "src_name": "万座しぜん情報館「経路案内」",
+  "src2": "https://www.manza.co.jp/access/",
+  "src2_name": "万座温泉 日進舘「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "hakone": {
+  "densha": "新宿駅から小田急ロマンスカーに乗ると、乗りかえなしで箱根湯本駅まで約85分です。",
+  "kuruma": "",
+  "chui": "",
+  "src": "http://www.hakoneyumoto.com/access/",
+  "src_name": "箱根湯本観光協会「交通案内」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "yugawara": {
+  "densha": "東京駅から新幹線と東海道線で湯河原駅まで約60分。公園の湯へは駅からバスで約10分です。",
+  "kuruma": "東京から小田原厚木道路を通って、約2時間です。",
+  "chui": "",
+  "src": "https://www.town.yugawara.kanagawa.jp/site/yugawara-loc/22541.html",
+  "src_name": "湯河原町「湯河原町へのアクセス」",
+  "src2": "https://www.town.yugawara.kanagawa.jp/soshiki/8/1316.html",
+  "src2_name": "湯河原町「車でのアクセス情報」",
+  "checked": "2026-12-26"
+ },
+ "sakihana": {
+  "densha": "新潟駅から乗りかえ1回で、最短60分ほど。磐越西線の咲花駅からは歩いて約2分です。",
+  "kuruma": "磐越道の安田インターから、約10分です。",
+  "chui": "",
+  "src": "https://niigata-kankou.or.jp/spot/detail_11347.html",
+  "src_name": "にいがた観光ナビ「咲花温泉」",
+  "src2": "https://www.issuisou.com/access/",
+  "src2_name": "咲花温泉 一水荘「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "seki": {
+  "densha": "えちごトキめき鉄道の関山駅から、妙高市営の関・燕温泉線バスに乗ります。",
+  "kuruma": "",
+  "chui": "市営バスは本数が少なく、朝の始発は土日祝と年末年始に運休します。",
+  "src": "https://www.city.myoko.niigata.jp/fs/2/8/5/9/6/8/_/R8_03_sekitsubame.pdf",
+  "src_name": "妙高市「関・燕温泉線 時刻表」",
+  "src2": "https://www.city.myoko.niigata.jp/docs/892.html",
+  "src2_name": "妙高市「市営バス」",
+  "checked": "2026-12-26"
+ },
+ "tsukioka": {
+  "densha": "新潟駅から直通バスで約60分です。新発田駅からの直通バスなら約25分です。",
+  "kuruma": "日本海東北道の豊栄新潟東港インターが最寄りです。",
+  "chui": "新潟駅からの直通バスは、13時と15時30分の1日2本です。",
+  "src": "https://www.tsukiokaonsen.gr.jp/access/",
+  "src_name": "月岡温泉旅館組合「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "matsunoyama": {
+  "densha": "ほくほく線のまつだい駅から、バスで約30分、タクシーなら約20分です。",
+  "kuruma": "東京からは関越道の塩沢石打インターを通り、約3時間です。",
+  "chui": "冬は道に雪があります。車はスタッドレスタイヤが必要です。",
+  "src": "https://www.matsunoyama.com/%e6%9d%be%e4%b9%8b%e5%b1%b1%e3%81%b8%e3%81%ae%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9",
+  "src_name": "松之山温泉「松之山へのアクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "unazuki": {
+  "densha": "北陸新幹線の黒部宇奈月温泉駅で降りて、富山地方鉄道の電車に乗りかえ約25分です。",
+  "kuruma": "北陸道の黒部インターから、約20分です。",
+  "chui": "",
+  "src": "https://www.unazuki-onsen.com/access",
+  "src_name": "宇奈月温泉「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "yamashiro": {
+  "densha": "金沢駅から北陸新幹線で加賀温泉駅へ最速16分。駅からは路線バスで約12分です。",
+  "kuruma": "車なら加賀温泉駅から山代温泉まで約10分です。",
+  "chui": "",
+  "src": "https://www.tabimati.net/access/inside_1_14_3.html",
+  "src_name": "加賀温泉郷「アクセス」",
+  "src2": "https://yamashiro-spa.or.jp/access/",
+  "src2_name": "山代温泉観光協会「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "yamanaka": {
+  "densha": "北陸新幹線の加賀温泉駅から路線バスで約30分、山中バスターミナルで降ります。",
+  "kuruma": "北陸道の加賀インターか片山津インターから、約30分です。",
+  "chui": "",
+  "src": "https://www.yamanaka-spa.or.jp/access/",
+  "src_name": "山中温泉観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "wakura": {
+  "densha": "金沢駅から特急で約1時間で和倉温泉駅へ。宿の送迎があるかは予約のときに確認を。",
+  "kuruma": "のと里山海道の和倉インターから、温泉街まで約5分です。",
+  "chui": "能登半島地震の影響で、休んでいる宿があります。",
+  "src": "https://www.kaibo.co.jp/access/",
+  "src_name": "ホテル海望「アクセス」",
+  "src2": "https://www.wakura.or.jp/access/",
+  "src2_name": "和倉温泉観光協会「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "awara": {
+  "densha": "金沢駅から北陸新幹線で芦原温泉駅へ約30分。駅からバスかタクシーで約10分です。",
+  "kuruma": "北陸道の金津インターから、車で約15分です。",
+  "chui": "",
+  "src": "https://awara.info/access",
+  "src_name": "あわら市観光協会「アクセス」",
+  "src2": "https://awara-turuya.jp/access/",
+  "src2_name": "あわら温泉 つるや「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "shimobe": {
+  "densha": "新宿駅から甲府駅を通って下部温泉駅まで、最短2時間15分。静岡駅からは特急で1時間10分です。",
+  "kuruma": "中部横断道の下部温泉早川インターから、約5分です。",
+  "chui": "",
+  "src": "https://shimobeonsen.jp/accessmap/",
+  "src_name": "下部温泉「アクセスマップ」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "masutomi": {
+  "densha": "中央線の韮崎駅から「増富温泉」行きのバスに約60分乗って、終点で降ります。",
+  "kuruma": "中央道の須玉インターから、約30分です。",
+  "chui": "",
+  "src": "https://www.hokuto-kanko.jp/spot/masutomino_yu/",
+  "src_name": "北杜市観光協会「増富の湯」",
+  "src2": "https://www.city.hokuto.yamanashi.jp/docs/1310.html",
+  "src2_name": "北杜市「民間バス路線 時刻表」",
+  "checked": "2026-12-26"
+ },
+ "kakeyu": {
+  "densha": "上田駅から千曲バスで約70分です。平日なら松本駅からもバスがあり、約50分です。",
+  "kuruma": "上信越道の東部湯の丸インターから、約40分です。",
+  "chui": "松本駅発の路線バスは土日祝が運休。代わりに上田と松本を結ぶ直行バスが通ります。",
+  "src": "https://www.kakeyu.or.jp/access.html",
+  "src_name": "鹿教湯温泉「アクセス」",
+  "src2": "https://www.city.ueda.nagano.jp/kotu/kurashi/kotsu/chiikikotsu/kotujoho/ueda_matsumoto_bus.html",
+  "src2_name": "上田市「上田-松本間直行バス」",
+  "checked": "2026-12-26"
+ },
+ "shibu": {
+  "densha": "長野駅から長野電鉄の特急で湯田中駅へ約45分。駅からはバスで約10分です。",
+  "kuruma": "上信越道の信州中野インターから、約20分です。",
+  "chui": "",
+  "src": "https://www.shibuhotel.com/access/",
+  "src_name": "渋温泉 渋ホテル「交通案内」",
+  "src2": "https://kanaguya.com/access/cartrain",
+  "src2_name": "渋温泉 金具屋「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "shirahone": {
+  "densha": "松本駅から上高地線で約30分の新島々駅へ。冬はそこから白骨温泉行きのバスに乗ります。",
+  "kuruma": "長野道の松本インターから、約50分です。",
+  "chui": "冬のダイヤは4月16日まで。新島々駅から白骨温泉へのバスは1日2本です。",
+  "src": "https://visitmatsumoto.com/spot/detail_1050.html",
+  "src_name": "松本市公式観光サイト「松本旅のしらべ」",
+  "src2": "https://www.alpico.co.jp/traffic/datas/files/2026/10/06/33003a29471919e2e1a0d5ec55a79bd86da0f0f9.pdf",
+  "src2_name": "アルピコ交通「冬期時刻表」",
+  "checked": "2026-12-26"
+ },
+ "dokusawa": {
+  "densha": "中央本線の下諏訪駅で降りて、そこからタクシーで約10分の場所にあります。",
+  "kuruma": "長野道の岡谷インターから、約10分です。",
+  "chui": "",
+  "src": "https://kaminoyu.com/information/access/",
+  "src_name": "毒沢鉱泉 神乃湯「交通アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "nakabusa": {
+  "densha": "穂高駅から中房温泉行きの定期バスがあります。走るのは4月下旬から11月上旬までです。",
+  "kuruma": "",
+  "chui": "今は県道が冬の閉鎖中です。宿へは歩いて約4時間かかります。",
+  "src": "https://nan-an.co.jp/nakabusa/",
+  "src_name": "南安タクシー「中房温泉行き定期バス」",
+  "src2": "https://nakabusa.com/access.html",
+  "src2_name": "中房温泉 公式サイト",
+  "checked": "2026-12-26"
+ },
+ "nozawa": {
+  "densha": "北陸新幹線の飯山駅から、直通バスの野沢温泉ライナーで約25分で着きます。",
+  "kuruma": "上信越道の豊田飯山インターから、国道117号で約20kmです。",
+  "chui": "バスが新幹線と接続しない時間帯があります。時刻表を確かめてください。",
+  "src": "https://nozawakanko.jp/access/",
+  "src_name": "野沢温泉観光協会「アクセス」",
+  "src2": "https://ryokan-sakaya.co.jp/access.html",
+  "src2_name": "旅館さかや「アクセスマップ」",
+  "checked": "2026-12-26"
+ },
+ "bessho": {
+  "densha": "東京から新幹線で上田駅へ約1時間15分。上田電鉄別所線に乗り換えて約30分です。",
+  "kuruma": "上信越道の上田菅平インターから、約30分です。",
+  "chui": "",
+  "src": "https://www.bessho-spa.jp/acc.html",
+  "src_name": "別所温泉観光協会「交通のご案内」",
+  "src2": "https://www.city.ueda.nagano.jp/soshiki/kenko/4981.html",
+  "src2_name": "上田市「あいそめの湯アクセス」",
+  "checked": "2026-12-26"
+ },
+ "yudanaka": {
+  "densha": "東京駅から北陸新幹線で長野駅へ。長野電鉄に乗りかえ、あわせて約2時間15分です。",
+  "kuruma": "信州中野インターで降ります。東京からは約3時間30分です。",
+  "chui": "",
+  "src": "https://www.info-yamanouchi.net/access/",
+  "src_name": "山ノ内町オフィシャルサイト「交通アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "okuhida": {
+  "densha": "高山駅から路線バスで約1時間です。松本駅からはバスで約1時間30分です。",
+  "kuruma": "高山インターから国道158号で、約50分です。",
+  "chui": "冬は雪が多くなります。出かける前に道路の状況を確かめてください。",
+  "src": "https://okuhida.or.jp/access/",
+  "src_name": "奥飛騨温泉郷観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "gero": {
+  "densha": "名古屋駅からJRの特急ひだで、下呂駅まで約1時間30分です。東京や大阪からは名古屋で乗り換えます。",
+  "kuruma": "中央道の中津川インターから、約1時間です。",
+  "chui": "",
+  "src": "https://www.suimeikan.co.jp/access/",
+  "src_name": "下呂温泉 水明館「アクセス」",
+  "src2": "https://www.yunoshimakan.co.jp/access",
+  "src2_name": "下呂温泉 湯之島館「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "atami": {
+  "densha": "東京駅から東海道新幹線のひかりで約35分、こだまなら約50分で熱海駅です。",
+  "kuruma": "東京方面からは、車で約1時間30分です。",
+  "chui": "",
+  "src": "https://www.atamispa.com/access/",
+  "src_name": "熱海温泉ホテル旅館協同組合「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "shuzenji": {
+  "densha": "三島駅で伊豆箱根鉄道に乗り換え、修善寺駅まで約32分。駅からバスで約10分です。",
+  "kuruma": "東名の沼津インターから、有料道路を通って約30分です。",
+  "chui": "",
+  "src": "https://www.shuzenji-kankou.com/access2.html",
+  "src_name": "伊豆市観光協会修善寺支部「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "arima": {
+  "densha": "三宮駅から地下鉄と神戸電鉄で約30分です。大阪駅からは約1時間で着きます。",
+  "kuruma": "神戸の三宮から車で約30分、大阪からは約60分です。",
+  "chui": "",
+  "src": "https://www.arima-onsen.com/access/osaka",
+  "src_name": "有馬温泉観光協会「大阪からお越しの方」",
+  "src2": "https://www.hyoe.co.jp/access/",
+  "src2_name": "兵衛向陽閣「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "kinosaki": {
+  "densha": "大阪駅から特急こうのとりで約2時間40分、京都駅からは特急きのさきで約2時間20分です。",
+  "kuruma": "大阪から豊岡出石インターを通って、約2時間30分です。",
+  "chui": "冬は出かける前に、道路と鉄道の情報を確かめてください。",
+  "src": "https://kinosaki-spa.gr.jp/access/",
+  "src_name": "城崎温泉観光協会「交通案内」",
+  "src2": "https://kinosaki-spa.gr.jp/news/31003/",
+  "src2_name": "城崎温泉観光協会「冬期道路・公共交通機関情報」",
+  "checked": "2026-12-26"
+ },
+ "totsukawa": {
+  "densha": "近鉄の大和八木駅から湯泉地温泉まで、奈良交通バスで約4時間。新宮駅からは約2時間30分です。",
+  "kuruma": "五條インターから湯泉地温泉まで約90分。十津川温泉へはさらに約15分です。",
+  "chui": "八木からのバスは1日3便です。冬は北の天辻峠が凍ることがあります。",
+  "src": "https://www.vill.totsukawa.lg.jp/access/",
+  "src_name": "十津川村「アクセス」",
+  "src2": "https://www.vill.totsukawa.lg.jp/traveling_guide/blog/index.php?c=blog_view&pk=1642724877",
+  "src2_name": "十津川村観光サイト「よくあるご質問」",
+  "checked": "2026-12-26"
+ },
+ "kawayu": {
+  "densha": "新大阪駅から特急で紀伊田辺駅へ約2時間。駅から龍神バスで約1時間50分です。",
+  "kuruma": "紀勢道の上富田インターから、約1時間です。",
+  "chui": "",
+  "src": "https://fuziya.co.jp/access/",
+  "src_name": "川湯温泉 冨士屋「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "shirahama": {
+  "densha": "新大阪駅から特急くろしおで約2時間30分。白浜駅から白良浜へは路線バスで約15分です。",
+  "kuruma": "南紀白浜インターから、温泉街まで約8kmです。",
+  "chui": "",
+  "src": "https://www.shirahama-ryokan.jp/access/",
+  "src_name": "白浜温泉旅館協同組合「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "yunomi": {
+  "densha": "紀伊田辺駅から龍神バスで約100分です。新宮駅からはバスで約70分です。",
+  "kuruma": "紀勢道の上富田インターから、本宮町まで約1時間15分です。",
+  "chui": "",
+  "src": "https://www.adumaya.co.jp/freepage_23_1.html",
+  "src_name": "湯の峰温泉 あづまや「アクセス」",
+  "src2": "https://www.hongu.jp/access/osaka-hongu/",
+  "src2_name": "熊野本宮観光協会「京阪神から熊野本宮へ」",
+  "checked": "2026-12-26"
+ },
+ "ryujin": {
+  "densha": "JR紀伊田辺駅から龍神バスで約1時間20分です。大阪からは特急くろしおで紀伊田辺駅へ向かいます。",
+  "kuruma": "大阪の松原インターから、約2時間30分です。",
+  "chui": "高野山からのバスは季節運行です。冬のスカイラインは雪や凍結に注意してください。",
+  "src": "https://www.ryujin-kanko.jp/access/",
+  "src_name": "龍神観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "misasa": {
+  "densha": "JR倉吉駅から路線バスで約20分です。鳥取空港からはバスで約45分の倉吉駅で乗り換えます。",
+  "kuruma": "中国道の院庄インターから、約60分です。",
+  "chui": "",
+  "src": "https://misasaonsen.jp/access/",
+  "src_name": "三朝温泉観光協会「アクセス」",
+  "src2": "https://www.tottori-guide.jp/tourism/tour/view/178",
+  "src2_name": "鳥取県観光連盟 とっとり旅「河原風呂」",
+  "checked": "2026-12-26"
+ },
+ "yunotsu": {
+  "densha": "JR山陰線の温泉津駅から、大田市の生活バスで約5分。温泉前で降ります。",
+  "kuruma": "山陰道の温泉津インターから、約5分です。",
+  "chui": "バスは本数が限られ、1月1日から3日は全便運休します。",
+  "src": "https://www.kankou-shimane.com/spa/detail/42_yunotsu",
+  "src_name": "しまね観光ナビ「温泉津温泉」",
+  "src2": "https://www.city.oda.lg.jp/files/original/202603100853321003c47fb88.pdf",
+  "src2_name": "大田市「生活バス温泉津線時刻表」",
+  "checked": "2026-12-26"
+ },
+ "nagato-yumoto": {
+  "densha": "新山口駅から直行の乗合タクシーで約1時間。山口宇部空港からは約1時間20分です。",
+  "kuruma": "中国道の美祢インターから、約30分です。",
+  "chui": "空港からの便は予約制で金土日月の運行。JR美祢線は運休し代行バスです。",
+  "src": "https://yumotoonsen.com/",
+  "src_name": "長門湯本温泉公式観光サイト",
+  "src2": "https://www.otanisanso.co.jp/access/",
+  "src2_name": "大谷山荘「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "yuda": {
+  "densha": "新山口駅から約20分、山口宇部空港から約40分です。新山口駅からは防長交通のバスもあります。",
+  "kuruma": "中国道の山口インターか小郡インターから、約15分です。",
+  "chui": "",
+  "src": "https://yamaguchi-tourism.jp/spot/detail_12262.html",
+  "src_name": "山口県観光サイト「湯田温泉」",
+  "src2": "https://chuyakan.jp/access/",
+  "src2_name": "中原中也記念館「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "iya": {
+  "densha": "JR大歩危駅から、ホテル祖谷温泉の予約制の送迎で約30分です。送迎は1日1便です。",
+  "kuruma": "",
+  "chui": "送迎は大歩危駅15時10分発。宿泊日の前日までに電話で予約してください。",
+  "src": "https://www.iyaonsen.co.jp/access/",
+  "src_name": "ホテル祖谷温泉「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "konpira": {
+  "densha": "岡山駅から瀬戸大橋線と土讃線で約60分。高松空港からはバスで約45分です。",
+  "kuruma": "高松道の善通寺インターから、約15分です。",
+  "chui": "",
+  "src": "https://www.kotohirakankou.jp/access/",
+  "src_name": "こんぴら観光まちづくり協会「交通アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "okudogo": {
+  "densha": "JR松山駅や松山市駅から路線バスで約40分。泊まる人は道後温泉駅から無料送迎バスもあります。",
+  "kuruma": "松山道の川内インターから、国道11号を通って約30分です。",
+  "chui": "無料送迎は泊まる人だけです。宿を朝に出る便は予約が必要です。",
+  "src": "https://www.okudogo.co.jp/access/",
+  "src_name": "奥道後 壱湯の守「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "dogo": {
+  "densha": "松山空港からリムジンバスで約43分。JR松山駅からは市内電車で約25分です。",
+  "kuruma": "",
+  "chui": "",
+  "src": "https://dogo.jp/access",
+  "src_name": "道後温泉公式サイト「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "ureshino": {
+  "densha": "博多駅から武雄温泉駅で新幹線に乗りかえて約60分。嬉野温泉駅から温泉街へは路線バスです。",
+  "kuruma": "長崎道の嬉野インターから、温泉街まで約5分です。",
+  "chui": "",
+  "src": "https://spa-u.net/shinkansen/",
+  "src_name": "嬉野温泉観光協会「嬉野温泉駅開業特設ページ」",
+  "src2": "https://spa-u.net/access/",
+  "src2_name": "嬉野温泉観光協会「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "takeo": {
+  "densha": "博多駅から特急で武雄温泉駅へ約1時間。駅から温泉街へは歩いて約10分です。",
+  "kuruma": "長崎道の武雄北方インターから、温泉街まで約5分です。",
+  "chui": "",
+  "src": "https://www.takeo-kk.net/access/",
+  "src_name": "武雄市観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "unzen": {
+  "densha": "長崎駅から電車で諫早駅へ約30分。諫早駅から雲仙まではバスで約80分です。",
+  "kuruma": "諫早駅の辺りから、車で約60分かかります。",
+  "chui": "路線バスは時刻の改正があります。乗る前に時刻表をご確認ください。",
+  "src": "https://www.unzen.org/access/",
+  "src_name": "雲仙観光局「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "obama": {
+  "densha": "長崎空港からバスで諫早へ約30分。諫早で乗りかえて、小浜まではバスで約50分です。",
+  "kuruma": "長崎道の諫早から、一般道で約40分です。",
+  "chui": "路線バスは時刻の改正があります。乗る前に時刻表をご確認ください。",
+  "src": "https://obama.or.jp/access/",
+  "src_name": "小浜温泉旅館組合「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "kurokawa": {
+  "densha": "熊本駅から九州横断バスで約3時間。博多駅からは高速バスで約2時間45分です。",
+  "kuruma": "阿蘇や湯布院、日田から、それぞれ車で約1時間です。",
+  "chui": "バスは前日までの予約制です。冬の車は冬用タイヤかチェーンが必要です。",
+  "src": "https://www.kurokawaonsen.or.jp/access/",
+  "src_name": "黒川温泉公式サイト「交通アクセス」",
+  "src2": "https://www.kurokawaonsen.or.jp/faq/",
+  "src2_name": "黒川温泉公式サイト「よくあるご質問」",
+  "checked": "2026-12-26"
+ },
+ "jigoku": {
+  "densha": "電車はJR立野駅が近く、駅から車で約20分。阿蘇くまもと空港からは車で約45分です。",
+  "kuruma": "熊本インターから国道57号を通って、約1時間です。",
+  "chui": "長陽駅への無料送迎は一般の宿泊客向けで、申し込みが必要です。タクシーも事前に予約を。",
+  "src": "https://jigoku-onsen.co.jp/qa/",
+  "src_name": "地獄温泉 青風荘「Q&A」",
+  "src2": "https://jigoku-onsen.co.jp/access/",
+  "src2_name": "地獄温泉 青風荘「交通案内」",
+  "checked": "2026-12-26"
+ },
+ "hitoyoshi": {
+  "densha": "博多駅から新幹線と新八代からの高速バスで最短約1時間40分。熊本桜町からはバスで約1時間50分です。",
+  "kuruma": "熊本インターから人吉インターまで、約1時間です。",
+  "chui": "JR肥薩線は運休中で、電車では行けません。",
+  "src": "https://hitoyoshionsen.net/transportation/",
+  "src_name": "人吉温泉観光協会「交通機関時刻表」",
+  "src2": "https://www.city.hitoyoshi.lg.jp/shisei/yokoso_hitoyoshi/gaiyo_access/20116",
+  "src2_name": "人吉市「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "hirayama": {
+  "densha": "新大牟田駅から西鉄バスで南関へ約15分。産交バスに乗りかえて約30分です。",
+  "kuruma": "九州道の南関インターから約25分、植木インターからは約30分です。",
+  "chui": "バスは乗りかえがあります。新大牟田駅からタクシーなら約35分です。",
+  "src": "https://hirayama-onsen.jp/access/",
+  "src_name": "平山温泉観光協会「交通アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "yamaga": {
+  "densha": "新玉名駅から産交バスで山鹿へ約50分。熊本桜町バスターミナルからは約70分です。",
+  "kuruma": "九州自動車道の菊水インターから、車で約15分です。",
+  "chui": "",
+  "src": "https://yamaga-tanbou.jp/access/",
+  "src_name": "山鹿探訪なび「交通アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "sujiyu": {
+  "densha": "JR久大本線の豊後中村駅で降りて、筋湯温泉行きのバスに乗ると約50分です。",
+  "kuruma": "大分道の九重インターから、四季彩ロードを通って約30分です。",
+  "chui": "",
+  "src": "https://sujiyu-onsen.com/access/",
+  "src_name": "筋湯温泉観光協会「アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "nagayu": {
+  "densha": "大分駅から電車で豊後竹田駅へ60〜70分。駅から路線バスで30〜45分ほどです。",
+  "kuruma": "大分道の湯布院インターから約45分、光吉インターからは約40分です。",
+  "chui": "駅からのバスは本数が少なめです。時刻を先に確かめておきましょう。",
+  "src": "https://taketa.guide/qa/",
+  "src_name": "竹田市観光ツーリズム協会「Q&A」",
+  "src2": "https://taketa.guide/access/",
+  "src2_name": "竹田市観光ツーリズム協会「交通アクセス」",
+  "checked": "2026-12-26"
+ },
+ "beppu": {
+  "densha": "博多駅から特急で別府駅へ約2時間。大分空港からはバスで約50分から55分です。",
+  "kuruma": "福岡市内から高速道路を使って、約2時間です。",
+  "chui": "",
+  "src": "https://beppu-tourism.com/access/",
+  "src_name": "別府市の観光サイト「交通アクセス」",
+  "src2": "",
+  "src2_name": "",
+  "checked": "2026-12-26"
+ },
+ "yuhira": {
+  "densha": "由布院駅から電車で湯平駅へ約20分。駅から温泉街までは約4キロ、車で約10分です。",
+  "kuruma": "",
+  "chui": "湯平駅はタクシーが少なめです。宿の送迎か、タクシーの予約を確かめましょう。",
+  "src": "http://www.yunohira-onsen.jp/info-access.html",
+  "src_name": "湯平温泉観光案内所「交通アクセス」",
+  "src2": "https://yufuin.gr.jp/access/",
+  "src2_name": "由布市の観光サイト「アクセス」",
+  "checked": "2026-12-26"
+ },
+ "yufuin": {
+  "densha": "大分空港から直通バスで約55分。福岡の天神からは高速バスで約2時間20分です。",
+  "kuruma": "湯布院インターから町なかの宿まで、車で約10分です。",
+  "chui": "福岡からの高速バスは予約が必要です。",
+  "src": "https://kamenoibus.com/highway/",
+  "src_name": "亀の井バス「高速バス」",
+  "src2": "https://www.visit-oita.jp/spots/detail/9330",
+  "src2_name": "大分県観光情報サイト「ゆふいん山水館」",
+  "checked": "2026-12-26"
+ },
+ "ibusuki": {
+  "densha": "鹿児島中央駅から特急の指宿のたまて箱で約53分。普通列車なら約1時間10分です。",
+  "kuruma": "鹿児島中央駅の辺りから指宿駅まで、約1時間20分です。",
+  "chui": "指宿のたまて箱は全車指定席で、1日3往復です。",
+  "src": "https://www.city.ibusuki.lg.jp/main/uploads/toshi/docs/%EF%BC%88%E5%88%A5%E7%B4%99%E3%83%BC%EF%BC%94%EF%BC%89%E3%80%8C%E3%81%BF%E3%81%AA%E3%81%A8%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B9%E3%81%84%E3%81%B6%E3%81%99%E3%81%8D%E3%80%8D%E4%BA%A4%E9%80%9A%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E6%83%85%E5%A0%B1.pdf",
+  "src_name": "指宿市「交通アクセス情報」",
+  "src2": "https://www.kagoshima-kankou.com/access/movement",
+  "src2_name": "鹿児島県観光サイト「県内各エリアへ」",
+  "checked": "2026-12-26"
+ },
+ "kirishima": {
+  "densha": "鹿児島空港から霧島神宮アクセスバスに乗って約40分。丸尾の停留所で降ります。",
+  "kuruma": "九州道の溝辺鹿児島空港インターから、約30分です。",
+  "chui": "このバスは1日乗車券が必要です。1月1日から3日は運休します。",
+  "src": "https://www.kagoshima-kankou.com/guide/10092",
+  "src_name": "鹿児島県観光サイト「霧島温泉郷」",
+  "src2": "https://www.city-kirishima.jp/kirikan/kanko/bus/kirishimajingubus.html",
+  "src2_name": "霧島市「霧島神宮アクセスバス」",
+  "checked": "2026-12-26"
+ },
+ "fukiage": {
+  "densha": "鹿児島中央駅から鹿児島交通の伊作方面のバスへ。温泉郷は伊作バス停から東へ約3キロです。",
+  "kuruma": "指宿スカイラインの谷山インターから、車で約20分です。",
+  "chui": "バス停から温泉まで離れています。タクシーや宿の送迎を先に確かめましょう。",
+  "src": "https://www.kagoshima-kankou.com/guide/10809",
+  "src_name": "鹿児島県観光サイト「吹上温泉郷」",
+  "src2": "https://www.iwasaki-corp.com/kagoshima_kotsu/route-bus/bus-stop-information/",
+  "src2_name": "鹿児島交通「乗り場案内」",
+  "checked": "2026-12-26"
+ },
+ "myoken": {
+  "densha": "鹿児島空港から妙見路線バスが出ています。妙見石原荘まではバスで約23分です。",
+  "kuruma": "九州道の溝辺鹿児島空港インターから、約15分です。",
+  "chui": "空港からの路線バスは本数が少なめです。時刻を先にご確認ください。",
+  "src": "https://www.m-ishiharaso.com/access/",
+  "src_name": "妙見石原荘「アクセス」",
+  "src2": "https://www.city-kirishima.jp/kirikan/kanko/bus/myokenrosenbus.html",
+  "src2_name": "霧島市「妙見路線バスの運行について」",
+  "checked": "2026-12-26"
+ }
+}

@@ -1,0 +1,53 @@
+"""温泉地ページの「行き方と宿」。_tools/iki.json（公式で確かめた行き方）から作り、よくある質問の前に置く。
+
+- densha＝電車とバス、kuruma＝車、chui＝知らないと困ること、src＝確かめたページ、checked＝確かめた日
+- 宿のリンクは、そのページの横の欄（.booking-box）と同じものを使う。スマホでは横の欄を出さず、ここだけに出す（css/iro.css）
+<!--yz:iki--> の間は手で直さない。
+"""
+import html
+import json
+import re
+
+BLOCK = re.compile(r"[ \t]*<!--yz:iki-->.*?<!--/yz:iki-->\n?", re.S)
+MOKUJI = re.compile(r"\n?[ \t]*<!--yz:ikitoc-->.*?<!--/yz:ikitoc-->", re.S)
+ANCHOR = '<div class="faq-section"'
+e = html.escape
+
+
+def _date(d):
+    y, m, dd = d.split("-")
+    return f"{y}年{int(m)}月{int(dd)}日"
+
+
+def build(yz):
+    data = json.loads(yz.read("_tools/iki.json"))
+    n = 0
+    for ent in yz.onsen_entries():
+        url, name = ent["url"], ent["name"]
+        slug = url[len("onsen-"):-len(".html")]
+        s0 = yz.read(url)
+        s = MOKUJI.sub("", BLOCK.sub("", s0))
+        d = data.get(slug, {})
+        rows = "".join(f"<dt>{t}</dt><dd>{e(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k))
+        yado = re.search(r'<div class="booking-box">(.*?)</div>\s*(?:<p class="booking-hoka">.*?</p>|</aside>)', s, re.S)
+        assert yado and s.count(ANCHOR) == 1, f"{url}: 宿の欄か、よくある質問の置き場が無い"
+        links = "".join(re.findall(r'<a class="booking-link".*?</a>', yado[1], re.S))
+        hoka = re.search(r'<p class="booking-hoka">.*?</p>', s, re.S)
+        src = "、".join(f'<a href="{e(d[u])}" target="_blank" rel="noopener">{e(d[u + "_name"])}</a>' for u in ("src", "src2") if d.get(u))
+        midashi = f"{name}への行き方" if rows else f"{name}の宿"
+        block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
+                 + (f"      <dl>{rows}</dl>\n      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows else "")
+                 + f'      <div class="iki-yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
+                 f'        <p class="iki-yado-s">開いた先で「{e(name)}」と入れると、宿を探せます。</p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
+                 + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
+        i = s.index(ANCHOR)
+        i = s.rfind("\n", 0, i) + 1
+        s = s[:i] + block + s[i:]
+        k = s.index('<div class="booking-box">')   # 目次は、宿の欄のすぐ上にある
+        j = s.rfind("</a>", 0, k)
+        assert s.rfind('<div class="toc">', 0, j) > 0, f"{url}: 目次が無い"
+        s = s[:j + 4] + f'\n<!--yz:ikitoc-->      <a href="#iki">{e(midashi)}</a><!--/yz:ikitoc-->' + s[j + 4:]
+        if s != s0:
+            yz.write(url, s)
+        n += bool(rows)
+    return n

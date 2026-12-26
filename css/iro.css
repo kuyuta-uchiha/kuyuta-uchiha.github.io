@@ -90,7 +90,7 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 /* 一言は、ことばの途中で折らない（切れ目の <wbr> は yz.phrase_title が入れる） */
 .onsen-hito,.list-t,.nigori p{word-break:keep-all;overflow-wrap:anywhere;}
 .booking-hoka{font-size:15px;line-height:2.2;color:#5a3e1a;margin:16px 4px 0;}
-.booking-hoka a{display:inline-block;margin-left:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+.booking-hoka a{display:inline-block;margin-right:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
 /* 一覧の一言。泉質は、その下に小さく残す */
 .list-row.ari{flex-wrap:wrap;}
 .list-t{order:3;flex:0 0 100%;font-size:16px;line-height:1.8;margin-top:4px;}
@@ -108,3 +108,64 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 @media(max-width:800px){footer .ft-links{gap:4px 24px;}}
 /* 色の決まっていないリンクが、ブラウザの青のままにならないように */
 :where(a){color:#1c1008;}
+
+/* ---- 上の帯（2026-12-26）。どのページも「ゆずかん」の字と、右のメニューだけ。小さな印は置かない ---- */
+.art-hdr{background:#f7f1e8;padding:24px max(20px,calc((100vw - 1040px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(28,16,8,.1);}
+.art-hdr-logo{font-size:15px;letter-spacing:5px;color:#1c1008;text-decoration:none;}
+.art-hdr-logo:hover{color:#1c1008;text-decoration:none;}
+.nav-toggle{display:none;}
+#hdrNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;}
+#hdrNav a{color:#1c1008;text-decoration:none;font-size:15px;letter-spacing:1px;padding:4px 8px;white-space:nowrap;}
+#hdrNav a:hover{color:#1c1008;}
+.nav-sep{width:1px;height:14px;background:rgba(28,16,8,.2);align-self:center;margin:0 4px;}
+.nav-onsen{font-weight:700;}
+@media(max-width:900px){
+  .art-hdr{padding:20px 20px;flex-wrap:wrap;}
+  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:#1c1008;border-radius:2px;transition:transform .3s,opacity .3s;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  #hdrNav{order:3;width:100%;flex:none;max-height:0;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:flex-start;transition:max-height .3s ease;}
+  #hdrNav.open{max-height:640px;overflow-y:auto;border-top:1px solid rgba(28,16,8,.06);}
+  #hdrNav a{padding:14px 8px;font-size:16px;border-bottom:1px solid rgba(28,16,8,.05);display:block;width:100%;}
+  #hdrNav a:last-child{border-bottom:none;}
+  .nav-sep{display:none;}
+}
+header:not(.art-hdr) .logo-yuzu,#hdr .logo-yuzu{display:none;}
+.logo-name,.art-hdr-logo{letter-spacing:5px;font-weight:500;}
+header:not(#hdr){min-height:72px;box-sizing:border-box;}
+@media(max-width:900px){.art-hdr{padding-top:12px;padding-bottom:12px;}header:not(#hdr){padding-left:20px;padding-right:20px;}.art-hdr-logo{min-height:44px;display:inline-flex;align-items:center;}}
+/* ---- 温泉地ページ：景色の言葉が先、湯ふだはそのあと ---- */
+.art-wrap{font-weight:500;}
+.art-ue .art-lead{border:0;padding:0;margin:0 0 40px;}
+.art-wrap .hint-box,.art-note{border-radius:0;border-left-width:1px;}
+.art-wrap details,.art-wrap .booking-box{border-radius:2px;}
+.art-main li>a[style*="border-radius:20px"]{border-radius:2px!important;}
+/* 行き方と宿 */
+.yz-iki{margin-top:72px;}
+.yz-iki dl{margin:0;}
+.yz-iki dt{font-size:16px;line-height:1.8;color:#5a3e1a;}
+.yz-iki dd{margin:0 0 22px;font-size:17px;line-height:2;color:#1c1008;}
+.yz-iki .iki-src{font-size:15px;line-height:1.9;color:#5a3e1a;margin:0 0 40px;}
+.yz-iki .iki-src a,.yu-iki a{color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+.iki-yado{border:1px solid rgba(28,16,8,.2);padding:24px 20px;background:#fff;}
+.yz-iki .iki-yado .iki-yado-t{margin:0;font-size:18px;line-height:1.7;color:#1c1008;}
+.yz-iki .iki-yado .iki-yado-s{margin:4px 0 16px;font-size:16px;line-height:1.8;color:#5a3e1a;}
+.iki-yado-l{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.iki-yado-l .booking-link{margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:6px 8px;}
+.iki-yado .pr-tag{display:inline-block;margin-left:10px;padding:0 7px;border:1px solid currentColor;border-radius:3px;font-size:15px;line-height:1.5;}
+.yz-iki .booking-hoka{margin:16px 0 0;}
+@media(max-width:900px){.sidebar .booking-box,.sidebar .booking-hoka{display:none;}}
+@media(max-width:600px){.iki-yado-l{grid-template-columns:1fr;}}
+/* 行ってみたい湯 */
+.sq-card .yu-iki,.yu-iki{margin:24px 0 0;padding-top:14px;border-top:1px solid rgba(28,16,8,.12);font-size:15px;line-height:1.8;color:#5a3e1a;}
+.yu-iki[hidden]{display:none;}
+.yu-iki button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:16px;font-weight:500;color:#1c1008;text-decoration:underline;text-underline-offset:5px;cursor:pointer;}
+.yu-iki span{display:block;}
+/* 一覧の絞りこみ */
+@media(max-width:800px){.filters button,.filter-btn{min-height:44px;}}
+input::placeholder{color:#6b5f55;opacity:1;}
+.art-main .faq-section{margin-top:0;padding-top:0;border-top:0;}   /* 線は見出しの上の1本だけ */
+.yu-chiho li>span:last-child{white-space:nowrap;}.yu-chiho li>span:first-child{word-break:keep-all;overflow-wrap:anywhere;}
+.booking-hoka a:first-of-type{margin-left:16px;}

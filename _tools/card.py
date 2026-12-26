@@ -11,8 +11,10 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 液性の区分（環境省「鉱泉分析法指針（平成26年改訂）」。articles/ph-toha.html と同じ区切り）
 ZONES = [(0, 3, "酸性"), (3, 6, "弱酸性"), (6, 7.5, "中性"), (7.5, 8.5, "弱アルカリ性"), (8.5, 14, "アルカリ性")]
+HITO = re.compile(r"[ \t]*<!--yz:hito-->.*?<!--/yz:hito-->\n?", re.S)
+LEAD = re.compile(r'<p class="art-lead">.*?</p>\n', re.S)   # 書き出し。湯ふだは、このすぐ下に置く（景色が先、数字はあと）
 BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
-CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=5">\n'
+CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=6">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
 REQUIRED = ("formal", "ph", "ph_note", "temp", "temp_note", "checked")
@@ -117,8 +119,9 @@ BOX = '''      <div class="yu-osu%s" data-yu="%s" hidden>
         <p><b>この湯に入ったら</b><span role="status"></span></p>
         <button type="button" aria-label="はんこを押す"><i aria-hidden="true"></i><span>押す</span></button>
       </div>
+      <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
 '''
-JS_LINE = '    <script src="js/yumeguri.js?v=2" defer></script>\n'
+JS_LINE = '    <script src="js/yumeguri.js?v=3" defer></script>\n'
 
 
 def _short(note):
@@ -153,13 +156,13 @@ def table_id(body):
     return "s1"
 
 
-def render(slug, name, types, c, sen_slug, tid="s1", hito=""):
+def render(slug, name, types, c, sen_slug, tid="s1"):
     chips = ""
     for t in types:
         sl = sen_slug(t)
         chips += f'<li><a href="articles/{sl}.html">{html.escape(t)}</a></li>' if sl else f"<li><span>{html.escape(t)}</span></li>"
     return f'''    <!--yz:card-->
-    {hito}<section class="sq-card" aria-label="{html.escape(name)}の湯ふだ">
+    <section class="sq-card" aria-label="{html.escape(name)}の湯ふだ">
       <p class="sq-label"><b>{html.escape(name)}</b><span>湯ふだ</span></p>
       <div class="sq-row">
         <span class="sq-k">泉質</span>
@@ -177,7 +180,7 @@ def hitokoto(yz, slug):
     d = json.loads(yz.read("_tools/shindan.json"))
     t = d["chi"].get(slug, {}).get("t") or d["hito"].get(slug)
     assert t, f"{slug}: _tools/shindan.json の chi か hito に、一言が無い"
-    return f'<p class="onsen-hito">{yz.kire(t)}</p>\n    '
+    return f'    <!--yz:hito--><p class="onsen-hito">{yz.kire(t)}</p><!--/yz:hito-->\n'
 
 
 def build(yz):
@@ -196,16 +199,20 @@ def build(yz):
         slug = e["url"][len("onsen-"):-len(".html")]
         s = yz.read(e["url"])
         body = CSS_RE.sub("", BLOCK.sub("\n", s) if "<!--yz:card-->" in s else s)
+        body = HITO.sub("", body)
+        m = LOC.search(body)
+        assert m and LEAD.search(body), f"{slug}: 所在地か書き出しの行が無い"
+        body = body[:m.end()] + hitokoto(yz, slug) + body[m.end():].lstrip("\n")
         c = cards.get(slug)
         types = [t for t in re.sub(r"他$", "", e["type"]).split("・") if t]
-        if c and not check(slug, c, types) and LOC.search(body) and 'id="s1"' in body:
-            m = LOC.search(body)
-            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug, table_id(body), hitokoto(yz, slug)) + body[m.end():].lstrip("\n")
+        if c and not check(slug, c, types) and 'id="s1"' in body:
+            m = LEAD.search(body)
+            body = body[:m.end()] + render(slug, e["name"], types, c, sen_slug, table_id(body)) + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
             n += 1
-        elif LOC.search(body):
-            m = LOC.search(body)
-            body = body[:m.end()] + "    <!--yz:card-->\n    " + hitokoto(yz, slug) + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
+        else:
+            m = LEAD.search(body)
+            body = body[:m.end()] + "    <!--yz:card-->\n" + BOX % (" hitori", slug) + JS_LINE + "    <!--/yz:card-->\n" + body[m.end():].lstrip("\n")
             body = body.replace("</head>", CSS_LINE + "</head>", 1)
         if body != s:
             yz.write(e["url"], body)

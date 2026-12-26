@@ -188,14 +188,6 @@ def sync_counts(total):
             write(p, t)
 
 
-def lastmod(p):
-    st = subprocess.run(["git", "status", "--porcelain", "--", p], cwd=ROOT, capture_output=True, text=True).stdout
-    if st.strip():
-        return datetime.date.today().isoformat()
-    d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return d or datetime.date.today().isoformat()
-
-
 def build_top_links():
     """トップの地図に出す地方ごとの掲載数と、泉質の解説への入口を作る。数と名前を手で書かないため。"""
     s = read("index.html")
@@ -220,26 +212,13 @@ QUIZ_PAGE = "quiz.html"   # クイズの置き場所（2026-12-23 にトップ�
 
 
 def build_trivia():
-    """トップの「今日の温泉豆知識」を、出典つきで確認済みの泉質データ（senshitsu.json）から作る。
-    1件ごとに、その泉質の解説へのリンクを付ける。"""
-    items = json.loads(read("_tools/senshitsu.json"))["items"]
-    out = []
-    for it in items:
-        link = (f'articles/{it["slug"]}.html', f'{it["name"]}の解説を読む')
-        out.append((it["lead"],) + link)
-        for pt in it["points"]:
-            if pt.startswith("基準は"):   # lead と同じ内容
-                continue
-            core = re.sub(r"[、。「」（）\s]", "", pt)
-            lead = re.sub(r"[、。「」（）\s]", "", it["lead"])
-            if any(core[k:k + 8] in lead for k in range(0, max(1, len(core) - 7))):   # lead と重なる
-                continue
-            out.append((pt if pt.startswith(it["name"]) else f'{it["name"]}の話。{pt}',) + link)
-    seen, uniq = set(), []
-    for t in out:
-        if t[0] not in seen:
-            seen.add(t[0])
-            uniq.append(t)
+    """トップの「今日の温泉豆知識」を _tools/mame.json から作る。どれも、リンク先のページに出典つきで書いてあることだけ。
+    kakunin の文がページに無ければ止める（ページを直したときに、古い話が残らないように）。"""
+    uniq = []
+    for it in json.loads(read("_tools/mame.json"))["items"]:
+        t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", read(it["u"]), flags=re.S)
+        assert re.sub(r"\s+", "", it["kakunin"]) in re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t)), f"mame.json: {it['u']} に、確かめの文が無い → {it['kakunin']}"
+        uniq.append((it["t"], it["u"], it["l"]))
     J = lambda v: json.dumps(v, ensure_ascii=False)
     js = "const TRIVIA=[\n" + "".join("  {t:%s,u:%s,l:%s},\n" % (J(t), J(u), J(l)) for t, u, l in uniq) + "];\n"
     s = read("index.html")
@@ -661,7 +640,7 @@ def build_iro():
     return n
 
 
-def build_sitemap():
+def build_sitemap(hi):
     rows = []
     for p in pages():
         if p in NO_INDEX or 'name="robots" content="noindex' in read(p):
@@ -678,7 +657,7 @@ def build_sitemap():
             loc, pr, cf = p, "0.8", "monthly"
         else:
             loc, pr, cf = p, "0.3", "yearly"
-        rows.append(f"  <url><loc>{BASE_URL}{loc}</loc><lastmod>{lastmod(p)}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>")
+        rows.append(f"  <url><loc>{BASE_URL}{loc}</loc><lastmod>{hi[p]}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "\n".join(rows) + "\n</urlset>\n")
     return len(rows)
@@ -696,6 +675,8 @@ def build():
     print("build: トップの入口 地方 %d・泉質 %d" % build_top_links())
     hik = hikaku.build(sys.modules[__name__])
     sen, vis = senshitsu.build(sys.modules[__name__])
+    import iki
+    print(f"build: 行き方 {iki.build(sys.modules[__name__])} ページ（_tools/iki.json から）")
     print(f"build: 題名の絵 {build_hero_figs()} ページ（img/hero/ から）")
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     build_title_breaks()
@@ -709,7 +690,10 @@ def build():
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     import og
     print(f"build: 共有カード {og.build(sys.modules[__name__])} ページ（img/og/ から。撮るのは _tools/og.py）")
-    n = build_sitemap()
+    import koushin
+    hi, kn = koushin.build(sys.modules[__name__])
+    print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")
+    n = build_sitemap(hi)
     print(f"build: 温泉地 {total} 件 / 泉質の解説 {sen} 本 / くらべる記事 {hik} 本 / 訪問メモ {vis} 件 / sitemap {n} URL")
 
 

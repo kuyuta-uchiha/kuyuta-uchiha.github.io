@@ -166,7 +166,7 @@ def build(yz):
         s = yz.read(url)
         links = " ／ ".join(f'<a href="articles/{it["slug"]}.html" {LINK}>{e(it["name"])}とは</a>' for it in ms) \
             or f'<a href="articles/#senshitsu" {LINK}>泉質の解説を読む</a>'
-        t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:10px;'
+        t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:2px;'
                    f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}</div>',
                    "<!--yz:hikaku-->" if "<!--yz:hikaku-->" in s else '<div class="ref-section"')
         t = inject(t, "visit", visit_block(visits[url]) if url in visits else "", '<div class="faq-section"')
@@ -179,10 +179,10 @@ def build(yz):
     idx = re.sub(r"[ \t]*\{[^\n]*tanjun-onsen\.html'\},?\n", "", idx)
     # 一覧の題名も、題名の帯と同じく、言葉のまとまりの間で折る（「行／く前の準備」のように折れないように）
     mato = lambda t: yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
-    item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}"><div class="art-item-meta"><span class="art-item-tag">{e(tag)}</span></div>'
+    item = lambda href, tag, title, desc: (f'<a class="art-item" href="{href}">'
                                            f'<p class="art-item-title">{mato(title)}</p><p class="art-item-desc">{e(desc)}</p></a>')
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
-    sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["lead"]) for it in items)
+    sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"]) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html"}
     rest = kurabe = shikumi = ""
     for p in ["gensen-kakehagashi.html"] + sorted(x for x in yz.pages() if x.startswith("articles/") and os.path.basename(x) not in slugs):
@@ -196,10 +196,10 @@ def build(yz):
             kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
         else:
             rest += item(href, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
-    block = (f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
-             + (f'<section class="art-body" id="shikumi" style="padding-bottom:0;">{h2("湯のしくみ")}{shikumi}</section>' if shikumi else "")
+    block = ((f'<section class="art-body" id="shikumi" style="padding-bottom:0;">{h2("湯のしくみ")}{shikumi}</section>' if shikumi else "")
              + (f'<section class="art-body" id="kuraberu" style="padding-bottom:0;">{h2("温泉地をくらべる")}{kurabe}</section>' if kurabe else "")
              + f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
+             + f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
              f'<section class="art-body" style="padding-bottom:0;">{h2("温泉地の読みもの")}</section>')
     # 「温泉地の読みもの」は、各ページの題名と説明文から作る。手で書くと、ページを直したときに古い数字が残る
     chi = ""
