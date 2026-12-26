@@ -650,6 +650,8 @@ const QUIZ_Q=["草津温泉の「湯もみ」。何のために、湯をもむ�
       b.addEventListener('click',()=>{const bs=[...c.children],ok=i===it.a;bs.forEach(x=>x.disabled=true);bs[it.a].classList.add('ok');siru(bs[it.a],'正解');if(!ok)siru(b,'えらんだ答え');
         const w=document.createElement('span');yzBun(w,it.ex);const a=document.createElement('a');a.href=it.u;a.textContent=it.l;ex.append(w,document.createElement('br'),a);ex.hidden=false;
         kb.textContent='つづけて、もう1問　→';kb.href='quiz.html#tsuzuki';kb.hidden=false;
+        /* 明日の1問が何の話かを、先に知らせる */
+        const asu=L.find(x=>x.q===QUIZ_Q[(d+1)%QUIZ_Q.length]);if(asu){const t=document.createElement('p');t.className='kq-asu';yzBun(t,'明日の問題は、「'+asu.l.replace(/の(ページを見る|解説を読む|話を読む)$|を読む$/,'')+'」の話から。');kb.after(t);}
         /* 正解の数は、クイズのページと同じ所に残す（このブラウザの中だけ） */
         if(ok)try{let h=5381;for(const z of it.q)h=(h*33^z.codePointAt(0))>>>0;h=h.toString(36);const m=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');if(Array.isArray(m)&&!m.includes(h)){m.push(h);localStorage.setItem('quiz_seikai',JSON.stringify(m));}}catch(z){}
         if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:1});});});
@@ -703,6 +705,13 @@ const TRIVIA=[
 </script>
 
 <section id="map-teaser">
+  <div class="kisetsu" id="kisetsu">
+    <div data-k="winter"><h3>冬に行きたい温泉</h3><ul><li><a href="onsen-ginzan.html"><img class="maru" src="img/maru/onsen-ginzan.webp" alt="" loading="lazy" width="76" height="76"><b>銀山温泉</b><span>雪の夜、<wbr class="m">川沿いに<wbr class="m">ガス灯がともる町</span></a></li><li><a href="onsen-zao.html"><img class="maru" src="img/maru/onsen-zao.webp" alt="" loading="lazy" width="76" height="76"><b>蔵王温泉</b><span>樹氷を<wbr class="m">見て、<wbr class="m">白くにごる湯へ</span></a></li><li><a href="onsen-kurokawa.html"><img class="maru" src="img/maru/onsen-kurokawa.webp" alt="" loading="lazy" width="76" height="76"><b>黒川温泉</b><span>川沿いに、竹の<wbr class="m">灯籠がともる里</span></a></li></ul></div>
+    <div data-k="spring" hidden><h3>春に行きたい温泉</h3><ul><li><a href="onsen-sakihana.html"><img class="maru" src="img/kei/onsen-sakihana.svg" alt="" loading="lazy" width="76" height="76"><b>咲花温泉</b><span>4月の<wbr class="m">中ごろ、<wbr class="m">川のほとりに桜が咲く湯</span></a></li><li><a href="onsen-amihara.html"><img class="maru" src="img/kei/onsen-amihara.svg" alt="" loading="lazy" width="76" height="76"><b>網張温泉</b><span>残雪の<wbr class="m">岩手山と、<wbr class="m">山桜の<wbr class="m">見える<wbr class="m">露天風呂</span></a></li><li><a href="onsen-unazuki.html"><img class="maru" src="img/maru/onsen-unazuki.webp" alt="" loading="lazy" width="76" height="76"><b>宇奈月温泉</b><span>4月の<wbr class="m">終わり、<wbr class="m">トロッコ電車が<wbr class="m">走り出す峡谷</span></a></li></ul></div>
+    <div data-k="summer" hidden><h3>夏に行きたい温泉</h3><ul><li><a href="onsen-toyako.html"><img class="maru" src="img/kei/onsen-toyako.svg" alt="" loading="lazy" width="76" height="76"><b>洞爺湖温泉</b><span>湖の上に、<wbr class="m">毎晩花火が上がる町</span></a></li><li><a href="onsen-yamaga.html"><img class="maru" src="img/kei/onsen-yamaga.svg" alt="" loading="lazy" width="76" height="76"><b>山鹿温泉</b><span>和紙の<wbr class="m">灯籠をのせて<wbr class="m">踊る、<wbr class="m">8月の夜</span></a></li><li><a href="onsen-okukinu.html"><img class="maru" src="img/kei/onsen-okukinu.svg" alt="" loading="lazy" width="76" height="76"><b>奥鬼怒温泉郷</b><span>山の中で、夏も<wbr class="m">涼しい<wbr class="m">4軒の宿</span></a></li></ul></div>
+    <div data-k="autumn" hidden><h3>秋に行きたい温泉</h3><ul><li><a href="onsen-ryujin.html"><img class="maru" src="img/kei/onsen-ryujin.svg" alt="" loading="lazy" width="76" height="76"><b>龍神温泉</b><span>紅葉の<wbr class="m">山道を<wbr class="m">走った<wbr class="m">先の、<wbr class="m">山あいの湯</span></a></li><li><a href="onsen-jozankei.html"><img class="maru" src="img/kei/onsen-jozankei.svg" alt="" loading="lazy" width="76" height="76"><b>定山渓温泉</b><span>10月、<wbr class="m">渓谷が赤く<wbr class="m">染まる<wbr class="m">札幌の<wbr class="m">奥座敷</span></a></li><li><a href="onsen-nagato-yumoto.html"><img class="maru" src="img/kei/onsen-nagato-yumoto.svg" alt="" loading="lazy" width="76" height="76"><b>長門湯本温泉</b><span>寺の境内のもみじと、<wbr class="m">川べりの散歩</span></a></li></ul></div>
+  </div>
+  <script>(function(){var m=new Date().getMonth(),k=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'autumn';document.querySelectorAll('#kisetsu>div').forEach(function(d){d.hidden=d.getAttribute('data-k')!==k;});})();</script>
   <div class="sec-head jmap-head"><h2>温泉地をさがす</h2><a href="onsen-list.html">温泉地一覧　→</a></div>
   <div class="jmap-wrap">
     <div class="jmap-svg-wrap">
@@ -718,13 +727,6 @@ const TRIVIA=[
       <div id="jmapCards" aria-live="polite"></div>
     </div>
   </div>
-  <div class="kisetsu" id="kisetsu">
-    <div data-k="winter"><h3>冬に行きたい温泉</h3><ul><li><a href="onsen-ginzan.html"><img src="img/komono/onsen-ginzan.webp" alt="" loading="lazy" width="240" height="148"><b>銀山温泉</b><span>雪の夜、<wbr class="m">川沿いに<wbr class="m">ガス灯がともる町</span></a></li><li><a href="onsen-zao.html"><img src="img/komono/onsen-zao.webp" alt="" loading="lazy" width="240" height="148"><b>蔵王温泉</b><span>樹氷を<wbr class="m">見て、<wbr class="m">白くにごる湯へ</span></a></li><li><a href="onsen-kurokawa.html"><img src="img/komono/onsen-kurokawa.webp" alt="" loading="lazy" width="240" height="148"><b>黒川温泉</b><span>川沿いに、竹の<wbr class="m">灯籠がともる里</span></a></li></ul></div>
-    <div data-k="spring" hidden><h3>春に行きたい温泉</h3><ul><li><a href="onsen-sakihana.html"><img class="maru" src="img/kei/onsen-sakihana.svg" alt="" loading="lazy" width="76" height="76"><b>咲花温泉</b><span>4月の<wbr class="m">中ごろ、<wbr class="m">川のほとりに桜が咲く湯</span></a></li><li><a href="onsen-amihara.html"><img class="maru" src="img/kei/onsen-amihara.svg" alt="" loading="lazy" width="76" height="76"><b>網張温泉</b><span>残雪の<wbr class="m">岩手山と、<wbr class="m">山桜の<wbr class="m">見える<wbr class="m">露天風呂</span></a></li><li><a href="onsen-unazuki.html"><img src="img/komono/onsen-unazuki.webp" alt="" loading="lazy" width="240" height="148"><b>宇奈月温泉</b><span>4月の<wbr class="m">終わり、<wbr class="m">トロッコ電車が<wbr class="m">走り出す峡谷</span></a></li></ul></div>
-    <div data-k="summer" hidden><h3>夏に行きたい温泉</h3><ul><li><a href="onsen-toyako.html"><img class="maru" src="img/kei/onsen-toyako.svg" alt="" loading="lazy" width="76" height="76"><b>洞爺湖温泉</b><span>湖の上に、<wbr class="m">毎晩花火が上がる町</span></a></li><li><a href="onsen-yamaga.html"><img class="maru" src="img/kei/onsen-yamaga.svg" alt="" loading="lazy" width="76" height="76"><b>山鹿温泉</b><span>和紙の<wbr class="m">灯籠をのせて<wbr class="m">踊る、<wbr class="m">8月の夜</span></a></li><li><a href="onsen-okukinu.html"><img class="maru" src="img/kei/onsen-okukinu.svg" alt="" loading="lazy" width="76" height="76"><b>奥鬼怒温泉郷</b><span>山の中で、夏も<wbr class="m">涼しい<wbr class="m">4軒の宿</span></a></li></ul></div>
-    <div data-k="autumn" hidden><h3>秋に行きたい温泉</h3><ul><li><a href="onsen-ryujin.html"><img class="maru" src="img/kei/onsen-ryujin.svg" alt="" loading="lazy" width="76" height="76"><b>龍神温泉</b><span>紅葉の<wbr class="m">山道を<wbr class="m">走った<wbr class="m">先の、<wbr class="m">山あいの湯</span></a></li><li><a href="onsen-jozankei.html"><img class="maru" src="img/kei/onsen-jozankei.svg" alt="" loading="lazy" width="76" height="76"><b>定山渓温泉</b><span>10月、<wbr class="m">渓谷が赤く<wbr class="m">染まる<wbr class="m">札幌の<wbr class="m">奥座敷</span></a></li><li><a href="onsen-nagato-yumoto.html"><img class="maru" src="img/kei/onsen-nagato-yumoto.svg" alt="" loading="lazy" width="76" height="76"><b>長門湯本温泉</b><span>寺の境内のもみじと、<wbr class="m">川べりの散歩</span></a></li></ul></div>
-  </div>
-  <script>(function(){var m=new Date().getMonth(),k=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'autumn';document.querySelectorAll('#kisetsu>div').forEach(function(d){d.hidden=d.getAttribute('data-k')!==k;});})();</script>
 </section>
 
 <section id="types">
@@ -739,8 +741,9 @@ const TRIVIA=[
     <p class="sec-lead">からだの感触で知る、6つの泉質。</p>
     <div class="kan-grid"><a class="kan" href="articles/senshitsu-kankaku.html#tc0"><span class="kan-fig"><img loading="lazy" src="img/tanjun-onsen.webp" alt="単純温泉の露天風呂"><span class="kan-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></span><span class="kan-name">単純温泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc1"><span class="kan-fig"><img loading="lazy" src="img/4.webp" alt="二酸化炭素泉の泡"><span class="kan-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></span><span class="kan-name">二酸化炭素泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc2"><span class="kan-fig"><img loading="lazy" src="img/5.webp" alt="塩化物泉のヒノキ風呂"><span class="kan-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></span><span class="kan-name">塩化物泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc3"><span class="kan-fig"><img loading="lazy" src="img/3.webp" alt="硫黄泉の白濁した岩風呂"><span class="kan-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></span><span class="kan-name">硫黄泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc4"><span class="kan-fig"><img loading="lazy" src="img/2.webp" alt="アルカリ性単純温泉の滑らかな水面"><span class="kan-giongo" style="background:#eee8ff;color:#4a3488;animation-delay:1.6s">とろとろ？</span></span><span class="kan-name"><span>アルカリ性</span><span>単純温泉</span></span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc5"><span class="kan-fig"><img loading="lazy" src="img/6.webp" alt="酸性泉のエメラルドグリーンの温泉"><span class="kan-giongo" style="background:#ffe8e0;color:#8c2a14;animation-delay:2s">ぴりぴり？</span></span><span class="kan-name">酸性泉</span></a></div>
     <a class="kan-more" href="articles/senshitsu-kankaku.html">6つの泉質を、絵と音でくらべる　→</a>
-    <p class="types-all-label">10の泉質の解説</p>
+    <details class="sen-all"><summary>10の泉質の解説</summary>
     <!--yz:senlinks--><div class="types-nav"><a href="articles/tanjun-onsen.html">単純温泉</a><a href="articles/enkabutsu-sen.html">塩化物泉</a><a href="articles/tansansuisoen-sen.html">炭酸水素塩泉</a><a href="articles/ryusanen-sen.html">硫酸塩泉</a><a href="articles/nisankatanso-sen.html">二酸化炭素泉</a><a href="articles/gantetsu-sen.html">含鉄泉</a><a href="articles/sansei-sen.html">酸性泉</a><a href="articles/ganyouso-sen.html">含よう素泉</a><a href="articles/iou-sen.html">硫黄泉</a><a href="articles/hoshano-sen.html">放射能泉</a></div><!--/yz:senlinks-->
+    </details>
   </div>
 </section>
 
@@ -1048,7 +1051,8 @@ function ichiDasu(p,mon,wake){
     const g=(d[p.u.slice(6,-5)]||[]).filter(x=>!x[2]||x[2].includes(mon));if(wake)g.unshift(['選んだわけ',wake]);if(!g.length)return;
     g.forEach(x=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=x[0];x[1].forEach(w=>{const s=document.createElement('span');s.textContent=w;b.appendChild(s);});el.append(a,b);});el.hidden=false;});
 }
-function phr(el,t){(t.match(/[^、。]+[、。]?/g)||[t]).forEach(w=>{const sp=document.createElement('span');sp.textContent=w;el.appendChild(sp);});}
+/* 長いことばは、かたまりの間でだけ折れるようにする（yzBun） */
+function phr(el,t){(t.match(/[^、。]+[、。]?/g)||[t]).forEach(w=>{const sp=document.createElement('span');if(w.length>11&&window.yzBun)yzBun(sp,w);else sp.textContent=w;el.appendChild(sp);});}
 function displayResult(key,opt){
   opt=opt||{};
   const k=typeof key==='number'?typeKeys[key]:key;

@@ -109,7 +109,8 @@ def kire(t):
             hajime, _, ato = t.partition("<wbr>")
             return f'<span style="white-space:nowrap">{hajime}</span><wbr>{ato}' if ato else t
         return f'<span style="white-space:nowrap">{t.replace("<wbr>", "")}</span>'
-    return re.sub(r"「[^「」]+」[ぁ-ん]*[、。]?", matome, t)   # 「、」のあとでは折ってよい
+    t = re.sub(r"「[^「」]+」[ぁ-ん]*[、。]?", matome, t)   # 「、」のあとでは折ってよい
+    return re.sub(r"([、。](?:</span>)?)(?!</|<wbr>|$)", r"\1<wbr>", t).replace("のひとつと", "の<wbr>ひとつと")
 
 
 def build_static_list():
@@ -142,8 +143,9 @@ def build_static_list():
             slug = e["url"][6:-5]
             t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
             c = hito["chi"].get(slug, {})
-            e_file = f"img/komono/onsen-{slug}.webp"
-            pic = f'<img class="list-e" src="{e_file}" alt="" loading="lazy" width="84" height="52">' if os.path.exists(os.path.join(ROOT, e_file)) \
+            e_file = f"img/maru/onsen-{slug}.webp"   # その土地の絵の、丸い切り抜き（_tools/maru.py）
+            assert os.path.exists(os.path.join(ROOT, e_file)) or not os.path.exists(os.path.join(ROOT, f"img/hero/onsen-{slug}.webp")), f"{e_file} が無い。python3 _tools/maru.py を動かす"
+            pic = f'<img class="list-e maru" src="{e_file}" alt="" loading="lazy" width="76" height="76">' if os.path.exists(os.path.join(ROOT, e_file)) \
                 else f'<img class="list-e maru" src="img/kei/onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))

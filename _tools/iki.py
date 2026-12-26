@@ -59,13 +59,13 @@ def build(yz):
         assert yado and s.count(ANCHOR) == 1, f"{url}: 宿の欄か、よくある質問の置き場が無い"
         links = "".join(re.findall(r'<a class="booking-link".*?</a>', yado[1], re.S))
         hoka = re.search(r'<p class="booking-hoka">.*?</p>', s, re.S)
-        src = "、".join(f'<a href="{e(d[u])}" target="_blank" rel="noopener">{e(d[u + "_name"])}</a>' for u in ("src", "src2") if d.get(u))
+        src = "<br>".join(f'<a href="{e(d[u])}" target="_blank" rel="noopener">{e(d[u + "_name"])}</a>' for u in ("src", "src2") if d.get(u))
         if q:
-            src += "".join(f'、<a href="{e(q[u])}" target="_blank" rel="noopener">{e(q[t])}</a>' for u, t in (("src", "name"), ("src2", "name2")) if q.get(u) and q[u] not in (d.get("src"), d.get("src2")))
+            src += "".join(f'<br><a href="{e(q[u])}" target="_blank" rel="noopener">{e(q[t])}</a>' for u, t in (("src", "name"), ("src2", "name2")) if q.get(u) and q[u] not in (d.get("src"), d.get("src2")))
         rows_m = rows or m
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
-                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + f"      <p class=\"iki-src\">{src}（{_date(d['checked'])}に確認）。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
+                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + f"      <p class=\"iki-src\">{src}<br>{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿を探す<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n      </div>\n'
                  + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")

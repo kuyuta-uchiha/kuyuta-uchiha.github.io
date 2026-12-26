@@ -41,6 +41,8 @@ def build(yz):
     q = re.sub(r"(<!--yz:yuchiho-->).*?(<!--/yz:yuchiho-->)", lambda m: m[1] + li + m[2], p, flags=re.S)
     q = re.sub(r"(<!--yz:yukazu-->).*?(<!--/yz:yukazu-->)", lambda m: m[1] + str(len(ents)) + m[2], q)
     q = re.sub(r"(/\*yz:hitokoto\*/).*?(/\*/yz:hitokoto\*/)", lambda m: m[1] + hitokoto + m[2], q, flags=re.S)
+    aru = [u for u in ents if os.path.exists(os.path.join(yz.ROOT, f"img/maru/onsen-{u}.webp"))]
+    q = re.sub(r"(/\*yz:yue\*/).*?(/\*/yz:yue\*/)", lambda m: m[1] + json.dumps(aru, separators=(",", ":")) + m[2], q, flags=re.S)
     # まだ何も残していない人に、いまの季節の3か所をすすめる（トップの「季節に行きたい温泉」と同じ）
     haj = ""
     for k, body in re.findall(r'<div data-k="(\w+)"[^>]*>(.*?)</ul></div>', yz.read("index.html"), re.S):
@@ -48,7 +50,7 @@ def build(yz):
         rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>(.*?)</b><span>(.*?)</span>', body, re.S)
         assert len(rows3) == 3, f"index.html の季節の行き先が3か所ない: {k}"
         haj += f'<ul class="yu-hajime" data-k="{k}" aria-label="{ki}" hidden>' + "".join(
-            f'<li><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"
+            f'<li><img src="img/{"maru" if u in aru else "kei"}/onsen-{u}.{"webp" if u in aru else "svg"}" alt="" loading="lazy" width="76" height="76"><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"
     q = re.sub(r"(<!--yz:hajime-->).*?(<!--/yz:hajime-->)", lambda m: m[1] + haj + m[2], q, flags=re.S)
     if p != q:
         yz.write("yumeguri.html", q)
