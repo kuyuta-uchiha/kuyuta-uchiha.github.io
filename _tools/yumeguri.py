@@ -51,8 +51,16 @@ def build(yz):
         rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>(.*?)</b><span>(.*?)</span>', body, re.S)
         assert len(rows3) == 3, f"index.html の季節の行き先が3か所ない: {k}"
         haj += f'<ul class="yu-hajime" data-k="{k}" aria-label="{ki}" hidden>' + "".join(
-            f'<li><img src="img/{"maru" if u in aru else "kei"}/onsen-{u}.{"webp" if u in aru else "svg"}" alt="" loading="lazy" width="76" height="76"><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"
+            f'<li><img src="img/{"maru/" if u in aru else "kei/s-"}onsen-{u}.{"webp" if u in aru else "svg"}" alt="" loading="lazy" width="76" height="76"><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"
     q = re.sub(r"(<!--yz:hajime-->).*?(<!--/yz:hajime-->)", lambda m: m[1] + haj + m[2], q, flags=re.S)
+    # 泉質めぐり。その温泉地にある泉質（一覧の type から）。丸は9つで、入った湯・行ってみたい湯の分だけ湯が満ちる（動きは js/yumeguri.js）
+    sen = [["単純温泉", "tanjun-onsen"], ["塩化物泉", "enkabutsu-sen"], ["炭酸水素塩泉", "tansansuisoen-sen"], ["硫酸塩泉", "ryusanen-sen"], ["二酸化炭素泉", "nisankatanso-sen"],
+           ["含鉄泉", "gantetsu-sen"], ["酸性泉", "sansei-sen"], ["硫黄泉", "iou-sen"], ["放射能泉", "hoshano-sen"]]
+    mochi = {u: "".join(str(i) for i, (n, _) in enumerate(sen) if n in e["type"]) for u, e in ents.items()}
+    assert all(any(str(i) in m for m in mochi.values()) for i in range(len(sen))), "泉質めぐり: どの温泉地にも無い泉質がある"
+    q = re.sub(r"(<!--yz:yusen-->).*?(<!--/yz:yusen-->)", lambda m: m[1] + "".join(
+        f'<li><a href="articles/{a}.html"><i aria-hidden="true"></i>{n.replace("素塩泉", "素<wbr>塩泉").replace("化炭素泉", "化<wbr>炭素泉")}<small>{sum(str(i) in m for m in mochi.values())}か所</small></a></li>' for i, (n, a) in enumerate(sen)) + m[2], q, flags=re.S)
+    q = re.sub(r"(/\*yz:yusend\*/).*?(/\*/yz:yusend\*/)", lambda m: m[1] + json.dumps(mochi, separators=(",", ":")) + m[2], q, flags=re.S)
     if p != q:
         yz.write("yumeguri.html", q)
     return len(order)

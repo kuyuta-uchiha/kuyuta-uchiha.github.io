@@ -91,7 +91,7 @@ def ichinichi(yz, d):
 def maru_e(yz, u):
     """温泉地の丸い絵。その土地の絵の切り抜き（img/maru）か、丸窓の景色（img/kei）"""
     f = f"img/maru/{u[:-5]}.webp"
-    f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/{u[:-5]}.svg"
+    f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/s-{u[:-5]}.svg"
     return f'<img src="../{f}" alt="" width="84" height="84" loading="lazy" decoding="async">'
 
 

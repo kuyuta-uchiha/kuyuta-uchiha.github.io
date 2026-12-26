@@ -191,7 +191,7 @@ def _tsugi_html(yz, d, y, onaji):
     k = y["url"][len("onsen-"):-len(".html")]
     p = f"img/maru/onsen-{k}.webp"
     if not os.path.exists(os.path.join(yz.ROOT, p)):
-        p = f"img/kei/onsen-{k}.svg"
+        p = f"img/kei/s-onsen-{k}.svg"
     return (f'<section class="tb-s tb-tsugi"><p class="tb-l">つぎの一湯</p><a href="{y["url"]}"><img src="{p}" alt="" width="132" height="132" loading="lazy" decoding="async">'
             f'<span><small>{"同じ泉質を、遠くの町で" if onaji else "ちがう泉質も、のぞいてみる"}</small><b>{e(y["name"])}</b><i>{"".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"])}</i></span></a></section>')
 

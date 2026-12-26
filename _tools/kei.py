@@ -141,8 +141,8 @@ class E:
         for x in (104, 206, 300):
             s.kemuri(x + s.r.uniform(-16, 16), y + 10, s.r.uniform(80, 120), .5, 22)
 
-    def svg(s):
-        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">' + "".join(s.o) + "</svg>\n")
+    def svg(s, mado="0 0 400 400"):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{mado}" width="400" height="400">' + "".join(s.o) + "</svg>\n")
 
 
 # ── 景色の型 ──
@@ -451,7 +451,14 @@ def machi(g, a):
 KATA = {"umi": umi, "mizuumi": mizuumi, "tani": tani, "taki": takiba, "kazan": kazan, "yama": yama, "kawa": kawa, "machi": machi}
 
 
-def kaku(slug, v):
+# 小さな丸（一覧など）では、町のものに寄る。大きさは、ふつう 2.1 倍。町のものが景色の中にある所は、景色のほうを切り出す（左, 上, 幅）
+YORI = {"kame": 2, "shika": 1.75, "nobori": 1.9, "naginata": 1.75, "sagi": 1.9, "tsuru": 1.9, "tsuribashi": 1.8}
+KIRI = {"kinugawa": (90, 90, 220), "jigoku": (60, 40, 300), "natsuse": (90, 90, 220), "namerikawa": (150, 90, 240), "aone": (40, 90, 230), "shiriaki": (80, 90, 240),
+        "okukinu": (90, 90, 220), "sakihana": (0, 120, 240), "awara": (90, 130, 220), "nagato-yumoto": (110, 110, 240), "yuda": (120, 170, 165), "yamaga": (100, 170, 190),
+        "hitoyoshi": (110, 140, 190), "akiu": (0, 90, 260), "asamushi": (180, 90, 200), "manza": (90, 0, 300), "toyako": (90, 0, 300), "sujiyu": (40, 0, 300)}
+
+
+def kaku(slug, v, chiisai=False):
     k, *a = v["kei"]["k"].split()
     g = E(slug, (v.get("iro") or {}).get("k", ""))
     m = v["kei"].get("mono", "")
@@ -464,12 +471,20 @@ def kaku(slug, v):
     KATA[k](g, a)
     g.yubune()
     if m in mono.MONO:
-        g.o.append(mono.oku(m, g.r.random() < .6))
+        migi = g.r.random() < .6
+        if chiisai:
+            z = YORI.get(m, 2.1)
+            g.o.append(f'<rect width="400" height="400" fill="#f6eddd" opacity=".34"/><g transform="translate(200 338) scale({z})">{mono.MONO[m]()}</g>')
+        else:
+            g.o.append(mono.oku(m, migi))
+    if chiisai and slug in KIRI:
+        x, y, w = KIRI[slug]
+        return g.svg(f"{x} {y} {w} {w}")
     return g.svg()
 
 
-def rel(slug):
-    return f"img/kei/onsen-{slug}.svg"
+def rel(slug, chiisai=False):
+    return f"img/kei/{'s-' if chiisai else ''}onsen-{slug}.svg"
 
 
 def build(yz):
@@ -484,12 +499,13 @@ def build(yz):
         if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")):
             continue
         assert d[k].get("kei"), f"tabi.json の {k} に kei（丸窓の景色）が無い"
-        aru.add(rel(k))
-        t = kaku(k, d[k])
-        p = os.path.join(yz.ROOT, rel(k))
-        if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
-            open(p, "w", encoding="utf-8").write(t)
+        for s in (False, True):
+            aru.add(rel(k, s))
+            t = kaku(k, d[k], s)
+            p = os.path.join(yz.ROOT, rel(k, s))
+            if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
+                open(p, "w", encoding="utf-8").write(t)
     for p in glob.glob(os.path.join(yz.ROOT, "img/kei/*.svg")):
         if os.path.relpath(p, yz.ROOT) not in aru:
             os.remove(p)
-    return len(aru)
+    return len(aru) // 2

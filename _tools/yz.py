@@ -159,7 +159,7 @@ def build_static_list():
             e_file = f"img/maru/onsen-{slug}.webp"   # その土地の絵の、丸い切り抜き（_tools/maru.py）
             assert os.path.exists(os.path.join(ROOT, e_file)) or not os.path.exists(os.path.join(ROOT, f"img/hero/onsen-{slug}.webp")), f"{e_file} が無い。python3 _tools/maru.py を動かす"
             pic = f'<img class="list-e maru" src="{e_file}" alt="" loading="lazy" width="76" height="76">' if os.path.exists(os.path.join(ROOT, e_file)) \
-                else f'<img class="list-e maru" src="img/kei/onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'
+                else f'<img class="list-e maru" src="img/kei/s-onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
