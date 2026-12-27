@@ -51,6 +51,7 @@ a:hover{text-decoration:underline;}
 .art-hero-fig{margin:36px auto 0;max-width:720px;}
 .art-hero-fig img{display:block;width:100%;height:auto;mix-blend-mode:multiply;}
 .art-hero:has(.art-hero-fig){padding-bottom:5vh;}
+.art-hero-fig figcaption{margin-top:10px;font-size:15px;letter-spacing:.12em;color:#5a3e1a;text-align:right;}
 
 /* 本文 */
 .art-body{padding-top:10vh;padding-bottom:4vh;}

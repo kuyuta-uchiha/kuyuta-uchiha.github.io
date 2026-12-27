@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=4'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=8','/css/ippaku.css?v=5'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -26,7 +26,7 @@
       const to=q('.tb-tobira');if(!to)throw 0;
       const ima=l=>me.some(x=>x[0]===l&&(!x[2]||x[2].includes(mon))),fa=((ic._fuyuaji||{})[slug(pl)]||[]),fuyu=fa.length&&fa[2].includes(mon)?fa:null;
       d.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));d.querySelectorAll('script').forEach(x=>x.remove());
-      const so=$('ipSo');so.innerHTML='';kata(so,o.so||['そんなあなたを、','連れていきたい','町があります。']);
+      const so=$('ipSo');so.innerHTML='';kata(so,o.so||o.kimochi||['そんなあなたを、','連れていきたい','町があります。']);
       const wk=$('ipWake');wk.innerHTML='';if(o.wake)kata(wk,o.wake.concat('です。'));
       if(o.toi){const s=document.createElement('span');s.textContent=o.toi;wk.appendChild(s);}
       sc.innerHTML='';const h1=to.querySelector('h1');if(h1){h1.setAttribute('role','heading');h1.setAttribute('aria-level','2');}
@@ -54,15 +54,15 @@
       sc.appendChild(hi);
       const yo=q('.tb-yoru'),yl=yo&&yo.querySelector('.tb-l');if(yo&&(ima((yl&&yl.textContent.trim())||'日が暮れたら')||(slug(pl)==='ginzan'&&mon===12)))sc.appendChild(document.importNode(yo,true));
         /* 町のページの夜の話が夏・秋・朝などのとき、冬は、冬の夜の話を出す（朝の話があれば、その前に） */
-        let yf=(ic._yofuyu||{})[slug(pl)];if(yf&&yf[2]){const t=new Date(),z=x=>String(x).padStart(2,'0'),h=t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate());if(h<yf[2][0]||h>yf[2][1])yf=null;}
+        let yf=(ic._yofuyu||{})[slug(pl)];if(yf&&yf[3]){const t=new Date(),z=x=>String(x).padStart(2,'0'),h=t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate());if(h<yf[3][0]||h>yf[3][1])yf=null;}
         const kure=yl&&/^(日が暮れたら|湯上がりに)$/.test(yl.textContent.trim())&&ima(yl.textContent.trim());
-        if(yf&&(mon===12||mon<3)&&!kure){const n=document.createElement('section');n.className='tb-yoru';n.innerHTML='<div class="tb-s"><p class="tb-l">日が暮れたら</p><h2></h2><p></p></div><div class="tb-tsuki" aria-hidden="true"></div>';
+        if(yf&&(mon===12||mon<3)&&!kure){const n=document.createElement('section');n.className='tb-yoru';n.innerHTML='<div class="tb-s"><p class="tb-l">日が暮れたら</p><h2></h2><p></p></div><div class="tb-tsuki '+yf[2]+'" aria-hidden="true"></div>';
           yf[0].forEach((w,i)=>{const h=n.querySelector('h2'),x=document.createElement('span');x.className='tb-n';x.textContent=w;if(i)h.appendChild(document.createElement('br'));h.appendChild(x);});n.querySelector('h2+p').innerHTML=yf[1];
           const a=sc.lastChild;if(a.classList.contains('asa'))sc.insertBefore(n,a);else sc.appendChild(n);}
       utsusu();
       const h=$('ipKiku').querySelector('h2');h.innerHTML='';kata(h,[pl.n+'に、','しますか。']);
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
-      $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});window.KIMETA={n:pl.n,u:pl.u};
+      $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});try{localStorage.setItem('yz_kimeta',slug(pl));}catch(e){}window.KIMETA={n:pl.n,u:pl.u};
         const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';
         me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
         const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);

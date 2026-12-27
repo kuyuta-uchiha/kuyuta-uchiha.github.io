@@ -285,7 +285,7 @@ def namerikawa(g):   # いくつも重なる山の奥に、明かりのついた
     g.kemuri(262, 256, 110, .9, 13)
 
 
-def akiu(g):   # 見上げる大きさの滝と、紅葉
+def akiu(g):   # 見上げる大きさの滝と、岩に生える木
     g.p("M-10 -10H410V320H-10Z", "#7d7763")
     for x in (24, 56, 92, 300, 338, 376):
         g.p(f"M{x} {g.r.uniform(0, 40):.0f}q8 90 -4 {g.r.uniform(150, 230):.0f}", "none", INK, 1.6, .35)
@@ -299,7 +299,7 @@ def akiu(g):   # 見上げる大きさの滝と、紅葉
     for _ in range(44):
         m = g.r.random() < .5
         x = g.r.uniform(-6, 92) if m else g.r.uniform(308, 406)
-        g.maru(x, g.r.uniform(30, 300) if (x < 50 or x > 350) else g.r.uniform(190, 300), g.r.uniform(13, 24), g.r.choice(("#b5673a", "#c98a45", "#a4512f", "#d2a45c", "#8d6a3c")))
+        g.maru(x, g.r.uniform(30, 300) if (x < 50 or x > 350) else g.r.uniform(190, 300), g.r.uniform(13, 24), g.r.choice(("#6f7a5c", "#87906e", "#5f6b52", "#9aa082", "#77805f")))
 
 
 def iizaka(g):   # 上から見た、お皿いっぱいの円盤餃子

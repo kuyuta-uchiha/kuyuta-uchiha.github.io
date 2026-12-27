@@ -140,7 +140,33 @@ def machi_tsuki():
     return waku(o + f'<path d="M0 183H230V230H0Z" fill="#170d06"/>' + nami(198, 2, r))
 
 
+def irori():
+    """囲炉裏か暖炉の火。炉のふちと、組んだ薪と、炎"""
+    o = '<circle cx="115" cy="120" r="104" fill="url(#h)" opacity=".8"/>'
+    o += f'<path d="M34 168L62 138H168L196 168Z" fill="#33241a" stroke="{USU}" stroke-width="1.3" stroke-linejoin="round" stroke-opacity=".6"/><path d="M34 168H196V186H34Z" fill="#1a0f07" stroke="{USU}" stroke-width="1.3" stroke-linejoin="round" stroke-opacity=".6"/><path d="M58 163L76 144H154L172 163Z" fill="#5a4636"/>'
+    o += '<path d="M115 62C122 84 146 96 143 124C141 143 129 152 115 152C101 152 88 143 87 124C86 108 97 104 101 90C106 98 108 100 110 104C117 92 117 78 115 62Z" fill="#e9b05e"/>'
+    o += f'<path d="M116 96C120 110 131 117 130 131C129 144 123 151 115 151C107 151 101 144 101 133C101 124 107 121 109 113C112 117 113 118 114 121C118 113 118 105 116 96Z" fill="{AKARI}"/>'
+    for a, b, c, d in ((80, 158, 142, 146), (150, 158, 88, 146)):
+        o += f'<path d="M{a} {b}L{c} {d}" stroke="#1a0f07" stroke-width="9" stroke-linecap="round"/><path d="M{a} {b - 4}L{c} {d - 4}" stroke="{USU}" stroke-width="1" opacity=".4" stroke-linecap="round"/>'
+    for x, y in ((92, 74), (140, 82), (131, 56), (101, 48)):
+        o += f'<circle cx="{x}" cy="{y}" r="1.7" fill="{AKARI}" opacity=".85"/>'
+    return waku(o)
+
+
+def yu_tsuki():
+    """月の下の露天風呂。石のふちと湯けむり、湯に映る月"""
+    r = random.Random(12)
+    o = _tsuki(150, 52, 15) + _hoshi(r, 14, 74, (150, 52)) + '<path d="M-4 118Q40 88 92 106T234 96V234H-4Z" fill="#33241a"/>'
+    o += '<ellipse cx="115" cy="170" rx="84" ry="27" fill="#5b4a3c"/><ellipse cx="115" cy="172" rx="72" ry="20" fill="#7a6753"/>'
+    for a in range(0, 360, 26):
+        t = math.radians(a + 6)
+        x, y, w = 115 + math.cos(t) * 82, 171 + math.sin(t) * 26, r.uniform(12, 17)
+        o += f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{w:.0f}" ry="{w * .62:.0f}" fill="#21140b" stroke="{USU}" stroke-width="1.1" stroke-opacity=".5"/>'
+    o += "".join(f'<path d="M{128 - w} {166 + i * 5}H{128 + w}" stroke="{AKARI}" stroke-width="2" stroke-linecap="round" opacity="{.8 - i * .2:.1f}"/>' for i, w in enumerate((13, 9, 5)))
+    return waku(o + _yuge(92, 158, 1.2) + _yuge(140, 150, .9))
+
+
 if __name__ == "__main__":
     for n, f in (("hanabi", hanabi), ("hotaru", hotaru), ("akari", akari), ("yuhi", yuhi),
-                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki)):
+                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki), ("irori", irori), ("yu-tsuki", yu_tsuki)):
         open(os.path.join(ROOT, f"img/kei/y-{n}.svg"), "w").write(f())

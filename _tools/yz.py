@@ -170,7 +170,7 @@ def build_static_list():
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t).replace("。<wbr>", "。<br>")}</span></a>')
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
         html.append(f'<div class="region-block" id="r-{r}"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
-                    f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
+                    f' alt="" width="72" height="72"><h2 class="region-name">{REGION_LABEL[r]}</h2>'
                     f'<span class="region-count">{len(items)}か所</span></div>{ken(items)}{rows}</div>')
     new = f'<div id="onsenList"><nav class="tobu" aria-label="地方へ飛ぶ">{"".join(tobu)}</nav>' + "".join(html) + "</div><!--/onsenList-->"
     s2, n = re.subn(r'<div id="onsenList">.*?</div><!--/onsenList-->|<div id="onsenList"></div>', lambda m: new, s, count=1, flags=re.S)
@@ -389,9 +389,16 @@ SHINDAN_HERO = {
 }
 
 
+# 選ぶ記事の題名の下に置く、町の絵（絵のファイル, 添える名前）。その記事に載せている町だけ
+KIJI_E = {"articles/fuyu-onsen.html": ("onsen-ginzan", "銀山温泉"), "articles/nigoriyu.html": ("iou-sen", ""),
+          "articles/tokyo-2jikan.html": ("onsen-ikaho", "伊香保温泉"), "articles/hitori-onsen.html": ("onsen-shima", "四万温泉")}
+
+
 def hero_file(page):
     """そのページの題名に入れる絵（ROOT からの相対パス）。無ければ None。"""
     names = [hero_name(page)]
+    if page in KIJI_E:
+        names.append(KIJI_E[page][0])
     if page.startswith("shindan/"):
         names.append(SHINDAN_HERO.get(os.path.basename(page)[:-5], ""))
     for nm in names:
@@ -423,8 +430,9 @@ def build_hero_figs():
             info = webp_info(os.path.join(ROOT, rel))
             wh = f' width="{info[0]}" height="{info[1]}"' if info else ""
             pre = "../" * p.count("/")
+            cap = KIJI_E.get(p, ("", ""))[1]
             fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}"{sp_srcset(pre, rel)} fetchpriority="high" alt=""{wh}'
-                   f' decoding="async" style="max-width:100%;height:auto"></figure><!--/yz:herofig-->')
+                   f' decoding="async" style="max-width:100%;height:auto">{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure><!--/yz:herofig-->')
             i = s2.index('<section class="art-hero">')
             j = s2.index("</section>", i)
             s2 = s2[:j].rstrip("\n") + fig + "\n" + s2[j:]

@@ -174,12 +174,12 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rnear-list{display:flex;flex-wrap:wrap;gap:10px;}
 .rnear-link{font-size:15px;line-height:1.6;padding:10px 18px;border:1px solid rgba(28,16,8,.2);text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s;}
 .rnear-link:hover{border-color:var(--sage);color:var(--sage);}
-.rother-place-link{font-size:15px;padding:8px 18px;border:1px solid rgba(28,16,8,.2);border-radius:0;text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s;}
-.rother-place-link:hover{border-color:var(--sage);color:var(--cream);}
+.rother-place-link{flex:0 0 100%;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(28,16,8,.16);text-decoration:none;color:var(--ink);}.rother-place-link img{flex:none;width:76px;height:76px;border-radius:50%;}.rother-place-link b{display:block;font-size:18px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}.rother-place-link small{display:inline-block;margin-left:10px;font-size:15px;color:#5a3e1a;}
+
 .rbook-head{font-size:16px;font-weight:700;color:var(--ink);margin:18px 0 12px;line-height:1.6;}
 .pr-tag{display:inline-block;margin-left:10px;padding:0 7px;border:1px solid currentColor;border-radius:3px;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1.5;vertical-align:1px;}
 .rbook-s{font-size:16px;line-height:1.8;color:#5a3e1a;margin:-6px 0 14px;}
-.rother-hito{flex-basis:100%;font-size:15px;line-height:1.8;color:#5a3e1a;margin:0 0 10px;}.rother-hito span{display:inline-block;}
+.rother-hito{display:block;font-size:15px;line-height:1.8;color:#5a3e1a;margin:4px 0 0;}.rother-hito span{display:inline-block;}
 .rbook-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;opacity:0;}
 /* 結果の画面のボタンは、すべて同じ大きさ（2列のます目、高さ54px）にそろえる */
 .rbook-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:4px 8px;font-size:15px;line-height:1.4;letter-spacing:.5px;transition:background .2s;}
@@ -853,7 +853,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/ippaku.js?v=7"></script>
+<script src="/js/ippaku.js?v=8"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -982,7 +982,7 @@ const CHI=[
   {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"湖のほとりで、春から秋は毎晩花火が上がります。","yo":[1,2,5,6,7,8,9,10,12]},
   {"n":"定山渓温泉","u":"onsen-jozankei.html","p":"北海道","k":"a","s":["chloride"],"t":"札幌の奥座敷と呼ばれる、渓谷の湯。手湯で、かっぱが待っています。","yo":[1,2]},
   {"n":"層雲峡温泉","u":"onsen-sounkyo.html","p":"北海道","k":"a","s":["simple"],"t":"断崖が続く、峡谷の温泉街。冬の河原には、氷の鳥居が立ちます。","e":1,"yo":[1,2]},
-  {"h":["simple"],"n":"花巻温泉郷","u":"onsen-hanamaki.html","p":"岩手県","k":"a","s":["sulfur","alkali","bicarb","chloride","simple","sulfate"],"t":"宮沢賢治のふるさとの湯。おみやげは、うさぎのおまんじゅう。","m":true,"yo":[1,2,12],"j":370},
+  {"h":["simple"],"n":"花巻温泉郷","u":"onsen-hanamaki.html","p":"岩手県","k":"a","s":["sulfur","alkali","bicarb","chloride","simple","sulfate"],"t":"宮沢賢治のふるさとの湯。おみやげは、うさぎのおまんじゅう。","m":true,"yo":[1,2,12],"j":360},
   {"h":["simple"],"n":"飯坂温泉","u":"onsen-iizaka.html","p":"福島県","k":"a","s":["alkali","simple"],"t":"8つの共同浴場と、丸く並んだ餃子。福島駅から近い温泉街です。","e":1,"yo":[1,2,12],"j":125},
   {"h":["sulfur"],"n":"那須温泉郷","u":"onsen-nasu.html","p":"栃木県","k":"a","c":"milky","s":["sulfur","acid"],"t":"白い鹿を追って、見つけたという湯。木造の「鹿の湯」で入れます。","e":1,"yo":[1,2,12],"j":145},
   {"n":"鬼怒川温泉","u":"onsen-kinugawa.html","p":"栃木県","k":"a","s":["alkali","simple"],"t":"日光東照宮を見たあとに寄れる、渓谷の温泉街です。","yo":[1,2,12],"j":120},
@@ -1010,7 +1010,7 @@ const CHI=[
   {"h":["iron"],"n":"不老ふ死温泉","u":"onsen-furofushi.html","p":"青森県","k":"b","c":"brown","s":["chloride","iron"],"t":"海辺の露天風呂で、赤褐色の湯につかれます。","e":1,"yo":[1]},
   {"h":["acid"],"n":"須川高原温泉","u":"onsen-sukawa.html","p":"岩手県","k":"b","s":["sulfur","acid","iron","sulfate"],"t":"標高1,126メートルの高原で、大露天風呂に入れます。冬は休業します。","m":true,"y":[11,12,1,2,3,4],"yo":[1],"j":274},
   {"h":["simple"],"n":"網張温泉","u":"onsen-amihara.html","p":"岩手県","k":"b","c":"milky","s":["sulfur","simple"],"t":"田園を見わたす、にごり湯の露天風呂。夏と秋は、吊り橋の散歩へ。","yo":[1]},
-  {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。","e":1,"yo":[1,2,6,12],"j":340},
+  {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。","e":1,"yo":[1,2,6,12],"j":330},
   {"n":"玉川温泉","u":"onsen-tamagawa.html","p":"秋田県","k":"b","s":["acid"],"t":"98℃の湯が噴き出す湯治場。冬は休業します。","e":1,"yo":[1,2,12],"j":305},
   {"h":["chloride"],"n":"肘折温泉","u":"onsen-hijiori.html","p":"山形県","k":"b","s":["bicarb","chloride"],"t":"冬をのぞく毎朝、朝市が並ぶ山あいの湯です。","yo":[1,2,8,12],"j":295},
   {"h":["chloride"],"n":"銀山温泉","u":"onsen-ginzan.html","p":"山形県","k":"a","s":["sulfur","chloride","sulfate"],"t":"夜はガス灯がともる、川沿いの木造旅館街です。","m":true,"e":1,"yo":[1,2],"j":230},
@@ -1074,6 +1074,7 @@ const PT=[
   {sulfur:{sulfur:4,acid:2},mild:{chloride:1,bicarb:1,sulfate:2},none:{simple:2,alkali:2,bicarb:1,co2:1,sulfur:-4,acid:-1}},
   {silky:{alkali:3,bicarb:2},tingly:{acid:3,sulfur:1},warm:{chloride:3,sulfate:2},fresh:{co2:2,simple:2,bicarb:2}}];
 // 結果に「〇〇と答えたあなたに」と出すときの言い方
+const KIMOCHI={hada:['お肌に、','ごほうびをあげたい日に。'],iyasu:['のんびり、','いやされたい日に。'],hitori:['静かに、','1人になりたい日に。'],poka:['芯から、','ぽかぽかしたい日に。'],odoroki:['見たことのない湯に、','入ってみたい日に。'],oishii:['おいしいものを、','食べたい日に。']};
 const SAID=[{hada:'お肌にごほうび',iyasu:'いやされたい',hitori:'1人になりたい',poka:'芯からぽかぽか',odoroki:'見たことのない湯',oishii:'おいしいもの'},{clear:'透明な湯',milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},{sulfur:'硫黄のにおいが好き',mild:'ほんのりした香り',none:'においなし'},{silky:'とろっとした感触',tingly:'ピリっとした刺激',warm:'続く温かさ',fresh:'さっぱり'}];
 const PLACE={a:'観光も楽しむなら',b:'静かに過ごすなら'};
 /* 「おいしいもの」と答えた人には、いま食事になる名物がある町だけを出す。冬に休む所と、ぬるい湯の冬は外す */
@@ -1160,7 +1161,7 @@ function displayResult(key,opt){
   // 選んだわけ。答えと実際に合っている所だけを言う
   const MI={milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},wake=opt.place?[(plObj.k===opt.place?(plObj.k==='a'?'観光も楽しめる、':'静かに過ごせる、'):''),(plObj.c&&plObj.c===opt.iro?MI[plObj.c]:r.sense+(omo(plObj)?'の湯':'もある所'))].filter(Boolean):null;
   ichiDasu(plObj,mon,wake);
-  ippaku(plObj,{so:opt.hitoban?(opt.shizuka?['こちらの町は、','いかがですか。']:['今日の一湯は、','この町です。']):null,wake:wake,chu:chu,key:k,toi:toi,tsugi:()=>displayResult(k,Object.assign({},opt,{shizuka:1,machi:''}))});
+  ippaku(plObj,{so:opt.hitoban?(opt.shizuka?['こちらの町は、','いかがですか。']:['今日の一湯は、','この町です。']):null,kimochi:opt.note&&A[0]?KIMOCHI[A[0]]:null,wake:wake,chu:chu,key:k,toi:toi,tsugi:()=>displayResult(k,Object.assign({},opt,{shizuka:1,machi:''}))});
   document.getElementById('rPlaceName').textContent=plObj.n;
   const pf=document.createElement('small');pf.style.cssText='display:inline-block;margin-left:10px;font-size:15px;font-weight:500;';pf.textContent=plObj.p;document.getElementById('rPlaceName').appendChild(pf);
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
@@ -1175,7 +1176,7 @@ function displayResult(key,opt){
     // 選ばなかったほうの過ごし方を先に、同じ過ごし方のほかの所をあとに出す
     [[PLACE[plObj.k==='a'?'b':'a'],chika(subete.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',chika(subete.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
       const lbl=document.createElement('span');lbl.style.cssText='flex-basis:100%;font-size:15px;letter-spacing:2px;color:#5a3e1a;'+(i?'margin-top:8px;':'');lbl.textContent=g[0];otherEl.appendChild(lbl);
-      g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;const kn=document.createElement('small');kn.style.cssText='display:inline-block;margin-left:8px;font-size:15px;';kn.textContent=p.p;a.appendChild(kn);otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t+(fu(p)?'冬のあいだは、行けないことがあります。':''));otherEl.appendChild(h);});});
+      g[1].forEach(p=>{const a=document.createElement('a'),im=document.createElement('img'),w=document.createElement('span'),nm=document.createElement('b');a.href=p.u;a.className='rother-place-link';im.src='img/kei/s-'+p.u.slice(0,-5)+'.svg';im.alt='';im.width=im.height=76;im.loading='lazy';nm.textContent=p.n;const kn=document.createElement('small');kn.textContent=p.p;nm.appendChild(kn);w.appendChild(nm);a.append(im,w);otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t+(fu(p)?'冬のあいだは、行けないことがあります。':''));w.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}
   document.getElementById('rBookNa').textContent=plObj.n;document.getElementById('rBookH').textContent=plObj.n+'の宿をさがす';
   const bjal=document.getElementById('rBookJal');if(bjal)bjal.href='https://px.a8.net/svt/ejp?a8mat=4BIWSA+CGWUWI+14CS+64JTE';
@@ -1276,6 +1277,9 @@ if(navToggle&&hdrNav){
   /* 「行ってみたい湯に残す」を押した湯があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
   try{
     const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]'),r=(Array.isArray(a)?a:[]).map(k=>CHI.find(x=>x.u==='onsen-'+k+'.html')).filter(Boolean),p=document.getElementById('nokoshi');
+    /* 前に「ここにする」を押した町は、いちばん上に出す。下の日替わりの話も、その町の話にする */
+    const km=CHI.find(x=>x.u==='onsen-'+localStorage.getItem('yz_kimeta')+'.html');
+    if(km){const l=document.createElement('span'),t=document.createElement('a');l.className='nokoshi-l';l.textContent='この前、選んだ町';t.href=km.u;t.textContent=km.n;p.append(l,t);p.hidden=false;}
     if(r.length){
       {const l=document.createElement('span');l.className='nokoshi-l';l.textContent='行ってみたい湯';p.append(l);}
       r.slice(0,3).forEach(x=>{const l=document.createElement('a');l.href=x.u;l.textContent=x.n;p.append(l);});
@@ -1287,10 +1291,13 @@ if(navToggle&&hdrNav){
         l.querySelectorAll('.kj').forEach(e=>e.remove());l.querySelector('a').href=x.u;g.src='img/kei/s-'+k+'.svg';
         const b=l.querySelector('b'),pr=document.createElement('small');pr.className='kp';pr.textContent=x.p;b.textContent=x.n;b.append(pr);
         const t=l.querySelector('span');t.textContent=x.t.replace(/<[^>]*>/g,'');kj.className='kj';kj.textContent='行ってみたい湯から';l.querySelector('a').append(kj);L[2].hidden=true;L[2].after(l);}
-      /* 残した湯の話を、日替わりで1つだけ添える */
-      const d=Math.floor((Date.now()+10800000)/86400000),x=r[d%r.length],k=x.u.slice(6,-5);
-      ichiYomu().then(j=>{const m=new Date().getMonth()+1,v=(j[k]||[]).filter(z=>!z[2]||z[2].includes(m));if(!v.length)return;
-        const z=v[Math.floor(d/r.length)%v.length],h=document.createElement('span');h.className='nokoshi-hi';h.textContent=x.n+'、'+z[0];
+    }
+    /* 選んだ町か、残した湯の話を、日替わりで1つだけ添える（冬は、冬の夜の話も入れる） */
+    const w=km?[km]:r;if(w.length){
+      const d=Math.floor((Date.now()+10800000)/86400000),x=w[d%w.length],k=x.u.slice(6,-5);
+      ichiYomu().then(j=>{const t=new Date(),m=t.getMonth()+1,v=(j[k]||[]).filter(z=>z[0]!=='東京から'&&(!z[2]||z[2].includes(m))),f=(j._yofuyu||{})[k];
+        if(f&&(m===12||m<3)&&!f[3])v.push(['日が暮れたら',f[0]]);if(!v.length)return;
+        const z=v[Math.floor(d/w.length)%v.length],h=document.createElement('span');h.className='nokoshi-hi';h.textContent=(km?'':x.n+'、')+z[0];
         const b=document.createElement('b');z[1].forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});p.append(h,b);});
     }
   }catch(e){}

@@ -294,5 +294,13 @@ def build(yz):
         name, feat = html.unescape(re.search(r"<title>(.*?) \| ゆずかん</title>", s).group(1)).removesuffix("｜泉質と特徴").split("——", 1)
         chi += item(f"../onsen-{slug}.html", name, f"{name} — {feat}", "", True)
     idx = re.sub(r'(<main class="art-body" id="articleList">).*?(</main>)', lambda m: m.group(1) + chi + m.group(2), idx, flags=re.S)
-    put(yz, "articles/index.html", inject(idx, "senlist", block, '<main class="art-body" id="articleList">'))
+    idx = inject(idx, "senlist", block, '<main class="art-body" id="articleList">')
+    # 読みものの並びを、検索エンジンにも伝える（ページに出ている順）
+    us = [u for u in dict.fromkeys(re.findall(r'<a [^>]*href="([a-z0-9-]+\.html)"', idx[idx.index("<h1"):])) if os.path.exists(os.path.join(yz.ROOT, "articles", u))]
+    na = lambda u: html.unescape(re.sub(r"\s*[|｜]\s*ゆずかん.*", "", re.search(r"<title>(.*?)</title>", yz.read("articles/" + u), re.S)[1]))
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "読みもの", "numberOfItems": len(us),
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": na(u), "url": yz.BASE_URL + "articles/" + u} for i, u in enumerate(us, 1)]}
+    idx = re.sub(r"<!--yz:itemlist-->.*?<!--/yz:itemlist-->\n", "", idx, flags=re.S)
+    idx = idx.replace("</body>", '<!--yz:itemlist--><script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script><!--/yz:itemlist-->\n</body>", 1)
+    put(yz, "articles/index.html", idx)
     return len(items), len(visits)

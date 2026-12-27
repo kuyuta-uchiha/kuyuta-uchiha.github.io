@@ -46,6 +46,15 @@ def raku(yz, d, k, pref):
     return f(t) + max(0, bus - 30) + (120 if "乗りついで" in t else 0) + (40 if re.search("1日[1-4]本", t) else 0)
 
 
+def yoru_e(k, v):
+    """冬の夜の場面に付ける丸い絵（_tools/yoru.py）。場面のことばに合うもの。湯の話は、月の下の露天風呂"""
+    t = "".join(v[0]) + v[1]
+    for c, w in (("irori", "暖炉|囲炉裏"), ("yama-hoshi", "星が満ちる|満天の星|雪と星|星をながめる|雪の降る音"), ("akari", "灯りの|灯りがともる|夜の灯り|桜いろの灯り|湖の水の、"), ("umi-tsuki", "砂浜|砂むし"), ("machi-tsuki", "散歩|射的|光のトンネル|石段街|夢の中")):
+        if re.search(w, t):
+            return c
+    return "yu-tsuki"
+
+
 def fuyu_tsuki(d, k):
     """冬の夜の場面が出る月。期間の決まった催しは、その月だけ"""
     v = d["yofuyu"].get(k)
@@ -150,7 +159,7 @@ def ichinichi(yz, d):
         nz = lambda x: re.sub(r"\s", "", _h.unescape(re.sub("<[^>]*>", "", x)))
         assert (moto in s) if moto.startswith("http") else (nz(moto) in nz(s)), f"shindan.json の yofuyu.{k}: 根拠「{moto}」がページに無い"
         assert 1 < len(mi) < 4 and len("".join(mi)) <= 18 and len(bun) <= 90, f"yofuyu.{k}: 長すぎる"
-    out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1]))] + v[3:] for k, v in yf.items()}
+    out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1])), yoru_e(k, v)] + v[3:] for k, v in yf.items()}
     out["_fuyuaji"], out["_iki"] = d["fuyuaji"], d["iki"]   # js/ippaku.js が読む
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 

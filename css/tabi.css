@@ -3,7 +3,7 @@
 .tabi{display:block;color:#1c1008;font-weight:500;}
 .tabi .tb-n{display:inline-block;}
 body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
-.tb-s{max-width:640px;margin:0 auto;padding:104px 28px;}
+.tb-s{max-width:640px;margin:0 auto;padding:104px 6vw;}
 .tabi .tb-l{font-size:15px;font-weight:500;letter-spacing:.24em;line-height:1.6;color:#5a3e1a;margin:0 0 22px;}
 .tabi .tb-s>h2{font-size:28px;font-weight:500;line-height:1.65;letter-spacing:.04em;margin:0 0 34px;padding:0;border:0;}
 .tb-s>p{font-size:18px;line-height:2.1;margin:0 0 30px;}
@@ -18,7 +18,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-in h1{top:36px;right:34px;font-size:clamp(34px,calc(262px / var(--ji,5)),52px);font-weight:400;letter-spacing:.2em;line-height:1.1;}
 .tb-yomi{position:absolute;margin:0;writing-mode:vertical-rl;white-space:nowrap;top:40px;right:12px;font-size:15px;letter-spacing:.2em;line-height:1.2;color:#5a3e1a;}
 .tb-kotoba{top:44px;right:124px;font-size:20px;letter-spacing:.14em;line-height:2.1;}
-.tb-chi{top:44px;left:28px;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#5a3e1a;}
+.tb-chi{top:44px;left:6vw;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#5a3e1a;}
 .tb-tobira .onsen-fig{position:absolute;left:0;right:0;bottom:62px;margin:0;max-width:none;display:flex;justify-content:center;}
 .tb-tobira .onsen-fig img{flex:none;width:auto;height:clamp(270px,38svh,340px);max-width:none;max-height:none;mix-blend-mode:multiply;}
 .tb-tobira .onsen-fig figcaption{position:absolute;right:28px;bottom:-42px;margin:0;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#5a3e1a;}
@@ -129,7 +129,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-d .art-loc{margin:0 0 12px!important;font-size:15px!important;color:#5a3e1a!important;}
 .tb-d p.iki-src{margin:20px 0 0;}
 .tabi #iki,.tabi #yado{scroll-margin-top:110px;}
-.tb-pan .bread{max-width:640px;margin:0 auto;padding:0 28px 24px;}
+.tb-pan .bread{max-width:640px;margin:0 auto;padding:0 6vw 24px;}
 
 /* 広い画面 */
 /* 絵のないページは、絵の名残（白いぼかし、夜の光）を出さない。生成り一色の表紙にする */
@@ -157,7 +157,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-fuda .sq-card .sq-v{font-weight:400;}
 .tb-fuda .sq-card .sq-chips a,.tb-fuda .sq-card .sq-chips span{border-width:1px;}
 /* ご利用にあたって：文はそのまま、囲みと地の色を外して、静かに終わる */
-aside.disclaimer-bar{max-width:640px!important;margin:0 auto!important;padding:28px 28px 0!important;background:none!important;border:0!important;line-height:1.9!important;}
+aside.disclaimer-bar{max-width:640px!important;margin:0 auto!important;padding:28px 6vw 0!important;background:none!important;border:0!important;line-height:1.9!important;}
 aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!important;color:#5a3e1a!important;margin-bottom:14px!important;}
 @media(min-width:900px){
   aside.disclaimer-bar{max-width:696px!important;}
@@ -202,3 +202,13 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-tsuki.hanabi{background:url(/img/kei/y-hanabi.svg) center/cover;}.tb-tsuki.hotaru{background:url(/img/kei/y-hotaru.svg) center/cover;}.tb-tsuki.akari{background:url(/img/kei/y-akari.svg) center/cover;}.tb-tsuki.yuhi{background:url(/img/kei/y-yuhi.svg) center/cover;}
 .tb-mon.tb-s{padding-top:72px;}
 .tb-tsuki.yama-hoshi{background:url(/img/kei/y-yama-hoshi.svg) center/cover;}.tb-tsuki.yama-tsuki{background:url(/img/kei/y-yama-tsuki.svg) center/cover;}.tb-tsuki.umi-tsuki{background:url(/img/kei/y-umi-tsuki.svg) center/cover;}.tb-tsuki.machi-tsuki{background:url(/img/kei/y-machi-tsuki.svg) center/cover;}
+/* 冬の夜の場面の絵（診断の1泊だけ） */
+.tb-tsuki.irori{background:url(/img/kei/y-irori.svg) center/cover;}.tb-tsuki.yu-tsuki{background:url(/img/kei/y-yu-tsuki.svg) center/cover;}
+/* 駅までの時間は、湯の説明のすぐ下に見せる（ボタンは下のまま。2026-12-27） */
+.tb-kibun{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;}
+.tb-kibun>*{grid-column:1/-1;order:3;}
+.tb-kibun>.tb-l,.tb-kibun>h2,.tb-kibun>.tb-yu{order:0;}
+.tabi .tb-kibun .chikamichi{display:contents;}
+.tb-kibun .chika-j{order:1;grid-column:1/-1;margin:-6px 0 34px;padding-left:16px;border-left:1px solid #1c1008;color:#1c1008;}
+.tb-kibun .chikamichi a{order:4;margin-top:44px;}
+.tb-kibun .yu-iki{order:5;}
