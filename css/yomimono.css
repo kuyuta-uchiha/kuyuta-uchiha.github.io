@@ -209,3 +209,7 @@ small{font-size:15px;}
 .yu-e::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-24px;height:46px;border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--y);border-top:1.5px solid rgba(91,67,49,.75);}
 .yu-e.tetsu{--y:#b5673a;}.yu-e.midori{--y:#93bfa4;}.yu-e.hai{--y:#b9b6ae;}
 .art-p a.nw{white-space:nowrap;}
+/* 選ぶ記事の1行は、名前・時間・説明の3段に見えるように、字の種類をへらす */
+.dn .dn-t>span:last-child{font-size:16px;font-weight:400;color:#5a3e1a;}
+.dn li:has(.fu-yu) .dn-t b{order:2;font-size:15px;line-height:1.75;color:#5a3e1a;font-weight:400;margin-top:4px;}.dn li:has(.fu-yu) .dn-t>span:last-child{font-size:18px;font-weight:500;color:#1c1008;}.dn li:has(.fu-yu) .dn-t{margin-bottom:0;}
+.dn .fu-yu,.dn .fu-iki{line-height:1.75;}

@@ -55,7 +55,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tabi .tb-aji .tb-ajib{margin:8px 0 0;font-size:17px;line-height:2;letter-spacing:0;color:#1c1008;}
 
 /* 日が暮れたら。生成りから墨へ、下へ進むほど暗くなる */
-.tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#dcc4a8 44px,#6b5341 106px,#1c1008 180px);}
+.tb-yoru{position:relative;overflow:hidden;color:#f7f1e8;background:linear-gradient(#f7f1e8 0,#e6ddd0 34px,#b9ada0 72px,#786c61 108px,#40352c 144px,#1c1008 190px);}
 .tb-yoru .tb-s{padding-top:232px;padding-bottom:130px;}
 .tb-yoru.e .tb-s{padding-bottom:0;}
 .tabi .tb-yoru .tb-l{color:#d9c6ad;}
@@ -194,7 +194,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-yoru.asa .tb-s{padding-top:150px;padding-bottom:84px;}
 .tabi .tb-yoru.asa .tb-l{color:#5a3e1a;}
 .tb-maru-t small{word-break:keep-all;}
-.tb-mon{padding-top:0;padding-bottom:72px;}.tb-mon h2{font-size:21px;}.tb-mon .kq-ex b{display:block;font-weight:500;}
+.tb-mon{padding-top:0;padding-bottom:72px;}.tabi .tb-mon.tb-s>h2{font-size:21px;line-height:1.7;margin-bottom:24px;}.tb-mon .kq-ex b{display:block;font-weight:500;}
 .tabi .tb-mon .kq-ex{margin-top:22px;}
 .tb-maru-t b{display:block;font-weight:400;word-break:keep-all;overflow-wrap:anywhere;}
 .tabi .iki-yado .iki-yado-k a,.tabi .iki-yado .iki-yado-k a span,.tabi .yz-iki .iki-yoyaku a{text-decoration:none;border-bottom-width:1px;background-image:none;box-shadow:none;}
@@ -215,9 +215,9 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 /* この町の味に、小さな丸い絵（aji.py） */
 .tb-aji:has(img){display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-items:center;}
 .tb-aji:has(img)>p{grid-column:1/-1;}
-.tb-aji img{width:96px;height:96px;border-radius:50%;margin:6px 0 4px;}
+.tb-aji img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);margin:6px 0 4px;}
 /* 夜の場面のすぐ後に朝が来るときは、墨から明けていく（2026-12-27） */
-.tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#6b5341 74px,#dcc4a8 136px,#f3e6d3 210px,#f7f1e8);}
+.tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#40352c 44px,#786c61 80px,#b9ada0 118px,#e6ddd0 160px,#f3e9dc 214px,#f7f1e8);}
 .tb-yoru:not(.asa)+.tb-yoru.asa .tb-s{padding-top:232px;}
 .tb-kibun .yu-iki button,.tb-oku .yu-iki button,.tb-nokosu .yu-iki button{width:100%;box-sizing:border-box;}
 
@@ -229,3 +229,6 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-tobira .onsen-fig figcaption small{display:block;font-size:15px;letter-spacing:.04em;line-height:1.5;text-align:right;}
 .tb-tobira .onsen-fig figcaption:has(small){bottom:-50px;letter-spacing:.06em;text-align:right;line-height:1.5;}
 @media(min-width:900px){.tb-tobira .onsen-fig figcaption:has(small){text-align:left;}.tb-tobira .onsen-fig figcaption small{text-align:left;}}
+
+/* 丸窓の色は、先頭の線画に寄せて落とす */
+.tb-mado .tb-maru img{filter:saturate(.55);}
