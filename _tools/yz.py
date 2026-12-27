@@ -553,7 +553,7 @@ ONSEN_E = {
     "ryujin": "丸木の吊り橋",
     "yunotsu": "登り窯のある町",
     "nagato-yumoto": "蛍の川",
-    "yuda": "白いきつね",
+    "yuda": "足をひたす白い狐",
     "okudogo": "川をながめる窓",
     "konpira": "長い石段",
     "hirayama": "朝の里の小鳥",
