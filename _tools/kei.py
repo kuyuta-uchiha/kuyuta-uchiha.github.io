@@ -143,10 +143,12 @@ class E:
 
     def kemuri(s, x, y, h=60, op=.6, w=9):
         a = s.r.choice((-1, 1))
-        s.p(f"M{_f(x)} {_f(y)}c{_f(14 * a)} {_f(-h * .25)} {_f(-14 * a)} {_f(-h * .45)} 0 {_f(-h * .68)}s{_f(8 * a)} {_f(-h * .24)} {_f(2 * a)} {_f(-h * .34)}", "none", "#fffaf0", w, op, ' filter="url(#b)"')
+        d = f"M{_f(x)} {_f(y)}c{_f(9 * a)} {_f(-h * .13)} {_f(9 * a)} {_f(-h * .2)} 0 {_f(-h * .33)}s{_f(-9 * a)} {_f(-h * .2)} 0 {_f(-h * .33)}s{_f(8 * a)} {_f(-h * .18)} {_f(3 * a)} {_f(-h * .3)}"
+        s.p(d, "none", INK, 4.4, .5)   # 湯けむりは、線画と同じ細い波の線。ぼかさない
+        s.p(d, "none", "#fffaf0", 2.6)
 
     def yubune(s, y=316):
-        """手前の湯船。ふちと、湯の色と、波と、湯けむり。"""
+        """手前の湯船。ふちと、湯の色と、波。"""
         s.p(f"M-10 {y}Q200 {y - 26} 410 {y}V410H-10Z", "#6d563c")
         s.p(f"M-10 {y + 1}Q200 {y - 25} 410 {y + 1}", "none", INK, 2)
         s.p(f"M-10 {y + 13}Q200 {y - 13} 410 {y + 13}V410H-10Z", "url(#y)")
@@ -154,7 +156,7 @@ class E:
         for dx, dy, w in ((-52, 32, 74), (28, 44, 92), (-14, 60, 58)):
             s.p(f"M{_f(200 + dx - w / 2)} {y + dy}q{_f(w / 4)} -5 {_f(w / 2)} 0t{_f(w / 2)} 0", "none", "#fffdf6", 2.4, .85)
         for x in (104, 206, 300):
-            s.kemuri(x + s.r.uniform(-16, 16), y + 10, s.r.uniform(80, 120), .5, 22)
+            s.r.uniform(-16, 16), s.r.uniform(80, 120), s.r.choice((-1, 1))   # 手前の湯けむりは、主役の体にかぶるので描かない。ほかの絵の並びを変えないよう、数だけ引く
 
     def svg(s, mado="0 0 400 400"):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{mado}" width="400" height="400">' + "".join(s.o) + "</svg>\n")
