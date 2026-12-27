@@ -15,8 +15,6 @@
 .disclaimer-bar strong{color:#1c1008;font-weight:700;}
 
 /* 押せる所: 白地に墨の枠 */
-.ittou-btn{background:#fff;color:#1c1008;border:1.5px solid #1c1008;}
-.ittou-btn:hover{background:#1c1008;color:#fff;}
 
 /* 選択中の印: 墨の塗りに白い文字 */
 .filter-btn.active,.cat-btn.active{background:#1c1008;border-color:#1c1008;color:#fff;}
@@ -70,12 +68,12 @@ h1,h2,h3,h4,th,td,dt,summary,figcaption,button{text-wrap:balance;}
 .art-h2,.art-main h2,.art-wrap h2,.sec-head h2,.sec-sh{font-weight:500;letter-spacing:.06em;}
 .art-h2{border-bottom-width:1px;}
 /* 押せる所と箱の角 */
-details,.search-input,.ittou,.kq,.ittou-btn,.kq-btn,.mame-link,.kan-fig,.kan-more,.types-nav a,.jmap-chip,.jmap-all,
+details,.search-input,.ittou,.kq,.kq-btn,.kan-fig,.kan-more,.types-nav a,.jmap-chip,.jmap-all,
 .tm-iri,.tm-iri-b,.submit-btn,.done-back,.nf-btn,.qz-btn,.qz-next,.filter-btn,.cat-btn,.popular-box,.booking-box,.booking-link,.info-box,
 .ct-card,.kw-chip,.diag-wrap,.compare-card,.note-box,.art-related-link,.art-points,.sen-list a,.art-cta-btns a,.art-btn,.shindan-cta,
 .schedule-card,.symptom-col,.region-card,.checklist-item,.cond-card,.foreigner-box,.kakariyu-steps,.news-tag,.news-item-tag,.art-item-tag,.tc-tag,
 input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado);}
-.ittou-btn,.kq-btn,.mame-link,.kan-more,.types-nav a,.jmap-chip,.qz-btn{border-width:1px;}
+.kq-btn,.kan-more,.types-nav a,.qz-btn{border-width:1px;}
 .ittou-btn,.kq-btn,.mame-link,.kan-more,.jmap-all,.tm-iri-b,.submit-btn,.nf-btn,.qz-next,.art-btn,.art-cta-btns a{font-weight:500;letter-spacing:.1em;}
 /* 黒い面はフッターなど少しだけにする。表の見出しは、生成りの地に墨の字と細い線 */
 .art-main th,.art-table th,.kw-table th,.violation-table th,.zone-table th{background:#f7f1e8;color:#1c1008;border-bottom:1px solid rgba(28,16,8,.45);}
