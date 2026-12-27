@@ -17,7 +17,7 @@ if(box){
   var me=box.getAttribute('data-yu'),b=box.querySelector('button'),t=box.querySelector('b'),m=box.querySelector('p span');
   var egaku=function(){var on=load().indexOf(me)>=0;box.classList.toggle('haitta',on);t.textContent=on?'この湯に入った':'この湯に入ったら';
     b.setAttribute('aria-label',on?'はんこを取り消す':'はんこを押す');
-    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>もう一度<wbr class="m">押すと、<wbr class="m">取り消せます。':'丸を押すと、<wbr class="m">湯めぐり帳に<wbr class="m">はんこが<wbr class="m">残ります。<wbr class="m">登録は<wbr class="m">いりません。';};
+    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>もう一度<wbr class="m">押すと、<wbr class="m">取り消せます。':'丸を押すと、<wbr class="m">はんこが<wbr class="m">湯めぐり帳に<wbr class="m">残ります。<wbr class="m">登録は<wbr class="m">いりません。';};
   b.addEventListener('click',function(){var a=load(),i=a.indexOf(me);if(i>=0)a.splice(i,1);else a.push(me);
     if(!save(a)){m.textContent='このブラウザでは、記録を残せませんでした。';return;}
     egaku();box.classList.remove('osu');if(i<0){void box.offsetWidth;box.classList.add('osu');kazoe('hanko_osu');}});

@@ -21,7 +21,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=21">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=22">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -101,6 +101,11 @@ def _modosu(s):
     ue, naka = [ko[i] for i in range(1, 1 + n[0])], [ko[i] for i in range(2 + n[0], n[1])]
     t = ko[0] + "\n\n" + OPEN_MAIN + SEP.join(ue) + G1 + ko[1 + n[0]] + G2 + SEP.join(naka) + G3
     return s[:m.start()] + t + s[m.end():]
+
+
+def _pi(n):
+    """ふりがなと県名を縦に続けたとき、絵にかからないように、長い町だけ字の間をつめる。"""
+    return "" if n <= 16 else ";--pi:16px" if n <= 18 else ";--pi:15px"
 
 
 def _yomi(yz, k):
@@ -361,8 +366,9 @@ def _narabe(yz, x, k, v, ko, nue):
     kun = yz.gotochi_tag(x["region"])
     o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
     # 扉
-    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if fig else " yu nashi" if k in yz.E_NASHI else ""}" style="--ji:{len(name)}">{_yuiro(v, "絵と色はイメージ" in "".join(ko[i] for i in fig)) if fig or k in yz.E_NASHI else ""}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
-             + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
+    chi = tokoro(re.sub("<[^>]+>", "", ko[loc[0]])).replace("・蘭越町", "ほか")   # 町が2つだと、縦に長くて絵にかかる
+    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if fig else " yu nashi" if k in yz.E_NASHI else ""}" style="--ji:{len(name)};--yo:{len(_yomi(yz, k))}{_pi(len(_yomi(yz, k)) + len(chi))}">{_yuiro(v, "絵と色はイメージ" in "".join(ko[i] for i in fig)) if fig or k in yz.E_NASHI else ""}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
+             + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(chi)}</p>'
              + ("".join(P(i) for i in fig) or ("" if k in yz.E_NASHI else _maru(yz, k, v, x))) + "</div></div>")
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono + ("へ" if kono == name else ""))}。</span></h2>'

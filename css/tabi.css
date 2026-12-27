@@ -268,3 +268,7 @@ main.tabi .tb-tobira.yu:not(:has(.tb-iro)) .tb-yuiro g g{display:none;}
 @media(max-width:899px){.tb-in h1{right:42px;}.tb-yomi{right:20px;}.tb-kotoba{right:130px;}}
 /* 「色はイメージ」を絵の断り書きにまとめた町は、湯の色の名前を、波の線の上へ */
 main.tabi .yu .tb-iro:not(:has(small)){bottom:88px;}
+/* 県名は、ふりがなの下につづける（はなれた左はしに置くと、題字とつながって見えない） */
+.tb-tobira .tb-chi{left:auto;right:20px;top:calc(64px + var(--yo,8) * var(--pi,18px));line-height:1.2;}
+.tb-tobira .tb-yomi,.tb-tobira .tb-chi{letter-spacing:calc(var(--pi,18px) - 15px);}
+@media(min-width:900px){.tb-tobira .tb-yomi,.tb-tobira .tb-chi{font-size:16px;letter-spacing:3px;}.tb-tobira .tb-chi{right:34px;top:calc(98px + var(--yo,8) * 19px);}}

@@ -450,7 +450,7 @@ body>footer a{letter-spacing:0!important;}
 /* 読みものの題は、トップでも一覧と同じ細い下線 */
 .art-row .art-row-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(28,16,8,.35);}
 /* 2026-12-27 採点の指摘。本文は行をそろえず、入るところまで入れる（balance・pretty は行を早く折り、右はしがでこぼこになる）。見出しと短い一言はそのまま */
-main p:not(.sh-lead):not(.page-hero-lead):not(.art-hero-lead):not(.sec-lead):not(.onsen-hito):not(.tb-kotoba):not(.nigori *):not(.dn *),main li,main dd,.art-body>p{text-wrap:wrap;}
+main p:has(>wbr.m):not(.sh-lead):not(.page-hero-lead):not(.art-hero-lead):not(.sec-lead):not(.onsen-hito):not(.tb-kotoba):not(.qz-q):not(.faq-q):not(.nigori *):not(.dn *),main li:has(>wbr.m),main dd:has(>wbr.m){text-wrap:wrap;}
 /* 行き方と日にちは、うすい茶でなく本文の色 */
 .dn .dn-t>span,.dn .fu-yu,.dn .fu-iki,.dn .dn-h,.dn .dn-t>span:last-child{color:#1c1008;}.dn .fu-yu,.dn .fu-iki,.dn .dn-h{font-weight:500!important;}
 /* 質問の字は、見出しより重くしない */
@@ -462,4 +462,31 @@ main p:not(.sh-lead):not(.page-hero-lead):not(.art-hero-lead):not(.sec-lead):not
 @media(min-width:601px){.iki-yado-l .booking-link+.booking-link{border-top:0;border-left:1px solid rgba(138,58,26,.45);}}
 .iki-yado-l .booking-link::after,.iki-yado-k a::after,.yz-iki .iki-yoyaku a::after{content:"→";content:"→" / "";flex:none;margin-left:12px;}
 .iki-yado-k a,.yz-iki .iki-yoyaku a{justify-content:space-between;text-align:left;padding:8px 18px;}
-main .dn li>p:not(.dn-t){text-wrap:balance;}
+main .nigori li>p:not(.dn-t){text-wrap:balance;}
+/* 「宿の案内」を、ことばの途中で折らない */
+.iki-yado-k a>span{word-break:keep-all;overflow-wrap:anywhere;}
+/* 温泉地の1行は、どのページも「名前と県名、一言、補足」の形。名前だけ大きくして、拾い読みできるように */
+.list-row.ari .list-pref{display:inline;margin:0 0 0 12px;font-size:15px;font-weight:400;color:#5a3e1a;}
+.list-row.ari .list-name{font-size:20px;min-width:0;}.list-row.ari .list-t{font-weight:400;}
+.kisetsu li .kj,.kisetsu li .kj span,.yu-ikitai em.yu-michi{color:#1c1008;}
+.yu-ikitai a img{top:50%;transform:translateY(-50%);}
+/* 黒いボタンも、左に字、右はしに矢印。高さは58pxにそろえる */
+.ittou-1paku:not([hidden]),.qz-next:not([hidden]){display:flex;align-items:center;justify-content:space-between;text-align:left;padding:8px 20px;min-height:58px;font-weight:500;letter-spacing:.06em;border-radius:2px;box-sizing:border-box;}
+.ittou-1paku::after,.qz-next::after{content:"→";content:"→" / "";flex:none;margin-left:12px;}
+.yu-iki button{min-height:58px;font-size:17px;}
+/* 湯の色あそび: 番号の黒丸と、枠と、箱をやめて、余白と細い線だけに（注意の赤い字はそのまま） */
+.tm-jun li{font-weight:500;}.tm-jun b{width:auto;height:auto;min-width:20px;background:none;color:#5a3e1a;font-weight:500;}
+.tm-kekka{border:0;padding:12px 0 0;min-height:150px;}.tm-kekka h3{font-weight:500;}
+.art-note:has(.tm-dame){background:none;border-left:0;border-top:1px solid rgba(28,16,8,.16);padding:20px 0 0;}
+/* 長い本文（60字より長い段落。印は yz.py の nagai が外す）は、行をいっぱいまで使う（2026-12-27 本人が了承）。text-align:justify は、字の間が間のびするので使わない */
+.art-body p:not(:has(wbr)),.art-main p:not(:has(wbr)),.tabi .tb-s p:not(:has(wbr)),.art-p:not(:has(wbr)),.faq-a:not(:has(wbr)){line-break:strict;text-wrap:wrap;}
+/* 「押す」の点線は、ほかの線と同じ細さ（2026-12-27 本人が了承） */
+.yu-osu button{border-width:1px;border-color:#1c1008;}
+/* 今日の3つは、1枚の紙にまとめる。クイズの選択肢は「答えてみる」を押してから（2026-12-27 本人が了承） */
+#ittou:not([hidden]):has(+#kq:not([hidden])){margin-bottom:0;padding-bottom:28px;}#ittou+#kq{margin-top:0;padding-top:0;}
+#ittou+#kq::before{content:"";display:block;height:1px;margin-bottom:24px;background:rgba(28,16,8,.16);}
+#kq .kq-q{font-size:18px;}
+#kq .kq-btn:not([hidden]){display:inline-flex;width:auto;min-height:44px;margin-top:10px;padding:6px 0;border:0;background:none;color:#1c1008;font-size:16px;letter-spacing:.04em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
+.kq-c[hidden]{display:none;}
+/* 「秘湯を守る会の宿」などの名前が次の行に送られても、行の頭をそろえる */
+.booking-hoka:not(:has(br)){margin-left:-16px!important;text-indent:16px;}.booking-hoka:not(:has(br)) a{text-indent:0;}
