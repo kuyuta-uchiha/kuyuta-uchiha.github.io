@@ -250,7 +250,12 @@ def _kasanari(yz, s):
         g = [x[i:i + 5] for i in range(len(x) - 4)]
         fushi = [(sum(z in nz(b) for z in g), re.sub(r"<[^>]+>", "", n).strip()) for n, b in re.findall(r'<p class="tb-l">(.*?)</p>(.*?)(?=<p class="tb-l">|$)', s[m.end():j], re.S)]
         na = max(fushi, key=lambda t: t[0])[1]
-        nokori = [f"くわしい話は、この下の「{na}」で。"]
+        # 正解の言葉が入った短い文があれば、先にそれで答える。無ければ、案内だけにする（答えになっていない文を残さない。2026-12-27）
+        ans = re.search(r'tb-mon-q">\[.*?, (\d+)\]</script>', m[0], re.S)
+        erabu = [nz(x) for x in re.findall(r"<button[^>]*>(.*?)</button>", m[0], re.S)]
+        seikai = erabu[int(ans[1])] if ans and int(ans[1]) < len(erabu) else ""
+        ari = [z for z in (re.sub(r"\s+", "", x) for x in bun) if len(z) <= 44 and len(seikai) > 1 and seikai in nz(z)]
+        nokori = ari[:1] + [f"くわしい話は、この下の「{na}」で。"]
     return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
 
 

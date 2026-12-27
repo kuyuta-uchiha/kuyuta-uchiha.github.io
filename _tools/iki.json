@@ -108,20 +108,21 @@
   "saki": "上富良野駅前から、町営バスで約45分"
  },
  "niseko": {
-  "densha": "札幌駅から小樽駅へ。普通列車に乗りかえて、ニセコ駅まで約90分です。",
+  "densha": "札幌駅から小樽駅へ。普通列車に乗りかえて、ニセコ駅まで約90分です。湯本の「雪秩父」までは、ニセコ駅か昆布駅からタクシーで約30分です。",
   "kuruma": "札幌から国道230号を通って、約120分です。",
   "chui": "列車は本数が少ないので、事前に時刻を確かめてください。",
   "src": "https://www.niseko-ta.jp/knowledge/access/",
   "src_name": "ニセコリゾート観光協会「アクセス」",
-  "src2": "",
-  "src2_name": "",
-  "checked": "2026-12-26",
+  "src2": "https://www.town.rankoshi.hokkaido.jp/administration/tourism/detail.html?content=285",
+  "src2_name": "蘭越町「交流促進センター 雪秩父」",
+  "checked": "2026-12-27",
   "yado": [
    "https://www.niseko-ta.jp/resorts/stay/",
    "ニセコリゾート観光協会",
    "i"
   ],
-  "saki": "小樽駅から、普通列車で約90分"
+  "saki": "小樽駅から、普通列車で約90分",
+  "hoka": "昆布駅からも、タクシーで約30分です。"
  },
  "noboribetsu": {
   "densha": "札幌方面から特急で約1時間10分の登別駅へ。新千歳空港からは、直行バスで約1時間10分です。",
@@ -1614,9 +1615,9 @@
   "chui": "",
   "src": "https://www2.tb-kumano.jp/en/transport/pdf/Tanabe-Hongu-Hosshinmon-oji-bus",
   "src_name": "田辺市熊野ツーリズムビューロー「バス時刻表」",
-  "src2": "https://www.hongu.jp/access/osaka-hongu/",
-  "src2_name": "熊野本宮観光協会「京阪神から熊野本宮へ」",
-  "checked": "2026-12-26",
+  "src2": "http://www2.tb-kumano.jp/en/transport/pdf/Shingu-to-Hongu-Totsukawa-Gojo-bus.pdf",
+  "src2_name": "田辺市熊野ツーリズムビューロー「新宮駅からのバス時刻表」",
+  "checked": "2026-12-27",
   "toku": {
    "lab": "新大阪から",
    "t": "新大阪駅から紀伊田辺駅までは、特急くろしおで約130分です。",

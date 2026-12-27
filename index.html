@@ -91,6 +91,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 
 
 
+.yomi-ato{display:flex;flex-wrap:wrap;gap:4px 26px;margin:18px 0 0;}.yomi-ato a{color:var(--ink);font-size:16px;line-height:1.7;padding:9px 0;text-decoration:underline;text-underline-offset:5px;}
 #news{background:var(--bg);padding:6vh 10vw;border-top:1px solid rgba(28,16,8,.06);}
 .news-in{max-width:1100px;margin:0 auto;}
 .news-row{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(28,16,8,.06);text-decoration:none;color:var(--ink);transition:opacity .15s;}
@@ -774,15 +775,10 @@ const TRIVIA=[
   <div class="art-in">
     <div class="sec-head"><h2>読みもの</h2><a href="articles/">読みものを全部見る　→</a></div>
     <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/fuyu-onsen.html"><img src="img/maru/fuyu-onsen.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">冬に行きたい<wbr class="m">温泉。<wbr class="m">雪あかり、<wbr class="m">かに、梅の咲く町の<wbr class="m"><span class="ow">15か所</span></span></span></a><a class="art-row" href="articles/nigoriyu.html"><img src="img/maru/nigoriyu.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">白、赤茶、緑、<wbr class="m">灰色。湯の色で<wbr class="m">選ぶ、<wbr class="m">にごり湯の<wbr class="m">温泉地</span></span></a><a class="art-row" href="articles/tokyo-2jikan.html"><img src="img/maru/tokyo-2jikan.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">東京から<wbr class="m">2時間の湯。<wbr class="m">新幹線と<wbr class="m">特急で<wbr class="m">行く、<wbr class="m">週末の<wbr class="m"><span class="ow">17か所</span></span></span></a><!--/yz:kiji--></div>
+    <p class="yomi-ato"><a href="articles/kusatsu-manza-chigai.html">草津と万座の違い</a><a href="articles/beppu-yufuin-chigai.html">別府と由布院の違い</a><a href="news.html">お知らせ</a></p>
   </div>
 </section>
 
-<section id="news">
-  <div class="news-in">
-    <div class="sec-head"><h2>お知らせ</h2><a href="news.html">お知らせ一覧　→</a></div>
-    <div id="newsList"><!--yz:oshirase--><a class="news-row" href="articles/fuyu-onsen.html"><span class="news-date">2026.12.27</span><span class="news-title">冬の景色で選ぶ<wbr class="m">記事を<wbr class="m">足しました。<wbr class="m">雪あかり、<wbr class="m">かに、梅の<wbr class="m">町など<wbr class="m"><span class="ow">15か所</span></span></a><!--/yz:oshirase--></div>
-  </div>
-</section>
 
 <section class="art-refs" style="padding:40px 6vw;border-top:1px solid rgba(28,16,8,.08);">
   <div style="max-width:900px;margin:0 auto;">

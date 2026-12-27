@@ -256,9 +256,12 @@ def _yukito():   # 雪のあかり
     return CHIISA["aone"]()
 
 
-def _ume():
-    from mono import MONO
-    return MONO["ume"]()
+def _ume():   # 熱海梅園。湯河原の枝とちがい、木を1本、引いて見る
+    fusa = ((-46, -62, 20), (-20, -84, 22), (14, -90, 22), (44, -70, 21), (56, -44, 16), (-58, -38, 15), (-10, -58, 20), (24, -58, 20))
+    hana = ((-50, -66), (-30, -90), (4, -96), (30, -80), (50, -60), (-14, -66), (16, -58), (-60, -40), (58, -42), (-36, -52), (38, -46), (-4, -80))
+    return (P("M-78 12Q-40 0 0 4T78 12Z", "#b9b68a", 2) + P("M-9 6Q-4 -18 -12 -34L-40 -56L-36 -60L-8 -42L-2 -72L4 -72L4 -42L38 -62L42 -57L10 -30Q8 -12 12 6Z", "#6d5a42", 2)
+            + "".join(C(x, y, r, "#eebfc2" if i % 2 else "#e39da6", 1.4) for i, (x, y, r) in enumerate(fusa))
+            + "".join(C(x, y, 5.4, "#fbf7ee", 1) + C(x, y, 1.8, "#c89a2e") for x, y in hana))
 
 
 FUYU = {"kurokawa": _takeakari, "kakeyu": _korito, "jozankei": _yukito, "atami": _ume, "sounkyo": _hyozo, "nozawa": _ski, "kawayu": _sennin, "gero": _hanabi, "awara": _yokan}

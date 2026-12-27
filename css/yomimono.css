@@ -199,7 +199,7 @@ small{font-size:15px;}
 .hikaku-iku{display:grid;gap:12px;margin-top:24px;}
 .hikaku-iku .art-related-link{border-radius:0;justify-content:space-between;}
 .dn .dn-t{display:flex;flex-direction:column;margin:8px 0 6px;font-size:16px;line-height:1.75;}
-.dn .dn-t b{font-size:20px;font-weight:500;line-height:1.6;}.dn .dn-t span{color:#5a3e1a;}.dn .fu-yu{font-size:15px;color:#5a3e1a;margin:0;}.dn .fu-iki{font-size:15px;color:#5a3e1a;margin:0;}
+.dn .dn-t b{font-size:20px;font-weight:500;line-height:1.6;}.dn .dn-t span{color:#5a3e1a;}.dn .dn-t span:last-child{color:var(--ink);font-size:18px;font-weight:500;}.dn .fu-yu{font-size:15px;color:#5a3e1a;margin:0;}.dn .fu-iki{font-size:15px;color:#5a3e1a;margin:0;}
 /* 湯の色で選ぶ記事: 丸い絵の下のほうに、その色の湯を張る */
 .nigori li:has(>.yu-e){position:relative;min-height:128px;padding-right:116px;}
 .yu-e{position:absolute;right:1px;top:50%;margin-top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(28,16,8,.45);--y:#eef2ec;}

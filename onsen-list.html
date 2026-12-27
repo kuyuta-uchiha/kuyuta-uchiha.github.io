@@ -24,6 +24,7 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .bread a{color:var(--ink);text-decoration:none;}
 .bread span{margin:0 8px;opacity:.4;}
 .list-wrap{max-width:1200px;margin:0 auto;padding:40px 48px 100px;}
+.bread{background:#f7f1e8;}.list-wrap{padding-top:0;}.list-atama{background:#f7f1e8;box-shadow:0 0 0 100vmax #f7f1e8;clip-path:inset(0 -100vmax);padding:28px 0 26px;margin-bottom:28px;border-bottom:1px solid rgba(28,16,8,.12);}.list-atama .page-sub{margin-bottom:0;}
 .page-title{font-size:clamp(28px,5vw,48px);font-weight:700;margin-bottom:8px;}
 .page-sub{font-size:16px;color:var(--ink);line-height:2.2;margin-bottom:40px;}
 /* 掲載数（道具 yz.py が一覧から数えて入れる。枠やカードにはしない） */
@@ -122,9 +123,11 @@ footer{background:var(--deep);padding:48px;text-align:center;}
 <div class="bread"><a href="index.html">トップ</a><span>/</span>温泉地一覧</div>
 
 <div class="list-wrap">
+  <div class="list-atama">
   <h1 class="page-title">温泉地一覧</h1>
   <!-- yz:counts --><ul class="list-counts"><li><b>100</b><span>温泉地</span></li><li><b>32</b><span>都道府県</span></li></ul><!-- /yz:counts -->
   <p class="page-sub">どこがいいか迷ったら、<a href="index.html#shindan" style="color:#1c1008;text-decoration:underline;text-underline-offset:4px;">5つの質問でさがす</a></p>
+  </div>
 
   <div class="filters">
     <input type="search" enterkeyhint="search" class="search-input namae" id="searchInput" placeholder="温泉地や県の名前でさがす" aria-label="温泉地や県の名前でさがす。ひらがなも使えます">

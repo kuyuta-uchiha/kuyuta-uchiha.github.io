@@ -90,7 +90,7 @@ def article(yz, it, tpl):
         + [table] + hk + ['  <section class="art-section">\n    <h2 class="art-h2">よくある質問</h2>\n    <div class="faq-list">\n' + faq
                   + "\n    </div>\n  </section>"])
     # 言葉どうしの記事（温泉と銭湯など）は、a・b に url を書かない。温泉地ページへのリンクは作らない
-    rel = [(f'{x["name"]}の泉質と特徴', "../" + x["url"]) for x in (it["a"], it["b"]) if x.get("url")] + [tuple(x) for x in it["related"]]
+    rel = [tuple(x) for x in it["related"]]   # 2つの温泉地へは、早見表のすぐ下から行ける
     related = "\n".join(f'      <a class="art-related-link" href="{e(u)}"><span>{e(t)}</span><span class="art-related-link-arrow">→</span></a>'
                         for t, u in rel)
     sp = 'rel="sponsored nofollow noopener" target="_blank"'

@@ -156,7 +156,7 @@ def nigori(yz, rows):
                     assert x in iki[k]["densha"], f"densha.json の {k}: 「{x}」が iki.json の行き方に無い"
                 # 60分をこえる時間は、書き方をそろえる（75分 → 1時間15分）
                 m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
-                return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                return (f'<li>{maru_e(yz, by[k]["u"]).replace("s-onsen-nozawa", "f-onsen-nozawa")}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         if "<!--yz:fuyu " in t:   # 「冬に行きたい温泉」の記事。いつ・何が見られるかは fuyu.json、行き方は iki.json から写す

@@ -44,7 +44,7 @@ def build(yz):
     ik = json.loads(yz.read("_tools/iki.json"))
     michi = {u: ["".join(g[:2]), g[2]] for u, v in json.loads(yz.read("_tools/iki.json")).items() if u in ents and (g := iki.michi_gyo(v))}
     # 「どっちにする？」に並べる、湯の種類と、夜の見出し（一覧と、温泉地のページの「日が暮れたら」と同じ文）
-    kuraberu = {u: [v["type"].split("・"), tabi[u]["yoru"]["midashi"], yz.kire(ik[u]["saki"])] for u, v in ents.items() if tabi.get(u, {}).get("yoru")}
+    kuraberu = {u: [v["type"].split("・"), tabi[u]["yoru"]["midashi"], yz.kire(ik[u]["saki"]), tabi[u]["yoru"].get("lab", "")] for u, v in ents.items() if tabi.get(u, {}).get("yoru")}
     q = re.sub(r"(/\*yz:yuk\*/).*?(/\*/yz:yuk\*/)", lambda m: m[1] + json.dumps(kuraberu, ensure_ascii=False, separators=(",", ":")) + m[2], q, flags=re.S)
     q = re.sub(r"(/\*yz:yuj\*/).*?(/\*/yz:yuj\*/)", lambda m: m[1] + json.dumps(michi, ensure_ascii=False, separators=(",", ":")) + m[2], q, flags=re.S)
     # まだ何も残していない人に、いまの季節の3か所をすすめる（トップの「季節に行きたい温泉」と同じ）

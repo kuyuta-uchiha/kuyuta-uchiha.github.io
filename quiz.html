@@ -135,6 +135,7 @@ body main .art-section:first-child{border-top:0;padding-top:0;}
       <p class="qz-okuru" id="qzOkuru" hidden><button type="button" id="qzOkuruB">この呼び名を、友だちに送る</button><span id="qzOkuruM" role="status"></span></p>
       <div class="qz-foot" id="qzFoot" hidden>
         <p class="qz-score" id="qzScore" hidden></p>
+        <p class="qz-hint" id="qzAsu" style="color:#5a3e1a;" hidden></p>
         <button class="qz-next" id="qzNext" type="button">つづけて、もう1問</button>
       </div>
     </div>
@@ -238,7 +239,7 @@ const QUIZ=[
   {q:"旭岳温泉の昔の名「勇駒別」。アイヌ語で、どんな意味だといわれる？",c:["馬が駆けてゆく野原", "雲の上に浮かぶ山", "熊が眠っている森", "湯に向かってゆく川"],a:3,ex:"「ゆこまんべつ」と読み、「湯に向かってゆく川」という意味だといいます。",u:"onsen-asahidake.html",l:"旭岳温泉のページを見る"},
   {q:"熱海温泉の始まりの言い伝え。湯は、もともとどこに湧いていた？",c:["海の中", "山の頂上", "お寺の井戸", "竹やぶの中"],a:0,ex:"749年に、箱根権現の万巻上人が、海の中の温泉を、いまの「大湯間歇泉」の場所へ移したと伝わります。",u:"onsen-atami.html",l:"熱海温泉のページを見る"},
   {q:"pHの区分で「アルカリ性」になるのは、いくつ以上？",c:["7以上", "8.5以上", "10以上", "12以上"],a:1,ex:"環境省の指針は、pH3未満を酸性、pH8.5以上をアルカリ性としています。",u:"articles/ph-toha.html",l:"pHの読み方を読む"},
-  {q:"温泉の「加水」とは？",c:["熱を加えて、温度を上げること", "湯をろ過すること", "水を足して、温度を下げること", "湯を入れかえること"],a:2,ex:"加水は、水を足して温度を下げることです。源泉が高温すぎて入れないときに行います。",u:"gensen-kakehagashi.html",l:"源泉掛け流しの解説を読む"},
+  {q:"温泉の「加水」とは？",c:["熱を加えて、温度を上げること", "湯をろ過すること", "水を足して、温度を下げること", "湯を入れかえること"],a:2,ex:"加水は、水を足して温度を下げることです。源泉が熱く、そのままでは入れないときに行います。",u:"gensen-kakehagashi.html",l:"源泉掛け流しの解説を読む"},
   {q:"別所温泉の「北向観音」。北を向いているのは、どうして？",c:["北極星を、おがむため", "夏の日ざしを、よけるため", "湯けむりを、よけるため", "善光寺と、向き合うため"],a:3,ex:"南を向く善光寺と、向き合うように北を向いています。両方にお参りするのがよい、といわれています。",u:"onsen-bessho.html",l:"別所温泉のページを見る"},
   {q:"不老ふ死温泉の旅で寄れる「青池」。澄んだ水の底に見えるのは？",c:["倒れたブナの木", "沈んだ小さな舟", "古い鳥居の柱", "白い石の階段"],a:0,ex:"底のブナの木が見えるほど澄んでいるのに、インクを流したような青です。歩けるのは、4月から11月です。",u:"onsen-furofushi.html",l:"不老ふ死温泉のページを見る"},
   {q:"1265年ごろ、下呂温泉の湯に起きたと伝わることは？",c:["急に、赤くなった", "急に、出なくなった", "急に、甘くなった", "急に、海へ移った"],a:1,ex:"そのあと、飛騨川の河原でもう一度見つかりました。場所を知らせたのは、傷ついた白鷺だったという言い伝えです。",u:"onsen-gero.html",l:"下呂温泉のページを見る"},
@@ -365,7 +366,7 @@ const QUIZ=[
     const H=/[ぁ-ゖ]/,E=/[、。？・」]/,S=/[一-龠々ァ-ヶA-Za-z0-9「]/,c=[];let cur='',q=-1;
     for(let i=0;i<t.length;i++){const a=t[i-1],b=t[i];
       if(cur&&i>q&&!/[ごお]/.test(a)&&!(b==='出'&&/[きし]/.test(a))&&b!=='日'&&(((H.test(a)||E.test(a))&&S.test(b))||(/[、。？]/.test(a)&&!/[、。？」]/.test(b))||(b==='「'&&a!=='（'))){c.push(cur);cur='';}
-      if(b==='「'){const j=t.indexOf('」',i);if(j-i<=10)q=j;}
+      if(b==='「'){const j=t.indexOf('」',i);if(j-i<=10)q=j;}if(t.startsWith('呼び名',i))q=i+3;
       cur+=b;}
     c.push(cur);if(c.length>1&&c[c.length-1].length<5){const z=c.pop();c[c.length-1]+=z;}
     c.forEach(k=>{const e=document.createElement('span');e.style.display='inline-block';e.textContent=k;el.appendChild(e);});}
@@ -425,6 +426,7 @@ const QUIZ=[
     $('qzRes').hidden=false;
     const s=$('qzScore');
     if(done>=N){$('qzNext').hidden=true;s.textContent='すべての問題に答えました。'+done+'問中、'+right+'問正解';s.hidden=false;}
+    if(done===1){const z=QUIZ[QUIZ_KYOU[(d+1)%QUIZ_KYOU.length]%N],g=$('qzAsu');oku(g,'明日の1問目は、「'+z.l.replace(/の(ページを見る|解説を読む|話を読む)$|を読む$/,'')+'」の話から。');g.hidden=false;}
     $('qzFoot').hidden=false;
     if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:done});
     /* 説明の箱と「つづけて、もう1問」が、画面に入るところまで動かす */
