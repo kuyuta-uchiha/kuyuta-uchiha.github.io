@@ -27,6 +27,14 @@ def pages(yz):
     return [f"shindan/{t['key']}.html" for t in load(yz)]
 
 
+def aji_tsuki(d, k):
+    """食事になる名物が食べられる月。一年中なら 1、無い町は 0"""
+    a, f = d["taberu"].get(k), d["fuyuaji"].get(k)
+    if a is None and not f:
+        return 0
+    return 1 if a == [] else sorted(set((a or []) + (f[2] if f else [])))
+
+
 def chi(yz, d):
     """診断の結果に出す温泉地。当てはまるタイプは、一覧の泉質欄とページの泉質の記載の両方で決める"""
     import senshitsu
@@ -55,7 +63,7 @@ def chi(yz, d):
         f = cards.get(slug, {}).get("formal", "")
         ichi = next((x for x in en["type"].split("・") if any(x.startswith(na[k]) for k in s)), "")
         h = [k for k in s if (f.startswith("アルカリ性") if k == "alkali" else (ichi and ichi.startswith(na[k])) or f.startswith("含" + na[k][:4]) or (k == "iron" and f.startswith("含鉄")))] or s
-        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, []), "z": 1 if slug in d["nuru"] else 0})
+        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, []), "z": 1 if slug in d["nuru"] else 0, "e": aji_tsuki(d, slug)})
     for t in d["types"]:
         if {x["k"] for x in out if t["key"] in x["s"]} != {"a", "b"}:
             errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
@@ -98,6 +106,13 @@ def ichinichi(yz, d):
         if v.get("mae"):   # 知らずに行くと困ること（混浴など）。月に関わらず出す
             gyou.append(("mae", "行く前に", v["mae"]))
         out[k] = [[lab, m] + ([ki[q][k]] if k in ki.get(q, {}) else []) for q, lab, m in gyou if ki.get(q, {}).get(k) != []]
+    for k in list(d["taberu"]) + list(d["fuyuaji"]) + list(d["iki"]):
+        assert k in t, f"shindan.json の taberu・fuyuaji・iki に、知らない温泉地 {k}"
+        if k in d["fuyuaji"]:
+            assert d["fuyuaji"][k][0] in re.sub("<[^>]*>", "", yz.read(f"onsen-{k}.html")), f"{k}: ページに「{d['fuyuaji'][k][0]}」が無い"
+        elif k in d["taberu"]:
+            assert t[k].get("aji"), f"{k}: tabi.json に aji が無い"
+    out["_fuyuaji"], out["_iki"] = d["fuyuaji"], d["iki"]   # js/ippaku.js が読む
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
@@ -114,7 +129,7 @@ def yu_e(yz, u, iro):
 
 
 def js_chi(rows):
-    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
+    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
         "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
 
 

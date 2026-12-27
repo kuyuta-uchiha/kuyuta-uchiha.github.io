@@ -163,6 +163,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rplace-link{font-size:15px;padding:14px 28px;background:var(--sage);border-radius:40px;text-decoration:none;color:var(--cream);transition:background .2s;white-space:nowrap;letter-spacing:.5px;}
 .rplace-link:hover{background:#7a2a12;}
 .rplace-block{margin-bottom:10px;}
+.rplace-block[hidden]{display:none;}
 .riki{margin:0 0 26px;font-size:16px;line-height:1.7;color:#5a3e1a;}
 .riki button{font:inherit;color:#1c1008;background:none;border:0;padding:11px 0;margin-right:14px;text-decoration:underline;text-underline-offset:5px;cursor:pointer;}
 .riki a{color:#1c1008;}
@@ -413,6 +414,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         <div class="qd" id="d2"></div>
         <div class="qd" id="d3"></div>
         <div class="qd" id="d4"></div>
+        <div class="qd" id="d5"></div>
       </div>
       <div class="qstep active" id="q0">
         <div class="qn">01 / 05</div>
@@ -422,6 +424,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(0,'iyasu',this)"><span class="qcard-txt">のんびり、<br>いやされたい</span></button>
           <button class="qcard" onclick="ans(0,'hitori',this)"><span class="qcard-txt">静かに、<br>1人になりたい</span></button>
           <button class="qcard" onclick="ans(0,'poka',this)"><span class="qcard-txt">芯から<br>ぽかぽかしたい</span></button>
+          <button class="qcard" onclick="ans(0,'oishii',this)"><span class="qcard-txt">おいしいものを<br>食べたい</span></button>
           <button class="qcard" onclick="ans(0,'odoroki',this)"><span class="qcard-txt">見たことのない<span style="white-space:nowrap">湯に</span><br>入ってみたい</span></button>
         </div>
       </div>
@@ -465,6 +468,19 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
           <button class="qcard" onclick="ans(4,'b',this)"><span class="qcard-txt">静かな<br>秘湯や湯治場へ</span></button>
         </div>
         <button class="qcard qany" type="button" onclick="ans(4,'any',this)">とくにこだわらない</button>
+      </div>
+      <div class="qstep" id="q5">
+        <div class="qn">さいごに</div>
+        <div class="qt">どこから行く？</div>
+        <div class="qopts">
+          <button class="qcard" onclick="ans(5,'東京',this)"><span class="qcard-txt">東京</span></button>
+          <button class="qcard" onclick="ans(5,'名古屋',this)"><span class="qcard-txt">名古屋</span></button>
+          <button class="qcard" onclick="ans(5,'大阪',this)"><span class="qcard-txt">大阪</span></button>
+          <button class="qcard" onclick="ans(5,'福岡',this)"><span class="qcard-txt">福岡</span></button>
+          <button class="qcard" onclick="ans(5,'仙台',this)"><span class="qcard-txt">仙台</span></button>
+          <button class="qcard" onclick="ans(5,'札幌',this)"><span class="qcard-txt">札幌</span></button>
+        </div>
+        <button class="qcard qany" type="button" onclick="ans(5,'any',this)">とくにこだわらない</button>
       </div>
       <div class="res-loading" id="resLoading">
         <div class="steam-wrap" style="background:none;border-radius:0;">
@@ -512,12 +528,22 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
         <p class="res-disclaimer"><span style="display:inline-block">※この診断は、</span><span style="display:inline-block">泉質の特徴を</span><br><span style="display:inline-block">もとにした</span><span style="display:inline-block">参考情報です。</span><br><span style="display:inline-block">病気の診断や治療を</span><span style="display:inline-block">目的とするものではありません。</span></p>
         <img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" width="640" height="640" style="width:120px;height:auto;display:block;margin:28px auto 16px;opacity:0;" id="yuzuHappy">
         <p class="res-disclaimer"><span style="display:inline-block">同じ答えでも、やり直すと</span><span style="display:inline-block">違う温泉地が出ることがあります。</span></p>
-        <button class="retry" onclick="restart()">もう一度やってみる</button>
+        <button class="retry" onclick="restart();document.getElementById('shindan').scrollIntoView()">もう一度やってみる</button>
       </div>
     </div>
   </div>
 </section>
 
+
+<section id="ippaku" class="tabi" hidden>
+  <div class="so"><p id="ipSo"></p><p id="ipWake"></p></div>
+  <div id="ipSc"></div>
+  <div class="ip-shita" id="ipKiku"><h2></h2>
+    <button type="button" class="k1" id="ipKoko">ここにする</button><button type="button" class="k2" id="ipHoka">ほかの町も見る</button>
+    <div class="ip-doko" id="ipDoko" role="group" aria-label="どこから行くか"><span>どこから行く？</span></div></div>
+  <div class="ip-shita" id="ipKimeta" hidden><h2 tabindex="-1"></h2><dl></dl><a id="ipYomu" href="onsen-list.html">くわしく読む</a></div>
+  <div id="ipAto"></div>
+</section>
 
 <section style="background:#fbf8f3;padding:28px 6vw 32px;">
   <details style="max-width:720px;margin:0 auto;">
@@ -525,7 +551,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">診断のしくみ</p>
-        <p style="font-size:15px;color:#1c1008;line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、「とくにこだわらない」も含めて1,500通りあり、各タイプが出る割合は6.6〜15.4%です。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの温泉地ページ（泉質を確かめている途中の夏瀬温泉を除く99か所）の泉質の記載と照らし合わせ、その泉質が主な所を先に選んでいます。冬に宿が休む所や、道が閉まる所は、そのあいだ、いちばん上には出しません。</p>
+        <p style="font-size:15px;color:#1c1008;line-height:1.8;">診断の9タイプは、環境省の鉱泉分析法指針による療養泉の泉質のうち8つ（硫黄泉・塩化物泉・炭酸水素塩泉・硫酸塩泉・二酸化炭素泉・含鉄泉・酸性泉・単純温泉）に、アルカリ性単純温泉を加えたものです。含よう素泉と放射能泉は対象にしていません。回答の組み合わせは、「とくにこだわらない」も含めて1,800通りあります。最初の質問で「おいしいものを食べたい」と答えたときは、いま食事になる名物がある町から選ぶので、出やすいタイプは季節と出発地で変わります。ほかの1,500通りでは、各タイプが出る割合は6.6〜15.4%です。どこから行くかを選ぶと、近い県の町を先に出します。合う町が近くに無いときは、そう書いて、少し遠い町を出します。同じくらい合うタイプがあるときは、結果の下に「こちらのタイプも近いです」として添えています。おすすめの温泉地は、このサイトの温泉地ページ（泉質を確かめている途中の夏瀬温泉を除く99か所）の泉質の記載と照らし合わせ、その泉質が主な所を先に選んでいます。冬に宿が休む所や、道が閉まる所は、そのあいだ、いちばん上には出しません。</p>
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">他の診断との違い</p>
@@ -819,6 +845,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
+<script src="/js/ippaku.js?v=1"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -926,66 +953,66 @@ const TYPES={
   co2:{name:'ほわほわ炭酸派',ore:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'入ると、全身に小さな炭酸の泡がつくお湯です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'増富温泉',u:'onsen-masutomi.html'}],sen:'nisankatanso-sen',img:'img/result-simple.jpg'},
   sulfate:{name:'旅疲れリセット派',ore:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'名前は似ていますが、硫黄泉とは別のお湯です。湯船の底から湯が湧く一軒宿や、ガス灯のともる温泉街で出会えます。',places:[{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'},{n:'法師温泉',u:'onsen-hoshi.html'}],sen:'ryusanen-sen',img:'img/result-sulfur.jpg'},
 };
-// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） h 主な泉質（書いていなければ s と同じ）
+// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） h 主な泉質（書いていなければ s と同じ）
 const CHI=[
   {"h":["acid"],"n":"草津温泉","u":"onsen-kusatsu.html","p":"群馬県","k":"a","s":["sulfur","acid"],"t":"湯畑のまわりを歩いて、名物の湯もみへ。"},
-  {"h":["sulfur"],"n":"登別温泉","u":"onsen-noboribetsu.html","p":"北海道","k":"a","s":["sulfur","chloride","sulfate"],"t":"「地獄谷」から、いくつもの泉質の湯。町では、鬼の像をさがせます。","m":true},
+  {"h":["sulfur"],"n":"登別温泉","u":"onsen-noboribetsu.html","p":"北海道","k":"a","s":["sulfur","chloride","sulfate"],"t":"「地獄谷」から、いくつもの泉質の湯。町では、鬼の像をさがせます。","m":true,"e":1},
   {"h":["simple"],"n":"由布院温泉","u":"onsen-yufuin.html","p":"大分県","k":"a","s":["bicarb","chloride","simple","sulfate"],"t":"冬の朝、金鱗湖から霧が立ちのぼります。魚のうろこが、名の由来とか。","m":true},
   {"h":["simple"],"n":"箱根温泉","u":"onsen-hakone.html","p":"神奈川県","k":"a","s":["sulfur","alkali","chloride","simple","sulfate"],"t":"17の温泉場で、湯が違います。8月には、山に「大」の火がともります。","m":true},
   {"h":["chloride","iron"],"n":"有馬温泉","u":"onsen-arima.html","p":"兵庫県","k":"a","c":"brown","s":["chloride","iron","co2"],"t":"赤茶色の「金泉」と、炭酸をふくむ「銀泉」。おやつは、炭酸せんべいです。","m":true},
-  {"h":["simple"],"n":"別府温泉","u":"onsen-beppu.html","p":"大分県","k":"a","s":["sulfur","bicarb","chloride","simple","acid","iron","sulfate"],"t":"8つの温泉地が集まった「別府八湯」。温泉の蒸気で蒸す「地獄蒸し」も。","m":true},
-  {"h":["sulfur"],"n":"乳頭温泉郷","u":"onsen-nyuto.html","p":"秋田県","k":"b","s":["sulfur","bicarb","simple"],"t":"山のふもとに、七つの湯。茅ぶき屋根の「本陣」が残る宿もあります。","m":true},
+  {"h":["simple"],"n":"別府温泉","u":"onsen-beppu.html","p":"大分県","k":"a","s":["sulfur","bicarb","chloride","simple","acid","iron","sulfate"],"t":"8つの温泉地が集まった「別府八湯」。温泉の蒸気で蒸す「地獄蒸し」も。","m":true,"e":1},
+  {"h":["sulfur"],"n":"乳頭温泉郷","u":"onsen-nyuto.html","p":"秋田県","k":"b","s":["sulfur","bicarb","simple"],"t":"山のふもとに、七つの湯。茅ぶき屋根の「本陣」が残る宿もあります。","m":true,"e":1},
   {"h":["acid"],"n":"蔵王温泉","u":"onsen-zao.html","p":"山形県","k":"a","c":"milky","s":["sulfur","chloride","acid","sulfate"],"t":"冬は樹氷を見て、白くにごる湯へ。","m":true},
   {"n":"長湯温泉","u":"onsen-nagayu.html","p":"大分県","k":"b","s":["bicarb","co2"],"t":"川に沿って外湯が並び、湯めぐりを楽しめます。"},
   {"h":["sulfate"],"n":"伊香保温泉","u":"onsen-ikaho.html","p":"群馬県","k":"a","c":"brown","s":["bicarb","chloride","sulfate"],"t":"365段の石段をのぼる温泉街。茶褐色と無色透明、2つの湯があります。","m":true},
   {"n":"熱海温泉","u":"onsen-atami.html","p":"静岡県","k":"a","s":["chloride"],"t":"将軍家が、樽につめて江戸城まで運ばせた湯です。"},
   {"n":"下呂温泉","u":"onsen-gero.html","p":"岐阜県","k":"a","s":["alkali","simple"],"t":"つるつるした肌ざわりといわれる湯。合掌造りの家も見られます。"},
-  {"h":["acid"],"n":"万座温泉","u":"onsen-manza.html","p":"群馬県","k":"b","c":"milky","s":["sulfur","acid"],"t":"標高1,800mに湧く、乳白色の湯。夜は、星がよく見えます。"},
-  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。"},
+  {"h":["acid"],"n":"万座温泉","u":"onsen-manza.html","p":"群馬県","k":"b","c":"milky","s":["sulfur","acid"],"t":"標高1,800mに湧く、乳白色の湯。夜は、星がよく見えます。","e":1},
+  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1},
   {"h":["sulfur"],"n":"野沢温泉","u":"onsen-nozawa.html","p":"長野県","k":"a","s":["sulfur","sulfate"],"t":"村の人が守る13の外湯に、旅の人も入れます。春は、菜の花が咲きます。"},
   {"h":["sulfur"],"n":"十津川温泉郷","u":"onsen-totsukawa.html","p":"奈良県","k":"b","s":["sulfur","bicarb","chloride"],"t":"ひとつの村に、三つの温泉。冬の湖には、おしどりが来ます。","m":true},
   {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"湖のほとりで、春から秋は毎晩花火が上がります。"},
   {"n":"定山渓温泉","u":"onsen-jozankei.html","p":"北海道","k":"a","s":["chloride"],"t":"札幌の奥座敷と呼ばれる、渓谷の湯。手湯で、かっぱが待っています。"},
-  {"n":"層雲峡温泉","u":"onsen-sounkyo.html","p":"北海道","k":"a","s":["simple"],"t":"断崖が続く、峡谷の温泉街。冬の河原には、氷の鳥居が立ちます。"},
+  {"n":"層雲峡温泉","u":"onsen-sounkyo.html","p":"北海道","k":"a","s":["simple"],"t":"断崖が続く、峡谷の温泉街。冬の河原には、氷の鳥居が立ちます。","e":1},
   {"h":["simple"],"n":"花巻温泉郷","u":"onsen-hanamaki.html","p":"岩手県","k":"a","s":["sulfur","alkali","bicarb","chloride","simple","sulfate"],"t":"宮沢賢治のふるさとの湯。おみやげは、うさぎのおまんじゅう。","m":true},
-  {"h":["simple"],"n":"飯坂温泉","u":"onsen-iizaka.html","p":"福島県","k":"a","s":["alkali","simple"],"t":"8つの共同浴場と、丸く並んだ餃子。福島駅から近い温泉街です。"},
-  {"h":["sulfur"],"n":"那須温泉郷","u":"onsen-nasu.html","p":"栃木県","k":"a","c":"milky","s":["sulfur","acid"],"t":"白い鹿を追って、見つけたという湯。木造の「鹿の湯」で入れます。"},
+  {"h":["simple"],"n":"飯坂温泉","u":"onsen-iizaka.html","p":"福島県","k":"a","s":["alkali","simple"],"t":"8つの共同浴場と、丸く並んだ餃子。福島駅から近い温泉街です。","e":1},
+  {"h":["sulfur"],"n":"那須温泉郷","u":"onsen-nasu.html","p":"栃木県","k":"a","c":"milky","s":["sulfur","acid"],"t":"白い鹿を追って、見つけたという湯。木造の「鹿の湯」で入れます。","e":1},
   {"n":"鬼怒川温泉","u":"onsen-kinugawa.html","p":"栃木県","k":"a","s":["alkali","simple"],"t":"日光東照宮を見たあとに寄れる、渓谷の温泉街です。"},
   {"h":["chloride"],"n":"湯河原温泉","u":"onsen-yugawara.html","p":"神奈川県","k":"a","s":["chloride","sulfate"],"t":"万葉公園の「湯河原惣湯」へ。早春は、山の斜面に梅が咲きます。"},
   {"n":"修善寺温泉","u":"onsen-shuzenji.html","p":"静岡県","k":"a","s":["alkali","simple"],"t":"川の中に湧く「独鈷の湯」と、竹林の小径がある町です。"},
   {"h":["simple"],"n":"奥飛騨温泉郷","u":"onsen-okuhida.html","p":"岐阜県","k":"b","s":["sulfur","bicarb","chloride","simple"],"t":"北アルプスをながめる露天風呂。白い猿の話が残る里です。","m":true},
   {"n":"松之山温泉","u":"onsen-matsunoyama.html","p":"新潟県","k":"b","s":["chloride"],"t":"約1200万年前の海の水が湧く、雪深い里。茶色い湯治玉子も。"},
   {"n":"三朝温泉","u":"onsen-misasa.html","p":"鳥取県","k":"b","s":["chloride"],"t":"楠の根元から湧く「株湯」。通りには、カエルの人形がいます。"},
-  {"n":"城崎温泉","u":"onsen-kinosaki.html","p":"兵庫県","k":"a","s":["chloride"],"t":"浴衣で、外湯めぐり。冬の味は、青いタグの付いたかにです。"},
-  {"h":["chloride"],"n":"白浜温泉","u":"onsen-shirahama.html","p":"和歌山県","k":"a","s":["bicarb","chloride"],"t":"白い砂の白良浜。丸い穴のあいた島と、夕日も見られます。"},
+  {"n":"城崎温泉","u":"onsen-kinosaki.html","p":"兵庫県","k":"a","s":["chloride"],"t":"浴衣で、外湯めぐり。冬の味は、青いタグの付いたかにです。","e":[1,2,4,5,9,10,12]},
+  {"h":["chloride"],"n":"白浜温泉","u":"onsen-shirahama.html","p":"和歌山県","k":"a","s":["bicarb","chloride"],"t":"白い砂の白良浜。丸い穴のあいた島と、夕日も見られます。","e":[1,2,12]},
   {"n":"道後温泉","u":"onsen-dogo.html","p":"愛媛県","k":"a","s":["alkali","simple"],"t":"朝6時、本館の太鼓が鳴って、湯の一日が始まります。"},
   {"h":["simple"],"n":"黒川温泉","u":"onsen-kurokawa.html","p":"熊本県","k":"a","s":["chloride","simple","sulfate"],"t":"木の手形を持って、好きな3か所の露天風呂へ。","m":true},
-  {"n":"指宿温泉","u":"onsen-ibusuki.html","p":"鹿児島県","k":"a","s":["chloride"],"t":"波の音を聞きながら、海岸の砂に埋もれる「砂むし」が名物です。"},
+  {"n":"指宿温泉","u":"onsen-ibusuki.html","p":"鹿児島県","k":"a","s":["chloride"],"t":"波の音を聞きながら、海岸の砂に埋もれる「砂むし」が名物です。","e":1},
   {"h":["sulfur"],"n":"霧島温泉郷","u":"onsen-kirishima.html","p":"鹿児島県","k":"a","s":["sulfur","bicarb","chloride","simple","acid","sulfate"],"t":"龍馬とおりょうが訪れた湯の里。足湯のそばで、蒸した卵を。","m":true},
-  {"h":["bicarb"],"n":"嬉野温泉","u":"onsen-ureshino.html","p":"佐賀県","k":"a","s":["bicarb","chloride"],"t":"絹のような肌ざわりとされる湯。名物は温泉豆腐です。"},
+  {"h":["bicarb"],"n":"嬉野温泉","u":"onsen-ureshino.html","p":"佐賀県","k":"a","s":["bicarb","chloride"],"t":"絹のような肌ざわりとされる湯。名物は温泉豆腐です。","e":1},
   {"h":["sulfur"],"n":"雲仙温泉","u":"onsen-unzen.html","p":"長崎県","k":"a","c":"milky","s":["sulfur","acid","iron"],"t":"蒸気が吹き出す「雲仙地獄」。冬は、枝に「花ぼうろ」が咲きます。","m":true},
   {"h":["sulfur"],"n":"地獄温泉","u":"onsen-jigoku.html","p":"熊本県","k":"b","c":"gray","s":["sulfur","acid"],"t":"湯船の底から湧く、灰色のにごり湯。阿蘇の草原には、馬の姿も。"},
-  {"h":["chloride"],"n":"増富温泉","u":"onsen-masutomi.html","p":"山梨県","k":"b","s":["chloride","co2"],"t":"瑞牆山のふもとの湯治場。二酸化炭素をふくむ、ぬるい源泉もあります。","z":1},
+  {"h":["chloride"],"n":"増富温泉","u":"onsen-masutomi.html","p":"山梨県","k":"b","s":["chloride","co2"],"t":"瑞牆山のふもとの湯治場。二酸化炭素をふくむ、ぬるい源泉もあります。","z":1,"e":1},
   {"h":["sulfate"],"n":"旭岳温泉","u":"onsen-asahidake.html","p":"北海道","k":"b","s":["chloride","sulfate"],"t":"旭岳ロープウェイの出るふもとに、宿が点々と建っています。","m":true},
-  {"h":["iron"],"n":"十勝岳温泉","u":"onsen-tokachidake.html","p":"北海道","k":"b","c":"brown","s":["acid","iron","sulfate"],"t":"標高1,280m、活火山の中腹。紅葉に雪が積もる、早い冬もあります。","m":true},
+  {"h":["iron"],"n":"十勝岳温泉","u":"onsen-tokachidake.html","p":"北海道","k":"b","c":"brown","s":["acid","iron","sulfate"],"t":"標高1,280m、活火山の中腹。紅葉に雪が積もる、早い冬もあります。","m":true,"e":1},
   {"h":["chloride"],"n":"ニセコ温泉郷","u":"onsen-niseko.html","p":"北海道","k":"b","s":["sulfur","chloride","sulfate"],"t":"泉質の違う、5つの地区。湯の沼には、硫黄の球が浮かびます。","m":true},
   {"h":["bicarb"],"n":"支笏湖温泉","u":"onsen-shikotsu.html","p":"北海道","k":"b","s":["bicarb","chloride"],"t":"冬でもめったに凍らない、ヒメマスの湖。ほとりに宿が並びます。"},
-  {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。"},
-  {"h":["sulfur"],"n":"谷地温泉","u":"onsen-yachi.html","p":"青森県","k":"b","c":"milky","s":["sulfur","simple"],"t":"足元から湧く湯と、白くにごる湯。冬は、窓の外にテンが来ることも。"},
-  {"h":["iron"],"n":"不老ふ死温泉","u":"onsen-furofushi.html","p":"青森県","k":"b","c":"brown","s":["chloride","iron"],"t":"海辺の露天風呂で、赤褐色の湯につかれます。"},
+  {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。","e":1},
+  {"h":["sulfur"],"n":"谷地温泉","u":"onsen-yachi.html","p":"青森県","k":"b","c":"milky","s":["sulfur","simple"],"t":"足元から湧く湯と、白くにごる湯。冬は、窓の外にテンが来ることも。","e":1},
+  {"h":["iron"],"n":"不老ふ死温泉","u":"onsen-furofushi.html","p":"青森県","k":"b","c":"brown","s":["chloride","iron"],"t":"海辺の露天風呂で、赤褐色の湯につかれます。","e":1},
   {"h":["acid"],"n":"須川高原温泉","u":"onsen-sukawa.html","p":"岩手県","k":"b","s":["sulfur","acid","iron","sulfate"],"t":"標高1,126メートルの高原で、大露天風呂に入れます。冬は休業します。","m":true,"y":[11,12,1,2,3,4]},
   {"h":["simple"],"n":"網張温泉","u":"onsen-amihara.html","p":"岩手県","k":"b","c":"milky","s":["sulfur","simple"],"t":"田園を見わたす、にごり湯の露天風呂。夏と秋は、吊り橋の散歩へ。"},
-  {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。"},
-  {"n":"玉川温泉","u":"onsen-tamagawa.html","p":"秋田県","k":"b","s":["acid"],"t":"98℃の湯が噴き出す湯治場。冬は休業します。"},
+  {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。","e":1},
+  {"n":"玉川温泉","u":"onsen-tamagawa.html","p":"秋田県","k":"b","s":["acid"],"t":"98℃の湯が噴き出す湯治場。冬は休業します。","e":1},
   {"h":["chloride"],"n":"肘折温泉","u":"onsen-hijiori.html","p":"山形県","k":"b","s":["bicarb","chloride"],"t":"冬をのぞく毎朝、朝市が並ぶ山あいの湯です。"},
-  {"h":["chloride"],"n":"銀山温泉","u":"onsen-ginzan.html","p":"山形県","k":"a","s":["sulfur","chloride","sulfate"],"t":"夜はガス灯がともる、川沿いの木造旅館街です。","m":true},
+  {"h":["chloride"],"n":"銀山温泉","u":"onsen-ginzan.html","p":"山形県","k":"a","s":["sulfur","chloride","sulfate"],"t":"夜はガス灯がともる、川沿いの木造旅館街です。","m":true,"e":1},
   {"h":["sulfur"],"n":"滑川温泉","u":"onsen-namerikawa.html","p":"山形県","k":"b","c":"milky","s":["sulfur","bicarb","sulfate"],"t":"山奥に、宿は一軒だけ。日によって色が変わる青白い湯です。冬は閉まります。","m":true,"y":[11,12,1,2,3,4]},
   {"h":["chloride"],"n":"瀬見温泉","u":"onsen-semi.html","p":"山形県","k":"b","s":["chloride","sulfate"],"t":"弁慶の薙刀の話が残る、川沿いの静かな温泉街です。"},
   {"h":["sulfur"],"n":"鳴子温泉郷","u":"onsen-naruko.html","p":"宮城県","k":"a","s":["sulfur","bicarb","chloride","simple","sulfate"],"t":"5つの温泉地で、湯の香りが変わる町。首を回すと鳴く、こけしも。","m":true},
   {"n":"青根温泉","u":"onsen-aone.html","p":"宮城県","k":"b","s":["simple"],"t":"殿様の「御殿湯」の話が残る湯。二月のひと晩は、雪の灯ろうも。"},
   {"h":["acid"],"n":"中ノ沢温泉","u":"onsen-nakanosawa.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"山の奥で湧く、白くにごる湯。愛嬌のある、こけしの里です。","m":true},
-  {"h":["sulfur"],"n":"檜枝岐温泉","u":"onsen-hinoemata.html","p":"福島県","k":"b","s":["sulfur","alkali","simple"],"t":"尾瀬の帰りに寄れる、小さな村の湯。はさみを供える神さまがいます。"},
-  {"h":["acid"],"n":"高湯温泉","u":"onsen-takayu.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"加温も加水もしない、白くにごる山の湯。春は、おそい桜が咲きます。","m":true},
+  {"h":["sulfur"],"n":"檜枝岐温泉","u":"onsen-hinoemata.html","p":"福島県","k":"b","s":["sulfur","alkali","simple"],"t":"尾瀬の帰りに寄れる、小さな村の湯。はさみを供える神さまがいます。","e":1},
+  {"h":["acid"],"n":"高湯温泉","u":"onsen-takayu.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"加温も加水もしない、白くにごる山の湯。春は、おそい桜が咲きます。","m":true,"e":1},
   {"h":["chloride"],"n":"四万温泉","u":"onsen-shima.html","p":"群馬県","k":"b","s":["alkali","chloride","simple","sulfate"],"t":"「四万ブルー」の湖がある町。味噌だれの、焼きまんじゅうもどうぞ。","m":true},
   {"n":"法師温泉","u":"onsen-hoshi.html","p":"群馬県","k":"b","s":["sulfate"],"t":"湯船の底から湯が湧く、明治の木造の宿。いろりには、毎日火が入ります。"},
   {"h":["simple"],"n":"老神温泉","u":"onsen-oigami.html","p":"群馬県","k":"b","s":["sulfur","simple"],"t":"片品川の渓谷に湧く、大蛇の物語が残る湯です。"},
@@ -1000,15 +1027,15 @@ const CHI=[
   {"n":"山中温泉","u":"onsen-yamanaka.html","p":"石川県","k":"a","s":["simple"],"t":"渓谷にかかる、総ひのきの橋を見て、総湯「菊の湯」へ。"},
   {"n":"和倉温泉","u":"onsen-wakura.html","p":"石川県","k":"a","s":["chloride"],"t":"シラサギが教えたと伝わる、塩の濃い湯。地震のあと休んでいる宿もあるので、行く前に確かめてください。"},
   {"n":"宇奈月温泉","u":"onsen-unazuki.html","p":"富山県","k":"a","s":["simple"],"t":"黒部峡谷を走る、トロッコ電車の玄関口です。"},
-  {"n":"あわら温泉","u":"onsen-awara.html","p":"福井県","k":"a","s":["chloride"],"t":"水を求めて掘ったら、湯が出た町。夜は、色ガラスの足湯へ。"},
+  {"n":"あわら温泉","u":"onsen-awara.html","p":"福井県","k":"a","s":["chloride"],"t":"水を求めて掘ったら、湯が出た町。夜は、色ガラスの足湯へ。","e":[1,2,12]},
   {"h":["sulfur"],"n":"湯の峰温泉","u":"onsen-yunomi.html","p":"和歌山県","k":"b","s":["sulfur","bicarb","chloride"],"t":"世界遺産の「つぼ湯」に、いまも入れます。湯筒で、卵もゆでられます。","m":true},
-  {"h":["bicarb"],"n":"川湯温泉","u":"onsen-kawayu.html","p":"和歌山県","k":"b","s":["bicarb","chloride","simple"],"t":"川の砂を掘ると、そこがお風呂に。冬は大きな「仙人風呂」に変わり、自分では掘れません。","m":true},
+  {"h":["bicarb"],"n":"川湯温泉","u":"onsen-kawayu.html","p":"和歌山県","k":"b","s":["bicarb","chloride","simple"],"t":"川の砂を掘ると、そこがお風呂に。冬は大きな「仙人風呂」に変わり、自分では掘れません。","m":true,"e":1},
   {"n":"龍神温泉","u":"onsen-ryujin.html","p":"和歌山県","k":"b","s":["bicarb"],"t":"「日本三美人の湯」に数えられる、山あいの湯です。"},
   {"n":"温泉津温泉","u":"onsen-yunotsu.html","p":"島根県","k":"a","s":["chloride"],"t":"石見銀山の港として栄えた、世界遺産の町。登り窯も残ります。"},
-  {"n":"長門湯本温泉","u":"onsen-nagato-yumoto.html","p":"山口県","k":"a","s":["alkali","simple"],"t":"音信川に沿って、川べりの散歩を。初夏は、ホタルが舞います。"},
+  {"n":"長門湯本温泉","u":"onsen-nagato-yumoto.html","p":"山口県","k":"a","s":["alkali","simple"],"t":"音信川に沿って、川べりの散歩を。初夏は、ホタルが舞います。","e":1},
   {"n":"湯田温泉","u":"onsen-yuda.html","p":"山口県","k":"a","s":["alkali","simple"],"t":"街のあちこちで、湯を見つけたと伝わる白狐に会えます。"},
   {"n":"祖谷温泉","u":"onsen-iya.html","p":"徳島県","k":"b","s":["sulfur"],"t":"谷底の湯へ、宿のケーブルカーで。名物は、炭火で焼く「でこまわし」。"},
-  {"n":"奥道後温泉","u":"onsen-okudogo.html","p":"愛媛県","k":"a","s":["sulfur"],"t":"石手川に沿って建つ宿の、広い露天風呂に入れます。"},
+  {"n":"奥道後温泉","u":"onsen-okudogo.html","p":"愛媛県","k":"a","s":["sulfur"],"t":"石手川に沿って建つ宿の、広い露天風呂に入れます。","e":1},
   {"h":["chloride"],"n":"こんぴら温泉","u":"onsen-konpira.html","p":"香川県","k":"a","s":["bicarb","chloride"],"t":"785段の石段をお参りしたら、讃岐うどんと、門前町の湯へ。","m":true},
   {"n":"平山温泉","u":"onsen-hirayama.html","p":"熊本県","k":"b","s":["sulfur"],"t":"鶴が見つけたとも伝わる、宿と家族湯のある里です。"},
   {"n":"山鹿温泉","u":"onsen-yamaga.html","p":"熊本県","k":"a","s":["alkali","simple"],"t":"灯籠を頭にのせて踊る町。木造の共同浴場「さくら湯」に入れます。"},
@@ -1017,13 +1044,13 @@ const CHI=[
   {"h":["bicarb"],"n":"人吉温泉","u":"onsen-hitoyoshi.html","p":"熊本県","k":"a","s":["bicarb","chloride"],"t":"城下町に点在する、温泉銭湯。冬の川には、こたつ舟が出ます。"},
   {"n":"妙見温泉","u":"onsen-myoken.html","p":"鹿児島県","k":"b","s":["bicarb"],"t":"川のせせらぎを聞く、露天風呂。駅弁を買って帰るのも楽しみです。"},
   {"n":"吹上温泉","u":"onsen-fukiage.html","p":"鹿児島県","k":"b","c":"milky","s":["sulfur"],"t":"ウミガメが卵を産みに来る浜の近くに、硫黄のほのかに香る湯が湧きます。"},
-  {"n":"小浜温泉","u":"onsen-obama.html","p":"長崎県","k":"a","s":["chloride"],"t":"海と夕日の町で、長さ105メートルの足湯へ。おみやげは、湯せんぺい。"},
-  {"n":"武雄温泉","u":"onsen-takeo.html","p":"佐賀県","k":"a","s":["simple"],"t":"国の重要文化財の楼門をくぐって、共同浴場へ。"},
+  {"n":"小浜温泉","u":"onsen-obama.html","p":"長崎県","k":"a","s":["chloride"],"t":"海と夕日の町で、長さ105メートルの足湯へ。おみやげは、湯せんぺい。","e":1},
+  {"n":"武雄温泉","u":"onsen-takeo.html","p":"佐賀県","k":"a","s":["simple"],"t":"国の重要文化財の楼門をくぐって、共同浴場へ。","e":[1,2,12]},
   {"n":"秋保温泉","u":"onsen-akiu.html","p":"宮城県","k":"a","s":["chloride"],"t":"仙台の「名取の御湯」。大きな滝も、見に行けます。"},
   {"h":["sulfate"],"n":"浅虫温泉","u":"onsen-asamushi.html","p":"青森県","k":"a","s":["chloride","sulfate"],"t":"駅を出ると、無料の足湯。湯の島の近くに、夕日が沈みます。"},
   {"n":"鹿教湯温泉","u":"onsen-kakeyu.html","p":"長野県","k":"b","s":["simple"],"t":"鹿が教えてくれたと伝わる、古い湯治場です。"},
   {"h":["simple"],"n":"作並温泉","u":"onsen-sakunami.html","p":"宮城県","k":"b","s":["chloride","simple","sulfate"],"t":"88段の階段を下りて、川沿いの岩風呂へ。駅のそばに、お団子も。","m":true},
-  {"h":["alkali","simple"],"n":"下部温泉","u":"onsen-shimobe.html","p":"山梨県","k":"b","s":["sulfur","alkali","simple"],"t":"信玄の隠し湯と伝わる、ぬるい湯。川をながめて、ほうとうを。","z":1},
+  {"h":["alkali","simple"],"n":"下部温泉","u":"onsen-shimobe.html","p":"山梨県","k":"b","s":["sulfur","alkali","simple"],"t":"信玄の隠し湯と伝わる、ぬるい湯。川をながめて、ほうとうを。","z":1,"e":1},
   {"n":"月岡温泉","u":"onsen-tsukioka.html","p":"新潟県","k":"a","c":"green","s":["sulfur"],"t":"エメラルドグリーンの湯。自分で焼く、おせんべいも。"},
   {"h":["chloride"],"n":"湯田中温泉","u":"onsen-yudanaka.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"駅前に公衆浴場「楓の湯」と足湯。秋は、りんごが実る町です。"},
   {"h":["iron"],"n":"毒沢鉱泉","u":"onsen-dokusawa.html","p":"長野県","k":"b","c":"brown","s":["iron","sulfate"],"t":"温めると、赤茶色に変わる湯。諏訪の、万治の石仏の近くです。"},
@@ -1034,13 +1061,19 @@ let currentResultIdx=-1;
 const A=[];
 // 気持ち（q0）は4点、お湯の好み（q1〜q3）は1〜5点。好みがそろったときは、気持ちより好みが勝つ
 const PT=[
-  {hada:{bicarb:4,alkali:3},iyasu:{simple:4,alkali:3,sulfate:1},hitori:{co2:4,sulfate:4},poka:{chloride:4,sulfate:1},odoroki:{iron:4,acid:3,co2:1}},
+  {hada:{bicarb:4,alkali:3},iyasu:{simple:4,alkali:3,sulfate:1},hitori:{co2:4,sulfate:4},poka:{chloride:4,sulfate:1},odoroki:{iron:4,acid:3,co2:1},oishii:{simple:2,chloride:2,alkali:2,sulfate:1,bicarb:1}},
   {clear:{simple:2,alkali:2,bicarb:1,sulfate:1,co2:1},milky:{sulfur:5,acid:2},brown:{iron:3,chloride:1},green:{sulfur:2,sulfate:2}},
   {sulfur:{sulfur:4,acid:2},mild:{chloride:1,bicarb:1,sulfate:2},none:{simple:2,alkali:2,bicarb:1,co2:1,sulfur:-4,acid:-1}},
   {silky:{alkali:3,bicarb:2},tingly:{acid:3,sulfur:1},warm:{chloride:3,sulfate:2},fresh:{co2:2,simple:2,bicarb:2}}];
 // 結果に「〇〇と答えたあなたに」と出すときの言い方
-const SAID=[{hada:'お肌にごほうび',iyasu:'いやされたい',hitori:'1人になりたい',poka:'芯からぽかぽか',odoroki:'見たことのない湯'},{clear:'透明な湯',milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},{sulfur:'硫黄のにおいが好き',mild:'ほんのりした香り',none:'においなし'},{silky:'とろっとした感触',tingly:'ピリっとした刺激',warm:'続く温かさ',fresh:'さっぱり'}];
+const SAID=[{hada:'お肌にごほうび',iyasu:'いやされたい',hitori:'1人になりたい',poka:'芯からぽかぽか',odoroki:'見たことのない湯',oishii:'おいしいもの'},{clear:'透明な湯',milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},{sulfur:'硫黄のにおいが好き',mild:'ほんのりした香り',none:'においなし'},{silky:'とろっとした感触',tingly:'ピリっとした刺激',warm:'続く温かさ',fresh:'さっぱり'}];
 const PLACE={a:'観光も楽しむなら',b:'静かに過ごすなら'};
+/* 「おいしいもの」と答えた人には、いま食事になる名物がある町だけを出す。冬に休む所と、ぬるい湯の冬は外す */
+const TSUKI=new Date().getMonth()+1,yasumi=p=>(p.y||[]).includes(TSUKI)||!!(p.z&&(TSUKI===12||TSUKI<3)),umai=p=>!!p.e&&(p.e===1||p.e.includes(TSUKI))&&!yasumi(p);
+/* どこから行くか。近い町から出す（答えは、このブラウザの中だけに残す） */
+const DOKO={'東京':'茨城県栃木県群馬県埼玉県千葉県東京都神奈川県山梨県長野県静岡県新潟県福島県宮城県山形県富山県石川県福井県','名古屋':'岐阜県愛知県三重県静岡県長野県石川県富山県福井県滋賀県','大阪':'兵庫県和歌山県奈良県京都府大阪府滋賀県三重県福井県石川県鳥取県岡山県徳島県香川県','福岡':'福岡県佐賀県長崎県熊本県大分県山口県宮崎県鹿児島県','仙台':'宮城県山形県福島県岩手県秋田県青森県','札幌':'北海道'};
+function dokoYomu(){try{const d=localStorage.getItem('yz_doko');return DOKO[d]?d:'';}catch(e){return '';}}
+const chikai=p=>{const d=dokoYomu();return !d||DOKO[d].includes(p.p);};
 function calcType(){
   const sc={};typeKeys.forEach(k=>sc[k]=0);
   const picks=PT.map((q,i)=>q[A[i]]);
@@ -1048,16 +1081,21 @@ function calcType(){
   const feel=picks[0]||{};
   // 同点のときは、気持ちに近いほう。それも同じなら TYPES の順
   const order=typeKeys.slice().sort((a,b)=>sc[b]-sc[a]||(feel[b]||0)-(feel[a]||0));
+  /* 旬の味（冬のかになど）がある近い町は、2回に1回はそこを出す。においや手ざわりの好みに合わないときは出さない */
+  let machi='';
+  if(A[0]==='oishii'){const shun=CHI.filter(p=>Array.isArray(p.e)&&umai(p)&&chikai(p)&&(A[4]==='any'||p.k===A[4])).map(p=>[p,(p.h||p.s).slice().sort((a,b)=>sc[b]-sc[a])[0]]).filter(x=>sc[x[1]]>0);
+    if(shun.length&&Math.random()<.5){const x=shun[Math.floor(Math.random()*shun.length)];machi=x[0].u;order.splice(order.indexOf(x[1]),1);order.unshift(x[1]);}}
+  if(A[0]==='oishii'&&!machi){const ari=f=>order.filter(x=>CHI.some(p=>p.s.includes(x)&&umai(p)&&f(p)));let ok=ari(chikai);if(!ok.length)ok=ari(()=>true);const a=ok.filter(x=>sc[x]===sc[ok[0]]),t=a[Math.floor(Math.random()*a.length)];if(t){order.splice(order.indexOf(t),1);order.unshift(t);}}
   const top=order[0],best=sc[top];
   const near=order.slice(1).filter(k=>sc[k]>=best-1&&sc[k]>0).slice(0,2);
-  const said=picks.map((p,i)=>p&&p[top]>0?'「'+SAID[i][A[i]]+'」':'').join('');
+  const said=picks.map((p,i)=>p&&p[top]>0||A[i]==='oishii'?'「'+SAID[i][A[i]]+'」':'').join('');
   let note=said+'と答えたあなたに。';
   // 好みで選ばれたときは、気持ちに近い泉質も必ず添える
-  if(!(feel[top]>0)){const f=Object.keys(feel)[0];if(f){if(!near.includes(f)){near.unshift(f);near.length=Math.min(near.length,2);}note+='気持ちにいちばん近いのは、'+TYPES[f].sense+'です。';}}
-  return{top:top,near:near,note:note,skips:[1,2,3,4].filter(i=>A[i]==='any').length,ties:order.filter(k=>k!==top&&sc[k]===best).length};
+  if(!(feel[top]>0)&&A[0]!=='oishii'){const f=Object.keys(feel)[0];if(f){if(!near.includes(f)){near.unshift(f);near.length=Math.min(near.length,2);}note+='気持ちにいちばん近いのは、'+TYPES[f].sense+'です。';}}
+  return{machi:machi,top:top,near:near,note:note,skips:[1,2,3,4].filter(i=>A[i]==='any').length,ties:order.filter(k=>k!==top&&sc[k]===best).length};
 }
-function getShareUrl(){return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html?s=1':location.origin+'/';}
-function shareText(){const r=TYPES[typeKeys[currentResultIdx]];if(!r)return'';return '温泉タイプ診断、わたしは「'+r.name+'」でした。\nあなたはどのタイプ？';}
+function getShareUrl(){if(window.KIMETA)return location.origin+'/'+KIMETA.u;return currentResultIdx>=0?location.origin+'/shindan/'+typeKeys[currentResultIdx]+'.html?s=1':location.origin+'/';}
+function shareText(){if(window.KIMETA)return KIMETA.n+'に、行かない？\n温泉の診断で、出てきた町です。';const r=TYPES[typeKeys[currentResultIdx]];if(!r)return'';return '温泉タイプ診断、わたしは「'+r.name+'」でした。\nあなたはどのタイプ？';}
 function trackShare(method){if(window.gtag&&currentResultIdx>=0)gtag('event','share',{method:method,content_type:'shindan_result',item_id:typeKeys[currentResultIdx]});}
 function shareX(){const t=shareText();if(!t)return;trackShare('x');window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t+' #ゆずかん温泉診断')+'&url='+encodeURIComponent(getShareUrl()),'_blank','noopener');}
 function shareLine(){const t=shareText();if(!t)return;trackShare('line');window.open('https://line.me/R/msg/text/?'+encodeURIComponent(t+'\n'+getShareUrl()),'_blank','noopener');}
@@ -1092,14 +1130,16 @@ function displayResult(key,opt){
   const rNear=document.getElementById('rNear');const nearKeys=(opt.near||[]).filter(n=>TYPES[n]&&n!==k);
   if(rNear){rNear.hidden=!nearKeys.length;const box=document.getElementById('rNearList');box.innerHTML='';nearKeys.forEach(n=>{const a=document.createElement('a');a.href='shindan/'+n+'.html';a.className='rnear-link';a.dataset.type=n;a.textContent=TYPES[n].name+'（'+TYPES[n].sense+'）';box.appendChild(a);});}
   // この泉質の温泉地から、過ごし方と湯の色が合う所を選ぶ。両方合う所が無ければ、過ごし方を優先する
-  const all=CHI.filter(p=>p.s.includes(k)),shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const subete=CHI.filter(p=>p.s.includes(k)),umaiA=A[0]==='oishii'?subete.filter(umai):[],zen=umaiA.length?umaiA:subete,mada=zen.filter(p=>!ipMita().includes(p.u)),all=mada.length?mada:zen,shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
   const iro=p=>opt.iro==='clear'?!p.c:p.c===opt.iro,kind=p=>p.k===opt.place;
   // 冬に宿が休む所や道が閉まる所は、その月は先頭に出さない
   const mon=new Date().getMonth()+1,fu=p=>(p.y||[]).includes(mon),ake=all.filter(p=>!fu(p)&&!(p.z&&(mon===12||mon<3)));
   // その泉質が主な所を先に。無ければ、少しある所からも選ぶ
   const omo=p=>(p.h||p.s).includes(k),saki=a=>{const m=a.filter(omo);return m.length?m:a;};
-  const pool=saki([ake.filter(p=>kind(p)&&iro(p)),ake.filter(kind),ake.filter(iro),ake,all].find(a=>a.length));
-  const plObj=shuf(pool)[0];
+  const mawari=a=>[a.filter(p=>kind(p)&&iro(p)),a.filter(kind),a.filter(iro),a],doko=dokoYomu();
+  const pool=saki(mawari(ake.filter(chikai)).concat(doko?mawari(ake):[],[all]).find(a=>a.length));
+  const plObj=subete.find(p=>p.u===opt.machi)||shuf(pool)[0];
+  const toi=!doko||opt.machi||chikai(plObj)?'':zen.some(p=>chikai(p)&&ipMita().includes(p.u))?doko+'から近い町は、ひととおり見ました。ここからは、少し遠い町です。':doko+'の近くには合う町が無いので、少し遠い町です。';
   document.getElementById('rPlaceLabel').textContent=PLACE[plObj.k];
   const plTxt=document.getElementById('rPlaceTxt');plTxt.innerHTML='';phr(plTxt,plObj.t);
   /* 行きたくなる一言と、確かめてほしいことは、行を分ける */
@@ -1109,6 +1149,7 @@ function displayResult(key,opt){
   // 選んだわけ。答えと実際に合っている所だけを言う
   const MI={milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},wake=opt.place?[(plObj.k===opt.place?(plObj.k==='a'?'観光も楽しめる、':'静かに過ごせる、'):''),(plObj.c&&plObj.c===opt.iro?MI[plObj.c]:r.sense+(omo(plObj)?'の湯':'もある所'))].filter(Boolean):null;
   ichiDasu(plObj,mon,wake);
+  ippaku(plObj,{wake:wake,chu:chu,key:k,toi:toi,tsugi:()=>displayResult(k,Object.assign({},opt,{shizuka:1,machi:''}))});
   document.getElementById('rPlaceName').textContent=plObj.n;
   const pf=document.createElement('small');pf.style.cssText='display:inline-block;margin-left:10px;font-size:15px;font-weight:500;';pf.textContent=plObj.p;document.getElementById('rPlaceName').appendChild(pf);
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
@@ -1121,7 +1162,7 @@ function displayResult(key,opt){
     // 出た温泉地と同じ地方を先に。同じ地方の中では、毎回ちがう順
     const CHIHO=['北海道','青森県岩手県宮城県秋田県山形県福島県','茨城県栃木県群馬県埼玉県千葉県東京都神奈川県山梨県長野県新潟県静岡県','富山県石川県福井県岐阜県愛知県三重県滋賀県京都府大阪府兵庫県奈良県和歌山県','鳥取県島根県岡山県広島県山口県徳島県香川県愛媛県高知県','福岡県佐賀県長崎県熊本県大分県宮崎県鹿児島県沖縄県'],chihou=p=>CHIHO.findIndex(c=>c.includes(p.p)),chika=a=>{const l=shuf(a),d=p=>Math.abs(chihou(p)-chihou(plObj));return l.map((p,i)=>[d(p),i,p]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);};
     // 選ばなかったほうの過ごし方を先に、同じ過ごし方のほかの所をあとに出す
-    [[PLACE[plObj.k==='a'?'b':'a'],chika(all.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',chika(all.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
+    [[PLACE[plObj.k==='a'?'b':'a'],chika(subete.filter(p=>p.k!==plObj.k)).slice(0,2)],['ほかにも',chika(subete.filter(p=>p.k===plObj.k&&p!==plObj)).slice(0,2)]].forEach((g,i)=>{if(!g[1].length)return;
       const lbl=document.createElement('span');lbl.style.cssText='flex-basis:100%;font-size:15px;letter-spacing:2px;color:#5a3e1a;'+(i?'margin-top:8px;':'');lbl.textContent=g[0];otherEl.appendChild(lbl);
       g[1].forEach(p=>{const a=document.createElement('a');a.href=p.u;a.className='rother-place-link';a.textContent=p.n;const kn=document.createElement('small');kn.style.cssText='display:inline-block;margin-left:8px;font-size:15px;';kn.textContent=p.p;a.appendChild(kn);otherEl.appendChild(a);const h=document.createElement('span');h.className='rother-hito';phr(h,p.t+(fu(p)?'冬のあいだは、行けないことがあります。':''));otherEl.appendChild(h);});});
     const m=document.createElement('a');m.href='articles/'+r.sen+'.html';m.style.cssText='flex-basis:100%;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink);text-decoration:underline;text-underline-offset:4px;';m.textContent=(k==='alkali'?'単純温泉':r.sense)+'の温泉地を、もっと見る';otherEl.appendChild(m);}
@@ -1137,6 +1178,8 @@ function displayResult(key,opt){
   const res=document.getElementById('res');
   document.querySelectorAll('.qstep').forEach(el=>el.classList.remove('active'));
   res.classList.add('show');
+  try{const url=new URL(location.href);url.searchParams.set('type',k);url.searchParams.set('machi',plObj.u.slice(6,-5));history.replaceState({},'',url);}catch(e){}
+  if(opt.shizuka){gsap.set(['.rnote','.rnear','.rother-places'],{opacity:1});return;}
   res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   const tl=gsap.timeline();
   if(r.img)tl.to('.rimg-wrap',{opacity:1,y:0,duration:.6,ease:'power3.out'});
@@ -1154,7 +1197,6 @@ function displayResult(key,opt){
     .to('.res-disclaimer',{opacity:1,duration:.3,ease:'power2.out'},'<.08')
     .to('#yuzuHappy',{opacity:1,y:0,duration:.5,ease:'back.out(1.4)'},'<.08')
     .to('.retry',{opacity:1,duration:.4,ease:'power2.out'},'<.08');
-  const url=new URL(location.href);url.searchParams.set('type',k);history.replaceState({},'',url);
 }
 function ans(q,v,btn){
   ichiYomu();
@@ -1164,7 +1206,8 @@ function ans(q,v,btn){
   const step=document.getElementById('q'+q);
   step.querySelectorAll('.qcard').forEach(b=>b.disabled=true);
   if(btn){btn.classList.add('selected');addRipple(btn,event);}
-  if(q<4){
+  if(q===5){try{localStorage.setItem('yz_doko',v==='any'?'':v);}catch(e){}}
+  if(q<5){
     setTimeout(()=>{
       step.classList.remove('active');
       const next=document.getElementById('q'+(q+1));
@@ -1178,23 +1221,23 @@ function ans(q,v,btn){
       ldr.classList.add('show');
       gsap.fromTo(['#steam1','#steam2','#steam3'],{y:0,opacity:0},{y:-12,opacity:1,duration:.8,ease:'power1.inOut',stagger:.15,repeat:1,yoyo:true});
     },420);
-    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const c=calcType();displayResult(c.top,{near:c.near,note:c.note,place:A[4],iro:A[1]});if(window.gtag)gtag('event','shindan_complete',{shindan_type:c.top,skip_count:c.skips,tie_count:c.ties});},420+1800);
+    setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const c=calcType();displayResult(c.top,{machi:c.machi,near:c.near,note:c.note,place:A[4],iro:A[1]});if(window.gtag)gtag('event','shindan_complete',{shindan_type:c.top,skip_count:c.skips,tie_count:c.ties});},420+1800);
   }
 }
 function restart(){
-  currentResultIdx=-1;A.length=0;
+  currentResultIdx=-1;A.length=0;ipTojiru();
   document.getElementById('res').classList.remove('show');
   document.getElementById('resLoading').classList.remove('show');
   gsap.set('.rbook-row',{opacity:0});
   gsap.set(['.rnote','.rnear'],{opacity:0});
   document.getElementById('rNote').hidden=true;document.getElementById('rNear').hidden=true;
-  const url=new URL(location.href);url.searchParams.delete('type');history.replaceState({},'',url);
+  const url=new URL(location.href);url.searchParams.delete('type');url.searchParams.delete('machi');history.replaceState({},'',url);
   document.querySelectorAll('.qstep').forEach((el,i)=>el.classList.toggle('active',i===0));
   document.querySelectorAll('.qd').forEach((el,i)=>el.classList.toggle('on',i===0));
   document.querySelectorAll('.qcard').forEach(b=>{b.disabled=false;b.classList.remove('selected');});
 }
-document.getElementById('res').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.gtag||currentResultIdx<0)return;const kind=a.classList.contains('rnear-link')?'near':a.classList.contains('rbook-btn')?'book':(a.id==='rPlaceLink'||a.classList.contains('rother-place-link'))?'place':'';if(kind)gtag('event','shindan_click',{link_type:kind,link_text:a.textContent.trim(),shindan_type:typeKeys[currentResultIdx]});});
-(()=>{const p=new URLSearchParams(location.search);const t=p.get('type');if(typeKeys.includes(t)){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(t),400);},600);}})();
+['res','ippaku'].forEach(i=>document.getElementById(i).addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.gtag||currentResultIdx<0)return;const kind=a.classList.contains('rnear-link')?'near':a.classList.contains('rbook-btn')?'book':(a.id==='rPlaceLink'||a.classList.contains('rother-place-link'))?'place':'';if(kind)gtag('event','shindan_click',{link_type:kind,link_text:a.textContent.trim(),shindan_type:typeKeys[currentResultIdx]});}));
+(()=>{const p=new URLSearchParams(location.search);const t=p.get('type');if(typeKeys.includes(t)){setTimeout(()=>{document.getElementById('shindan').scrollIntoView({behavior:'smooth'});setTimeout(()=>displayResult(t,{machi:'onsen-'+p.get('machi')+'.html'}),400);},600);}})();
 // ハンバーガーメニュー
 const navToggle=document.getElementById('navToggle');
 const hdrNav=document.getElementById('hdrNav');

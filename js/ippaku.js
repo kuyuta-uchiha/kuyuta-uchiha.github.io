@@ -1,0 +1,71 @@
+/* 診断の答えを、選ばれた町での1泊として見せる。中身は、その町のページと js/ichinichi.json から読む。
+   読めなかったときは、これまでの結果のカードがそのまま残る。見た目は css/ippaku.css と css/tabi.css */
+(function(){
+  const $=i=>document.getElementById(i),ga=(n,p)=>{if(window.gtag)gtag('event',n,p);};
+  const ato=['.rother-places','.rnear','.res-disclaimer','#yuzuHappy','.retry'],kimeta=['.rbook-head','.rbook-s','.rbook-row','.riki','.res-share'];
+  const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
+  const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  let ban=0,hajime=true,mita=[];
+  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=1'].map(h=>new Promise((ok,ng)=>{
+    if(document.querySelector('link[href="'+h+'"]'))return ok();
+    const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
+  /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
+  function utsusu(){if(!hajime)return;hajime=false;
+    const k=$('ipKimeta'),a=$('ipAto'),l=$('ipYomu');
+    kimeta.forEach(c=>{const e=document.querySelector('#res '+c);if(e)k.insertBefore(e,l);});
+    [...document.querySelectorAll(ato.map(c=>'#res '+c).join(','))].forEach(e=>a.appendChild(e));}
+  function gyo(dl,a,ws){if(!ws)return;const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;if(typeof ws==='string')d.innerHTML=ws;else kata(d,ws);dl.append(t,d);}
+  window.ipTojiru=function(){ban++;mita=[];window.KIMETA=null;$('ippaku').hidden=true;document.querySelector('.rplace-block').hidden=false;};
+  window.ipMita=()=>mita;
+  window.ippaku=function(pl,o){
+    const b=++ban,sec=$('ippaku'),kado=document.querySelector('.rplace-block'),mon=new Date().getMonth()+1;
+    window.KIMETA=null;kado.hidden=true;if(!mita.includes(pl.u))mita.push(pl.u);
+    return Promise.all([fetch(pl.u).then(r=>{if(!r.ok)throw 0;return r.text();}),ichiYomu(),css()]).then(([t,ic])=>{
+      if(b!==ban)return;
+      const d=new DOMParser().parseFromString(t,'text/html'),q=x=>d.querySelector(x),me=ic[slug(pl)]||[],sc=$('ipSc');
+      const to=q('.tb-tobira');if(!to)throw 0;
+      const ima=l=>me.some(x=>x[0]===l&&(!x[2]||x[2].includes(mon))),fa=((ic._fuyuaji||{})[slug(pl)]||[]),fuyu=fa.length&&fa[2].includes(mon)?fa:null;
+      d.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));d.querySelectorAll('script').forEach(x=>x.remove());
+      const so=$('ipSo');so.innerHTML='';kata(so,['そんなあなたを、','連れていきたい','町があります。']);
+      const wk=$('ipWake');wk.innerHTML='';if(o.wake)kata(wk,o.wake.concat('です。'));
+      if(o.toi){const s=document.createElement('span');s.textContent=o.toi;wk.appendChild(s);}
+      sc.innerHTML='';const h1=to.querySelector('h1');if(h1){h1.setAttribute('role','heading');h1.setAttribute('aria-level','2');}
+      sc.appendChild(document.importNode(to,true));
+      /* 町の名前のすぐ下に、行くと決めるための数行 */
+      const im=document.createElement('dl');im.className='ima3';
+      const cj=q('.chika-j'),td=[...d.querySelectorAll('td')].find(x=>x.textContent.trim()==='泉温'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
+      gyo(im,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
+      if(td&&td.nextElementSibling){const v=td.nextElementSibling;v.querySelectorAll('.td-note').forEach(x=>x.remove());const w=v.textContent.replace(/（.*）/g,'').trim();if(/\d/.test(w))gyo(im,'源泉の熱さ',[w]);}
+      const jiki=pl.e&&pl.e.length&&!pl.e.includes(mon);
+      if(fuyu){gyo(im,'冬の味',[fuyu[0]]);if(an)an.textContent=fuyu[0];if(ab){ab.textContent='';kata(ab,fuyu[1]);}}
+      else if(an&&!jiki)gyo(im,'名物',[an.textContent]);
+      me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(im,x[0],x[1]));
+      sc.appendChild(im);
+      {const w=document.createElement('div');w.className='ip-saki';const x=document.createElement('button');x.type='button';x.className='k1';x.textContent='ここにする';x.onclick=()=>$('ipKoko').click();const y=document.createElement('p');y.textContent='もう少し見てから決めるなら、下へ。';w.append(x,y);sc.appendChild(w);}
+      if(o.chu){const c=document.createElement('p');c.className='ip-chu';phr(c,o.chu);sc.insertBefore(c,sc.lastChild);}
+      const hi=document.createElement('div');hi.className='tb-hi';
+      const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(i)x.remove();});hi.appendChild(c);}
+      const ar=q('.tb-aruku');if(aji)aji.remove();
+      if(ar&&ima('歩いたら'))hi.appendChild(document.importNode(ar,true));
+      if(aji&&!(jiki&&!fuyu)){const w=document.createElement('div');w.className='taberu';const l=aji.querySelector('p');if(l)l.textContent='おなかがすいたら';w.appendChild(document.importNode(aji,true));hi.appendChild(w);}
+      sc.appendChild(hi);
+      const yo=q('.tb-yoru'),yl=yo&&yo.querySelector('.tb-l');if(yo&&(ima((yl&&yl.textContent.trim())||'日が暮れたら')||(slug(pl)==='ginzan'&&mon===12)))sc.appendChild(document.importNode(yo,true));
+      utsusu();
+      const h=$('ipKiku').querySelector('h2');h.innerHTML='';kata(h,[pl.n+'に、','しますか。']);
+      $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
+      $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});window.KIMETA={n:pl.n,u:pl.u};
+        const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';
+        me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
+        const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);
+        const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';
+        k.querySelectorAll('.rbook-row,.riki,.res-share').forEach(e=>{e.style.opacity=1;});
+        $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});yuku(k);};
+      const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo'));};setTimeout(m,350);};
+      $('ipHoka').onclick=()=>{ga('hoka_no_machi',{machi:slug(pl)});tsugi();};
+      const dk=$('ipDoko');dk.querySelectorAll('button').forEach(x=>x.remove());
+      Object.keys(DOKO).concat('こだわらない').forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.setAttribute('aria-pressed',String((dokoYomu()||'こだわらない')===n));
+        x.onclick=()=>{try{localStorage.setItem('yz_doko',n==='こだわらない'?'':n);}catch(e){}mita=[];ga('doko',{doko:n});tsugi();};dk.appendChild(x);});
+      sec.hidden=false;
+    }).catch(()=>{if(b!==ban)return;kado.hidden=false;if(!hajime){sec.hidden=false;$('ipSc').innerHTML='';$('ipSo').innerHTML='';$('ipWake').innerHTML='';$('ipKiku').hidden=true;$('ipKimeta').hidden=false;$('ipKimeta').querySelector('h2').textContent='';$('ipKimeta').querySelector('dl').innerHTML='';const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';}});
+  };
+})();
