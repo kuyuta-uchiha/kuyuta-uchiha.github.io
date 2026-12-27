@@ -557,7 +557,7 @@ ONSEN_E = {
     "okudogo": "川をながめる窓",
     "konpira": "長い石段",
     "hirayama": "鳥の声がする朝の窓",
-    "yamaga": "灯籠の町",
+    "yamaga": "灯籠と芝居小屋の町",
     "sujiyu": "落ちる湯と、星",
     "hitoyoshi": "こたつ舟",
     "myoken": "木の駅舎",
