@@ -615,6 +615,196 @@ def hinoemata(g):   # 石の神さまの前に、供えたはさみ
                    f'<g fill="none" stroke="{h}" stroke-width="5.4"><ellipse cx="-17" cy="27" rx="10" ry="13"/><ellipse cx="17" cy="27" rx="10" ry="13"/></g><circle cx="0" cy="0" r="3" fill="#c89a2e"/></g>')
 
 
-E = {f.__name__: f for f in (kinugawa, natsuse, namari, oigami, myoken, sakunami, okuhida, asahidake, tokachidake, manza, jigoku, yugawara, namerikawa, akiu, iizaka, yamashiro, yuda, konpira, yamaga, yudanaka, shibu, nagayu, hijiori, semi, sakihana, shimobe, hitoyoshi, asamushi, wakura, hirayama, sujiyu, amihara, hinoemata)}
+def _mado(g):   # 部屋の中から見た、大きな窓。外の景色を先に描いてから呼ぶ
+    g.p("M-10 -10H410V410H-10ZM52 40V262H348V40Z", "#cdb48c", INK, 0, 1, ' fill-rule="evenodd"')
+    g.p("M52 40H348V262H52Z", "none", "#6b4a30", 9)
+    g.p("M200 40V262", "none", "#6b4a30", 6)
+    g.p("M-10 262H410V286H-10Z", "#8a6a45", INK, 2)
+
+
+def _dai(g, y=262, f="#a98256"):   # 手前の、木の台
+    g.p(f"M-10 {y}H410V410H-10Z", f, INK, 2)
+    g.p(f"M-10 {y + 16}H410M-10 {y + 38}H410", "none", "#80603c", 1.6)
+
+
+def _yuki(g, n=34, y=250):   # 降る雪
+    for i in range(n):
+        g.c(g.r.uniform(0, 400), (i + g.r.random()) * y / n, 1.8 + i % 3, "#fffdf8", .95)
+
+
+def totsukawa(g):   # 冬の湖を行く、二羽のおしどり
+    _hikui(g, 96)
+    g.p("M-10 138H410V410H-10Z", "#a9c9c4")
+    g.nami(156, 300, 10)
+    _oku(g, "oshidori", 306, 206, .95)
+    g.p("M250 214Q306 226 366 212", "none", "#fbf7ee", 2.4)
+    _oku(g, "oshidori", 168, 300, 2.05)
+    g.p("M34 300Q160 332 310 296M60 316Q170 340 280 314", "none", "#fbf7ee", 3)
+
+
+def masutomi(g):   # 岩のとがった山を背に、岩へ置いた、かぶと
+    _hikui(g, 176)
+    for x, h, w in ((40, 96, 40), (84, 130, 38), (128, 84, 36), (290, 90, 40), (332, 122, 36), (372, 78, 40)):
+        g.p(f"M{x - w} 236L{x - w * .5} {206 - h * .6}L{x - 5} {200 - h}L{x + 9} {206 - h}L{x + w * .6} {214 - h * .5}L{x + w} 236Z", "#b3a88e", INK, 1.4)
+    g.mori(240, 16, (28, 52), (0, 400), "#5d5a46")
+    g.p("M14 410Q30 296 104 276H300Q374 296 388 410Z", "#8d8672", INK, 2.2)
+    _oku(g, "kabuto", 200, 292, 2.35)
+
+
+def shikotsu(g):   # 湖の見える窓辺。お皿のヒメマス
+    g.p("M40 150Q120 128 200 146T360 138V190H40Z", "#b9ae96")
+    g.p("M96 176Q170 148 214 106Q232 88 252 92Q272 88 288 110Q318 148 372 176Z", "#8f9a93", INK, 1.2)
+    g.p("M184 132Q206 114 214 106Q232 88 252 92Q272 88 288 110L306 134L290 126L278 142L264 124L248 146L232 126L214 144L204 128Z", "#fdfaf3")
+    g.p("M40 176H360V270H40Z", "#9fc4c6")
+    g.nami(190, 250, 5)
+    _mado(g)
+    _dai(g, 270)
+    _oku(g, "sakana", 200, 308, 2.5)
+
+
+def shirahone(g):   # つららの下がる窓辺。湯気の立つ、温泉粥
+    g.p("M40 190Q110 120 180 176T370 150V270H40Z", "#c4bca6")
+    g.mori(256, 9, (50, 90), (50, 350), "#6c6a58")
+    _yuki(g, 40, 256)
+    _mado(g)
+    for x, h in ((74, 40), (102, 62), (132, 34), (164, 52), (232, 58), (262, 32), (294, 66), (324, 40)):
+        g.p(f"M{x - 7} 45H{x + 7}L{x} {45 + h}Z", "#eef5f4", "#9fb9bb", 1.4)
+    _dai(g, 270)
+    _oku(g, "kayu", 200, 312, 2.3)
+
+
+def matsunoyama(g):   # 雪野原と、裸の木。かごいっぱいの湯治玉子
+    g.p("M-10 176Q100 130 210 168T410 150V410H-10Z", "#e3e0d4")
+    for x, h in ((52, 120), (100, 90), (318, 110), (362, 84)):
+        g.p(f"M{x} 226V{226 - h}M{x} {226 - h * .45}L{x - 22} {226 - h * .8}M{x} {226 - h * .55}L{x + 20} {226 - h * .9}M{x} {226 - h * .75}L{x - 12} {226 - h * .98}", "none", "#5d4f3d", 4)
+    g.p("M-10 224Q120 200 240 220T410 212V410H-10Z", "#fbf8ef", "#cfc7b2", 1.6)
+    _yuki(g, 46, 300)
+    _oku(g, "tamago_cha", 200, 308, 2.7)
+
+
+def kirishima(g):   # 湯けむりの噴く岩場と、蒸した卵
+    g.yama([(0, 150), (90, 96), (160, 134), (250, 84), (330, 130), (400, 104)], "#b7bfa6", 330, .4)
+    g.p("M-10 214Q80 176 180 206T410 190V410H-10Z", "#9a9079", INK, 1.6)
+    for x, h, w in ((66, 190, 26), (142, 150, 18), (268, 170, 22), (342, 196, 28)):
+        g.kemuri(x, 226, h, .95, w)
+    g.p("M-10 280Q200 262 410 280V410H-10Z", "#857d69", INK, 1.6)
+    _oku(g, "tamago", 200, 310, 2.6)
+
+
+def ureshino(g):   # 茶畑を背に、煮えていく湯どうふの鍋
+    g.p("M-10 128Q100 84 220 116T410 96V300H-10Z", "#8fa07c")
+    for i in range(7):
+        y = 122 + i * 22
+        g.p(f"M-10 {y + 14}Q100 {y - 22} 210 {y + 6}T410 {y - 12}", "none", "#5f7354", 11)
+        g.p(f"M-10 {y + 10}Q100 {y - 26} 210 {y + 2}T410 {y - 16}", "none", "#a9b98f", 3)
+    _dai(g, 262)
+    _oku(g, "tofu", 200, 310, 2.4)
+
+
+def yachi(g):   # 食事処の窓。雪の中から、こちらを見るテン
+    g.mori(190, 11, (70, 120), (40, 360), "#7b7a68")
+    g.p("M40 190Q130 172 220 188T360 180V270H40Z", "#fbf8ef")
+    _yuki(g, 44, 250)
+    _oku(g, "ten", 192, 252, 2.15)
+    g.p("M-10 -10H410V410H-10ZM34 34V266H366V34Z", "#cdb48c", INK, 0, 1, ' fill-rule="evenodd"')
+    g.p("M34 34H366V266H34Z", "none", "#6b4a30", 9)
+    g.p("M-10 266H410V290H-10Z", "#8a6a45", INK, 2)
+    g.p("M39 260Q90 244 140 258T260 254T361 258V262H39Z", "#fffdf8")
+
+
+def nakanosawa(g):   # 棚にならんだ、三人のこけし
+    g.p("M-10 -10H410V410H-10Z", "#e6d3ae")
+    for y in (60, 128, 196):
+        g.p(f"M-10 {y}H410", "none", "#d3bd92", 2)
+    g.p("M-10 30H410V46H-10Z", "#8a6a45", INK, 2)
+    _dai(g, 268, "#8a6a45")
+    _oku(g, "kokeshi", 82, 292, 1.75)
+    _oku(g, "kokeshi", 318, 292, 1.75)
+    _oku(g, "kokeshi", 200, 304, 2.65)
+
+
+def fukiage(g):   # 夏の夜の浜。海から上がってきた、ウミガメ
+    g.p("M-10 -10H410V410H-10Z", "#39424a")
+    for i in range(30):
+        g.c((i * 83 + 22) % 400, (i * 37 + 12) % 110, 1.2 + i % 3 * .6, "#f6ecd0", .9)
+    g.p("M-10 122H410V230H-10Z", "#4f6b74")
+    g.nami(134, 196, 6)
+    g.p("M-10 206Q70 186 160 204T410 192V410H-10Z", "#c9b48a", INK, 1.6)
+    g.p("M-10 208Q70 188 160 206T410 194", "none", "#fbf7ee", 5)
+    for i in range(6):
+        g.p(f"M{292 + i * 17} {262 - i * 9}q8 -9 17 -3M{306 + i * 17} {284 - i * 9}q8 -9 17 -3", "none", "#99845b", 3)
+    _oku(g, "kame", 180, 300, 2.35)
+
+
+def kakeyu(g):   # 岩のあいだに湧く湯と、鹿。遠くに屋根のある橋
+    g.p("M-10 90Q60 60 130 100T270 96T410 74V260H-10Z", "#a9ad92")
+    g.mori(196, 14, (60, 104), (0, 400), "#6b6d58")
+    g.p("M-10 232Q120 210 230 228T410 220V410H-10Z", "#b8b08e")
+    g.p("M250 410Q240 330 292 288Q330 258 410 262V410Z", "#bcd6d6", INK, 1.6)
+    for x, y, a, b in ((272, 292, 26, 18), (322, 262, 22, 14), (376, 260, 26, 16), (250, 326, 24, 20)):
+        g.o.append(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="#8d8672" stroke="{INK}" stroke-width="1.8"/>')
+    for x, h in ((312, 130), (352, 160), (386, 110)):
+        g.kemuri(x, 288, h, .95, 16)
+    _oku(g, "shika", 150, 308, 2.2)
+
+
+def dokusawa(g):   # 田のそばの草地にすわる、大きな石仏
+    _hikui(g, 150)
+    g.mori(214, 9, (40, 76), (0, 96), "#5d5a46")
+    g.mori(214, 9, (40, 76), (306, 400), "#5d5a46")
+    g.p("M-10 214H410V410H-10Z", "#b3b183")
+    _oku(g, "sekibutsu", 200, 300, 2.5)
+    for i in range(22):
+        x = i * 19 + 4
+        g.p(f"M{x} 316L{x - 5} {290 - i % 3 * 6}M{x + 4} 316L{x + 9} {292 - i % 4 * 5}", "none", "#6f7a4c", 3)
+
+
+def hanamaki(g):   # 皿にのせた、うさぎのまんじゅう
+    g.p("M-10 -10H410V410H-10Z", "#c9b9a4")
+    for x in range(20, 400, 60):
+        g.p(f"M{x} -10V240", "none", "#b8a58d", 2)
+    _dai(g, 222, "#a98256")
+    g.o.append(f'<ellipse cx="200" cy="292" rx="184" ry="42" fill="#5f7480" stroke="{INK}" stroke-width="2.4"/><ellipse cx="200" cy="286" rx="164" ry="33" fill="#74909b"/>')
+    _oku(g, "usagi", 104, 260, 1.35)
+    _oku(g, "usagi", 296, 260, 1.35)
+    _oku(g, "usagi", 196, 304, 1.95)
+
+
+def yunotsu(g):   # 山はだをのぼる登り窯と、焼きあがった壺
+    g.p("M-10 150Q120 40 410 66V410H-10Z", "#a5a888")
+    g.mori(120, 7, (30, 56), (150, 400), "#5d6350")
+    for i in range(5):
+        x, y = 40 + i * 74, 226 - i * 30
+        g.p(f"M{x - 50} {y + 42}V{y + 6}Q{x - 48} {y - 36} {x} {y - 36}Q{x + 48} {y - 36} {x + 50} {y + 6}V{y + 42}Z", "#b0764f", INK, 2)
+        g.p(f"M{x - 14} {y + 42}V{y + 16}Q{x} {y} {x + 14} {y + 16}V{y + 42}Z", "#3b2a20", INK, 1.6)
+        g.p(f"M{x - 9} {y + 42}Q{x - 6} {y + 22} {x} {y + 24}Q{x + 7} {y + 24} {x + 9} {y + 42}Z", "#e39a45")
+    _dai(g, 270)
+    _oku(g, "tsubo", 262, 306, 2.1)
+    _oku(g, "tsubo", 112, 304, 1.35)
+
+
+def nakabusa(g):   # 地熱の地面に置いた、目玉焼きのフライパン
+    g.yama([(0, 130), (110, 70), (190, 120), (290, 60), (400, 116)], "#b9ae96", 330, .4)
+    g.p("M-10 176Q110 142 230 166T410 154V410H-10Z", "#d9c79c", INK, 1.6)
+    for x, y in ((60, 214), (150, 196), (330, 206), (366, 262), (30, 270)):
+        g.p(f"M{x - 16} {y}q8 -7 16 0t16 0", "none", "#b39a66", 3)
+    for x, h, w in ((52, 160, 22), (120, 130, 16), (292, 140, 18), (354, 176, 26)):
+        g.kemuri(x, 210, h, .95, w)
+    _oku(g, "medama", 188, 306, 2.7)
+
+
+def sukawa(g):   # 目の高さに咲く、高原の花
+    _hikui(g, 168)
+    g.p("M-10 226Q120 204 240 222T410 212V410H-10Z", "#a3aa7c")
+    for i in range(26):
+        x, y = (i * 67 + 13) % 400, 232 + (i * 29) % 70
+        g.c(x, y, 4 + i % 3, "#fbf7ee", .9)
+        g.c(x, y, 1.8, "#e3b75c")
+    _oku(g, "hana", 92, 320, 1.8)
+    _oku(g, "hana", 306, 322, 1.7)
+    _oku(g, "hana", 200, 326, 2.7)
+
+
+E = {f.__name__: f for f in (kinugawa, natsuse, namari, oigami, myoken, sakunami, okuhida, asahidake, tokachidake, manza, jigoku, yugawara, namerikawa, akiu, iizaka, yamashiro, yuda, konpira, yamaga, yudanaka, shibu, nagayu, hijiori, semi, sakihana, shimobe, hitoyoshi, asamushi, wakura, hirayama, sujiyu, amihara, hinoemata, totsukawa, masutomi, shikotsu, shirahone, matsunoyama, kirishima, ureshino, yachi, nakanosawa, fukiage, kakeyu, dokusawa, hanamaki, yunotsu, nakabusa, sukawa)}
 ATO = {"okuhida": okuhida_ato}   # 湯船の上にかさねるもの
 SOETE = {"myoken", "sakunami"}   # いまの小物（弁当・お団子）を、手前にそえる所
