@@ -34,7 +34,7 @@
       sc.appendChild(document.importNode(to,true));
       /* 町の名前のすぐ下に、行くと決めるための数行 */
       const im=document.createElement('dl');im.className='ima3';
-      if(o.wake){const p=document.createElement('p');kata(p,o.wake.slice(0,-1).concat(o.wake.slice(-1)+'です。').concat((o.t||'').match(/[^、。]+[、。]?/g)||[]));gyo(im,'選んだわけ',p.innerHTML);}
+      if(o.wake){const p=document.createElement('p');kata(p,o.wake.slice(0,-1).concat(o.wake.slice(-1)+'です。').concat((o.t||'').match(/[^、。]+[、。]?/g)||[]));gyo(im,'選んだわけ',p.innerHTML.replace(/([^おご<>"][ぁ-ん])(?=[一-龥ァ-ヴ「])/g,(m,a)=>/[おご]$/.test(a)?m:a+'<wbr>'));}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
       const yu=q('.tb-kibun .tb-yu');if(yu)gyo(im,'お湯',yu.innerHTML);   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
@@ -71,7 +71,7 @@
       const h=$('ipKiku').querySelector('h2');h.innerHTML='';kata(h,[pl.n+'に、','しますか。']);
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
       $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});try{localStorage.setItem('yz_kimeta',slug(pl));}catch(e){}window.KIMETA={n:pl.n,u:pl.u};
-        const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';
+        const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';k.querySelectorAll('.ip-e').forEach(x=>x.remove());{const i=new Image();i.className='ip-e';i.alt='';i.decoding='async';i.onerror=()=>i.remove();i.src='img/hero-sp/onsen-'+slug(pl)+'.webp';h2.after(i);}
         me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
         const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);
         const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';

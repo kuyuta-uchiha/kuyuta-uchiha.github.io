@@ -497,20 +497,20 @@ ONSEN_E = {
     "yugawara": "梅の咲く斜面",
     "okuhida": "囲炉裏の火",
     "matsunoyama": "雪の山里",
-    "kirishima": "湯の滝",
+    "kirishima": "温泉で蒸す、昼",
     "ureshino": "三段の滝",
-    "jigoku": "阿蘇の草原と、馬",
-    "masutomi": "岩の渓谷",
-    "asahidake": "旭岳",
+    "jigoku": "一心行の大桜",
+    "masutomi": "紅葉の渓谷",
+    "asahidake": "旭岳のロープウェイ",
     "tokachidake": "雪と、紅葉の山",
-    "niseko": "湯の沼",
-    "shikotsu": "湖と、舟",
+    "niseko": "森を映す沼",
+    "shikotsu": "古い鉄の橋",
     "yachi": "足もとから湧く湯",
     "sukawa": "雲海と、原の花",
     "amihara": "森のつり橋",
     "namari": "深い岩の湯",
     "natsuse": "神社の先のつり橋",
-    "hijiori": "朝市の通り",
+    "hijiori": "昔の郵便局",
     "namerikawa": "滝と、一軒宿",
     "semi": "源泉の湯気",
     "aone": "雪の灯ろう",
@@ -521,8 +521,8 @@ ONSEN_E = {
     "shiriaki": "川底から湧く湯",
     "okukinu": "雪のブナの森",
     "nakabusa": "地面の熱で蒸す",
-    "shibu": "灯りの石畳",
-    "seki": "不動滝",
+    "shibu": "九つの湯の印",
+    "seki": "滝つぼのお不動さま",
     "sakihana": "川の上の床",
     "yamashiro": "あいうえおの石段",
     "wakura": "湯を見つけたシラサギ",
@@ -944,7 +944,9 @@ def _midashi_ori(t, komaka=True):
     segs = out.split('<wbr class="m">')
     keep = [segs[0]]
     for g in segs[1:]:
-        if len(g) < 3 or len(keep[-1]) < 3:
+        # 「考え／出された」「歩きたく／なる」「とろっと／している」のように、ひと続きの動きのことばは切らない
+        tsuzuki = (re.search(r"[いきしちみりえけせてねめれ]$", keep[-1]) and re.match(r"(?:出[さしすせてた]|出され|続[けくい]|始[めま]|込[むみんめ]|直[しすさ]|終[えわ]|合[っうわい]|上[がげ]|回[っるれ])", g)) or (keep[-1].endswith("たく") and g.startswith("な")) or (re.search(r"っと$", keep[-1]) and g.startswith("し"))
+        if len(g) < 3 or len(keep[-1]) < 3 or (tsuzuki and len(keep[-1] + g) <= 13):
             keep[-1] += g
         else:
             keep.append(g)

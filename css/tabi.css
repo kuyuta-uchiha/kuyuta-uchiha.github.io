@@ -231,7 +231,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 @media(min-width:900px){.tb-tobira .onsen-fig figcaption:has(small){text-align:left;}.tb-tobira .onsen-fig figcaption small{text-align:left;}}
 
 /* 丸窓の色は、先頭の線画に寄せて落とす */
-.tb-mado .tb-maru img{filter:saturate(.55);}
+.tb-mado .tb-maru img{filter:sepia(.3) saturate(.5);}
 /* 夜の終わりも、ゆっくり明るくする（次が朝の場面のときは、朝の側で明ける） */
 .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa)){padding-bottom:230px;background:linear-gradient(to top,#fff 0,#e6ddd0 34px,#b9ada0 66px,#786c61 98px,#40352c 132px,rgba(28,16,8,0) 176px) bottom/100% 176px no-repeat,linear-gradient(#f7f1e8 0,#e6ddd0 34px,#b9ada0 72px,#786c61 108px,#40352c 144px,#1c1008 190px);}
 .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa))::after{bottom:176px;}

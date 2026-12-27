@@ -77,7 +77,7 @@ if(cho){
       var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。','同じ泉質の湯に','3か所入ると、','丸がいっぱいになります。'].concat(Object.keys(ik).some(function(i){return !ha[i];})?['色のうすい丸は、','行ってみたい湯です。']:[]):k.length?['行ってみたい湯の、','泉質の丸に湯が入りました。','入った湯に','はんこを押すと、','少しずつ満ちます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
       T.textContent='';bun.forEach(function(x){var s=document.createElement('span');s.textContent=x;T.appendChild(s);});
       if((nh||k.length)&&na.length){var d=Math.floor((Date.now()+32400000)/86400000),t=na[d%na.length],o=YU.filter(function(y){return y[1]&&(S[y[0]]||'').indexOf(t)>=0;}),y=o[d%o.length],s=document.createElement('span'),l=document.createElement('a');
-        s.textContent='まだの泉質なら、';l.href='onsen-'+y[0]+'.html';l.textContent=y[1];T.appendChild(s);T.appendChild(l);var z=document.createElement('span');z.textContent='（'+li[t].querySelector('a').firstChild.nextSibling.textContent+(li[t].querySelector('wbr')?li[t].querySelector('wbr').nextSibling.textContent:'')+'）';T.appendChild(z);}}
+        s.className='yu-mada';l.href='onsen-'+y[0]+'.html';l.textContent=y[1];T.appendChild(s);s.textContent=li[t].querySelector('a').firstChild.nextSibling.textContent+(li[t].querySelector('wbr')?li[t].querySelector('wbr').nextSibling.textContent:'')+'は、';s.appendChild(l);s.appendChild(document.createTextNode('で入れます。'));}}
     var g=new Date().getMonth(),ki=g<2||g>10?'winter':g<5?'spring':g<8?'summer':'autumn';
     [].forEach.call(document.querySelectorAll('.yu-hajime'),function(u){u.hidden=!!w.length||u.getAttribute('data-k')!==ki;});};
   [].forEach.call(document.querySelectorAll('.yu-hajime button'),function(b){b.addEventListener('click',function(){var a=ikis(),u=b.getAttribute('data-u');

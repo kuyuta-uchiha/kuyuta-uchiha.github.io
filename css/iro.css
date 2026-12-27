@@ -403,9 +403,20 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 /* クイズの解説と豆知識も、ことばの途中で折らない */
 .kq-ex,.tabi .tb-mon .kq-ex,.mame-body{word-break:keep-all;overflow-wrap:anywhere;}.mame-body{text-wrap:balance;}
 /* 丸い絵は、線画に寄せて色をおさえる。夜の絵はそのまま */
-img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],img[src*="img/maru/"]{filter:saturate(.6)!important;}
+img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],img[src*="img/maru/"]{filter:sepia(.3) saturate(.5)!important;}.list-e[src*="k-nigoriyu"],.art-row img[src*="nigoriyu"]{filter:saturate(.75)!important;}
 /* ページへ進むボタンは、左に字、右のはしに矢印 */
 .art-cta-btns a,.art-cta-btns a:first-child{justify-content:space-between;padding:6px 18px;}.art-cta-btns a::after{content:"→";}
 .art-related-link span:last-child{color:#1c1008;}
 .kisetsu li a>span span{color:inherit;}.list-row.ari .list-t{font-weight:500;}.art-body>p,.dn p{text-wrap:pretty;}
 .art-btn{justify-content:space-between;padding-left:20px;padding-right:20px;}.art-btn::after{content:"→";}
+/* ページへ進むボタンは、どれも墨の細い枠・左に字・右のはしに矢印 */
+.sen-michi{justify-content:space-between;text-align:left;padding:8px 18px;margin-bottom:12px;}.sen-michi::after{content:"→";margin-left:12px;}
+.art-related-link{border-color:#1c1008;border-radius:2px;min-height:54px;padding:8px 18px;box-sizing:border-box;}.art-related-link .art-related-link-arrow{color:#1c1008;}
+/* ページの頭（今いる所の表示）の高さと色をそろえる */
+.bread,.bread a{color:#5a3e1a;}.bread{padding-top:18px;line-height:1.7;}.page-hero:has(.page-bread){padding-top:18px;}
+@media(max-width:800px){.bread{padding-top:14px;}.page-hero:has(.page-bread){padding-top:14px;}#shumatsu{padding-bottom:52px;}}
+.art-refs .art-refs-list li{padding-left:0;}.art-refs .art-refs-list li::before{content:none;}
+.yu-mada{display:block;margin-top:14px;}
+.list-wrap .pref-sub,.list-wrap .ken-tobu{padding-left:0;padding-right:0;}
+/* 行き方の説明が何文も続くときは、いちばん大事な1文目だけを大きく */
+.yz-iki dd .iki-b:first-child:not(:only-child){font-weight:500;}.yz-iki dd .iki-b~.iki-b{font-size:16px;line-height:1.75;color:#5a3e1a;}

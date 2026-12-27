@@ -64,3 +64,5 @@
 #ippaku .ima3 dd,#ippaku .ima3 dd *{text-wrap:balance}
 /* 町の扉から下まで、同じ生成りでつなぐ */
 #ippaku,#ippaku .tb-tobira,#ippaku .tb-tobira.e{background:#f7efe5}
+/* 「ここにする」のあと、選んだ町の線画をもう一度出す */
+#ipKimeta .ip-e{display:block;width:100%;height:190px;object-fit:contain;object-position:left center;margin:-10px 0 26px;mix-blend-mode:multiply;}

@@ -709,7 +709,7 @@ const ITTOU=[
       /* 2回目からは、先頭のことばも今日の町にする。診断は下の小さな行へ */
       const q=$('hQ').children,c=$('hCta'),ky=$('hKyou').firstElementChild;q[0].innerHTML='';['おかえりなさい。','今日は、'+t.n+'。'].forEach(x=>{const w=document.createElement('span');w.textContent=x;q[0].appendChild(w);});yzBun(q[1],t.l);
       c.textContent='この町で、1泊してみる';c.href='#ittou';c.addEventListener('click',e=>{const x=$('ittou1');if(x&&!x.hidden){e.preventDefault();x.click();}});ky.textContent='診断をはじめる';ky.href='#shindan';
-      const n=ITTOU[(ITTOU.indexOf(t)+1)%ITTOU.length],pa=document.createElement('p'),la=document.createElement('a');pa.className='ittou-asu';pa.textContent='あしたは、';la.href=n.u;la.textContent=n.n;pa.append(la,'です。');const pl=document.createElement('span');pl.style.display='block';yzBun(pl,n.l);pa.append(pl);$('ittouBtn').after(pa);}}
+      const n=ITTOU[(ITTOU.indexOf(t)+1)%ITTOU.length],pa=document.createElement('p'),la=document.createElement('a');pa.className='ittou-asu';pa.textContent='あしたは、';la.href=n.u;la.textContent=n.n;pa.append(la,'です。');const pl=document.createElement('span');pl.style.display='block';yzBun(pl,n.l);pa.append(pl);$('ittouBtn').textContent=t.n+'のページを読む　→';$('ittouBtn').after(pa);}}
     if(t.e&&document.documentElement.classList.contains('mata')){const m=new Image();m.className='hero-machi';m.alt='';m.src='img/hero-sp/'+t.u.slice(0,-5)+'.webp';$('hero').prepend(m);document.documentElement.classList.add('mata-e');}
     localStorage.setItem('yz_kita',h);}catch(x){}
 })();
@@ -863,7 +863,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/ippaku.js?v=13"></script>
+<script src="/js/ippaku.js?v=14"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
