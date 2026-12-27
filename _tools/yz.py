@@ -516,7 +516,7 @@ ONSEN_E = {
     "sounkyo": "氷の鳥居",
     "hanamaki": "雪の夜のランタン",
     "iizaka": "町の共同浴場",
-    "kinugawa": "渓谷の川下り",
+    "kinugawa": "渓谷を下る舟",
     "yugawara": "湯河原梅林",
     "okuhida": "囲炉裏の火",
     "matsunoyama": "雪の山里",
