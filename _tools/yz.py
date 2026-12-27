@@ -166,7 +166,7 @@ def build_static_list():
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
-                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("泉質は確認中", "泉質の記載なし").replace("・", "・<wbr>")}</span>'
+                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(mijika(e["type"])).replace("泉質は確認中", "泉質の記載なし").replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t).replace("。<wbr>", "。<br>")}</span></a>')
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
         html.append(f'<div class="region-block" id="r-{r}"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
@@ -1032,6 +1032,12 @@ def matome_ow(add):
             write(p, t)
             n += 1
     return n
+
+
+def mijika(t):
+    """一覧の泉質名。4つ以上は、先の2つと数だけにする（全部は町のページの表にある。しぼりこみは data-y で全部を見る）"""
+    y = t.split("・")
+    return t if len(y) < 4 else "・".join(y[:2]) + ("など" if t.endswith("他") else f"など{len(y)}種類")
 
 
 def build():
