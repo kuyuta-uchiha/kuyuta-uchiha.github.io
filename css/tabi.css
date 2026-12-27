@@ -9,6 +9,8 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-s>p{font-size:18px;line-height:2.1;margin:0 0 30px;}
 .tb-hi p,.tb-yoru p,.tb-kazu span,.tb-yu,.tabi .yz-iki dd,.tb-visit p{word-break:keep-all;overflow-wrap:anywhere;}
 .tb-hi p,.tb-yoru p{text-wrap:wrap;}
+/* 40字より長い段落（折り目の印が無いもの）は、行をいっぱいまで使う。右はしのでこぼこを減らす */
+.tb-hi p:not(:has(wbr.m)),.tb-yoru p:not(:has(wbr.m)){word-break:normal;line-break:strict;}
 
 /* 扉 */
 .tb-tobira{position:relative;overflow:hidden;background:linear-gradient(#f7f1e8 0 76%,#fff);}

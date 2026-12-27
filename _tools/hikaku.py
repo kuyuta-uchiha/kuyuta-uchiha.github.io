@@ -80,7 +80,7 @@ def article(yz, it, tpl):
             body += f'\n    <details class="sen-hoka"><summary>{e(s["kuwashi"][0])}</summary>\n{P(s["kuwashi"][1:])}\n    </details>'
         # 2つの温泉地をくらべる記事は、早見表と目安だけを開いておき、あとは見出しを押すと開く（寝る前に、文が長くて重くならないように）
         if it["a"].get("url") and s["h"] != "選ぶときの目安":
-            ichi = re.split(r"(?<=。)", plain(s["p"][0]))[0]
+            ichi = s.get("hito") or re.split(r"(?<=。)", plain(s["p"][0]))[0]   # はじめの文が長い所は、短い一言（hito）を出す
             secs.append(f'  <details class="hk-d"><summary><span><b>{e(s["h"])}</b><small>{e(ichi)}</small></span></summary><h2 class="yomi">{e(s["h"])}</h2>\n{body}\n  </details>')
         else:
             secs.append(f'  <section class="art-section">\n    <h2 class="art-h2">{e(s["h"])}</h2>\n{body}\n  </section>')

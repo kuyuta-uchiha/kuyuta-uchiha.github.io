@@ -103,7 +103,7 @@ input[type="text"],input[type="email"],textarea,select{border-radius:var(--kado)
 @media(max-width:480px){header nav a[href="index.html#shindan"],header nav a[href="index.html#shindan"]+a{padding-left:7px;padding-right:7px;letter-spacing:0;}}
 
 /* 押しやすさと読みやすさ（2026-12-26）。スマホの上下のリンクは、指で押しやすい44pxの高さにそろえる。うすい矢印は、読める濃さにする */
-.list-arrow,.art-related-link-arrow{color:#7a5a2a;}
+.list-arrow,.art-related-link-arrow{color:#1c1008;}
 @media(max-width:800px){footer nav a,footer .ft-links a,header a.logo,header .art-header a,.page-hdr a,a.page-hdr-back{min-height:44px;display:inline-flex;align-items:center;}}
 @media(max-width:800px){footer .ft-links{gap:4px 24px;}}
 /* 色の決まっていないリンクが、ブラウザの青のままにならないように */
@@ -288,7 +288,7 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 .sen-list.gyo a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;width:100%;min-height:52px;padding:11px 0;border:0;border-bottom:1px solid rgba(28,16,8,.12);border-radius:0;background:none;font-size:16px;}
 .sen-list.gyo a{position:relative;display:block;padding:12px 34px 12px 0;line-height:1.6;}
 .sen-list.gyo a small{display:block;margin:0;font-size:15px;}
-.sen-list.gyo a::after{content:'→';content:'→' / '';position:absolute;right:2px;top:50%;transform:translateY(-50%);color:#7a5a2a;}
+.sen-list.gyo a::after{content:'→';content:'→' / '';position:absolute;right:2px;top:50%;transform:translateY(-50%);color:#1c1008;}
 /* くらべる記事の早見表: ことばの途中で折らない。スマホでは項目名を上の行に出し、2つの温泉地を広く並べる */
 .art-table-3 td{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap;}
 @media(max-width:800px){
@@ -507,3 +507,15 @@ td a{display:inline-block;}
 .qz-choices .qz-btn.is-correct{box-shadow:inset 0 -1px 0 #1c1008;border-bottom-color:#1c1008;font-weight:500;}
 .shindan-cta,.jmap-moto{text-align:left;}
 .hyou-ato .art-table{margin:8px 0 20px;}
+/* 13回目の採点（2026-12-27）の、絵以外の指摘 */
+.kisetsu h3{font-size:24px;line-height:1.5;}
+.yz-iki dd .iki-b:first-child:not(:only-child){font-weight:500;}.yz-iki dd .iki-b~.iki-b{font-weight:400;}
+.hk-d>summary small{text-wrap:balance;}
+.refs-t{margin:0;}.refs-t[open]>ul{margin-top:12px;}
+@media(max-width:800px){.jmap-svg-wrap svg{max-width:210px!important;}}
+@media(max-width:480px){.filters{gap:8px!important;}.filters .filter-group{display:contents;}.filters .filter-btn{flex:1 1 calc(50% - 4px);justify-content:center;text-align:center;}.filters .sibori{width:100%;margin-top:6px;}}
+@media(max-width:800px){body:has(.tm-dame) .art-hero{padding-top:calc(3vh + 19px)!important;}}
+.kisetsu li a>span:not(.kj),.rother-hito,.kisetsu-t{font-weight:400;}
+@media(max-width:800px){.page-hero .page-bread{padding-bottom:16px;}}
+.dn .dn-t>span,.dn .dn-t>span:last-child{font-weight:400;}
+@media(min-width:801px){.kisetsu h3{font-size:28px;}}

@@ -1080,6 +1080,35 @@ def build_midashi(add):
     return n
 
 
+def build_kokoku():
+    """フッターの広告の一文を、全ページで同じ文・同じ場所にする"""
+    bun, n = "<p>本サイトはアフィリエイト広告を利用しています。</p>", 0
+    for p in pages():
+        s = read(p)
+        i = s.rfind("<footer")
+        j = s.find("</footer>", i)
+        if i < 0 or j < 0:
+            continue
+        b = re.sub(r"\s*<p(?: [^>]*)?>(?:(?!</p>)[\s\S])*?本サイト(?:(?!</p>)[\s\S])*?</p>", "", s[i:j])
+        b = b.replace("<p>© 2026", bun + ("" if "ft-chu" in b else "\n  ") + "<p>© 2026")
+        t = s[:i] + b + s[j:]
+        if t != s:
+            write(p, t)
+            n += 1
+    return n
+
+
+def tatamu(t, add):
+    """記事の出典が10件以上のときは、押すと開く形にする（温泉地のページと同じ）。組み立ての最後に畳み、最初に戻す"""
+    t = re.sub(r'<details class="sen-hoka refs-t"><summary>.*?</summary>(.*?)</details><!--/refs-t-->', r"\1", t, flags=re.S)
+    if not add:
+        return t
+    def f(m):
+        n = m[1].count("<li")
+        return m[0] if n < 10 else f'<details class="sen-hoka refs-t"><summary>{n}件を見る　＋</summary>{m[1]}</details><!--/refs-t-->'
+    return re.sub(r'(<ul class="art-refs-list">.*?</ul>)', f, t, flags=re.S)
+
+
 def matome_ow(add):
     """Safari は、折らない囲み（.ow）の後ろに文が続いていて行に入りきらないとき、前のことばを2回描くことがある（2026-12-27 見つけた。全ページで27か所）。
     囲みを、前後の折り目まで広げて1つの箱にすると起きない。15〜26文字は owl（箱にするが、狭い画面では中で折ってよい）。それより長い所は owx（折らないだけ）。組み立ての最後に広げ、最初に戻す。"""
@@ -1087,7 +1116,7 @@ def matome_ow(add):
     for p in pages():
         s = read(p)
         if not add:
-            t = s.replace('<span class="owl">', '<span class="ow">').replace('<span class="owx">', '<span class="ow">')
+            t = tatamu(s, False).replace('<span class="owl">', '<span class="ow">').replace('<span class="owx">', '<span class="ow">')
         else:
             t, mae = s, None
             while t != mae:
@@ -1119,6 +1148,7 @@ def matome_ow(add):
             t = re.sub(r'(<[^<>]*>)((?:[^<]|<span class="ow">[^<]*</span>)+)', f, t)
         if add:
             t = "".join(x if k % 2 else nagai(x) for k, x in enumerate(re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", t, flags=re.S)))
+            t = tatamu(t, True)
         if s != t:
             write(p, t)
             n += 1
@@ -1222,6 +1252,7 @@ def build():
     build_oshirase()
     build_header()
     build_moji()
+    print(f"build: フッターの広告の一文 {build_kokoku()} ページ")
     print(f"build: 見出しの折り返し {build_midashi(True)} ページ")
     print(f"build: 旅の並び {tabi.kumu(sys.modules[__name__])} ページ（_tools/tabi.json から）")
     for p in pages():   # 読点の後ろのリンクと、リンクの後ろの「から」にも、折ってよい印（無いと、短い行が残る）
