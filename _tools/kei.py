@@ -788,7 +788,7 @@ def build(yz):
             p = os.path.join(yz.ROOT, rel(k, s))
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
-    for r, f in [(f"img/kei/f-onsen-{k}.svg", f) for k, f in mono2.FUYU.items()] + [(f"img/kei/k-{k}.svg", f) for k, f in mono3.KIJI.items()]:   # 冬の記事だけの丸（f-）と、読みものの丸（k-）
+    for r, f in [(f"img/kei/f-onsen-{k}.svg", f) for k, f in {**mono2.FUYU, **mono3.FUYU3}.items()] + [(f"img/kei/k-{k}.svg", f) for k, f in mono3.KIJI.items()]:   # 冬の記事だけの丸（f-）と、読みものの丸（k-）
         aru.add(r)
         p, t = os.path.join(yz.ROOT, r), MARU.format(f())
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
