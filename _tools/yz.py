@@ -560,7 +560,7 @@ ONSEN_E = {
     "yamaga": "灯籠と芝居小屋の町",
     "sujiyu": "落ちてくる打たせ湯",
     "hitoyoshi": "冬の川のこたつ舟",
-    "myoken": "木の駅舎",
+    "myoken": "明治の木の駅",
     "fukiage": "浜に上がるウミガメ",
     "akiu": "秋保大滝",
     "asamushi": "湯の島",
