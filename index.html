@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ゆずかん | 次はどの温泉に行く？ 泉質診断と全国100ヶ所の温泉地</title>
-<script>/* 先頭の動画は、見ている人の時計で変える。夕方5時から朝5時までは夜の湯 */
-(function(){var h=new Date().getHours(),y=h>=17||h<5,l=document.createElement('link');if(y)document.documentElement.classList.add('yoru');window.yzHero='img/hero-bg'+(y?'-yoru':'');window.yzPoster=yzHero+'-poster'+(matchMedia('(max-width:480px) and (orientation:portrait)').matches?'-sp':'')+'.webp';l.rel='preload';l.as='image';l.href=yzPoster;l.setAttribute('fetchpriority','high');document.head.appendChild(l);})();</script>
+<script>/* 先頭の動画は、見ている人の時計で変える。朝5時〜10時は朝の湯、夕方5時〜朝5時は夜の湯、あいだは山の湯 */
+(function(){var h=new Date().getHours(),y=h>=17||h<5?'yoru':h<10?'asa':'',l=document.createElement('link');if(y)document.documentElement.classList.add(y);window.yzHero='img/hero-bg'+(y&&'-'+y);window.yzPoster=yzHero+'-poster'+(matchMedia('(max-width:480px) and (orientation:portrait)').matches?'-sp':'')+'.webp';l.rel='preload';l.as='image';l.href=yzPoster;l.setAttribute('fetchpriority','high');document.head.appendChild(l);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"></noscript>
@@ -85,10 +85,13 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #hTitle{animation:heroUp .9s .3s cubic-bezier(.165,.84,.44,1) both;}
 #hQ{animation:heroUp .9s .5s cubic-bezier(.165,.84,.44,1) both;}
 #hCta,#hKyou{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
+/* 朝の湯（夜と同じ場所。朝日が右上に入るように寄せる） */
+.asa .hero-bg{filter:grayscale(20%) sepia(8%) brightness(1.32);}.asa #hero::after{background-color:rgba(247,241,232,.06);}
+@media(max-width:800px) and (orientation:portrait){.asa .hero-bg{object-position:85% 50%;}}
 /* 夜の湯（灯りの色を残す。スマホでは、灯りが題名と文のあいだに来るように寄せる） */
 .yoru .hero-bg{filter:grayscale(22%) brightness(1.12);}.yoru #hero::after{background-color:rgba(247,241,232,.03);}
 @media(max-width:800px) and (orientation:portrait){.yoru .hero-bg{height:128%;top:-28%;bottom:auto;object-position:85% 50%;}}
-@media(min-width:1000px){.yoru .hero-yuzu{translate:min(9.5vw,150px) 0;}}
+@media(min-width:1000px){.yoru .hero-yuzu,.asa .hero-yuzu{translate:min(9.5vw,150px) 0;}}
 @media(prefers-reduced-motion:reduce){.hero-bg,#hTitle,#hQ,#hCta,#hKyou{animation-duration:.01s;animation-delay:0s;}}
 
 
