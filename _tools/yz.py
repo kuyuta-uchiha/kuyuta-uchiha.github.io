@@ -566,7 +566,7 @@ ONSEN_E = {
     "asamushi": "湯の島",
     "kakeyu": "屋根のある橋",
     "sakunami": "川へおりる階段",
-    "shimobe": "川と、ほうとう",
+    "shimobe": "川をながめるほうとう",
     "tsukioka": "和傘の町",
     "yudanaka": "湯に入るサル",
     "dokusawa": "万治の石仏",
