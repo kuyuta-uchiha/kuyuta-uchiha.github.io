@@ -512,7 +512,7 @@ ONSEN_E = {
     "shirahone": "白船の言い伝え",
     "totsukawa": "湖のおしどり",
     "toyako": "湖と、島と、花火",
-    "jozankei": "かっぱの手湯",
+    "jozankei": "湯を出すかっぱ",
     "sounkyo": "氷の鳥居",
     "hanamaki": "雪の夜のランタン",
     "iizaka": "電車と共同浴場の町",
