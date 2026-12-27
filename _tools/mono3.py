@@ -71,5 +71,10 @@ def _ishi():   # 放射能泉。ラドンをふくむ岩と、湯けむり
     return "".join(C(-2, -40, r, f) for r, f in ((58, "#f6e9c6"), (46, "#f8e3ad"))) + P("M-52 4Q-62 -22 -40 -36Q-34 -58 -8 -58Q16 -62 28 -42Q54 -36 50 4Z", "#a39c8a", 2) + P("M-30 -26L-12 -34L4 -20M8 -44L22 -30M-20 -8L-4 -4M20 -14L36 -18", w=1.8, st="#6f6858") + "".join(C(x, y, 2.6, KI) for x, y in ((-22, -44), (-2, -30), (16, -20), (-32, -14), (34, -8))) + yuge((-24, -72), (0, -76), (24, -68))
 
 
-KIJI = {"gensen-kakehagashi": _nagare, "hiyu-toha": _yamamichi, "nyuyoku-manner": _kakeyu, "toji-toha": _toji, "yukata-kikata": _yukata, "tanjun-onsen": _tanjun, "enkabutsu-sen": _shio,
+def _hitori():   # ひとり旅。湯のみが1つと、読みかけの本
+    return (P("M-72 -2L-66 -30Q-44 -40 -22 -28Q0 -40 24 -30L30 -2Q4 -12 -20 -1Q-46 -12 -72 -2Z", "#fffdf8", 2) + P("M-22 -28L-20 -1", w=1.6) + P("M-60 -24Q-44 -30 -29 -23M-62 -16Q-44 -22 -28 -15M-13 -23Q2 -30 17 -24M-12 -15Q3 -22 20 -16", w=1.2, st="#a99b84")
+            + P("M42 -34H74Q74 -8 66 0H50Q42 -8 42 -34Z", "#b9836b", 2) + O(58, -34, 16, 4.5, "#c9b56a", 1.6) + P("M-80 4H84", w=3, st="#8a6a45") + yuge((52, -46), (64, -46)))
+
+
+KIJI = {"hitori-onsen": _hitori, "gensen-kakehagashi": _nagare, "hiyu-toha": _yamamichi, "nyuyoku-manner": _kakeyu, "toji-toha": _toji, "yukata-kikata": _yukata, "tanjun-onsen": _tanjun, "enkabutsu-sen": _shio,
         "tansansuisoen-sen": _kagami, "ryusanen-sen": _kessho, "nisankatanso-sen": _tansan, "gantetsu-sen": _tetsu, "sansei-sen": _remon, "ganyouso-sen": _iro, "iou-sen": _tamago, "hoshano-sen": _ishi}

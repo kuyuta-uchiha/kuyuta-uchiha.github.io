@@ -20,6 +20,7 @@ PAGES = {
     "articles/nigoriyu.html": "にごり湯の温泉地",
     "articles/tokyo-2jikan.html": "東京から2時間の温泉",
     "articles/fuyu-onsen.html": "冬に行きたい温泉",
+    "articles/hitori-onsen.html": "ひとりで行きたい温泉",
     "articles/ph-toha.html": "pHの読み方",
     "articles/senshitsu-kankaku.html": "からだの感触で知る、泉質",
 }

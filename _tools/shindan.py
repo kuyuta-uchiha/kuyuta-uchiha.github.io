@@ -159,27 +159,28 @@ def nigori(yz, rows):
                 return (f'<li>{maru_e(yz, by[k]["u"]).replace("s-onsen-nozawa", "f-onsen-nozawa")}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
-        if "<!--yz:fuyu " in t:   # 「冬に行きたい温泉」の記事。いつ・何が見られるかは fuyu.json、行き方は iki.json から写す
+        for K in [x for x in ("fuyu", "hitori") if f"<!--yz:{x} " in t]:   # 「冬に行きたい温泉」「ひとりで行きたい温泉」の記事。行の中身は fuyu.json・hitori.json、行き方は iki.json から写す
             import iki as ikikata
             tabi, sugo = json.loads(yz.read("_tools/tabi.json")), json.loads(yz.read("_tools/sugoshi.json"))["tochi"]
-            fu, ik = json.loads(yz.read("_tools/fuyu.json")), json.loads(yz.read("_tools/iki.json"))
+            fu, ik = json.loads(yz.read(f"_tools/{K}.json")), json.loads(yz.read("_tools/iki.json"))
             types = {o["url"][6:-5]: o["type"] for o in yz.onsen_entries()}
 
             def fuyu(k):
                 v, hon = fu[k], re.sub(r"<[^>]+>", "", yz.read(f"onsen-{k}.html")) + json.dumps([tabi.get(k), sugo.get(k)], ensure_ascii=False)
-                for x in re.findall(r"\d[\d,]*(?:月(?:\d+日)?|日|分|時半|個|本)?", v["i"] + v["t"]):
+                for x in [] if K == "hitori" else re.findall(r"\d[\d,]*(?:月(?:\d+日)?|日|分|時半|個|本)?", v["i"] + v["t"]):
                     assert x in hon, f"fuyu.json の {k}: 「{x}」がページに無い"
                 g = ikikata.michi_gyo(ik[k])
+                g = [] if g and "県まで" in "".join(g) else g   # 「山口県まで」では着く所がわからないので、駅からの1行にする
                 e_ = maru_e(yz, by[k]["u"])
-                if os.path.exists(os.path.join(yz.ROOT, f"img/kei/f-onsen-{k}.svg")):   # 冬の景色のものを描いた丸
+                if K == "fuyu" and os.path.exists(os.path.join(yz.ROOT, f"img/kei/f-onsen-{k}.svg")):   # 冬の景色のものを描いた丸
                     e_ = e_.replace("/s-onsen-", "/f-onsen-")
                 return (f'<li>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><b>{yz.kire(v["i"])}</b><span>{yz.kire(v["t"])}</span></p><p class="fu-yu">{yz.kire(types[k])}</p>'
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p></li>')
-            t = re.sub(r"(<!--yz:fuyu ([a-z -]+)-->).*?(<!--/yz:fuyu-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
+            t = re.sub(rf"(<!--yz:{K} ([a-z -]+)-->).*?(<!--/yz:{K}-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
-        if re.search(r"<!--yz:(?:densha|fuyu) |<!--yz:yuku [a-z0-9 -]+ /", t):
-            ks = [k for m in re.finditer(r"<!--yz:(?:densha|fuyu|yuku) ([a-z0-9 -]+?)(?: /[a-z]+)?-->", t) for k in m[1].split()]
+        if re.search(r"<!--yz:(?:densha|fuyu|hitori) |<!--yz:yuku [a-z0-9 -]+ /", t):
+            ks = [k for m in re.finditer(r"<!--yz:(?:densha|fuyu|hitori|yuku) ([a-z0-9 -]+?)(?: /[a-z]+)?-->", t) for k in m[1].split()]
             ld = {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ks), "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": by[k]["n"], "url": yz.BASE_URL + by[k]["u"]} for i, k in enumerate(ks, 1)]}
             t = re.sub(r"<!--yz:narabi-->.*?<!--/yz:narabi-->\n", "", t, flags=re.S)

@@ -186,6 +186,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 /* 本文の右端。pretty だと Safari で行が短くなり、右だけ広く空く。最後の数文字は .ow（yz.py build が入れる）で離さない */
 .art-main p:not([class]),.art-main p.art-lead,.art-p{text-wrap:wrap;text-align:start;}
 .ow{display:inline-block;white-space:nowrap;}.owx{white-space:nowrap;}.owl,.owl .ow,td .ow{display:inline;white-space:normal;word-break:normal;}@media(max-width:340px){.ow{white-space:normal;max-width:100%;}}
+a .ow{text-decoration:inherit;}   /* 折らない囲みの中だけ、リンクの下線が消えるのを防ぐ */
 .art-wrap .art-main h2+h3{margin-top:0;}
 /* 箱の地色は生成り1色 */
 .toc,.hint-box,.art-note,.disclaimer-bar,.search-input{background:#f7f1e8;}

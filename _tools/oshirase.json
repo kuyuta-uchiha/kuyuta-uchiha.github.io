@@ -3,6 +3,11 @@
  "news": [
   {
    "date": "2026-12-27",
+   "title": "1人で泊まれる宿のある温泉地を、11か所集めた記事を足しました",
+   "url": "articles/hitori-onsen.html"
+  },
+  {
+   "date": "2026-12-27",
    "title": "冬の景色で選ぶ記事を足しました。雪あかり、かに、梅の町など15か所",
    "url": "articles/fuyu-onsen.html"
   },
@@ -73,6 +78,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2026-12-27",
+   "tag": "温泉地をえらぶ",
+   "title": "ひとりで行きたい温泉。1人で泊まれる宿のある11の町",
+   "url": "articles/hitori-onsen.html"
+  },
   {
    "date": "2026-12-27",
    "tag": "温泉地をえらぶ",

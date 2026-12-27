@@ -1,0 +1,14 @@
+{
+ "_note": "「ひとりで行きたい温泉」の記事（articles/hitori-onsen.html）に並べる行。i＝1人で泊まれるとわかること、t＝その宿のようす。どれも src の公式の案内に書いてあることだけ。2026-12-27 に確かめた。半年ごとに確かめ直す",
+ "nagato-yumoto": {"i": "6軒に、ひとり旅のプラン", "t": "うち1軒は、愛犬と泊まる人のプランです", "src": "https://yumotoonsen.com/hitoritabi/"},
+ "yuda": {"i": "ホテルに泊まって、夜は町へ", "t": "居酒屋やバルで、地酒と山口の味を楽しめます", "src": "https://yamaguchi-tourism.jp/feature/yuda-onsen"},
+ "tsukioka": {"i": "シングルの部屋が、2つある宿", "t": "素泊まりの「湯宿あかまつ」。町の足湯のすぐ前です", "src": "https://www.yunoyado-akamatsu.com/"},
+ "shima": {"i": "積善館に、ひとり旅のプラン", "t": "佳松亭と山荘の2つの棟で、1人で泊まれます", "src": "https://nakanojo-kanko.jp/shima/"},
+ "furofushi": {"i": "海が見える、シングルの部屋", "t": "宿の公式に「一人旅やご出張の方におすすめ」とあります", "src": "https://www.furofushi.com/room/"},
+ "yachi": {"i": "1人から泊まれる部屋", "t": "昭和の面影が残る一軒宿。トイレと洗面所は共同です", "src": "https://yachionsen.com/"},
+ "kakeyu": {"i": "「通年一人旅歓迎」の宿", "t": "川ぞいの「ふぢや旅館」。湯は、ぜんぶ掛け流しです", "src": "https://www.kakeyu.or.jp/inn.html"},
+ "sujiyu": {"i": "ひとり旅にも人気の、小さな宿", "t": "全6室の「大黒屋」。炭火の焼き鳥が楽しめます", "src": "https://sujiyu-onsen.com/inn-information/"},
+ "totsukawa": {"i": "村の案内に「ひとり旅OK」", "t": "湯泉地温泉の「桜山ホテル」。予約の前に、宿へたずねてください", "src": "https://www.vill.totsukawa.lg.jp/traveling_guide/inn_list/"},
+ "hakone": {"i": "54軒が「お一人様歓迎」", "t": "観光協会の宿の一覧で、しぼりこめます", "src": "https://www.hakone.or.jp/?p=30&sctg=%E6%B3%8A%E3%81%BE%E3%82%8A%E3%81%9F%E3%81%84&gana=member"},
+ "arima": {"i": "「一人旅OK」で宿をさがせる", "t": "観光協会の宿の一覧に、しぼりこむ項目があります", "src": "https://www.arima-onsen.com/pickup_category/search"}
+}

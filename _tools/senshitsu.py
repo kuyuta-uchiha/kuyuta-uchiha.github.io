@@ -199,7 +199,7 @@ def build(yz):
 
     SHIRO = set(re.findall(r"onsen-[a-z-]+\.html", yz.read("articles/hakudaku-riyu.html"))) - {"onsen-list.html"}
 
-    ERABU = [("articles/tokyo-2jikan", "東京から2時間の温泉"), ("articles/nigoriyu", "にごり湯の温泉地"), ("articles/fuyu-onsen", "冬に行きたい温泉")]
+    ERABU = [("articles/tokyo-2jikan", "東京から2時間の温泉"), ("articles/nigoriyu", "にごり湯の温泉地"), ("articles/fuyu-onsen", "冬に行きたい温泉"), ("articles/hitori-onsen", "ひとりで行きたい温泉")]
     ERA = {u: set(re.findall(r'"url":\s*"https://yuzukan\.net/(onsen-[a-z-]+\.html)"', yz.read(u + ".html"))) for u, _ in ERABU}
 
     def yomu(s, url):
@@ -275,7 +275,7 @@ def build(yz):
         href = os.path.basename(p) if p.startswith("articles/") else "../" + p
         if os.path.basename(p) in SHIKUMI:
             shikumi += item(href, "湯のしくみ", html.unescape(title), html.unescape(desc))
-        elif os.path.basename(p) in ("fuyu-onsen.html", "nigoriyu.html", "tokyo-2jikan.html"):
+        elif os.path.basename(p) in ("fuyu-onsen.html", "hitori-onsen.html", "nigoriyu.html", "tokyo-2jikan.html"):
             erabu += item(href, "温泉地をえらぶ", html.unescape(title), html.unescape(desc))
         elif p.endswith("-chigai.html"):
             kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))
