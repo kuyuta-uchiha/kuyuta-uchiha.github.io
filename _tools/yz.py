@@ -544,7 +544,7 @@ ONSEN_E = {
     "shiriaki": "川の湯",
     "okukinu": "雪の森と、山の宿",
     "nakabusa": "地面の熱で蒸す",
-    "shibu": "九つの湯の印",
+    "shibu": "湯の鍵と石畳の道",
     "seki": "不動滝",
     "sakihana": "川の上の床",
     "yamashiro": "あいうえおの石段",
