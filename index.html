@@ -297,7 +297,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
 .disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding:10px 48px;font-size:15px;color:#6a5a3a;line-height:1.6;}
 .disclaimer-bar strong{color:#a03a1a;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
-.hero-yuzu{position:absolute;bottom:0;right:6vw;width:320px;z-index:3;pointer-events:none;}
+.hero-yuzu{position:absolute;bottom:0;right:6vw;width:320px;z-index:3;pointer-events:none;filter:invert(1);mix-blend-mode:screen;opacity:.92;}/* 白い地を消して、線だけにする。写真の上に貼った絵に見えないように */
 @media(max-width:800px){.hero-yuzu{width:clamp(140px,40vw,160px);right:4px;bottom:305px;}}
 /* 見出し（地図・泉質・記事・お知らせで共通） */
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;margin:0 auto 20px;max-width:1100px;}
@@ -796,7 +796,7 @@ const TRIVIA=[
         <g id="regionsLayer"></g>
         <g id="onsenPins"></g>
       </svg>
-      <p class="jmap-moto"><span>地図：<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">地球地図日本</a></span><span>（国土地理院）を加工して作成</span></p>
+      <p class="jmap-ten">赤い点は、草津や別府など、<wbr>9つの温泉地です。</p><p class="jmap-moto"><span>地図：<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">地球地図日本</a></span><span>（国土地理院）を加工して作成</span></p>
     </div>
     <div class="jmap-panel" id="jmapPanel">
       <p class="jmap-panel-hint">地域を選んでください</p>
@@ -817,7 +817,7 @@ const TRIVIA=[
     <div class="sec-head"><h2>泉質から読む</h2><a href="articles/#senshitsu">泉質一覧　→</a></div>
     <p class="sec-lead">からだの感触で知る、6つの泉質。</p>
     <div class="kan-grid"><a class="kan" href="articles/senshitsu-kankaku.html#tc0"><span class="kan-fig"><img loading="lazy" src="img/tanjun-iwa.svg" alt="底の小石が見える、岩で囲んだ湯の絵" width="800" height="600"><span class="kan-giongo" style="background:#f0ece3;color:#1c1008;">さらさら？</span></span><span class="kan-name">単純温泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc1"><span class="kan-fig"><img loading="lazy" src="img/4.webp" alt="二酸化炭素泉の泡"><span class="kan-giongo" style="background:#dceeff;color:#1e4f72;animation-delay:.4s">しゅわしゅわ？</span></span><span class="kan-name">二酸化炭素泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc2"><span class="kan-fig"><img loading="lazy" src="img/5.webp" alt="塩化物泉のヒノキ風呂"><span class="kan-giongo" style="background:#fff0d8;color:#8c5810;animation-delay:.8s">ぽかぽか？</span></span><span class="kan-name">塩化物泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc3"><span class="kan-fig"><img loading="lazy" src="img/3.webp" alt="硫黄泉の白濁した岩風呂"><span class="kan-giongo" style="background:#f5f0cc;color:#6a5a10;animation-delay:1.2s">もくもく？</span></span><span class="kan-name">硫黄泉</span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc4"><span class="kan-fig"><img loading="lazy" src="img/2.webp" alt="アルカリ性単純温泉の滑らかな水面"><span class="kan-giongo" style="background:#eee8ff;color:#4a3488;animation-delay:1.6s">とろとろ？</span></span><span class="kan-name"><span>アルカリ性</span><span>単純温泉</span></span></a><a class="kan" href="articles/senshitsu-kankaku.html#tc5"><span class="kan-fig"><img loading="lazy" src="img/6.webp" alt="酸性泉のエメラルドグリーンの温泉"><span class="kan-giongo" style="background:#ffe8e0;color:#8c2a14;animation-delay:2s">ぴりぴり？</span></span><span class="kan-name">酸性泉</span></a></div>
-    <a class="kan-more" href="articles/senshitsu-kankaku.html">6つの泉質を、絵と音でくらべる　→</a>
+    <a class="kan-more" href="articles/senshitsu-kankaku.html">6つの泉質を、絵と音でくらべる<span aria-hidden="true">→</span></a>
     <details class="sen-all"><summary>10の<wbr class="m">泉質の解説</summary>
     <!--yz:senlinks--><div class="types-nav"><a href="articles/tanjun-onsen.html">単純温泉</a><a href="articles/enkabutsu-sen.html">塩化物泉</a><a href="articles/tansansuisoen-sen.html">炭酸水素塩泉</a><a href="articles/ryusanen-sen.html">硫酸塩泉</a><a href="articles/nisankatanso-sen.html">二酸化炭素泉</a><a href="articles/gantetsu-sen.html">含鉄泉</a><a href="articles/sansei-sen.html">酸性泉</a><a href="articles/ganyouso-sen.html">含よう素泉</a><a href="articles/iou-sen.html">硫黄泉</a><a href="articles/hoshano-sen.html">放射能泉</a></div><!--/yz:senlinks-->
     </details>
@@ -827,7 +827,7 @@ const TRIVIA=[
 <section id="articles">
   <div class="art-in">
     <div class="sec-head"><h2>読みもの</h2><a href="articles/">読みものを全部見る　→</a></div>
-    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hitori-onsen.html"><img src="img/kei/k-hitori-onsen.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">ひとりで<wbr class="m">行きたい<wbr class="m">温泉。<wbr class="m">1人で<wbr class="m">泊まれる<wbr class="m">宿のある<wbr class="m">11の町</span></span></a><a class="art-row" href="articles/fuyu-onsen.html"><img src="img/maru/fuyu-onsen.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">冬に行きたい<wbr class="m">温泉。<wbr class="m">雪あかり、<wbr class="m">かに、梅の咲く町の<wbr class="m"><span class="ow">15か所</span></span></span></a><a class="art-row" href="articles/nigoriyu.html"><img src="img/maru/nigoriyu.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">白、赤茶、緑、<wbr class="m">灰色。湯の色で<wbr class="m">選ぶ、<wbr class="m">にごり湯の<wbr class="m">温泉地</span></span></a><!--/yz:kiji--></div>
+    <div class="art-list" id="articleGrid"><!--yz:kiji--><a class="art-row" href="articles/hitori-onsen.html"><img src="img/kei/k-hitori-onsen.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">ひとりで<wbr class="m">行きたい<wbr class="m">温泉。<wbr class="m">1人で<wbr class="m">泊まれる宿のある<wbr class="m">11の町</span></span></a><a class="art-row" href="articles/fuyu-onsen.html"><img src="img/maru/fuyu-onsen.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">冬に行きたい<wbr class="m">温泉。<wbr class="m">雪あかり、<wbr class="m">かに、梅の咲く町の<wbr class="m"><span class="ow">15か所</span></span></span></a><a class="art-row" href="articles/nigoriyu.html"><img src="img/maru/nigoriyu.svg" alt="" width="76" height="76" loading="lazy" decoding="async"><span class="art-row-m"><span class="art-row-date">2026.12.27</span><span class="art-row-title">白、赤茶、緑、<wbr class="m">灰色。湯の色で<wbr class="m">選ぶ、<wbr class="m">にごり湯の<wbr class="m">温泉地</span></span></a><!--/yz:kiji--></div>
     <p class="yomi-ato"><a href="articles/kusatsu-manza-chigai.html">草津と万座の違い</a><a href="articles/beppu-yufuin-chigai.html">別府と由布院の違い</a><a href="news.html">お知らせ</a></p>
   </div>
 </section>
@@ -838,7 +838,7 @@ const TRIVIA=[
     <p style="font-size:15px;letter-spacing:5px;color:#1c1008;margin-bottom:16px;">参考・出典</p>
     <ul class="art-refs-list" style="list-style:none;display:flex;flex-direction:column;gap:8px;padding:0;">
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span><a href="https://www.env.go.jp/nature/onsen/point/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">環境省<wbr class="m"><span class="ow">「温泉の</span><wbr class="m">定義」</a></li>
-      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">環境省 自然環境局長通知<wbr class="m"><span class="ow">（入浴の</span><wbr class="m">注意などの<wbr class="m">基準、<wbr class="m">平成26年）</a></li>
+      <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">環境省 自然環境局長通知<wbr class="m"><span class="ow">（入浴の</span><wbr class="m">注意などの基準、<wbr class="m">平成26年）</a></li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_14.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">環境省<wbr class="m"><span class="ow">「鉱泉分析法指針</span><wbr class="m"><span class="ow">（平成26年改訂）」PDF</span></a></li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">日本温泉協会<wbr class="m"><span class="ow">「温泉の</span><wbr class="m">泉質のいろいろ」</a></li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:rgba(28,16,8,.2);">—</span>温泉地ごとの<wbr class="m">出典は、<wbr class="m">それぞれの<wbr class="m">ページに<wbr class="m">載せています</li>
@@ -881,7 +881,8 @@ const jmapData=[
   {name:'箱根温泉',pref:'神奈川県',type:'単純温泉・塩化物泉など',url:'onsen-hakone.html',region:'関東',lngLat:[139.100,35.233]},
   {name:'有馬温泉',pref:'兵庫県',type:'塩化物泉・含鉄泉・二酸化炭素泉',url:'onsen-arima.html',region:'近畿',lngLat:[135.250,34.800]},
   {name:'別府温泉',pref:'大分県',type:'7種類の泉質・別府八湯',url:'onsen-beppu.html',region:'九州',lngLat:[131.500,33.283]},
-  {name:'由布院温泉',pref:'大分県',type:'単純温泉・炭酸水素塩泉',url:'onsen-yufuin.html',region:'九州',lngLat:[131.367,33.233]},
+  {name:'指宿温泉',pref:'鹿児島県',type:'塩化物泉',url:'onsen-ibusuki.html',region:'九州',lngLat:[130.643,31.230]},
+  {name:'下呂温泉',pref:'岐阜県',type:'単純温泉',url:'onsen-gero.html',region:'中部',lngLat:[137.244,35.806]},
 ];
 /* 地方ごとの掲載数。yz.py build が温泉地一覧から作る。手で書きかえない */
 /*yz:regions*/

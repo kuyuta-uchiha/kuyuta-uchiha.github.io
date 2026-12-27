@@ -420,3 +420,13 @@ img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],
 .list-wrap .pref-sub,.list-wrap .ken-tobu{padding-left:0;padding-right:0;}
 /* 行き方の説明が何文も続くときは、いちばん大事な1文目だけを大きく */
 .yz-iki dd .iki-b:first-child:not(:only-child){font-weight:500;}.yz-iki dd .iki-b~.iki-b{font-size:16px;line-height:1.75;color:#5a3e1a;}
+/* 町やページの名前の下線は、どのページでも「墨・細く」にそろえる（2026-12-27） */
+.nigori a,.yu-ikitai .na,.art-item-title .ph,.art-item-title:not(:has(.ph)),.ref-section a,.art-main p a,.art-body p a,.art-p a,.tb-tsugi b,.sec-head a,.ittou-asu a,.yomi-ato a,.nokoshi a,.booking-hoka a{text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:5px;}
+.art-item .yoko{align-items:flex-start;}.art-item .yoko .art-item-desc{padding-top:6px;}
+/* ページへ進むボタンは、左に字・右はしに矢印 */
+.kan-more{justify-content:space-between;padding-left:20px;padding-right:20px;}
+/* 一覧のご当地ゆずかんくんは、となりの丸い絵と同じ調子に */
+.region-kun{filter:sepia(.2) saturate(.55);}
+.yz-iki dd .iki-b~.iki-b{color:#1c1008;}
+.jmap-ten{margin:4px 0 6px;font-size:16px;line-height:1.7;color:#1c1008;text-align:center;}
+.art-hero-fig img[src*="-chigai"]{opacity:.72;}   /* くらべる記事の絵は線が濃いので、ほかの線画にそろえる */

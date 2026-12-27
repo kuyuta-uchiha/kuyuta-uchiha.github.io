@@ -498,7 +498,7 @@ ONSEN_E = {
     "okuhida": "囲炉裏の火",
     "matsunoyama": "雪の山里",
     "kirishima": "温泉で蒸す、昼",
-    "ureshino": "三段の滝",
+    "ureshino": "うれしの茶の畑",
     "jigoku": "一心行の大桜",
     "masutomi": "紅葉の渓谷",
     "asahidake": "旭岳のロープウェイ",
@@ -516,7 +516,7 @@ ONSEN_E = {
     "aone": "雪の灯ろう",
     "nakanosawa": "こけしの里",
     "hinoemata": "山の村",
-    "takayu": "白い川と、桜",
+    "takayu": "石段の上の薬師堂",
     "oigami": "吹割の滝",
     "shiriaki": "川底から湧く湯",
     "okukinu": "雪のブナの森",
@@ -525,15 +525,15 @@ ONSEN_E = {
     "seki": "滝つぼのお不動さま",
     "sakihana": "川の上の床",
     "yamashiro": "あいうえおの石段",
-    "wakura": "湯を見つけたシラサギ",
+    "wakura": "わくら朝市",
     "awara": "夜の足湯",
-    "ryujin": "滝への小道",
+    "ryujin": "曼陀羅の滝",
     "yunotsu": "登り窯のある町",
     "nagato-yumoto": "蛍の川",
     "yuda": "白いきつね",
     "okudogo": "川をながめる窓",
     "konpira": "長い石段",
-    "hirayama": "山里の田",
+    "hirayama": "朝の里の小鳥",
     "yamaga": "灯籠の町",
     "sujiyu": "落ちる湯と、星",
     "hitoyoshi": "こたつ舟",
@@ -545,8 +545,8 @@ ONSEN_E = {
     "sakunami": "川へおりる階段",
     "shimobe": "川と、ほうとう",
     "tsukioka": "和傘の町",
-    "yudanaka": "湯に入るサル",
-    "dokusawa": "湖と、石仏",
+    "yudanaka": "果樹園のりんご",
+    "dokusawa": "万治の石仏",
 })
 
 
@@ -946,6 +946,8 @@ def _midashi_ori(t, komaka=True):
     for g in segs[1:]:
         # 「考え／出された」「歩きたく／なる」「とろっと／している」のように、ひと続きの動きのことばは切らない
         tsuzuki = (re.search(r"[いきしちみりえけせてねめれ]$", keep[-1]) and re.match(r"(?:出[さしすせてた]|出され|続[けくい]|始[めま]|込[むみんめ]|直[しすさ]|終[えわ]|合[っうわい]|上[がげ]|回[っるれ])", g)) or (keep[-1].endswith("たく") and g.startswith("な")) or (re.search(r"っと$", keep[-1]) and g.startswith("し"))
+        # 「この／温泉」「出かける／前に」「浴衣を／着た」のように、次のことばとくっついて読むところも切らない
+        tsuzuki = tsuzuki or re.search(r"(?:この|その|あの|どの)$", keep[-1]) or (re.search(r"[るたいうくぐすつぬむぶな]$", keep[-1]) and re.match(r"(?:日|所|人|時|前|後|間|頃|方|町|村|湯|道|宿)(?:[ぁ-ん、。]|$)", g)) or re.match(r"[^、。]{1,3}[をに]$", keep[-1]) and len(keep[-1] + g) <= 8
         if len(g) < 3 or len(keep[-1]) < 3 or (tsuzuki and len(keep[-1] + g) <= 13):
             keep[-1] += g
         else:
@@ -973,7 +975,7 @@ def _owari(m):
         a, b = q[i - 1], q[i]
         if a in "、。」）" and b not in "、。」）" and not re.match(r"[ぁ-ん]", b) \
                 or re.match(r"[ぁ-ん]", a) and a not in "おごっ" and re.match(r"[一-龥々ァ-ヴ0-9「]", b) and (i - 1 not in toji or a in "をがは") \
-                or re.match(r"[をにはがもでとのつくりてういる]", a) and OWARI_KOTOBA.match(q, i):
+                or re.match(r"[をにはがもでとのつくりてういる]", a) and OWARI_KOTOBA.match(q, i) and not q[:i].endswith("たく"):
             return f'{m[1][:len(m[1]) - len(q) + i]}<span class="ow">{q[i:]}</span></p>'
     k = re.search(r"(?:(?<=と)伝え[ぁ-ん]{2,7}|[一-龥々ァ-ヴーA-Za-z0-9０-９,.・]{1,9}[ぁ-ん]{0,8})[。、）」]{0,3}$", q)
     if not k:
