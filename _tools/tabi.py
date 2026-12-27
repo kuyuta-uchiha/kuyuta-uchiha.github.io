@@ -106,7 +106,8 @@ def _chui(x):
     y = "と".join(n for n in ("酸性泉", "硫黄泉") if n in x["type"])
     # 泉質の一覧に「酸性泉」と書いていなくても、酸性の強い湯がある温泉地（根拠はその温泉地のページの表）
     y = {"onsen-naruko.html": "酸性泉と硫黄泉", "onsen-noboribetsu.html": "酸性泉と硫黄泉", "onsen-nyuto.html": "硫黄泉と、酸性の強い湯", "onsen-hakone.html": "硫黄泉と、酸性の強い湯",
-         "onsen-dokusawa.html": "酸性の強い湯"}.get(x.get("url"), y)
+         "onsen-dokusawa.html": "酸性の強い湯",
+         "onsen-kurokawa.html": "硫黄をふくむ源泉もあります。硫黄泉", "onsen-shirahama.html": "硫黄をふくむ源泉もあります。硫黄泉"}.get(x.get("url"), y)
     return f'<p class="tb-kotowari">{y}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。</p>'.replace('敏感な人と、','敏感な人と、<wbr class="m">').replace('肌の乾燥が','肌の<wbr class="m">乾燥が<wbr class="m">').replace('気になる高齢の','気になる<wbr class="m">高齢の<wbr class="m">').replace('人は、入浴を','人は、<wbr class="m">入浴を<wbr class="m">').replace('避けると','避けると<wbr class="m">').replace('います。気に','います。<wbr class="m">気に').replace('先に医師に相談','<wbr class="m">先に<wbr class="m">医師に<wbr class="m">相談') if y else ""
 
 
