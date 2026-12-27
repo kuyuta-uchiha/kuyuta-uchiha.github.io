@@ -554,7 +554,7 @@ ONSEN_E = {
     "yunotsu": "湯けむりの古い港",
     "nagato-yumoto": "蛍の川",
     "yuda": "足をひたす白い狐",
-    "okudogo": "川をながめる窓",
+    "okudogo": "川沿いの広い露天",
     "konpira": "長い石段",
     "hirayama": "鳥の声がする朝の窓",
     "yamaga": "灯籠と芝居小屋の町",
