@@ -794,6 +794,6 @@ def build(yz):
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
             open(p, "w", encoding="utf-8").write(t)
     for p in glob.glob(os.path.join(yz.ROOT, "img/kei/*.svg")):
-        if os.path.relpath(p, yz.ROOT) not in aru and not os.path.basename(p).startswith("y-"):   # y- は夜の絵（yoru.py）
+        if os.path.relpath(p, yz.ROOT) not in aru and not os.path.basename(p).startswith(("y-", "a-")):   # y- は夜の絵（yoru.py）、a- は町の味の絵（aji.py）
             os.remove(p)
     return sum("/s-" in a for a in aru)

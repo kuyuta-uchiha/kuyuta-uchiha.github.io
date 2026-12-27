@@ -212,3 +212,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-kibun .chika-j{order:1;grid-column:1/-1;margin:-6px 0 34px;padding-left:16px;border-left:1px solid #1c1008;color:#1c1008;}
 .tb-kibun .chikamichi a{order:4;margin-top:44px;}
 .tb-kibun .yu-iki{order:5;}
+/* この町の味に、小さな丸い絵（aji.py） */
+.tb-aji:has(img){display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-items:center;}
+.tb-aji:has(img)>p{grid-column:1/-1;}
+.tb-aji img{width:96px;height:96px;border-radius:50%;margin:6px 0 4px;}

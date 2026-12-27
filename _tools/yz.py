@@ -1040,6 +1040,8 @@ def build():
     tabi.hodoku(sys.modules[__name__])   # 温泉地ページを、もとの並びに戻してから始める（ほかの道具は、もとの並びで動く）
     build_midashi(False)
     import kei
+    import aji
+    aji.kaku(sys.modules[__name__])   # 町の味の絵（img/kei/a-）
     print(f"build: 丸窓の景色 {kei.build(sys.modules[__name__])} か所（_tools/tabi.json の kei から img/kei/ へ）")
     import senshitsu
     total = build_static_list()
