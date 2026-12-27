@@ -239,6 +239,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
 /* 文は「。」「？」のところで折り返す。その中は、ことばのかたまり（.ku）の間でだけ折れる。分け方は下の yzBun */
 .bun,.bun .ku{display:inline-block;}
 .ittou-src{font-size:15px;color:var(--mist);line-height:1.7;margin-top:2px;}
+.ittou-1paku{display:block;width:100%;max-width:340px;box-sizing:border-box;font:inherit;font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#f7f1e8;border:1.5px solid var(--ink);border-radius:8px;min-height:56px;margin:18px 0 0;cursor:pointer;}
+.ittou-1paku[hidden]{display:none;}
+.ittou-1paku+.ittou-btn{margin-top:10px;}
 .ittou-btn,.kq-btn,.mame-link{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:54px;margin-top:18px;padding:8px 20px;box-sizing:border-box;background:#fff;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;}
 .ittou-btn:hover,.kq-btn:hover,.mame-link:hover{background:var(--ink);color:#fff;}
 @media(max-width:800px){
@@ -573,6 +576,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
     <p class="ittou-name"><span id="ittouName"></span><small id="ittouPref"></small></p>
     <p class="ittou-line" id="ittouLine"></p>
     <p class="ittou-src" id="ittouSrc"></p>
+    <button type="button" class="ittou-1paku" id="ittou1" hidden>この町で、1泊してみる</button>
     <a class="ittou-btn" id="ittouBtn" href="onsen-list.html">この温泉を見る　→</a>
   </div>
   <div class="kq" id="kq" hidden>
@@ -845,7 +849,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/ippaku.js?v=2"></script>
+<script src="/js/ippaku.js?v=3"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -1151,7 +1155,7 @@ function displayResult(key,opt){
   // 選んだわけ。答えと実際に合っている所だけを言う
   const MI={milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},wake=opt.place?[(plObj.k===opt.place?(plObj.k==='a'?'観光も楽しめる、':'静かに過ごせる、'):''),(plObj.c&&plObj.c===opt.iro?MI[plObj.c]:r.sense+(omo(plObj)?'の湯':'もある所'))].filter(Boolean):null;
   ichiDasu(plObj,mon,wake);
-  ippaku(plObj,{wake:wake,chu:chu,key:k,toi:toi,tsugi:()=>displayResult(k,Object.assign({},opt,{shizuka:1,machi:''}))});
+  ippaku(plObj,{so:opt.hitoban?(opt.shizuka?['こちらの町は、','いかがですか。']:['今日の一湯は、','この町です。']):null,wake:wake,chu:chu,key:k,toi:toi,tsugi:()=>displayResult(k,Object.assign({},opt,{shizuka:1,machi:''}))});
   document.getElementById('rPlaceName').textContent=plObj.n;
   const pf=document.createElement('small');pf.style.cssText='display:inline-block;margin-left:10px;font-size:15px;font-weight:500;';pf.textContent=plObj.p;document.getElementById('rPlaceName').appendChild(pf);
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
@@ -1178,9 +1182,11 @@ function displayResult(key,opt){
   const ogImg=document.querySelector('meta[property="og:image"]');if(ogImg&&r.img)ogImg.setAttribute('content',location.origin+location.pathname.replace('index.html','')+r.img);
   const twImg=document.querySelector('meta[name="twitter:image"]');if(twImg&&r.img)twImg.setAttribute('content',location.origin+location.pathname.replace('index.html','')+r.img);
   const res=document.getElementById('res');
-  document.querySelectorAll('.qstep').forEach(el=>el.classList.remove('active'));
+  if(!opt.hitoban)document.querySelectorAll('.qstep').forEach(el=>el.classList.remove('active'));
   res.classList.add('show');
   try{const url=new URL(location.href);url.searchParams.set('type',k);url.searchParams.set('machi',plObj.u.slice(6,-5));history.replaceState({},'',url);}catch(e){}
+  /* 「今日の一湯」から来たとき。診断の質問はそのまま残し、その町の1泊だけを見せる */
+  if(opt.hitoban){res.classList.remove('show');if(!document.querySelector('.qstep.active'))document.getElementById('q0').classList.add('active');gsap.set(['.rother-places'],{opacity:1});return;}
   if(opt.shizuka){gsap.set(['.rnote','.rnear','.rother-places'],{opacity:1});return;}
   res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   const tl=gsap.timeline();
@@ -1226,6 +1232,12 @@ function ans(q,v,btn){
     setTimeout(()=>{document.getElementById('resLoading').classList.remove('show');const c=calcType();displayResult(c.top,{machi:c.machi,near:c.near,note:c.note,place:A[4],iro:A[1]});if(window.gtag)gtag('event','shindan_complete',{shindan_type:c.top,skip_count:c.skips,tie_count:c.ties});},420+1800);
   }
 }
+/* 今日の一湯の町で、1泊を始める */
+function hitoban(u){const p=CHI.find(x=>x.u===u);if(!p)return false;ipTojiru();if(document.getElementById('res').classList.contains('show'))restart();
+  displayResult((p.h||p.s)[0],{machi:u,hitoban:1});if(window.gtag)gtag('event','ittou_1paku',{machi:u.slice(6,-5)});
+  let n=0;const t=setInterval(()=>{const s=document.getElementById('ippaku');if(!s.hidden||++n>40){clearInterval(t);if(!s.hidden)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});else location.href=u;}},100);return true;}
+{const t=ITTOU[Math.floor((Date.now()+10800000)/86400000)%ITTOU.length],b=document.getElementById('ittou1');
+  if(CHI.some(x=>x.u===t.u)){b.hidden=false;b.onclick=()=>hitoban(t.u);const h=document.querySelector('.hero-kyou');if(h)h.addEventListener('click',e=>{if(hitoban(t.u))e.preventDefault();});}}
 function restart(){
   currentResultIdx=-1;A.length=0;ipTojiru();
   document.getElementById('res').classList.remove('show');

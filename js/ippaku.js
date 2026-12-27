@@ -26,7 +26,7 @@
       const to=q('.tb-tobira');if(!to)throw 0;
       const ima=l=>me.some(x=>x[0]===l&&(!x[2]||x[2].includes(mon))),fa=((ic._fuyuaji||{})[slug(pl)]||[]),fuyu=fa.length&&fa[2].includes(mon)?fa:null;
       d.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));d.querySelectorAll('script').forEach(x=>x.remove());
-      const so=$('ipSo');so.innerHTML='';kata(so,['そんなあなたを、','連れていきたい','町があります。']);
+      const so=$('ipSo');so.innerHTML='';kata(so,o.so||['そんなあなたを、','連れていきたい','町があります。']);
       const wk=$('ipWake');wk.innerHTML='';if(o.wake)kata(wk,o.wake.concat('です。'));
       if(o.toi){const s=document.createElement('span');s.textContent=o.toi;wk.appendChild(s);}
       sc.innerHTML='';const h1=to.querySelector('h1');if(h1){h1.setAttribute('role','heading');h1.setAttribute('aria-level','2');}
