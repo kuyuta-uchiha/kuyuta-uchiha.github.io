@@ -515,14 +515,14 @@ ONSEN_E = {
     "semi": "源泉の湯気",
     "aone": "雪の灯ろう",
     "nakanosawa": "こけしの里",
-    "hinoemata": "山の村",
+    "hinoemata": "村の歌舞伎の舞台",
     "takayu": "石段の上の薬師堂",
     "oigami": "吹割の滝",
     "shiriaki": "川底から湧く湯",
     "okukinu": "雪のブナの森",
     "nakabusa": "地面の熱で蒸す",
     "shibu": "九つの湯の印",
-    "seki": "滝つぼのお不動さま",
+    "seki": "不動滝",
     "sakihana": "川の上の床",
     "yamashiro": "あいうえおの石段",
     "wakura": "わくら朝市",
@@ -949,6 +949,12 @@ def _midashi_ori(t, komaka=True):
         tsuzuki = (re.search(r"[いきしちみりえけせてねめれ]$", keep[-1]) and re.match(r"(?:出[さしすせてた]|出され|続[けくい]|始[めま]|込[むみんめ]|直[しすさ]|終[えわ]|合[っうわい]|上[がげ]|回[っるれ])", g)) or (keep[-1].endswith("たく") and g.startswith("な")) or (re.search(r"っと$", keep[-1]) and g.startswith("し"))
         # 「この／温泉」「出かける／前に」「浴衣を／着た」のように、次のことばとくっついて読むところも切らない
         tsuzuki = tsuzuki or re.search(r"(?:この|その|あの|どの)$", keep[-1]) or (re.search(r"[るたいうくぐすつぬむぶな]$", keep[-1]) and re.match(r"(?:日|所|人|時|前|後|間|頃|方|町|村|湯|道|宿)(?:[ぁ-ん、。]|$)", g)) or re.match(r"[^、。]{1,3}[をに]$", keep[-1]) and len(keep[-1] + g) <= 8
+        # 「呼び／名は」「高さ／22メートル」「約4,600／万リットル」も、ひと続きで読む
+        tsuzuki = tsuzuki or (keep[-1].endswith("呼び") and g.startswith("名")) or (re.search(r"(?:高さ|深さ|長さ|広さ|落差|標高)$", keep[-1]) and re.match(r"約?[0-9]", g)) or (re.search(r"[0-9]$", keep[-1]) and re.match(r"[万億]?(?:リットル|メートル|キロ|人|年|本)", g))
+        if tsuzuki and len(keep[-1] + g) > 13:   # くっつけると長すぎるときは、切れ目を1つ前の「が」「を」などの後ろへ動かす
+            mae = re.search(r"(?<=[がをにはもでと、])((?:高さ|深さ|長さ|広さ|落差|標高|約?[0-9,]+|[一-龠々]{1,2}[ぁ-ん]{0,2}))$", keep[-1])
+            if mae and mae.start() >= 3 and "<" not in keep[-1]:
+                keep[-1], g = keep[-1][:mae.start()], mae[0] + g; keep.append(g); continue
         if len(g) < 3 or len(keep[-1]) < 3 or (tsuzuki and len(keep[-1] + g) <= 13):
             keep[-1] += g
         else:

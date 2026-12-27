@@ -190,7 +190,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 }
 
 /* 夜のかわりに、朝の話を置くページ。夜明けの空のように、下へ行くほど明るくなる */
-.tb-yoru.asa{color:#1c1008;background:linear-gradient(#f7f1e8 0,#ead9c4 90px,#f3e6d3 60%,#f7f1e8);}
+.tb-yoru.asa{color:#1c1008;background:linear-gradient(#f7f1e8 0,#ead9c4 90px,#f3e6d3 60%,#f7f1e8 calc(100% - 90px),var(--ake,#fff));}
 .tb-yoru.asa .tb-s{padding-top:150px;padding-bottom:84px;}
 .tabi .tb-yoru.asa .tb-l{color:#5a3e1a;}
 .tb-maru-t small{word-break:keep-all;}
@@ -203,7 +203,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-mon.tb-s{padding-top:72px;}
 .tb-tsuki.yama-hoshi{background:url(/img/kei/y-yama-hoshi.svg) center/cover;}.tb-tsuki.yama-tsuki{background:url(/img/kei/y-yama-tsuki.svg) center/cover;}.tb-tsuki.umi-tsuki{background:url(/img/kei/y-umi-tsuki.svg) center/cover;}.tb-tsuki.machi-tsuki{background:url(/img/kei/y-machi-tsuki.svg) center/cover;}
 /* 冬の夜の場面の絵（診断の1泊だけ） */
-.tb-tsuki.irori{background:url(/img/kei/y-irori.svg) center/cover;}.tb-tsuki.yu-tsuki{background:url(/img/kei/y-yu-tsuki.svg) center/cover;}
+.tb-tsuki.danro{background:url(/img/kei/y-danro.svg) center/cover;}.tb-tsuki.irori{background:url(/img/kei/y-irori.svg) center/cover;}.tb-tsuki.yu-tsuki{background:url(/img/kei/y-yu-tsuki.svg) center/cover;}
 /* 駅までの時間は、湯の説明のすぐ下に見せる（ボタンは下のまま。2026-12-27） */
 .tb-kibun{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;}
 .tb-kibun>*{grid-column:1/-1;order:3;}
@@ -217,7 +217,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-aji:has(img)>p{grid-column:1/-1;}
 .tb-aji img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);margin:6px 0 4px;}
 /* 夜の場面のすぐ後に朝が来るときは、墨から明けていく（2026-12-27） */
-.tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#40352c 44px,#786c61 80px,#b9ada0 118px,#e6ddd0 160px,#f3e9dc 214px,#f7f1e8);}
+.tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#40352c 44px,#786c61 80px,#b9ada0 118px,#e6ddd0 160px,#f3e9dc 214px,#f7f1e8 calc(100% - 90px),var(--ake,#fff));}
 .tb-yoru:not(.asa)+.tb-yoru.asa .tb-s{padding-top:232px;}
 .tb-kibun .yu-iki button,.tb-oku .yu-iki button,.tb-nokosu .yu-iki button{width:100%;box-sizing:border-box;}
 

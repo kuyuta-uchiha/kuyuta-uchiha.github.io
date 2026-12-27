@@ -439,3 +439,5 @@ body>footer a{letter-spacing:0!important;}
 #kq:has(+#mame:not([hidden])){margin-bottom:0;padding-bottom:28px;}#kq+#mame{margin-top:0;padding-top:0;}#kq+#mame::before{content:"";display:block;height:1px;margin-bottom:24px;background:rgba(28,16,8,.16);}
 .goriyo{background:#fff;}
 .art-item-title .ph{word-break:keep-all;overflow-wrap:anywhere;}.art-item.e,.art-item:has(.yoko){padding-right:104px;}
+/* いちばん下の「残す」は、上に枠のボタンがあるので下線の文字にする */
+.tb-nokosu .yu-iki button{width:auto!important;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;}
