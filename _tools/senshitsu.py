@@ -239,10 +239,13 @@ def build(yz):
     mato = lambda t: ('<small class="na">' + e(t.split(" — ")[0]) + "</small>" + mato(t.split(" — ")[1])) if t.count(" — ") == 1 and t.split(" — ")[0].endswith(("温泉", "温泉郷")) \
         else yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     # 題名の絵の丸い切り抜き（img/maru/。_tools/maru.py が作る。絵の無い記事は手で描いた svg）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
-    KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho"}   # くらべる記事は、その温泉地の絵を使う
+    KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza"}   # くらべる記事は、その温泉地の絵を使う
     def e_no(href):
         na = os.path.basename(href)[:-5]
         na = KARI.get(na, na)
+        for f in (f"img/kei/k-{na}.svg", f"img/kei/s-{na}.svg"):   # 温泉地の小さな丸と同じ描き方の絵
+            if os.path.exists(os.path.join(yz.ROOT, f)):
+                return f'<img class="list-e maru" src="../{f}" alt="" width="84" height="84" loading="lazy" decoding="async">'
         for x in ("webp", "svg"):
             if os.path.exists(os.path.join(yz.ROOT, f"img/maru/{na}.{x}")):
                 return f'<img class="list-e maru" src="../img/maru/{na}.{x}" alt="" width="84" height="84" loading="lazy" decoding="async">'

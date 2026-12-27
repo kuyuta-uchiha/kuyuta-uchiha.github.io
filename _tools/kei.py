@@ -8,6 +8,8 @@ import random
 
 import mono
 import mono2
+import mono3
+import yori
 
 YU = {"hai": ("#dcdad3", "#aeaba1"), "shiro": ("#f4f2e8", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
       "midori": ("#c6dfca", "#78a78b"), "sumi": ("#dfe9e4", "#a9c1bb"), "": ("#ece6d6", "#cbc3ae")}
@@ -704,6 +706,13 @@ def kaku(slug, v, chiisai=False):
         g.o.append(mono.sora(m, g.r))
     else:
         g.sora()
+    if slug in yori.E and not chiisai:   # 似た型が並ぶ所は、寄りの絵
+        yori.E[slug](g)
+        g.yubune()
+        yori.ATO.get(slug, lambda _: None)(g)
+        if slug in yori.SOETE:
+            g.o.append(mono.oku(m, True))
+        return g.svg()
     KATA[k](g, a)
     if "yoru" in a and k != "machi":
         g.kurasu()
@@ -755,8 +764,7 @@ def build(yz):
             p = os.path.join(yz.ROOT, rel(k, s))
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
-    for k, f in mono2.FUYU.items():   # 冬の記事だけの丸（f-）
-        r = f"img/kei/f-onsen-{k}.svg"
+    for r, f in [(f"img/kei/f-onsen-{k}.svg", f) for k, f in mono2.FUYU.items()] + [(f"img/kei/k-{k}.svg", f) for k, f in mono3.KIJI.items()]:   # 冬の記事だけの丸（f-）と、読みものの丸（k-）
         aru.add(r)
         p, t = os.path.join(yz.ROOT, r), MARU.format(f())
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:

@@ -185,12 +185,13 @@ small{font-size:15px;}
 .art-hero-lead>span{display:inline-block;}
 /* 白くにごる湯に会える温泉地（一言つきの並び） */
 .nigori{list-style:none;margin:20px 0 28px;padding:0;border-top:1px solid rgba(28,16,8,.12);}
-.nigori li{padding:18px 4px;border-bottom:1px solid rgba(28,16,8,.12);}
+.nigori li{position:relative;padding:18px 0;border-bottom:1px solid rgba(28,16,8,.12);}
 .nigori a{font-size:18px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
+.nigori li>a:first-of-type::after{content:"";position:absolute;inset:0;}
 .nigori small{font-size:15px;color:#5a3e1a;margin-left:12px;}
 .nigori p{font-size:16px;line-height:1.9;margin:4px 0 0;}
 .nigori li:has(>img){position:relative;min-height:120px;padding-right:104px;}
-.nigori li>img{position:absolute;right:4px;top:50%;margin-top:-42px;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+.nigori li>img{position:absolute;right:1px;top:50%;margin-top:-42px;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
 /* 数字と単位を、途中で折らない */
 .tani{white-space:nowrap;}
 
@@ -198,11 +199,11 @@ small{font-size:15px;}
 .hikaku-iku{display:grid;gap:12px;margin-top:24px;}
 .hikaku-iku .art-related-link{border-radius:0;justify-content:space-between;}
 .dn .dn-t{display:flex;flex-direction:column;margin:8px 0 6px;font-size:16px;line-height:1.75;}
-.dn .dn-t b{font-size:20px;font-weight:500;line-height:1.6;}.dn .fu-yu{font-size:16px;margin:0;}.dn .fu-iki{font-size:15px;color:#5a3e1a;margin:0;}
+.dn .dn-t b{font-size:20px;font-weight:500;line-height:1.6;}.dn .dn-t span{color:#5a3e1a;}.dn .fu-yu{font-size:15px;color:#5a3e1a;margin:0;}.dn .fu-iki{font-size:15px;color:#5a3e1a;margin:0;}
 /* 湯の色で選ぶ記事: 丸い絵の下のほうに、その色の湯を張る */
 .nigori li:has(>.yu-e){position:relative;min-height:128px;padding-right:116px;}
-.yu-e{position:absolute;right:4px;top:50%;margin-top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(28,16,8,.45);--y:#eef2ec;}
+.yu-e{position:absolute;right:1px;top:50%;margin-top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(28,16,8,.45);--y:#eef2ec;}
 .yu-e{background:#f4ecdc;}.yu-e img{display:block;width:96px;height:96px;transform:translateY(-17px);}
 .yu-e::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-22px;height:58px;border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--y);border-top:1.5px solid rgba(91,67,49,.75);}
 .yu-e.tetsu{--y:#b5673a;}.yu-e.midori{--y:#93bfa4;}.yu-e.hai{--y:#b9b6ae;}
-.art-p a.nw{white-space:nowrap;}
+.art-p a.nw{white-space:nowrap;}.nwx{display:inline-block;white-space:nowrap;}

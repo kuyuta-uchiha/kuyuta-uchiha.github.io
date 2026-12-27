@@ -65,7 +65,7 @@ def build(yz):
     mochi = {u: "".join(str(i) for i, (_, a) in enumerate(sen) if any(it["slug"] == a for it in per[e["url"]])) for u, e in ents.items()}
     assert all(any(str(i) in m for m in mochi.values()) for i in range(len(sen))), "泉質めぐり: どの温泉地にも無い泉質がある"
     q = re.sub(r"(<!--yz:yusen-->).*?(<!--/yz:yusen-->)", lambda m: m[1] + "".join(
-        f'<li><a href="articles/{a}.html"><i aria-hidden="true"></i>{n.replace("素塩泉", "素<wbr>塩泉").replace("化炭素泉", "化<wbr>炭素泉")}<small>{sum(str(i) in m for m in mochi.values())}か所</small></a></li>' for i, (n, a) in enumerate(sen)) + m[2], q, flags=re.S)
+        f'<li><a href="articles/{a}.html"><i aria-hidden="true"></i>{n.replace("素塩泉", "素<wbr>塩泉").replace("化炭素泉", "化<wbr>炭素泉")}<small>全{sum(str(i) in m for m in mochi.values())}か所</small></a></li>' for i, (n, a) in enumerate(sen)) + m[2], q, flags=re.S)
     q = re.sub(r"(/\*yz:yusend\*/).*?(/\*/yz:yusend\*/)", lambda m: m[1] + json.dumps(mochi, separators=(",", ":")) + m[2], q, flags=re.S)
     if p != q:
         yz.write("yumeguri.html", q)

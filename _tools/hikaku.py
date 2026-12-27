@@ -95,6 +95,8 @@ def article(yz, it, tpl):
                         for t, u in rel)
     sp = 'rel="sponsored nofollow noopener" target="_blank"'
     booking = f'<a href="{e(JALAN)}" {sp}>じゃらん</a><a href="{e(RAKUTEN)}" {sp}>楽天トラベル</a>'
+    if it["a"].get("url"):   # 温泉地をくらべる記事は、それぞれの町の宿の欄へ送る（予約サイト3つと、公式の宿の案内がある）
+        booking = "".join(f'<a href="../{e(x["url"])}#yado">{e(x["name"])}の宿をさがす</a>' for x in (it["a"], it["b"]))
     head = f"{a}と{b}の違い——{it['title_feat']}"
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
     iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", it["checked"]))
@@ -102,7 +104,7 @@ def article(yz, it, tpl):
     rep = {
         "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "a": e(a), "b": e(b), "catch": e(it["catch"]),
         "lead": e(it["lead"]), "content": content, "related": related, "booking": booking,
-        "tag": e(it.get("tag", "温泉地をくらべる")), "cta": e(it.get("cta", f"{a}・{b}の宿をさがす")), "caveat": e(it.get("caveat", "道路とバスの情報は変わるため、出かける前に各出典でご確認ください。")), "checked": e(it["checked"]),
+        "tag": e(it.get("tag", "温泉地をくらべる")), "cta": e(it.get("cta", f"{a}・{b}の宿をさがす")) + ("" if it["a"].get("url") else '<span class="pr-tag" title="広告">PR</span>'), "caveat": e(it.get("caveat", "道路とバスの情報は変わるため、出かける前に各出典でご確認ください。")), "checked": e(it["checked"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in it["refs"]),
         "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": head, "description": it["desc"],
                           "url": url, "mainEntityOfPage": url, "inLanguage": "ja", "dateModified": iso,

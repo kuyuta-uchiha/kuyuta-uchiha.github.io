@@ -747,8 +747,8 @@ def build_oshirase():
         if p == "index.html":
             def maru(u):   # 読みもの一覧と同じ、丸い絵
                 na = os.path.basename(u)[:-5]
-                na = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho"}.get(na, na)
-                f = next((f"img/maru/{na}.{z}" for z in ("webp", "svg") if os.path.exists(os.path.join(ROOT, f"img/maru/{na}.{z}"))), "")
+                na = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza"}.get(na, na)
+                f = next((z for z in (f"img/kei/k-{na}.svg", f"img/kei/s-{na}.svg", f"img/maru/{na}.webp", f"img/maru/{na}.svg") if os.path.exists(os.path.join(ROOT, z))), "")
                 return f'<img src="{f}" alt="" width="76" height="76" loading="lazy" decoding="async">' if f else ""
             t = ire(t, "kiji", "".join(f'<a class="art-row" href="{x["url"]}">{maru(x["url"])}<span class="art-row-m"><span class="art-row-date">{x["date"].replace("-", ".")}</span><span class="art-row-title">{esc(x["title"])}</span></span></a>' for x in d["articles"][:3]))
         if t != s:
@@ -1078,6 +1078,12 @@ def build():
     build_moji()
     print(f"build: 見出しの折り返し {build_midashi(True)} ページ")
     print(f"build: 旅の並び {tabi.kumu(sys.modules[__name__])} ページ（_tools/tabi.json から）")
+    for p in pages():   # 読点の後ろのリンクと、リンクの後ろの「から」にも、折ってよい印（無いと、短い行が残る）
+        s = read(p)
+        t = re.sub(r'(?<=[、。])(<a class="nw"[^<]*</a>[、。]?)', r'<wbr class="m"><span class="nwx">\1</span>', re.sub(r'<span class="nwx">(.*?</a>[、。]?)</span>', r"\1", s))
+        t = re.sub(r"(問い合わせ</a>から)(?=お知らせ)", r'\1<wbr class="m">', t)
+        if s != t:
+            write(p, t)
     print(f"build: 折らない囲みを、折り目まで広げたページ {matome_ow(True)}")
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
@@ -1369,7 +1375,7 @@ def lint():
         s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
         for need, label in (("FAQPage", "FAQの構造化データ"), ("BreadcrumbList", "パンくずの構造化データ"),
                             ('rel="sponsored nofollow noopener"', "予約リンクの rel"), ('class="pr-tag"', "PR の札")):
-            if need not in s:
+            if need not in s and not (s.count("#yado") > 1 and need in ('rel="sponsored nofollow noopener"', 'class="pr-tag"')):
                 errs.append(f"{p}: {label}がない")
     for p in yomi:
         s = read(p) if os.path.exists(os.path.join(ROOT, p)) else ""
