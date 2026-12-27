@@ -87,6 +87,7 @@ def oigami(g):   # 地面に突き立てた矢と、湧く湯。大きな蛇
         g.kemuri(x, 284, h, .95, 13)
     g.o.append(f'<ellipse cx="304" cy="288" rx="56" ry="11" fill="#dcebe4" stroke="{INK}" stroke-width="1.6"/>')
     # とぐろを巻いた、白い大蛇
+    n = len(g.o)
     for x, y, a, b in ((140, 282, 98, 26), (138, 254, 78, 23), (136, 229, 58, 19)):
         g.o.append(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="#fbf7ee" stroke="{INK}" stroke-width="2.4"/>')
         for i in range(-3, 4):
@@ -98,6 +99,7 @@ def oigami(g):   # 地面に突き立てた矢と、湧く湯。大きな蛇
     g.p("M184 91Q180 108 188 124L176 122V92Z", "#fbf7ee")
     g.c(216, 102, 4, INK)
     g.p("M242 110l18 4M260 114l9 -5M260 114l7 7", "none", "#a4512f", 2.6)
+    g.o[n:] = ['<g transform="translate(34 74) scale(.76)">' + "".join(g.o[n:]) + "</g>"]
 
 
 def myoken(g):   # 木の駅舎と、弁当
@@ -236,6 +238,158 @@ def akiu(g):   # 見上げる大きさの滝と、紅葉
         g.maru(x, g.r.uniform(30, 300) if (x < 50 or x > 350) else g.r.uniform(190, 300), g.r.uniform(13, 24), g.r.choice(("#b5673a", "#c98a45", "#a4512f", "#d2a45c", "#8d6a3c")))
 
 
-E = {f.__name__: f for f in (kinugawa, natsuse, namari, oigami, myoken, sakunami, okuhida, asahidake, tokachidake, manza, jigoku, yugawara, namerikawa, akiu)}
+def iizaka(g):   # 上から見た、お皿いっぱいの円盤餃子
+    import math
+    g.p("M-10 -10H410V410H-10Z", "#8a6a48")
+    for y in range(20, 410, 46):
+        g.p(f"M-10 {y}Q200 {y + 6} 410 {y - 3}", "none", "#745738", 1.6)
+    g.c(204, 212, 168, "#5c4329", .45)
+    g.o.append(f'<circle cx="200" cy="200" r="166" fill="#fbf7ee" stroke="{INK}" stroke-width="2"/><circle cx="200" cy="200" r="142" fill="#f1e8d4" stroke="#7d96a3" stroke-width="3"/>')
+
+    def gyo(x, y, a, z=1):
+        g.o.append(f'<g transform="translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({z})"><path d="M-31 11Q-29 -19 0 -21Q29 -19 31 11Q0 21 -31 11Z" fill="#e2ad62" stroke="{INK}" stroke-width="1.7"/>'
+                   '<path d="M-24 7Q-20 -10 0 -12Q20 -10 24 7Q0 13 -24 7Z" fill="#b9742f"/><path d="M-20 -13l3 7M-10 -18l2 7M0 -20v7M10 -18l-2 7M20 -13l-3 7" fill="none" stroke="#8a5a2a" stroke-width="1.5"/></g>')
+    for n, r, z in ((13, 112, 1), (7, 62, 1)):
+        for i in range(n):
+            t = math.tau * i / n - 1.5
+            gyo(200 + r * math.cos(t), 200 + r * math.sin(t), math.degrees(t) + 90, z)
+    gyo(200, 202, 0, 1.05)
+    for x, h in ((130, 70), (204, 96), (268, 74)):
+        g.kemuri(x, 130, h, .7, 13)
+
+
+def yamashiro(g):   # 九谷焼のタイルをはった、湯殿の壁
+    g.p("M-10 -10H410V410H-10Z", "#e9dfc6")
+    iro = ("#2f6b57", "#c89a2e", "#6a3d5c", "#2d5475", "#a4512f")
+    for r in range(4):
+        for c in range(6):
+            x, y, f = 8 + c * 65, 12 + r * 65, iro[(c * 2 + r * 3) % 5]
+            g.p(f"M{x} {y}h60v60h-60Z", "#fbf7ee", INK, 1.3)
+            if (r + c) % 2:
+                g.p(f"M{x + 6} {y + 6}h48v48h-48Z", f)
+                g.p(f"M{x + 30} {y + 12}L{x + 48} {y + 30}L{x + 30} {y + 48}L{x + 12} {y + 30}Z", "#fbf7ee")
+                g.c(x + 30, y + 30, 7, iro[(c + r) % 5])
+            else:
+                for a, b in ((0, -13), (12, -4), (8, 11), (-8, 11), (-12, -4)):
+                    g.c(x + 30 + a, y + 30 + b, 9, f)
+                g.c(x + 30, y + 30, 6, "#c89a2e" if f != "#c89a2e" else "#a4512f")
+    g.p("M-10 276H410V304H-10Z", "#b9ab8c", INK, 1.6)
+    g.p("M-10 304H410V410H-10Z", "#a9c9c4")
+    g.nami(316, 372, 5)
+    for x, h in ((96, 90), (206, 124), (312, 96)):
+        g.kemuri(x, 300, h, .9, 15)
+
+
+def yuda(g):   # お寺の池に、足をひたす白い狐
+    _hikui(g, 150)
+    g.mori(196, 16, (46, 84), (0, 400), "#5d5a46")
+    g.p("M-10 232Q200 214 410 232V410H-10Z", "#a9a077")
+    g.o.append(f'<ellipse cx="206" cy="332" rx="196" ry="52" fill="#b9d5cf" stroke="{INK}" stroke-width="1.8"/>')
+    for x, y, r in ((26, 318, 20), (66, 294, 17), (330, 290, 19), (372, 312, 22), (24, 350, 18)):
+        g.maru(x, y, r, "#8d8672")
+    g.p("M262 236Q326 220 330 160Q334 126 306 112Q350 118 356 166Q356 232 284 268Z", "#fbf7ee", INK, 2)
+    g.p("M306 112Q330 116 340 138Q326 130 310 132Z", "#d9c9ad")
+    for x in (246, 268):
+        g.p(f"M{x} 250L{x + 2} 306H{x + 14}L{x + 20} 248Z", "#fbf7ee", INK, 1.8)
+    g.p("M134 214Q176 186 236 192Q286 198 290 240Q286 272 240 268Q190 270 158 262Z", "#fbf7ee", INK, 2)
+    for x in (146, 170):
+        g.p(f"M{x} 244L{x + 2} 330H{x + 13}L{x + 20} 250Z", "#fbf7ee", INK, 1.8)
+    g.p("M148 262Q124 236 122 196L160 186Q196 214 190 254Z", "#fbf7ee")
+    g.p("M104 176L108 122L132 146H152L176 120L178 176Q172 206 128 226Q100 204 104 176Z", "#fbf7ee", INK, 2)
+    g.p("M111 134L113 152L124 147ZM171 132L168 152L158 147Z", "#d9a98c")
+    g.p("M118 180q8 -7 15 1M150 181q8 -7 15 0", "none", INK, 2.4)
+    g.c(130, 220, 4.6, INK)
+    for x in (152, 178, 252, 276):
+        g.o.append(f'<ellipse cx="{x}" cy="{330 if x < 200 else 306}" rx="17" ry="4.5" fill="none" stroke="#fbf7ee" stroke-width="2"/>')
+    for x, h in ((66, 84), (214, 60), (330, 90)):
+        g.kemuri(x, 322, h, .95, 13)
+
+
+def konpira(g):   # 見上げる、長い石段。両わきに石灯籠
+    g.mori(250, 20, (90, 150), (-10, 150), "#5d5a46")
+    g.mori(250, 20, (90, 150), (250, 410), "#4f4d3b")
+    g.p("M152 66H248L356 420H44Z", "#cfc4ad", INK, 1.6)
+    y, i = 66.0, 0
+    while y < 420:
+        w = 48 + (y - 66) * .305
+        g.p(f"M{200 - w:.0f} {y:.0f}H{200 + w:.0f}", "none", INK, 1 + (y - 66) * .006)
+        g.p(f"M{200 - w:.0f} {y + 1.5:.1f}H{200 + w:.0f}V{y + 3 + i * .42:.1f}H{200 - w:.0f}Z", "#f1e8d4")
+        y += 5 + i * 1.02
+        i += 1
+    g.p("M150 68V40H250V68Z", "#7a5b3d", INK, 1.4)
+    g.p("M130 42Q166 36 200 12Q234 36 270 42Q240 48 200 46Q160 48 130 42Z", "#4a4034", INK, 1.6)
+    g.p("M184 68V48H216V68Z", "#3d3225")
+    for x, y, z in ((122, 128, .5), (278, 128, .5), (92, 216, .85), (308, 216, .85), (46, 344, 1.4), (354, 344, 1.4)):
+        g.o.append(f'<g transform="translate({x} {y}) scale({z})" stroke="{INK}" stroke-width="1.8"><path d="M-7 0V-34H7V0Z" fill="#b9ab8c"/><path d="M-20 0H20V9H-20Z" fill="#a1957a"/><path d="M-16 -34H16V-42H-16Z" fill="#a1957a"/>'
+                   '<path d="M-12 -42V-64H12V-42Z" fill="#f0c877"/><path d="M-26 -64Q-10 -70 0 -84Q10 -70 26 -64Z" fill="#a1957a"/></g>')
+
+
+def yamaga(g):   # 頭にのせる、和紙の灯籠。夜の明かり
+    g.p("M-10 -10H410V410H-10Z", "#3b3a46")
+    g.c(200, 190, 168, "#57505a")
+    g.c(200, 190, 122, "#7a6a5e", .8)
+    for x, y in ((40, 120), (70, 64), (336, 70), (366, 132), (30, 212), (374, 214)):
+        g.c(x, y, 11, "#f0c877", .28)
+        g.c(x, y, 5, "#f6cf80")
+    g.p("M96 330Q200 372 304 330L290 296H110Z", "#c89a2e", INK, 2)
+    g.p("M110 296Q200 326 290 296L282 274H118Z", "#fbf7ee", INK, 2)
+    for i in range(7):
+        g.c(128 + i * 24, 300 + 7 * (1 - abs(i - 3) / 3), 5, "#a4512f")
+    g.p("M136 276V176H264V276Z", "#fdf0cc", INK, 2)
+    for x in (136, 178, 222, 264):
+        g.p(f"M{x} 276V176", "none", "#c89a2e", 5)
+    for y in (204, 246):
+        g.p(f"M136 {y}H264", "none", "#c89a2e", 3)
+    g.c(200, 226, 30, "#fff8e2", .6)
+    g.p("M92 182Q128 176 144 156Q170 122 200 120Q230 122 256 156Q272 176 308 182Q300 196 278 190H122Q100 196 92 182Z", "#c89a2e", INK, 2.2)
+    g.p("M136 172Q170 138 200 136Q230 138 264 172Z", "#fbf7ee", INK, 1.6)
+    g.p("M168 122Q184 100 200 72Q216 100 232 122Z", "#fbf7ee", INK, 2)
+    g.p("M200 72V44", "none", "#c89a2e", 5)
+    g.c(200, 40, 10, "#c89a2e")
+    for x in (98, 302):
+        g.p(f"M{x} 190V232", "none", "#a4512f", 2.6)
+        g.p(f"M{x - 6} 232H{x + 6}L{x + 9} 262H{x - 9}Z", "#a4512f", INK, 1.2)
+
+
+def yudanaka(g):   # 手もとに、実ったりんごの枝。遠くに湯けむりの町
+    _hikui(g, 176)
+    g.p("M-10 268Q200 250 410 272V410H-10Z", "#a9a077")
+    for x, w in ((60, 44), (112, 52), (176, 46), (234, 56), (300, 46)):
+        g.p(f"M{x} 286V258H{x + w}V286Z", "#d9c19a", INK, 1.2)
+        g.p(f"M{x - 7} 260L{x + 9} 244H{x + w - 9}L{x + w + 7} 260Z", "#5a5148", INK, 1.2)
+        g.p(f"M{x + w / 2 - 5:.0f} 280v-12h10v12Z", "#f0c877")
+    for x, h in ((104, 66), (222, 84), (322, 62)):
+        g.kemuri(x, 246, h, .95, 11)
+    g.p("M410 20Q300 34 214 66Q130 96 70 84", "none", INK, 13)
+    g.p("M410 20Q300 34 214 66Q130 96 70 84", "none", "#6b4f35", 9.5)
+    for d in ("M300 38Q286 66 284 92", "M206 70Q204 92 196 108", "M118 90Q112 106 108 118"):
+        g.p(d, "none", "#6b4f35", 4)
+    for x, y, a in ((330, 62, 20), (262, 34, -30), (240, 84, 30), (168, 62, -24), (150, 104, 24), (90, 66, -30), (66, 104, 30), (366, 44, 200), (346, 12, -20), (22, 78, 10)):
+        g.o.append(f'<path transform="translate({x} {y}) rotate({a})" d="M-24 0Q0 -17 26 0Q0 17 -24 0ZM-24 0H20" fill="#6f7a4d" stroke="{INK}" stroke-width="1.4"/>')
+    for x, y, r in ((284, 134, 47), (192, 146, 43), (104, 154, 40)):
+        g.p(f"M{x} {y - r * .72:.0f}Q{x + r * .5:.0f} {y - r * 1.12:.0f} {x + r:.0f} {y - r * .3:.0f}Q{x + r * 1.04:.0f} {y + r * .6:.0f} {x + r * .34:.0f} {y + r * .98:.0f}Q{x} {y + r * .86:.0f} {x - r * .34:.0f} {y + r * .98:.0f}Q{x - r * 1.04:.0f} {y + r * .6:.0f} {x - r:.0f} {y - r * .3:.0f}Q{x - r * .5:.0f} {y - r * 1.12:.0f} {x} {y - r * .72:.0f}Z", "#b04a35", INK, 2)
+        g.p(f"M{x - r * .62:.0f} {y - r * .3:.0f}q-6 {r * .4:.0f} 4 {r * .7:.0f}", "none", "#eab99f", 5)
+        g.p(f"M{x} {y - r * .7:.0f}q3 -10 -1 -20", "none", INK, 3)
+
+
+def shibu(g):   # 外湯の木の戸と、手もとの湯鍵
+    g.p("M-10 -10H410V410H-10Z", "#4a3a2a")
+    for x in range(-6, 410, 34):
+        g.p(f"M{x} -10V410", "none", "#33281c", 2.4)
+        g.p(f"M{x + 16} -10V410", "none", "#574634", 1.4)
+    g.c(74, 88, 92, "#f0c877", .22)
+    g.p("M44 56H104V126H44Z", "#f6cf80", INK, 2.4)
+    g.p("M36 58L74 32L112 58Z", "#33281c", INK, 2)
+    g.p("M74 56V126M44 90H104", "none", INK, 2)
+    g.p("M244 40H262V80H244Z", "#8f8568", INK, 2)
+    g.p("M252 78Q226 96 208 128", "none", "#d9c9ad", 5)
+    g.o.append(f'<g transform="translate(222 214) rotate(16)"><path d="M-58 -96H58V104H-58Z" fill="#dcb67e" stroke="{INK}" stroke-width="2.6"/><path d="M-44 -96V104M-22 -96Q-14 0 -26 104M8 -96Q0 10 14 104M38 -96V104" fill="none" stroke="#c49a5f" stroke-width="2"/>'
+               f'<circle cx="0" cy="-72" r="10" fill="#4a3a2a" stroke="{INK}" stroke-width="2"/>'
+               '<g fill="none" stroke="#3d2c1c" stroke-width="9" stroke-linecap="round"><path d="M-30 34Q-34 66 0 68Q34 66 30 34"/><path d="M-16 40Q-26 14 -14 -4T-16 -38M2 40Q-8 14 4 -8T2 -46M20 40Q10 14 22 -4T20 -38"/></g></g>')
+    g.p("M208 130Q150 160 118 214", "none", "#d9c9ad", 5)
+    g.o.append(f'<g transform="translate(108 232) rotate(28)" fill="#a9a596" stroke="{INK}" stroke-width="2.4"><path fill-rule="evenodd" d="M0 -30a28 28 0 1 1 0 56a28 28 0 1 1 0 -56ZM0 -16a14 14 0 1 0 0 28a14 14 0 1 0 0 -28Z"/><path d="M-6 24H7V122H-6Z"/><path d="M7 88H28V100H7ZM7 108H34V121H7Z"/></g>')
+
+
+E = {f.__name__: f for f in (kinugawa, natsuse, namari, oigami, myoken, sakunami, okuhida, asahidake, tokachidake, manza, jigoku, yugawara, namerikawa, akiu, iizaka, yamashiro, yuda, konpira, yamaga, yudanaka, shibu)}
 ATO = {"okuhida": okuhida_ato}   # 湯船の上にかさねるもの
 SOETE = {"myoken", "sakunami"}   # いまの小物（弁当・お団子）を、手前にそえる所

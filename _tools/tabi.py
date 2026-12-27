@@ -227,6 +227,33 @@ def _mon_html(yz, q):
             + f'<script type="application/json" class="tb-mon-q">{json.dumps([t, a], ensure_ascii=False)}</script></section>\n')
 
 
+def _kasanari(yz, s):
+    """クイズの解説から、すぐ下の話にも書いてある文を外す（同じ話を2回読ませない。2026-12-27）。quiz.html の解説はそのまま。"""
+    m = re.search(r'(<section class="tb-s tb-mon">.*?<b></b>)(.*?)(<br><a href="/quiz.html">.*?</section>)', s, re.S)
+    if not m:
+        return s
+    nz = lambda t: re.sub(r"[\s、。・「」『』（）()]", "", html.unescape(re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", "", t)))
+    j = s.find('>旅のしたく', m.end())
+    shita = nz(s[m.end():j])
+    bun = [x for x in re.split(r"(?<=。)", re.sub(r"<[^>]+>", "", m[2])) if x.strip()]
+
+    def onaji(x):
+        x = nz(x)
+        g = [x[i:i + 5] for i in range(len(x) - 4)]
+        return any(x[i:i + 11] in shita for i in range(max(1, len(x) - 10))) or (g and sum(z in shita for z in g) / len(g) > .5)
+    nokori = [x for x in bun if not onaji(x)]
+    if len(nokori) == len(bun):
+        return s
+    # 全部外れたら、どの話につづくかを、その節の名前で案内する
+    if not nokori:
+        x = nz("".join(bun))
+        g = [x[i:i + 5] for i in range(len(x) - 4)]
+        fushi = [(sum(z in nz(b) for z in g), re.sub(r"<[^>]+>", "", n).strip()) for n, b in re.findall(r'<p class="tb-l">(.*?)</p>(.*?)(?=<p class="tb-l">|$)', s[m.end():j], re.S)]
+        na = max(fushi, key=lambda t: t[0])[1]
+        nokori = [f"くわしい話は、この下の「{na}」で。"]
+    return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
+
+
 def _tsugi_html(yz, d, y, onaji):
     k = y["url"][len("onsen-"):-len(".html")]
     p = f"img/kei/s-onsen-{k}.svg"
@@ -272,6 +299,7 @@ def kumu(yz):
         s = s[:a] + t + s[z:]
         s = s.replace("</head>", CSS + "</head>", 1)
         _mieru(yz, url, s)
+        s = _kasanari(yz, s)
         yz.write(url, s)
         n += 1
     return n

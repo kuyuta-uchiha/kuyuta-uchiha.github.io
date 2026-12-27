@@ -203,7 +203,7 @@ small{font-size:15px;}
 /* 湯の色で選ぶ記事: 丸い絵の下のほうに、その色の湯を張る */
 .nigori li:has(>.yu-e){position:relative;min-height:128px;padding-right:116px;}
 .yu-e{position:absolute;right:1px;top:50%;margin-top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(28,16,8,.45);--y:#eef2ec;}
-.yu-e{background:#f4ecdc;}.yu-e img{display:block;width:96px;height:96px;transform:translateY(-17px);}
-.yu-e::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-22px;height:58px;border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--y);border-top:1.5px solid rgba(91,67,49,.75);}
+.yu-e{background:#f4ecdc;}.yu-e img{display:block;width:96px;height:96px;transform:translateY(-9px);}
+.yu-e::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-24px;height:46px;border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--y);border-top:1.5px solid rgba(91,67,49,.75);}
 .yu-e.tetsu{--y:#b5673a;}.yu-e.midori{--y:#93bfa4;}.yu-e.hai{--y:#b9b6ae;}
 .art-p a.nw{white-space:nowrap;}

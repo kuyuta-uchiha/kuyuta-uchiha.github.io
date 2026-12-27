@@ -1085,6 +1085,16 @@ def build():
         if s != t:
             write(p, t)
     print(f"build: 折らない囲みを、折り目まで広げたページ {matome_ow(True)}")
+    # 検索で大きな画像を出してよい合図と、作り手の説明への道
+    for p in pages():
+        s0 = s = read(p)
+        if "noindex" not in s:
+            s = re.sub(r'<meta name="robots" content="index,follow">\n?', "", s)
+            if "max-image-preview" not in s:
+                s = re.sub(r'(<meta name="description")', r'<meta name="robots" content="max-image-preview:large">\n\1', s, count=1)
+        s = re.sub(r'("author"\s*:\s*\{[^}]*"url"\s*:\s*")https://yuzukan\.net/?(")', r"\1https://yuzukan.net/about.html\2", s)
+        if s != s0:
+            write(p, s)
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
     print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")
