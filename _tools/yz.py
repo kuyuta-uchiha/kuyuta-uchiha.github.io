@@ -520,7 +520,7 @@ ONSEN_E = {
     "yugawara": "湯河原梅林",
     "okuhida": "囲炉裏の火",
     "matsunoyama": "雪の山里",
-    "kirishima": "温泉で蒸す、昼",
+    "kirishima": "温泉の蒸気で蒸すおやつ",
     "ureshino": "温泉湯どうふ",
     "jigoku": "一心行の大桜",
     "masutomi": "本谷川の渓谷",
