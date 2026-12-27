@@ -526,7 +526,7 @@ ONSEN_E = {
     "takayu": "石段の上の薬師堂",
     "oigami": "吹割の滝",
     "shiriaki": "川の湯",
-    "okukinu": "雪のブナの森",
+    "okukinu": "雪の森と、山の宿",
     "nakabusa": "地面の熱で蒸す",
     "shibu": "九つの湯の印",
     "seki": "不動滝",
