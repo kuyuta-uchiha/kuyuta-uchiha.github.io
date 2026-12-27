@@ -508,7 +508,7 @@ ONSEN_E = {
     "wakura": "シラサギの言い伝え",
     "nagayu": "湯を飲む所",
     "atami": "江戸へ運ぶ湯の樽",
-    "manza": "森の池への木道",
+    "manza": "山の上の白い湯",
     "shirahone": "白船の言い伝え",
     "totsukawa": "湖のおしどり",
     "toyako": "湖と、島と、花火",
