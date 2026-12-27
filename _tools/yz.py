@@ -525,7 +525,7 @@ ONSEN_E = {
     "jigoku": "一心行の大桜",
     "masutomi": "本谷川の渓谷",
     "asahidake": "旭岳のロープウェイ",
-    "tokachidake": "雪と、紅葉の山",
+    "tokachidake": "山をながめる露天",
     "niseko": "森を映す沼",
     "shikotsu": "古い鉄の橋",
     "yachi": "足もとから湧く湯",
