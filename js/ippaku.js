@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=3'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=4'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -15,7 +15,7 @@
     kimeta.forEach(c=>{const e=document.querySelector('#res '+c);if(e)k.insertBefore(e,l);});
     [...document.querySelectorAll(ato.map(c=>'#res '+c).join(','))].forEach(e=>a.appendChild(e));}
   function gyo(dl,a,ws){if(!ws)return;const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;if(typeof ws==='string')d.innerHTML=ws;else kata(d,ws);dl.append(t,d);}
-  window.ipTojiru=function(){ban++;mita=[];window.KIMETA=null;$('ippaku').hidden=true;document.querySelector('.rplace-block').hidden=false;};
+  window.ipTojiru=function(){ban++;mita=[];window.KIMETA=null;$('ippaku').hidden=true;$('rWhy').classList.remove('ato');document.querySelector('.rplace-block').hidden=false;};
   window.ipMita=()=>mita;
   window.ippaku=function(pl,o){
     const b=++ban,sec=$('ippaku'),kado=document.querySelector('.rplace-block'),mon=new Date().getMonth()+1;
@@ -42,6 +42,9 @@
       me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(im,x[0],x[1]));
       sc.appendChild(im);
       {const w=document.createElement('div');w.className='ip-saki';const x=document.createElement('button');x.type='button';x.className='k1';x.textContent='ここにする';x.onclick=()=>$('ipKoko').click();const y=document.createElement('p');y.textContent='もう少し見てから決めるなら、下へ。';w.append(x,y);sc.appendChild(w);}
+      /* お湯の説明は、町を見たあとに読む形にする。入浴を避ける人の注意が入る硫黄泉と酸性泉は、町より先に読めるよう、動かさない */
+      {const y=$('rWhy'),sn=$('rSense'),u=y&&!o.so&&!/避ける/.test(y.textContent)&&y.textContent.trim();if(y)y.classList.toggle('ato',!!u);
+        if(u){const w=document.createElement('div');w.className='ip-yu';const a=document.createElement('p'),b=document.createElement('p');a.textContent='あなたに合うお湯　'+(sn?sn.textContent.trim():'');b.innerHTML=y.innerHTML;w.append(a,b);sc.appendChild(w);}}
       if(o.chu){const c=document.createElement('p');c.className='ip-chu';phr(c,o.chu);sc.insertBefore(c,sc.lastChild);}
       const hi=document.createElement('div');hi.className='tb-hi';
       const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(i)x.remove();});hi.appendChild(c);}

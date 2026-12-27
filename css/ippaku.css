@@ -44,3 +44,9 @@
 .ip-doko button{border:1px solid rgba(28,16,8,.3);border-radius:2px;padding:8px 14px}
 .ip-doko{gap:8px}
 .ip-doko button[aria-pressed=true]{background:#1c1008;border-color:#1c1008;color:#f7f1e8}
+/* お湯の説明（町と「ここにする」のあと） */
+#res .rwhy.ato{display:none}
+#ippaku .ip-yu{background:#f7efe5;padding:32px max(28px,calc(50vw - 292px)) 0}
+#shindan:has(.rwhy.ato){padding-bottom:44px}
+#ippaku .ip-yu p{margin:0;font-size:15px;letter-spacing:.06em;color:#5a3e1a}
+#ippaku .ip-yu p+p{margin-top:12px;font-size:17px;line-height:2;letter-spacing:0;color:#1c1008;word-break:keep-all;overflow-wrap:anywhere}
