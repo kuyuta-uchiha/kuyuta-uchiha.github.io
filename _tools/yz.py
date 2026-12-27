@@ -559,7 +559,7 @@ ONSEN_E = {
     "hirayama": "鳥の声がする朝の窓",
     "yamaga": "灯籠と芝居小屋の町",
     "sujiyu": "落ちる湯と、星",
-    "hitoyoshi": "こたつ舟",
+    "hitoyoshi": "冬の川のこたつ舟",
     "myoken": "木の駅舎",
     "fukiage": "浜に上がるウミガメ",
     "akiu": "秋保大滝",
