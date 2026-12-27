@@ -151,6 +151,7 @@ def build_static_list():
     def ken(items):   # 20か所をこえる地方（東北・中部）は長いので、県へ飛べるようにする
         ps = list(dict.fromkeys(e["pref"] for e in items))
         return "" if len(items) <= 20 else '<p class="ken-tobu">' + "".join(f'<a href="#k-{PREF_ORDER.index(p)}">{esc(p[:-1])}</a>' for p in ps) + "</p>"
+    mj = json.loads(read("_tools/list_mj.json"))   # 一覧だけの短い一言（スマホで2行に収める）
     for r in REGION_ORDER:
         items = sorted((e for e in ents if e["region"] == r), key=list_key)
         if not items:
@@ -169,7 +170,7 @@ def build_static_list():
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(mijika(e["type"])).replace("泉質は確認中", "泉質の記載なし").replace("・", "・<wbr>")}</span>'
-                     f'<span class="list-arrow">→</span><span class="list-t">{kire(t).replace("。<wbr>", "。<br>")}</span></a>')
+                     f'<span class="list-arrow">→</span><span class="list-t">{"<br>".join(esc(x) for x in mj[slug]) if slug in mj else kire(t).replace("。<wbr>", "。<br>")}</span></a>')
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
         html.append(f'<div class="region-block" id="r-{r}"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
                     f' alt="" width="72" height="72"><h2 class="region-name">{REGION_LABEL[r]}</h2>'
@@ -558,6 +559,7 @@ ONSEN_E = {
 def build_onsen_figs():
     """温泉地ページに img/hero/onsen-名前.webp があれば、題名と所在地のすぐ下へ入れる。無ければ外す。湯ふだを組んだあとに動かす。"""
     n = 0
+    iro_ari = {k for k, v in json.loads(read("_tools/tabi.json")).items() if isinstance(v, dict) and v.get("yuiro")}   # 湯の色が出る町（「絵はイメージ」と「色はイメージ」を1つにまとめる）
     for p in pages():
         if not re.fullmatch(r"onsen-(?!list)[a-z0-9-]+\.html", p):
             continue
@@ -569,7 +571,7 @@ def build_onsen_figs():
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
-                   f'<figcaption>{what}{"<small>絵はイメージ</small>" if key in ONSEN_E_IMG and key not in E_HONNIN else ""}</figcaption></figure><!--/yz:onsenfig-->\n')
+                   f'<figcaption>{what}{"<small>絵と色はイメージ</small>" if key in ONSEN_E_IMG and key not in E_HONNIN and key in iro_ari else "<small>絵はイメージ</small>" if key in ONSEN_E_IMG and key not in E_HONNIN else ""}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
             n += 1

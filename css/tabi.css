@@ -260,3 +260,11 @@ main.tabi .tb-tobira.yu.nashi:has(.tb-iro) .tb-in{min-height:max(520px,calc(var(
 main.tabi .tb-tobira.yu:not(:has(.tb-iro)) .tb-yuiro g g{display:none;}
 #ippaku .tb-tobira.nashi .tb-in{min-height:max(400px,calc(var(--ji) * 62px + 120px));}
 @media(min-width:900px){main.tabi .tb-tobira.yu.nashi .tb-in{min-height:calc(var(--ji) * 82px + 300px);}main.tabi .tb-tobira.yu.nashi:has(.tb-iro) .tb-in{min-height:calc(var(--ji) * 82px + 350px);}}
+/* 2026-12-27 採点の指摘。行き方は、横線でなく余白で分ける */
+.tabi .yz-iki dl{border-top:0;margin:0 0 24px;}
+.tabi .yz-iki dt{padding-top:0;}
+.tabi .yz-iki dd{padding:0 0 26px;border-bottom:0;}
+/* ふりがなが画面のはしに寄らないように、題字ごと内側へ */
+@media(max-width:899px){.tb-in h1{right:42px;}.tb-yomi{right:20px;}.tb-kotoba{right:130px;}}
+/* 「色はイメージ」を絵の断り書きにまとめた町は、湯の色の名前を、波の線の上へ */
+main.tabi .yu .tb-iro:not(:has(small)){bottom:88px;}

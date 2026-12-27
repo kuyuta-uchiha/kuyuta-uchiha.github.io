@@ -21,7 +21,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=20">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=21">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -29,14 +29,14 @@ HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&do
           'if(a&&a.hash==location.hash)setTimeout(f,0)});f()})()</script>')
 
 
-def _yuiro(v):
+def _yuiro(v, issho=False):
     """扉の下にひろがる、その町の湯の色。色は、ページに根拠の文（konkyo の yuiro）がある町だけに付ける。"""
     y = v.get("yuiro")
     a, c = y["c"] if y else ("#f4ede1", "#f0e7d9")   # 色の根拠がまだ無い町は、色を付けず、同じ形の生成りの面だけ
     return (f'<svg class="tb-yuiro" viewBox="0 0 390 262" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="yuiro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{c}"/></linearGradient></defs>'
             '<path d="M0 22C60 14 110 14 170 21S300 29 390 18V262H0Z" fill="url(#yuiro)"/><g fill="none" stroke-linecap="round"><path d="M0 22C60 14 110 14 170 21S300 29 390 18" stroke="#1c1008" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>'
             '<g stroke="#fffdf6" stroke-opacity=".8" stroke-width="1.3">' + "".join(f'<path d="{d}" vector-effect="non-scaling-stroke"/>' for d in ("M30 58q30-7 60 0t60 0", "M96 84q26-6 52 0t52 0", "M252 178q30-6 60 0t52 0")) + '</g></g></svg>'
-            + (f'<p class="tb-iro">{html.escape(y["n"])}<small>色はイメージ</small></p>' if y else ""))
+            + (f'<p class="tb-iro">{html.escape(y["n"])}{"" if issho else "<small>色はイメージ</small>"}</p>' if y else ""))
 
 MADO = False   # 大きい丸窓の絵（img/kei/onsen-*.svg）を町のページに出すか。2026-12-27 本人の了承で外した。True にして build すると64か所に戻る
 
@@ -361,7 +361,7 @@ def _narabe(yz, x, k, v, ko, nue):
     kun = yz.gotochi_tag(x["region"])
     o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
     # 扉
-    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if fig else " yu nashi" if k in yz.E_NASHI else ""}" style="--ji:{len(name)}">{_yuiro(v) if fig or k in yz.E_NASHI else ""}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
+    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if fig else " yu nashi" if k in yz.E_NASHI else ""}" style="--ji:{len(name)}">{_yuiro(v, "絵と色はイメージ" in "".join(ko[i] for i in fig)) if fig or k in yz.E_NASHI else ""}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
              + ("".join(P(i) for i in fig) or ("" if k in yz.E_NASHI else _maru(yz, k, v, x))) + "</div></div>")
     # 気分

@@ -449,3 +449,17 @@ body>footer a{letter-spacing:0!important;}
 .tm-iri-b{justify-content:space-between!important;}.tm-iri-b i{font-style:normal;}
 /* 読みものの題は、トップでも一覧と同じ細い下線 */
 .art-row .art-row-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(28,16,8,.35);}
+/* 2026-12-27 採点の指摘。本文は行をそろえず、入るところまで入れる（balance・pretty は行を早く折り、右はしがでこぼこになる）。見出しと短い一言はそのまま */
+main p:not(.sh-lead):not(.page-hero-lead):not(.art-hero-lead):not(.sec-lead):not(.onsen-hito):not(.tb-kotoba):not(.nigori *):not(.dn *),main li,main dd,.art-body>p{text-wrap:wrap;}
+/* 行き方と日にちは、うすい茶でなく本文の色 */
+.dn .dn-t>span,.dn .fu-yu,.dn .fu-iki,.dn .dn-h,.dn .dn-t>span:last-child{color:#1c1008;}.dn .fu-yu,.dn .fu-iki,.dn .dn-h{font-weight:500!important;}
+/* 質問の字は、見出しより重くしない */
+.faq-q,.qz-q,.qz-res-head,.about-quote-title,.about-values-title{font-weight:500;}
+/* 予約サイトは、枠3つでなく、1つの枠を線で分ける。左に名前、右はしに矢印 */
+.iki-yado-l{gap:0;border:1px solid #8a3a1a;border-radius:2px;}
+.iki-yado-l .booking-link,.tabi .iki-yado-l .booking-link{border:0;border-radius:0;justify-content:space-between;padding:6px 18px;font-size:18px;font-weight:500;}
+.iki-yado-l .booking-link+.booking-link{border-top:1px solid rgba(138,58,26,.45);}
+@media(min-width:601px){.iki-yado-l .booking-link+.booking-link{border-top:0;border-left:1px solid rgba(138,58,26,.45);}}
+.iki-yado-l .booking-link::after,.iki-yado-k a::after,.yz-iki .iki-yoyaku a::after{content:"→";content:"→" / "";flex:none;margin-left:12px;}
+.iki-yado-k a,.yz-iki .iki-yoyaku a{justify-content:space-between;text-align:left;padding:8px 18px;}
+main .dn li>p:not(.dn-t){text-wrap:balance;}
