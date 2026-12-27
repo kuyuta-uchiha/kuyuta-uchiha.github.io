@@ -35,6 +35,17 @@ def aji_tsuki(d, k):
     return 1 if a == [] else sorted(set((a or []) + (f[2] if f else [])))
 
 
+def raku(yz, d, k, pref):
+    """東京から着くまでの楽さ（小さいほど楽）。行き方の一言の分を足し、長いバス・乗りつぎ・本数の少なさは重く数える。東京からの時間が書いていない町は 0（あとに回す）"""
+    t = d["iki"].get(k) or re.search(r'class="chika-j">(.*?)</span><a', yz.read(f"onsen-{k}.html"), re.S)[1]
+    t = re.sub("<[^>]*>", "", re.sub("〜[^<]*?(?=<|$)", "", t) if "3時間〜" in t else t)
+    if not re.match("東京|上野|新宿|浅草", t):
+        return 0
+    f = lambda x: sum(int(h or 0) * 60 + int(m or 0) for h, m in re.findall(r"(?:(\d+)時間)?(?:(\d+)分)?", x))
+    bus = sum(f(x) for x in re.findall("バスで約[0-9時間分]+", t))
+    return f(t) + max(0, bus - 30) + (120 if "乗りついで" in t else 0) + (40 if re.search("1日[1-4]本", t) else 0)
+
+
 def chi(yz, d):
     """診断の結果に出す温泉地。当てはまるタイプは、一覧の泉質欄とページの泉質の記載の両方で決める"""
     import senshitsu
@@ -63,7 +74,7 @@ def chi(yz, d):
         f = cards.get(slug, {}).get("formal", "")
         ichi = next((x for x in en["type"].split("・") if any(x.startswith(na[k]) for k in s)), "")
         h = [k for k in s if (f.startswith("アルカリ性") if k == "alkali" else (ichi and ichi.startswith(na[k])) or f.startswith("含" + na[k][:4]) or (k == "iron" and f.startswith("含鉄")))] or s
-        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, []), "z": 1 if slug in d["nuru"] else 0, "e": aji_tsuki(d, slug)})
+        out.append({"h": h if h != s else [], "n": en["name"], "u": en["url"], "p": en["pref"], "k": c["k"], "c": c.get("c", ""), "s": s, "t": c["t"], "m": len(en["type"].split("・")) > 2 or "他" in en["type"], "y": d["fuyu"].get(slug, []), "z": 1 if slug in d["nuru"] else 0, "e": aji_tsuki(d, slug), "j": raku(yz, d, slug, en["pref"])})
     for t in d["types"]:
         if {x["k"] for x in out if t["key"] in x["s"]} != {"a", "b"}:
             errs.append(f"{t['key']}: 観光も楽しむ所（a）と静かに過ごす所（b）が両方そろっていない")
@@ -129,7 +140,7 @@ def yu_e(yz, u, iro):
 
 
 def js_chi(rows):
-    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
+    return "// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） j 東京から着くまでの楽さ（小さいほど楽） h 主な泉質（書いていなければ s と同じ）\nconst CHI=[\n" + "\n".join(
         "  " + json.dumps({k: v for k, v in r.items() if v}, ensure_ascii=False, separators=(",", ":")) + "," for r in rows) + "\n];\n"
 
 

@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=1'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=2'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -35,7 +35,7 @@
       const im=document.createElement('dl');im.className='ima3';
       const cj=q('.chika-j'),td=[...d.querySelectorAll('td')].find(x=>x.textContent.trim()==='泉温'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
-      if(td&&td.nextElementSibling){const v=td.nextElementSibling;v.querySelectorAll('.td-note').forEach(x=>x.remove());const w=v.textContent.replace(/（.*）/g,'').trim();if(/\d/.test(w))gyo(im,'源泉の熱さ',[w]);}
+      if(td&&td.nextElementSibling){const v=td.nextElementSibling;v.querySelectorAll('.td-note').forEach(x=>x.remove());const w=v.textContent.replace(/（.*）/g,'').trim();if(/\d/.test(w)){const m=w.split('。')[0];gyo(im,'源泉の熱さ',m.replace(/[<>&]/g,''));}}
       const jiki=pl.e&&pl.e.length&&!pl.e.includes(mon);
       if(fuyu){gyo(im,'冬の味',[fuyu[0]]);if(an)an.textContent=fuyu[0];if(ab){ab.textContent='';kata(ab,fuyu[1]);}}
       else if(an&&!jiki)gyo(im,'名物',[an.textContent]);
@@ -59,7 +59,7 @@
         const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);
         const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';
         k.querySelectorAll('.rbook-row,.riki,.res-share').forEach(e=>{e.style.opacity=1;});
-        $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});yuku(k);};
+        $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});const y=()=>k.scrollIntoView({block:'start'});y();requestAnimationFrame(y);setTimeout(y,300);};
       const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo'));};setTimeout(m,350);};
       $('ipHoka').onclick=()=>{ga('hoka_no_machi',{machi:slug(pl)});tsugi();};
       const dk=$('ipDoko');dk.querySelectorAll('button').forEach(x=>x.remove());

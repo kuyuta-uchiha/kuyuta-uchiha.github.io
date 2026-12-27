@@ -4,9 +4,9 @@
 #ippaku .so p{font-size:21px;line-height:1.9;margin:0;font-weight:500}
 #ippaku .so p+p{font-size:16px;color:#5a3e1a;font-weight:400;margin-top:8px}
 #ippaku .so span,#ippaku h2 span,#ippaku dd span,#ippaku .ip-chu span{display:inline-block}
-#ippaku .ima3{margin:0;padding:44px max(28px,calc(50vw - 292px)) 40px;background:#f7efe5;display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:baseline}
+#ippaku .ima3{margin:0;padding:44px max(28px,calc(50vw - 292px)) 40px;background:#f7efe5;display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:start}
 #ippaku dt{font-size:15px;letter-spacing:.12em;color:#5a3e1a}
-#ippaku .ima3 dt{white-space:nowrap}
+#ippaku .ima3 dt{white-space:nowrap;padding-top:4px}
 #ippaku dd{margin:0;font-size:18px;line-height:1.75;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
 #ippaku .ip-chu{margin:0;padding:0 max(28px,calc(50vw - 292px)) 36px;background:#f7efe5;font-size:15px;line-height:1.9;color:#5a3e1a}
 #ippaku .tb-hi{padding-top:1px}

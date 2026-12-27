@@ -559,7 +559,7 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
       </div>
       <div>
         <p style="font-size:15px;letter-spacing:3px;color:#5a3e1a;margin-bottom:10px;">データソース</p>
-        <p style="font-size:15px;color:#1c1008;line-height:1.8;">泉質の基準値は環境省「鉱泉分析法指針（平成26年改訂）」に沿っています。各温泉地のpHや泉温は、確かめられたものを、出典とともに各ページに載せています。</p>
+        <p style="font-size:15px;color:#1c1008;line-height:1.8;">泉質の基準値は環境省「鉱泉分析法指針（平成26年改訂）」に沿っています。各温泉地のpHや泉温は、確かめられたものを、出典とともに各ページに載せています。東京から仙台までの時間は、<a href="https://timetables.jreast.co.jp/2701/train/125/129141.html" target="_blank" rel="noopener" style="color:inherit">JR東日本の時刻表（はやぶさ21号）</a>から数えました。</p>
       </div>
     </div>
   </details>
@@ -845,7 +845,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/ippaku.js?v=1"></script>
+<script src="/js/ippaku.js?v=2"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -953,36 +953,36 @@ const TYPES={
   co2:{name:'ほわほわ炭酸派',ore:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'入ると、全身に小さな炭酸の泡がつくお湯です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'増富温泉',u:'onsen-masutomi.html'}],sen:'nisankatanso-sen',img:'img/result-simple.jpg'},
   sulfate:{name:'旅疲れリセット派',ore:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'名前は似ていますが、硫黄泉とは別のお湯です。湯船の底から湯が湧く一軒宿や、ガス灯のともる温泉街で出会えます。',places:[{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'},{n:'法師温泉',u:'onsen-hoshi.html'}],sen:'ryusanen-sen',img:'img/result-sulfur.jpg'},
 };
-// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） h 主な泉質（書いていなければ s と同じ）
+// 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） j 東京から着くまでの楽さ（小さいほど楽） h 主な泉質（書いていなければ s と同じ）
 const CHI=[
-  {"h":["acid"],"n":"草津温泉","u":"onsen-kusatsu.html","p":"群馬県","k":"a","s":["sulfur","acid"],"t":"湯畑のまわりを歩いて、名物の湯もみへ。"},
+  {"h":["acid"],"n":"草津温泉","u":"onsen-kusatsu.html","p":"群馬県","k":"a","s":["sulfur","acid"],"t":"湯畑のまわりを歩いて、名物の湯もみへ。","j":175},
   {"h":["sulfur"],"n":"登別温泉","u":"onsen-noboribetsu.html","p":"北海道","k":"a","s":["sulfur","chloride","sulfate"],"t":"「地獄谷」から、いくつもの泉質の湯。町では、鬼の像をさがせます。","m":true,"e":1},
   {"h":["simple"],"n":"由布院温泉","u":"onsen-yufuin.html","p":"大分県","k":"a","s":["bicarb","chloride","simple","sulfate"],"t":"冬の朝、金鱗湖から霧が立ちのぼります。魚のうろこが、名の由来とか。","m":true},
-  {"h":["simple"],"n":"箱根温泉","u":"onsen-hakone.html","p":"神奈川県","k":"a","s":["sulfur","alkali","chloride","simple","sulfate"],"t":"17の温泉場で、湯が違います。8月には、山に「大」の火がともります。","m":true},
+  {"h":["simple"],"n":"箱根温泉","u":"onsen-hakone.html","p":"神奈川県","k":"a","s":["sulfur","alkali","chloride","simple","sulfate"],"t":"17の温泉場で、湯が違います。8月には、山に「大」の火がともります。","m":true,"j":75},
   {"h":["chloride","iron"],"n":"有馬温泉","u":"onsen-arima.html","p":"兵庫県","k":"a","c":"brown","s":["chloride","iron","co2"],"t":"赤茶色の「金泉」と、炭酸をふくむ「銀泉」。おやつは、炭酸せんべいです。","m":true},
   {"h":["simple"],"n":"別府温泉","u":"onsen-beppu.html","p":"大分県","k":"a","s":["sulfur","bicarb","chloride","simple","acid","iron","sulfate"],"t":"8つの温泉地が集まった「別府八湯」。温泉の蒸気で蒸す「地獄蒸し」も。","m":true,"e":1},
-  {"h":["sulfur"],"n":"乳頭温泉郷","u":"onsen-nyuto.html","p":"秋田県","k":"b","s":["sulfur","bicarb","simple"],"t":"山のふもとに、七つの湯。茅ぶき屋根の「本陣」が残る宿もあります。","m":true,"e":1},
-  {"h":["acid"],"n":"蔵王温泉","u":"onsen-zao.html","p":"山形県","k":"a","c":"milky","s":["sulfur","chloride","acid","sulfate"],"t":"冬は樹氷を見て、白くにごる湯へ。","m":true},
+  {"h":["sulfur"],"n":"乳頭温泉郷","u":"onsen-nyuto.html","p":"秋田県","k":"b","s":["sulfur","bicarb","simple"],"t":"山のふもとに、七つの湯。茅ぶき屋根の「本陣」が残る宿もあります。","m":true,"e":1,"j":235},
+  {"h":["acid"],"n":"蔵王温泉","u":"onsen-zao.html","p":"山形県","k":"a","c":"milky","s":["sulfur","chloride","acid","sulfate"],"t":"冬は樹氷を見て、白くにごる湯へ。","m":true,"j":210},
   {"n":"長湯温泉","u":"onsen-nagayu.html","p":"大分県","k":"b","s":["bicarb","co2"],"t":"川に沿って外湯が並び、湯めぐりを楽しめます。"},
-  {"h":["sulfate"],"n":"伊香保温泉","u":"onsen-ikaho.html","p":"群馬県","k":"a","c":"brown","s":["bicarb","chloride","sulfate"],"t":"365段の石段をのぼる温泉街。茶褐色と無色透明、2つの湯があります。","m":true},
-  {"n":"熱海温泉","u":"onsen-atami.html","p":"静岡県","k":"a","s":["chloride"],"t":"将軍家が、樽につめて江戸城まで運ばせた湯です。"},
+  {"h":["sulfate"],"n":"伊香保温泉","u":"onsen-ikaho.html","p":"群馬県","k":"a","c":"brown","s":["bicarb","chloride","sulfate"],"t":"365段の石段をのぼる温泉街。茶褐色と無色透明、2つの湯があります。","m":true,"j":115},
+  {"n":"熱海温泉","u":"onsen-atami.html","p":"静岡県","k":"a","s":["chloride"],"t":"将軍家が、樽につめて江戸城まで運ばせた湯です。","j":35},
   {"n":"下呂温泉","u":"onsen-gero.html","p":"岐阜県","k":"a","s":["alkali","simple"],"t":"つるつるした肌ざわりといわれる湯。合掌造りの家も見られます。"},
   {"h":["acid"],"n":"万座温泉","u":"onsen-manza.html","p":"群馬県","k":"b","c":"milky","s":["sulfur","acid"],"t":"標高1,800mに湧く、乳白色の湯。夜は、星がよく見えます。","e":1},
-  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1},
-  {"h":["sulfur"],"n":"野沢温泉","u":"onsen-nozawa.html","p":"長野県","k":"a","s":["sulfur","sulfate"],"t":"村の人が守る13の外湯に、旅の人も入れます。春は、菜の花が咲きます。"},
+  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1,"j":200},
+  {"h":["sulfur"],"n":"野沢温泉","u":"onsen-nozawa.html","p":"長野県","k":"a","s":["sulfur","sulfate"],"t":"村の人が守る13の外湯に、旅の人も入れます。春は、菜の花が咲きます。","j":126},
   {"h":["sulfur"],"n":"十津川温泉郷","u":"onsen-totsukawa.html","p":"奈良県","k":"b","s":["sulfur","bicarb","chloride"],"t":"ひとつの村に、三つの温泉。冬の湖には、おしどりが来ます。","m":true},
   {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"湖のほとりで、春から秋は毎晩花火が上がります。"},
   {"n":"定山渓温泉","u":"onsen-jozankei.html","p":"北海道","k":"a","s":["chloride"],"t":"札幌の奥座敷と呼ばれる、渓谷の湯。手湯で、かっぱが待っています。"},
   {"n":"層雲峡温泉","u":"onsen-sounkyo.html","p":"北海道","k":"a","s":["simple"],"t":"断崖が続く、峡谷の温泉街。冬の河原には、氷の鳥居が立ちます。","e":1},
-  {"h":["simple"],"n":"花巻温泉郷","u":"onsen-hanamaki.html","p":"岩手県","k":"a","s":["sulfur","alkali","bicarb","chloride","simple","sulfate"],"t":"宮沢賢治のふるさとの湯。おみやげは、うさぎのおまんじゅう。","m":true},
-  {"h":["simple"],"n":"飯坂温泉","u":"onsen-iizaka.html","p":"福島県","k":"a","s":["alkali","simple"],"t":"8つの共同浴場と、丸く並んだ餃子。福島駅から近い温泉街です。","e":1},
-  {"h":["sulfur"],"n":"那須温泉郷","u":"onsen-nasu.html","p":"栃木県","k":"a","c":"milky","s":["sulfur","acid"],"t":"白い鹿を追って、見つけたという湯。木造の「鹿の湯」で入れます。","e":1},
-  {"n":"鬼怒川温泉","u":"onsen-kinugawa.html","p":"栃木県","k":"a","s":["alkali","simple"],"t":"日光東照宮を見たあとに寄れる、渓谷の温泉街です。"},
-  {"h":["chloride"],"n":"湯河原温泉","u":"onsen-yugawara.html","p":"神奈川県","k":"a","s":["chloride","sulfate"],"t":"万葉公園の「湯河原惣湯」へ。早春は、山の斜面に梅が咲きます。"},
-  {"n":"修善寺温泉","u":"onsen-shuzenji.html","p":"静岡県","k":"a","s":["alkali","simple"],"t":"川の中に湧く「独鈷の湯」と、竹林の小径がある町です。"},
+  {"h":["simple"],"n":"花巻温泉郷","u":"onsen-hanamaki.html","p":"岩手県","k":"a","s":["sulfur","alkali","bicarb","chloride","simple","sulfate"],"t":"宮沢賢治のふるさとの湯。おみやげは、うさぎのおまんじゅう。","m":true,"j":370},
+  {"h":["simple"],"n":"飯坂温泉","u":"onsen-iizaka.html","p":"福島県","k":"a","s":["alkali","simple"],"t":"8つの共同浴場と、丸く並んだ餃子。福島駅から近い温泉街です。","e":1,"j":125},
+  {"h":["sulfur"],"n":"那須温泉郷","u":"onsen-nasu.html","p":"栃木県","k":"a","c":"milky","s":["sulfur","acid"],"t":"白い鹿を追って、見つけたという湯。木造の「鹿の湯」で入れます。","e":1,"j":145},
+  {"n":"鬼怒川温泉","u":"onsen-kinugawa.html","p":"栃木県","k":"a","s":["alkali","simple"],"t":"日光東照宮を見たあとに寄れる、渓谷の温泉街です。","j":120},
+  {"h":["chloride"],"n":"湯河原温泉","u":"onsen-yugawara.html","p":"神奈川県","k":"a","s":["chloride","sulfate"],"t":"万葉公園の「湯河原惣湯」へ。早春は、山の斜面に梅が咲きます。","j":70},
+  {"n":"修善寺温泉","u":"onsen-shuzenji.html","p":"静岡県","k":"a","s":["alkali","simple"],"t":"川の中に湧く「独鈷の湯」と、竹林の小径がある町です。","j":136},
   {"h":["simple"],"n":"奥飛騨温泉郷","u":"onsen-okuhida.html","p":"岐阜県","k":"b","s":["sulfur","bicarb","chloride","simple"],"t":"北アルプスをながめる露天風呂。白い猿の話が残る里です。","m":true},
-  {"n":"松之山温泉","u":"onsen-matsunoyama.html","p":"新潟県","k":"b","s":["chloride"],"t":"約1200万年前の海の水が湧く、雪深い里。茶色い湯治玉子も。"},
-  {"n":"三朝温泉","u":"onsen-misasa.html","p":"鳥取県","k":"b","s":["chloride"],"t":"楠の根元から湧く「株湯」。通りには、カエルの人形がいます。"},
+  {"n":"松之山温泉","u":"onsen-matsunoyama.html","p":"新潟県","k":"b","s":["chloride"],"t":"約1200万年前の海の水が湧く、雪深い里。茶色い湯治玉子も。","j":170},
+  {"n":"三朝温泉","u":"onsen-misasa.html","p":"鳥取県","k":"b","s":["chloride"],"t":"楠の根元から湧く「株湯」。通りには、カエルの人形がいます。","j":320},
   {"n":"城崎温泉","u":"onsen-kinosaki.html","p":"兵庫県","k":"a","s":["chloride"],"t":"浴衣で、外湯めぐり。冬の味は、青いタグの付いたかにです。","e":[1,2,4,5,9,10,12]},
   {"h":["chloride"],"n":"白浜温泉","u":"onsen-shirahama.html","p":"和歌山県","k":"a","s":["bicarb","chloride"],"t":"白い砂の白良浜。丸い穴のあいた島と、夕日も見られます。","e":[1,2,12]},
   {"n":"道後温泉","u":"onsen-dogo.html","p":"愛媛県","k":"a","s":["alkali","simple"],"t":"朝6時、本館の太鼓が鳴って、湯の一日が始まります。"},
@@ -992,48 +992,48 @@ const CHI=[
   {"h":["bicarb"],"n":"嬉野温泉","u":"onsen-ureshino.html","p":"佐賀県","k":"a","s":["bicarb","chloride"],"t":"絹のような肌ざわりとされる湯。名物は温泉豆腐です。","e":1},
   {"h":["sulfur"],"n":"雲仙温泉","u":"onsen-unzen.html","p":"長崎県","k":"a","c":"milky","s":["sulfur","acid","iron"],"t":"蒸気が吹き出す「雲仙地獄」。冬は、枝に「花ぼうろ」が咲きます。","m":true},
   {"h":["sulfur"],"n":"地獄温泉","u":"onsen-jigoku.html","p":"熊本県","k":"b","c":"gray","s":["sulfur","acid"],"t":"湯船の底から湧く、灰色のにごり湯。阿蘇の草原には、馬の姿も。"},
-  {"h":["chloride"],"n":"増富温泉","u":"onsen-masutomi.html","p":"山梨県","k":"b","s":["chloride","co2"],"t":"瑞牆山のふもとの湯治場。二酸化炭素をふくむ、ぬるい源泉もあります。","z":1,"e":1},
+  {"h":["chloride"],"n":"増富温泉","u":"onsen-masutomi.html","p":"山梨県","k":"b","s":["chloride","co2"],"t":"瑞牆山のふもとの湯治場。二酸化炭素をふくむ、ぬるい源泉もあります。","z":1,"e":1,"j":180},
   {"h":["sulfate"],"n":"旭岳温泉","u":"onsen-asahidake.html","p":"北海道","k":"b","s":["chloride","sulfate"],"t":"旭岳ロープウェイの出るふもとに、宿が点々と建っています。","m":true},
   {"h":["iron"],"n":"十勝岳温泉","u":"onsen-tokachidake.html","p":"北海道","k":"b","c":"brown","s":["acid","iron","sulfate"],"t":"標高1,280m、活火山の中腹。紅葉に雪が積もる、早い冬もあります。","m":true,"e":1},
   {"h":["chloride"],"n":"ニセコ温泉郷","u":"onsen-niseko.html","p":"北海道","k":"b","s":["sulfur","chloride","sulfate"],"t":"泉質の違う、5つの地区。湯の沼には、硫黄の球が浮かびます。","m":true},
   {"h":["bicarb"],"n":"支笏湖温泉","u":"onsen-shikotsu.html","p":"北海道","k":"b","s":["bicarb","chloride"],"t":"冬でもめったに凍らない、ヒメマスの湖。ほとりに宿が並びます。"},
-  {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。","e":1},
-  {"h":["sulfur"],"n":"谷地温泉","u":"onsen-yachi.html","p":"青森県","k":"b","c":"milky","s":["sulfur","simple"],"t":"足元から湧く湯と、白くにごる湯。冬は、窓の外にテンが来ることも。","e":1},
+  {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。","e":1,"j":310},
+  {"h":["sulfur"],"n":"谷地温泉","u":"onsen-yachi.html","p":"青森県","k":"b","c":"milky","s":["sulfur","simple"],"t":"足元から湧く湯と、白くにごる湯。冬は、窓の外にテンが来ることも。","e":1,"j":420},
   {"h":["iron"],"n":"不老ふ死温泉","u":"onsen-furofushi.html","p":"青森県","k":"b","c":"brown","s":["chloride","iron"],"t":"海辺の露天風呂で、赤褐色の湯につかれます。","e":1},
-  {"h":["acid"],"n":"須川高原温泉","u":"onsen-sukawa.html","p":"岩手県","k":"b","s":["sulfur","acid","iron","sulfate"],"t":"標高1,126メートルの高原で、大露天風呂に入れます。冬は休業します。","m":true,"y":[11,12,1,2,3,4]},
+  {"h":["acid"],"n":"須川高原温泉","u":"onsen-sukawa.html","p":"岩手県","k":"b","s":["sulfur","acid","iron","sulfate"],"t":"標高1,126メートルの高原で、大露天風呂に入れます。冬は休業します。","m":true,"y":[11,12,1,2,3,4],"j":274},
   {"h":["simple"],"n":"網張温泉","u":"onsen-amihara.html","p":"岩手県","k":"b","c":"milky","s":["sulfur","simple"],"t":"田園を見わたす、にごり湯の露天風呂。夏と秋は、吊り橋の散歩へ。"},
-  {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。","e":1},
-  {"n":"玉川温泉","u":"onsen-tamagawa.html","p":"秋田県","k":"b","s":["acid"],"t":"98℃の湯が噴き出す湯治場。冬は休業します。","e":1},
-  {"h":["chloride"],"n":"肘折温泉","u":"onsen-hijiori.html","p":"山形県","k":"b","s":["bicarb","chloride"],"t":"冬をのぞく毎朝、朝市が並ぶ山あいの湯です。"},
-  {"h":["chloride"],"n":"銀山温泉","u":"onsen-ginzan.html","p":"山形県","k":"a","s":["sulfur","chloride","sulfate"],"t":"夜はガス灯がともる、川沿いの木造旅館街です。","m":true,"e":1},
-  {"h":["sulfur"],"n":"滑川温泉","u":"onsen-namerikawa.html","p":"山形県","k":"b","c":"milky","s":["sulfur","bicarb","sulfate"],"t":"山奥に、宿は一軒だけ。日によって色が変わる青白い湯です。冬は閉まります。","m":true,"y":[11,12,1,2,3,4]},
-  {"h":["chloride"],"n":"瀬見温泉","u":"onsen-semi.html","p":"山形県","k":"b","s":["chloride","sulfate"],"t":"弁慶の薙刀の話が残る、川沿いの静かな温泉街です。"},
-  {"h":["sulfur"],"n":"鳴子温泉郷","u":"onsen-naruko.html","p":"宮城県","k":"a","s":["sulfur","bicarb","chloride","simple","sulfate"],"t":"5つの温泉地で、湯の香りが変わる町。首を回すと鳴く、こけしも。","m":true},
-  {"n":"青根温泉","u":"onsen-aone.html","p":"宮城県","k":"b","s":["simple"],"t":"殿様の「御殿湯」の話が残る湯。二月のひと晩は、雪の灯ろうも。"},
-  {"h":["acid"],"n":"中ノ沢温泉","u":"onsen-nakanosawa.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"山の奥で湧く、白くにごる湯。愛嬌のある、こけしの里です。","m":true},
+  {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。","e":1,"j":340},
+  {"n":"玉川温泉","u":"onsen-tamagawa.html","p":"秋田県","k":"b","s":["acid"],"t":"98℃の湯が噴き出す湯治場。冬は休業します。","e":1,"j":305},
+  {"h":["chloride"],"n":"肘折温泉","u":"onsen-hijiori.html","p":"山形県","k":"b","s":["bicarb","chloride"],"t":"冬をのぞく毎朝、朝市が並ぶ山あいの湯です。","j":295},
+  {"h":["chloride"],"n":"銀山温泉","u":"onsen-ginzan.html","p":"山形県","k":"a","s":["sulfur","chloride","sulfate"],"t":"夜はガス灯がともる、川沿いの木造旅館街です。","m":true,"e":1,"j":230},
+  {"h":["sulfur"],"n":"滑川温泉","u":"onsen-namerikawa.html","p":"山形県","k":"b","c":"milky","s":["sulfur","bicarb","sulfate"],"t":"山奥に、宿は一軒だけ。日によって色が変わる青白い湯です。冬は閉まります。","m":true,"y":[11,12,1,2,3,4],"j":150},
+  {"h":["chloride"],"n":"瀬見温泉","u":"onsen-semi.html","p":"山形県","k":"b","s":["chloride","sulfate"],"t":"弁慶の薙刀の話が残る、川沿いの静かな温泉街です。","j":236},
+  {"h":["sulfur"],"n":"鳴子温泉郷","u":"onsen-naruko.html","p":"宮城県","k":"a","s":["sulfur","bicarb","chloride","simple","sulfate"],"t":"5つの温泉地で、湯の香りが変わる町。首を回すと鳴く、こけしも。","m":true,"j":155},
+  {"n":"青根温泉","u":"onsen-aone.html","p":"宮城県","k":"b","s":["simple"],"t":"殿様の「御殿湯」の話が残る湯。二月のひと晩は、雪の灯ろうも。","j":215},
+  {"h":["acid"],"n":"中ノ沢温泉","u":"onsen-nakanosawa.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"山の奥で湧く、白くにごる湯。愛嬌のある、こけしの里です。","m":true,"j":120},
   {"h":["sulfur"],"n":"檜枝岐温泉","u":"onsen-hinoemata.html","p":"福島県","k":"b","s":["sulfur","alkali","simple"],"t":"尾瀬の帰りに寄れる、小さな村の湯。はさみを供える神さまがいます。","e":1},
-  {"h":["acid"],"n":"高湯温泉","u":"onsen-takayu.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"加温も加水もしない、白くにごる山の湯。春は、おそい桜が咲きます。","m":true,"e":1},
-  {"h":["chloride"],"n":"四万温泉","u":"onsen-shima.html","p":"群馬県","k":"b","s":["alkali","chloride","simple","sulfate"],"t":"「四万ブルー」の湖がある町。味噌だれの、焼きまんじゅうもどうぞ。","m":true},
-  {"n":"法師温泉","u":"onsen-hoshi.html","p":"群馬県","k":"b","s":["sulfate"],"t":"湯船の底から湯が湧く、明治の木造の宿。いろりには、毎日火が入ります。"},
-  {"h":["simple"],"n":"老神温泉","u":"onsen-oigami.html","p":"群馬県","k":"b","s":["sulfur","simple"],"t":"片品川の渓谷に湧く、大蛇の物語が残る湯です。"},
-  {"h":["sulfate"],"n":"尻焼温泉","u":"onsen-shiriaki.html","p":"群馬県","k":"b","s":["chloride","sulfate"],"t":"川底から湯が湧き、川がそのままお風呂になります。"},
-  {"h":["sulfur"],"n":"奥鬼怒温泉郷","u":"onsen-okukinu.html","p":"栃木県","k":"b","c":"milky","s":["sulfur","bicarb","chloride","simple"],"t":"歩いて1時間あまりの山の中に、宿が4軒。冬は、凍った滝への散歩も。","m":true},
+  {"h":["acid"],"n":"高湯温泉","u":"onsen-takayu.html","p":"福島県","k":"b","c":"milky","s":["sulfur","acid","sulfate"],"t":"加温も加水もしない、白くにごる山の湯。春は、おそい桜が咲きます。","m":true,"e":1,"j":150},
+  {"h":["chloride"],"n":"四万温泉","u":"onsen-shima.html","p":"群馬県","k":"b","s":["alkali","chloride","simple","sulfate"],"t":"「四万ブルー」の湖がある町。味噌だれの、焼きまんじゅうもどうぞ。","m":true,"j":390},
+  {"n":"法師温泉","u":"onsen-hoshi.html","p":"群馬県","k":"b","s":["sulfate"],"t":"湯船の底から湯が湧く、明治の木造の宿。いろりには、毎日火が入ります。","j":182},
+  {"h":["simple"],"n":"老神温泉","u":"onsen-oigami.html","p":"群馬県","k":"b","s":["sulfur","simple"],"t":"片品川の渓谷に湧く、大蛇の物語が残る湯です。","j":190},
+  {"h":["sulfate"],"n":"尻焼温泉","u":"onsen-shiriaki.html","p":"群馬県","k":"b","s":["chloride","sulfate"],"t":"川底から湯が湧き、川がそのままお風呂になります。","j":200},
+  {"h":["sulfur"],"n":"奥鬼怒温泉郷","u":"onsen-okukinu.html","p":"栃木県","k":"b","c":"milky","s":["sulfur","bicarb","chloride","simple"],"t":"歩いて1時間あまりの山の中に、宿が4軒。冬は、凍った滝への散歩も。","m":true,"j":290},
   {"h":["simple"],"n":"中房温泉","u":"onsen-nakabusa.html","p":"長野県","k":"b","s":["sulfur","simple"],"t":"燕岳の登山口の一軒宿。熱い地面で、じゃがいもを蒸せます。冬は道が閉まります。","y":[12,1,2,3,4]},
-  {"h":["sulfate"],"n":"渋温泉","u":"onsen-shibu.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"浴衣と下駄で、石畳の道を九つの外湯へ。泊まった人が入れます。"},
-  {"n":"別所温泉","u":"onsen-bessho.html","p":"長野県","k":"a","s":["sulfur"],"t":"国宝の八角三重塔を見て、古いお寺をまわって、3つの外湯へ。"},
-  {"h":["chloride"],"n":"関温泉","u":"onsen-seki.html","p":"新潟県","k":"b","c":"brown","s":["bicarb","chloride"],"t":"湯の花が赤い、鉄分のにごり湯。上杉謙信のかくし湯だそうです。"},
+  {"h":["sulfate"],"n":"渋温泉","u":"onsen-shibu.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"浴衣と下駄で、石畳の道を九つの外湯へ。泊まった人が入れます。","j":145},
+  {"n":"別所温泉","u":"onsen-bessho.html","p":"長野県","k":"a","s":["sulfur"],"t":"国宝の八角三重塔を見て、古いお寺をまわって、3つの外湯へ。","j":120},
+  {"h":["chloride"],"n":"関温泉","u":"onsen-seki.html","p":"新潟県","k":"b","c":"brown","s":["bicarb","chloride"],"t":"湯の花が赤い、鉄分のにごり湯。上杉謙信のかくし湯だそうです。","j":140},
   {"h":["sulfur"],"n":"咲花温泉","u":"onsen-sakihana.html","p":"新潟県","k":"b","c":"green","s":["sulfur","chloride"],"t":"エメラルドグリーンの湯。春は、川べりに桜が咲きます。"},
-  {"h":["sulfate"],"n":"山代温泉","u":"onsen-yamashiro.html","p":"石川県","k":"a","s":["chloride","sulfate"],"t":"明治のお風呂を復元した「古総湯」に入れます。"},
-  {"n":"山中温泉","u":"onsen-yamanaka.html","p":"石川県","k":"a","s":["simple"],"t":"渓谷にかかる、総ひのきの橋を見て、総湯「菊の湯」へ。"},
-  {"n":"和倉温泉","u":"onsen-wakura.html","p":"石川県","k":"a","s":["chloride"],"t":"シラサギが教えたと伝わる、塩の濃い湯。地震のあと休んでいる宿もあるので、行く前に確かめてください。"},
-  {"n":"宇奈月温泉","u":"onsen-unazuki.html","p":"富山県","k":"a","s":["simple"],"t":"黒部峡谷を走る、トロッコ電車の玄関口です。"},
-  {"n":"あわら温泉","u":"onsen-awara.html","p":"福井県","k":"a","s":["chloride"],"t":"水を求めて掘ったら、湯が出た町。夜は、色ガラスの足湯へ。","e":[1,2,12]},
+  {"h":["sulfate"],"n":"山代温泉","u":"onsen-yamashiro.html","p":"石川県","k":"a","s":["chloride","sulfate"],"t":"明治のお風呂を復元した「古総湯」に入れます。","j":175},
+  {"n":"山中温泉","u":"onsen-yamanaka.html","p":"石川県","k":"a","s":["simple"],"t":"渓谷にかかる、総ひのきの橋を見て、総湯「菊の湯」へ。","j":193},
+  {"n":"和倉温泉","u":"onsen-wakura.html","p":"石川県","k":"a","s":["chloride"],"t":"シラサギが教えたと伝わる、塩の濃い湯。地震のあと休んでいる宿もあるので、行く前に確かめてください。","j":210},
+  {"n":"宇奈月温泉","u":"onsen-unazuki.html","p":"富山県","k":"a","s":["simple"],"t":"黒部峡谷を走る、トロッコ電車の玄関口です。","j":165},
+  {"n":"あわら温泉","u":"onsen-awara.html","p":"福井県","k":"a","s":["chloride"],"t":"水を求めて掘ったら、湯が出た町。夜は、色ガラスの足湯へ。","e":[1,2,12],"j":181},
   {"h":["sulfur"],"n":"湯の峰温泉","u":"onsen-yunomi.html","p":"和歌山県","k":"b","s":["sulfur","bicarb","chloride"],"t":"世界遺産の「つぼ湯」に、いまも入れます。湯筒で、卵もゆでられます。","m":true},
   {"h":["bicarb"],"n":"川湯温泉","u":"onsen-kawayu.html","p":"和歌山県","k":"b","s":["bicarb","chloride","simple"],"t":"川の砂を掘ると、そこがお風呂に。冬は大きな「仙人風呂」に変わり、自分では掘れません。","m":true,"e":1},
   {"n":"龍神温泉","u":"onsen-ryujin.html","p":"和歌山県","k":"b","s":["bicarb"],"t":"「日本三美人の湯」に数えられる、山あいの湯です。"},
   {"n":"温泉津温泉","u":"onsen-yunotsu.html","p":"島根県","k":"a","s":["chloride"],"t":"石見銀山の港として栄えた、世界遺産の町。登り窯も残ります。"},
   {"n":"長門湯本温泉","u":"onsen-nagato-yumoto.html","p":"山口県","k":"a","s":["alkali","simple"],"t":"音信川に沿って、川べりの散歩を。初夏は、ホタルが舞います。","e":1},
-  {"n":"湯田温泉","u":"onsen-yuda.html","p":"山口県","k":"a","s":["alkali","simple"],"t":"街のあちこちで、湯を見つけたと伝わる白狐に会えます。"},
+  {"n":"湯田温泉","u":"onsen-yuda.html","p":"山口県","k":"a","s":["alkali","simple"],"t":"街のあちこちで、湯を見つけたと伝わる白狐に会えます。","j":300},
   {"n":"祖谷温泉","u":"onsen-iya.html","p":"徳島県","k":"b","s":["sulfur"],"t":"谷底の湯へ、宿のケーブルカーで。名物は、炭火で焼く「でこまわし」。"},
   {"n":"奥道後温泉","u":"onsen-okudogo.html","p":"愛媛県","k":"a","s":["sulfur"],"t":"石手川に沿って建つ宿の、広い露天風呂に入れます。","e":1},
   {"h":["chloride"],"n":"こんぴら温泉","u":"onsen-konpira.html","p":"香川県","k":"a","s":["bicarb","chloride"],"t":"785段の石段をお参りしたら、讃岐うどんと、門前町の湯へ。","m":true},
@@ -1046,14 +1046,14 @@ const CHI=[
   {"n":"吹上温泉","u":"onsen-fukiage.html","p":"鹿児島県","k":"b","c":"milky","s":["sulfur"],"t":"ウミガメが卵を産みに来る浜の近くに、硫黄のほのかに香る湯が湧きます。"},
   {"n":"小浜温泉","u":"onsen-obama.html","p":"長崎県","k":"a","s":["chloride"],"t":"海と夕日の町で、長さ105メートルの足湯へ。おみやげは、湯せんぺい。","e":1},
   {"n":"武雄温泉","u":"onsen-takeo.html","p":"佐賀県","k":"a","s":["simple"],"t":"国の重要文化財の楼門をくぐって、共同浴場へ。","e":[1,2,12]},
-  {"n":"秋保温泉","u":"onsen-akiu.html","p":"宮城県","k":"a","s":["chloride"],"t":"仙台の「名取の御湯」。大きな滝も、見に行けます。"},
-  {"h":["sulfate"],"n":"浅虫温泉","u":"onsen-asamushi.html","p":"青森県","k":"a","s":["chloride","sulfate"],"t":"駅を出ると、無料の足湯。湯の島の近くに、夕日が沈みます。"},
-  {"n":"鹿教湯温泉","u":"onsen-kakeyu.html","p":"長野県","k":"b","s":["simple"],"t":"鹿が教えてくれたと伝わる、古い湯治場です。"},
-  {"h":["simple"],"n":"作並温泉","u":"onsen-sakunami.html","p":"宮城県","k":"b","s":["chloride","simple","sulfate"],"t":"88段の階段を下りて、川沿いの岩風呂へ。駅のそばに、お団子も。","m":true},
-  {"h":["alkali","simple"],"n":"下部温泉","u":"onsen-shimobe.html","p":"山梨県","k":"b","s":["sulfur","alkali","simple"],"t":"信玄の隠し湯と伝わる、ぬるい湯。川をながめて、ほうとうを。","z":1,"e":1},
+  {"n":"秋保温泉","u":"onsen-akiu.html","p":"宮城県","k":"a","s":["chloride"],"t":"仙台の「名取の御湯」。大きな滝も、見に行けます。","j":150},
+  {"h":["sulfate"],"n":"浅虫温泉","u":"onsen-asamushi.html","p":"青森県","k":"a","s":["chloride","sulfate"],"t":"駅を出ると、無料の足湯。湯の島の近くに、夕日が沈みます。","j":180},
+  {"n":"鹿教湯温泉","u":"onsen-kakeyu.html","p":"長野県","k":"b","s":["simple"],"t":"鹿が教えてくれたと伝わる、古い湯治場です。","j":240},
+  {"h":["simple"],"n":"作並温泉","u":"onsen-sakunami.html","p":"宮城県","k":"b","s":["chloride","simple","sulfate"],"t":"88段の階段を下りて、川沿いの岩風呂へ。駅のそばに、お団子も。","m":true,"j":135},
+  {"h":["alkali","simple"],"n":"下部温泉","u":"onsen-shimobe.html","p":"山梨県","k":"b","s":["sulfur","alkali","simple"],"t":"信玄の隠し湯と伝わる、ぬるい湯。川をながめて、ほうとうを。","z":1,"e":1,"j":135},
   {"n":"月岡温泉","u":"onsen-tsukioka.html","p":"新潟県","k":"a","c":"green","s":["sulfur"],"t":"エメラルドグリーンの湯。自分で焼く、おせんべいも。"},
-  {"h":["chloride"],"n":"湯田中温泉","u":"onsen-yudanaka.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"駅前に公衆浴場「楓の湯」と足湯。秋は、りんごが実る町です。"},
-  {"h":["iron"],"n":"毒沢鉱泉","u":"onsen-dokusawa.html","p":"長野県","k":"b","c":"brown","s":["iron","sulfate"],"t":"温めると、赤茶色に変わる湯。諏訪の、万治の石仏の近くです。"},
+  {"h":["chloride"],"n":"湯田中温泉","u":"onsen-yudanaka.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"駅前に公衆浴場「楓の湯」と足湯。秋は、りんごが実る町です。","j":135},
+  {"h":["iron"],"n":"毒沢鉱泉","u":"onsen-dokusawa.html","p":"長野県","k":"b","c":"brown","s":["iron","sulfate"],"t":"温めると、赤茶色に変わる湯。諏訪の、万治の石仏の近くです。","j":160},
 ];
 /*/yz:types*/
 const typeKeys=Object.keys(TYPES);
@@ -1138,7 +1138,9 @@ function displayResult(key,opt){
   const omo=p=>(p.h||p.s).includes(k),saki=a=>{const m=a.filter(omo);return m.length?m:a;};
   const mawari=a=>[a.filter(p=>kind(p)&&iro(p)),a.filter(kind),a.filter(iro),a],doko=dokoYomu();
   const pool=saki(mawari(ake.filter(chikai)).concat(doko?mawari(ake):[],[all]).find(a=>a.length));
-  const plObj=subete.find(p=>p.u===opt.machi)||shuf(pool)[0];
+  /* 東京からは、楽に着ける町を先に。「のんびり、いやされたい」と答えた人には、いちばん楽な町から順に */
+  const raku=doko==='東京'?shuf(pool).sort((a,b)=>(a.j||999)-(b.j||999)):null;
+  const plObj=subete.find(p=>p.u===opt.machi)||(raku?raku[A[0]==='iyasu'?0:Math.floor(Math.random()*Math.max(1,Math.ceil(raku.length/2)))]:shuf(pool)[0]);
   const toi=!doko||opt.machi||chikai(plObj)?'':zen.some(p=>chikai(p)&&ipMita().includes(p.u))?doko+'から近い町は、ひととおり見ました。ここからは、少し遠い町です。':doko+'の近くには合う町が無いので、少し遠い町です。';
   document.getElementById('rPlaceLabel').textContent=PLACE[plObj.k];
   const plTxt=document.getElementById('rPlaceTxt');plTxt.innerHTML='';phr(plTxt,plObj.t);
