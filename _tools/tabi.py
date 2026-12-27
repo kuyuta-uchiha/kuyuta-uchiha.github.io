@@ -21,7 +21,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=19">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=20">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -361,9 +361,9 @@ def _narabe(yz, x, k, v, ko, nue):
     kun = yz.gotochi_tag(x["region"])
     o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
     # 扉
-    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if fig else ""}" style="--ji:{len(name)}">{_yuiro(v) if fig else ""}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
+    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if fig else " yu nashi" if k in yz.E_NASHI else ""}" style="--ji:{len(name)}">{_yuiro(v) if fig or k in yz.E_NASHI else ""}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
-             + ("".join(P(i) for i in fig) or _maru(yz, k, v, x)) + "</div></div>")
+             + ("".join(P(i) for i in fig) or ("" if k in yz.E_NASHI else _maru(yz, k, v, x))) + "</div></div>")
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono + ("へ" if kono == name else ""))}。</span></h2>'
              f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"

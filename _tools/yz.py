@@ -293,7 +293,7 @@ def build_ittou():
         assert not bad and len(it["line"]) <= 34, f"ittou.json の一言を直す: {it['line']} {bad}"
         e = ents[it["url"]]
         rows.append({"n": e["name"], "p": e["pref"], "l": it["line"], "s": it["src"], "u": it["url"], "region": e["region"]})
-        if os.path.exists(os.path.join(ROOT, "img", "hero-sp", it["url"][:-5] + ".webp")):
+        if os.path.exists(os.path.join(ROOT, "img", "hero-sp", it["url"][:-5] + ".webp")) and it["url"][6:-5] not in E_NASHI:
             rows[-1]["e"] = 1   # その土地の絵がある日は、札の上に出す
     rows = ittou_order(rows)
     js = "const ITTOU=[\n" + "".join("  " + json.dumps({k: v for k, v in r.items() if k != "region"}, ensure_ascii=False) + ",\n" for r in rows) + "];\n"
@@ -445,6 +445,8 @@ def build_hero_figs():
 
 
 # 温泉地ページの絵（img/hero/onsen-名前.webp）。何を描いた絵かを書く。絵の下に小さく出る
+# 扉に絵を出さない町（2026-12-27。道具で描いた線画のうち、何の絵か伝わりにくいもの）。絵は img/hero/ に残してある。ここから名前を外して build すれば戻る
+E_NASHI = {"wakura", "amihara", "oigami", "shirahone", "yugawara", "masutomi", "seki", "ryujin", "shiriaki", "semi"}
 ONSEN_E = {
     "kusatsu": "湯畑",
     "beppu": "湯けむり",
@@ -560,7 +562,7 @@ def build_onsen_figs():
         s2 = re.sub(r"    <!--yz:onsenfig-->.*?<!--/yz:onsenfig-->\n", "", s, flags=re.S)
         key = p[6:-5]
         rel = f"img/hero/onsen-{key}.webp"
-        if os.path.exists(os.path.join(ROOT, rel)):
+        if os.path.exists(os.path.join(ROOT, rel)) and key not in E_NASHI:
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'

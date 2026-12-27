@@ -7,7 +7,7 @@ _M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bu
 _KIHON = -sum(sum(g.values()) for g in _M.values()) * .5
 
 
-def wakeru(t):
+def _wakeru(t):
     """文節の始まる位置（0は入れない）を返す"""
     g = lambda k, x: _M.get(k, {}).get(x, 0)
     out = []
@@ -38,3 +38,8 @@ def wakeru(t):
         if s > 0:
             out.append(i)
     return out
+
+
+def wakeru(t):
+    """「なぜと／ろっと」を「なぜ／とろっと」に直す（「とろ」の前の「と」を、助詞と読みちがえるため）。"""
+    return sorted({i - 1 if i > 1 and t[i - 1] == "と" and t[i:i + 2] in ("ろっ", "ろみ", "ろり") else i for i in _wakeru(t)})

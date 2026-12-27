@@ -252,3 +252,11 @@ main.tabi .yu .onsen-fig figcaption:has(small){bottom:-70px;}
 main.tabi .yu .tb-iro{display:block;position:absolute;z-index:1;left:6vw;bottom:56px;margin:0;font-size:18px;letter-spacing:.08em;line-height:1.7;color:#1c1008;}
 main.tabi .yu .tb-iro small{display:block;font-size:15px;letter-spacing:.04em;}
 @media(min-width:900px){main.tabi .tb-tobira.yu{--mizu:200px;}main.tabi .tb-tobira.yu .tb-in{min-height:clamp(750px,calc(100svh - 74px),840px);}main.tabi .yu .onsen-fig img{height:auto;max-height:42svh;}main.tabi .yu .onsen-fig figcaption{left:auto;right:0;}main.tabi .yu .tb-iro{left:max(28px,calc(50% - 540px));}}
+/* 絵を出さない町（_tools/yz.py の E_NASHI）: 名前と一言だけの、短い扉。色の根拠が無い町は、水面の白い線も出さない（2026-12-27） */
+main.tabi .tb-tobira.yu.nashi{--mizu:120px;}
+main.tabi .tb-tobira.yu.nashi .tb-in{min-height:max(470px,calc(var(--ji) * 62px + 220px));}
+main.tabi .tb-tobira.yu.nashi:has(.tb-iro){--mizu:170px;}
+main.tabi .tb-tobira.yu.nashi:has(.tb-iro) .tb-in{min-height:max(520px,calc(var(--ji) * 62px + 270px));}
+main.tabi .tb-tobira.yu:not(:has(.tb-iro)) .tb-yuiro g g{display:none;}
+#ippaku .tb-tobira.nashi .tb-in{min-height:max(400px,calc(var(--ji) * 62px + 120px));}
+@media(min-width:900px){main.tabi .tb-tobira.yu.nashi .tb-in{min-height:calc(var(--ji) * 82px + 300px);}main.tabi .tb-tobira.yu.nashi:has(.tb-iro) .tb-in{min-height:calc(var(--ji) * 82px + 350px);}}

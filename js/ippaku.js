@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=19','/css/ippaku.css?v=9'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=20','/css/ippaku.css?v=9'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -71,7 +71,7 @@
       const h=$('ipKiku').querySelector('h2');h.innerHTML='';kata(h,[pl.n+'に、','しますか。']);
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
       $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});try{localStorage.setItem('yz_kimeta',slug(pl));}catch(e){}window.KIMETA={n:pl.n,u:pl.u};
-        const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';k.querySelectorAll('.ip-e,.ip-ei').forEach(x=>x.remove());{const i=new Image();i.className='ip-e';i.alt='';i.decoding='async';const q=document.createElement('p');q.className='ip-ei';q.textContent='絵はイメージ';i.onerror=()=>{i.remove();q.remove();};i.src='img/hero-sp/onsen-'+slug(pl)+'.webp';h2.after(i,q);}
+        const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';k.querySelectorAll('.ip-e,.ip-ei').forEach(x=>x.remove());if($('ipSc').querySelector('.onsen-fig')){const i=new Image();i.className='ip-e';i.alt='';i.decoding='async';const q=document.createElement('p');q.className='ip-ei';q.textContent='絵はイメージ';i.onerror=()=>{i.remove();q.remove();};i.src='img/hero-sp/onsen-'+slug(pl)+'.webp';h2.after(i,q);}
         me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
         const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);
         const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';
