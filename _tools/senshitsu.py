@@ -259,6 +259,7 @@ def build(yz):
         assert not os.path.exists(os.path.join(yz.ROOT, f"img/hero/{na}.webp")), f"img/maru/{na}.webp が無い。python3 _tools/maru.py を動かす"
         return ""
     def item(href, tag, title, desc, ga=False):
+        title = title.split("——")[0]   # 一覧では短い題だけ。「——」の後ろは記事の題名にある
         g = e_no(href)
         d = f'<p class="art-item-desc">{e(mijikaku(desc))}</p>' if desc else ""
         if g and not ga:

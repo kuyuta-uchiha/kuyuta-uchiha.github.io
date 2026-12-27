@@ -398,3 +398,16 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 /* 診断のタイプのページの、黒いボタン */
 @media(max-width:640px){.art-btn{display:flex;width:100%;box-sizing:border-box;}}
 .list-row.ari .list-t{text-wrap:pretty;}
+/* 温泉地の行は、どのページも、名前（墨・下線）→一言（墨）→補足（茶の15px）の3段 */
+.kisetsu li a>span{color:#1c1008;}.kisetsu li .kj,.kisetsu li .kj span{color:#5a3e1a;font-size:15px;font-weight:400;}.kisetsu li img.maru{right:1px;}
+.yu-ikitai em{color:#1c1008;}.yu-ikitai em.yu-michi{color:#5a3e1a;}
+.list-row.ari{padding-left:0;}.list-row.ari .list-e.maru{right:1px;}.list-row.ari .list-type{font-size:15px;}
+/* クイズの解説と豆知識も、ことばの途中で折らない */
+.kq-ex,.tabi .tb-mon .kq-ex,.mame-body{word-break:keep-all;overflow-wrap:anywhere;}.mame-body{text-wrap:balance;}
+/* 丸い絵は、線画に寄せて色をおさえる。夜の絵はそのまま */
+img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],img[src*="img/maru/"]{filter:saturate(.6)!important;}
+/* ページへ進むボタンは、左に字、右のはしに矢印 */
+.art-cta-btns a,.art-cta-btns a:first-child{justify-content:space-between;padding:6px 18px;}.art-cta-btns a::after{content:"→";}
+.art-related-link span:last-child{color:#1c1008;}
+.kisetsu li a>span span{color:inherit;}.list-row.ari .list-t{font-weight:500;}.art-body>p,.dn p{text-wrap:pretty;}
+.art-btn{justify-content:space-between;padding-left:20px;padding-right:20px;}.art-btn::after{content:"→";}
