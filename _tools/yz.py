@@ -113,7 +113,7 @@ def kire(t):
         return f'<span style="display:inline-block;white-space:nowrap">{t.replace("<wbr>", "")}</span>'
     t = re.sub(r"「[^「」]+」[ぁ-ん]*[、。]?", matome, t)   # 「、」のあとでは折ってよい
     # 「約4,000本」のような数は、コンマの後ろで折らない
-    t = re.sub(r"約?(?:<wbr>)?[0-9]{1,3},[0-9]{3}(?:本|段|人|m|円|年|個|種)?[ぁ-ん]{0,2}[、。]?", lambda m: '<span style="display:inline-block;white-space:nowrap">' + m[0].replace("<wbr>", "") + "</span>", t)
+    t = re.sub(r"約?(?:<wbr>)?[0-9]{1,3},[0-9]{3}(?:万リットル|本|段|人|m|円|年|個|種)?[ぁ-ん]{0,2}[、。]?", lambda m: '<span style="display:inline-block;white-space:nowrap">' + m[0].replace("<wbr>", "") + "</span>", t)
     return re.sub(r"([、。](?:</span>)?)(?!</|<wbr>|$)", r"\1<wbr>", t).replace("のひとつと", "の<wbr>ひとつと")
 
 
