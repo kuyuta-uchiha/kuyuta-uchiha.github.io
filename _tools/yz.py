@@ -524,7 +524,7 @@ ONSEN_E = {
     "ureshino": "とろける温泉湯どうふ",
     "jigoku": "一心行の大桜",
     "masutomi": "本谷川の渓谷",
-    "asahidake": "旭岳のロープウェイ",
+    "asahidake": "山をのぞむ、秋の湯",
     "tokachidake": "山をながめる露天",
     "niseko": "森を映す沼",
     "shikotsu": "古い鉄の橋",
