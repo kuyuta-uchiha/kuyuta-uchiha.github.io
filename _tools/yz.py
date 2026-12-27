@@ -564,7 +564,7 @@ ONSEN_E = {
     "fukiage": "浜に上がるウミガメ",
     "akiu": "秋保大滝",
     "asamushi": "湯の島",
-    "kakeyu": "屋根のある橋",
+    "kakeyu": "湯を教える鹿",
     "sakunami": "川へおりる階段",
     "shimobe": "川をながめるほうとう",
     "tsukioka": "和傘の町",
