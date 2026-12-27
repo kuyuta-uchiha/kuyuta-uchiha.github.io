@@ -80,9 +80,15 @@ def ichinichi(yz, d):
         gyou = [("tsuku", v["tsuku"]["lab"], v["tsuku"]["midashi"]), ("aruku", "歩いたら", v["aruku"])]
         h = (v.get("kei") or {}).get("h")
         if h:   # 丸窓の下の一言は、それだけで意味の分かる文。見出しだけの行のかわりに出す
-            gyou[0] = ("hanashi", "この町の話", [c for c in re.findall(r"[^、。]+[、。]?", h)])
-            kotoba = lambda t: set(re.findall(r"[一-龠々]{2,}|[ァ-ヶー]{2,}", t))
-            if kotoba(h) & kotoba("".join(v["aruku"])):   # 同じ話なら、くり返さない
+            KANA = r"かっぱ|うさぎ|こけし|はさみ|りんご|せんべい|ほうとう|おしどり|まんじゅう|お団子|にごり|にごる|かくし湯|湯の沼|川がそのまま|フライパン|樽|猿|狐|鶴|鹿|露天風呂|桜|星|こたつ|大きな滝|大滝|豚さがり|力餅|もち|餅|温泉卵|弁当|駅弁|花火|窯|滝"
+            go = lambda t: (set(re.findall(r"[一-龠々]{2,}|[ァ-ヶー]{2,}", t)) | set(re.findall(KANA, t))) - {"温泉", "名物"}
+            onaji = lambda a, b: any(w in b for w in go(a)) or any(w in a for w in go(b))   # 同じ話か
+            aji, ichigen, aruku, yoru = v.get("aji") or {}, d["chi"].get(k, {}).get("t", ""), "".join(v["aruku"]), "".join((v.get("yoru") or {}).get("midashi") or [])
+            if not onaji(h, ichigen):
+                gyou[0] = ("hanashi", "この町の話", [c for c in re.findall(r"[^、。]+[、。]?", h)])
+            elif aji and k not in ("myoken", "awara") and not onaji(aji["n"], ichigen + yoru):   # 上の一言と同じ話はくり返さず、この町の味を出す
+                gyou[0] = ("hanashi", "この町の味", [aji["n"]])
+            if onaji("".join(gyou[0][2]), aruku) or onaji(ichigen, aruku):   # 同じ話なら、くり返さない
                 gyou.pop(1)
         if v.get("yoru"):
             gyou.append(("yoru", v["yoru"].get("lab") or "日が暮れたら", v["yoru"]["midashi"]))
@@ -100,6 +106,13 @@ def maru_e(yz, u):
     f = f"img/maru/{u[:-5]}.webp"
     f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/s-{u[:-5]}.svg"
     return f'<img src="../{f}" alt="" width="84" height="84" loading="lazy" decoding="async">'
+
+
+def yu_e(yz, u, iro):
+    """湯の色で選ぶ記事の丸い絵。下のほうに、その色の湯を張る。絵の無い温泉地は、丸窓の景色（湯船つき）を使う"""
+    f = f"img/maru/{u[:-5]}.webp"
+    f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/{u[:-5]}.svg"
+    return f'<span class="yu-e {iro}"><img src="../{f}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>'
 
 
 def js_chi(rows):
@@ -133,8 +146,9 @@ def nigori(yz, rows):
     by, z = {r["u"][6:-5]: r for r in rows}, 0
     for f in sorted(os.listdir(os.path.join(yz.ROOT, "articles"))):
         s = yz.read("articles/" + f) if f.endswith(".html") else ""
-        t = re.sub(r"(<!--yz:yuku ([a-z0-9 -]+)-->).*?(<!--/yz:yuku-->)", lambda m: m[1] + '<ul class="nigori">' + "".join(
-            f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{gyo(yz, by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[3], s, flags=re.S)
+        # /shiro・/tetsu などが付いた組は、丸い絵にその色の湯を張る
+        t = re.sub(r"(<!--yz:yuku ([a-z0-9 -]+?)(?: /([a-z]+))?-->).*?(<!--/yz:yuku-->)", lambda m: m[1] + f'<ul class="nigori{" yu" if m[3] else ""}">' + "".join(
+            f'<li>{yu_e(yz, by[k]["u"], m[3]) if m[3] else maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{gyo(yz, by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[4], s, flags=re.S)
         if "<!--yz:densha " in t:   # 「東京から2時間」の記事。乗る駅・おりる駅・時間は iki.json から写す
             iki, saki = json.loads(yz.read("_tools/iki.json")), json.loads(yz.read("_tools/densha.json"))
 
@@ -147,6 +161,29 @@ def nigori(yz, rows):
                 return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{gyo(yz, by[k]["t"])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
+        if "<!--yz:fuyu " in t:   # 「冬に行きたい温泉」の記事。いつ・何が見られるかは fuyu.json、行き方は iki.json から写す
+            import iki as ikikata
+            tabi, sugo = json.loads(yz.read("_tools/tabi.json")), json.loads(yz.read("_tools/sugoshi.json"))["tochi"]
+            fu, ik = json.loads(yz.read("_tools/fuyu.json")), json.loads(yz.read("_tools/iki.json"))
+            types = {o["url"][6:-5]: o["type"] for o in yz.onsen_entries()}
+
+            def fuyu(k):
+                v, hon = fu[k], re.sub(r"<[^>]+>", "", yz.read(f"onsen-{k}.html")) + json.dumps([tabi.get(k), sugo.get(k)], ensure_ascii=False)
+                for x in re.findall(r"\d[\d,]*(?:月(?:\d+日)?|日|分|時半|個|本)?", v["i"] + v["t"]):
+                    assert x in hon, f"fuyu.json の {k}: 「{x}」がページに無い"
+                g = ikikata.michi_gyo(ik[k])
+                saki = ik[k]["saki"]
+                return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                        f'<p class="dn-t"><b>{yz.kire(v["i"])}</b><span>{yz.kire(v["t"])}</span></p><p class="fu-yu">{yz.kire(types[k])}</p>'
+                        f'<p class="fu-iki">{(yz.kire("".join(g)) + "<br>") if g else ""}{yz.kire(saki)}</p></li>')
+            t = re.sub(r"(<!--yz:fuyu ([a-z -]+)-->).*?(<!--/yz:fuyu-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
+        # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
+        if re.search(r"<!--yz:(?:densha|fuyu) |<!--yz:yuku [a-z0-9 -]+ /", t):
+            ks = [k for m in re.finditer(r"<!--yz:(?:densha|fuyu|yuku) ([a-z0-9 -]+?)(?: /[a-z]+)?-->", t) for k in m[1].split()]
+            ld = {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ks), "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": by[k]["n"], "url": yz.BASE_URL + by[k]["u"]} for i, k in enumerate(ks, 1)]}
+            t = re.sub(r"<!--yz:narabi-->.*?<!--/yz:narabi-->\n", "", t, flags=re.S)
+            t = t.replace("</head>", '<!--yz:narabi--><script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script><!--/yz:narabi-->\n</head>", 1)
         if t != s:
             yz.write("articles/" + f, t)
 

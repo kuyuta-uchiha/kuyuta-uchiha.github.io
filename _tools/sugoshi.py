@@ -21,7 +21,7 @@ def build(yz):
         s = BLOCK.sub("", s0)
         src = "<br>".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in v["refs"])
         b = (f'    <!--yz:sugoshi--><h2 id="sugoshi">{e(v["midashi"])}</h2>\n    <p>{e(v["bun"])}</p>\n'
-             f'    <p class="iki-src">{src}<br>{v.get("hi", d["hi"])}に確認</p><!--/yz:sugoshi-->\n\n')
+             f'    <p class="iki-src">{src}<br>この見どころを確かめた日は、{v.get("hi", d["hi"])}です</p><!--/yz:sugoshi-->\n\n')
         i = s.index('<div class="art-main">', s.index("</aside>"))
         h2 = [m.start() for m in re.finditer(r"[ \t]*<h2\b", s) if m.start() > i]
         keshiki = 'id="s0"' in s[h2[0]:h2[0] + 60]

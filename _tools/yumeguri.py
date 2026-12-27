@@ -41,13 +41,17 @@ def build(yz):
     q = re.sub(r"(<!--yz:yuchiho-->).*?(<!--/yz:yuchiho-->)", lambda m: m[1] + li + m[2], p, flags=re.S)
     q = re.sub(r"(/\*yz:hitokoto\*/).*?(/\*/yz:hitokoto\*/)", lambda m: m[1] + hitokoto + m[2], q, flags=re.S)
     import iki   # 「東京から◯◯駅まで、約…」。行き方の欄と同じ数字
+    ik = json.loads(yz.read("_tools/iki.json"))
     michi = {u: ["".join(g[:2]), g[2]] for u, v in json.loads(yz.read("_tools/iki.json")).items() if u in ents and (g := iki.michi_gyo(v))}
+    # 「どっちにする？」に並べる、湯の種類と、夜の見出し（一覧と、温泉地のページの「日が暮れたら」と同じ文）
+    kuraberu = {u: [v["type"].split("・"), tabi[u]["yoru"]["midashi"], yz.kire(ik[u]["saki"])] for u, v in ents.items() if tabi.get(u, {}).get("yoru")}
+    q = re.sub(r"(/\*yz:yuk\*/).*?(/\*/yz:yuk\*/)", lambda m: m[1] + json.dumps(kuraberu, ensure_ascii=False, separators=(",", ":")) + m[2], q, flags=re.S)
     q = re.sub(r"(/\*yz:yuj\*/).*?(/\*/yz:yuj\*/)", lambda m: m[1] + json.dumps(michi, ensure_ascii=False, separators=(",", ":")) + m[2], q, flags=re.S)
     aru = [u for u in ents if os.path.exists(os.path.join(yz.ROOT, f"img/maru/onsen-{u}.webp"))]
     q = re.sub(r"(/\*yz:yue\*/).*?(/\*/yz:yue\*/)", lambda m: m[1] + json.dumps(aru, separators=(",", ":")) + m[2], q, flags=re.S)
     # まだ何も残していない人に、いまの季節の3か所をすすめる（トップの「季節に行きたい温泉」と同じ）
     haj = ""
-    for k, body in re.findall(r'<div data-k="(\w+)"[^>]*>(.*?)</ul></div>', yz.read("index.html"), re.S):
+    for k, body in re.findall(r'<div data-k="(\w+)"[^>]*>(.*?)</ul>(?:<p class="kisetsu-m">.*?</p>)?</div>', yz.read("index.html"), re.S):
         ki = {"winter": "冬に行きたい温泉"}.get(k) or re.search(r"<h3>(.*?)</h3>", body)[1]
         body = re.sub(r"<li[^>]* hidden>.*?</li>", "", body, flags=re.S)   # 冬は週替わり。はじめに見せる3か所だけを写す
         rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>([^<]*).*?</b><span>(.*?)</span>', body, re.S)

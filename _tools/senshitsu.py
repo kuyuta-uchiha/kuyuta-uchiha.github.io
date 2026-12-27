@@ -195,6 +195,7 @@ def build(yz):
 
     pref = {o["url"]: o["pref"] for o in yz.onsen_entries()}
     DEN = json.loads(yz.read("_tools/densha.json"))
+    FUYU = json.loads(yz.read("_tools/fuyu.json"))
 
     SHIRO = set(re.findall(r"onsen-[a-z-]+\.html", yz.read("articles/hakudaku-riyu.html"))) - {"onsen-list.html"}
 
@@ -210,6 +211,8 @@ def build(yz):
         # くらべる記事を足した町でも、東京から2時間の記事に載せているなら、その道を残す
         if kurabe and url[6:-5] in DEN and "articles/tokyo-2jikan" not in [u for u, _ in hit]:
             hit = hit + [("articles/tokyo-2jikan", "東京から2時間の温泉")]
+        if url[6:-5] in FUYU:
+            hit = hit[:2] + [("articles/fuyu-onsen", "冬に行きたい温泉")]
         # 「白い温泉は、なぜ白い？」で紹介している町からは、その記事へ戻れるようにする
         if url in SHIRO:
             hit = hit[:2] + [("articles/hakudaku-riyu", "温泉が白くなる理由")]
@@ -262,7 +265,7 @@ def build(yz):
         href = os.path.basename(p) if p.startswith("articles/") else "../" + p
         if os.path.basename(p) in SHIKUMI:
             shikumi += item(href, "湯のしくみ", html.unescape(title), html.unescape(desc))
-        elif os.path.basename(p) in ("nigoriyu.html", "tokyo-2jikan.html"):
+        elif os.path.basename(p) in ("fuyu-onsen.html", "nigoriyu.html", "tokyo-2jikan.html"):
             erabu += item(href, "温泉地をえらぶ", html.unescape(title), html.unescape(desc))
         elif p.endswith("-chigai.html"):
             kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))

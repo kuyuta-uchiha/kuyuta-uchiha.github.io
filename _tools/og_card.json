@@ -977,6 +977,12 @@
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
+"kiji-fuyu-onsen": {
+"label": "季節で選ぶ",
+"name": "冬に行きたい温泉",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "kiji-kusatsu-manza-chigai": {
 "label": "くらべる",
 "name": "草津と万座",

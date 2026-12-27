@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """丸窓の湯船のふちに置く、その町のもの1つ。ページに書いてあるものだけを描く（根拠は tabi.json の kei.mono の moto）。
 足もとが (0,0)、上がマイナス。大きさは高さ70くらい。kei.py から呼ぶ。"""
+import math
+
 INK, SHIRO, KI, CHA, AKA, MIDORI = "#5b4331", "#fbf7ee", "#e3b75c", "#8a6a45", "#a4512f", "#5f6f55"
 
 
@@ -125,6 +127,9 @@ def _sakura():
 
 
 CHIISA = {
+    "manza": lambda: P("M-52 -26Q-46 6 -20 6H20Q46 6 52 -26Z", "#8a6a45") + O(0, -26, 52, 12, "#eef2ec") + P("M-22 -27q8 -4 16 0t16 0M2 -21q7 -3 14 0", w=1.8, st="#c3cfc9") + "".join(P(f"M{x} -36q-8 -9 0 -17t0 -17", w=3, st="#cdbfa6") for x in (-20, 2, 24)) + "".join(P(f"M{x} {y - r}L{x + r * .3} {y - r * .3}L{x + r} {y}L{x + r * .3} {y + r * .3}L{x} {y + r}L{x - r * .3} {y + r * .3}L{x - r} {y}L{x - r * .3} {y - r * .3}Z", "#e3b75c", 1.1) for x, y, r in ((-40, -72, 9), (6, -90, 11), (44, -68, 8), (-12, -78, 5), (30, -92, 5))),
+    "toyako": lambda: P("M-74 -6H74V12H-74Z", "#a9c9c8") + P("M-24 -6Q-14 -24 2 -26Q18 -22 26 -6Z", "#5d7060") + P("M-60 2h30M8 4h34", w=2.4, st="#fffaf0") + "".join("".join(P(f"M{x + r * .32 * math.cos(i * math.pi / 6):.1f} {y + r * .32 * math.sin(i * math.pi / 6):.1f}L{x + r * math.cos(i * math.pi / 6):.1f} {y + r * math.sin(i * math.pi / 6):.1f}", w=3, st=c) for i in range(12)) + C(x, y, r * .13, c) for x, y, r, c in ((-28, -62, 25, "#c9785a"), (28, -72, 21, "#d9a441"), (48, -36, 12, "#7f9aa0"))),
+    "sujiyu": lambda: P("M-4 -34L-30 6M2 -34L4 6M4 -36L32 6", w=4, st="#6b4d33") + '<g transform="rotate(-32 0 -44)">' + P("M-36 -51H26V-35H-36Z", "#c9a56c") + P("M26 -55H44V-31H26Z", "#8a6a45") + P("M-46 -48H-36V-38H-46Z", "#6b4d33") + "</g>" + "".join(P(f"M{x} {y - r}L{x + r * .3} {y - r * .3}L{x + r} {y}L{x + r * .3} {y + r * .3}L{x} {y + r}L{x - r * .3} {y + r * .3}L{x - r} {y}L{x - r * .3} {y - r * .3}Z", "#e3b75c", 1.1) for x, y, r in ((-36, -78, 9), (-8, -92, 6), (52, -34, 7), (-50, -52, 5))),
     "kinugawa": lambda: _hashi("#5a4632"),
     "natsuse": lambda: _hashi("#a4442a"),
     "jigoku": lambda: P("M-24 2V-30M-14 2V-28M16 2V-28M25 2V-30", w=5, st="#7a5a3c") + P("M-30 -30Q-30 -48 -10 -47L14 -48Q26 -52 32 -66L30 -76L36 -72Q46 -68 52 -54Q50 -48 44 -50L38 -52Q36 -34 28 -26Q0 -20 -30 -30Z", "#a27a52") + P("M31 -74Q22 -66 20 -50M-30 -40Q-42 -34 -40 -14", w=5, st="#4e3a28") + C(39, -62, 1.8, INK),

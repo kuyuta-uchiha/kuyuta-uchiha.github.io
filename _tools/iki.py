@@ -95,10 +95,10 @@ def build(yz):
         yoyaku = f'      <p class="iki-yoyaku"><a href="{e(yo["u"])}" target="_blank" rel="noopener">{e(yo["t"])}</a><small>{e(yo["s"])}</small></p>\n' if yo else ""
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
-                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">{_date(d['checked'])}に確認。時刻や運休は、出かける前にもお確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
+                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">行き方を確かめた日は、{_date(d['checked'])}です。時刻や運休は、出かける前にもお確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿をさがす<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{koushiki and KOKO + koushiki}      </div>\n'
-                 + (f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
+                 + ((KOKO if not koushiki else "") + f"      {hoka[0]}\n" if hoka else "") + "    </section><!--/yz:iki-->\n")
         i = s.index(ANCHOR)
         i = s.rfind("\n", 0, i) + 1
         s = s[:i] + block + s[i:]
@@ -112,10 +112,16 @@ def build(yz):
         t = s.index('<div class="toc-title">')
         t = s.index("</div>", t) + 6
         s = s[:t] + "".join(f'\n      <a href="#{i}">{re.sub("<[^>]+>", "", x).strip()}</a>' for i, x in h2) + "\n" + s[s.index("<!--yz:ikitoc-->"):]
+        # 構造化データの Article に、何の土地の話か（about）を添える
+        ab = json.dumps({"@type": "TouristDestination", "name": name, "address": {"@type": "PostalAddress", "addressRegion": ent["pref"], "addressCountry": "JP"}}, ensure_ascii=False, separators=(",", ":"))
+        s, n_ab = re.subn(r'("@type": ?"Article", ?)(?:"about":\{"@type":"TouristDestination".*?\}\}, ?)?', lambda m: m[1] + '"about":' + ab + ",", s, count=1)
+        assert n_ab == 1, f"{url}: 構造化データの Article が無い"
         k = "<!--/yz:card-->\n"
         assert s.count(k) == 1, f"{url}: 湯ふだが無い"
         mg = michi_gyo(d)
-        mj = f'<span class="chika-j">{mg[0]}{mg[1]}{mg[2]}</span>' if mg else ""
+        saki = d.get("saki", "")   # 駅から先（駅までの時間が無い所は、近くの駅からの行き方）。数字は行き方の文にあるものだけ
+        assert saki and set(kazu(saki)) <= set(kazu(" ".join([d.get("densha", ""), d.get("kuruma", ""), d.get("chui", ""), (q or {}).get("t", "")]))), f"{slug}: iki.json の saki が無いか、数字が行き方の文に無い"
+        mj = f'<span class="chika-j">{mg[0] + mg[1] + mg[2] + "<br>" if mg else ""}{yz.kire(saki)}</span>'
         s = s.replace(k, k + f'    <!--yz:chika--><p class="chikamichi">{mj}{"<a href=%s>行き方を見る</a>" % chr(34).join(("", "#iki", "")) if rows_m else ""}<a href="#yado">宿をさがす</a></p><!--/yz:chika-->\n')
         # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
         i = s.rindex("参考・出典</h")
