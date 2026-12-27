@@ -173,7 +173,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .rnear{margin:0 0 32px;padding-top:20px;border-top:1px solid rgba(28,16,8,.14);opacity:0;}
 .rnear-label{font-size:15px;color:#5a3e1a;margin:0 0 12px;line-height:1.7;}
 .rnear-list{display:flex;flex-wrap:wrap;gap:10px;}
-.rnear-link{font-size:15px;line-height:1.6;padding:10px 18px;border:1px solid rgba(28,16,8,.2);text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s;}
+.rnear-link{word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.6;padding:10px 18px;border:1px solid rgba(28,16,8,.2);text-decoration:none;color:var(--ink);transition:border-color .2s,color .2s;}
 .rnear-link:hover{border-color:var(--sage);color:var(--sage);}
 .rother-place-link{flex:0 0 100%;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(28,16,8,.16);text-decoration:none;color:var(--ink);}.rother-place-link img{flex:none;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.rother-place-link b{display:block;font-size:18px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}.rother-place-link small{display:inline-block;margin-left:10px;font-size:15px;color:#5a3e1a;}
 
@@ -617,15 +617,15 @@ footer{background:var(--ink);padding:80px 60px 60px;border-top:1.5px solid rgba(
 /* 今日の一湯（日付で1か所ずつ。同じ日は、だれが開いても同じ）。中身は _tools/ittou.json（公式ページで確かめた一言）から yz.py build が作る。手で書き足さない */
 /*yz:ittou*/
 const ITTOU=[
-  {"n": "鹿教湯温泉", "p": "長野県", "l": "鹿に姿を変えた菩薩が、湯の場所を教えたと伝わります。", "s": "環境省の計画書", "u": "onsen-kakeyu.html"},
-  {"n": "秋保温泉", "p": "宮城県", "l": "磊々峡の橋から、ハートの形をした岩のくぼみが見えます。", "s": "秋保・里センター", "u": "onsen-akiu.html"},
-  {"n": "下部温泉", "p": "山梨県", "l": "武田信玄の隠し湯と伝わる、ぬるめの湯が多い温泉地です。", "s": "環境省の計画書", "u": "onsen-shimobe.html"},
-  {"n": "浅虫温泉", "p": "青森県", "l": "近くの「湯の島」のそばに、夕日が沈みます。", "s": "浅虫温泉観光協会", "u": "onsen-asamushi.html"},
-  {"n": "月岡温泉", "p": "新潟県", "l": "大正4年、石油を掘っているときに偶然湧いた湯です。", "s": "月岡温泉旅館組合", "u": "onsen-tsukioka.html"},
-  {"n": "作並温泉", "p": "宮城県", "l": "岩山を割って道を開き、8年かけてできた湯と伝わります。", "s": "作並温泉旅館組合", "u": "onsen-sakunami.html"},
-  {"n": "湯田中温泉", "p": "長野県", "l": "温泉に入るニホンザルを見られる公苑が、同じ町にあります。", "s": "地獄谷野猿公苑", "u": "onsen-yudanaka.html"},
+  {"n": "鹿教湯温泉", "p": "長野県", "l": "鹿に姿を変えた菩薩が、湯の場所を教えたと伝わります。", "s": "環境省の計画書", "u": "onsen-kakeyu.html", "e": 1},
+  {"n": "秋保温泉", "p": "宮城県", "l": "磊々峡の橋から、ハートの形をした岩のくぼみが見えます。", "s": "秋保・里センター", "u": "onsen-akiu.html", "e": 1},
+  {"n": "下部温泉", "p": "山梨県", "l": "武田信玄の隠し湯と伝わる、ぬるめの湯が多い温泉地です。", "s": "環境省の計画書", "u": "onsen-shimobe.html", "e": 1},
+  {"n": "浅虫温泉", "p": "青森県", "l": "近くの「湯の島」のそばに、夕日が沈みます。", "s": "浅虫温泉観光協会", "u": "onsen-asamushi.html", "e": 1},
+  {"n": "月岡温泉", "p": "新潟県", "l": "大正4年、石油を掘っているときに偶然湧いた湯です。", "s": "月岡温泉旅館組合", "u": "onsen-tsukioka.html", "e": 1},
+  {"n": "作並温泉", "p": "宮城県", "l": "岩山を割って道を開き、8年かけてできた湯と伝わります。", "s": "作並温泉旅館組合", "u": "onsen-sakunami.html", "e": 1},
+  {"n": "湯田中温泉", "p": "長野県", "l": "温泉に入るニホンザルを見られる公苑が、同じ町にあります。", "s": "地獄谷野猿公苑", "u": "onsen-yudanaka.html", "e": 1},
   {"n": "酸ヶ湯温泉", "p": "青森県", "l": "160畳の「ヒバ千人風呂」には、柱が1本もありません。", "s": "青森県観光情報サイト", "u": "onsen-sukayu.html", "e": 1},
-  {"n": "渋温泉", "p": "長野県", "l": "石畳の温泉街に、9つの外湯（共同の浴場）があります。", "s": "渋温泉旅館組合", "u": "onsen-shibu.html"},
+  {"n": "渋温泉", "p": "長野県", "l": "石畳の温泉街に、9つの外湯（共同の浴場）があります。", "s": "渋温泉旅館組合", "u": "onsen-shibu.html", "e": 1},
   {"n": "道後温泉", "p": "愛媛県", "l": "朝6時、本館の屋上で太鼓が鳴り、湯の一日が始まります。", "s": "道後温泉の公式サイト", "u": "onsen-dogo.html", "e": 1},
   {"n": "黒川温泉", "p": "熊本県", "l": "冬の夜、川につるした約300個の竹の灯籠がともります。", "s": "黒川温泉公式サイト", "u": "onsen-kurokawa.html", "e": 1},
   {"n": "草津温泉", "p": "群馬県", "l": "町のまんなかの「湯畑」から、湯がこんこんと湧いています。", "s": "草津町", "u": "onsen-kusatsu.html", "e": 1},
@@ -633,8 +633,8 @@ const ITTOU=[
   {"n": "山中温泉", "p": "石川県", "l": "松尾芭蕉が愛したと伝わる、渓谷の温泉地です。", "s": "山中温泉観光協会", "u": "onsen-yamanaka.html", "e": 1},
   {"n": "城崎温泉", "p": "兵庫県", "l": "浴衣のまま、もう一湯。外湯は、どこも夜の11時まで開いています。", "s": "城崎温泉観光協会", "u": "onsen-kinosaki.html", "e": 1},
   {"n": "小浜温泉", "p": "長崎県", "l": "海辺に、長さ105mの足湯があります。", "s": "雲仙観光情報サイト", "u": "onsen-obama.html", "e": 1},
-  {"n": "万座温泉", "p": "群馬県", "l": "標高1,800mの高原に、乳白色の湯が湧いています。", "s": "万座しぜん情報館", "u": "onsen-manza.html"},
-  {"n": "肘折温泉", "p": "山形県", "l": "春から秋まで、温泉街で毎朝「朝市」が開かれます。", "s": "肘折温泉の公式サイト", "u": "onsen-hijiori.html"},
+  {"n": "万座温泉", "p": "群馬県", "l": "標高1,800mの高原に、乳白色の湯が湧いています。", "s": "万座しぜん情報館", "u": "onsen-manza.html", "e": 1},
+  {"n": "肘折温泉", "p": "山形県", "l": "春から秋まで、温泉街で毎朝「朝市」が開かれます。", "s": "肘折温泉の公式サイト", "u": "onsen-hijiori.html", "e": 1},
   {"n": "下呂温泉", "p": "岐阜県", "l": "「日本三名泉」のひとつに数えられています。", "s": "下呂温泉観光協会", "u": "onsen-gero.html", "e": 1},
   {"n": "湯の峰温泉", "p": "和歌山県", "l": "日によっては7回、湯の色が変わるといわれる湯があります。", "s": "熊野本宮観光協会", "u": "onsen-yunomi.html", "e": 1},
   {"n": "雲仙温泉", "p": "長崎県", "l": "湯けむりの「雲仙地獄」を、夜に歩くツアーがあります。", "s": "雲仙観光情報サイト", "u": "onsen-unzen.html", "e": 1},
@@ -646,16 +646,16 @@ const ITTOU=[
   {"n": "鳴子温泉郷", "p": "宮城県", "l": "首を回すと「キュッキュッ」と鳴る、鳴子こけしの里です。", "s": "鳴子温泉郷観光協会", "u": "onsen-naruko.html", "e": 1},
   {"n": "宇奈月温泉", "p": "富山県", "l": "黒部川の上流の黒薙から、100年あまり湯を引いています。", "s": "黒部・宇奈月温泉観光局", "u": "onsen-unazuki.html", "e": 1},
   {"n": "三朝温泉", "p": "鳥取県", "l": "白い狼を見逃した侍が、夢で教わったと伝わる湯です。", "s": "三朝温泉観光協会", "u": "onsen-misasa.html", "e": 1},
-  {"n": "定山渓温泉", "p": "北海道", "l": "かっぱの頭の皿に湯を注ぐと、口から湯が流れ出します。", "s": "定山渓観光協会", "u": "onsen-jozankei.html"},
+  {"n": "定山渓温泉", "p": "北海道", "l": "かっぱの頭の皿に湯を注ぐと、口から湯が流れ出します。", "s": "定山渓観光協会", "u": "onsen-jozankei.html", "e": 1},
   {"n": "箱根温泉", "p": "神奈川県", "l": "旧街道の石畳の道ぞいに、かやぶき屋根の甘酒茶屋があります。", "s": "箱根町観光協会", "u": "onsen-hakone.html", "e": 1},
   {"n": "指宿温泉", "p": "鹿児島県", "l": "12月下旬から2月上旬、町のあちこちに菜の花が咲きます。", "s": "鹿児島県観光サイト", "u": "onsen-ibusuki.html", "e": 1},
-  {"n": "山代温泉", "p": "石川県", "l": "「あいうえお」の五十音図が生まれた地、とされています。", "s": "山代温泉観光協会", "u": "onsen-yamashiro.html"},
+  {"n": "山代温泉", "p": "石川県", "l": "「あいうえお」の五十音図が生まれた地、とされています。", "s": "山代温泉観光協会", "u": "onsen-yamashiro.html", "e": 1},
   {"n": "有馬温泉", "p": "兵庫県", "l": "褐色の「金泉」と透明な「銀泉」、2つの湯があります。", "s": "有馬温泉観光協会", "u": "onsen-arima.html", "e": 1},
-  {"n": "洞爺湖温泉", "p": "北海道", "l": "春から秋まで、湖に花火があがる温泉地です。", "s": "洞爺湖温泉観光協会", "u": "onsen-toyako.html"},
+  {"n": "洞爺湖温泉", "p": "北海道", "l": "春から秋まで、湖に花火があがる温泉地です。", "s": "洞爺湖温泉観光協会", "u": "onsen-toyako.html", "e": 1},
   {"n": "不老ふ死温泉", "p": "青森県", "l": "十二湖の「青池」は、底の倒木が見えるほど澄んだ青です。", "s": "旅東北", "u": "onsen-furofushi.html", "e": 1},
   {"n": "伊香保温泉", "p": "群馬県", "l": "「湯の花まんじゅう」の茶色は、この町の湯の色からきました。", "s": "心にググっと観光ぐんま", "u": "onsen-ikaho.html", "e": 1},
   {"n": "武雄温泉", "p": "佐賀県", "l": "竹林の奥に、樹齢3,000年以上といわれる大楠が立っています。", "s": "武雄市観光協会", "u": "onsen-takeo.html", "e": 1},
-  {"n": "層雲峡温泉", "p": "北海道", "l": "大雪山のふもとの渓谷。冬は「氷瀑まつり」があります。", "s": "層雲峡観光協会", "u": "onsen-sounkyo.html"},
+  {"n": "層雲峡温泉", "p": "北海道", "l": "大雪山のふもとの渓谷。冬は「氷瀑まつり」があります。", "s": "層雲峡観光協会", "u": "onsen-sounkyo.html", "e": 1},
   {"n": "祖谷温泉", "p": "徳島県", "l": "いもや豆腐を竹串に刺して炭火で焼く「でこまわし」が名物です。", "s": "三好市公式観光サイト", "u": "onsen-iya.html", "e": 1},
   {"n": "那須温泉郷", "p": "栃木県", "l": "九尾の狐が姿を変えたと伝わる「殺生石」が、近くにあります。", "s": "環境省", "u": "onsen-nasu.html", "e": 1},
   {"n": "野沢温泉", "p": "長野県", "l": "村のあちこちにいる道祖神は、同じものが二つとありません。", "s": "野沢温泉観光協会", "u": "onsen-nozawa.html", "e": 1},
@@ -1149,7 +1149,7 @@ function displayResult(key,opt){
   const rWhy=document.getElementById('rWhy');if(rWhy)rWhy.innerHTML=(r.why||'').replace(/([、。]|(?:[をはがにでも]|から|ので)(?=[一-龥ァ-ヴ「]))/g,'$1<wbr>').replace(/(?=とされ)/g,'<wbr>').replace(/「[^<]{1,13}(?=<|$)/g,'<wbr><span style="display:inline-block;white-space:nowrap">$&</span>');
   const rNote=document.getElementById('rNote');if(rNote){rNote.hidden=!opt.note;rNote.innerHTML='';((opt.note||'').match(/「[^」]*」(?:と答えたあなたに。)?|[^「、。]+[、。]?/g)||[]).forEach(w=>{const sp=document.createElement('span');sp.style.display='inline-block';sp.textContent=w;rNote.appendChild(sp);});}
   const rNear=document.getElementById('rNear');const nearKeys=(opt.near||[]).filter(n=>TYPES[n]&&n!==k);
-  if(rNear){rNear.hidden=!nearKeys.length;const box=document.getElementById('rNearList');box.innerHTML='';nearKeys.forEach(n=>{const a=document.createElement('a');a.href='shindan/'+n+'.html';a.className='rnear-link';a.dataset.type=n;a.textContent=TYPES[n].name+'（'+TYPES[n].sense+'）';box.appendChild(a);});}
+  if(rNear){rNear.hidden=!nearKeys.length;const box=document.getElementById('rNearList');box.innerHTML='';nearKeys.forEach(n=>{const a=document.createElement('a');a.href='shindan/'+n+'.html';a.className='rnear-link';a.dataset.type=n;a.textContent=TYPES[n].name+'\u200b（'+TYPES[n].sense+'）';box.appendChild(a);});}
   // この泉質の温泉地から、過ごし方と湯の色が合う所を選ぶ。両方合う所が無ければ、過ごし方を優先する
   const subete=CHI.filter(p=>p.s.includes(k)),umaiA=A[0]==='oishii'?subete.filter(umai):[],zen=umaiA.length?umaiA:subete,mada=zen.filter(p=>!ipMita().includes(p.u)),all=mada.length?mada:zen,shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
   const iro=p=>opt.iro==='clear'?!p.c:p.c===opt.iro,kind=p=>p.k===opt.place;

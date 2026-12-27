@@ -480,7 +480,72 @@ ONSEN_E = {
     "yuhira": "石畳の坂",
     "hoshi": "雪の日の宿",
     "naruko": "こけし",
-}
+} | (ONSEN_E_IMG := {   # 線画の道具で描いた、イメージの絵（実景の写しではない）。絵の下に「絵はイメージ」と出す
+    "nagayu": "川の中の湯",
+    "atami": "海辺の温泉街",
+    "manza": "山の上の露天",
+    "shirahone": "谷と、つり橋",
+    "totsukawa": "山あいの湖",
+    "toyako": "湖と、島と、花火",
+    "jozankei": "渓谷の温泉街",
+    "sounkyo": "崖と、氷の鳥居",
+    "hanamaki": "広い岩の滝",
+    "iizaka": "町の共同浴場",
+    "kinugawa": "渓谷のつり橋",
+    "yugawara": "滝と、足湯",
+    "okuhida": "雪の日の露天",
+    "matsunoyama": "雪の山里",
+    "kirishima": "湯の滝",
+    "ureshino": "三段の滝",
+    "jigoku": "阿蘇の草原と、馬",
+    "masutomi": "山の湖",
+    "asahidake": "旭岳",
+    "tokachidake": "火山と、露天",
+    "niseko": "湯の沼",
+    "shikotsu": "湖と、舟",
+    "yachi": "雪の宿",
+    "sukawa": "高原の大露天",
+    "amihara": "田園と、露天",
+    "namari": "川ぞいの宿",
+    "natsuse": "渓谷の一軒宿",
+    "hijiori": "朝市の通り",
+    "namerikawa": "滝と、一軒宿",
+    "semi": "川ぞいの湯",
+    "aone": "雪の灯ろう",
+    "nakanosawa": "岩を流れる滝",
+    "hinoemata": "山の村",
+    "takayu": "山の露天",
+    "oigami": "渓谷",
+    "shiriaki": "川の湯",
+    "okukinu": "雪の谷と、滝",
+    "nakabusa": "山の湯けむり",
+    "shibu": "灯りの石畳",
+    "seki": "滝と、湯",
+    "sakihana": "川べりの桜",
+    "yamashiro": "湯の町",
+    "wakura": "泡立つ海",
+    "awara": "夜の足湯",
+    "ryujin": "滝への小道",
+    "yunotsu": "港へつづく町",
+    "nagato-yumoto": "蛍の川",
+    "yuda": "白い狐",
+    "okudogo": "川ぞいの大露天",
+    "konpira": "長い石段",
+    "hirayama": "山里の田",
+    "yamaga": "灯籠の町",
+    "sujiyu": "落ちる湯と、星",
+    "hitoyoshi": "川と、舟",
+    "myoken": "川ぞいの宿",
+    "fukiage": "砂丘と、松",
+    "akiu": "秋保大滝",
+    "asamushi": "湯の島",
+    "kakeyu": "屋根のある橋",
+    "sakunami": "川へおりる階段",
+    "shimobe": "川の町",
+    "tsukioka": "和傘の通り",
+    "yudanaka": "旅館の並ぶ町",
+    "dokusawa": "湖と、石仏",
+})
 
 
 def build_onsen_figs():
@@ -497,7 +562,7 @@ def build_onsen_figs():
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
-                   f'<figcaption>{what}</figcaption></figure><!--/yz:onsenfig-->\n')
+                   f'<figcaption>{what}{"<small>絵はイメージ</small>" if key in ONSEN_E_IMG else ""}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
             n += 1

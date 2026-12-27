@@ -771,7 +771,7 @@ def build(yz):
     aru = set()
     for x in yz.onsen_entries():
         k = x["url"][len("onsen-"):-len(".html")]
-        if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")):   # 本人の絵がある所は、小さな丸だけ
+        if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")) and k not in yz.ONSEN_E_IMG:   # 本人の絵がある所は、小さな丸だけ
             assert k in mono2.CHIISA2, f"_tools/mono2.py に {k} の小さな丸が無い"
             aru.add(rel(k, True))
             t = MARU.format(mono2.CHIISA2[k]())

@@ -220,3 +220,12 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#6b5341 74px,#dcc4a8 136px,#f3e6d3 210px,#f7f1e8);}
 .tb-yoru:not(.asa)+.tb-yoru.asa .tb-s{padding-top:232px;}
 .tb-kibun .yu-iki button,.tb-oku .yu-iki button,.tb-nokosu .yu-iki button{width:100%;box-sizing:border-box;}
+
+/* 線画を先頭に置いた町の、丸窓の絵と一言（「歩いたら」の中。2026-12-27） */
+.tb-mado{margin:48px 0 0;text-align:center;}
+.tb-mado .tb-maru{position:static;transform:none;width:min(240px,64vw);margin:8px auto 0;}
+.tabi .tb-mado .tb-maru-t{position:static;width:auto;margin:22px 0 0;line-height:1.7;}
+.tabi .tb-mado .tb-maru-t{letter-spacing:.02em;}.tb-mado .tb-maru-t b{text-wrap:balance;}
+.tb-tobira .onsen-fig figcaption small{display:block;font-size:15px;letter-spacing:.04em;line-height:1.5;text-align:right;}
+.tb-tobira .onsen-fig figcaption:has(small){bottom:-50px;letter-spacing:.06em;text-align:right;line-height:1.5;}
+@media(min-width:900px){.tb-tobira .onsen-fig figcaption:has(small){text-align:left;}.tb-tobira .onsen-fig figcaption small{text-align:left;}}
