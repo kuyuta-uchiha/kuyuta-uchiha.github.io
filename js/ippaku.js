@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=2'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=7','/css/ippaku.css?v=3'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -58,6 +58,9 @@
         me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
         const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);
         const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';
+        /* その町の宿がならぶ、公式の案内（広告ではない）。町が変わるたびに入れかえる */
+        k.querySelectorAll('.iki-yado-k,.ip-koko').forEach(x=>x.remove());const yk=q('.iki-yado-k'),rr=k.querySelector('.rbook-row');
+        if(yk&&rr){const n=document.importNode(yk,true),w=document.createElement('p');w.className='ip-koko';w.textContent='ここから下は、広告ではありません。';rr.after(w,n);}
         k.querySelectorAll('.rbook-row,.riki,.res-share').forEach(e=>{e.style.opacity=1;});
         $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});const y=()=>k.scrollIntoView({block:'start'});y();requestAnimationFrame(y);setTimeout(y,300);};
       const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo'));};setTimeout(m,350);};
