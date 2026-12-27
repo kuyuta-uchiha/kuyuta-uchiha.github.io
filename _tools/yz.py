@@ -446,7 +446,9 @@ def build_hero_figs():
 
 # 温泉地ページの絵（img/hero/onsen-名前.webp）。何を描いた絵かを書く。絵の下に小さく出る
 # 扉に絵を出さない町（2026-12-27。道具で描いた線画のうち、何の絵か伝わりにくいもの）。絵は img/hero/ に残してある。ここから名前を外して build すれば戻る
-E_NASHI = {"wakura", "amihara", "oigami", "shirahone", "yugawara", "masutomi", "seki", "ryujin", "shiriaki", "semi"}
+E_NASHI = {"amihara", "oigami", "shirahone", "yugawara", "masutomi", "seki", "ryujin", "shiriaki", "semi"}
+# 本人が作った絵に替えた町（2026-12-27 から）。「絵はイメージ」を付けない。小さな丸は前のまま
+E_HONNIN = {"wakura"}
 ONSEN_E = {
     "kusatsu": "湯畑",
     "beppu": "湯けむり",
@@ -485,6 +487,7 @@ ONSEN_E = {
     "hoshi": "雪の日の宿",
     "naruko": "こけし",
 } | (ONSEN_E_IMG := {   # 線画の道具で描いた、イメージの絵（実景の写しではない）。絵の下に「絵はイメージ」と出す
+    "wakura": "シラサギの言い伝え",
     "nagayu": "湯を飲む所",
     "atami": "江戸へ運ぶ湯の樽",
     "manza": "森の池への木道",
@@ -527,7 +530,7 @@ ONSEN_E = {
     "seki": "不動滝",
     "sakihana": "川の上の床",
     "yamashiro": "あいうえおの石段",
-    "wakura": "わくら朝市",
+    
     "awara": "夜の足湯",
     "ryujin": "曼陀羅の滝",
     "yunotsu": "登り窯のある町",
@@ -566,7 +569,7 @@ def build_onsen_figs():
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
-                   f'<figcaption>{what}{"<small>絵はイメージ</small>" if key in ONSEN_E_IMG else ""}</figcaption></figure><!--/yz:onsenfig-->\n')
+                   f'<figcaption>{what}{"<small>絵はイメージ</small>" if key in ONSEN_E_IMG and key not in E_HONNIN else ""}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
             n += 1
