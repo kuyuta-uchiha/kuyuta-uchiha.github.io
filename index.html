@@ -244,8 +244,6 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .ittou-1paku{display:block;width:100%;max-width:340px;box-sizing:border-box;font:inherit;font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#f7f1e8;border:1.5px solid var(--ink);border-radius:2px;min-height:56px;margin:18px 0 0;cursor:pointer;}
 .ittou-1paku[hidden]{display:none;}
 /* 2回目からは、一言とボタンが上の写真に出ているので、札では絵と、あしたの町だけにする */
-.mata-e .hero-bg,.mata-e .hero-yuzu,.mata-e #ittouE,.mata-e .ittou-name{display:none;}
-.mata-e .hero-title{margin-bottom:270px;}.hero-machi{display:none;}.mata-e .hero-machi{display:block;position:absolute;z-index:1;left:0;right:0;top:120px;margin:0 auto;width:min(100%,620px);height:auto;filter:invert(1) sepia(.35) brightness(.8);mix-blend-mode:screen;}
 .mata .hero-title,.mata .hero-q,.mata .hero-kyou,.mata .hero-michi a{text-shadow:none;}.mata #ittou1,.mata #ittouLine,.mata #ittouSrc{display:none;}
 .ittou-asu{font-size:17px;line-height:1.85;margin-top:14px;}.ittou-asu a{color:#1c1008;text-underline-offset:5px;}
 .ittou-1paku+.ittou-btn{margin-top:10px;}
@@ -711,7 +709,6 @@ const ITTOU=[
       const q=$('hQ').children,c=$('hCta'),ky=$('hKyou').firstElementChild;q[0].innerHTML='';['おかえりなさい。','今日は、'+t.n+'。'].forEach(x=>{const w=document.createElement('span');w.textContent=x;q[0].appendChild(w);});yzBun(q[1],t.l);
       c.textContent='この町で、1泊してみる';c.href='#ittou';c.addEventListener('click',e=>{const x=$('ittou1');if(x&&!x.hidden){e.preventDefault();x.click();}});ky.textContent='診断をはじめる';ky.href='#shindan';
       const n=ITTOU[(ITTOU.indexOf(t)+1)%ITTOU.length],pa=document.createElement('p'),la=document.createElement('a');pa.className='ittou-asu';pa.textContent='あしたは、';la.href=n.u;la.textContent=n.n;pa.append(la,'です。');const pl=document.createElement('span');pl.style.display='block';yzBun(pl,n.l);pa.append(pl);$('ittouBtn').textContent=t.n+'のページを読む　→';$('ittouBtn').after(pa);}}
-    if(t.e&&document.documentElement.classList.contains('mata')){const m=new Image();m.className='hero-machi';m.alt='';m.src='img/hero-sp/'+t.u.slice(0,-5)+'.webp';$('hero').prepend(m);document.documentElement.classList.add('mata-e');}
     localStorage.setItem('yz_kita',h);}catch(x){}
 })();
 /* 今日のクイズ（入口）。問題文は yz.py build が、クイズのページ（quiz.html）と同じ並びで入れる。手で書き足さない */
