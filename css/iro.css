@@ -439,11 +439,13 @@ body>footer a{letter-spacing:0!important;}
 #kq:has(+#mame:not([hidden])){margin-bottom:0;padding-bottom:28px;}#kq+#mame{margin-top:0;padding-top:0;}#kq+#mame::before{content:"";display:block;height:1px;margin-bottom:24px;background:rgba(28,16,8,.16);}
 .goriyo{background:#fff;}
 .art-item-title .ph{word-break:keep-all;overflow-wrap:anywhere;}.art-item.e,.art-item:has(.yoko){padding-right:104px;}
-/* いちばん下の「残す」は、上に枠のボタンがあるので下線の文字にする */
-.tb-nokosu .yu-iki button{width:auto!important;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;}
-.yz-iki dd .iki-b~.iki-b{font-size:15px;color:#5a3e1a;}.yz-iki dd .iki-b+.iki-b{margin-top:6px;}
+.yz-iki dd .iki-b~.iki-b{font-size:16px;color:#1c1008;}.yz-iki dd .iki-b+.iki-b{margin-top:6px;}
 /* ゆずかんくんの丸は、町の丸い絵と同じ生成りの地と細い輪。数字は細い字にそろえる */
 .qz-maru,.about-yuzu,.kun-maru{background:#f7f1e8!important;border:0!important;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.qz-maru img,.about-yuzu img,.kun-maru img{mix-blend-mode:multiply;}
 .list-counts b,.yu-kazu b{font-weight:400!important;}
 .iki-yado-k a,.yz-iki .iki-yoyaku a{border-radius:2px;min-height:58px;}
 .dn .fu-yu,.dn .fu-iki,.dn .dn-h{font-weight:400!important;}
+/* ページを移るボタンは、どこも「左に字、右はしに→」（2026-12-27） */
+.tm-iri-b{justify-content:space-between!important;}.tm-iri-b i{font-style:normal;}
+/* 読みものの題は、トップでも一覧と同じ細い下線 */
+.art-row .art-row-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(28,16,8,.35);}

@@ -943,6 +943,7 @@ def _midashi_ori(t, komaka=True):
         out = '<wbr class="m">'.join(_komakaku(g) for g in out.split('<wbr class="m">'))
     out = out.replace('か<wbr class="m">所', "か所")
     out = re.sub(r'(もう)<wbr class="m">(一[度湯])|(洗い)<wbr class="m">(流)|(拭き)<wbr class="m">(取)|(行き)<wbr class="m">(来)|([0-9])<wbr class="m">([万億])', lambda m: "".join(x for x in m.groups() if x), out)   # 1つのことばは切らない
+    out = re.sub(r'(?<=[ぁ-ん]に)(?=もう一[度回])', '<wbr class="m">', out)   # 「湯上がりに／もう一度」。前の「泊まって、」だけが1行に残らないように
     out = re.sub(r"<wbr class=\"m\">(?=（[ぁ-ん]{2,6}）)", "", out)   # 「湯治／（とうじ）は」のように、読みがなの前では切らない
     # 1〜2文字だけのかたまりを作らない
     segs = out.split('<wbr class="m">')

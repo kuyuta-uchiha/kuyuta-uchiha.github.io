@@ -238,7 +238,7 @@ def nigori(yz, rows):
                 if K == "fuyu" and os.path.exists(os.path.join(yz.ROOT, f"img/kei/f-onsen-{k}.svg")):   # 冬の景色のものを描いた丸
                     e_ = e_.replace("/s-onsen-", "/f-onsen-")
                 return (f'<li>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
-                        f'<p class="dn-t"><span>{yz.kire(v["t"])}</span></p><p class="fu-iki">{yz.kire(v["i"])}</p>'
+                        f'<p class="dn-t"><span>{yz.kire(v["t"].rstrip("。") + "。")}</span></p><p class="fu-iki">{yz.kire(v["i"])}</p>'
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p></li>')
             t = re.sub(rf"(<!--yz:{K} ([a-z -]+)-->).*?(<!--/yz:{K}-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
