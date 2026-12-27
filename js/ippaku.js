@@ -50,6 +50,11 @@
       if(aji&&!(jiki&&!fuyu)){const w=document.createElement('div');w.className='taberu';const l=aji.querySelector('p');if(l)l.textContent='おなかがすいたら';w.appendChild(document.importNode(aji,true));hi.appendChild(w);}
       sc.appendChild(hi);
       const yo=q('.tb-yoru'),yl=yo&&yo.querySelector('.tb-l');if(yo&&(ima((yl&&yl.textContent.trim())||'日が暮れたら')||(slug(pl)==='ginzan'&&mon===12)))sc.appendChild(document.importNode(yo,true));
+        /* 町のページの夜の話が夏・秋・朝などのとき、冬は、冬の夜の話を出す（朝の話があれば、その前に） */
+        const yf=(ic._yofuyu||{})[slug(pl)],kure=yl&&/^(日が暮れたら|湯上がりに)$/.test(yl.textContent.trim())&&ima(yl.textContent.trim());
+        if(yf&&(mon===12||mon<3)&&!kure){const n=document.createElement('section');n.className='tb-yoru';n.innerHTML='<div class="tb-s"><p class="tb-l">日が暮れたら</p><h2></h2><p></p></div><div class="tb-tsuki" aria-hidden="true"></div>';
+          yf[0].forEach((w,i)=>{const h=n.querySelector('h2'),x=document.createElement('span');x.className='tb-n';x.textContent=w;if(i)h.appendChild(document.createElement('br'));h.appendChild(x);});n.querySelector('h2+p').innerHTML=yf[1];
+          const a=sc.lastChild;if(a.classList.contains('asa'))sc.insertBefore(n,a);else sc.appendChild(n);}
       utsusu();
       const h=$('ipKiku').querySelector('h2');h.innerHTML='';kata(h,[pl.n+'に、','しますか。']);
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
