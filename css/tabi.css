@@ -219,4 +219,4 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 /* 夜の場面のすぐ後に朝が来るときは、墨から明けていく（2026-12-27） */
 .tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#6b5341 74px,#dcc4a8 136px,#f3e6d3 210px,#f7f1e8);}
 .tb-yoru:not(.asa)+.tb-yoru.asa .tb-s{padding-top:232px;}
-.tb-kibun .yu-iki button,.tb-oku .yu-iki button{width:100%;box-sizing:border-box;}
+.tb-kibun .yu-iki button,.tb-oku .yu-iki button,.tb-nokosu .yu-iki button{width:100%;box-sizing:border-box;}

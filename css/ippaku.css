@@ -33,8 +33,8 @@
 #ippaku .ip-saki p{font-size:15px;line-height:1.8;color:#5a3e1a;margin:14px 0 0;text-align:center}
 /* 「ここにする」のあとは、温泉地のページと同じ、角ばった静かな姿にする（2026-12-27） */
 #ipKimeta .rbook-btn,#ipKimeta .share-main,#ipKimeta .share-btn,#ipAto .retry{border-radius:2px;background:none;box-shadow:none}
-#ipKimeta .rbook-row{grid-template-columns:repeat(3,1fr);margin-bottom:0}
-#ipKimeta .rbook-btn{border:1px solid #8a3a1a;color:#8a3a1a;font-size:15px;letter-spacing:0;padding:4px 2px;white-space:nowrap;min-height:56px}
+#ipKimeta .rbook-row{grid-template-columns:1fr;gap:10px;margin-bottom:0}
+#ipKimeta .rbook-btn{border:1px solid #8a3a1a;color:#8a3a1a;font-size:17px;letter-spacing:.04em;padding:4px 2px;white-space:nowrap;min-height:56px}
 #ipKimeta .share-main{border:1px solid #1c1008;color:#1c1008;min-height:56px;font-weight:500}
 #ipKimeta .share-btn{border:1px solid rgba(28,16,8,.35)}
 #ipKimeta .rbook-btn:active,#ipKimeta .share-main:active{background:#f7efe5}
@@ -54,4 +54,10 @@
 #ippaku .so p[hidden]{display:none}
 #ippaku .so.mijikaku{padding-top:18px;padding-bottom:18px}#ippaku .so.mijikaku p+p{margin:0}
 #ippaku .tb-yoru .koma{font-size:16px;line-height:1.85;margin-top:14px;opacity:.86}
-#ipKimeta .riki{margin-bottom:12px}#ipKimeta .riki button{width:100%;margin:0;min-height:56px;font-weight:500}#ipKimeta .riki span{display:block}
+/* 決めたあとは、枠のボタンは宿だけ。残す・送るは、下線の文字にする */
+#ipKimeta .riki{margin:26px 0 0}#ipKimeta .riki button,#ipKimeta .share-main{display:inline-block;width:auto;min-height:44px;margin:0;padding:8px 0;border:0;border-radius:0;background:none;color:#1c1008;font-size:17px;font-weight:500;letter-spacing:.04em;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+#ipKimeta .share-main:active{background:none}
+#ipKimeta .riki .yu-iki,#ipKimeta .riki{border:0;padding:0}
+#ipKimeta .res-share{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;margin:4px 0 0}
+#ipKimeta .share-btn{width:auto;min-height:44px;border:0;padding:8px 2px;font-size:16px;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+#ipKimeta .share-msg{flex-basis:100%}

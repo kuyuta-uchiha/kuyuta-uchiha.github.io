@@ -153,6 +153,20 @@ def irori():
     return waku(o)
 
 
+def danro():
+    """壁の暖炉。石積みの囲いと、薪の炎"""
+    s = f'stroke="{USU}" stroke-width="1.3" stroke-opacity=".6" stroke-linejoin="round"'
+    o = '<circle cx="115" cy="140" r="104" fill="url(#h)" opacity=".7"/>'
+    o += f'<path d="M30 58H200V72H30Z" fill="#5a4636" {s}/><path d="M42 72H188V192H42Z" fill="#33241a" {s}/><path d="M66 190V128Q66 98 115 98T164 128V190Z" fill="#150c05" {s}/><path d="M26 190H204V202H26Z" fill="#5a4636" {s}/>'
+    o += f'<path d="M42 100H70M42 130H66M42 160H66M188 100H160M188 130H164M188 160H164M56 72V100M174 72V100M54 130V160M176 130V160" stroke="{USU}" stroke-width="1" opacity=".35" fill="none"/>'
+    o += '<path d="M115 116C120 130 138 138 136 158C134 172 126 178 115 178C104 178 95 171 94 158C93 146 102 142 105 132C109 138 110 140 112 143C117 134 117 126 115 116Z" fill="#e9b05e"/>'
+    o += f'<path d="M116 142C119 151 126 155 125 164C124 173 120 177 115 177C109 177 105 173 105 166C105 160 109 158 111 153C113 156 114 157 115 158C117 153 117 148 116 142Z" fill="{AKARI}"/>'
+    for a, b, c, d in ((86, 184, 138, 175), (144, 184, 92, 175)):
+        o += f'<path d="M{a} {b}L{c} {d}" stroke="#6b4a30" stroke-width="7" stroke-linecap="round"/>'
+    o += f'<path d="M70 58V40H84V58ZM140 58L144 34H160L164 58Z" fill="#7a6753" {s}/>'
+    return waku(o)
+
+
 def yu_tsuki():
     """月の下の露天風呂。石のふちと湯けむり、湯に映る月"""
     r = random.Random(12)
@@ -168,5 +182,5 @@ def yu_tsuki():
 
 if __name__ == "__main__":
     for n, f in (("hanabi", hanabi), ("hotaru", hotaru), ("akari", akari), ("yuhi", yuhi),
-                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki), ("irori", irori), ("yu-tsuki", yu_tsuki)):
+                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki), ("irori", irori), ("danro", danro), ("yu-tsuki", yu_tsuki)):
         open(os.path.join(ROOT, f"img/kei/y-{n}.svg"), "w").write(f())

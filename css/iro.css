@@ -391,3 +391,4 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .art-cta-btns a,.art-cta-btns a:first-child{flex:1 1 240px;min-height:58px;box-sizing:border-box;padding:6px 8px;background:#fff;border:1px solid var(--shu);border-radius:2px;color:var(--shu);font-size:17px;}
 .nwx{display:inline-block;white-space:nowrap;}
 #yuDocchi small.toki{display:block;font-size:15px;color:#5a3e1a;}
+.art-item-title .ph,.art-item-title:not(:has(.ph)){text-decoration:underline;text-decoration-color:rgba(28,16,8,.45);text-decoration-thickness:1px;text-underline-offset:6px;}
