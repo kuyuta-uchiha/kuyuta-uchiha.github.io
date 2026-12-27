@@ -242,8 +242,9 @@ def build_top_links():
     items = json.loads(read("_tools/senshitsu.json"))["items"]
     html = '<div class="types-nav">' + "".join(f'<a href="articles/{it["slug"]}.html">{esc(it["name"])}</a>' for it in items) + "</div>"
     a, b = "<!--yz:senlinks-->", "<!--/yz:senlinks-->"
-    i, j = s.index(a) + len(a), s.index(b)
-    write("index.html", s[:i] + html + s[j:])
+    if a in s:   # トップの「10の泉質の解説」は 2026-12-27 に外した（「泉質一覧」から行ける）
+        i, j = s.index(a) + len(a), s.index(b); s = s[:i] + html + s[j:]
+    write("index.html", s)
     return len(order), len(items)
 
 

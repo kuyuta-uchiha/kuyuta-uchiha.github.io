@@ -519,3 +519,17 @@ td a{display:inline-block;}
 @media(max-width:800px){.page-hero .page-bread{padding-bottom:16px;}}
 .dn .dn-t>span,.dn .dn-t>span:last-child{font-weight:400;}
 @media(min-width:801px){.kisetsu h3{font-size:28px;}}
+/* 湯の色あそびと、トップの後半（2026-12-27 本人「これ直していいよ」） */
+.tm-iri{align-items:flex-start;max-width:none;margin:0;padding:24px 0 0;background:none;border-radius:0;border-top:1px solid rgba(28,16,8,.16);text-align:left;gap:8px;}
+#types .tm-iri{border-top:0;padding-top:0;}
+.tm-iri-t{order:-2;margin:0;font-size:24px;}.tm-iri-d{order:-1;font-size:16px;color:#5a3e1a;}
+.tm-iri-e{margin:14px 0 6px;gap:18px;}.tm-iri-e svg,.tm-e svg{filter:saturate(.62);}
+.tm-iri-b{margin-top:8px;}
+.tm-butai{background:none;padding:14px 0 6px;}
+.tm-narabi .tm-mono:nth-child(n){transform:none;}
+.tm-na{margin-top:8px;font-weight:500;}
+.jmap-moto{grid-column:1/-1;margin-top:0;}
+.tm-kekka p{word-break:keep-all;overflow-wrap:anywhere;}
+#asobi.art-body .tm-iri{border-top:0;padding-top:0;}
+.kan-more{gap:28px;}
+@media(min-width:801px){.tm-iri-t{font-size:28px;}#types~.art-refs{padding-left:10vw!important;padding-right:10vw!important;}#types~.art-refs>div{max-width:1100px!important;}#types~.goriyo{padding-left:max(10vw,calc(50vw - 550px));padding-right:max(10vw,calc(50vw - 550px));}#types~.goriyo p{max-width:760px;}}

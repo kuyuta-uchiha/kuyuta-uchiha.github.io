@@ -275,7 +275,7 @@ body .art-body{padding-top:28px;}
     }
     raf=requestAnimationFrame(f);
   }
-  function bun(t){return t.split('。').filter(Boolean).map(function(x){return '<span class="tm-bun">'+nw(x+'。')+'</span>';}).join('');}
+  function bun(t){return t.split('。').filter(Boolean).map(function(x){return '<span class="tm-bun">'+nw(x+'。').replace(/([ぁ-ん、])(?=[一-龥ァ-ヶ])/g,function(m,c,i,z){return z[i-1]==='、'||/[おご]/.test(c)?m:m+'<wbr>';})+'</span>';}).join('');}
   function kaku(k){T.textContent=k[2];P.innerHTML=bun(k[3]);H.innerHTML=k[4];H.querySelectorAll('a').forEach(function(x){x.href=x.getAttribute('data-u');});kao(k[1]);}
   function draw(){
     var k=kekka(kuki),c=IRO[k[0]];clearTimeout(timer);
