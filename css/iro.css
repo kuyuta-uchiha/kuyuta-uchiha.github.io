@@ -490,3 +490,7 @@ main .nigori li>p:not(.dn-t){text-wrap:balance;}
 .kq-c[hidden]{display:none;}
 /* 「秘湯を守る会の宿」などの名前が次の行に送られても、行の頭をそろえる */
 .booking-hoka:not(:has(br)){margin-left:-16px!important;text-indent:16px;}.booking-hoka:not(:has(br)) a{text-indent:0;}
+/* 角と線の太さを、ほかの箱にそろえる（浴衣・pH・入浴マナー・白くなる理由） */
+.kotae,.mikata,.te-chui,.erabu a,.ph-track,.ha-video{border-radius:2px;}.kotae,.foreigner-box,.erabu a{border-width:1px;}
+.filters{align-items:flex-start;}
+td a{display:inline-block;}

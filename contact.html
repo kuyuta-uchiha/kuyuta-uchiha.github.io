@@ -23,10 +23,12 @@ header{background:rgba(247,241,232,.95);border-bottom:1px solid rgba(28,16,8,.06
 .bread{padding:20px 48px;font-size:15px;color:var(--ink);}
 .bread a{color:var(--ink);text-decoration:none;}
 .bread span{margin:0 8px;opacity:.4;}
-.contact-wrap{max-width:720px;margin:0 auto;padding:40px 48px 100px;}
-.page-ey{font-size:15px;letter-spacing:6px;color:var(--ink);margin-bottom:12px;}
-.page-title{font-size:clamp(28px,5vw,44px);font-weight:700;margin-bottom:16px;}
-.page-sub{font-size:16px;line-height:2.6;color:var(--ink);margin-bottom:52px;}
+.bread{background:var(--cream);padding-left:max(48px,calc(50vw - 360px));}
+.page-hero{background:var(--cream);padding:32px 48px 44px;border-bottom:1px solid rgba(28,16,8,.12);}
+.page-hero-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;}.page-hero-in img{flex:none;width:96px;height:96px;}
+.page-hero-title{font-size:clamp(28px,5vw,44px);line-height:1.4;margin-bottom:16px;}
+.page-hero-lead{font-size:16px;line-height:2;color:#5a3e1a;}.ct-kanri{margin-top:12px;font-size:15px;color:#5a3e1a;}
+.contact-wrap{max-width:816px;box-sizing:border-box;margin:0 auto;padding:44px 48px 100px;}
 .form-group{margin-bottom:28px;}
 label{display:block;font-size:15px;letter-spacing:2px;color:var(--ink);margin-bottom:8px;}
 .required{color:var(--sage);margin-left:4px;}
@@ -48,10 +50,10 @@ select{cursor:pointer;appearance:none;}
 .done-back{display:inline-flex;align-items:center;gap:10px;margin-top:36px;padding:14px 32px;border:1px solid rgba(28,16,8,.2);border-radius:40px;text-decoration:none;color:var(--ink);font-size:15px;letter-spacing:2px;transition:all .2s;}
 .done-back:hover{border-color:var(--sage);color:var(--sage);}
 .contact-types{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
-.ct-card{padding:20px 24px;background:var(--bg2);border-radius:12px;border:1px solid rgba(28,16,8,.06);}
+.contact-types .ct-card{padding:18px 0;background:none;border:0;border-bottom:1px solid rgba(28,16,8,.12);border-radius:0;}
 .ct-title{font-size:15px;font-weight:500;margin-bottom:6px;}
 .ct-desc{font-size:15px;color:var(--ink);line-height:1.9;}
-@media(max-width:600px){.contact-wrap,.bread{padding-left:20px;padding-right:20px;}header{padding:0 20px;}.form-row{grid-template-columns:1fr;}.contact-types{grid-template-columns:1fr;}
+@media(max-width:600px){.contact-wrap,.bread,.page-hero{padding-left:6vw;padding-right:6vw;}.page-hero-in{display:block;}.page-hero-in img{display:block;margin:18px auto 0;}.contact-types{gap:0;}header{padding:0 20px;}.form-row{grid-template-columns:1fr;}.contact-types{grid-template-columns:1fr;}
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:16px 4px;background:none;border:none;margin-left:auto;}
   .nav-toggle span{display:block;width:22px;height:2px;background:#1c1008;border-radius:2px;transition:transform .3s,opacity .3s;}
   .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
@@ -95,7 +97,7 @@ select{cursor:pointer;appearance:none;}
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://yuzukan.net/"},{"@type":"ListItem","position":2,"name":"お問い合わせ","item":"https://yuzukan.net/contact.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ContactPage","name":"お問い合わせ","description":"「ここ、違うかも」に気づいたら、教えてください。記事の誤りのご指摘、掲載のご希望、広告のご連絡を、フォームからお送りいただけます。誤りは確かめたうえで直します。","url":"https://yuzukan.net/contact.html","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"}}
+{"@context":"https://schema.org","@type":"ContactPage","name":"お問い合わせ","description":"「ここ、違うかも」に気づいたら、教えてください。記事の誤りのご指摘、掲載のご希望、広告のご連絡を、フォームからお送りいただけます。誤りは確かめたうえで直します。","url":"https://yuzukan.net/contact.html","dateModified":"2026-12-27","publisher":{"@type":"Organization","name":"ゆずかん","url":"https://yuzukan.net"}}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3676871981324414"
      crossorigin="anonymous"></script>
@@ -111,12 +113,15 @@ select{cursor:pointer;appearance:none;}
   <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
 </header>
 <div class="bread"><a href="index.html">トップ</a><span>/</span>お問い合わせ</div>
+<section class="page-hero"><div class="page-hero-in">
+  <div><h1 class="page-hero-title">お問い合わせ</h1>
+  <p class="page-hero-lead">記事の<wbr class="m">まちが<wbr class="m">いのご指摘、<wbr class="m">掲載情報の<wbr class="m">変更、<wbr class="m">取材の<wbr class="m">ご依頼など、<wbr class="m">お気軽に<span class="owx">どうぞ。</span></p>
+  <p class="page-hero-lead">個人で<wbr class="m">運営しているため、<wbr class="m">お返事にお時間を<wbr class="m">いただくことが<wbr class="m">あります。</p>
+  <p class="ct-kanri">管理人　久由田 うちは</p></div>
+  <img src="img/yuzu-happy-mono.webp" alt="" width="96" height="96">
+</div></section>
 <div class="contact-wrap">
   <div id="formArea">
-    <div class="page-ey">CONTACT</div>
-    <div style="text-align:center;padding:16px 0 32px;"><img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" style="width:120px;"></div>
-    <h1 class="page-title">お問い合わせ</h1>
-    <p class="page-sub">記事の誤りのご指摘、掲載情報の変更連絡、取材依頼など、お気軽にどうぞ。個人運営のため、返信にお時間をいただく場合があります。<br><span style="font-size:15px;letter-spacing:2px;color:var(--ink);">管理人：久由田 うちは</span></p>
     <div class="contact-types">
       <div class="ct-card"><div class="ct-title">記事の誤り・情報更新</div><div class="ct-desc"><span class="ow">泉質（温泉の</span><wbr class="m">成分・性質）データ・施設情報の<wbr class="m">変更、<wbr class="m">誤字脱字などのご指摘は<wbr class="m">こちらから</div></div>
       <div class="ct-card"><div class="ct-title">施設・旅館の方へ</div><div class="ct-desc">掲載情報の<wbr class="m">変更・追加・削除の<wbr class="m">ご依頼は<wbr class="m">こちらから。<wbr class="m">迅速に対応します</div></div>

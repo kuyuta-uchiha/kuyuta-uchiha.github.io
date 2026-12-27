@@ -57,7 +57,7 @@ def article(yz, it, tpl):
     a, b = it["a"]["name"], it["b"]["name"]
     P = lambda xs: "\n".join(f'    <p class="art-p">{rich(x)}</p>' for x in xs)
     # 表のます目: ことばの切れ目で折る。「32,300」「94.5℃」の途中と、始めのかっこの後ろでは折らない
-    hanasanai = lambda t: re.sub(r"（?[0-9][0-9,.〜]*[0-9](?:℃|m|万?リットル|分|時間)?|（[^0-9<]|[^（）<>]）。", lambda m: ("<wbr>" if m[0][0] == "（" else "") + f'<span class="tani">{m[0]}</span>', t)
+    hanasanai = lambda t: re.sub(r"＋バス[0-9〜]+分|（黄金の湯）|（?[0-9][0-9,.〜]*[0-9](?:℃|m|万?リットル|分|時間)?|（[^0-9<]|[^（）<>]）。", lambda m: ("<wbr>" if m[0][0] in "（＋" else "") + f'<span class="tani">{m[0]}</span>', t)
     masu = lambda t: "".join(x if x.startswith("<") else hanasanai(x) for x in re.split(r"(<[^>]+>)", yz.kire(t)))
     rows = "\n".join(f'        <tr role="row"><td role="rowheader">{e(k)}</td><td role="cell">{masu(x)}</td><td role="cell">{masu(y)}</td></tr>' for k, x, y in it["table"])
     iku = "".join(f'      <a class="art-related-link" href="../{e(x["url"])}"><span>{e(x["name"])}へ行くなら</span><span class="art-related-link-arrow">→</span></a>\n' for x in (it["a"], it["b"]) if x.get("url"))

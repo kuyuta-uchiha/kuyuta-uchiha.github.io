@@ -975,7 +975,7 @@ def _midashi_ori(t, komaka=True):
 
 def _hyo_ori(t):
     """表の中の文。本文と同じ切れ目に、「・」「－」の後ろと、かっこの後ろを足す。"""
-    return re.sub(r"(?<=[^<>]{3}[・－-])(?=[^<>0-9]{3})|(?<=[^<>]{3}）)(?=[^<>、。）」]{3})", '<wbr class="m">', _midashi_ori(t))
+    return re.sub(r"(?<=[^<>]{3}[・－-])(?=[^<>0-9]{3})|(?<=[^<>]{3}）)(?=[^<>、。）」]{3})|(?<=[^<>]{3})(?=（)", '<wbr class="m">', _midashi_ori(t))
 
 
 # 段落の終わりで、前から離してよい所の後ろに来ることば（ひらがなで始まるもの）
@@ -1062,7 +1062,7 @@ def build_midashi(add):
                     body[i] = re.sub(r"(<li>)((?:(?!</?li>|<ul)[\s\S])+?)(</li>)",
                                      lambda m: m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _midashi_ori(q[2]), m[2]) + m[3] if "<strong" in m[2] else m[0], body[i])
                 # 表の中（泉質名・場所・適応症など）。長い泉質名は「・」や「－」の後ろでも折る
-                if p.startswith(("articles/", "onsen-")) and p != "onsen-list.html" or p in ("faq.html", "gensen-kakehagashi.html"):
+                if p.startswith(("articles/", "onsen-")) and p != "onsen-list.html" or p in ("faq.html", "gensen-kakehagashi.html", "yuzukan-kun.html"):
                     body[i] = re.sub(r"(<t[dh][^>]*>)((?:(?!</?t[dh]|<t[rd]|<table|<ul|<p\b|<div)[\s\S])+?)(</t[dh]>)",
                                      lambda m: m[1] + re.sub(r"(^|>)([^<>]{7,})", lambda q: q[1] + _hyo_ori(q[2]), m[2]) + m[3], body[i])
                 # 全ページの下の注意書き
@@ -1128,7 +1128,7 @@ def matome_ow(add):
 def nagai(t):
     """60字より長い段落は、ことばの途中でも折ってよい（2026-12-27 本人が了承）。折り目の印と囲みを外し、行をいっぱいまで使う（css/iro.css の「長い本文」）。見出し・短い文・行き方は、いままでどおり折らない"""
     def f(m):
-        if 'class="m"' not in m[2] and 'class="ow' not in m[2] or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 60:
+        if "lead" in m[1] or 'class="m"' not in m[2] and 'class="ow' not in m[2] or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 60:
             return m[0]
         x, mae = m[2].replace('<wbr class="m">', ""), None
         while x != mae:
@@ -1150,7 +1150,7 @@ def nagai(t):
     def kakko(m):   # Safari は、折り目の印の無い文で、開きかっこのすぐ後ろを折ることがある（2026-12-27 全ページで48か所）
         if 'class="m"' in m[2] or 'class="ow"' in m[2] or len(re.sub(r"<[^>]+>", "", m[2])) <= 30:
             return m[0]
-        return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"(?:[^「」『』（）、。&]?[、。])?[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|[^「」『』（）、。&]{2}[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
+        return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"(?:[^「」『』（）、。&]{0,4}[、。])?[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|[^「」『』（）、。&]{2}[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
     t = re.sub(r"(<(p)(?: [^>]*)?>)((?:(?!</?(?:p|li|ul|div)\b)[\s\S])*?)(</\2>)", lambda m: kakko([m[0], m[1], m[3], m[4]]), t)
 
     def sukima(m):   # 横に並べる箱（質問の見出し・関連リンク）の中に囲みがあると、ことばの間があく。囲みだけ外す（折り目の印は残す）
