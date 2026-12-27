@@ -56,7 +56,7 @@ def _date(d):
     return f"{y}年{int(m)}月{int(dd)}日"
 
 
-KOKO = '        <p class="iki-koko"><b class="ph">ここから下は、</b><b class="ph">広告ではありません。</b></p>\n'
+KOKO = '        <p class="iki-koko"><b class="ph">次の案内は、</b><b class="ph">広告ではありません。</b></p>\n'
 
 
 def build(yz):

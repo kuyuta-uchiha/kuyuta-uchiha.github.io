@@ -216,3 +216,6 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-aji:has(img){display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-items:center;}
 .tb-aji:has(img)>p{grid-column:1/-1;}
 .tb-aji img{width:96px;height:96px;border-radius:50%;margin:6px 0 4px;}
+/* 夜の場面のすぐ後に朝が来るときは、墨から明けていく（2026-12-27） */
+.tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#6b5341 74px,#dcc4a8 136px,#f3e6d3 210px,#f7f1e8);}
+.tb-yoru:not(.asa)+.tb-yoru.asa .tb-s{padding-top:232px;}

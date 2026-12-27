@@ -66,8 +66,7 @@ def _ten(g):   # 雪の上を歩いてきて、こちらを見るテン
     _ke(g, ((190, 206, 6, 3), (212, 204, 6, 3), (234, 206, 6, 3), (204, 222, 6, 2), (228, 224, 6, 2), (296, 212, 6, -5), (312, 196, 5, -6), (300, 226, 7, -5)))
 
 
-def _saru(g):   # 目をとじて、湯につかる猿
-    K, F = "#e9e0cc", "#d9a48c"
+def _saru(g, K="#e9e0cc", F="#d9a48c"):   # 目をとじて、湯につかる猿
     g.p("M108 372Q104 300 150 284H254Q298 300 292 372Z", K, INK, 2)
     g.p("M126 236Q112 226 112 242Q116 258 132 256ZM276 236Q290 226 290 242Q286 258 270 256Z", F, INK, 1.8)
     g.p("M201 164Q258 164 274 216Q284 262 262 292Q240 316 201 316Q162 316 140 292Q118 262 128 216Q144 164 201 164Z", K, INK, 2)
@@ -76,6 +75,14 @@ def _saru(g):   # 目をとじて、湯につかる猿
     g.p("M197 256q-3 4 1 6M205 256q3 4 -1 6M186 274Q201 282 216 274", "none", INK, 2)
     g.p("M166 252q6 4 10 2M236 252q-6 4 -10 2", "none", "#b87d66", 1.6)
     _ke(g, ((160, 186, 3, -5), (182, 176, 2, -5), (206, 172, 1, -5), (230, 180, -2, -5), (248, 196, -3, -5), (138, 220, -1, 6), (262, 222, 1, 6), (140, 270, 2, 6), (262, 268, -2, 6), (170, 302, 3, 4), (230, 302, -3, 4), (130, 320, 1, 7), (270, 322, -1, 7), (200, 326, 0, 6)), 1.4, "#8d7f66")
+
+
+def yudanaka(g):   # 雪の谷で、湯につかるニホンザル
+    okuhida(g)
+
+
+def yudanaka_ato(g):
+    okuhida_ato(g, "#a98f6c", "#cf8470")
 
 
 def kinugawa(g):   # はるか下に川。上に、細いつり橋と、渡る人
@@ -206,8 +213,8 @@ def okuhida(g):   # 湯だまりに入る、白い猿。まわりは雪
     g.mori(248, 9, (36, 62), (300, 400), "#5d5a46")
 
 
-def okuhida_ato(g):
-    _saru(g)
+def okuhida_ato(g, *iro):
+    _saru(g, *iro)
     g.p("M84 350Q200 326 316 350Q330 410 200 410T84 350Z", "#ece6d6")
     g.p("M96 352Q200 330 304 352", "none", "#fffdf6", 2.6)
     for _ in range(26):
@@ -412,27 +419,6 @@ def yamaga(g):   # 頭にのせる、和紙の灯籠。夜の明かり
     for x in (98, 302):
         g.p(f"M{x} 190V232", "none", "#a4512f", 2.6)
         g.p(f"M{x - 6} 232H{x + 6}L{x + 9} 262H{x - 9}Z", "#a4512f", INK, 1.2)
-
-
-def yudanaka(g):   # 手もとに、実ったりんごの枝。遠くに湯けむりの町
-    _hikui(g, 176)
-    g.p("M-10 268Q200 250 410 272V410H-10Z", "#a9a077")
-    for x, w in ((60, 44), (112, 52), (176, 46), (234, 56), (300, 46)):
-        g.p(f"M{x} 286V258H{x + w}V286Z", "#d9c19a", INK, 1.2)
-        g.p(f"M{x - 7} 260L{x + 9} 244H{x + w - 9}L{x + w + 7} 260Z", "#5a5148", INK, 1.2)
-        g.p(f"M{x + w / 2 - 5:.0f} 280v-12h10v12Z", "#f0c877")
-    for x, h in ((104, 66), (222, 84), (322, 62)):
-        g.kemuri(x, 246, h, .95, 11)
-    g.p("M410 20Q300 34 214 66Q130 96 70 84", "none", INK, 13)
-    g.p("M410 20Q300 34 214 66Q130 96 70 84", "none", "#6b4f35", 9.5)
-    for d in ("M300 38Q286 66 284 92", "M206 70Q204 92 196 108", "M118 90Q112 106 108 118"):
-        g.p(d, "none", "#6b4f35", 4)
-    for x, y, a in ((330, 62, 20), (262, 34, -30), (240, 84, 30), (168, 62, -24), (150, 104, 24), (90, 66, -30), (66, 104, 30), (366, 44, 200), (346, 12, -20), (22, 78, 10)):
-        g.o.append(f'<path transform="translate({x} {y}) rotate({a})" d="M-24 0Q0 -17 26 0Q0 17 -24 0ZM-24 0H20" fill="#6f7a4d" stroke="{INK}" stroke-width="1.4"/>')
-    for x, y, r in ((284, 134, 47), (192, 146, 43), (104, 154, 40)):
-        g.p(f"M{x} {y - r * .72:.0f}Q{x + r * .5:.0f} {y - r * 1.12:.0f} {x + r:.0f} {y - r * .3:.0f}Q{x + r * 1.04:.0f} {y + r * .6:.0f} {x + r * .34:.0f} {y + r * .98:.0f}Q{x} {y + r * .86:.0f} {x - r * .34:.0f} {y + r * .98:.0f}Q{x - r * 1.04:.0f} {y + r * .6:.0f} {x - r:.0f} {y - r * .3:.0f}Q{x - r * .5:.0f} {y - r * 1.12:.0f} {x} {y - r * .72:.0f}Z", "#b04a35", INK, 2)
-        g.p(f"M{x - r * .62:.0f} {y - r * .3:.0f}q-6 {r * .4:.0f} 4 {r * .7:.0f}", "none", "#eab99f", 5)
-        g.p(f"M{x} {y - r * .7:.0f}q3 -10 -1 -20", "none", INK, 3)
 
 
 def shibu(g):   # 外湯の木の戸と、手もとの湯鍵
@@ -867,6 +853,6 @@ def sukawa(g):   # 目の高さに咲く、高原の花
     _oku(g, "hana", 200, 326, 2.7)
 
 
-E = {f.__name__: f for f in (kinugawa, natsuse, namari, oigami, myoken, sakunami, okuhida, asahidake, tokachidake, manza, jigoku, yugawara, namerikawa, akiu, iizaka, yamashiro, yuda, konpira, yamaga, yudanaka, shibu, nagayu, hijiori, semi, sakihana, shimobe, hitoyoshi, asamushi, wakura, hirayama, sujiyu, amihara, hinoemata, totsukawa, masutomi, shikotsu, shirahone, matsunoyama, kirishima, ureshino, yachi, nakanosawa, fukiage, kakeyu, dokusawa, hanamaki, yunotsu, nakabusa, sukawa)}
-ATO = {"okuhida": okuhida_ato}   # 湯船の上にかさねるもの
+E = {f.__name__: f for f in (yudanaka, kinugawa, natsuse, namari, oigami, myoken, sakunami, okuhida, asahidake, tokachidake, manza, jigoku, yugawara, namerikawa, akiu, iizaka, yamashiro, yuda, konpira, yamaga, yudanaka, shibu, nagayu, hijiori, semi, sakihana, shimobe, hitoyoshi, asamushi, wakura, hirayama, sujiyu, amihara, hinoemata, totsukawa, masutomi, shikotsu, shirahone, matsunoyama, kirishima, ureshino, yachi, nakanosawa, fukiage, kakeyu, dokusawa, hanamaki, yunotsu, nakabusa, sukawa)}
+ATO = {"okuhida": okuhida_ato, "yudanaka": yudanaka_ato}   # 湯船の上にかさねるもの
 SOETE = {"myoken", "sakunami"}   # いまの小物（弁当・お団子）を、手前にそえる所

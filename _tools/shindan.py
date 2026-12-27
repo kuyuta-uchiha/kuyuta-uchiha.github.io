@@ -326,8 +326,12 @@ def build(yz):
     ken = {en["url"]: en["pref"] for en in yz.onsen_entries()}
     def jikan(m):
         g = iki.michi_gyo(ik.get(m[1], {}))
+        sk = ik.get(m[1], {}).get("saki", "")   # 駅から先。上の行の駅から続く時だけ。上の行が無い町は、これだけを出す
+        eki = re.sub(r"<[^>]+>", "", "".join(g)) if g else ""
+        sk = sk if not g or sk.startswith("駅から") or (re.match(r"[^、]*?駅", sk) and re.match(r"[^、]*?駅", sk)[0] in eki) else ""
+        nw = "<wbr>".join(f'<span class="nw">{x}</span>' for x in re.findall(r"[^、]+、?", sk))
         m = [re.sub(r"(?:<small class=\"kp\">[^<]*</small>)?</b>(?:<small class=\"kp\">[^<]*</small>)?", f'<small class="kp">{ken["onsen-" + m[1] + ".html"]}</small></b>', m[0], count=1)]
-        return m[0][:-len("</a></li>")] + (f'<small class="kj"><span class="nw">{g[0]}{g[1]}</span><wbr><span class="nw">{g[2]}</span></small>' if g else "") + "</a></li>"
+        return m[0][:-len("</a></li>")] + (f'<small class="kj"><span class="nw">{g[0]}{g[1]}</span><wbr><span class="nw">{g[2]}</span></small>' if g else "") + (f'<small class="kj">{nw}</small>' if nw else "") + "</a></li>"
     i, j = top.index('<div class="kisetsu"'), top.index("</div>\n  </div>", top.index('<div class="kisetsu"'))
     top = top[:i] + re.sub(r'<a href="onsen-([a-z-]+)\.html">(?:(?!</a>).)*</a></li>', jikan, top[i:j], flags=re.S) + top[j:]
     yz.write("index.html", top)

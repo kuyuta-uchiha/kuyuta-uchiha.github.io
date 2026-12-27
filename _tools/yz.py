@@ -390,7 +390,7 @@ SHINDAN_HERO = {
 
 
 # 選ぶ記事の題名の下に置く、町の絵（絵のファイル, 添える名前）。その記事に載せている町だけ
-KIJI_E = {"articles/fuyu-onsen.html": ("onsen-ginzan", "銀山温泉"), "articles/nigoriyu.html": ("iou-sen", ""),
+KIJI_E = {"articles/fuyu-onsen.html": ("onsen-ginzan", "銀山温泉"), "articles/nigoriyu.html": ("onsen-zao", "蔵王温泉"),
           "articles/tokyo-2jikan.html": ("onsen-ikaho", "伊香保温泉"), "articles/hitori-onsen.html": ("onsen-shima", "四万温泉")}
 
 
@@ -849,7 +849,9 @@ def _komakaku(g):
                 or not re.match(r"[ぁ-ん]", a) or re.match(r"[\s、。」）｜|ーっゃゅょん]|(?:いる|いま|ある|あり|こと|もの|とき|ため|よう|ところ|ほど|くだ|しま|なる|なり|なっ|おり|ごろ|まし|ませ|です|みる|くる|きま|しれ|ごる)", b) or a in "おごっ":
             continue
         out, mae = out + g[mae:i] + '<wbr class="m">', i
-    return out + g[mae:]
+    # まだ9文字より長いかたまりは、「果樹園で」「硫黄が」のような、名詞と助詞のあとで折れるようにする
+    kire = lambda x: re.sub(r"(?<=[一-龥ァ-ヴ][でにをがはへもや])(?=[ぁ-ん一-龥ァ-ヴ][^、。]{2})(?!いる|ある|する|なる|して|した|しい|よる|よっ|とも)", '<wbr class="m">', x) if len(x) > 9 and not re.search("[「『（<&]", x) else x
+    return '<wbr class="m">'.join(kire(x) for x in (out + g[mae:]).split('<wbr class="m">'))
 
 
 def _midashi_ori(t, komaka=True):
