@@ -258,13 +258,15 @@ def build(yz):
                 return f'<img class="list-e maru" src="../img/maru/{na}.{x}" alt="" width="84" height="84" loading="lazy" decoding="async">'
         assert not os.path.exists(os.path.join(yz.ROOT, f"img/hero/{na}.webp")), f"img/maru/{na}.webp が無い。python3 _tools/maru.py を動かす"
         return ""
+    # 絵の横のせまい幅でも、最後の1〜2文字だけ次の行に落ちないように、切ってよい所を決めておく
+    oru = lambda t: re.sub(r"(温泉と|って|ちがいを|のは、|ときは)(?=[^<]{3})", r"\1<wbr>", t)
     def item(href, tag, title, desc, ga=False):
         title = title.split("——")[0]   # 一覧では短い題だけ。「——」の後ろは記事の題名にある
         g = e_no(href)
         d = f'<p class="art-item-desc">{e(mijikaku(desc))}</p>' if desc else ""
         if g and not ga:
-            return f'<a class="art-item s" href="{href}"><p class="art-item-title">{mato(title)}</p><div class="yoko">{d}{g}</div></a>'
-        return f'<a class="art-item{" e" if g else ""}" href="{href}"><p class="art-item-title">{mato(title)}</p>{d}{g}</a>'
+            return f'<a class="art-item s" href="{href}"><p class="art-item-title">{oru(mato(title))}</p><div class="yoko">{d}{g}</div></a>'
+        return f'<a class="art-item{" e" if g else ""}" href="{href}"><p class="art-item-title">{oru(mato(title))}</p>{d}{g}</a>'
     h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"], True) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html", "yu-no-iro.html"}   # 湯の色あそびは、いちばん上に大きな入口がある

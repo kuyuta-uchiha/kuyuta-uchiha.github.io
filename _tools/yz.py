@@ -484,7 +484,7 @@ ONSEN_E = {
     "naruko": "こけし",
 } | (ONSEN_E_IMG := {   # 線画の道具で描いた、イメージの絵（実景の写しではない）。絵の下に「絵はイメージ」と出す
     "nagayu": "湯を飲む所",
-    "atami": "來宮神社の大楠",
+    "atami": "江戸へ運ぶ湯の樽",
     "manza": "森の池への木道",
     "shirahone": "川がつらぬいた岩",
     "totsukawa": "湖のおしどり",
@@ -498,7 +498,7 @@ ONSEN_E = {
     "okuhida": "囲炉裏の火",
     "matsunoyama": "雪の山里",
     "kirishima": "温泉で蒸す、昼",
-    "ureshino": "うれしの茶の畑",
+    "ureshino": "温泉湯どうふ",
     "jigoku": "一心行の大桜",
     "masutomi": "紅葉の渓谷",
     "asahidake": "旭岳のロープウェイ",
@@ -510,7 +510,7 @@ ONSEN_E = {
     "amihara": "森のつり橋",
     "namari": "深い岩の湯",
     "natsuse": "神社の先のつり橋",
-    "hijiori": "昔の郵便局",
+    "hijiori": "朝市の山菜",
     "namerikawa": "滝と、一軒宿",
     "semi": "源泉の湯気",
     "aone": "雪の灯ろう",
@@ -940,6 +940,7 @@ def _midashi_ori(t, komaka=True):
     if komaka:
         out = '<wbr class="m">'.join(_komakaku(g) for g in out.split('<wbr class="m">'))
     out = out.replace('か<wbr class="m">所', "か所")
+    out = re.sub(r"<wbr class=\"m\">(?=（[ぁ-ん]{2,6}）)", "", out)   # 「湯治／（とうじ）は」のように、読みがなの前では切らない
     # 1〜2文字だけのかたまりを作らない
     segs = out.split('<wbr class="m">')
     keep = [segs[0]]

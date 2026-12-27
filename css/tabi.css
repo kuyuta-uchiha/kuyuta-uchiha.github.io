@@ -95,7 +95,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 /* もっと知りたい人へ */
 .tb-tsugi{padding-top:0;padding-bottom:88px;}
 .tb-tsugi a{display:flex;gap:18px;align-items:center;color:#1c1008;text-decoration:none;}
-.tb-tsugi img{width:112px;height:112px;flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+.tb-tsugi img{width:84px;height:84px;flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
 .tb-tsugi small{display:block;font-size:15px;line-height:1.7;color:#5a3e1a;}
 .tb-tsugi b{display:block;font-size:21px;font-weight:500;line-height:1.7;letter-spacing:.06em;margin:2px 0 6px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;}
 .tb-tsugi i{font-style:normal;font-size:16px;line-height:1.8;}
