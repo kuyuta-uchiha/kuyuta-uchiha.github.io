@@ -563,7 +563,7 @@ ONSEN_E = {
     "myoken": "明治の木の駅",
     "fukiage": "浜に上がるウミガメ",
     "akiu": "秋保大滝",
-    "asamushi": "湯の島",
+    "asamushi": "足湯と、夕日の島",
     "kakeyu": "湯を教える鹿",
     "sakunami": "川へおりる階段",
     "shimobe": "川をながめるほうとう",
