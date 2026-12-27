@@ -21,13 +21,15 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=17">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=18">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
           'addEventListener("hashchange",f);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');'
           'if(a&&a.hash==location.hash)setTimeout(f,0)});f()})()</script>')
 
+
+MADO = False   # 大きい丸窓の絵（img/kei/onsen-*.svg）を町のページに出すか。2026-12-27 本人の了承で外した。True にして build すると64か所に戻る
 
 def load(yz):
     return {k: v for k, v in json.loads(yz.read("_tools/tabi.json")).items() if not k.startswith("_")}
@@ -369,8 +371,8 @@ def _narabe(yz, x, k, v, ko, nue):
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
     o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _chu(ko[a_p])))}'
-             + (f'<div class="tb-mado">{re.sub(r"<small>.*?</small>", "<small>絵はイメージ</small>", _maru(yz, k, v, x))}</div>' if k in yz.ONSEN_E_IMG else "")   # 線画を先頭に置いた町の、丸窓の絵と一言
-             + (f'<div class="tb-aji"><p>この町の味</p>{aji.img(k)}<b>{_ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section></div>")
+             + (f'<div class="tb-mado">{re.sub(r"<small>.*?</small>", "<small>絵はイメージ</small>", _maru(yz, k, v, x))}</div>' if MADO and k in yz.ONSEN_E_IMG else "")   # 線画を先頭に置いた町の、丸窓の絵と一言
+             + (f'<div class="tb-aji{" ari" if aji.img(k) else ""}"><p>この町の味</p>{aji.img(k)}<b>{_ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section></div>")
     # 日が暮れたら
     if v["yoru"]:
         y = v["yoru"]
