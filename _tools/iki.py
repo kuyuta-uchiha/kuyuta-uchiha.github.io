@@ -39,7 +39,7 @@ def michi_gyo(v):
 
 
 def _bun(t):
-    """3つ以上の文が続くときは、1文ずつ間をあける（寝る前に、目で拾えるように）。かっこや「」の中の「。」では切らない。"""
+    """2つ以上の文が続くときは、1文ずつ間をあける（寝る前に、目で拾えるように。1文めだけ少し太い＝css/iro.css）。かっこや「」の中の「。」では切らない。"""
     f, k, x = [], 0, ""
     for c in t:
         x += c
@@ -48,7 +48,7 @@ def _bun(t):
             f.append(x)
             x = ""
     f += [x] if x else []
-    return e(t) if len(f) < 3 else "".join(f'<span class="iki-b">{e(q)}</span>' for q in f)
+    return e(t) if len(f) < 2 else "".join(f'<span class="iki-b">{e(q)}</span>' for q in f)
 
 
 def _date(d):

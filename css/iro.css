@@ -533,3 +533,8 @@ td a{display:inline-block;}
 #asobi.art-body .tm-iri{border-top:0;padding-top:0;}
 .kan-more{gap:28px;}
 @media(min-width:801px){.tm-iri-t{font-size:28px;}#types~.art-refs{padding-left:10vw!important;padding-right:10vw!important;}#types~.art-refs>div{max-width:1100px!important;}#types~.goriyo{padding-left:max(10vw,calc(50vw - 550px));padding-right:max(10vw,calc(50vw - 550px));}#types~.goriyo p{max-width:760px;}}
+/* 字の強弱（2026-12-27）：本文は500、出典と注意書きは400で静かに引く。体の注意（.tb-kotowari）は500のまま */
+.art-refs li,.art-refs-list li,.goriyo p,.jmap-moto,.iki-src,.iki-yado-s,.art-note,.ft-chu p,.sec-lead,.kisetsu-s,.tm-iri-d{font-weight:400;}
+@media(max-width:800px){.tobu{display:none!important;}}   /* スマホでは「地方・泉質・近さでしぼる」と重なるので出さない */
+.art-refs p:not(:first-child),.art-disc,.iki-yoyaku small,.iki-yoyaku span{font-weight:400;}
+.yu-hajime li{padding:16px 0;}.yu-hajime span{font-weight:400;color:#1c1008;}
