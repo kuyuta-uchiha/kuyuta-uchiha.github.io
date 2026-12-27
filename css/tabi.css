@@ -238,3 +238,17 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa))::after{-webkit-mask-image:linear-gradient(#000 calc(100% - 130px),transparent);mask-image:linear-gradient(#000 calc(100% - 130px),transparent);}
 /* 休みや通行止めは、楽しみの文と分けて小さく（2026-12-27） */
 .tb-chu{display:block;margin-top:16px;font-size:15px;line-height:1.8;color:#5a3e1a;}
+/* 湯の色の扉（2026-12-27 本人の了承で10か所から）。診断の結果の画面（#ippaku）には出さない */
+.tb-yuiro,.tb-iro{display:none;}
+main.tabi .tb-tobira.yu{--mizu:clamp(206px,27svh,250px);background:#f7f1e8;}
+main.tabi .tb-tobira.yu .tb-in{min-height:clamp(730px,calc(100svh - 40px),836px);}main.tabi .tb-tobira.yu .tb-in::after{content:none;}
+main.tabi .yu .tb-yuiro{display:block;position:absolute;left:0;bottom:0;width:100%;height:var(--mizu);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);}
+main.tabi .tb-tobira.yu::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,#fff);}
+main.tabi .tb-tobira.yu{z-index:0;}
+main.tabi .yu .onsen-fig{bottom:calc(var(--mizu) - 20px);}
+main.tabi .yu .onsen-fig img{height:clamp(200px,28svh,250px);}
+main.tabi .yu .onsen-fig figcaption{right:24px;bottom:-48px;text-align:right;letter-spacing:.06em;line-height:1.5;color:#1c1008;}
+main.tabi .yu .onsen-fig figcaption:has(small){bottom:-70px;}
+main.tabi .yu .tb-iro{display:block;position:absolute;z-index:1;left:6vw;bottom:56px;margin:0;font-size:18px;letter-spacing:.08em;line-height:1.7;color:#1c1008;}
+main.tabi .yu .tb-iro small{display:block;font-size:15px;letter-spacing:.04em;}
+@media(min-width:900px){main.tabi .tb-tobira.yu{--mizu:200px;}main.tabi .tb-tobira.yu .tb-in{min-height:clamp(750px,calc(100svh - 74px),840px);}main.tabi .yu .onsen-fig img{height:auto;max-height:42svh;}main.tabi .yu .onsen-fig figcaption{left:auto;right:0;}main.tabi .yu .tb-iro{left:max(28px,calc(50% - 540px));}}

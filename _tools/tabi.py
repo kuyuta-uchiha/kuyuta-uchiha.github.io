@@ -21,13 +21,22 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=18">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=19">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
           'addEventListener("hashchange",f);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');'
           'if(a&&a.hash==location.hash)setTimeout(f,0)});f()})()</script>')
 
+
+def _yuiro(v):
+    """扉の下にひろがる、その町の湯の色。色は、ページに根拠の文（konkyo の yuiro）がある町だけに付ける。"""
+    if not v.get("yuiro"): return ""
+    a, c = v["yuiro"]["c"]
+    return (f'<svg class="tb-yuiro" viewBox="0 0 390 262" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="yuiro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{c}"/></linearGradient></defs>'
+            '<path d="M0 22C60 14 110 14 170 21S300 29 390 18V262H0Z" fill="url(#yuiro)"/><g fill="none" stroke-linecap="round"><path d="M0 22C60 14 110 14 170 21S300 29 390 18" stroke="#1c1008" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>'
+            '<g stroke="#fffdf6" stroke-opacity=".8" stroke-width="1.3">' + "".join(f'<path d="{d}" vector-effect="non-scaling-stroke"/>' for d in ("M30 58q30-7 60 0t60 0", "M96 84q26-6 52 0t52 0", "M252 178q30-6 60 0t52 0")) + '</g></g></svg>'
+            f'<p class="tb-iro">{html.escape(v["yuiro"]["n"])}<small>色はイメージ</small></p>')
 
 MADO = False   # 大きい丸窓の絵（img/kei/onsen-*.svg）を町のページに出すか。2026-12-27 本人の了承で外した。True にして build すると64か所に戻る
 
@@ -352,7 +361,7 @@ def _narabe(yz, x, k, v, ko, nue):
     kun = yz.gotochi_tag(x["region"])
     o = [f'<!--yz:tabi--><main class="tabi" data-tb="{nue},{len(ko)}">']
     # 扉
-    o.append(f'<div class="tb-tobira{" e" if fig else ""}" style="--ji:{len(name)}"><div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
+    o.append(f'<div class="tb-tobira{" e" if fig else ""}{" yu" if v.get("yuiro") else ""}" style="--ji:{len(name)}">{_yuiro(v)}<div class="tb-in">{P(h1[0])}<p class="tb-yomi">{e(_yomi(yz, k))}</p><p class="tb-kotoba">'
              + "<br>".join(e(c) for c in v["kotoba"]) + f'</p><p class="tb-chi">{e(tokoro(re.sub("<[^>]+>", "", ko[loc[0]])))}</p>'
              + ("".join(P(i) for i in fig) or _maru(yz, k, v, x)) + "</div></div>")
     # 気分
@@ -466,7 +475,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []) + ([v["maru"]["h_moto"]] if v.get("maru") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([c["yuiro"]] if v.get("yuiro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []) + ([v["maru"]["h_moto"]] if v.get("maru") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er
