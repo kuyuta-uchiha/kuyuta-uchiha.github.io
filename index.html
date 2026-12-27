@@ -76,7 +76,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-q-sub{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.7;letter-spacing:.08em;margin:10px 0 28px;}
 .hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:#8a3a1a;color:#f7f1e8;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
 .hero-cta:hover{background:#a04420;}
-.hero-michi{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f7f1e8;font-size:16px;font-weight:500;letter-spacing:.06em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
+.hero-michi{display:flex;flex-wrap:wrap;gap:0 clamp(8px,4.6vw,28px);margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f7f1e8;font-size:16px;font-weight:500;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 @keyframes heroBg{from{opacity:0;}to{opacity:1;}}

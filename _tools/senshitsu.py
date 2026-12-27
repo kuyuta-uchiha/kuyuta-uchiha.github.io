@@ -199,6 +199,9 @@ def build(yz):
 
     SHIRO = set(re.findall(r"onsen-[a-z-]+\.html", yz.read("articles/hakudaku-riyu.html"))) - {"onsen-list.html"}
 
+    ERABU = [("articles/tokyo-2jikan", "東京から2時間の温泉"), ("articles/nigoriyu", "にごり湯の温泉地"), ("articles/fuyu-onsen", "冬に行きたい温泉")]
+    ERA = {u: set(re.findall(r'"url":\s*"https://yuzukan\.net/(onsen-[a-z-]+\.html)"', yz.read(u + ".html"))) for u, _ in ERABU}
+
     def yomu(s, url):
         b = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style|header|footer|aside)\b.*?</\1>|<!--yz:sen-->.*?<!--/yz:sen-->|<!--yz:gotochi-->.*?<!--/yz:gotochi-->", "", s))
         hit = [(os.path.normpath("articles/" + u), n) for p, u, n in YOMU if re.search(p, b)][:2]
@@ -216,6 +219,10 @@ def build(yz):
         # 「白い温泉は、なぜ白い？」で紹介している町からは、その記事へ戻れるようにする
         if url in SHIRO:
             hit = hit[:2] + [("articles/hakudaku-riyu", "温泉が白くなる理由")]
+        # えらぶ記事に載せている町からは、必ずその記事へ戻れるようにする（載せている町は、記事の ItemList で見る）
+        for u, n in ERABU:
+            if url in ERA[u] and u not in [x for x, _ in hit]:
+                hit = [x for x in hit if x[0] != "articles/senshitsu-kankaku"] + [(u, n)]
         return "<br>あわせて読む: " + " ／ ".join(f'<a href="{u}.html" {LINK}>{n}</a>' for u, n in hit)
 
     visits = {v["page"]: v for v in json.loads(yz.read("_tools/visits.json"))["visits"]}

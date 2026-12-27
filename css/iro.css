@@ -287,8 +287,9 @@ h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>
 /* 診断の「ほかのタイプ」: 幅のそろった一覧。左にタイプ、右に泉質 */
 .sen-list.gyo{display:block;border-top:1px solid rgba(28,16,8,.12);margin-bottom:28px;}
 .sen-list.gyo a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;width:100%;min-height:52px;padding:11px 0;border:0;border-bottom:1px solid rgba(28,16,8,.12);border-radius:0;background:none;font-size:16px;}
-.sen-list.gyo a small{white-space:nowrap;margin:0 0 0 auto;font-size:15px;}
-.sen-list.gyo a small::after{content:'→';content:'→' / '';margin-left:10px;color:#7a5a2a;}
+.sen-list.gyo a{position:relative;display:block;padding:12px 34px 12px 0;line-height:1.6;}
+.sen-list.gyo a small{display:block;margin:0;font-size:15px;}
+.sen-list.gyo a::after{content:'→';content:'→' / '';position:absolute;right:2px;top:50%;transform:translateY(-50%);color:#7a5a2a;}
 /* くらべる記事の早見表: ことばの途中で折らない。スマホでは項目名を上の行に出し、2つの温泉地を広く並べる */
 .art-table-3 td{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap;}
 @media(max-width:800px){
@@ -387,3 +388,4 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .art-cta-title{color:#1c1008;font-size:22px;font-weight:500;line-height:1.7;}
 .art-cta-btns{gap:10px;}
 .art-cta-btns a,.art-cta-btns a:first-child{flex:1 1 240px;min-height:58px;box-sizing:border-box;padding:6px 8px;background:#fff;border:1px solid var(--shu);border-radius:2px;color:var(--shu);font-size:17px;}
+.nwx{display:inline-block;white-space:nowrap;}

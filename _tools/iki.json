@@ -145,17 +145,17 @@
   "src_name": "青森県観光情報サイト",
   "src2": "https://www.asamushi.com/access/",
   "src2_name": "浅虫温泉「アクセス」",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "toku": {
    "lab": "東京から",
-   "t": "東京から新青森駅までは、東北新幹線で約3時間です。",
-   "src": "https://aomori-tourism.com/access/index_1_1_10.html",
-   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」"
+   "t": "東京から新青森駅までは、東北新幹線で約3時間〜3時間20分です。",
+   "src": "https://timetables.jreast.co.jp/2701/train/125/129141.html",
+   "name": "JR東日本 時刻表「はやぶさ21号」（2027年1月）"
   },
   "tokyo": [
    "東京",
    "新青森駅",
-   "約3時間"
+   "約3時間〜3時間20分"
   ],
   "yado": [
    "https://www.asamushi.com/",
@@ -172,17 +172,17 @@
   "src_name": "酸ヶ湯温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "toku": {
    "lab": "東京から",
-   "t": "東京から新青森駅までは、東北新幹線で約3時間です。",
-   "src": "https://aomori-tourism.com/access/index_1_1_10.html",
-   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」"
+   "t": "東京から新青森駅までは、東北新幹線で約3時間〜3時間20分です。",
+   "src": "https://timetables.jreast.co.jp/2701/train/125/129141.html",
+   "name": "JR東日本 時刻表「はやぶさ21号」（2027年1月）"
   },
   "tokyo": [
    "東京",
    "新青森駅",
-   "約3時間"
+   "約3時間〜3時間20分"
   ],
   "yado": [
    "https://sukayu.jp/",
@@ -199,12 +199,12 @@
   "src_name": "不老ふ死温泉「アクセス」",
   "src2": "",
   "src2_name": "",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "toku": {
    "lab": "東京から",
-   "t": "東京から新青森駅までは、東北新幹線で約3時間です。観光列車のリゾートしらかみに乗りかえて、ウェスパ椿山駅まで約3時間です。走る日は、先にお確かめください。",
-   "src": "https://aomori-tourism.com/access/index_1_1_10.html",
-   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」",
+   "t": "東京から新青森駅までは、東北新幹線で約3時間〜3時間20分です。観光列車のリゾートしらかみに乗りかえて、ウェスパ椿山駅まで約3時間です。走る日は、先にお確かめください。",
+   "src": "https://timetables.jreast.co.jp/2701/train/125/129141.html",
+   "name": "JR東日本 時刻表「はやぶさ21号」（2027年1月）",
    "src2": "https://timetables.jreast.co.jp/2701/train/020/022891.html",
    "name2": "JR東日本 時刻表「快速リゾートしらかみ4号」（2027年1月）"
   },
@@ -223,19 +223,17 @@
   "src_name": "谷地温泉「アクセス」",
   "src2": "https://www.yachionsen.com/news/%e2%80%bb%e8%bb%8a%e3%81%a7%e3%81%8a%e8%b6%8a%e3%81%97%e3%81%ae%e3%81%8a%e5%ae%a2%e6%a7%98%e3%81%af%e8%a6%81%e7%a2%ba%e8%aa%8d%e2%80%bb%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e9%9d%92/",
   "src2_name": "谷地温泉「青森県内交通規制情報」",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "toku": {
    "lab": "東京から",
-   "t": "東京から東北新幹線で、八戸駅まで約2時間45分、新青森駅まで約3時間です。",
-   "src": "https://aomori-tourism.com/access/index_1_1_2.html",
-   "name": "青森県観光情報サイト Amazing AOMORI「アクセス」",
-   "src2": "https://aomori-tourism.com/access/index_1_1_10.html",
-   "name2": "青森県観光情報サイト Amazing AOMORI「新青森駅まで」"
+   "t": "東京から東北新幹線で、八戸駅まで約2時間45分〜3時間、新青森駅まで約3時間〜3時間20分です。",
+   "src": "https://timetables.jreast.co.jp/2701/train/125/129141.html",
+   "name": "JR東日本 時刻表「はやぶさ21号」（2027年1月）"
   },
   "tokyo": [
    "東京",
    "八戸駅",
-   "約2時間45分"
+   "約2時間45分〜3時間"
   ],
   "yado": [
    "https://yachionsen.com/",
@@ -293,7 +291,7 @@
   "checked": "2026-12-26",
   "toku": {
    "lab": "東京から",
-   "t": "東京駅から新花巻駅までは、東北新幹線で約3時間です。",
+   "t": "東京駅から新花巻駅までは、東北新幹線で約3時間〜3時間20分です。",
    "src": "https://www.hanamakionsen.co.jp/access/",
    "name": "花巻温泉「アクセス」"
   },
@@ -315,7 +313,7 @@
   "checked": "2026-12-26",
   "toku": {
    "lab": "東京から",
-   "t": "東京駅から新花巻駅までは、東北新幹線で約3時間です。",
+   "t": "東京駅から新花巻駅までは、東北新幹線で約3時間〜3時間20分です。",
    "src": "https://www.hanamakionsen.co.jp/access/",
    "name": "花巻温泉「アクセス」"
   },
@@ -693,12 +691,12 @@
   "src_name": "日光市「奥鬼怒温泉」",
   "src2": "https://www.8tyo-no-yu.co.jp/access/",
   "src2_name": "八丁の湯「アクセス」",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "toku": {
    "lab": "浅草から",
    "t": "浅草駅から鬼怒川温泉駅までは、東武の特急で約2時間です。",
-   "src": "https://www.nikko-kankou.org/features/68",
-   "name": "日光市観光協会「東武特急スペーシアXの見どころ徹底ガイド」"
+   "src": "https://www.tobu.co.jp/spaciax/guide/",
+   "name": "東武鉄道「スペーシア X ご乗車案内」"
   },
   "tokyo": [
    "浅草駅",
@@ -1416,20 +1414,20 @@
   "saki": "高山駅から平湯温泉まで、バスで約1時間"
  },
  "gero": {
-  "densha": "名古屋駅からJRの特急ひだで、下呂駅まで約1時間30分です。東京からは、名古屋で乗り換えます。大阪駅からは、高山本線の下呂駅まで約3時間30分です。",
+  "densha": "名古屋駅からJRの特急ひだで、下呂駅まで約1時間30分〜2時間です。東京からは、名古屋で乗り換えます。大阪駅からは、高山本線の下呂駅まで約3時間30分です。",
   "kuruma": "中央道の中津川インターから、約1時間です。",
   "chui": "",
   "src": "https://www.suimeikan.co.jp/access/",
   "src_name": "下呂温泉 水明館「アクセス」",
-  "src2": "https://www.yunoshimakan.co.jp/access",
-  "src2_name": "下呂温泉 湯之島館「アクセス」",
-  "checked": "2026-12-26",
+  "src2": "https://timetable.jr-odekake.net/train-timetable/32271?date=20270115",
+  "src2_name": "JRおでかけネット 時刻表「特急ひだ15号」（2027年1月）",
+  "checked": "2026-12-27",
   "yado": [
    "https://www.gero-spa.or.jp/",
    "下呂温泉旅館協同組合",
    "i"
   ],
-  "saki": "名古屋駅から、特急で約1時間30分"
+  "saki": "名古屋駅から、特急で約1時間30分〜2時間"
  },
  "atami": {
   "densha": "東京駅から東海道新幹線のひかりで約35分、こだまなら約50分で熱海駅です。",

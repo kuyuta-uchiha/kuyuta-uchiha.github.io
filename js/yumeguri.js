@@ -66,7 +66,7 @@ if(cho){
     var K=window.__yuk||{},D=$('yuDocchi'),p2=w.slice(0,2),sp=function(a){return a.map(function(x){return '<span>'+x+'</span>';}).join('');};
     if(D){D.hidden=p2.length<2;if(p2.length>1){var gyo=function(t,f){var v=p2.map(function(y){return f(y[0]);});return v[0]&&v[1]?'<dt>'+t+'</dt><dd class="f"><p>'+v[0]+'</p><p>'+v[1]+'</p></dd>':'';};
       $('yuDocchiT').innerHTML='<div class="f">'+p2.map(function(y){return '<p>'+maru(y[0])+'<a href="onsen-'+y[0]+'.html">'+y[1]+'</a></p>';}).join('')+'</div><dl>'
-        +gyo('行き方',function(u){return (M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>');}))+'<span class="tsugi">':'<span>')+(K[u]?K[u][2]:'')+'</span>';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+gyo('日が暮れたら',function(u){return K[u]?sp(K[u][1]):'';})+'</dl>';}}
+        +gyo('行き方',function(u){return (M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>').replace(/([^>]{6,})駅まで/,'$1<wbr>駅まで');}))+'<span class="tsugi">':'<span class="tsugi">')+(K[u]?K[u][2]:'')+'</span>';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+gyo('日が暮れたら',function(u){return K[u]?sp(K[u][1]):'';})+'</dl>';}}
     $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};

@@ -206,4 +206,4 @@ small{font-size:15px;}
 .yu-e{background:#f4ecdc;}.yu-e img{display:block;width:96px;height:96px;transform:translateY(-17px);}
 .yu-e::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-22px;height:58px;border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--y);border-top:1.5px solid rgba(91,67,49,.75);}
 .yu-e.tetsu{--y:#b5673a;}.yu-e.midori{--y:#93bfa4;}.yu-e.hai{--y:#b9b6ae;}
-.art-p a.nw{white-space:nowrap;}.nwx{display:inline-block;white-space:nowrap;}
+.art-p a.nw{white-space:nowrap;}

@@ -101,7 +101,7 @@ def build(yz):
         yoyaku = f'      <p class="iki-yoyaku"><a href="{e(yo["u"])}" target="_blank" rel="noopener">{e(yo["t"])}</a><small>{e(yo["s"])}</small></p>\n' if yo else ""
         midashi = f"{name}への行き方" if rows_m else f"{name}の宿"
         block = (f'    <!--yz:iki--><section class="yz-iki" id="iki">\n      <h2>{e(midashi)}</h2>\n'
-                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">行き方を確かめた日は、{_date(d['checked'])}です。時刻や運休は、出かける前にもお確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
+                 + ((f"      {toku}\n" if toku else "") + (f"      {tabi.michi(m)}\n" if m else "") + (f"      <dl>{rows}</dl>\n" if rows else "") + yoyaku + f"      <p class=\"iki-src\">行き方を確かめた日は、{_date(d['checked'])}です。<span class=\"nwx\">時刻や運休は、</span><span class=\"nwx\">出かける前にも</span>お確かめください。</p>\n      <details class=\"iki-d\"><summary>行き方の出典</summary><p class=\"iki-src\">{src}</p></details>\n" if rows_m else "")
                  + f'      <div class="iki-yado" id="yado">\n        <p class="iki-yado-t">{e(name)}の宿をさがす<span class="pr-tag" title="広告">PR</span></p>\n'
                  f'        <p class="iki-yado-s"><b class="ph">サイトが開いたら、</b><b class="ph">「{e(name)}」で</b><b class="ph">さがしてください。</b></p>\n        <div class="iki-yado-l">{links}</div>\n{yuko}{koushiki and KOKO + koushiki}      </div>\n'
                  + ((KOKO if not koushiki else "") + f"      {hito}\n" if hito else "") + "    </section><!--/yz:iki-->\n")
