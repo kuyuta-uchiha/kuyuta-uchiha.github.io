@@ -28,7 +28,7 @@ def _umeyama():   # 梅の咲く山の斜面（湯河原の冬）
     return o
 
 
-FUYU3["yugawara"] = _umeyama
+FUYU3["yugawara"] = lambda: mono.eda(mono._ume, 3)   # 斜面いっぱいの梅は、粒の集まりに見えるので枝1本に
 
 
 def _taki():   # 滝と、足湯

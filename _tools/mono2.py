@@ -175,6 +175,12 @@ def _toroko():
     return P("M-82 10H82", w=4) + "".join(P(f"M{x} 10v5", w=4) for x in range(-72, 80, 18)) + P("M-78 0V-34H-68V-60H-34V-34H-26V0Z", "#c0633a") + P("M-62 -54H-40V-36H-62Z", "#dfe9e6", 1.4) + C(-74, -22, 4, "#f1c778", 1.2) + P("M-18 0V-26H76V0Z", "#d98a4a") + P("M-14 -26V-56M14 -26V-56M44 -26V-56M72 -26V-56", w=3) + P("M-22 -56H80V-63H-22Z", "#8a4a30") + "".join(C(x, -34, 6, "#f0d2b0", 1.3) + P(f"M{x - 7} -36q7 -9 14 0Z", c, 1) for x, c in ((0, "#6b7a72"), (29, "#e3b75c"), (58, "#a4512f"))) + "".join(w(x, 3) for x in (-64, -40, -6, 20, 46, 68)) + P("M-26 -4h8", w=3)
 
 
+def _muhyo_eda():   # 霧氷のついた枝を1本。粒を集めて描かない
+    d = "M46 6Q18 -26 -36 -56M8 -34Q4 -58 16 -78M-10 -44Q-28 -38 -42 -24M28 -16Q34 -34 48 -42"
+    yuki = "M34 -8Q14 -32 -30 -55M7 -40Q4 -60 14 -78M-14 -48Q-28 -44 -38 -34M29 -22Q34 -36 45 -43"
+    return P(d, w=4.4, st="#5b4331") + P(yuki, w=3.6, st="#fffdf6")   # 茶色の枝の上がわにだけ、白い霧氷
+
+
 def _hanaboro():
     def h(x, y):
         return "".join(C(x + a, y + b, r, "#fdfcf8", 1) for a, b, r in ((-7, 0, 6), (7, -1, 6), (0, -7, 6.4), (0, 5, 6)))
@@ -209,7 +215,7 @@ CHIISA2 = {
     "arima": _senbei, "beppu": _mushi, "bessho": _tou, "dogo": _taiko, "furofushi": _iso, "gero": _gassho, "ginzan": _gasutou, "hakone": _daimonji, "hoshi": _irori,
     "ibusuki": _suna, "ikaho": _ishidan, "iya": _deko, "kawayu": _suko, "kinosaki": _kani, "kurokawa": _tegata, "kusatsu": _yumomi, "misasa": _kaeru, "naruko": _naruko,
     "nasu": _shirojika, "noboribetsu": _oni, "nozawa": _nanohana, "nyuto": _kayabuki, "obama": _yusenbei, "shima": _yakiman, "shirahama": _engetsu, "shuzenji": _take,
-    "sukayu": _hiba, "takeo": _romon, "tamagawa": _obuki, "unazuki": _toroko, "unzen": _hanaboro, "yamanaka": _kobashi, "yufuin": _kinrin, "yuhira": _chochin,
+    "sukayu": _hiba, "takeo": _romon, "tamagawa": _obuki, "unazuki": _toroko, "unzen": _muhyo_eda, "yamanaka": _kobashi, "yufuin": _kinrin, "yuhira": _chochin,
     "yunomi": _yuzutsu, "zao": _juhyo,
 }
 
