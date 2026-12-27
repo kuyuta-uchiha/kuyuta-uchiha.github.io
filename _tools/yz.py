@@ -556,7 +556,7 @@ ONSEN_E = {
     "yuda": "足をひたす白い狐",
     "okudogo": "川をながめる窓",
     "konpira": "長い石段",
-    "hirayama": "朝の里の小鳥",
+    "hirayama": "鳥の声がする朝の窓",
     "yamaga": "灯籠の町",
     "sujiyu": "落ちる湯と、星",
     "hitoyoshi": "こたつ舟",
