@@ -552,7 +552,7 @@ ONSEN_E = {
     "sakunami": "川へおりる階段",
     "shimobe": "川と、ほうとう",
     "tsukioka": "和傘の町",
-    "yudanaka": "果樹園のりんご",
+    "yudanaka": "湯に入るサル",
     "dokusawa": "万治の石仏",
 })
 
