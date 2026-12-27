@@ -1,5 +1,7 @@
 """温泉地ページの「行き方と宿」。_tools/iki.json（公式で確かめた行き方）から作り、よくある質問の前に置く。
 
+- hoka_t＝hoka の見出し（無ければ「ほかの行き方」）
+- hoka＝図（tabi.json の michi）に入らない行き方や、乗るときの決まり。densha には全部を書き、図と hoka の数字が densha と同じことを確かめる
 - densha＝電車とバス、kuruma＝車、chui＝知らないと困ること、src＝確かめたページ、checked＝確かめた日
 - toku＝大きな駅や空港からの時間（lab＝見出し、t＝文、src・name＝公式の出典。src2・name2 もあれば出す）。いちばん上に出す。自分で足し算をしない
 - 宿のリンクは、そのページの横の欄（.booking-box）と同じものを使う。スマホでは横の欄を出さず、ここだけに出す（css/iro.css）
@@ -71,8 +73,8 @@ def build(yz):
         # 電車とバスは、駅と乗り物の図にできる所は図で出す（_tools/tabi.json の michi。数字が元の文と同じことを確かめる）
         m = zu.get(slug, {}).get("michi")
         kazu = lambda t: sorted(set(re.findall(r"\d+", t)))
-        assert not m or kazu("".join(a + b for a, b in m)) == kazu(d.get("densha", "")), f"{slug}: michi の数字が、行き方の文とちがう"
-        rows = "".join(f"<dt>{t}</dt><dd>{_bun(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and not (m and k == "densha"))
+        assert not m or kazu("".join(a + b for a, b in m) + d.get("hoka", "")) == kazu(d.get("densha", "")), f"{slug}: michi の数字が、行き方の文とちがう"
+        rows = "".join(f"<dt>{t}</dt><dd>{_bun(d[k])}</dd>" for k, t in (("densha", "電車とバス"), ("hoka", d.get("hoka_t", "ほかの行き方")), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and k != ("densha" if m else "hoka"))
         q = d.get("toku")
         toku = f'<dt>{e(q["lab"])}</dt><dd>{_bun(q["t"])}</dd>' if q else ""
         if toku and not m:   # 図が無い所は、下の表の1行目に入れる（線が二重にならない）
