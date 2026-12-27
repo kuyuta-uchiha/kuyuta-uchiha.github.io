@@ -403,7 +403,7 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 /* クイズの解説と豆知識も、ことばの途中で折らない */
 .kq-ex,.tabi .tb-mon .kq-ex,.mame-body{word-break:keep-all;overflow-wrap:anywhere;}.mame-body{text-wrap:balance;}
 /* 丸い絵は、線画に寄せて色をおさえる。夜の絵はそのまま */
-img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],img[src*="img/maru/"]{filter:sepia(.3) saturate(.5)!important;}.list-e[src*="k-nigoriyu"],.art-row img[src*="nigoriyu"]{filter:saturate(.75)!important;}
+img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],img[src*="img/maru/"]{filter:sepia(.3) saturate(.5)!important;}.list-e[src*="nigoriyu"],img[src*="maru/nigoriyu"],.art-row img[src*="nigoriyu"]{filter:saturate(.75)!important;}
 /* ページへ進むボタンは、左に字、右のはしに矢印 */
 .art-cta-btns a,.art-cta-btns a:first-child{justify-content:space-between;padding:6px 18px;}.art-cta-btns a::after{content:"→";}
 .art-related-link span:last-child{color:#1c1008;}
@@ -442,3 +442,8 @@ body>footer a{letter-spacing:0!important;}
 /* いちばん下の「残す」は、上に枠のボタンがあるので下線の文字にする */
 .tb-nokosu .yu-iki button{width:auto!important;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;}
 .yz-iki dd .iki-b~.iki-b{font-size:15px;color:#5a3e1a;}.yz-iki dd .iki-b+.iki-b{margin-top:6px;}
+/* ゆずかんくんの丸は、町の丸い絵と同じ生成りの地と細い輪。数字は細い字にそろえる */
+.qz-maru,.about-yuzu,.kun-maru{background:#f7f1e8!important;border:0!important;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.qz-maru img,.about-yuzu img,.kun-maru img{mix-blend-mode:multiply;}
+.list-counts b,.yu-kazu b{font-weight:400!important;}
+.iki-yado-k a,.yz-iki .iki-yoyaku a{border-radius:2px;min-height:58px;}
+.dn .fu-yu,.dn .fu-iki,.dn .dn-h{font-weight:400!important;}

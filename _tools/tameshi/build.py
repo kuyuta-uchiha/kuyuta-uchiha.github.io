@@ -11,7 +11,7 @@ def rocks(lo, hi):
         x, y = 180 + 152 * math.cos(a), 178 + 70 * math.sin(a)
         if lo <= y < hi:
             rx, ry = 27 + 4 * math.sin(i * 2.3), 15 + 2 * math.cos(i * 1.7)
-            o += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#d6ccbc" stroke="{INK}" stroke-width="2.5"/>'
+            o += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#d6ccbc" stroke="#5a3e1a" stroke-width="1.3"/>'
     return o
 
 peb = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.55:.1f}" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/>'
@@ -22,21 +22,21 @@ tsubu = "".join(f'<circle cx="{x}" cy="{y}" r="{rr}"/>' for x, y, rr in [(70, 17
 SVG = f'''<svg class="tm-zu" viewBox="0 84 360 186" role="button" tabindex="0" aria-label="露天風呂に入る、ゆずかんくん。左右の矢印キーでゆらすと、湯が空気にふれます">
 <defs><clipPath id="tmKubi"><path d="M160 100H480V306H455C400 352 240 352 185 306H160Z"/></clipPath><clipPath id="tmFuchi"><ellipse cx="180" cy="178" rx="132.5" ry="55.5"/></clipPath></defs>
 {rocks(0, 178)}
-<ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="{INK}" stroke-width="2.5"/>
+<ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="#5a3e1a" stroke-width="1.3"/>
 <g class="tm-soko">{peb}</g>
 <ellipse class="tm-yu" cx="180" cy="178" rx="132.5" ry="55.5" fill="#a8d3e6" fill-opacity=".38"/>
 <g class="tm-tsubu" clip-path="url(#tmFuchi)" opacity="0">{tsubu}</g>
 <g clip-path="url(#tmFuchi)"><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2" opacity="0"/></g>
 <g class="tm-yure"><g class="tm-puka"><g transform="translate(26.4 31.1) scale(.48)">{kao}
 <path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-<path d="M455 306C400 352 240 352 185 306" fill="none" stroke="{INK}" stroke-width="2.5" stroke-opacity=".5" stroke-linecap="round"/>
+<path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#5a3e1a" stroke-width="1.4" stroke-opacity=".6" stroke-linecap="round"/>
 <path d="M492 314C440 380 200 380 148 314" fill="none" stroke="#fff" stroke-width="4.5" stroke-opacity=".75" stroke-linecap="round"/></g></g></g>
 <g class="tm-yaji" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="tm-yl"><path d="M74 186L64 196L74 206" stroke="#fff" stroke-width="8"/><path d="M74 186L64 196L74 206" stroke="{INK}" stroke-width="3.5"/></g><g class="tm-yr"><path d="M286 186L296 196L286 206" stroke="#fff" stroke-width="8"/><path d="M286 186L296 196L286 206" stroke="{INK}" stroke-width="3.5"/></g></g>
 {rocks(178, 999)}
 </svg>'''
 
 def e(body):
-    return f'<svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">{body}</svg>'
+    return f'<svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="{INK}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">{body}</svg>'
 fern = '<path d="M26 51C26 38 27 22 30 6"/>' + "".join(f'<path fill="#5a4326" d="M{26+k*.5:.1f} {y}C{18-k} {y-9} {10} {y-8} {7+k} {y-12}C{14} {y-14} {22} {y-11} {26+k*.5:.1f} {y}Z"/><path fill="#5a4326" d="M{26.3+k*.5:.1f} {y-3}C{34+k} {y-13} {42} {y-12} {45-k} {y-16}C{38} {y-18} {31} {y-14} {26.3+k*.5:.1f} {y-3}Z"/>' for k, y in [(0, 47), (1, 37), (2, 27)])
 E = {
  "s": e('<path fill="#e9d24f" d="M7 51L13 27L23 35L30 13L40 32L46 51Z"/><path stroke-width="1.4" stroke-opacity=".55" d="M23 35L26 51M30 13L33 37L40 32M33 37L36 51"/>'),
