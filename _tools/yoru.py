@@ -167,20 +167,39 @@ def danro():
     return waku(o)
 
 
+def _sen(d, w=1.3, a=.8, f="none"):
+    return f'<path d="{d}" fill="{f}" stroke="{USU}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="{a}"/>'
+
+
 def yu_tsuki():
-    """月の下の露天風呂。石のふちと湯けむり、湯に映る月"""
+    """月の下の露天風呂。生成りの線だけで描き、明かりは月ひとつ"""
     r = random.Random(12)
-    o = _tsuki(150, 52, 15) + _hoshi(r, 14, 74, (150, 52)) + '<path d="M-4 118Q40 88 92 106T234 96V234H-4Z" fill="#33241a"/>'
-    o += '<ellipse cx="115" cy="170" rx="84" ry="27" fill="#5b4a3c"/><ellipse cx="115" cy="172" rx="72" ry="20" fill="#7a6753"/>'
-    for a in range(0, 360, 26):
-        t = math.radians(a + 6)
-        x, y, w = 115 + math.cos(t) * 82, 171 + math.sin(t) * 26, r.uniform(12, 17)
-        o += f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{w:.0f}" ry="{w * .62:.0f}" fill="#21140b" stroke="{USU}" stroke-width="1.1" stroke-opacity=".5"/>'
-    o += "".join(f'<path d="M{128 - w} {166 + i * 5}H{128 + w}" stroke="{AKARI}" stroke-width="2" stroke-linecap="round" opacity="{.8 - i * .2:.1f}"/>' for i, w in enumerate((13, 9, 5)))
-    return waku(o + _yuge(92, 158, 1.2) + _yuge(140, 150, .9))
+    o = _tsuki(152, 54, 13) + _hoshi(r, 9, 74, (152, 54)) + _sen("M-4 122Q30 96 70 110T140 104T234 92", 1, .5)
+    for x, h in ((20, 40), (38, 54), (56, 36), (196, 46), (213, 60)):   # 岸の杉
+        o += _sen(f"M{x} 136V{136 - h}" + "".join(f"M{x - 3 - i * 2.2:.1f} {136 - h + 9 + i * h / 6:.1f}L{x} {136 - h + 3 + i * h / 6:.1f}L{x + 3 + i * 2.2:.1f} {136 - h + 9 + i * h / 6:.1f}" for i in range(5)), 1, .55)
+    q = [(28, 176, 24, 19), (58, 156, 21, 15), (92, 147, 18, 12), (128, 146, 19, 12), (164, 153, 21, 15), (198, 172, 25, 20), (182, 202, 30, 21), (42, 206, 30, 22), (138, 213, 27, 15), (92, 214, 25, 14)]
+    for x, y, a, b in q:   # 角のある岩
+        k = [r.uniform(.82, 1.08) for _ in range(6)]
+        P = [(x - a * k[0], y + b * .5), (x - a * .8 * k[1], y - b * .3), (x - a * .2, y - b * .8 * k[2]), (x + a * .55 * k[3], y - b * .62), (x + a * k[4], y + b * .1), (x + a * .8 * k[5], y + b * .6)]
+        o += _sen("M" + "L".join(f"{u:.1f} {v:.1f}" for u, v in P) + "Z", 1.3, .8, "#2a1b10") + _sen(f"M{x - a * .1:.1f} {y - b * .5:.1f}L{x + a * .08:.1f} {y - b * .05:.1f}L{x - a * .02:.1f} {y + b * .3:.1f}", .8, .4)
+    o += "".join(_sen(f"M{x - w} {y}q{w / 2} -3 {w} 0t{w} 0", 1, .45) for x, y, w in ((92, 172, 13), (126, 184, 17), (84, 190, 11)))
+    o += "".join(f'<path d="M{138 - w} {166 + i * 5}H{138 + w}" stroke="{AKARI}" stroke-width="1.8" stroke-linecap="round" opacity="{.85 - i * .2:.1f}"/>' for i, w in enumerate((11, 7, 4)))
+    return waku(o + _yuge(98, 152, 1.1))
+
+
+def yuya():
+    """町の湯屋。のれんの奥に、明かりがひとつ"""
+    r = random.Random(21)
+    o = _hoshi(r, 12, 58) + '<circle cx="115" cy="152" r="70" fill="url(#h)" opacity=".7"/>'
+    o += _sen("M52 104L78 62H152L178 104Z", 1.4, .85, "#2a1b10") + "".join(_sen(f"M{82 + i * 9.4:.1f} 64L{60 + i * 15.8:.1f} 103", .7, .4) for i in range(8)) + _sen("M46 104H184", 1.6, .85)
+    o += _sen("M62 104V196M168 104V196M88 122V196M142 122V196M62 122H168", 1.3, .8) + f'<rect x="89" y="123" width="52" height="73" fill="{AKARI}" opacity=".8"/>'
+    o += "".join(f'<path d="M{88 + i * 18} 121H{106 + i * 18}V150Q{97 + i * 18} 153 {88 + i * 18} 150Z" fill="#3a2a1e" stroke="{USU}" stroke-width="1" stroke-opacity=".8"/>' for i in range(3)) + _sen("M115 131V143M110 137Q115 133 120 137", 1.1, .8)
+    o += _sen("M67 134H83V160H67ZM75 134V160M67 147H83M147 134H163V160H147ZM155 134V160M147 147H163", 1, .6) + _sen("M22 196H208", 1.4, .8) + _sen("M97 206H133M103 215H127", 1, .4)
+    o += _sen("M136 62V44H150V62M133 44H153", 1.2, .7) + _yuge(143, 40, .7)
+    return waku(o)
 
 
 if __name__ == "__main__":
     for n, f in (("hanabi", hanabi), ("hotaru", hotaru), ("akari", akari), ("yuhi", yuhi),
-                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki), ("irori", irori), ("danro", danro), ("yu-tsuki", yu_tsuki)):
+                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki), ("irori", irori), ("danro", danro), ("yu-tsuki", yu_tsuki), ("yuya", yuya)):
         open(os.path.join(ROOT, f"img/kei/y-{n}.svg"), "w").write(f())

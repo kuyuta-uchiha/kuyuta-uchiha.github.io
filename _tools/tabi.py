@@ -21,7 +21,7 @@ G1 = "\n  </div>\n\n  "
 G2 = '\n\n  <div class="art-main">\n    '
 G3 = "\n  </div>\n</main>"
 SEP = "\n    "
-CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=16">\n'
+CSS = '<!--yz:tabicss--><link rel="stylesheet" href="/css/tabi.css?v=17">\n'
 KUMI = re.compile(r"<!--yz:tabi-->.*<!--/yz:tabi-->", re.S)
 HIRAKU = ('<script>(function(){function f(){var h=location.hash.slice(1),t=h&&document.getElementById(h),d=t,n=0;if(!t)return;'
           'while(d=d.parentElement){if(d.tagName=="DETAILS"&&!d.open){d.open=true;n=1}}if(n)t.scrollIntoView()}'
@@ -368,7 +368,7 @@ def _narabe(yz, x, k, v, ko, nue):
     # 歩いたら（過ごし方。文はもとのまま、縦書きの列と、段落の間だけを足す）
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
-    o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _ma(ko[a_p])))}'
+    o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _chu(ko[a_p])))}'
              + (f'<div class="tb-mado">{re.sub(r"<small>.*?</small>", "<small>絵はイメージ</small>", _maru(yz, k, v, x))}</div>' if k in yz.ONSEN_E_IMG else "")   # 線画を先頭に置いた町の、丸窓の絵と一言
              + (f'<div class="tb-aji"><p>この町の味</p>{aji.img(k)}<b>{_ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section></div>")
     # 日が暮れたら
@@ -415,6 +415,24 @@ def _narabe(yz, x, k, v, ko, nue):
              + hiraku("参考・出典", f"{len(re.findall('<a ', ''.join(ko[i] for i in ato['ref'])))}件", "".join(P(i) for i in ato["ref"]) + P(a_src, re.sub(r"<a [^>]*>.*?</a>(?:<br>)?", "", ko[a_src]))) + "</section>")   # 見どころの出典は、上の並びに入っているので日付だけ残す
     o.append(f'<div class="tb-pan">{P(0)}</div><template class="tb-shimau">{P(1 + nue)}</template>{HIRAKU}</main><!--/yz:tabi-->')
     return "\n".join(o)
+
+
+CHU = re.compile(r"閉まります|入れません|通れません|休みです")
+
+
+def _chu(p):
+    """段落の終わりに続く、休みや通行止めの文を、小さい字の1段にする。"""
+    q = re.sub(r'<wbr class="m">|<i class="tb-ma"></i>|</?span[^>]*>', "", p)
+    m = re.match(r"\s*<p>([^<]*)</p>\s*$", q)
+    if not m:   # リンクなどが入っている段落は、そのまま
+        return _ma(p)
+    bun = re.findall(r"(?:（[^）]*）|「[^」]*」|[^。（「])+。?", m[1])
+    n = len(bun)
+    while n > 1 and CHU.search(bun[n - 1]):
+        n -= 1
+    mae, chu = "".join(bun[:n]), "".join(bun[n:])
+    assert mae + chu == m[1], "_chu: 文が変わった"
+    return _ma(f"<p>{mae}</p>") if not chu or len(mae) < 30 else _ma(f"<p>{mae}</p>")[:-4] + f'<span class="tb-chu">{chu}</span></p>'
 
 
 def _ma(p):

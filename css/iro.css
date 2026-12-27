@@ -432,7 +432,7 @@ img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],
 .art-hero-fig img[src*="-chigai"]{opacity:.72;}   /* くらべる記事の絵は線が濃いので、ほかの線画にそろえる */
 .jmap-ten span{display:inline-block;}
 /* 駅からの時間は、行き先を選ぶときにいちばん見るので、墨色に */
-.dn .dn-t>span,.dn .fu-yu,.dn .fu-iki,.dn li:has(.fu-yu) .dn-t b{color:#1c1008;}
+.dn .dn-t>span{color:#1c1008;}.dn .fu-yu,.dn .fu-iki,.dn .dn-h{color:#5a3e1a;}
 .tb-tsugi a{flex-direction:row-reverse;justify-content:space-between;}.tb-tsugi img{width:84px;height:84px;}
 body>footer a{letter-spacing:0!important;}
 /* 今日のクイズと豆知識は、1枚の札に続けて置く（札の数をへらす） */
@@ -441,3 +441,4 @@ body>footer a{letter-spacing:0!important;}
 .art-item-title .ph{word-break:keep-all;overflow-wrap:anywhere;}.art-item.e,.art-item:has(.yoko){padding-right:104px;}
 /* いちばん下の「残す」は、上に枠のボタンがあるので下線の文字にする */
 .tb-nokosu .yu-iki button{width:auto!important;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;}
+.yz-iki dd .iki-b~.iki-b{font-size:15px;color:#5a3e1a;}.yz-iki dd .iki-b+.iki-b{margin-top:6px;}

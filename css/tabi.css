@@ -203,7 +203,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-mon.tb-s{padding-top:72px;}
 .tb-tsuki.yama-hoshi{background:url(/img/kei/y-yama-hoshi.svg) center/cover;}.tb-tsuki.yama-tsuki{background:url(/img/kei/y-yama-tsuki.svg) center/cover;}.tb-tsuki.umi-tsuki{background:url(/img/kei/y-umi-tsuki.svg) center/cover;}.tb-tsuki.machi-tsuki{background:url(/img/kei/y-machi-tsuki.svg) center/cover;}
 /* 冬の夜の場面の絵（診断の1泊だけ） */
-.tb-tsuki.danro{background:url(/img/kei/y-danro.svg) center/cover;}.tb-tsuki.irori{background:url(/img/kei/y-irori.svg) center/cover;}.tb-tsuki.yu-tsuki{background:url(/img/kei/y-yu-tsuki.svg) center/cover;}
+.tb-tsuki.yuya{background:url(/img/kei/y-yuya.svg) center/cover;}.tb-tsuki.danro{background:url(/img/kei/y-danro.svg) center/cover;}.tb-tsuki.irori{background:url(/img/kei/y-irori.svg) center/cover;}.tb-tsuki.yu-tsuki{background:url(/img/kei/y-yu-tsuki.svg) center/cover;}
 /* 駅までの時間は、湯の説明のすぐ下に見せる（ボタンは下のまま。2026-12-27） */
 .tb-kibun{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;}
 .tb-kibun>*{grid-column:1/-1;order:3;}
@@ -236,3 +236,5 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa)){padding-bottom:230px;background:linear-gradient(to top,#fff 0,#e6ddd0 34px,#b9ada0 66px,#786c61 98px,#40352c 132px,rgba(28,16,8,0) 176px) bottom/100% 176px no-repeat,linear-gradient(#f7f1e8 0,#e6ddd0 34px,#b9ada0 72px,#786c61 108px,#40352c 144px,#1c1008 190px);}
 .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa))::after{bottom:176px;}
 .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa))::after{-webkit-mask-image:linear-gradient(#000 calc(100% - 130px),transparent);mask-image:linear-gradient(#000 calc(100% - 130px),transparent);}
+/* 休みや通行止めは、楽しみの文と分けて小さく（2026-12-27） */
+.tb-chu{display:block;margin-top:16px;font-size:15px;line-height:1.8;color:#5a3e1a;}

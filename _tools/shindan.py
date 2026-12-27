@@ -49,7 +49,7 @@ def raku(yz, d, k, pref):
 def yoru_e(k, v):
     """冬の夜の場面に付ける丸い絵（_tools/yoru.py）。場面のことばに合うもの。湯の話は、月の下の露天風呂"""
     t = "".join(v[0]) + v[1]
-    for c, w in (("danro", "暖炉"), ("irori", "囲炉裏"), ("yama-hoshi", "星が満ちる|満天の星|雪と星|星をながめる|雪の降る音"), ("akari", "灯りの|灯りがともる|夜の灯り|桜いろの灯り|湖の水の、"), ("umi-tsuki", "砂浜|砂むし"), ("machi-tsuki", "散歩|射的|光のトンネル|石段街|夢の中")):
+    for c, w in (("danro", "暖炉"), ("irori", "囲炉裏"), ("yama-hoshi", "星が満ちる|満天の星|雪と星|星をながめる|雪の降る音"), ("akari", "灯りの|灯りがともる|夜の灯り|桜いろの灯り|湖の水の、"), ("umi-tsuki", "砂浜|砂むし"), ("yuya", "楓の湯|共同浴場|総湯|外湯|大湯|公衆浴場|駅のそばで、もう一湯"), ("machi-tsuki", "散歩|射的|光のトンネル|石段街|夢の中")):
         if re.search(w, t):
             return c
     return "yu-tsuki"
@@ -220,7 +220,7 @@ def nigori(yz, rows):
                 # 60分をこえる時間は、書き方をそろえる（75分 → 1時間15分）
                 m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
                 return (f'<li>{maru_e(yz, by[k]["u"]).replace("s-onsen-nozawa", "f-onsen-nozawa")}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
-                        f'<p class="dn-t"><b>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで。<wbr>{yz.kire(saki[k])}</span></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p></li>')
+                        f'<p class="dn-t"><b>{e(m)}</b></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p><p class="dn-t dn-h">{e(a.removesuffix("駅"))}から{e(b)}まで。<wbr>{yz.kire(saki[k])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         for K in [x for x in ("fuyu", "hitori") if f"<!--yz:{x} " in t]:   # 「冬に行きたい温泉」「ひとりで行きたい温泉」の記事。行の中身は fuyu.json・hitori.json、行き方は iki.json から写す
             import iki as ikikata
