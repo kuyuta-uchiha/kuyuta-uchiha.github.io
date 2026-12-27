@@ -561,7 +561,7 @@ ONSEN_E = {
     "sujiyu": "落ちる湯と、星",
     "hitoyoshi": "こたつ舟",
     "myoken": "木の駅舎",
-    "fukiage": "砂丘と、松",
+    "fukiage": "浜に上がるウミガメ",
     "akiu": "秋保大滝",
     "asamushi": "湯の島",
     "kakeyu": "屋根のある橋",
