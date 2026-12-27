@@ -1003,6 +1003,18 @@ def matome_ow(add):
                     return m[0]
                 x = re.sub(r"<[^>]+>", "", m[2])
                 q = html.unescape(x).strip()
+                if len(q) > 14 and "&" not in x:   # 長いものは、文節ごとの箱に分ける（1つの箱だと、狭い所で「 だけが行に残ることがある）
+                    import bunsetsu
+                    ks = [0] + [i for i in bunsetsu.wakeru(q) if 3 <= i <= len(q) - 3 and q[i] not in "」』）。、・ー"] + [len(q)]
+                    ko = []
+                    for i, j in zip(ks, ks[1:]):
+                        if ko and (len(ko[-1]) < 3 or len(ko[-1]) + j - i <= 7):
+                            ko[-1] += q[i:j]
+                        else:
+                            ko.append(q[i:j])
+                    if max(map(len, ko)) <= 14:
+                        l, r_ = x[:len(x) - len(x.lstrip())], x[len(x.rstrip()):]
+                        return m[1] + l + '<wbr class="m">'.join(f'<span class="ow">{k}</span>' for k in ko) + r_
                 if len(q) > 26 or q[-1:] in "「『（" or re.match(r"</(?:a|b|strong|em|span|small)>", m[1]) and re.match(r"[ぁ-ん、。」』）]", q):
                     return m[1] + m[2].replace('<span class="ow">', '<span class="owx">')
                 a, b = x[:len(x) - len(x.lstrip())], x[len(x.rstrip()):]
