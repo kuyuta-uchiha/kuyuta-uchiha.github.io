@@ -1055,6 +1055,24 @@
 "chips": [],
 "img": "img/yuzu-steam-mono.webp"
 },
+"page-index": {
+"label": "いまの気分で",
+"name": "温泉さがし",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-about": {
+"label": "このサイトの",
+"name": "ゆずかんについて",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"page-news": {
+"label": "ゆずかんの",
+"name": "お知らせ",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "page-onsen-list": {
 "label": "全国100か所",
 "name": "温泉地一覧",

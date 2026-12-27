@@ -39,7 +39,6 @@ def build(yz):
             li += f'<li data-p="{" ".join(sorted({e["pref"] for e in es}))}" class="a"><a href="onsen-list.html?region={r}"><span>{lab[r]}</span><span><s hidden><b>0</b>／</s>{len(es)}<small>か所</small><i aria-hidden="true">→</i></span></a></li>'
     p = yz.read("yumeguri.html")
     q = re.sub(r"(<!--yz:yuchiho-->).*?(<!--/yz:yuchiho-->)", lambda m: m[1] + li + m[2], p, flags=re.S)
-    q = re.sub(r"(<!--yz:yukazu-->).*?(<!--/yz:yukazu-->)", lambda m: m[1] + str(len(ents)) + m[2], q)
     q = re.sub(r"(/\*yz:hitokoto\*/).*?(/\*/yz:hitokoto\*/)", lambda m: m[1] + hitokoto + m[2], q, flags=re.S)
     import iki   # 「東京から◯◯駅まで、約…」。行き方の欄と同じ数字
     michi = {u: ["".join(g[:2]), g[2]] for u, v in json.loads(yz.read("_tools/iki.json")).items() if u in ents and (g := iki.michi_gyo(v))}

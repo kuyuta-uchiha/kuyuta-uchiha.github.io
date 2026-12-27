@@ -21,7 +21,7 @@ class E:
     """1枚の絵。400×400。"""
     def __init__(s, slug, yu):
         s.r = random.Random("kei-" + slug)
-        s.o, s.yu, s.tsuki_nashi = [], yu, False
+        s.o, s.yu, s.tsuki_nashi, s.mado, s.tomo = [], yu, False, [], []
 
     def p(s, d, fill="none", st="", w=0, op=1, x=""):
         s.o.append(f'<path d="{d}" fill="{fill}"' + (f' stroke="{st}" stroke-width="{_f(w)}" stroke-linecap="round" stroke-linejoin="round"' if st else "") + (f' opacity="{op}"' if op != 1 else "") + x + "/>")
@@ -124,7 +124,19 @@ class E:
         s.p(f"M{_f(x - w * .13)} {_f(y - h + 1)}L{_f(x + w * .14)} {_f(y - h - w * .3)}H{_f(x + w * .86)}L{_f(x + w * 1.13)} {_f(y - h + 1)}Z", yane)
         n = max(1, int(w / 15))
         for i in range(n):
-            s.p(f"M{_f(x + w * (i + .5) / n - 3.6)} {_f(y - h * .66)}h7.2v{_f(h * .42)}h-7.2Z", "#f0c877" if akari and s.r.random() < .72 else "#8b7a62")
+            d, t = f"M{_f(x + w * (i + .5) / n - 3.6)} {_f(y - h * .66)}h7.2v{_f(h * .42)}h-7.2Z", akari and s.r.random() < .72
+            s.p(d, "#f0c877" if t else "#8b7a62")
+            if t:
+                s.mado.append(d)
+
+    def kurasu(s):
+        """夜。景色に墨色をかけ、窓と灯りだけを、上から描きなおす。"""
+        s.o.append('<rect width="400" height="400" fill="#2a221b" opacity=".5"/>')
+        if s.mado:
+            s.p("".join(s.mado), "#f6cf80")
+        for x, y, r, w in s.tomo:
+            s.c(x, y, r * 3, w, .22)
+            s.c(x, y, r, w)
 
     def kemuri(s, x, y, h=60, op=.6, w=9):
         a = s.r.choice((-1, 1))
@@ -168,6 +180,20 @@ def umi(g, a):
         g.yama([(-20, 236), (50, 206), (120, 236), (156, 268), (176, 330)], "#7d7663", 400, .4)
         for x, y, w, h in ((8, 270, 34, 22), (48, 278, 40, 30), (94, 284, 32, 20)):
             g.ie(x, y, w, h)
+    if "saka" in a:   # 坂に重なる家なみ
+        g.yama([(-20, 126), (40, 122), (96, 154), (150, 206), (186, 262), (206, 330)], "#77715e", 400, .35)
+        for i, (x, y) in enumerate(((2, 162), (42, 168), (-12, 192), (28, 196), (72, 200), (8, 224), (52, 228), (98, 232), (-14, 256), (30, 260), (76, 264), (122, 266))):
+            g.ie(x, y, 32 + i % 3 * 3, 19 + i % 2 * 4, ("#4a4034", "#6b4a3a", "#55503f")[i % 3])
+    if "minato" in a:   # 港の舟と、山ぎわの登り窯
+        g.yama([(400 - x, y) for x, y in ((206, 330), (180, 262), (140, 214), (84, 170), (30, 150), (-20, 146))], "#77715e", 400, .35)
+        for i in range(4):
+            x, y = 286 + i * 27, 270 - i * 19
+            g.p(f"M{x} {y}v-13q17 -17 34 0v13Z", "#b0764e", INK, 1.4)
+            g.p(f"M{x + 12} {y}v-9h10v9Z", "#3a3028")
+        g.kemuri(398, 196, 80, .9, 12)
+        for x, y, z in ((150, 262, 1), (214, 240, .7)):
+            g.p(f"M{x} {y}q{30 * z} {9 * z} {62 * z} 0l{-9 * z} {13 * z}h{-44 * z}Z", "#5b4630", INK, 1.2)
+            g.p(f"M{x + 31 * z} {y + 2}v{-46 * z}M{x + 33 * z} {y - 42 * z}h{20 * z}v{32 * z}h{-20 * z}Z", "#f3e8d2", INK, 1.4)
     if "yama" in a:
         g.yama([(-20, 200), (40, 168), (96, 196), (140, 226), (160, 330)], "#6d6a58", 400, .5)
 
@@ -178,7 +204,13 @@ def mizuumi(g, a):
     if "kazan" in a:
         g.yama([(150, 214), (214, 150), (252, 118), (282, 122), (330, 168), (420, 208)], "#a69a82", 230, .45)
         g.kemuri(266, 120, 74, .95, 20)
-    g.yama(g.ne(180, 16), "#c4b9a1", 230, .5, yuki=14 if "yuki" in a else 0)
+    if "iwa" in a:   # 岩の峰
+        g.yama([(110, 222), (150, 170), (166, 176), (178, 120), (190, 134), (204, 92), (218, 128), (230, 104), (246, 150), (258, 138), (276, 184), (330, 222)], "#a59b87", 230, .35, 1.3)
+        for x, y, h in ((180, 138, 40), (205, 112, 60), (231, 124, 48), (258, 156, 34), (166, 188, 24)):
+            g.p(f"M{x} {y}l4 {h}M{x + 9} {y + 10}l2 {h - 14}", "none", INK, 1.3, .35)
+    g.yama(g.ne(196 if "iwa" in a else 180, 8 if "iwa" in a else 16), "#c4b9a1", 230, .5, yuki=14 if "yuki" in a else 0)
+    if "yukiyama" in a:   # 雪の峰
+        g.yama([(120, 220), (180, 160), (226, 122), (262, 140), (310, 176), (400, 218)], "#9b9382", 230, .45, 1.1, yuki=44)
     if "kazan" in a:
         g.yama([(150, 216), (214, 152), (252, 120), (282, 124), (330, 170), (420, 210)], "#978a72", 230, .45)
     g.yama([(-20, 178), (40, 190), (104, 208), (160, 218)], "#7f7a66", 230, .5)
@@ -200,7 +232,7 @@ def tani(g, a):
     g.kiri(190, 60)
     if "taki" in a:
         g.taki(204, 158, 252, 18)
-    g.kawa(204, 246, 196, 330, 12, 74, 26)
+    g.kawa(204, 246, 196, 330, 12, 74, 26, "#7fb3bd" if "ao" in a else "#f1efe4" if "shiro" in a else "#d3dcd6")
     g.nami(268, 304, 6)
     L = [(-20, 70 if k else 120), (54, 88 if k else 150), (104, 104 if k else 186), (134, 200), (150, 262), (120, 320)]
     R = [(420, 62 if k else 112), (346, 82 if k else 146), (300, 112 if k else 188), (268, 206), (256, 262), (288, 320)]
@@ -222,6 +254,12 @@ def tani(g, a):
     if "yuki" in a:
         for _ in range(60):
             g.c(g.r.uniform(10, 390), g.r.uniform(30, 290), g.r.uniform(1.8, 4), "#fffdf6", .95)
+    if "tsurara" in a:   # 上の岩から下がる、氷柱
+        g.p("M-10 -10H410V40Q360 62 300 40Q240 24 190 44T70 46Q30 60 -10 44Z", "#6f6a58")
+        for i in range(17):
+            x = 14 + i * 23
+            h = g.r.uniform(26, 72)
+            g.p(f"M{x - 5} 34L{x} {_f(38 + h)}L{x + 5} 34Z", "#f3f7f6", "#b5c6c8", 1)
     if "yuge" in a:
         for x, y in ((176, 286), (204, 268), (236, 290), (214, 300)):
             g.kemuri(x, y, 66, .8, 18)
@@ -273,7 +311,14 @@ def takiba(g, a):
         g.yama([(-20, 96), (70, 84), (150, 96), (190, 116), (230, 100), (320, 80), (420, 92)], "#77715e", 330, .55, 1.3)
         g.p("M150 116Q190 108 236 112L262 270Q200 284 132 268Z", "#544e3f")
         g.taki(196, 116, 262, 26 if "hoso" not in a else 13)
-    w = "#c9dfe0" if "ao" in a else "#cdd8d2"
+    if "makuiwa" in a:   # 黒い岩を、幕のように流れる
+        g.p("M96 120Q200 104 304 118L330 270Q200 286 70 270Z", "#3f3a31", INK, 1.4)
+        for i in range(15):
+            x = 106 + i * 14
+            g.p(f"M{x} {_f(122 - 6 * math.sin(math.pi * i / 14))}q{g.r.randint(-8, 8)} 70 {_f((i - 7) * 3)} 146", "none", "#fbf7ee", g.r.choice((2.4, 4, 6)), .92)
+    if "ao" in a:
+        g.p("M184 118H208Q216 190 214 262H178Q178 190 184 118Z", "#8fcbd0", op=.55)
+    w = "#93cdd2" if "ao" in a else "#cdd8d2"
     g.p("M40 276Q200 252 360 276L420 330H-20Z", w)
     g.nami(278, 300, 7)
     for x, y, r in ((66, 288, 24), (108, 296, 15), (342, 290, 26), (300, 298, 14)):
@@ -281,6 +326,18 @@ def takiba(g, a):
     if "yado" in a:
         g.ie(252, 288, 62, 34)
     t = 150 if "hiroi" in a else 136 if "san" in a else 96
+    if "umebatake" in a:   # 斜面いっぱいの、紅白の梅
+        for m in (0, 1):
+            for _ in range(26):
+                x = g.r.uniform(-4, 128)
+                y = g.r.uniform(112, 262)
+                x = 400 - x if m else x
+                k = g.r.uniform(9, 15)
+                g.p(f"M{_f(x)} {_f(y + k * 1.5)}v{_f(-k)}", "none", INK, 2)
+                c = g.r.choice(("#f6ebe4", "#e9bfb8", "#d99a97", "#f3dcd6"))
+                for dx, dy in ((-.5, .1), (.5, .1), (0, -.45), (0, .2)):
+                    g.c(x + dx * k, y + dy * k, k * .55, c)
+        return
     g.mori(0, 9, (26, 46), (-4, 118), "#3f3d30", lambda x: t + 8)
     g.mori(0, 9, (26, 46), (282, 404), "#3f3d30", lambda x: t + 6)
     g.mori(0, 6, (34, 56), (-4, 60), "#4c4a3a", lambda x: 206)
@@ -358,6 +415,35 @@ def yama(g, a):
         if y:
             for _ in range(34):
                 g.c(g.r.uniform(20, 380), g.r.uniform(40, 270), g.r.uniform(1.6, 3.4), "#fffdf6", .95)
+    if "gerende" in a:   # 雪の斜面と、すべった跡
+        g.p("M182 150Q196 136 214 148Q236 200 300 236Q340 256 352 292H52Q70 250 116 228Q160 200 182 150Z", "#fbf7ee")
+        for d in ("M196 152q22 16 4 36t10 36t-26 60", "M202 152q-16 22 14 40t18 34t30 56"):
+            g.p(d, "none", "#b3c0c0", 2.2)
+        g.p("M96 262L188 148", "none", INK, 1.6)
+        for x, y in ((104, 252), (134, 215), (164, 178)):
+            g.p(f"M{x} {y}v8M{x - 6} {y + 8}h12v8h-12Z", "#a4512f", INK, 1.2)
+        g.mori(0, 12, (26, 50), (0, 96), "#54503f", lambda x: 276)
+        g.mori(0, 12, (26, 50), (314, 400), "#54503f", lambda x: 276)
+    if "jigoku" in a:   # 湯気の上がる、焼けた斜面
+        g.p("M96 262Q150 214 214 220T330 268L340 300H80Z", "#c9b48e", INK, 1.2)
+        for x, y, h in ((138, 250, 96), (176, 234, 120), (214, 240, 104), (252, 246, 124), (288, 262, 90)):
+            g.p(f"M{x - 9} {y + 6}q9 -10 18 0Z", "#7a684c")
+            g.kemuri(x, y, h, .95, 16)
+    if "nigorigawa" in a:   # 白くにごる川と、桜
+        g.p("M196 236Q240 250 176 268T120 330H300Q250 296 262 274T214 236Z", "#f6f6ef", "#c9d3cd", 1.4)
+        g.nami(262, 304, 5, "#c3d1cb")
+        for x, y, r in ((52, 244, 25), (104, 250, 20), (314, 246, 24), (362, 252, 26), (270, 240, 14)):
+            g.p(f"M{x} {_f(y + r * 1.4)}V{y}", "none", INK, 3)
+            for dx, dy in ((-.62, .1), (.62, .1), (0, -.6), (0, .2), (-.3, -.3)):
+                g.c(x + dx * r, y + dy * r, r * .58, g.r.choice(("#ecd3cc", "#f4e3dc", "#e4bdb6")), .96)
+    if "hanabatake" in a:   # 花の咲く原
+        for _ in range(74):
+            t = g.r.random() ** .7
+            x, y, k = g.r.uniform(-4, 404), 244 + t * 58, 1.6 + t * 3.4
+            c = g.r.choice(("#fbf7ee", "#e8c65c", "#c98fa0", "#fbf7ee"))
+            g.p(f"M{_f(x)} {_f(y)}v{_f(k * 2.4)}", "none", "#6e7a4c", 1.3)
+            for dx, dy in ((-.7, 0), (.7, 0), (0, -.7), (0, .7)):
+                g.c(x + dx * k, y + dy * k, k * .55, c)
     if "yado" in a:
         g.ie(168, 284, 66, 28)
     if "toro" in a:
@@ -365,6 +451,7 @@ def yama(g, a):
             g.c(x, y - 4, r_ * 1.9, "#f6d68c", .4)
             g.p(f"M{x - r_} {y + 6}q2 {-r_ * 2} {r_} {-r_ * 2}t{r_} {r_ * 2}Z", "#fffaf0", "#b9ad95", 1.2)
             g.c(x, y - 2, r_ * .42, "#f1b95a")
+            g.tomo.append((x, y - 3, r_ * .62, "#f7c96a"))
 
 
 def kawa(g, a):
@@ -380,7 +467,33 @@ def kawa(g, a):
     g.p("M184 214Q150 260 50 340M224 214Q262 260 352 340", "none", INK, 2.4, .6)
     g.nami(236, 302, 11)
     g.p("M150 238Q206 214 262 238V245Q206 222 150 245Z", "#5b4630", INK, 1.2)
-    if "sakura" in a:
+    if "asaichi" in a:   # 川べりに並ぶ、朝市
+        for x, y, w, c in ((26, 262, 62, "#b9674c"), (104, 254, 46, "#7f9488"), (252, 254, 46, "#c98a45"), (312, 262, 62, "#8a6f86")):
+            g.p(f"M{x + 5} {y}v{_f(w * .5)}M{x + w - 5} {y}v{_f(w * .5)}", "none", INK, 2.4)
+            g.p(f"M{x + 3} {_f(y + w * .3)}h{w - 6}v{_f(w * .2)}h{6 - w}Z", "#d9c29a", INK, 1.2)
+            for i in range(5):
+                g.c(x + 9 + i * (w - 18) / 4, y + w * .28, w * .075, ("#6f8355", "#b8543a", "#e3d6a8")[i % 3])
+            g.p(f"M{x - 3} {y + 3}L{x + 5} {_f(y - w * .24)}H{x + w - 5}L{x + w + 3} {y + 3}Z", c, INK, 1.2)
+            for i in (1, 3):
+                g.p(f"M{_f(x + i * w / 5)} {_f(y - w * .24)}L{_f(x - 1 + i * w / 5)} {y + 3}h{_f(w / 5)}L{_f(x + (i + 1) * w / 5)} {_f(y - w * .24)}Z", "#f3e8d2")
+    elif "hiroi" in a:   # 木を置かず、川を広く
+        g.p("M-10 262Q110 236 203 240T410 262V340H-10Z", "#c3d5d1")
+        g.nami(250, 300, 14)
+    elif "ganiyu" in a:   # 橋の下の、川の中の湯
+        g.p("M96 276Q104 256 150 256T206 276Q198 296 150 296T96 276Z", "#8d8371", INK, 1.6)
+        g.p("M108 275Q116 263 150 263T194 275Q186 287 150 287T108 275Z", "#e6e2cf", INK, 1.2)
+        for x in (130, 150, 170):
+            g.kemuri(x, 270, 54, .8, 11)
+        for x, y, r in ((44, 236, 20), (76, 246, 15), (338, 238, 21), (372, 248, 17)):
+            g.p(f"M{x} {y + 26}v-20", "none", INK, 3)
+            for dx, dy in ((-.6, 0), (.6, 0), (0, -.6), (0, .2)):
+                g.c(x + dx * r, y + dy * r, r * .62, g.r.choice(("#ecd3cc", "#f4e3dc", "#e4c5bd")), .95)
+    elif "yakken" in a:   # 川べりの岩のあいだから、湯気
+        for x, y, r in ((60, 286, 34), (112, 294, 22), (330, 288, 32), (286, 296, 19), (366, 296, 24)):
+            g.p(f"M{x - r} {y + 10}q{_f(r * .15)} {_f(-r * 1.2)} {_f(r * .9)} {_f(-r * 1.1)}t{_f(r * 1.1)} {_f(r * 1.1)}Z", "#7d7565", INK, 1.4)
+        for x in (76, 98, 122):
+            g.kemuri(x, 270, 110, .95, 17)
+    elif "sakura" in a:
         for x, y, r in ((52, 226, 26), (92, 238, 20), (26, 246, 24), (342, 228, 26), (306, 240, 19), (376, 246, 24)):
             g.p(f"M{x} {y + 34}q2 -18 0 -30", "none", INK, 3.6)
             for _ in range(5):
@@ -400,20 +513,72 @@ def kawa(g, a):
             x, y = g.r.uniform(80, 320), g.r.uniform(238, 296)
             g.c(x, y, 6, "#f3dc8a", .35)
             g.c(x, y, 2.3, "#f7e48f")
+            g.tomo.append((x, y - g.r.uniform(0, 70), 3, "#f9e79a"))
     if "fune" in a:
-        g.p("M168 268q40 12 84 0l-8 16q-34 7 -68 0Z", "#4a3a28", INK, 1.2)
-        g.p("M184 268v-16h48v16M180 252h56", "none", INK, 2.4)
+        g.o.append(f'<g transform="translate(204 300) scale(1.15)">{mono.CHIISA["hitoyoshi"]()}</g>')
+
+
+def yuya(g, a):
+    """通りのつきあたりの、湯屋。a: yuya（切妻と、屋根の上の湯気抜き）, nikai（二階建て）, karahafu（まるい唐破風の玄関）"""
+    K, Y = "#e6d6b8", "#4a4034"
+    noren = lambda x, y, w, f="#5f7377": g.p(f"M{x} {y}h{w}v17h{-w}Z", f, INK, 1.2) or [g.p(f"M{_f(x + w * k / 4)} {y + 5}v12", "none", INK, 1) for k in (1, 2, 3)]
+    if "nikai" in a:
+        g.p("M146 272V214H260V272Z", K, INK, 1.4)
+        g.p("M160 200V166H246V200Z", K, INK, 1.4)
+        g.p("M128 218L150 196H256L278 218Z", Y, INK, 1.4)
+        g.p("M144 168L172 138H234L262 168Z", Y, INK, 1.4)
+        for x in range(168, 240, 9):
+            g.p(f"M{x} 176v18", "none", "#a4512f", 2.4)
+        for x in list(range(154, 180, 7)) + list(range(230, 256, 7)):
+            g.p(f"M{x} 226v36", "none", "#a4512f", 2.4)
+        g.p("M186 272V236H220V272Z", "#f0c877", INK, 1.2)
+        noren(184, 232, 38)
+    elif "karahafu" in a:
+        g.p("M120 270V206H286V270Z", K, INK, 1.4)
+        g.p("M100 210L136 168H270L306 210Z", Y, INK, 1.4)
+        g.p("M184 168V152H222V168M178 154L203 138L228 154Z", Y, INK, 1.4)
+        for x in (130, 146, 246, 262):
+            g.p(f"M{x} 222h11v24h-11Z", "#f0c877", INK, 1.1)
+        g.p("M150 214Q160 212 170 200Q184 184 203 184T236 200Q246 212 256 214L250 222Q240 220 230 210Q218 196 203 196T176 210Q166 220 156 222Z", "#5d5140", INK, 1.4)
+        g.p("M164 222V270M242 222V270", "none", "#6d563c", 6)
+        g.p("M174 270V226H232V270Z", "#d9b98a", INK, 1.2)
+        noren(174, 222, 58, "#8a5a44")
+    else:
+        g.p("M138 270V206L203 164L268 206V270Z", K, INK, 1.4)
+        g.p("M122 214L203 154L284 214L276 222L203 170L130 222Z", Y, INK, 1.4)
+        g.p("M186 164V146H220V164Z", K, INK, 1.2)
+        g.p("M176 150L203 130L230 150Z", Y, INK, 1.4)
+        g.kemuri(203, 140, 50, .9, 10)
+        for x in (150, 240):
+            g.p(f"M{x} 226h16v26h-16Z", "#f0c877", INK, 1.1)
+            g.p(f"M{x + 5.3} 226v26M{x + 10.6} 226v26", "none", INK, 1)
+        g.p("M182 270V232H224V270Z", "#d9b98a", INK, 1.2)
+        noren(180, 228, 46)
 
 
 def machi(g, a):
-    """温泉街。石畳と家なみ。a: kaidan（石段）, kitsune（白狐）, koushi, akari"""
-    g.sora("#efe0c6", "#cbb594")
-    g.hi(206, 86, 24)
-    g.yama(g.ne(150, 18, 4), "#b9ac92", 320, .5)
-    g.yama(g.ne(180, 12, 5), "#8f856f", 320, .5)
-    g.mori(0, 14, (18, 32), (90, 310), "#5c5746", lambda x: 194)
-    g.p("M-10 200H410V410H-10Z", "#8b7c63")
-    g.p("M184 200H222L330 340H70Z", "#d9c9a9")
+    """温泉街。石畳と家なみ。a: kaidan（石段）, kitsune（白狐）, toro, garasu（足湯の色ガラス）, wagasa（和傘の灯り）, yuya・nikai・karahafu（湯屋）, kajuen（果樹園の丘）, yoru（夜）, semai（せまい通り）"""
+    y_ = "yoru" in a
+    g.sora(*(("#a18f7a", "#463c34") if y_ else ("#efe0c6", "#cbb594")))
+    if "wagasa" not in a:
+        g.hi(206, 86, 24)
+    if y_:
+        for _ in range(16):
+            g.c(g.r.uniform(30, 370), g.r.uniform(24, 130), g.r.uniform(1, 2.2), "#fbf5e9", .8)
+    g.yama(g.ne(150, 18, 4), "#6f6454" if y_ else "#b9ac92", 320, .5)
+    g.yama(g.ne(180, 12, 5), "#574d40" if y_ else "#8f856f", 320, .5)
+    if "kajuen" in a:   # 果樹園の丘
+        g.yama([(-20, 186), (80, 142), (190, 158), (300, 136), (420, 180)], "#9a9b72", 320, .25)
+        for x, y, r in ((70, 152, 9), (104, 150, 9), (140, 156, 9), (178, 162, 9), (216, 160, 9), (254, 152, 9), (292, 146, 9), (330, 152, 9),
+                        (84, 180, 13), (126, 184, 13), (168, 190, 13), (240, 190, 13), (282, 182, 13), (324, 180, 13)):
+            g.p(f"M{x} {_f(y + r * 1.5)}v{-r}", "none", INK, 2.4)
+            g.maru(x, y, r, "#5f6b45")
+            for dx, dy in ((-.55, -.3), (.35, -.6), (.75, .15), (0, .3)):
+                g.c(x + dx * r, y + dy * r, r * .22, "#b8432f")
+    else:
+        g.mori(0, 14, (18, 32), (90, 310), "#3a342b" if y_ else "#5c5746", lambda x: 194)
+    g.p("M-10 200H410V410H-10Z", "#51463a" if y_ else "#8b7c63")
+    g.p("M190 200H216L300 340H106Z" if "semai" in a else "M184 200H222L330 340H70Z", "#a3927a" if y_ else "#d9c9a9")
     if "kaidan" in a:
         for i in range(15):
             t = (i / 14) ** 1.5
@@ -423,29 +588,67 @@ def machi(g, a):
         g.p("M190 170H216L308 322H98Z", "none", INK, 1.4, .5)
         g.p("M182 170v-20h42v20", "#6d563c", INK, 1.4)
         g.p("M164 152q14 -4 20 -18h38q6 14 20 18Z", "#473c30")
+    elif "semai" in a:   # 四角い石を敷いた、せまい通り
+        for i in range(10):
+            t = (i / 9) ** 1.5
+            y, w = 206 + t * 118, 14 + t * 80
+            g.p(f"M{_f(203 - w)} {_f(y)}H{_f(203 + w)}", "none", "#6d5f4c", 1.6)
+            for k in range(-2, 3):
+                x = 203 + (k + (.5 if i % 2 else 0)) * w * .42
+                if abs(x - 203) < w:
+                    g.p(f"M{_f(x)} {_f(y)}l{_f((x - 203) * .1)} {_f(4 + t * 14)}", "none", "#6d5f4c", 1.4)
     else:
         for i in range(8):
             t = (i / 7) ** 1.5
             g.p(f"M{_f(182 - t * 98)} {_f(206 + t * 118)}H{_f(224 + t * 92)}", "none", "#a8956f", 1.3)
         for x in (-.55, -.2, .2, .55):
             g.p(f"M{_f(203 + x * 34)} 202L{_f(200 + x * 226)} 330", "none", "#a8956f", 1.3)
-    for x, y, w, h in ((122, 212, 40, 40), (58, 234, 66, 66), (-34, 268, 92, 96)):
-        g.ie(x, y, w, h)
-        X = 406 - x - w
-        g.ie(X, y, w, h)
-    for x, y, r in ((160, 190, 4), (134, 208, 6), (76, 236, 9), (246, 190, 4), (272, 208, 6), (330, 236, 9)):
-        g.c(x, y, r * 2.1, "#f6d68c", .32)
+    kabe = "#b8a586" if y_ else "#e9dcc4"
+    yane = "#2f2821" if y_ else "#4a4034"
+    if set(a) & {"yuya", "nikai", "karahafu", "kajuen"}:   # つきあたりに湯屋か丘。家なみは両わきの手前だけ
+        if "kajuen" not in a:
+            yuya(g, a)
+        for x, y, w, h in ((52, 246, 50, 48), (-30, 282, 78, 84)):
+            g.ie(x, y, w, h)
+            g.ie(406 - x - w, y, w, h)
+        tomoshi = ((116, 236, 7), (62, 256, 9), (290, 236, 7), (344, 256, 9))
+    elif "semai" in a:   # 背の高い家が、せまい通りにせまる
+        for x, y, w, h in ((134, 214, 40, 62), (84, 238, 58, 96), (-8, 276, 96, 146)):
+            for X in (x, 406 - x - w):
+                g.ie(X, y, w, h, yane, kabe)
+                g.p(f"M{_f(X - 4)} {_f(y - h * .5)}h{_f(w + 8)}l3 7h{_f(-w - 14)}Z", yane)
+        tomoshi = ((178, 196, 4), (150, 214, 6), (98, 238, 9), (228, 196, 4), (256, 214, 6), (308, 238, 9))
+    else:
+        for x, y, w, h in ((122, 212, 40, 40), (58, 234, 66, 66), (-34, 268, 92, 96)):
+            g.ie(x, y, w, h, yane, kabe)
+            g.ie(406 - x - w, y, w, h, yane, kabe)
+        tomoshi = ((160, 190, 4), (134, 208, 6), (76, 236, 9), (246, 190, 4), (272, 208, 6), (330, 236, 9))
+    for x, y, r in tomoshi:
+        g.c(x, y, r * (3 if y_ else 2.1), "#f6d68c", .32)
         g.p(f"M{x - r * .7} {_f(y - r)}h{_f(r * 1.4)}q{_f(r * .7)} {r} 0 {r * 2}h{_f(-r * 1.4)}q{_f(-r * .7)} {-r} 0 {-r * 2}Z", "#f4cf80", INK, 1)
+    if "wagasa" in a:   # 開いた和傘に、灯り
+        for x, y, r, c in ((92, 116, 40, "#c9785a"), (200, 84, 46, "#e2b45c"), (308, 118, 40, "#8fb0a0"), (146, 176, 27, "#e8d3a0"), (262, 178, 27, "#b9674c")):
+            g.c(x, y, r * 1.5, "#f6d68c", .22)
+            pt = [(x + r * math.cos(math.pi * k / 6), y + r * .72 * math.sin(math.pi * k / 6)) for k in range(12)]
+            g.p("M" + "L".join(f"{_f(u)} {_f(v)}" for u, v in pt) + "Z", c, INK, 1.6)
+            g.p("M" + "L".join(f"{_f(x + (u - x) * .45)} {_f(y + (v - y) * .45)}" for u, v in pt) + "Z", "#f8e3ab", "", 0, .75)
+            g.p("".join(f"M{_f(x)} {_f(y)}L{_f(u)} {_f(v)}" for u, v in pt), "none", INK, 1, .6)
+            g.c(x, y, r * .1, INK)
     if "toro" in a:
-        for x, y, z in ((150, 300, 1), (206, 288, .8), (258, 300, 1)):
+        for x, y, z in ((150, 302, 1), (206, 292, .8), (258, 302, 1)):
             g.c(x, y - 14 * z, 24 * z, "#f6d68c", .35)
             g.p(f"M{x - 12 * z} {y}h{24 * z}l-4 {-8 * z}h{-24 * z + 8}ZM{x - 9 * z} {y - 8 * z}v{-14 * z}h{18 * z}v{14 * z}ZM{x - 15 * z} {y - 22 * z}h{30 * z}l{-9 * z} {-9 * z}h{-12 * z}Z", "#d9b25a", INK, 1.2)
-    if "garasu" in a:
-        for i, c in enumerate(("#8fa9a4", "#d8a867", "#a96f5a", "#c9c08a", "#7f8f9c", "#d8a867")):
-            g.p(f"M{152 + i * 17} 262h15v30h-15Z", c, INK, 1.4)
-        g.p("M144 262L156 244H248L262 262Z", "#473c30")
+    if "garasu" in a:   # 屋根のある足湯と、灯りのともる色ガラス
+        g.c(203, 236, 96, "#f6d68c", .28)
+        for i, c in enumerate(("#8fb9b0", "#e8b766", "#c4705a", "#d9cf8f", "#86a0b8", "#e8b766", "#b9674c", "#8fb9b0")):
+            for k in range(3):
+                g.p(f"M{131 + i * 18} {206 + k * 24}h18v24h-18Z", ("#8fb9b0", "#e8b766", "#c4705a", "#e9dfa4", "#86a0b8")[(i * 2 + k * 3) % 5], INK, 1.5)
+        g.p("M102 208L132 170H274L304 208Z", "#2f2821", INK, 1.6)
+        g.p("M120 208V292M286 208V292", "none", "#3a3028", 7)
+        g.p("M124 282H282V296H124Z", "#cfe0da", INK, 1.5)
     if "kitsune" in a:
-        g.p("M190 292q-8 -22 6 -34l-3 -15l9 8h8l9 -8l-3 16q14 14 6 33q16 2 20 -14q8 22 -14 26h-36Z", "#fbf7ee", INK, 1.6)
+        g.p("M120 300Q203 278 286 300T330 326H76Z", "#bcd0ca", INK, 1.2)
+        g.o.append(f'<g transform="translate(206 300) scale(.92)">{mono.CHIISA["yuda"]()}</g>')
 
 
 KATA = {"umi": umi, "mizuumi": mizuumi, "tani": tani, "taki": takiba, "kazan": kazan, "yama": yama, "kawa": kawa, "machi": machi}
@@ -465,13 +668,19 @@ def kaku(slug, v, chiisai=False):
     k, *a = v["kei"]["k"].split()
     g = E(slug, (v.get("iro") or {}).get("k", ""))
     m = v["kei"].get("mono", "")
-    if m in ("hoshi", "hanabi"):   # 夜空
+    if "yoru" in a and k != "machi":
+        g.sora("#9a8d7f", "#4d4238")
+        for _ in range(26):
+            g.c(g.r.uniform(20, 380), g.r.uniform(16, 130), g.r.uniform(1, 2.2), "#fbf5e9", .85)
+    elif m in ("hoshi", "hanabi"):   # 夜空
         g.sora("#9a8d7f", "#4d4238")   # 紺は浮くので、うすい墨色の夜
         g.tsuki_nashi = m == "hanabi"
         g.o.append(mono.sora(m, g.r))
     else:
         g.sora()
     KATA[k](g, a)
+    if "yoru" in a and k != "machi":
+        g.kurasu()
     g.yubune()
     if chiisai and slug in mono.CHIISA:   # 大きな丸窓では景色の所も、小さな丸では町のものを1つだけ
         g.o.clear()

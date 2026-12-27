@@ -58,7 +58,7 @@ if(cho){
     if(l.length)for(var s=l.length;s<3||s%3;s++)cho.insertAdjacentHTML('beforeend','<li class="yu-kara" aria-hidden="true"><span class="yu-han"></span></li>');
     if(!l.length)cho.innerHTML='<li class="yu-mihon"><span class="yu-han" aria-hidden="true"><i></i></span>はんこの見本</li>'+'<li class="yu-kara" aria-hidden="true"><span class="yu-han"></span></li>'.repeat(2);
     cho.hidden=false;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length&&!ikis().length;
-    $('yuKazu').textContent=l.length;$('yuSu').hidden=!l.length;$('yuChiho').hidden=false;
+    $('yuKazu').textContent=l.length;$('yuAto').textContent=l.length%3?'あと'+(3-l.length%3)+'つで、はんこが1列そろいます。':'はんこが、きれいに'+l.length/3+'列そろいました。';$('yuSu').hidden=!l.length;$('yuChiho').hidden=false;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;li.querySelector('s').hidden=!l.length;});
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
     var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+y[1]+'<small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':'')+'</a></li>';}).join('');

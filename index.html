@@ -16,7 +16,7 @@
 <meta property="og:description" content="白くにごる湯、つるつるの湯、しょっぱい湯。5つの質問に答えると、9つのタイプから自分に合う温泉がわかります。草津、由布院、登別など全国100ヶ所の温泉地も、湯のちがいからやさしく紹介します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuzukan.net/">
-<meta property="og:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta property="og:image" content="https://yuzukan.net/img/og/page-index.jpg">
 <meta property="og:image:alt" content="ゆずかんのカード「ゆずかん」">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ゆずかん | 次はどの温泉に行く？ 泉質診断と全国100ヶ所の温泉地">
 <meta name="twitter:description" content="白くにごる湯、つるつるの湯、しょっぱい湯。5つの質問に答えると、9つのタイプから自分に合う温泉がわかります。草津、由布院、登別など全国100ヶ所の温泉地も、湯のちがいからやさしく紹介します。">
-<meta name="twitter:image" content="https://yuzukan.net/img/ogp.jpg">
+<meta name="twitter:image" content="https://yuzukan.net/img/og/page-index.jpg">
 <link rel="canonical" href="https://yuzukan.net/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <style>
@@ -991,7 +991,7 @@ const CHI=[
   {"h":["simple"],"n":"老神温泉","u":"onsen-oigami.html","p":"群馬県","k":"b","s":["sulfur","simple"],"t":"片品川の渓谷に湧く、大蛇の物語が残る湯です。"},
   {"h":["sulfate"],"n":"尻焼温泉","u":"onsen-shiriaki.html","p":"群馬県","k":"b","s":["chloride","sulfate"],"t":"川底から湯が湧き、川がそのままお風呂になります。"},
   {"h":["sulfur"],"n":"奥鬼怒温泉郷","u":"onsen-okukinu.html","p":"栃木県","k":"b","c":"milky","s":["sulfur","bicarb","chloride","simple"],"t":"歩いて1時間あまりの山の中に、宿が4軒。冬は、凍った滝への散歩も。","m":true},
-  {"h":["simple"],"n":"中房温泉","u":"onsen-nakabusa.html","p":"長野県","k":"b","s":["sulfur","simple"],"t":"燕岳の登山口の一軒宿。地面の熱で、目玉焼きも。冬は道が閉まります。","y":[12,1,2,3,4]},
+  {"h":["simple"],"n":"中房温泉","u":"onsen-nakabusa.html","p":"長野県","k":"b","s":["sulfur","simple"],"t":"燕岳の登山口の一軒宿。熱い地面で、じゃがいもを蒸せます。冬は道が閉まります。","y":[12,1,2,3,4]},
   {"h":["sulfate"],"n":"渋温泉","u":"onsen-shibu.html","p":"長野県","k":"a","s":["chloride","sulfate"],"t":"浴衣と下駄で、石畳の道を九つの外湯へ。泊まった人が入れます。"},
   {"n":"別所温泉","u":"onsen-bessho.html","p":"長野県","k":"a","s":["sulfur"],"t":"国宝の八角三重塔を見て、古いお寺をまわって、3つの外湯へ。"},
   {"h":["chloride"],"n":"関温泉","u":"onsen-seki.html","p":"新潟県","k":"b","c":"brown","s":["bicarb","chloride"],"t":"湯の花が赤い、鉄分のにごり湯。上杉謙信のかくし湯だそうです。"},
@@ -1219,6 +1219,12 @@ if(navToggle&&hdrNav){
       r.slice(0,3).forEach(x=>{const l=document.createElement('a');l.href=x.u;l.textContent=x.n;p.append(l);});
       if(a.length>3){const l=document.createElement('a');l.href='yumeguri.html';l.textContent='ぜんぶ見る';p.append(l);}
       p.hidden=false;
+      /* 「今週末、行くなら」の3つめを、残した湯に替える（いま休みの湯と、もう出ている湯は選ばない。残した湯が2つ以上なら、週ごとに替わる） */
+      const mo=new Date().getMonth()+1,L=[...document.querySelectorAll('#kisetsu>div:not([hidden]) li:not([hidden])')],go=r.filter(x=>!(x.y||[]).includes(mo)&&!L.some(l=>l.querySelector('a').getAttribute('href')===x.u));
+      if(go.length&&L.length===3){const x=go[Math.floor((Date.now()/864e5+3)/7)%go.length],l=L[2].cloneNode(true),k=x.u.slice(0,-5),g=l.querySelector('img'),kj=document.createElement('small');
+        l.querySelectorAll('.kj').forEach(e=>e.remove());l.querySelector('a').href=x.u;g.onerror=()=>{g.onerror=null;g.src='img/kei/s-'+k+'.svg';};g.src='img/maru/'+k+'.webp';
+        const b=l.querySelector('b'),pr=document.createElement('small');pr.className='kp';pr.textContent=x.p;b.textContent=x.n;b.append(pr);
+        const t=l.querySelector('span');t.textContent=x.t.replace(/<[^>]*>/g,'');kj.className='kj';kj.textContent='行ってみたい湯から';l.querySelector('a').append(kj);L[2].hidden=true;L[2].after(l);}
       /* 残した湯の話を、日替わりで1つだけ添える */
       const d=Math.floor((Date.now()+10800000)/86400000),x=r[d%r.length],k=x.u.slice(6,-5);
       ichiYomu().then(j=>{const m=new Date().getMonth()+1,v=(j[k]||[]).filter(z=>!z[2]||z[2].includes(m));if(!v.length)return;
