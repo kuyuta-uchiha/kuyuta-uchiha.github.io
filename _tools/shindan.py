@@ -46,6 +46,14 @@ def raku(yz, d, k, pref):
     return f(t) + max(0, bus - 30) + (120 if "乗りついで" in t else 0) + (40 if re.search("1日[1-4]本", t) else 0)
 
 
+def fuyu_tsuki(d, k):
+    """冬の夜の場面が出る月。期間の決まった催しは、その月だけ"""
+    v = d["yofuyu"].get(k)
+    if not v:
+        return set()
+    return {m for m in (12, 1, 2) if len(v) < 4 or any(v[3][0][:7] <= f"{y}-{m:02d}" <= v[3][1][:7] for y in range(int(v[3][0][:4]), int(v[3][1][:4]) + 1))}
+
+
 def yoru_tsuki(d, t, k):
     """診断の1泊で、夜の場面が出る月。一年中なら [1]（冬の夜だけなら 12〜2月を足す）"""
     y = t[k].get("yoru")
@@ -53,7 +61,7 @@ def yoru_tsuki(d, t, k):
     m = d["kisetsu"]["yoru"].get(k) if ari else []
     if ari and m is None:
         return [1]
-    return sorted(set(m or []) | ({12, 1, 2} if k in d["yofuyu"] else set())) or [0]
+    return sorted(set(m or []) | fuyu_tsuki(d, k)) or [0]
 
 
 def chi(yz, d):
@@ -137,12 +145,12 @@ def ichinichi(yz, d):
     # 冬の夜の場面。根拠の文がページに無ければ止まる（URL のときは、出典欄に同じURLがあること）
     import html as _h
     yf = {k: v for k, v in d["yofuyu"].items() if k != "_note"}
-    for k, (mi, bun, moto) in yf.items():
+    for k, (mi, bun, moto, *itsu) in yf.items():
         s = yz.read(f"onsen-{k}.html")
         nz = lambda x: re.sub(r"\s", "", _h.unescape(re.sub("<[^>]*>", "", x)))
         assert (moto in s) if moto.startswith("http") else (nz(moto) in nz(s)), f"shindan.json の yofuyu.{k}: 根拠「{moto}」がページに無い"
         assert 1 < len(mi) < 4 and len("".join(mi)) <= 18 and len(bun) <= 90, f"yofuyu.{k}: 長すぎる"
-    out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1]))] for k, v in yf.items()}
+    out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1]))] + v[3:] for k, v in yf.items()}
     out["_fuyuaji"], out["_iki"] = d["fuyuaji"], d["iki"]   # js/ippaku.js が読む
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
