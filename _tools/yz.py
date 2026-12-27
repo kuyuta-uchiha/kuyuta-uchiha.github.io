@@ -1128,11 +1128,12 @@ def matome_ow(add):
 def nagai(t):
     """60字より長い段落は、ことばの途中でも折ってよい（2026-12-27 本人が了承）。折り目の印と囲みを外し、行をいっぱいまで使う（css/iro.css の「長い本文」）。見出し・短い文・行き方は、いままでどおり折らない"""
     def f(m):
-        if "lead" in m[1] or 'class="m"' not in m[2] and 'class="ow' not in m[2] or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 60:
+        if "lead" in m[1] or "desc" in m[1] or 'class="m"' not in m[2] and 'class="ow' not in m[2] or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 40:
             return m[0]
         x, mae = m[2].replace('<wbr class="m">', ""), None
         while x != mae:
             mae, x = x, re.sub(r'<span class="ow[lx]?">([^<]*)</span>', r"\1", x)
+        x = re.sub(r"(<a [^>]*>)([^<>]{2,10})(</a>)", r'\1<span class="owx">\2</span>\3', x)   # 短いリンクは、途中で折らない
         return m[1] + x + m[3]
     t = re.sub(r"(<p(?: [^>]*)?>)((?:(?!</?p\b)[\s\S])*?)(</p>)", f, t)
     import bunsetsu
@@ -1141,7 +1142,7 @@ def nagai(t):
         x = m[1]
         if "&" in x or len(x) < 8:
             return m[0]
-        k = [i for i in bunsetsu.wakeru(x) if 4 <= len(x) - i <= 10]
+        k = [i for i in bunsetsu.wakeru(x) if 4 <= len(x) - i <= 10 and x[i] not in "のをにはがでとへもや"]
         k = k[-1] if k else x.rfind("、") + 1 if 3 <= len(x) - x.rfind("、") - 1 <= 10 else len(x) - 6
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]
     t = re.sub(r'(<wbr class="m">)([^<>]{3,10}、)<wbr class="m">([^<>]{1,4}。)(</li>)', r'\1<span class="owx">\2\3</span>\4', t)
@@ -1150,7 +1151,7 @@ def nagai(t):
     def kakko(m):   # Safari は、折り目の印の無い文で、開きかっこのすぐ後ろを折ることがある（2026-12-27 全ページで48か所）
         if 'class="m"' in m[2] or 'class="ow"' in m[2] or len(re.sub(r"<[^>]+>", "", m[2])) <= 30:
             return m[0]
-        return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"(?:[^「」『』（）、。&]{0,4}[、。])?[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|[^「」『』（）、。&]{2}[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
+        return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"[^「」『』（）、。&][、。](?=[「『（])|[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|[^「」『』（）、。&]{2}[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
     t = re.sub(r"(<(p)(?: [^>]*)?>)((?:(?!</?(?:p|li|ul|div)\b)[\s\S])*?)(</\2>)", lambda m: kakko([m[0], m[1], m[3], m[4]]), t)
 
     def sukima(m):   # 横に並べる箱（質問の見出し・関連リンク）の中に囲みがあると、ことばの間があく。囲みだけ外す（折り目の印は残す）

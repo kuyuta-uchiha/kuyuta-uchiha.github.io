@@ -75,3 +75,5 @@
 #ipKimeta .rbook-btn{border:0;border-radius:0;justify-content:space-between;padding:4px 18px;font-size:18px;font-weight:500}
 #ipKimeta .rbook-btn+.rbook-btn{border-top:1px solid rgba(138,58,26,.45)}
 #ipKimeta .rbook-btn::after{content:"→";content:"→" / ""}
+#ipKimeta .rbook-head{font-size:22px;font-weight:500;line-height:1.5}
+#ipKimeta .ip-ei small{display:block;font-size:15px}
