@@ -129,8 +129,24 @@ def tokyo(slug, d):
     return f' data-m="{fun}" data-e="{esc(q[0].removesuffix("駅"))}から{esc(q[1])}まで、{esc(q[2])}"'
 
 
+def sync_list_nums(s):
+    """一覧の控えの pH と泉温を、湯ふだ（_tools/cards.json）の値にそろえる。手で二重に持つと、ずれるため。"""
+    cards = json.loads(read("_tools/cards.json"))
+    def line(m):
+        t, c = m.group(0), cards.get(m.group(1), {})
+        for k in ("ph", "temp"):
+            v = c.get(k)
+            if v and v != "記載なし":
+                t = re.sub(rf"(?<=[,{{]){k}:'(?:[^'\\]|\\.)*'", lambda _: f"{k}:'{v}'", t, count=1)
+        return t
+    return re.sub(r"^.*url:'onsen-([a-z-]+)\.html'.*$", line, s, flags=re.M)
+
+
 def build_static_list():
     s = read("onsen-list.html")
+    if (t := sync_list_nums(s)) != s:
+        write("onsen-list.html", t)
+        s = t
     ents = onsen_entries()
     hito = json.loads(read("_tools/shindan.json"))
     unknown = sorted({e["pref"] for e in ents} - set(PREF_ORDER))
