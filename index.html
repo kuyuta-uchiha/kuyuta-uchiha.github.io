@@ -218,8 +218,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .jmap-card-pref{font-size:15px;color:#5a3e1a;letter-spacing:1.5px;margin-bottom:7px;}
 .jmap-card-type{font-size:15px;color:#5a3e1a;line-height:1.6;}
 .jmap-card-link{font-size:15px;color:var(--sage);margin-top:9px;display:inline-block;letter-spacing:1px;}
-.pin-core{fill:#8a3a1a;cursor:pointer;}
-.pin-wave{fill:none;stroke:#8a3a1a;stroke-width:1.2;}
+
 .onsen-pin{cursor:pointer;}
 #today{background:var(--cream);padding:40px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:-24px;}
 /* 今日の一湯・クイズ・豆知識: 1つずつ白い札に入れて、区切りをはっきりさせる（2026-12-25 本人が絵を見て決定）。
@@ -344,7 +343,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
 @media(max-width:800px){
   #map-teaser,#types,#articles,#today{padding-left:6vw;padding-right:6vw;}
   .jmap-wrap{gap:20px;}
-  .jmap-svg-wrap{max-width:300px;margin:0 auto;width:100%;}
+  .jmap-svg-wrap svg{max-width:300px;margin:0 auto;}
   .sec-head{flex-wrap:wrap;}
   .sec-head h2{font-size:26px;letter-spacing:0;}
   .jmap-chip{font-size:17px;padding:8px 12px;white-space:nowrap;}
@@ -796,9 +795,8 @@ const TRIVIA=[
     <div class="jmap-svg-wrap">
       <svg id="japanMap" viewBox="0 0 480 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日本地図。地域を選ぶと、その地域の温泉地が出ます">
         <g id="regionsLayer"></g>
-        <g id="onsenPins"></g>
       </svg>
-      <p class="jmap-ten"><span>赤い点は、草津や別府など、</span><span>9つの<span class="owx">温泉地です。</span></span></p><p class="jmap-moto"><span>地図：<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">地球地図日本</a></span><span>（国土地理院）を加工して作成</span></p>
+      <p class="jmap-moto"><span>地図：<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">地球地図日本</a></span><span>（国土地理院）を加工して作成</span></p>
     </div>
     <div class="jmap-panel" id="jmapPanel">
       <p class="jmap-panel-hint">地域を選んでください</p>
@@ -940,23 +938,6 @@ function initJapanMap(){
       pathEl.addEventListener('click',()=>jmapSelect(jmapKey[rName]));
     });
     jmapPaint();
-    const pinsLayer=document.getElementById('onsenPins');
-    jmapData.forEach((d,i)=>{
-      const proj=projection(d.lngLat);
-      if(!proj)return;
-      const [px,py]=proj;
-      const g=document.createElementNS(ns,'g');
-      g.setAttribute('class','onsen-pin');
-      for(let j=0;j<3;j++){const w=document.createElementNS(ns,'circle');w.setAttribute('class','pin-wave');w.setAttribute('cx',String(px));w.setAttribute('cy',String(py));w.setAttribute('r','5');g.appendChild(w);}
-      const c=document.createElementNS(ns,'circle');c.setAttribute('class','pin-core');c.setAttribute('cx',String(px));c.setAttribute('cy',String(py));c.setAttribute('r','5');g.appendChild(c);
-      const hit=document.createElementNS(ns,'circle');hit.setAttribute('cx',String(px));hit.setAttribute('cy',String(py));hit.setAttribute('r','18');hit.setAttribute('fill','transparent');g.appendChild(hit);
-      pinsLayer.appendChild(g);
-      g.addEventListener('click',()=>jmapSelect(jmapKey[d.region],d.name));
-      g.querySelectorAll('.pin-wave').forEach((w,j)=>{
-        const tl=gsap.timeline({repeat:-1,delay:i*.35+j*.75});
-        tl.set(w,{attr:{r:5},opacity:.75}).to(w,{attr:{r:22},opacity:0,duration:2.2,ease:'power2.out'});
-      });
-    });
   })
   .catch(e=>console.warn('Japan map load failed:',e));
 }

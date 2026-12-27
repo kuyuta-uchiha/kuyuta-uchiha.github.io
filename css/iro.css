@@ -428,9 +428,7 @@ img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],
 /* 一覧のご当地ゆずかんくんは、となりの丸い絵と同じ調子に */
 .region-kun{filter:sepia(.2) saturate(.55);mix-blend-mode:multiply;}
 .yz-iki dd .iki-b~.iki-b{color:#1c1008;}
-.jmap-ten{margin:4px 0 6px;font-size:16px;line-height:1.7;color:#1c1008;text-align:center;}
 .art-hero-fig img[src*="-chigai"]{opacity:.72;}   /* くらべる記事の絵は線が濃いので、ほかの線画にそろえる */
-.jmap-ten span{display:inline-block;}
 /* 駅からの時間は、行き先を選ぶときにいちばん見るので、墨色に */
 .dn .dn-t>span{color:#1c1008;}.dn .fu-yu,.dn .fu-iki,.dn .dn-h{color:#5a3e1a;}
 .tb-tsugi a{flex-direction:row-reverse;justify-content:space-between;}.tb-tsugi img{width:84px;height:84px;}
@@ -507,5 +505,5 @@ td a{display:inline-block;}
 .qz-choices{gap:0;border-top:1px solid rgba(28,16,8,.28);}
 .qz-choices .qz-btn,.qz-choices .qz-btn.is-correct{min-height:60px;padding:12px 2px;border:0;border-bottom:1px solid rgba(28,16,8,.28);border-radius:0;background:none;}
 .qz-choices .qz-btn.is-correct{box-shadow:inset 0 -1px 0 #1c1008;border-bottom-color:#1c1008;font-weight:500;}
-.shindan-cta,.jmap-ten,.jmap-moto{text-align:left;}
+.shindan-cta,.jmap-moto{text-align:left;}
 .hyou-ato .art-table{margin:8px 0 20px;}
