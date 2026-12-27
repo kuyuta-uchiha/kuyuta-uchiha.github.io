@@ -77,3 +77,4 @@
 #ipKimeta .rbook-btn::after{content:"→";content:"→" / ""}
 #ipKimeta .rbook-head{font-size:22px;font-weight:500;line-height:1.5}
 #ipKimeta .ip-ei small{display:block;font-size:15px}
+#ippaku .ima3 dd p{margin:0}#ippaku .ima3 dd p:first-child+p{margin-top:6px}#ippaku .ima3 dd p{text-wrap:wrap}#ippaku .ima3 dd .np{display:inline;white-space:nowrap}

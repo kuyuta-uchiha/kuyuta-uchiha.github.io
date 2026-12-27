@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=22','/css/ippaku.css?v=11'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=22','/css/ippaku.css?v=12'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -34,7 +34,11 @@
       sc.appendChild(document.importNode(to,true));
       /* 町の名前のすぐ下に、行くと決めるための数行 */
       const im=document.createElement('dl');im.className='ima3';
-      if(o.wake){const p=document.createElement('p');kata(p,o.wake.slice(0,-1).concat(o.wake.slice(-1)+'です。').concat((o.t||'').match(/[^、。]+[、。]?/g)||[]));gyo(im,'選んだわけ',p.innerHTML.replace(/([^おご<>"][ぁ-ん])(?=[一-龥ァ-ヴ「])/g,(m,a)=>/[おご]$/.test(a)?m:a+'<wbr>'));}
+      if(o.wake){const p=document.createElement('p');kata(p,o.wake);p.lastChild.insertAdjacentHTML('beforeend','<wbr><span class="np">です。</span>');p.lastChild.innerHTML=p.lastChild.innerHTML.replace('もある所','もある<wbr>所');
+        /* 町の一言は、点ごとでなく、文ごとに行を分ける。折れるのは助詞のあとだけ。かぎかっこと、点・丸の前では折らない */
+        const wa=x=>x.replace(/([^こそあどお][をにはがでとへもてや]|[^こそあど]の)(?=[一-龥ァ-ヴ0-9])/g,'$1<wbr>').replace(/を(?=[ぁ-ん])/g,'を<wbr>');
+        const bun=((o.t||'').match(/[^。]+。?/g)||[]).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでと]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
+        gyo(im,'選んだわけ',p.outerHTML+bun);}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
       const yu=q('.tb-kibun .tb-yu');if(yu)gyo(im,'お湯',yu.innerHTML);   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */

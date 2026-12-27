@@ -59,12 +59,15 @@ def article(yz, it, tpl):
     # 表のます目: ことばの切れ目で折る。「32,300」「94.5℃」の途中と、始めのかっこの後ろでは折らない
     hanasanai = lambda t: re.sub(r"＋バス[0-9〜]+分|（黄金の湯）|（?[0-9][0-9,.〜]*[0-9](?:℃|m|万?リットル|分|時間)?|（[^0-9<]|[^（）<>]）。", lambda m: ("<wbr>" if m[0][0] in "（＋" else "") + f'<span class="tani">{m[0]}</span>', t)
     masu = lambda t: "".join(x if x.startswith("<") else hanasanai(x) for x in re.split(r"(<[^>]+>)", re.sub(r"（黄金の(?:<wbr[^>]*>)*湯）", "（黄金の湯）", yz.kire(t))))
-    rows = "\n".join(f'        <tr role="row"><td role="rowheader">{e(k)}</td><td role="cell">{masu(x)}</td><td role="cell">{masu(y)}</td></tr>' for k, x, y in it["table"])
+    gyou = lambda t3: "\n".join(f'        <tr role="row"><td role="rowheader">{e(k)}</td><td role="cell">{masu(x)}</td><td role="cell">{masu(y)}</td></tr>' for k, x, y in t3)
+    # 場所から下（標高・泉温・源泉など）は、押すと開く。旅の気分で見くらべる行だけを、はじめに見せる
+    kiri = next((i for i, r in enumerate(it["table"]) if r[0] == "場所"), len(it["table"]))
+    hyou = lambda t3: (f'    <table class="art-table art-table-3" role="table">\n      <thead role="rowgroup"><tr role="row"><th role="columnheader">項目</th><th role="columnheader">{e(a)}</th><th role="columnheader">{e(b)}</th></tr></thead>\n'
+             f"      <tbody role=\"rowgroup\">\n{gyou(t3)}\n      </tbody>\n    </table>\n")
     iku = "".join(f'      <a class="art-related-link" href="../{e(x["url"])}"><span>{e(x["name"])}へ行くなら</span><span class="art-related-link-arrow">→</span></a>\n' for x in (it["a"], it["b"]) if x.get("url"))
     iku = f'    <div class="hikaku-iku">\n{iku}    </div>\n' if iku else ""
-    table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n'
-             f'    <table class="art-table art-table-3" role="table">\n      <thead role="rowgroup"><tr role="row"><th role="columnheader">項目</th><th role="columnheader">{e(a)}</th><th role="columnheader">{e(b)}</th></tr></thead>\n'
-             f"      <tbody role=\"rowgroup\">\n{rows}\n      </tbody>\n    </table>\n"
+    table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n' + hyou(it["table"][:kiri])
+             + (f'    <details class="sen-hoka hyou-ato"><summary>場所とお湯のことも、くらべる　＋</summary>\n{hyou(it["table"][kiri:])}    </details>\n' if it["table"][kiri:] else "") +
              f'    <p class="art-small">{rich(it["table_note"])}</p>\n' + iku + "  </section>")
     secs = []
     for s in it.get("mae", []) + it["sections"]:

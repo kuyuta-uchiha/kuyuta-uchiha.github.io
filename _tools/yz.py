@@ -1144,6 +1144,8 @@ def nagai(t):
             return m[0]
         k = [i for i in bunsetsu.wakeru(x) if 4 <= len(x) - i <= 10 and x[i] not in "のをにはがでとへもや"]
         k = k[-1] if k else x.rfind("、") + 1 if 3 <= len(x) - x.rfind("、") - 1 <= 10 else len(x) - 6
+        while k > 0 and x[k] in "0123456789,.〜" and x[k-1] in "0123456789,.〜":   # 数の途中で分けない（「5,500円」）
+            k -= 1
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]
     t = re.sub(r'(<wbr class="m">)([^<>]{3,10}、)<wbr class="m">([^<>]{1,4}。)(</li>)', r'\1<span class="owx">\2\3</span>\4', t)
     t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>)?\s*</(?:p|li)>)", owari, t)
@@ -1151,7 +1153,7 @@ def nagai(t):
     def kakko(m):   # Safari は、折り目の印の無い文で、開きかっこのすぐ後ろを折ることがある（2026-12-27 全ページで48か所）
         if 'class="m"' in m[2] or 'class="ow"' in m[2] or len(re.sub(r"<[^>]+>", "", m[2])) <= 30:
             return m[0]
-        return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"[^「」『』（）、。&][、。](?=[「『（])|[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|[^「」『』（）、。&]{2}[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
+        return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"[^「」『』（）、。&][、。](?=[「『（])|[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|(?:[0-9][0-9,.〜]*[^「」『』（）、。&0-9]?|[^「」『』（）、。&]{2})[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
     t = re.sub(r"(<(p)(?: [^>]*)?>)((?:(?!</?(?:p|li|ul|div)\b)[\s\S])*?)(</\2>)", lambda m: kakko([m[0], m[1], m[3], m[4]]), t)
 
     def sukima(m):   # 横に並べる箱（質問の見出し・関連リンク）の中に囲みがあると、ことばの間があく。囲みだけ外す（折り目の印は残す）
