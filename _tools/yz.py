@@ -552,7 +552,7 @@ ONSEN_E = {
     "awara": "夜の足湯",
     "ryujin": "丸木の吊り橋",
     "yunotsu": "湯けむりの古い港",
-    "nagato-yumoto": "蛍の川",
+    "nagato-yumoto": "蛍を待つ川べり",
     "yuda": "足をひたす白い狐",
     "okudogo": "川沿いの広い露天",
     "konpira": "長い石段",
