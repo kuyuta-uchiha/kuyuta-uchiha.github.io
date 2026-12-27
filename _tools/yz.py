@@ -446,7 +446,7 @@ def build_hero_figs():
 
 # 温泉地ページの絵（img/hero/onsen-名前.webp）。何を描いた絵かを書く。絵の下に小さく出る
 # 扉に絵を出さない町（2026-12-27。道具で描いた線画のうち、何の絵か伝わりにくいもの）。絵は img/hero/ に残してある。ここから名前を外して build すれば戻る
-E_NASHI = {"ryujin", "shiriaki", "semi"}
+E_NASHI = {"shiriaki", "semi"}
 # 本人が作った絵に替えた町（2026-12-27 から）。「絵はイメージ」を付けない（湯船の形など、実物とちがうかもしれない絵は、ここに入れない）。小さな丸は前のまま
 E_HONNIN = {"masutomi", "oigami", "shirahone", "wakura", "yugawara"}
 ONSEN_E = {
@@ -532,7 +532,7 @@ ONSEN_E = {
     "yamashiro": "あいうえおの石段",
     
     "awara": "夜の足湯",
-    "ryujin": "曼陀羅の滝",
+    "ryujin": "丸木の吊り橋",
     "yunotsu": "登り窯のある町",
     "nagato-yumoto": "蛍の川",
     "yuda": "白いきつね",
