@@ -229,13 +229,25 @@ def _mon_html(yz, q):
 
 def _tsugi_html(yz, d, y, onaji):
     k = y["url"][len("onsen-"):-len(".html")]
-    p = f"img/maru/onsen-{k}.webp"
-    if not os.path.exists(os.path.join(yz.ROOT, p)):
-        p = f"img/kei/s-onsen-{k}.svg"
-    h = (d[k].get("kei") or {}).get("h") if p.endswith(".svg") else ""   # 町のものの絵には、その絵の話を添える
+    p = f"img/kei/s-onsen-{k}.svg"
+    h = (d[k].get("kei") or d[k].get("maru") or {}).get("h", "")   # 町のものの絵には、その絵の話を添える（扉の一言が絵と同じ話の所は、扉の一言）
     hito = _ori(yz, e(h)) if h else "".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"])
     return (f'<section class="tb-s tb-tsugi"><p class="tb-l">つぎの一湯</p><a href="{y["url"]}"><img src="{p}" alt="" width="132" height="132" loading="lazy" decoding="async">'
             f'<span><small>{"同じ泉質を、遠くの町で" if onaji else "ちがう泉質も、のぞいてみる"}</small><b>{e(y["name"])}</b><i{" class=h" if h else ""}>{hito}</i></span></a></section>')
+
+
+def _mieru(yz, url, s):
+    """「この町から、1問」の答えが、題名やクイズより上の文に出ていないかを見る（2026-12-27。9つの町で、先に答えが見えていた）"""
+    m = re.search(r'<section class="tb-s tb-mon">(.*?)</section>', s, re.S)
+    if not m:
+        return
+    nz = lambda t: re.sub(r"[\s、。・「」『』（）()]", "", html.unescape(re.sub(r"<[^>]+>", "", t)))
+    a = json.loads(re.search(r'class="tb-mon-q">(.*?)</script>', m[1], re.S)[1])[1]
+    kotae = nz(re.findall(r'<button type="button"><span>(.*?)</span></button>', m[1], re.S)[a])
+    if re.fullmatch(r"[ぁ-ん]{1,3}", kotae):
+        return
+    ue = nz(re.search(r"<title>(.*?)</title>", s, re.S)[1] + re.sub(r"(?s)<(script|style)\b.*?</\1>", "", s[s.index('<div class="bread">'):m.start()]))
+    assert kotae not in ue, f"{url}: クイズの答え「{kotae}」が、クイズより上に見えている（_tools/quiz.json で machi の問題を替える）"
 
 
 def kumu(yz):
@@ -259,6 +271,7 @@ def kumu(yz):
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
         s = s.replace("</head>", CSS + "</head>", 1)
+        _mieru(yz, url, s)
         yz.write(url, s)
         n += 1
     return n
@@ -396,7 +409,7 @@ def lint(yz):
         moto = json.dumps(json.loads(yz.read("_tools/sugoshi.json"))["tochi"][k], ensure_ascii=False)
         moto = re.sub(r"\s+", "", t + moto + json.dumps(json.loads(yz.read("_tools/iki.json")).get(k, {}), ensure_ascii=False))
         c = v["konkyo"]
-        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []):
+        for q in [c["kotoba"], c["yu"], *c["kibun"], *c["tsuku"]] + ([c["yoru"]] if v["yoru"] else []) + ([v["iro"]["moto"]] if v.get("iro") else []) + ([v["kei"]["moto"]] + ([v["kei"][q] for q in ("mono_moto", "h_moto") if v["kei"].get(q)]) if v.get("kei") else []) + ([v["maru"]["h_moto"]] if v.get("maru") else []):
             if re.sub(r"\s+", "", q) not in moto:
                 er.append(f"{x['url']}: tabi.json の根拠の文が、ページに無い「{q[:40]}」。ページを直したなら、短い文も見直す")
     return er

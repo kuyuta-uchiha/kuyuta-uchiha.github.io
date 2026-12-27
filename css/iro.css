@@ -30,7 +30,7 @@
 .hint-box{background:rgba(28,16,8,.03);border-left-color:rgba(28,16,8,.35);}
 .yuzukan-summary{border-color:rgba(28,16,8,.12);}
 .yuzukan-bubble li::before{content:none;}
-.feat-list li,.art-warn,.step-tip,.symptom-col.ok,.compare-card--a,.art-row-tag,.news-tag,.rplace-block{background:rgba(28,16,8,.04);}
+.feat-list li,.art-warn,.step-tip,.symptom-col.ok,.art-row-tag,.news-tag,.rplace-block{background:rgba(28,16,8,.04);}
 .symptom-col.ok,.quick-step,.tc-tag,.rplace-block{border-color:rgba(28,16,8,.2);}
 .analogy{background:rgba(28,16,8,.04);}
 #today{border-top-color:rgba(28,16,8,.1);}
@@ -185,7 +185,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 /* ---- そろえる直し（2026-12-26。原の指摘を実測して）。足さずに、字の端・すき間・箱の色をそろえる ---- */
 /* 本文の右端。pretty だと Safari で行が短くなり、右だけ広く空く。最後の数文字は .ow（yz.py build が入れる）で離さない */
 .art-main p:not([class]),.art-main p.art-lead,.art-p{text-wrap:wrap;text-align:start;}
-.ow{white-space:nowrap;}
+.ow{display:inline-block;white-space:nowrap;}.owl{display:inline-block;max-width:100%;}.owx{white-space:nowrap;}td .ow,.owl .ow{white-space:normal;}@media(max-width:340px){.ow{white-space:normal;max-width:100%;}}
 .art-wrap .art-main h2+h3{margin-top:0;}
 /* 箱の地色は生成り1色 */
 .toc,.hint-box,.art-note,.disclaimer-bar,.search-input{background:#f7f1e8;}
@@ -196,7 +196,7 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .list-row.ari .list-arrow{order:2;margin-left:auto;padding-left:10px;}
 .list-row.ari .list-type{order:4;flex:0 0 100%;text-wrap:wrap;color:#5a3e1a;line-height:1.8;}
 /* 題と見出しは500 */
-.art-item-title,.region-name,.pref-sub,.tm-iri-t,.about-name-yu,.about-name-zukan,.about-quote-title,.about-values-title{font-weight:500;}
+.art-item-title,.region-name,.pref-sub,.tm-iri-t,.about-name-yu,.about-name-zukan,.about-quote-title,.about-values-title,.ittou-name,.kq-q,.ittou-label,.sec-head h2,.flow-title{font-weight:500;}
 .region-hd{border-bottom-width:1px;}
 .pref-sub,.list-counts-note{color:#5a3e1a;}
 .yuzukan-bubble li{padding-left:0;line-height:1.9;margin-bottom:10px;}
@@ -246,7 +246,7 @@ html{scroll-padding-top:88px;}
 .kisetsu span{display:block;word-break:keep-all;font-size:16px;line-height:1.7;margin-top:2px;color:#5a3e1a;}
 @media(min-width:801px){.kisetsu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;}}
 .news-item-title{font-weight:500;}
-.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai a{padding:16px 0;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.7;color:#5a3e1a;margin-top:4px;}.yu-ikitai em span,#yuIkiKara span,#yuKara span,#yuSenT span,#yuSenT a{display:inline-block;}
+.yu-ikitai a{flex-wrap:wrap;}.yu-ikitai a{padding:16px 0;text-decoration:none;}.yu-ikitai .na{text-decoration:underline;text-decoration-color:rgba(28,16,8,.45);text-underline-offset:5px;}.yu-ikitai em{flex:0 0 100%;font-style:normal;font-size:16px;line-height:1.7;color:#5a3e1a;margin-top:4px;}.yu-ikitai em span,#yuIkiKara span,#yuKara span,#yuSenT span,#yuSenT a{display:inline-block;}
 .iki-src{font-size:15px!important;line-height:1.8!important;color:#5a3e1a!important;margin-top:-8px;}
 .yz-iki .iki-src{margin-top:0;}
 /* メニュー: うしろの文字を透かさない。字の太さをそろえる */
@@ -350,7 +350,7 @@ h1.art-hero-title.shi em{font-size:.5em;letter-spacing:.12em;}
 .erabu-w{grid-column:1/-1;}.erabu-chu{word-break:keep-all;margin:12px 0 0;font-size:15px;line-height:1.8;color:#5a3e1a;max-width:560px;}.erabu-chu[hidden]{display:none;}
 .list-tk{display:none;}.tokyo .list-tk{display:block;margin-top:2px;color:#1c1008;font-weight:500;}
 .art-item .list-e.maru{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.art-item.e .list-e.maru{right:1px;}
-.kisetsu span .ow{display:inline;margin:0;font-size:inherit;padding:0;}.disclaimer-bar~.kisetsu{margin-bottom:72px;}
+.kisetsu span .ow{display:inline-block;margin:0;font-size:inherit;padding:0;}.disclaimer-bar~.kisetsu{margin-bottom:72px;}
 div.disclaimer-bar{background:none!important;border:0!important;padding-top:56px!important;padding-bottom:64px!important;font-size:15px;line-height:1.9;color:#5a3e1a;}
 div.disclaimer-bar::before{content:"ご利用にあたって";display:block;margin-bottom:14px;font-weight:500;letter-spacing:.24em;}
 div.disclaimer-bar strong{font-weight:inherit;color:inherit;}

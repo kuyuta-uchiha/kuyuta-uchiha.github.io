@@ -52,7 +52,7 @@ document.querySelectorAll('.yu-iki').forEach(function(ip){
 var cho=$('yuCho');
 if(cho){
   /* 残した湯の小さな丸い絵。その土地の絵がある所は切り抜き、無い所は丸窓の景色（どちらがあるかは build が書く） */
-  var maru=function(u){return '<img src="img/'+((window.__yue||[]).indexOf(u)>=0?'maru/onsen-'+u+'.webp':'kei/s-onsen-'+u+'.svg')+'" alt="" width="76" height="76">';};
+  var maru=function(u){return '<img src="img/kei/s-onsen-'+u+'.svg" alt="" width="76" height="76">';};
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
     cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
     if(l.length)for(var s=l.length;s<3||s%3;s++)cho.insertAdjacentHTML('beforeend','<li class="yu-kara" aria-hidden="true"><span class="yu-han"></span></li>');
@@ -61,12 +61,12 @@ if(cho){
     $('yuKazu').textContent=l.length;$('yuAto').textContent=l.length%3?'あと'+(3-l.length%3)+'つで、はんこが1列そろいます。':'はんこが、きれいに'+l.length/3+'列そろいました。';$('yuSu').hidden=!l.length;$('yuChiho').hidden=false;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;li.querySelector('s').hidden=!l.length;});
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
-    var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+y[1]+'<small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':'')+'</a></li>';}).join('');
+    var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+'<span class="na">'+y[1]+'</span><small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':'')+'</a></li>';}).join('');
     /* 残した湯が2つ以上あれば、新しい2つを並べる。どちらが上かは決めない */
     var K=window.__yuk||{},D=$('yuDocchi'),p2=w.slice(0,2),sp=function(a){return a.map(function(x){return '<span>'+x+'</span>';}).join('');};
     if(D){D.hidden=p2.length<2;if(p2.length>1){var gyo=function(t,f){var v=p2.map(function(y){return f(y[0]);});return v[0]&&v[1]?'<dt>'+t+'</dt><dd class="f"><p>'+v[0]+'</p><p>'+v[1]+'</p></dd>':'';};
       $('yuDocchiT').innerHTML='<div class="f">'+p2.map(function(y){return '<p>'+maru(y[0])+'<a href="onsen-'+y[0]+'.html">'+y[1]+'</a></p>';}).join('')+'</div><dl>'
-        +gyo('近さ',function(u){return M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>');})):K[u]?K[u][2]:'';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+gyo('日が暮れたら',function(u){return K[u]?sp(K[u][1]):'';})+'</dl>';}}
+        +(p2.every(function(y){return M[y[0]];})?gyo('近さ',function(u){return sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>');}));}):gyo('行き方',function(u){return K[u]?K[u][2]:'';}))+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+gyo('日が暮れたら',function(u){return K[u]?sp(K[u][1]):'';})+'</dl>';}}
     $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};

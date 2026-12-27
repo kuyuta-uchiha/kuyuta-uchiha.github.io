@@ -5,7 +5,7 @@ build: 温泉地一覧の静的リンク・件数表記・sitemap.xml を ONSEN 
        泉質の解説（_tools/senshitsu.json）と訪問メモ（_tools/visits.json）もここで作り直す。
 lint : 公開前の機械検査。エラーが1件でもあれば終了コード1。
 """
-import datetime, glob, json, os, re, subprocess, sys
+import datetime, glob, html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = "https://yuzukan.net/"
@@ -107,9 +107,11 @@ def kire(t):
         t = m.group()
         if t.startswith("「") and len(t.replace("<wbr>", "")) > 14:   # 長い「…」は、初めの部分と終わりだけをまとめる
             hajime, _, ato = t.partition("<wbr>")
-            return f'<span style="white-space:nowrap">{hajime}</span><wbr>{ato}' if ato else t
-        return f'<span style="white-space:nowrap">{t.replace("<wbr>", "")}</span>'
+            return f'<span style="display:inline-block;white-space:nowrap">{hajime}</span><wbr>{ato}' if ato else t
+        return f'<span style="display:inline-block;white-space:nowrap">{t.replace("<wbr>", "")}</span>'
     t = re.sub(r"「[^「」]+」[ぁ-ん]*[、。]?", matome, t)   # 「、」のあとでは折ってよい
+    # 「約4,000本」のような数は、コンマの後ろで折らない
+    t = re.sub(r"約?(?:<wbr>)?[0-9]{1,3},[0-9]{3}(?:本|段|人|m|円|年|個|種)?[ぁ-ん]{0,2}[、。]?", lambda m: '<span style="display:inline-block;white-space:nowrap">' + m[0].replace("<wbr>", "") + "</span>", t)
     return re.sub(r"([、。](?:</span>)?)(?!</|<wbr>|$)", r"\1<wbr>", t).replace("のひとつと", "の<wbr>ひとつと")
 
 
@@ -143,6 +145,10 @@ def build_static_list():
     keys = json.loads(read("_tools/senshitsu.json"))["items"]
     yomi = json.loads(read("_tools/yomi.json"))
     html, tobu = [], []
+
+    def ken(items):   # 20か所をこえる地方（東北・中部）は長いので、県へ飛べるようにする
+        ps = list(dict.fromkeys(e["pref"] for e in items))
+        return "" if len(items) <= 20 else '<p class="ken-tobu">' + "".join(f'<a href="#k-{PREF_ORDER.index(p)}">{esc(p[:-1])}</a>' for p in ps) + "</p>"
     for r in REGION_ORDER:
         items = sorted((e for e in ents if e["region"] == r), key=list_key)
         if not items:
@@ -151,15 +157,12 @@ def build_static_list():
         rows, last = "", None
         for e in items:
             if multi and e["pref"] != last:
-                rows += f'<div class="pref-sub">{esc(e["pref"])}</div>'
+                rows += f'<div class="pref-sub" id="k-{PREF_ORDER.index(e["pref"])}">{esc(e["pref"])}</div>'
             last = e["pref"]
             slug = e["url"][6:-5]
             t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
             c = hito["chi"].get(slug, {})
-            e_file = f"img/maru/onsen-{slug}.webp"   # その土地の絵の、丸い切り抜き（_tools/maru.py）
-            assert os.path.exists(os.path.join(ROOT, e_file)) or not os.path.exists(os.path.join(ROOT, f"img/hero/onsen-{slug}.webp")), f"{e_file} が無い。python3 _tools/maru.py を動かす"
-            pic = f'<img class="list-e maru" src="{e_file}" alt="" loading="lazy" width="76" height="76">' if os.path.exists(os.path.join(ROOT, e_file)) \
-                else f'<img class="list-e maru" src="img/kei/s-onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'
+            pic = f'<img class="list-e maru" src="img/kei/s-onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'   # 町のもの1つを、どこも同じ描き方で（_tools/mono.py・mono2.py）
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
@@ -168,7 +171,7 @@ def build_static_list():
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
         html.append(f'<div class="region-block" id="r-{r}"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
                     f' alt="" width="72" height="72"><span class="region-name">{REGION_LABEL[r]}</span>'
-                    f'<span class="region-count">{len(items)}か所</span></div>{rows}</div>')
+                    f'<span class="region-count">{len(items)}か所</span></div>{ken(items)}{rows}</div>')
     new = f'<div id="onsenList"><nav class="tobu" aria-label="地方へ飛ぶ">{"".join(tobu)}</nav>' + "".join(html) + "</div><!--/onsenList-->"
     s2, n = re.subn(r'<div id="onsenList">.*?</div><!--/onsenList-->|<div id="onsenList"></div>', lambda m: new, s, count=1, flags=re.S)
     assert n == 1, "onsenList の入れ物が見つかりません"
@@ -980,8 +983,40 @@ def build_midashi(add):
     return n
 
 
+def matome_ow(add):
+    """Safari は、折らない囲み（.ow）の後ろに文が続いていて行に入りきらないとき、前のことばを2回描くことがある（2026-12-27 見つけた。全ページで27か所）。
+    囲みを、前後の折り目まで広げて1つの箱にすると起きない。15〜26文字は owl（箱にするが、狭い画面では中で折ってよい）。それより長い所は owx（折らないだけ）。組み立ての最後に広げ、最初に戻す。"""
+    n = 0
+    for p in pages():
+        s = read(p)
+        if not add:
+            t = s.replace('<span class="owl">', '<span class="ow">').replace('<span class="owx">', '<span class="ow">')
+        else:
+            t, mae = s, None
+            while t != mae:
+                mae = t
+                t = re.sub(r'(<span class="ow">[^<]*)<span class="ow">([^<]*)</span>', r"\1\2", t)
+                t = re.sub(r'(<span class="ow">[^<]*)<wbr(?: class="m")?>', r"\1", t)
+
+            def f(m):
+                if 'class="ow"' not in m[2]:
+                    return m[0]
+                x = re.sub(r"<[^>]+>", "", m[2])
+                q = html.unescape(x).strip()
+                if len(q) > 26 or q[-1:] in "「『（" or re.match(r"</(?:a|b|strong|em|span|small)>", m[1]) and re.match(r"[ぁ-ん、。」』）]", q):
+                    return m[1] + m[2].replace('<span class="ow">', '<span class="owx">')
+                a, b = x[:len(x) - len(x.lstrip())], x[len(x.rstrip()):]
+                return m[1] + a + ('<span class="ow">' if len(q) <= 14 else '<span class="owl">') + x.strip() + "</span>" + b
+            t = re.sub(r'(<[^<>]*>)((?:[^<]|<span class="ow">[^<]*</span>)+)', f, t)
+        if s != t:
+            write(p, t)
+            n += 1
+    return n
+
+
 def build():
     import tabi
+    matome_ow(False)
     tabi.hodoku(sys.modules[__name__])   # 温泉地ページを、もとの並びに戻してから始める（ほかの道具は、もとの並びで動く）
     build_midashi(False)
     import kei
@@ -1031,6 +1066,7 @@ def build():
     build_moji()
     print(f"build: 見出しの折り返し {build_midashi(True)} ページ")
     print(f"build: 旅の並び {tabi.kumu(sys.modules[__name__])} ページ（_tools/tabi.json から）")
+    print(f"build: 折らない囲みを、折り目まで広げたページ {matome_ow(True)}")
     import koushin
     hi, kn = koushin.build(sys.modules[__name__])
     print(f"build: 更新日を直したページ {kn}（中身の文を直した日。_tools/koushin.json）")

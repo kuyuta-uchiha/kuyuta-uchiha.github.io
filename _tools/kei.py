@@ -7,6 +7,7 @@ import math
 import random
 
 import mono
+import mono2
 
 YU = {"hai": ("#dcdad3", "#aeaba1"), "shiro": ("#f4f2e8", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
       "midori": ("#c6dfca", "#78a78b"), "sumi": ("#dfe9e4", "#a9c1bb"), "": ("#ece6d6", "#cbc3ae")}
@@ -682,6 +683,7 @@ KATA = {"umi": umi, "mizuumi": mizuumi, "tani": tani, "taki": takiba, "kazan": k
 JIMEN = ('<rect width="400" height="400" fill="#f4ecdc"/><path d="M-10 318Q200 304 410 318V410H-10Z" fill="#e2d5bb"/>'
          f'<path d="M-10 318Q200 304 410 318" fill="none" stroke="{INK}" stroke-width="3" opacity=".55"/>')
 YOKO, TATE = {}, {}   # 小さな丸での置き場所の直し
+MARU = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">' + JIMEN + '<g transform="translate(200 326) scale(2.45)">{}</g></svg>\n'
 YORI = {"kame": 2, "shika": 1.75, "nobori": 1.9, "naginata": 1.75, "sagi": 1.9, "tsuru": 1.9, "tsuribashi": 1.8}
 KIRI = {"kinugawa": (90, 90, 220), "jigoku": (60, 40, 300), "natsuse": (90, 90, 220), "namerikawa": (150, 90, 240), "aone": (40, 90, 230), "shiriaki": (80, 90, 240),
         "okukinu": (90, 90, 220), "sakihana": (0, 120, 240), "awara": (90, 130, 220), "nagato-yumoto": (110, 110, 240), "yuda": (120, 170, 165), "yamaga": (100, 170, 190),
@@ -738,7 +740,13 @@ def build(yz):
     aru = set()
     for x in yz.onsen_entries():
         k = x["url"][len("onsen-"):-len(".html")]
-        if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")):
+        if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")):   # 本人の絵がある所は、小さな丸だけ
+            assert k in mono2.CHIISA2, f"_tools/mono2.py に {k} の小さな丸が無い"
+            aru.add(rel(k, True))
+            t = MARU.format(mono2.CHIISA2[k]())
+            p = os.path.join(yz.ROOT, rel(k, True))
+            if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
+                open(p, "w", encoding="utf-8").write(t)
             continue
         assert d[k].get("kei"), f"tabi.json の {k} に kei（丸窓の景色）が無い"
         for s in (False, True):
@@ -747,7 +755,13 @@ def build(yz):
             p = os.path.join(yz.ROOT, rel(k, s))
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
+    for k, f in mono2.FUYU.items():   # 冬の記事だけの丸（f-）
+        r = f"img/kei/f-onsen-{k}.svg"
+        aru.add(r)
+        p, t = os.path.join(yz.ROOT, r), MARU.format(f())
+        if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
+            open(p, "w", encoding="utf-8").write(t)
     for p in glob.glob(os.path.join(yz.ROOT, "img/kei/*.svg")):
         if os.path.relpath(p, yz.ROOT) not in aru and not os.path.basename(p).startswith("y-"):   # y- は夜の絵（yoru.py）
             os.remove(p)
-    return len(aru) // 2
+    return sum("/s-" in a for a in aru)

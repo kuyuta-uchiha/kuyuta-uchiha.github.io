@@ -102,16 +102,14 @@ def ichinichi(yz, d):
 
 
 def maru_e(yz, u):
-    """温泉地の丸い絵。その土地の絵の切り抜き（img/maru）か、丸窓の景色（img/kei）"""
-    f = f"img/maru/{u[:-5]}.webp"
-    f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/s-{u[:-5]}.svg"
+    """温泉地の丸い絵。町のもの1つを、どの温泉地も同じ描き方で（_tools/mono.py・mono2.py）"""
+    f = f"img/kei/s-{u[:-5]}.svg"
     return f'<img src="../{f}" alt="" width="84" height="84" loading="lazy" decoding="async">'
 
 
 def yu_e(yz, u, iro):
-    """湯の色で選ぶ記事の丸い絵。下のほうに、その色の湯を張る。絵の無い温泉地は、丸窓の景色（湯船つき）を使う"""
-    f = f"img/maru/{u[:-5]}.webp"
-    f = f if os.path.exists(os.path.join(yz.ROOT, f)) else f"img/kei/{u[:-5]}.svg"
+    """湯の色で選ぶ記事の丸い絵。町のものの下のほうに、その色の湯を張る（絵は少し上へずらす。css の .yu-e img）"""
+    f = f"img/kei/s-{u[:-5]}.svg"
     return f'<span class="yu-e {iro}"><img src="../{f}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>'
 
 
@@ -159,7 +157,7 @@ def nigori(yz, rows):
                 # 60分をこえる時間は、書き方をそろえる（75分 → 1時間15分）
                 m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
                 return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
-                        f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{gyo(yz, by[k]["t"])}</p></li>')
+                        f'<p class="dn-t"><b><small>駅まで</small>{e(m)}</b><span>{e(a.removesuffix("駅"))}から{e(b)}まで</span><span>{yz.kire(saki[k])}</span></p><p>{gyo(yz, [x for x in by[k]["t"].split("。") if x][-1])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         if "<!--yz:fuyu " in t:   # 「冬に行きたい温泉」の記事。いつ・何が見られるかは fuyu.json、行き方は iki.json から写す
             import iki as ikikata
@@ -172,10 +170,12 @@ def nigori(yz, rows):
                 for x in re.findall(r"\d[\d,]*(?:月(?:\d+日)?|日|分|時半|個|本)?", v["i"] + v["t"]):
                     assert x in hon, f"fuyu.json の {k}: 「{x}」がページに無い"
                 g = ikikata.michi_gyo(ik[k])
-                saki = ik[k]["saki"]
-                return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                e_ = maru_e(yz, by[k]["u"])
+                if os.path.exists(os.path.join(yz.ROOT, f"img/kei/f-onsen-{k}.svg")):   # 冬の景色のものを描いた丸
+                    e_ = e_.replace("/s-onsen-", "/f-onsen-")
+                return (f'<li>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><b>{yz.kire(v["i"])}</b><span>{yz.kire(v["t"])}</span></p><p class="fu-yu">{yz.kire(types[k])}</p>'
-                        f'<p class="fu-iki">{(yz.kire("".join(g)) + "<br>") if g else ""}{yz.kire(saki)}</p></li>')
+                        f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p></li>')
             t = re.sub(r"(<!--yz:fuyu ([a-z -]+)-->).*?(<!--/yz:fuyu-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
         if re.search(r"<!--yz:(?:densha|fuyu) |<!--yz:yuku [a-z0-9 -]+ /", t):

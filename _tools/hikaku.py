@@ -94,7 +94,7 @@ def article(yz, it, tpl):
     related = "\n".join(f'      <a class="art-related-link" href="{e(u)}"><span>{e(t)}</span><span class="art-related-link-arrow">→</span></a>'
                         for t, u in rel)
     sp = 'rel="sponsored nofollow noopener" target="_blank"'
-    booking = f'<a href="{e(JALAN)}" {sp}>じゃらんで探す</a><a href="{e(RAKUTEN)}" {sp}>楽天トラベルで探す</a>'
+    booking = f'<a href="{e(JALAN)}" {sp}>じゃらん</a><a href="{e(RAKUTEN)}" {sp}>楽天トラベル</a>'
     head = f"{a}と{b}の違い——{it['title_feat']}"
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
     iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", it["checked"]))
