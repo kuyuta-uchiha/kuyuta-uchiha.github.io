@@ -1,6 +1,6 @@
 /* 診断の答えを「その町での1泊」として見せる所（2026-12-27）。動きは js/ippaku.js。町の場面の見た目は css/tabi.css */
 #ippaku{background:#fff;overflow:hidden;color:#1c1008}
-#ippaku .so{max-width:640px;margin:0 auto;padding:72px 6vw 40px;scroll-margin-top:64px}
+#ippaku .so{max-width:640px;margin:0 auto;padding:72px 6vw 40px;scroll-margin-top:0}
 #ippaku .so p{font-size:21px;line-height:1.9;margin:0;font-weight:500}
 #ippaku .so p+p{font-size:16px;color:#5a3e1a;font-weight:400;margin-top:8px}
 #ippaku .so span,#ippaku h2 span,#ippaku dd span,#ippaku .ip-chu span{display:inline-block}
@@ -15,7 +15,7 @@
 #ippaku .tb-ajib span{display:inline-block}
 #ippaku .taberu{padding:0 6vw 110px;max-width:640px;margin:0 auto}
 #ippaku .taberu .tb-aji b{font-size:28px;line-height:1.6}
-.ip-shita{max-width:640px;margin:0 auto;padding:96px 6vw 72px;scroll-margin-top:40px}
+.ip-shita{max-width:640px;margin:0 auto;padding:96px 6vw 72px;scroll-margin-top:0}
 #ipKimeta{padding-top:56px}
 .ip-shita[hidden],#ippaku[hidden]{display:none}
 .ip-shita h2{font-size:28px;font-weight:500;line-height:1.7;letter-spacing:.04em;margin:0 0 30px;outline:0}
@@ -51,3 +51,6 @@
 #shindan:has(.rwhy.ato){padding-bottom:44px}
 #ippaku .ip-yu p{margin:0;font-size:15px;letter-spacing:.06em;color:#5a3e1a}
 #ippaku .ip-yu p+p{margin-top:12px;font-size:17px;line-height:2;letter-spacing:0;color:#1c1008;word-break:keep-all;overflow-wrap:anywhere}
+#ippaku .so p[hidden]{display:none}
+#ippaku .so.mijikaku{padding-top:18px;padding-bottom:18px}#ippaku .so.mijikaku p+p{margin:0}
+#ippaku .tb-yoru .koma{font-size:16px;line-height:1.85;margin-top:14px;opacity:.86}

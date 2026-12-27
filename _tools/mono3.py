@@ -10,11 +10,23 @@ def _oke(naka, f="#cfa970"):   # 木の湯おけ
     return P("M-46 -40L-38 4H38L46 -40Z", f, 2) + P("M-30 -38L-26 4M-10 -38L-9 4M10 -38L9 4M30 -38L26 4", w=1.1) + P("M-44 -26H44M-40 -7H40", w=4, st="#6b5a3c") + O(0, -40, 46, 11, naka, 2)
 
 
-def _yuki_oke(iro):   # 雪の日の、湯の色の見えるおけ
-    return _oke(iro) + P("M-24 -42q8 -4 16 0t16 0t16 0", w=2, st="#ffffff") + yuge((-16, -56), (2, -58), (20, -56)) + "".join(O(x, y, 2.6, 2.6, SHIRO, .8) for x, y in ((-58, -84), (-34, -104), (34, -100), (60, -78), (-66, -50), (66, -46)))
+def _iro_oke(iro):   # 湯の色の見えるおけ
+    return _oke(iro) + P("M-24 -42q8 -4 16 0t16 0t16 0", w=2, st="#ffffff") + yuge((-16, -56), (2, -58), (20, -56))
+
+
+def _yuki_oke(iro):   # 雪の日
+    return _iro_oke(iro) + "".join(O(x, y, 2.6, 2.6, SHIRO, .8) for x, y in ((-58, -84), (-34, -104), (34, -100), (60, -78), (-66, -50), (66, -46)))
 
 
 FUYU3 = {"takayu": lambda: _yuki_oke("#e6ecee"), "sakihana": lambda: _yuki_oke("#8fbfa2")}   # いつもの丸が桜の所の、冬の丸
+
+
+def _taki():   # 滝と、足湯
+    return P("M-56 -104H56V-20H-56Z", "#a9a68c", 2) + P("M-20 -104H20Q14 -60 24 -22H-24Q-14 -60 -20 -104Z", "#fbf8ef", 1.8) + P("M-8 -98V-30M6 -98V-30", w=1.6, st="#b9cdc8") + "".join(O(x, y, r, r, "#8a9a78", 1.6) for x, y, r in ((-46, -92, 14), (-40, -58, 12), (46, -84, 15), (42, -48, 11))) + P("M-72 -22H72V6H-72Z", "#cdb48c", 2) + O(0, -20, 60, 9, "#dbe9e6", 1.8)
+
+
+import mono
+mono.CHIISA.update({"takayu": lambda: _iro_oke("#e6ecee"), "sakihana": lambda: _iro_oke("#8fbfa2"), "yugawara": _taki, "okuhida": mono.MONO["saru"]})   # いつ見てもおかしくない丸にする（桜と梅をやめた。2026-12-27）
 
 
 def _nagare():   # 樋から湯が注ぎ、あふれる

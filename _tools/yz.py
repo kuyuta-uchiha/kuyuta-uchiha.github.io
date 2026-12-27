@@ -850,7 +850,7 @@ def _komakaku(g):
             continue
         out, mae = out + g[mae:i] + '<wbr class="m">', i
     # まだ9文字より長いかたまりは、「果樹園で」「硫黄が」のような、名詞と助詞のあとで折れるようにする
-    kire = lambda x: re.sub(r"(?<=[一-龥ァ-ヴ][でにをがはへもや])(?=[ぁ-ん一-龥ァ-ヴ][^、。]{2})(?!いる|ある|する|なる|して|した|しい|よる|よっ|とも)", '<wbr class="m">', x) if len(x) > 9 and not re.search("[「『（<&]", x) else x
+    kire = lambda x: re.sub(r"(?<=[一-龥ァ-ヴ][でにをがはへもや])(?=[ぁ-ん一-龥ァ-ヴ][^、。]{2})(?!いる|ある|する|なる|して|した|しい|よる|よっ|とも)", '<wbr class="m">', re.sub(r"(?<=[^で][にをがは])(?=(?:なる|なり|なっ|ある|あり)[ぁ-ん])", '<wbr class="m">', x)) if len(x) > 9 and not re.search("[「『（<&]", x) else x
     return '<wbr class="m">'.join(kire(x) for x in (out + g[mae:]).split('<wbr class="m">'))
 
 

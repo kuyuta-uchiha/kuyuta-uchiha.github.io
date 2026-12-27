@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=10','/css/ippaku.css?v=5'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=11','/css/ippaku.css?v=6'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -26,8 +26,9 @@
       const to=q('.tb-tobira');if(!to)throw 0;
       const ima=l=>me.some(x=>x[0]===l&&(!x[2]||x[2].includes(mon))),fa=((ic._fuyuaji||{})[slug(pl)]||[]),fuyu=fa.length&&fa[2].includes(mon)?fa:null;
       d.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));d.querySelectorAll('script').forEach(x=>x.remove());
-      const so=$('ipSo');so.innerHTML='';kata(so,o.so||o.kimochi||['そんなあなたを、','連れていきたい','町があります。']);
-      const wk=$('ipWake');wk.innerHTML='';if(o.wake)kata(wk,o.wake.concat('です。'));
+      const so=$('ipSo');so.innerHTML='';/* 「〇〇と答えたあなたに」が上に出ているときは、同じことを2度言わず、すぐ町を見せる */
+      const onaji=!o.so&&$('rNote')&&!$('rNote').hidden;so.parentNode.classList.toggle('mijikaku',!!onaji);so.hidden=!!onaji;kata(so,o.so||o.kimochi||['そんなあなたを、','連れていきたい','町があります。']);
+      const wk=$('ipWake');wk.innerHTML='';if(o.wake)kata(wk,o.wake.slice(0,-1).concat(o.wake.slice(-1)+'です。'));
       if(o.toi){const s=document.createElement('span');s.textContent=o.toi;wk.appendChild(s);}
       sc.innerHTML='';const h1=to.querySelector('h1');if(h1){h1.setAttribute('role','heading');h1.setAttribute('aria-level','2');}
       sc.appendChild(document.importNode(to,true));
@@ -61,6 +62,10 @@
           const a=sc.lastChild;if(a.classList.contains('asa'))sc.insertBefore(n,a);else sc.appendChild(n);}
       /* 同じ食べものの話が、あとの場面にもあるときは、「おなかがすいたら」を出さない（「名物」の行に残る） */
       {const w=sc.querySelector('.taberu'),b=w&&w.querySelector('b'),nm=b&&b.textContent.replace(/^.*の(?=.{3})/,'');if(nm&&[...sc.querySelectorAll('.tb-yoru')].some(y=>y.textContent.includes(nm)))w.remove();}
+      /* 夜の場面は、その時間の気分を先に。料金・受付・休みは、下に小さく（2026-12-27） */
+      sc.querySelectorAll('.tb-yoru h2+p').forEach(p=>{const bun=p.innerHTML.match(/[^。]+。?/g)||[],ch=x=>/\d円|休み|受付|月\d+日まで/.test(x.replace(/<[^>]+>/g,'')),ko=bun.filter((x,i)=>i&&ch(x));
+        if(!ko.length||bun.some(x=>(x.match(/<span/g)||[]).length!==(x.match(/<\/span/g)||[]).length))return;
+        const m=document.createElement('p');m.className='koma';m.innerHTML=ko.join('');p.innerHTML=bun.filter((x,i)=>!i||!ch(x)).join('');p.after(m);});
       utsusu();
       const h=$('ipKiku').querySelector('h2');h.innerHTML='';kata(h,[pl.n+'に、','しますか。']);
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
@@ -74,7 +79,7 @@
         if(yk&&rr){const n=document.importNode(yk,true),w=document.createElement('p');w.className='ip-koko';w.textContent='次の「宿の案内」は、広告ではありません。';rr.after(w,n);}
         k.querySelectorAll('.rbook-row,.riki,.res-share').forEach(e=>{e.style.opacity=1;});
         $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});const y=()=>k.scrollIntoView({block:'start'});y();requestAnimationFrame(y);setTimeout(y,300);};
-      const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo'));};setTimeout(m,350);};
+      const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo').parentNode);};setTimeout(m,350);};
       $('ipHoka').onclick=()=>{ga('hoka_no_machi',{machi:slug(pl)});tsugi();};
       const dk=$('ipDoko');dk.querySelectorAll('button').forEach(x=>x.remove());
       Object.keys(DOKO).concat('こだわらない').forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.setAttribute('aria-pressed',String((dokoYomu()||'こだわらない')===n));
