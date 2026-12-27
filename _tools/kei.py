@@ -740,6 +740,28 @@ def rel(slug, chiisai=False):
     return f"img/kei/{'s-' if chiisai else ''}onsen-{slug}.svg"
 
 
+def sumi(s):
+    """本人の線画36枚と手をそろえる仕上げ。色を少しだけ落とし、ふちの線が無い景色の面に、細い墨の線を足す（2026-12-27）"""
+    import re
+
+    def iro(m):
+        v = [int(m[0][i:i + 2], 16) for i in (1, 3, 5)]
+        l = .3 * v[0] + .59 * v[1] + .11 * v[2]
+        if l < 62:
+            return m[0]
+        w = .12 * min(1, (l - 40) / 110)
+        v = [(l + (c - l) * .8) * (1 - w) + k * w for c, k in zip(v, (247, 241, 232))]
+        return "#%02x%02x%02x" % tuple(max(0, min(255, round(c))) for c in v)
+
+    def sen(m):
+        t, c = m[0], re.search(r'fill="#([0-9a-fA-F]{6})"', m[0])
+        if not c or "stroke" in t or "filter" in t or "opacity" in t:
+            return t
+        l = .3 * int(c[1][:2], 16) + .59 * int(c[1][2:4], 16) + .11 * int(c[1][4:], 16)
+        return t if l < 70 or l > 238 else t.replace(c[0], c[0] + ' stroke="#2b2118" stroke-width="1" stroke-linejoin="round" stroke-opacity=".6"')
+    return re.sub(r"<path[^>]*>", sen, re.sub(r"#[0-9a-fA-F]{6}\b", iro, s))
+
+
 def build(yz):
     """絵の無い温泉地の分だけ描く。絵が足された所の分は消す。"""
     import glob
@@ -761,6 +783,8 @@ def build(yz):
         for s in (False, True):
             aru.add(rel(k, s))
             t = kaku(k, d[k], s)
+            if not s:
+                t = sumi(t)
             p = os.path.join(yz.ROOT, rel(k, s))
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
