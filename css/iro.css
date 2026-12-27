@@ -539,3 +539,19 @@ td a{display:inline-block;}
 .art-refs p:not(:first-child),.art-disc,.iki-yoyaku small,.iki-yoyaku span{font-weight:400;}
 .yu-hajime li{padding:16px 0;}.yu-hajime span{font-weight:400;color:#1c1008;}
 main li>div:has(>.rule-label):has(>wbr.m),.rule-list li>div:has(>wbr.m){word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap;}
+/* 14回目の採点（2026-12-28）の、絵以外の指摘 */
+.disclaimer-bar,.disclaimer-bar strong,.art-notice,.art-small,.art-table+.art-small,.art-item-desc,.art-footer p,.yz-footer p,.tashika,.ittou-src,.art-row-date,.yu-osu span,.tb-chu,.rother-hito{font-weight:400;}
+.goriyo strong,aside.disclaimer-bar strong{display:block;margin-bottom:14px;font-weight:500;letter-spacing:.24em;color:#5a3e1a;}
+.art-footer p,.yz-footer p,.ft-chu p{letter-spacing:.04em;color:rgba(247,241,232,.72);font-size:15px;line-height:2;margin:0 0 8px;}
+.dn li:has(.fu-iki) .dn-t>span:last-child,.dn li:has(.fu-yu) .dn-t>span:last-child,.dn .dn-t>span:last-child{font-size:16px;font-weight:400;}
+.yu-ikitai em{font-weight:400;}
+.kq-c button,.kq-c button.ok,.qz-choices .qz-btn,.qz-choices .qz-btn.is-correct,.art-related-links .art-related-link{padding-left:0;padding-right:0;}
+.sen-michi{min-height:52px;margin:0;padding:10px 0;border:0;border-bottom:1px solid rgba(28,16,8,.16);border-radius:0;background:none;}
+.sen-hoka+.sen-michi{border-top:1px solid rgba(28,16,8,.16);}.sen-michi+.art-small{margin-top:20px;}
+.list-hito,.list-row p{text-wrap:balance;}
+@media(max-width:800px){.qcard{padding-left:0!important;padding-right:0!important;}}
+footer:has(.ft-links) .ft-copy{font-weight:400;letter-spacing:.04em;color:rgba(247,241,232,.72);font-size:15px;line-height:2;margin:0 0 8px;}
+.yz-footer nav a,.art-footer nav a,.ft-nav a,footer .ft-links a{font-size:15px;font-weight:400;letter-spacing:0;color:rgba(247,241,232,.82);}
+@media(max-width:800px){.yz-footer nav,.art-footer nav,.ft-nav,footer .ft-links{gap:4px 22px;}.art-footer p,.yz-footer p,.ft-chu p,footer:has(.ft-links) .ft-copy{letter-spacing:0;}}
+@media(max-width:800px){.ichi-owari,.ichi-owari~.kisetsu{padding-left:6vw!important;padding-right:6vw!important;}}
+@media(max-width:800px){footer:has(.ft-links){padding-left:6vw!important;padding-right:6vw!important;}}@media(min-width:801px){.kisetsu .kisetsu-s{max-width:none;}}

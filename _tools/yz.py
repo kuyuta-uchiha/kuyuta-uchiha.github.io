@@ -1092,6 +1092,8 @@ def build_kokoku():
             continue
         b = re.sub(r"\s*<p(?: [^>]*)?>(?:(?!</p>)[\s\S])*?本サイト(?:(?!</p>)[\s\S])*?</p>", "", s[i:j])
         b = b.replace("<p>© 2026", bun + ("" if "ft-chu" in b else "\n  ") + "<p>© 2026")
+        if "news.html" not in b:   # 「お知らせ」は、どのページのフッターにも
+            b = re.sub(r'(<a href="([^"]*)faq\.html"[^>]*>よくある質問</a>)', r'\1<a href="\2news.html">お知らせ</a>', b)
         t = s[:i] + b + s[j:]
         if t != s:
             write(p, t)
@@ -1168,18 +1170,25 @@ def nagai(t):
         return m[1] + x + m[3]
     t = re.sub(r"(<p(?: [^>]*)?>)((?:(?!</?p\b)[\s\S])*?)(</p>)", f, t)
     import bunsetsu
+    N = "\u2063"   # 40字より長い段落の終わりの、かりの印（終わりに外す）
+    t = re.sub(r"<p( [^>]*)?>((?:(?!</?p\b)[\s\S])*?)</p>", lambda m: m[0] if re.search("lead|desc", m[1] or "") or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 40 else m[0][:-4] + N + "</p>", t)
 
     def owari(m):   # 折り目の印の無い文は、最後のひとまとまりを折らない（最後の1〜2文字だけが次の行に落ちないように）
         x = m[1]
         if "&" in x or len(x) < 8:
             return m[0]
-        k = [i for i in bunsetsu.wakeru(x) if 4 <= len(x) - i <= 10 and x[i] not in "のをにはがでとへもや"]
-        k = k[-1] if k else x.rfind("、") + 1 if 3 <= len(x) - x.rfind("、") - 1 <= 10 else len(x) - 6
+        z = re.search(r"(?:ありません|ください|ましょう|あります|なります|できます|います|ました|ません|ですか|でした|です|ます)[。？]$", x) if N in m[2] else None   # 終わりのひとまとまりは短く（2026-12-28。長いと、最後の行だけ早く折れる）
+        if z:
+            k = z.start() if len(z[0]) > 3 else z.start() - 1
+        else:
+            n, w = (3, 6) if N in m[2] else (4, 10)   # 短い文は、ことばの途中で折らない
+            k = [i for i in bunsetsu.wakeru(x) if n <= len(x) - i <= w and x[i] not in "のをにはがでとへもや"]
+            k = k[-1] if k else x.rfind("、") + 1 if 3 <= len(x) - x.rfind("、") - 1 <= w else len(x) - (4 if N in m[2] else 6)
         while k > 0 and x[k] in "0123456789,.〜" and x[k-1] in "0123456789,.〜":   # 数の途中で分けない（「5,500円」）
             k -= 1
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]
     t = re.sub(r'(<wbr class="m">)([^<>]{3,10}、)<wbr class="m">([^<>]{1,4}。)(</li>)', r'\1<span class="owx">\2\3</span>\4', t)
-    t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>)?\s*</(?:p|li)>)", owari, t)
+    t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>)?\s*\u2063?</(?:p|li)>)", owari, t).replace(N, "")
 
     def kakko(m):   # Safari は、折り目の印の無い文で、開きかっこのすぐ後ろを折ることがある（2026-12-27 全ページで48か所）
         if 'class="m"' in m[2] or 'class="ow"' in m[2] or len(re.sub(r"<[^>]+>", "", m[2])) <= 30:
