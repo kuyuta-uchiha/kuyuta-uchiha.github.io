@@ -115,7 +115,7 @@ def _maru(yz, k, v, x):
     import kei
     n = x["type"]
     return (f'<div class="tb-maru"><img src="{kei.rel(k)}" alt="" width="400" height="400" decoding="async"></div>'
-            f'<p class="tb-maru-t"><b>{_ori(yz, e(v["kei"].get("h") or v["kei"]["t"]))}</b><small>{"泉質は確認中" if "確認中" in n else e(n).replace("・", "・<wbr>")}<wbr>（絵はイメージ）</small></p>')
+            f'<p class="tb-maru-t"><b>{_ori(yz, e(v["kei"].get("h") or v["kei"]["t"]))}</b><small>{"宿の公式に、<wbr>泉質の記載なし" if "確認中" in n else e(n).replace("・", "・<wbr>")}<wbr>（絵はイメージ）</small></p>')
 
 
 def hodoku(yz):

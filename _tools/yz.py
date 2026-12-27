@@ -166,7 +166,7 @@ def build_static_list():
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
             rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
-                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("・", "・<wbr>")}</span>'
+                     f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(e["type"]).replace("泉質は確認中", "泉質の記載なし").replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{kire(t).replace("。<wbr>", "。<br>")}</span></a>')
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
         html.append(f'<div class="region-block" id="r-{r}"><div class="region-hd"><img class="region-kun" src="img/gotochi/{r}.webp"'
@@ -727,7 +727,7 @@ def build_kanren():
                 urls = (urls + [u for u in more if u not in urls])[:max(3, len(urls))]
             rows = ""
             for u in urls:
-                t = ([x for x in mine if x in kata(u)] if onaji else kata(u))[:2] or ["泉質は確認中"]
+                t = ([x for x in mine if x in kata(u)] if onaji else kata(u))[:2] or ["泉質の記載なし"]
                 rows += KANREN_LI % (u, esc(ents[u]["name"]), "・".join(t))
             s = s[:m.start()] + m[1] + ("同じ泉質の温泉地" if onaji else m[2]) + m[3] + rows + m[5] + s[m.end():]
         if s != o:
