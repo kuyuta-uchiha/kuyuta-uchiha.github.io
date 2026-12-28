@@ -1,0 +1,135 @@
+"""温泉地を集める記事（articles/○○.html）を作る。yz.py の build から呼ばれる。2026-12-28
+
+  python3 _tools/atsume.py            データの検査だけをする（ページは作らない）
+  python3 _tools/atsume.py 下書き.json  下書き1本（items の中身1つ分）を検査する
+
+データは _tools/atsume.json の items。ひな形は _tools/atsume_template.html。
+行（gyou）の t（見どころ）と i（いつ・どんな）の数字は、その温泉地のページの本文にあるものだけ。組み立てのときに照合する。
+行き方は iki.json から写すので、書かない。
+"""
+import html
+import json
+import os
+import re
+import sys
+
+DOKO = "_tools/atsume.json"
+HITSUYOU = ("slug", "key", "date", "name", "title", "desc", "eyebrow", "h1", "lead", "hero", "mayottara", "intro", "sections", "faq", "refs", "related", "card")
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+def load(yz):
+    p = os.path.join(yz.ROOT, DOKO)
+    return json.loads(yz.read(DOKO))["items"] if os.path.exists(p) else []
+
+
+def hon(yz, k):
+    """その温泉地について、サイトに書いてある文を全部（ページの本文と、見どころ・行き方の元データ）。"""
+    d = [yz.read(f"onsen-{k}.html")] + [json.dumps(json.loads(yz.read(f"_tools/{f}.json")).get(k, ""), ensure_ascii=False) for f in ("tabi", "iki")]
+    return re.sub(r"<[^>]+>|\s", "", html.unescape(" ".join(d)))
+
+
+def check(yz, it):
+    """だめな所を並べて返す。空なら合格。"""
+    errs = [f"{k} が無い" for k in HITSUYOU if not it.get(k)]
+    if errs:
+        return errs
+    names = {o["url"][6:-5]: o["name"] for o in yz.onsen_entries()}
+    blob = json.dumps(it, ensure_ascii=False)
+    errs += [f"効能を言い切る言葉がある: {w}" for w in yz.BANNED if w in blob] + [f"病名がある: {w}" for w in yz.DISEASE if w in blob]
+    if yz.EMOJI.search(blob):
+        errs.append("絵文字がある")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", it["slug"]) or not re.fullmatch(r"[a-z]+", it["key"]):
+        errs.append("slug は英小文字と - 、key は英小文字だけ")
+    if not 60 <= len(it["desc"]) <= 120:
+        errs.append(f"desc は60〜120字（今 {len(it['desc'])}字）")
+    if len(it["title"]) > 34:
+        errs.append(f"title は34字まで（今 {len(it['title'])}字）")
+    if len(it["h1"]) != 2 or len(it["mayottara"]) != 3 or not 2 <= len(it["sections"]) <= 5 or len(it["faq"]) < 3 or len(it["related"]) < 3:
+        errs.append("h1 は2行、mayottara は3つ、sections は2〜5、faq と related は3つ以上")
+    nora = [k for s in it["sections"] for k in s["gyou"]]
+    if len(nora) != len(set(nora)):
+        errs.append("同じ温泉地が2回出ている")
+    if len(nora) < 6:
+        errs.append(f"温泉地は6か所以上（今 {len(nora)}）")
+    for k in [it["hero"]] + [k for _, k in it["mayottara"]]:
+        if k not in nora:
+            errs.append(f"{k} が、記事の行に無い")
+    for u in it["related"]:
+        if not os.path.exists(os.path.join(yz.ROOT, "articles", u[0])):
+            errs.append(f"related の {u[0]} が無い")
+    KAZU = r"\d[\d,.]*(?:時間|℃|度|月(?:\d+日)?|日|分|時半|時|個|本|円|か所|軒|m|メートル|年|段|つ)?"
+    zenbu = ""
+    for s in it["sections"]:
+        for k, v in s["gyou"].items():
+            if k not in names:
+                errs.append(f"{k} という温泉地は、サイトに無い")
+                continue
+            h = hon(yz, k)
+            zenbu += h
+            if not v.get("moto") or re.sub(r"\s", "", v["moto"]) not in h:
+                errs.append(f"{k}: moto（根拠の文）が、その温泉地のページに無い → {v.get('moto', '')[:50]}")
+            errs += [f"{k}: 「{x}」が、その温泉地のページに無い" for x in re.findall(KAZU, v["i"] + v["t"]) if x not in h]
+            if len(v["t"]) > 40 or len(v["i"]) > 24:
+                errs.append(f"{k}: t は40字まで、i は24字まで（今 {len(v['t'])}字と {len(v['i'])}字）")
+    # よくある質問と本文の数字も、載せた温泉地のどれかのページにあること（件数の数字は除く）
+    kazu = {str(len(nora)), *(str(len(s["gyou"])) for s in it["sections"])}
+    for t in [it["intro"], *(s["p"] for s in it["sections"]), *(a for _, a in it["faq"])]:
+        errs += [f"「{x}」が、載せた温泉地のページに無い → {t[:40]}" for x in re.findall(KAZU, t) if x not in zenbu and re.match(r"\d+", x)[0] not in kazu]
+    return errs
+
+
+def article(yz, it, tpl):
+    names = {o["url"][6:-5]: o["name"] for o in yz.onsen_entries()}
+    url = f"{yz.BASE_URL}articles/{it['slug']}.html"
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": it["title"], "description": it["desc"], "url": url, "image": f"{yz.BASE_URL}img/og/kiji-{it['slug']}.jpg",
+           "datePublished": it["date"], "publisher": {"@type": "Organization", "name": "ゆずかん"}, "author": {"@type": "Organization", "name": "ゆずかん", "url": f"{yz.BASE_URL}about.html"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in it["faq"]]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in
+                                                                                        enumerate((("トップ", yz.BASE_URL), ("読みもの", yz.BASE_URL + "articles/"), (it["name"], url)), 1)]}]
+    P = lambda t: f'  <p class="art-p">{e(t)}</p>\n'
+    body = ('<div class="art-points">\n  <p class="art-points-label">迷ったら</p>\n  <ul style="list-style:none;">\n'
+            + "".join(f'    <li>{e(t)}<br><a href="../onsen-{k}.html">{e(names[k])}</a></li>\n' for t, k in it["mayottara"]) + "  </ul>\n</div>\n" + P(it["intro"]).strip() + "\n")
+    for i, s in enumerate(it["sections"], 1):
+        body += (f'<section class="art-section" id="s{i}">\n  <h2 class="art-h2">{e(s["h"])}</h2>\n{P(s["p"])}'
+                 f'<!--yz:{it["key"]} {" ".join(s["gyou"])}--><!--/yz:{it["key"]}-->\n</section>\n')
+    body += ('<section class="art-section" id="yu">\n  <h2 class="art-h2">気分から、湯を選ぶ</h2>\n  <p class="art-p">行き先がまだ決まらない日は、いまの気分から選べます。</p>\n'
+             '  <p style="margin-top:20px;"><a class="art-btn" href="../index.html#shindan">5つの質問で診断する</a></p>\n</section>\n'
+             '<section class="art-section">\n  <h2 class="art-h2">よくある質問</h2>\n  <div class="faq-list">\n'
+             + "".join(f'<div class="faq-item"><p class="faq-q">{e(q)}</p><p class="faq-a">{e(a)}</p></div>\n' for q, a in it["faq"]) + "  </div>\n</section>")
+    hero = (f'    <p class="art-hero-eyebrow">{e(it["eyebrow"])}</p>\n    <h1 class="art-hero-title"><b class="ph">{e(it["h1"][0])}</b><wbr><em><b class="ph">{e(it["h1"][1])}</b></em></h1>\n'
+            f'    <p class="art-hero-lead">{e(it["lead"])}</p>')
+    refs = [f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in it["refs"]] + ["      <li>それぞれの温泉地のページに、確かめた日と、くわしい行き方を載せています</li>"]
+    out = tpl
+    for k, v in (("TITLE", e(it["title"])), ("DESC", e(it["desc"])), ("SLUG", it["slug"]), ("NAME", e(it["name"])), ("HERO", hero), ("NREF", str(len(refs))), ("REFS", "\n".join(refs)),
+                 ("REL", "\n".join(f'      <a class="art-related-link" href="{e(u)}">{e(t)}<span class="art-related-link-arrow">→</span></a>' for u, t in it["related"])),
+                 ("LD", "\n".join('<script type="application/ld+json">\n' + json.dumps(x, ensure_ascii=False) + "\n</script>" for x in ld)), ("BODY", body)):
+        out = out.replace("{" + k + "}", v)
+    return out
+
+
+def build(yz):
+    its = load(yz)
+    if its:
+        tpl = yz.read("_tools/atsume_template.html")
+        for it in its:
+            errs = check(yz, it)
+            if errs:
+                raise SystemExit(f"atsume.json の {it.get('slug')}: " + " / ".join(errs))
+            yz.write(f"articles/{it['slug']}.html", article(yz, it, tpl))
+    return len(its)
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import yz
+    d = json.load(open(sys.argv[1], encoding="utf-8")) if len(sys.argv) > 1 else {"items": load(yz)}
+    ng = 0
+    for it in d["items"] if "items" in d else [d]:
+        errs = check(yz, it)
+        ng += len(errs)
+        print(f"{it.get('slug')}: " + ("合格" if not errs else f"{len(errs)}件\n" + "\n".join("  - " + x for x in errs)))
+    sys.exit(1 if ng else 0)

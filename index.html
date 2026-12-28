@@ -690,8 +690,6 @@ const ITTOU=[
 /*/yz:ittou*/
 (function(){
   const $=i=>document.getElementById(i),d=Math.floor((Date.now()+10800000)/86400000),t=ITTOU[d%ITTOU.length];
-  /* 入口の「今日の一湯」を、今日の町の名前にする（行が増えるときは、もとの文字のまま） */
-  {const a=document.querySelector('.hero-kyou'),m=t.n.replace(/温泉郷?$/,'');if(a&&m.length>1&&m.length<5){const o=a.textContent,q=a.parentNode,h=q.offsetHeight;a.textContent='今日は'+m;if(q.offsetHeight>h)a.textContent=o;}}
   /* 文の最後の1〜2文字だけが次の行に落ちないように、最後の7文字をひとかたまりにする。yzBun は、文を「。」「？」ごとのかたまりに分けて入れる（一湯・クイズ・豆知識で使う） */
   window.yzOku=function(el,t){el.textContent='';if(t.length<12){el.textContent=t;return;}el.appendChild(document.createTextNode(t.slice(0,-7)));var n=document.createElement('span');n.style.whiteSpace='nowrap';n.textContent=t.slice(-7);el.appendChild(n);};
   /* yzBun: 文を「。」「？」ごとに分け、その中を、ことばの切れ目（かなのあとに漢字・カタカナ・数字が来る所、「、」「・」のあと、かっこの前）で
@@ -720,9 +718,8 @@ const ITTOU=[
   /* 前の日までに来たことのある人には、今日の一湯・クイズ・豆知識を、診断より先に出す（はじめての人は、診断が先のまま） */
   try{const n=new Date(),h=n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(),m=localStorage.getItem('yz_kita'),v=sessionStorage.getItem('yz_mata');
     if((m&&m!==h)||v){sessionStorage.setItem('yz_mata','1');if(!/[?&](type|machi)=/.test(location.search)&&location.hash!=='#shindan'){$('shindan').before($('today'));document.documentElement.classList.add('mata');
-      /* 2回目からは、先頭のことばも今日の町にする。診断は下の小さな行へ */
-      const q=$('hQ').children,c=$('hCta'),ky=$('hKyou').firstElementChild;q[0].innerHTML='';['おかえりなさい。','今日は、'+t.n+'。'].forEach(x=>{const w=document.createElement('span');w.textContent=x;q[0].appendChild(w);});yzBun(q[1],t.l);
-      c.textContent='この町で、1泊してみる';c.href='#ittou';c.addEventListener('click',e=>{const x=$('ittou1');if(x&&!x.hidden){e.preventDefault();x.click();}});ky.textContent='診断をはじめる';ky.href='#shindan';
+      /* 2回目からは、先頭のことばを「おかえりなさい。」に。町の名前は出さない（後ろの景色がその町に見えるため）。ボタンは診断のまま */
+      const q=$('hQ').children;q[0].innerHTML='';['おかえりなさい。','今日は、どんなお湯に？'].forEach(x=>{const w=document.createElement('span');w.textContent=x;q[0].appendChild(w);});
       const n=ITTOU[(ITTOU.indexOf(t)+1)%ITTOU.length],pa=document.createElement('p'),la=document.createElement('a');pa.className='ittou-asu';pa.textContent='あしたは、';la.href=n.u;la.textContent=n.n;pa.append(la,'です。');const pl=document.createElement('span');pl.style.display='block';yzBun(pl,n.l);pa.append(pl);$('ittouBtn').textContent=t.n+'のページを読む　→';$('ittouBtn').after(pa);}}
     localStorage.setItem('yz_kita',h);}catch(x){}
 })();

@@ -229,15 +229,17 @@ def nigori(yz, rows):
                 return (f'<li{OO if oo else ""}>{yz.oo_e(k, "../") if oo else maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><b>{e(m)}</b></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p><p class="dn-t dn-h">{e(a.removesuffix("駅"))}から{e(b)}まで。<wbr>{yz.kire(saki[k])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
-        for K in [x for x in ("fuyu", "hitori") if f"<!--yz:{x} " in t]:   # 「冬に行きたい温泉」「ひとりで行きたい温泉」の記事。行の中身は fuyu.json・hitori.json、行き方は iki.json から写す
+        import atsume
+        atsu = {it["key"]: it for it in atsume.load(yz)}
+        for K in [x for x in ("fuyu", "hitori", *atsu) if f"<!--yz:{x} " in t]:   # 「冬に行きたい温泉」「ひとりで行きたい温泉」の記事。行の中身は fuyu.json・hitori.json、行き方は iki.json から写す
             import iki as ikikata
             tabi, sugo = json.loads(yz.read("_tools/tabi.json")), json.loads(yz.read("_tools/sugoshi.json"))["tochi"]
-            fu, ik = json.loads(yz.read(f"_tools/{K}.json")), json.loads(yz.read("_tools/iki.json"))
+            fu, ik = {k: v for s_ in atsu[K]["sections"] for k, v in s_["gyou"].items()} if K in atsu else json.loads(yz.read(f"_tools/{K}.json")), json.loads(yz.read("_tools/iki.json"))
             types = {o["url"][6:-5]: o["type"] for o in yz.onsen_entries()}
 
             def fuyu(k):
                 v, hon = fu[k], re.sub(r"<[^>]+>", "", yz.read(f"onsen-{k}.html")) + json.dumps([tabi.get(k), sugo.get(k)], ensure_ascii=False)
-                for x in [] if K == "hitori" else re.findall(r"\d[\d,]*(?:月(?:\d+日)?|日|分|時半|個|本)?", v["i"] + v["t"]):
+                for x in [] if K != "fuyu" else re.findall(r"\d[\d,]*(?:月(?:\d+日)?|日|分|時半|個|本)?", v["i"] + v["t"]):
                     assert x in hon, f"fuyu.json の {k}: 「{x}」がページに無い"
                 g = ikikata.michi_gyo(ik[k])
                 g = [] if g and "県まで" in "".join(g) else g   # 「山口県まで」では着く所がわからないので、駅からの1行にする
@@ -249,8 +251,9 @@ def nigori(yz, rows):
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p></li>')
             t = re.sub(rf"(<!--yz:{K} ([a-z -]+)-->).*?(<!--/yz:{K}-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
-        if re.search(r"<!--yz:(?:densha|fuyu|hitori) |<!--yz:yuku [a-z0-9 -]+ /", t):
-            ks = [k for m in re.finditer(r"<!--yz:(?:densha|fuyu|hitori|yuku) ([a-z0-9 -]+?)(?: /[a-z]+)?-->", t) for k in m[1].split()]
+        kagi = "|".join(["densha", "fuyu", "hitori", *atsu])
+        if re.search(rf"<!--yz:(?:{kagi}) |<!--yz:yuku [a-z0-9 -]+ /", t):
+            ks = [k for m in re.finditer(rf"<!--yz:(?:{kagi}|yuku) ([a-z0-9 -]+?)(?: /[a-z]+)?-->", t) for k in m[1].split()]
             ld = {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(ks), "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": by[k]["n"], "url": yz.BASE_URL + by[k]["u"]} for i, k in enumerate(ks, 1)]}
             t = re.sub(r"<!--yz:narabi-->.*?<!--/yz:narabi-->\n", "", t, flags=re.S)

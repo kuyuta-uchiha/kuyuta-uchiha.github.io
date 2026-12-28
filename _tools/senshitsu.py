@@ -12,6 +12,8 @@ import json
 import os
 import re
 
+import atsume
+
 LINK = 'style="color:#1c1008;text-decoration:underline;"'
 
 
@@ -210,7 +212,7 @@ def build(yz):
 
     SHIRO = set(re.findall(r"onsen-[a-z-]+\.html", yz.read("articles/hakudaku-riyu.html"))) - {"onsen-list.html"}
 
-    ERABU = [("articles/tokyo-2jikan", "東京から2時間の温泉"), ("articles/nigoriyu", "にごり湯の温泉地"), ("articles/fuyu-onsen", "冬に行きたい温泉"), ("articles/hitori-onsen", "ひとりで行きたい温泉")]
+    ERABU = [("articles/tokyo-2jikan", "東京から2時間の温泉"), ("articles/nigoriyu", "にごり湯の温泉地"), ("articles/fuyu-onsen", "冬に行きたい温泉"), ("articles/hitori-onsen", "ひとりで行きたい温泉")] + [(f"articles/{it['slug']}", it["name"]) for it in atsume.load(yz)]
     ERA = {u: set(re.findall(r'"url":\s*"https://yuzukan\.net/(onsen-[a-z-]+\.html)"', yz.read(u + ".html"))) for u, _ in ERABU}
 
     def yomu(s, url):
@@ -257,7 +259,7 @@ def build(yz):
     mato = lambda t: ('<small class="na">' + e(t.split(" — ")[0]) + "</small>" + mato(t.split(" — ")[1])) if t.count(" — ") == 1 and t.split(" — ")[0].endswith(("温泉", "温泉郷")) \
         else yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     # 題名の絵の丸い切り抜き（img/maru/。_tools/maru.py が作る。絵の無い記事は手で描いた svg）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
-    KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza"}   # くらべる記事は、その温泉地の絵を使う
+    KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza", **{it["slug"]: "onsen-" + it["hero"] for it in atsume.load(yz)}}   # くらべる記事と集める記事は、その温泉地の絵を使う
     def e_no(href):
         na = os.path.basename(href)[:-5]
         na = KARI.get(na, na)
@@ -289,7 +291,7 @@ def build(yz):
         href = os.path.basename(p) if p.startswith("articles/") else "../" + p
         if os.path.basename(p) in SHIKUMI:
             shikumi += item(href, "湯のしくみ", html.unescape(title), html.unescape(desc))
-        elif os.path.basename(p) in ("fuyu-onsen.html", "hitori-onsen.html", "nigoriyu.html", "tokyo-2jikan.html"):
+        elif os.path.basename(p) in ("fuyu-onsen.html", "hitori-onsen.html", "nigoriyu.html", "tokyo-2jikan.html", *(it["slug"] + ".html" for it in atsume.load(yz))):
             erabu += item(href, "温泉地をえらぶ", html.unescape(title), html.unescape(desc))
         elif p.endswith("-chigai.html"):
             kurabe += item(href, "温泉地をくらべる", html.unescape(title), html.unescape(desc))

@@ -417,11 +417,18 @@ KIJI_E = {"articles/fuyu-onsen.html": ("onsen-ginzan", "銀山温泉"), "article
           "articles/tokyo-2jikan.html": ("onsen-ikaho", "伊香保温泉"), "articles/hitori-onsen.html": ("onsen-shima", "四万温泉")}
 
 
+def kiji_e(page):
+    """選ぶ記事の題名の下に置く絵。_tools/atsume.json の記事は、hero に書いた町"""
+    import atsume
+    a = {f"articles/{it['slug']}.html": (f"onsen-{it['hero']}", next(o["name"] for o in onsen_entries() if o["url"] == f"onsen-{it['hero']}.html")) for it in atsume.load(sys.modules[__name__])}
+    return {**KIJI_E, **a}.get(page)
+
+
 def hero_file(page):
     """そのページの題名に入れる絵（ROOT からの相対パス）。無ければ None。"""
     names = [hero_name(page)]
-    if page in KIJI_E:
-        names.append(KIJI_E[page][0])
+    if kiji_e(page):
+        names.append(kiji_e(page)[0])
     if page.startswith("shindan/"):
         names.append(SHINDAN_HERO.get(os.path.basename(page)[:-5], ""))
     for nm in names:
@@ -453,7 +460,7 @@ def build_hero_figs():
             info = webp_info(os.path.join(ROOT, rel))
             wh = f' width="{info[0]}" height="{info[1]}"' if info else ""
             pre = "../" * p.count("/")
-            cap = KIJI_E.get(p, ("", ""))[1]
+            cap = (kiji_e(p) or ("", ""))[1]
             fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}"{sp_srcset(pre, rel)} fetchpriority="high" alt=""{wh}'
                    f' decoding="async" style="max-width:100%;height:auto">{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure><!--/yz:herofig-->')
             i = s2.index('<section class="art-hero">')
@@ -857,7 +864,7 @@ def build_oshirase():
         if p == "index.html":
             def maru(u):   # 読みもの一覧と同じ、丸い絵
                 na = os.path.basename(u)[:-5]
-                na = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza"}.get(na, na)
+                na = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza", **{it["slug"]: "onsen-" + it["hero"] for it in __import__("atsume").load(sys.modules[__name__])}}.get(na, na)
                 f = next((z for z in (f"img/kei/k-{na}.svg", f"img/kei/s-{na}.svg", f"img/maru/{na}.webp", f"img/maru/{na}.svg") if os.path.exists(os.path.join(ROOT, z))), "")
                 return f'<img src="{f}" alt="" width="76" height="76" loading="lazy" decoding="async">' if f else ""
             t = ire(t, "kiji", "".join(f'<a class="art-row" href="{x["url"]}">{maru(x["url"])}<span class="art-row-m"><span class="art-row-date">{x["date"].replace("-", ".")}</span><span class="art-row-title">{esc(x["title"])}</span></span></a>' for x in d["articles"][:3]))
@@ -1276,6 +1283,8 @@ def build():
     sync_counts(total)
     import hikaku
     import shindan
+    import atsume
+    print(f"build: 集める記事 {atsume.build(sys.modules[__name__])} 本（_tools/atsume.json から）")
     shindan.build(sys.modules[__name__])
     print(f"build: 今日の一湯 {build_ittou()} か所（_tools/ittou.json から）")
     print(f"build: 豆知識 {build_trivia()} 件 / クイズ {build_quiz()} 問（確認済みのデータから。豆知識はトップ、クイズは {QUIZ_PAGE}。トップには今日の1問の入口）")

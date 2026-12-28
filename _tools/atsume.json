@@ -1,0 +1,4 @@
+{
+ "_note": "温泉地を集める記事のデータ。_tools/atsume.py が articles/スラッグ.html を作る。t と i の数字は、その温泉地のページにあるものだけ。moto＝根拠の文（ページにある文をそのまま）。直したら python3 _tools/atsume.py で検査",
+ "items": []
+}

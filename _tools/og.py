@@ -29,6 +29,13 @@ PAGE = {"index.html": ["いまの気分で", "温泉さがし"], "about.html": [
         "gensen-kakehagashi.html": ["湯のしくみ", "源泉掛け流し"]}
 
 
+def kiji_zenbu(yz):
+    """記事のカード。集める記事とくらべる記事は、元データ（atsume.json・hikaku.json）から足す"""
+    import atsume
+    kura = {h["slug"]: ["くらべる", "と".join(h[x]["name"].removesuffix("温泉") for x in "ab")] for h in json.loads(yz.read("_tools/hikaku.json"))["items"] if isinstance(h["a"], dict)}
+    return {**kura, **{it["slug"]: [it["eyebrow"], it["card"]] for it in atsume.load(yz)}, **KIJI}
+
+
 def text(s):
     return re.sub(r"<[^>]+>", "", s).strip()
 
@@ -49,7 +56,8 @@ def cards(yz):
         ul = re.search(r'<ul class="sq-chips">(.*?)</ul>', s, re.S)
         chips = [text(x) for x in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S)] if ul else []
         out[f[:-5]] = {"label": pref, "name": name, "chips": chips, "img": re.search(r"img/gotochi/[a-z]+\.webp", s).group(0)}
-    for k, (label, name) in KIJI.items():
+    kiji = kiji_zenbu(yz)
+    for k, (label, name) in kiji.items():
         out["kiji-" + k] = {"label": label, "name": name, "chips": [], "img": "img/yuzu-happy-mono.webp"}
     for it in json.loads(yz.read("_tools/senshitsu.json"))["items"]:
         out["kiji-" + it["slug"]] = {"label": "泉質のはなし", "name": it["name"], "chips": [], "img": "img/yuzu-steam-mono.webp"}
@@ -59,7 +67,7 @@ def cards(yz):
 
 
 def targets(yz):
-    kiji = list(KIJI) + [it["slug"] for it in json.loads(yz.read("_tools/senshitsu.json"))["items"]]
+    kiji = list(kiji_zenbu(yz)) + [it["slug"] for it in json.loads(yz.read("_tools/senshitsu.json"))["items"]]
     return {**{f: f[:-5] for f in onsen_files(yz)}, **{f"articles/{k}.html": "kiji-" + k for k in kiji},
             **{f: "page-" + f[:-5].replace("/", "-") for f in PAGE}}
 

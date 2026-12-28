@@ -5,7 +5,7 @@
 ヘッダー・免責の帯・パンくず・参考出典・フッターを同じ形に直し、共通スタイルを読み込ませる。
 何度実行しても同じ結果になる。使い方: python3 _tools/yomimono.py
 """
-import os, re
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 手で書いた読みもの。泉質の解説は _tools/senshitsu_template.html が同じ外枠を持つ
@@ -24,6 +24,10 @@ PAGES = {
     "articles/ph-toha.html": "pHの読み方",
     "articles/senshitsu-kankaku.html": "からだの感触で知る、泉質",
 }
+# 温泉地を集める記事は、_tools/atsume.json から
+_a = os.path.join(ROOT, "_tools", "atsume.json")
+if os.path.exists(_a):
+    PAGES.update({f"articles/{it['slug']}.html": it["name"] for it in json.load(open(_a, encoding="utf-8"))["items"]})
 CSS = '<link rel="stylesheet" href="/css/yomimono.css">'
 DISCLAIMER = ('<div class="disclaimer-bar">本サイトの情報は一般的な入浴の参考情報です。<strong>病気の治癒・治療を目的とする'
               'ものではありません。</strong>疾患のある方や体調に不安がある方は、事前に医師にご相談ください。</div>')
