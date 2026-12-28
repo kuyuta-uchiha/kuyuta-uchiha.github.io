@@ -430,7 +430,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
       <p class="hero-q-sub">気持ちとお湯の好みを<span class="owx">選ぶだけ。</span></p>
     </div>
     <a class="hero-cta" id="hCta" href="#shindan">診断をはじめる</a>
-    <a class="hero-tabi" id="hTabi" href="tabi.html" onclick="if(window.gtag)gtag('event','tabi_iriguchi',{doko:'hero'})"><svg viewBox="0 0 34 40" width="40" height="47" aria-hidden="true"><path d="M27 6L10 13L24 22L8 33" stroke-width="2" stroke-dasharray=".1 4"/><rect x="23" y="2" width="8" height="8" rx="1.2"/><rect x="6" y="9" width="8" height="8" rx="1.2"/><rect x="20" y="18" width="8" height="8" rx="1.2"/><rect class="i" x="4" y="29" width="8" height="8" rx="1.2"/></svg><span><b>ゆずかんくんの旅</b><small id="tabiIma">1日1回すすむ、温泉すごろく</small></span></a>
+    <a class="hero-tabi" id="hTabi" href="tabi.html" onclick="if(window.gtag)gtag('event','tabi_iriguchi',{doko:'hero'})"><svg viewBox="0 0 34 40" width="40" height="47" aria-hidden="true"><path d="M27 6L10 13L24 22L8 33" stroke-width="2" stroke-dasharray=".1 4"/><rect x="23" y="2" width="8" height="8" rx="1.2"/><rect x="6" y="9" width="8" height="8" rx="1.2"/><rect x="20" y="18" width="8" height="8" rx="1.2"/><rect class="i" x="4" y="29" width="8" height="8" rx="1.2"/></svg><span><b>ゆずかんくんの旅</b><small id="tabiIma">みんなで進める、温泉すごろく</small></span></a>
     <p class="hero-michi" id="hKyou"><a class="hero-kyou" href="onsen-list.html">温泉地一覧</a></p>
   </div>
   <img class="hero-yuzu" src="img/yuzu-steam-mono.webp" alt="" loading="lazy">
@@ -1302,7 +1302,7 @@ if(navToggle&&hdrNav){
 (function(){
   /* 「行ってみたい湯に残す」を押した湯があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
   try{
-    try{const o=JSON.parse(localStorage.getItem('yz_tabi')||'null'),x=o&&o.c&&CHI.find(y=>y.u==='onsen-'+o.u+'.html');if(x)document.getElementById('tabiIma').textContent=o.d===Math.floor((Date.now()+10800000)/86400000)?x.n+'。つづきは、あした':x.n+'から、つづきを歩く';}catch(e){}
+    try{const o=JSON.parse(localStorage.getItem('yz_minna')||'null');if(o&&o.c)document.getElementById('tabiIma').textContent=o.d===Math.floor((Date.now()+10800000)/86400000)?'あなたの札は、またあした':'今日の旅ふだを引けます';}catch(e){}
     const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]'),r=(Array.isArray(a)?a:[]).map(k=>CHI.find(x=>x.u==='onsen-'+k+'.html')).filter(Boolean),p=document.getElementById('nokoshi');
     /* 前に「ここにする」を押した町は、いちばん上に出す。下の日替わりの話も、その町の話にする */
     const km=CHI.find(x=>x.u==='onsen-'+localStorage.getItem('yz_kimeta')+'.html');

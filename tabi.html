@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ゆずかんくんの旅 — 1日1回、旅ふだを引いて100か所の湯へ | ゆずかん</title>
 <meta name="robots" content="max-image-preview:large">
-<meta name="description" content="1日に1回、旅ふだを引くと、ゆずかんくんが全国100か所の温泉地を、北から順に旅します。終点は指宿。着いた町の絵とひとことが届く、1日1回の温泉すごろくです。登録はいりません。">
+<meta name="description" content="来た人みんなで、1人のゆずかんくんを進める温泉すごろくです。1日1回、旅ふだを選ぶと、北海道から指宿まで、全国100か所の温泉地を旅します。着いた町の絵とひとことも届きます。登録はいりません。">
 <link rel="canonical" href="https://yuzukan.net/tabi.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ゆずかん">
 <meta property="og:url" content="https://yuzukan.net/tabi.html">
 <meta property="og:title" content="ゆずかんくんの旅 — 1日1回、旅ふだを引いて100か所の湯へ | ゆずかん">
-<meta property="og:description" content="1日に1回、旅ふだを引くと、ゆずかんくんが全国100か所の温泉地を、北から順に旅します。終点は指宿。着いた町の絵とひとことが届く、1日1回の温泉すごろくです。登録はいりません。">
+<meta property="og:description" content="来た人みんなで、1人のゆずかんくんを進める温泉すごろくです。1日1回、旅ふだを選ぶと、北海道から指宿まで、全国100か所の温泉地を旅します。着いた町の絵とひとことも届きます。登録はいりません。">
 <meta property="og:image" content="https://yuzukan.net/img/og/page-tabi.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -79,7 +79,7 @@
 <section class="art-hero">
   <div class="art-hero-in">
     <h1 class="art-hero-title"><b class="ph">ゆずかんくんの旅</b></h1>
-    <p class="art-hero-lead"><span>北海道から指宿まで、100か所。</span><span>1日に1回、旅ふだで1〜3か<span class="owx">所進みます。</span></span></p>
+    <p class="art-hero-lead"><span>みんなで進める、100か所の旅。</span><span>あなたの番は、1日1回。</span></p>
   </div>
 </section>
 
@@ -109,7 +109,7 @@
       <li>町のひとことは、<a href="onsen-list.html">温泉地の<wbr class="m">ページ</a>に、出典つきで<wbr class="m">載せた<wbr class="m">内容から<wbr class="m">作っています。</li>
       <li>地図は、<a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener">地球地図日本</a><span class="ow">（国土地理院）を</span><wbr class="m">加工して<wbr class="m">作成しました。町の<wbr class="m">場所は、<wbr class="m">おおよそです。</li>
       <li>町の絵は、<wbr class="m">イメージです。</li>
-      <li>旅の記録は、<wbr class="m">いまお使いの<wbr class="m">ブラウザの<wbr class="m">中だけに<wbr class="m">残ります。<a href="privacy.html">プライバシーポリシー</a></li>
+      <li>みんなの<wbr class="m">旅では、<wbr class="m">いまいる町と、<wbr class="m">引かれた<wbr class="m">回数の<wbr class="m">数字だけを、<wbr class="m">サイトの外に<wbr class="m">預けています。<wbr class="m">だれが<wbr class="m">引いたかは<wbr class="m">残しません。<a href="privacy.html">プライバシーポリシー</a></li>
     </ul>
   </div>
 </section>
@@ -135,6 +135,13 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   /* 日付は朝6時（日本時間）で切りかわる。トップの「今日の一湯」と同じ数え方 */
   const hi=()=>Math.floor((Date.now()+10800000)/86400000);
   const ku=t=>t.map(x=>x.split(/(?<=、)/).map(y=>'<span>'+y+'</span>').join('')).join('<br>');
+  /* みんなで1人のゆずかんくんを進める受け口（Cloudflare。残すのは、いまの町・周・回数の数字だけ）。
+     つながらないときは、これまでどおり、このブラウザの中だけの旅になる */
+  const UKE='https://tabi.yuzukan.workers.dev/',KM='yz_minna';let M=null;
+  async function ukeru(m){if(!UKE)throw 0;const c=new AbortController(),t=setTimeout(()=>c.abort(),m==='GET'?3000:6000);
+    try{const r=await fetch(UKE,{method:m,signal:c.signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw 0;const o=await r.json();if(!MACHI[o.p])throw 0;return o;}finally{clearTimeout(t);}}
+  function minna(o){M=o;let j=null;try{j=JSON.parse(localStorage.getItem(KM)||'null');}catch(e){}j=j&&typeof j==='object'?j:{};
+    S={u:MACHI[o.p][0],w:o.w,d:+j.d||0,k:+j.k||0,f:+j.f||0,c:+j.c||0,a:+j.a||0,s:0,m:[]};}
   let S=null,nokoru=true;
   try{S=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
   if(!S||typeof S!=='object'||!MACHI.some(m=>m[0]===S.u))S={u:MACHI[0][0],d:0,k:0,c:0,w:0,m:[]};
@@ -143,12 +150,12 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   const iki=()=>{try{const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
   function nokosuKaku(){$('ktNokosu').textContent=iki().includes(S.u)?'残しました':'行ってみたい湯に残す';}
   function machi(){const i=ban(S.u),m=MACHI[i],n=MACHI.length-1-i;
-    $('ktShu').textContent=(S.w+1)+'周め';$('ktIma').innerHTML='<span class="kt-ku">'+(!S.c?'ここから、出発します':n?'終点の'+MACHI[MACHI.length-1][7]+'まで、あと'+n+'か所':'終点に、着きました')+'</span>';
+    $('ktShu').textContent=(S.w+1)+'周め';$('ktIma').innerHTML='<span class="kt-ku">'+((M?!M.m&&!M.w:!S.c)?'ここから、出発します':n?'終点の'+MACHI[MACHI.length-1][7]+'まで、あと'+n+'か所':'終点に、着きました')+'</span>';
     $('ktE').src='img/hero-sp/onsen-'+m[0]+'.webp';$('ktN').textContent=m[2];$('ktP').textContent=m[3]===m[2]?'':m[3];$('ktT').innerHTML=ku(m[4]);
-    $('ktYomu').href='onsen-'+m[0]+'.html';nokosuKaku();owari(i,!n);$('ktMap').setAttribute('aria-label','日本地図。'+(S.w+1)+'周め。ゆずかんくんは、'+m[3]+'の'+m[2]+'にいます');}
+    $('ktYomu').href='onsen-'+m[0]+'.html';nokosuKaku();owari(M?MACHI.length-1:i,M?M.g===hi():!n);$('ktMap').setAttribute('aria-label','日本地図。'+(S.w+1)+'周め。ゆずかんくんは、'+m[3]+'の'+m[2]+'にいます');}
   /* 終点に着いたら、歩いてきた道を日本地図1枚で見せる（町の印は出さない。点の集まりに見えるため） */
   function owari(i,on){const E=$('ktOwari');E.hidden=!on;if(!on)return;const a=MACHI[0],z=MACHI[i];
-    E.innerHTML='<p class="kt-om"><span class="kt-ku">北海道から指宿まで、</span><span class="kt-ku">歩きました。</span></p><p class="kt-os"><span class="kt-ku">旅ふだ、'+(S.c-S.s)+'枚の旅でした。</span></p><svg viewBox="44 1 1131 1092" role="img" aria-label="層雲峡から指宿まで、歩いてきた道"><path id="ktOl" d="'+($('ktL').getAttribute('d')||'')+'"/><path d="'+sen(MACHI)+'"/><circle cx="'+a[5]+'" cy="'+a[6]+'" r="8"/><circle cx="'+z[5]+'" cy="'+z[6]+'" r="8"/></svg>';}
+    E.innerHTML='<p class="kt-om">'+(M?(M.gw%10?'<span class="kt-ku">今日、みんなで</span><span class="kt-ku">指宿まで歩きました。</span>':'<span class="kt-ku">みんなで、</span><span class="kt-ku">'+M.gw+'周しました。</span>'):'<span class="kt-ku">北海道から指宿まで、</span><span class="kt-ku">歩きました。</span>')+'</p><p class="kt-os"><span class="kt-ku">'+(M?M.gw+'周めは、旅ふだ'+M.l+'枚の旅でした。':'旅ふだ、'+(S.c-S.s)+'枚の旅でした。')+'</span></p><svg viewBox="44 1 1131 1092" role="img" aria-label="層雲峡から指宿まで、歩いてきた道"><path id="ktOl" d="'+($('ktL').getAttribute('d')||'')+'"/><path d="'+sen(MACHI)+'"/><circle cx="'+a[5]+'" cy="'+a[6]+'" r="8"/><circle cx="'+z[5]+'" cy="'+z[6]+'" r="8"/></svg>';}
   /* 地図。ゆずかんくんのまわりだけを大きく見せる（100か所をいちどに出すと、点の集まりに見える）。
      地図の座標は img/nihon.svg と同じ（横1000）。u は、画面の1ピクセルが地図のいくつぶんか */
   const O=$('ktO'),G=$('ktG'),MI=$('ktM'),W=()=>O.clientWidth||390,HH=()=>O.clientHeight||330,sen=a=>'M'+a.map(r=>r[5]+' '+r[6]).join('L');
@@ -183,24 +190,35 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   function fuda(){const zumi=S.d===hi();
     const tsugi=ban(S.u)===MACHI.length-1;$('ktFuda').hidden=!zumi;$('ktFuda').textContent=HO[S.f||S.k];
     /* 終点が近くて、札の数より手前で止まった日もある */
-    $('ktHt').textContent=!zumi?'':S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
+    $('ktHt').textContent=M?(zumi?'あなたの札で、'+S.k+'か所進みました':''):!zumi?(UKE?'いまは、あなただけの旅です':''):S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
     $('ktErabu').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
-    if(!zumi){$('ktEb').innerHTML=(tsugi?(S.w+2)+'周めの旅へ。<br>':'')+'<span class="kt-ku">好きな札を、</span><span class="kt-ku">1枚引いてください</span>';kubaru();}
-    if(zumi){const e=ban(S.u),t=[];for(let j=S.k-1;j>0;j--)t.push(MACHI[(e-j+MACHI.length)%MACHI.length][0]);
-      $('ktAsu').innerHTML=nokoru?'<span class="kt-ku">'+(tsugi?(S.w+2)+'周めの旅は、':'つづきは、')+'</span><span class="kt-ku">あしたの朝6時から。</span>':'<span class="kt-ku">このブラウザでは、</span><span class="kt-ku">旅の記録を残せません。</span>';
+    /* 終点に着いた日は、着いたことを先に見せて、次の周の札はそのあとに置く */
+    if(!zumi&&tsugi&&!$('ktOwari').hidden)$('ktOwari').after($('ktErabu'));else $('ktShita').prepend($('ktErabu'));
+    if(!zumi){$('ktEb').innerHTML=(tsugi?(S.w+2)+'周めの旅へ。<br>':M&&M.n?'<span class="kt-ku">今日は、みんなで</span><span class="kt-ku">'+M.n+'回進みました。</span><br>':'')+'<span class="kt-ku">好きな札を、</span><span class="kt-ku">1枚引いてください</span>';kubaru();}
+    if(zumi){const e=M?S.a+S.k:ban(S.u),t=[];for(let j=S.k-1;j>0;j--)t.push(MACHI[(e-j+MACHI.length)%MACHI.length][0]);
+      $('ktAsu').innerHTML=M&&nokoru?'<span class="kt-ku">つづきは、</span><span class="kt-ku">つぎの人が進めます。</span><br><span class="kt-ku">つぎの札は、</span><span class="kt-ku">あしたの朝6時から。</span>':nokoru?'<span class="kt-ku">'+(tsugi?(S.w+2)+'周めの旅は、':'つづきは、')+'</span><span class="kt-ku">あしたの朝6時から。</span>':'<span class="kt-ku">このブラウザでは、</span><span class="kt-ku">旅の記録を残せません。</span>';
       $('ktAto').hidden=!t.length;$('ktAto').innerHTML='今日、通った町<br>'+t.map(link).join('、');}}
-  function hiku(b){
+  async function hiku(b){
+    if(S.d===hi())return;const n=SAN.indexOf(b);let t,k,i;
+    if(M){SAN.forEach(x=>x.disabled=true);let o;try{const j=JSON.parse(localStorage.getItem(KM)||'null');if(j&&j.d===hi()){minna(await ukeru('GET'));machi();chizu();fuda();return;}o=await ukeru('POST');}
+      catch(e){$('ktEb').innerHTML='<span class="kt-ku">つながりませんでした。</span><span class="kt-ku">もう一度、引いてください</span>';SAN.forEach(x=>x.disabled=false);return;}
+      if(!o.k){$('ktEb').innerHTML='<span class="kt-ku">今日は、ここまでです。</span><span class="kt-ku">つづきは、あしたの朝6時から</span>';return;}
+      /* 開いてから引くまでに、ほかの人が進めていたら、その場所から歩く */
+      if(o.a!==ban(S.u)){S.u=MACHI[o.a][0];chizu();}
+      t=o.f;k=o.k;i=o.a+k;const x=TE.indexOf(t);[TE[n],TE[x]]=[TE[x],TE[n]];
+      const c=S.c+1;try{localStorage.setItem(KM,JSON.stringify({d:hi(),k,f:t,a:o.a,c}));}catch(e){nokoru=false;}
+      minna(o);Object.assign(S,{d:hi(),k,f:t,a:o.a,c});}
+    else{
     /* ほかの画面で先に引いていたら、そちらに合わせる */
     try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.d===hi()&&ban(o.u)>=0){S=Object.assign(S,o);machi();chizu();fuda();return;}}catch(e){}
-    if(S.d===hi())return;
     /* 終点は通りすぎない。終点にいるときは、次の周が始まる */
-    const n=SAN.indexOf(b),t=TE[n],noko=MACHI.length-1-ban(S.u),k=noko?Math.min(t,noko):t,i=ban(S.u)+k;SAN.forEach(x=>x.disabled=true);
+    const noko=MACHI.length-1-ban(S.u);t=TE[n];k=noko?Math.min(t,noko):t;i=ban(S.u)+k;SAN.forEach(x=>x.disabled=true);
     S.m=S.m.concat(S.u).slice(-6);if(i>=MACHI.length){S.w++;S.s=S.c;}S.u=MACHI[i%MACHI.length][0];S.k=k;S.f=t;S.d=hi();S.c++;
-    try{localStorage.setItem(K,JSON.stringify(S));}catch(e){nokoru=false;}
+    try{localStorage.setItem(K,JSON.stringify(S));}catch(e){nokoru=false;}}
     if(window.gtag)gtag('event','yufuda',{nichi:S.c});
     const im=new Image();im.src='img/hero-sp/onsen-'+S.u+'.webp';
     /* 選んだ札が返る → ほかの2枚も返る → 出た数だけ歩く → 着いた町を見せる */
-    const B=$('ktShita'),sizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;B.classList.add('kt-aruki');
+    const B=$('ktShita'),sizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;B.prepend($('ktErabu'));B.classList.add('kt-aruki');
     $('ktMap').scrollIntoView({behavior:sizuka?'auto':'smooth',block:'start'});
     const kaesu=(x,v,d)=>{const f=x.firstElementChild;f.classList.add('kaesu');setTimeout(()=>{f.classList.remove('ura');f.textContent=HO[v];},sizuka?0:d);};
     kaesu(b,t,400);
@@ -211,11 +229,13 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   SAN.forEach(b=>b.onclick=()=>hiku(b));
   $('ktNokosu').onclick=()=>{const a=iki(),i=a.indexOf(S.u);if(i>=0)a.splice(i,1);else a.unshift(S.u);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){}nokosuKaku();};
   MI.innerHTML='<path id="ktMl" fill="#d9c9ab"/><circle id="ktMk" r="44" fill="#1c1008"/>';
-  machi();fuda();$('ktZen').hidden=false;chizu();addEventListener('resize',chizu);
+  (async()=>{try{minna(await ukeru('GET'));}catch(e){}machi();fuda();$('ktZen').hidden=false;chizu();addEventListener('resize',chizu);})();
   /* 日本の形。読めなくても、道と町は出る */
   fetch('img/nihon.svg').then(r=>r.text()).then(t=>{const d=(t.match(/ d="([^"]+)"/)||[])[1];if(d){$('ktL').setAttribute('d',d);$('ktMl').setAttribute('d',d);if($('ktOl'))$('ktOl').setAttribute('d',d);}}).catch(()=>{});
   /* 開いたまま日をまたいだら、旅ふだを引けるように戻す */
-  let kyou=hi();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hi()!==kyou){kyou=hi();fuda();}});
+  let kyou=hi();document.addEventListener('visibilitychange',()=>{if(document.hidden||$('ktShita').classList.contains('kt-aruki'))return;const kawaru=hi()!==kyou;kyou=hi();
+    /* みんなの旅は、見ていない間に進んでいるので、開き直したら今の場所にする */
+    if(M)ukeru('GET').then(o=>{minna(o);machi();chizu();fuda();}).catch(()=>{});else if(kawaru)fuda();});
 })();
 </script>
 </body>
