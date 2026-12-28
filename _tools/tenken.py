@@ -23,6 +23,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -134,6 +135,49 @@ def toru(url):
     return 200, norm(html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
 
+TABI = "https://tabi.yuzukan.workers.dev/"
+
+
+def tabi(mae):
+    """みんなで進める旅の受け口（Cloudflare）を見る。札は引かず、読むだけ。(今の数字, 一言, おかしい所) を返す。"""
+    def yobu(h):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(TABI, headers={"User-Agent": UA, **h}), timeout=15)
+            return r.status, str(r.headers) + r.read(5000).decode("utf-8", "ignore")
+        except urllib.error.HTTPError as ex:
+            return ex.code, str(ex.headers) + ex.read(5000).decode("utf-8", "ignore")
+        except Exception as ex:
+            return type(ex).__name__, ""
+    c, t = yobu({"Origin": "https://yuzukan.net"})
+    if c != 200:
+        time.sleep(20)
+        c, t = yobu({"Origin": "https://yuzukan.net"})
+    c2, t2 = yobu({})
+    ng = []
+    if re.search(r"[\w.+-]+@[\w-]+\.\w+", t + t2):
+        ng.append("受け口の返事に、メールアドレスの形がある")   # 値は書かない
+    if c2 == 200:
+        ng.append("ゆずかん以外からの呼び出しを、断っていない")
+    if c != 200:
+        return mae, "つながらない", ng + [f"受け口につながらない（{c}）。ページは1人の旅で動いている"]
+    try:
+        o = json.loads(t.rsplit("\n", 1)[-1])   # 頭の部分にも { があるので、最後の行だけを読む
+        ok = set(o) <= set("pwmdngl") | {"gw"} and all(type(v) is int for v in o.values()) and 0 <= o["p"] < 100
+    except (ValueError, KeyError):
+        ok = False
+    if not ok:
+        return mae, "数字がおかしい", ng + ["受け口の数字の形が、決めたものとちがう"]
+    if len(json.loads(yz.read("_tools/michi.json"))["R"]) != 100:
+        ng.append("町の数が、受け口の100とちがう")
+    if mae and o["w"] * 100 + o["p"] < mae["w"] * 100 + mae["p"]:
+        ng.append("旅が、前の日より戻っている")
+    if o["n"] >= 300:
+        ng.append("1日の上限の300回まで引かれた。いたずらかもしれない")
+    elif o["n"] >= 100 and o["n"] >= 5 * max(1, mae.get("n", 0) if mae else 0):
+        ng.append(f"1日に{o['n']}回引かれた。前の日の5倍より多い")
+    return o, f"{o['w'] + 1}周め・{o['p'] + 1}か所め・朝6時から{o['n']}回", ng
+
+
 def main():
     oki = sys.argv[1]
     os.makedirs(oki, exist_ok=True)
@@ -208,14 +252,16 @@ def main():
     else:
         link, att = mae.get("link", {}), mae.get("kazu", {})
     ls = subprocess.run([sys.executable, os.path.join(yz.ROOT, "_tools", "yz.py"), "lint"], capture_output=True, text=True).stdout.strip().split("\n")
+    to, tb, tng = tabi(mae.get("tabi")) if "--no-net" not in sys.argv else (mae.get("tabi"), "見ていない", [])
     D = [f"# ゆずかんの点検 {kyou}", "", f"- 見たページ: {len(ps)}（全ページ）",
          f"- 見た出典: {len(link)}本（うち、機械からは見られないもの {sum(v['c'] in KOTOWARI for v in link.values())}本）" if net else f"- 見た出典: なし（週に1回。前に開いたのは {maenet}）",
-         f"- 前回の点検: {mae.get('hi', 'なし（はじめて）')}", f"- 機械の検査: {ls[-1]}", ""]
+         f"- 前回の点検: {mae.get('hi', 'なし（はじめて）')}", f"- 機械の検査: {ls[-1]}", f"- みんなの旅: {tb}", ""]
     def sec(t, k, n, setsu=""):
         v = out[k]
         D.extend([f"## {t}: {len(v)}件", *([setsu] if setsu and v else []), *("- " + x[:220] for x in v[:n]), *([f"- ほか {len(v) - n}件"] if len(v) > n else []), ""])
-    if any(l.startswith("エラー") for l in ls):
-        D += ["## 機械の検査のエラー", *("- " + l for l in ls if l.startswith("エラー")), ""]
+    er = [l for l in ls if l.startswith("エラー")] + ["ゆずかんくんの旅: " + x for x in tng]
+    if er:
+        D += ["## 機械の検査のエラー", *("- " + l for l in er), ""]
     sec("秘密の値が混じっているページ", "himitsu", 20)
     sec("開けない出典", "link", 40, "404・410・住所なしは、読者も開けない。")
     sec("出典から消えた数字", "kieta", 60, "前回は出典にあった数字。出典の内容が変わったかもしれない。")
@@ -230,7 +276,7 @@ def main():
         D += [f"## 出典に見つからない数字: 全部で {len(out['nai'])}件、新しいもの {len(atarashii)}件",
               "本や、画像だけのページが出典のこともある。", *("- " + x for x in (out["nai"] if hajime else atarashii)[:100000 if hajime else 60]), ""]
     open(os.path.join(oki, "kekka.md"), "w", encoding="utf-8").write("\n".join(D))
-    json.dump({"hi": str(kyou), "net": str(kyou) if net else maenet, "bun": H, "kazu": att, "link": link, "nai": nai},
+    json.dump({"hi": str(kyou), "net": str(kyou) if net else maenet, "bun": H, "kazu": att, "link": link, "nai": nai, "tabi": to},
               open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("\n".join(l for l in D if l.startswith(("- 見た", "- 前回", "- 機械", "##"))))
 
