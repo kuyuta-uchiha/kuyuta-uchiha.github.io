@@ -249,19 +249,20 @@ main.tabi .tb-tobira.yu::after{content:"";position:absolute;z-index:-1;left:0;ri
 main.tabi .tb-tobira.yu{z-index:0;}
 main.tabi .yu .onsen-fig{bottom:calc(var(--mizu) - 20px);}
 main.tabi .yu .onsen-fig img{height:clamp(200px,28svh,250px);}
-main.tabi .yu .onsen-fig figcaption{right:24px;bottom:-48px;text-align:right;letter-spacing:.06em;line-height:1.5;color:#1c1008;}
-main.tabi .yu .onsen-fig figcaption:has(small){bottom:-70px;}
+main.tabi .yu .onsen-fig figcaption{right:24px;top:calc(100% + 25px);bottom:auto;text-align:right;letter-spacing:.06em;line-height:1.5;color:#1c1008;}
+/* 上から測る。扉の高さや出し消しに :has() を使わない（Safari が何回かに1回読み落として、言葉がずれたり、波の線が消えたりする。2026-12-28）。印（iro・hi）は tabi.py が付ける */
+main.tabi .yu .onsen-fig figcaption:has(small){bottom:auto;}
 main.tabi .yu .tb-iro{display:block;position:absolute;z-index:1;left:6vw;bottom:56px;margin:0;font-size:18px;letter-spacing:.08em;line-height:1.7;color:#1c1008;}
 main.tabi .yu .tb-iro small{display:block;font-size:15px;letter-spacing:.04em;}
 @media(min-width:900px){main.tabi .tb-tobira.yu{--mizu:200px;}main.tabi .tb-tobira.yu .tb-in{min-height:clamp(750px,calc(100svh - 74px),840px);}main.tabi .yu .onsen-fig img{height:auto;max-height:42svh;}main.tabi .yu .onsen-fig figcaption{left:auto;right:0;}main.tabi .yu .tb-iro{left:max(28px,calc(50% - 540px));}}
 /* 絵を出さない町（_tools/yz.py の E_NASHI）: 名前と一言だけの、短い扉。色の根拠が無い町は、水面の白い線も出さない（2026-12-27） */
 main.tabi .tb-tobira.yu.nashi{--mizu:120px;}
 main.tabi .tb-tobira.yu.nashi .tb-in{min-height:max(470px,calc(var(--ji) * 62px + 220px));}
-main.tabi .tb-tobira.yu.nashi:has(.tb-iro){--mizu:170px;}
-main.tabi .tb-tobira.yu.nashi:has(.tb-iro) .tb-in{min-height:max(520px,calc(var(--ji) * 62px + 270px));}
-main.tabi .tb-tobira.yu:not(:has(.tb-iro)) .tb-yuiro g g{display:none;}
+main.tabi .tb-tobira.yu.nashi.iro{--mizu:170px;}
+main.tabi .tb-tobira.yu.nashi.iro .tb-in{min-height:max(520px,calc(var(--ji) * 62px + 270px));}
+main.tabi .tb-tobira.yu:not(.iro) .tb-yuiro g g{display:none;}
 #ippaku .tb-tobira.nashi .tb-in{min-height:max(400px,calc(var(--ji) * 62px + 120px));}
-@media(min-width:900px){main.tabi .tb-tobira.yu.nashi .tb-in{min-height:calc(var(--ji) * 82px + 300px);}main.tabi .tb-tobira.yu.nashi:has(.tb-iro) .tb-in{min-height:calc(var(--ji) * 82px + 350px);}}
+@media(min-width:900px){main.tabi .tb-tobira.yu.nashi .tb-in{min-height:calc(var(--ji) * 82px + 300px);}main.tabi .tb-tobira.yu.nashi.iro .tb-in{min-height:calc(var(--ji) * 82px + 350px);}}
 /* 2026-12-27 採点の指摘。行き方は、横線でなく余白で分ける */
 .tabi .yz-iki dl{border-top:0;margin:0 0 24px;}
 .tabi .yz-iki dt{padding-top:0;}
@@ -269,7 +270,7 @@ main.tabi .tb-tobira.yu:not(:has(.tb-iro)) .tb-yuiro g g{display:none;}
 /* ふりがなが画面のはしに寄らないように、題字ごと内側へ */
 @media(max-width:899px){.tb-in h1{right:42px;}.tb-yomi{right:20px;}.tb-kotoba{right:130px;}}
 /* 「色はイメージ」を絵の断り書きにまとめた町は、湯の色の名前を、波の線の上へ */
-main.tabi .yu .tb-iro:not(:has(small)){bottom:88px;}
+main.tabi .yu .tb-iro.hi{bottom:88px;}
 /* 県名は、ふりがなの下につづける（はなれた左はしに置くと、題字とつながって見えない） */
 .tb-tobira .tb-chi{left:auto;right:20px;top:calc(64px + var(--yo,8) * var(--pi,18px));line-height:1.2;}
 .tb-tobira .tb-yomi,.tb-tobira .tb-chi{letter-spacing:calc(var(--pi,18px) - 15px);}
