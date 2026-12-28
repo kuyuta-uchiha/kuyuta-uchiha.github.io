@@ -549,7 +549,7 @@ ONSEN_E = {
     "sakihana": "川の上の床",
     "yamashiro": "あいうえおの石段",
     
-    "awara": "夜の足湯",
+    "awara": "色ガラスの足湯",
     "ryujin": "丸木の吊り橋",
     "yunotsu": "湯けむりの古い港",
     "nagato-yumoto": "蛍を待つ川べり",
