@@ -124,6 +124,7 @@
   if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('open',o);t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});}
 })();
 </script>
+<script src="js/michi.js"></script>
 <script>
 /* 質問・点のつけ方・町の表。yz.py build がトップの診断から写す（_tools/futari.py）。手で書かない */
 /*yz:futari*/
@@ -142,7 +143,7 @@ const CHI=[
   {"n":"熱海温泉","u":"onsen-atami.html","p":"静岡県","k":"a","s":["chloride"],"t":"将軍家が、樽につめて江戸城まで運ばせた湯です。","yo":[1,2,12],"j":35},
   {"n":"下呂温泉","u":"onsen-gero.html","p":"岐阜県","k":"a","s":["alkali","simple"],"t":"つるつるした肌ざわりといわれる湯。合掌造りの家も見られます。","yo":[1,2,3]},
   {"h":["acid"],"n":"万座温泉","u":"onsen-manza.html","p":"群馬県","k":"b","c":"milky","s":["sulfur","acid"],"t":"標高1,800mに湧く、乳白色の湯。夜は、星がよく見えます。","e":1,"yo":[1]},
-  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1,"yo":[1],"j":200},
+  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1,"yo":[1],"j":330},
   {"h":["sulfur"],"n":"野沢温泉","u":"onsen-nozawa.html","p":"長野県","k":"a","s":["sulfur","sulfate"],"t":"村の人が守る13の外湯に、旅の人も入れます。春は、菜の花が咲きます。","yo":[1],"j":126},
   {"h":["sulfur"],"n":"十津川温泉郷","u":"onsen-totsukawa.html","p":"奈良県","k":"b","s":["sulfur","bicarb","chloride"],"t":"ひとつの村に、三つの温泉。冬の湖には、おしどりが来ます。","m":true,"yo":[1,2,12]},
   {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"湖のほとりで、春から秋は毎晩花火が上がります。","yo":[1,2,5,6,7,8,9,10,12]},
@@ -283,7 +284,7 @@ const IKI={"onsen-kusatsu.html":["駅から、<wbr>バスで<wbr>約25分",["上
     $('ftT').innerHTML=ku(p.t.match(/[^、。]+[、。]?/g));
     $('ftWake').innerHTML=[0,1].map(n=>{const L=au(H[n],p),any=H[n].slice(0,5).every(v=>v==='any');return '<div><dt>'+(enpou?(n?'あなた':'相手'):(n?'2人め':'1人め'))+'の答えと合う所</dt><dd>'+(L.length?L.map(x=>'<span class="ft-ku">'+x+'</span>').join('、<wbr>'):any?'どこでも楽しめそうです':'今回は、相手の好みに寄せました')+'</dd></div>';}).join('')
       +'<div><dt>お湯</dt><dd>'+[...new Set((p.h||p.s).slice(0,2).map(k=>YASASHII[k]))].map(x=>'<span class="ft-ku">'+x+'</span>').join('、<wbr>')+'<small>'+(p.h||p.s).slice(0,2).map(k=>SENSE[k]).join('、')+(p.s.length>Math.min(2,(p.h||p.s).length)?'など':'')+'</small></dd></div>'
-      +(IKI[p.u]?'<div><dt>行き方</dt><dd>'+(IKI[p.u][1]?ku(IKI[p.u][1])+'<br>'+IKI[p.u][0]:IKI[p.u][0].replace(/^駅から/,'最寄りの駅から'))+'</dd></div>':'');
+      +(IKI[p.u]?'<div><dt>行き方</dt><dd>'+yzMichi((IKI[p.u][1]?ku(IKI[p.u][1])+'<br>':'')+IKI[p.u][0].replace(/^駅から/,IKI[p.u][1]?'駅から':'最寄りの駅から'),H[0][5])+'</dd></div>':'');
     $('ftHoka').innerHTML=R.slice(1,3).map(r=>'<li><a href='+JSON.stringify(r[0].u)+'>'+r[0].n+'</a><small>'+r[0].p+'</small><p>'+ku(r[0].t.match(/[^、。]+[、。]?/g))+'</p></li>').join('');
     $('ftMsg2').textContent='';$('ftUrl2').hidden=true;miseru('ftKekka',true);$('ftN').focus({preventScroll:true});}
   $('ftMou').onclick=()=>{H=[[],[]];dare=0;enpou=false;hajime();document.querySelector('.ft').scrollIntoView();};

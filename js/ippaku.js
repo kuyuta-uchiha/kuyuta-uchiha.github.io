@@ -14,6 +14,7 @@
     const k=$('ipKimeta'),a=$('ipAto'),l=$('ipYomu');
     kimeta.forEach(c=>{const e=document.querySelector('#res '+c);if(e)k.insertBefore(e,l);});
     [...document.querySelectorAll(ato.map(c=>'#res '+c).join(','))].forEach(e=>a.appendChild(e));}
+  let DK=null;   /* 「どこから行く？」の箱。町を替えるたびに置き直すので、つかんでおく */
   function gyo(dl,a,ws){if(!ws)return;const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;if(typeof ws==='string')d.innerHTML=ws;else kata(d,ws);dl.append(t,d);}
   window.ipTojiru=function(){ban++;mita=[];window.KIMETA=null;$('ippaku').hidden=true;$('rWhy').classList.remove('ato');document.querySelector('.rplace-block').hidden=false;};
   window.ipMita=()=>mita;
@@ -41,8 +42,10 @@
         const bun=((o.t||'').match(/[^。]+。?/g)||[]).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでと]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
         gyo(im,'選んだわけ',hen+bun);}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
-      gyo(im,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
-      const yu=q('.tb-kibun .tb-yu');if(yu)gyo(im,'お湯',yu.innerHTML);   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
+      gyo(im,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));
+      /* 「どこから行く？」は、行き方のすぐ下（2026-12-29 ゆりこの指摘。行き方の欄が無い町では、決める所に置く） */
+      {const h=im.lastElementChild,ari=h&&h.previousElementSibling&&h.previousElementSibling.textContent==='行き方';DK=DK||$('ipDoko');(ari?h:$('ipKiku')).appendChild(DK);}
+      const yu=q('.tb-kibun .tb-yu');if(yu){gyo(im,'お湯',yu.innerHTML);if(o.chu){const c=document.createElement('p');c.className='chu';phr(c,o.chu);im.lastElementChild.appendChild(c);}}   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
       const jiki=pl.e&&pl.e.length&&!pl.e.includes(mon);
       if(fuyu){gyo(im,'冬の味',[fuyu[0]]);if(an)an.textContent=fuyu[0];if(ab){ab.textContent='';kata(ab,fuyu[1]);}}
       else if(an&&!jiki)gyo(im,'名物',[an.textContent]);
@@ -52,7 +55,7 @@
       /* お湯の説明は、町を見たあとに読む形にする。入浴を避ける人の注意が入る硫黄泉と酸性泉は、町より先に読めるよう、動かさない */
       {const y=$('rWhy'),sn=$('rSense'),u=y&&!o.so&&!/避ける/.test(y.textContent)&&y.textContent.trim();if(y)y.classList.toggle('ato',!!u);
         if(u){const w=document.createElement('div');w.className='ip-yu';const a=document.createElement('p'),b=document.createElement('p');a.textContent='あなたに合うお湯　'+(sn?sn.textContent.trim():'');b.innerHTML=y.innerHTML;w.append(a,b);sc.appendChild(w);}}
-      if(o.chu){const c=document.createElement('p');c.className='ip-chu';phr(c,o.chu);sc.insertBefore(c,sc.lastChild);}
+      if(o.chu&&!im.querySelector('.chu')){const c=document.createElement('p');c.className='ip-chu';phr(c,o.chu);sc.insertBefore(c,sc.lastChild);}
       const hi=document.createElement('div');hi.className='tb-hi';
       const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(i)x.remove();});hi.appendChild(c);}
       const ar=q('.tb-aruku');if(aji)aji.remove();
@@ -77,7 +80,7 @@
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
       $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});try{localStorage.setItem('yz_kimeta',slug(pl));}catch(e){}window.KIMETA={n:pl.n,u:pl.u};
         const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';k.querySelectorAll('.ip-e,.ip-ei').forEach(x=>x.remove());if($('ipSc').querySelector('.onsen-fig')){const i=new Image();i.className='ip-e';i.alt='';i.decoding='async';const q=document.createElement('p');q.className='ip-ei';const fc=$('ipSc').querySelector('.onsen-fig figcaption');if(fc)q.innerHTML=fc.innerHTML;else q.textContent='絵はイメージ';i.onerror=()=>{i.remove();q.remove();};i.src='img/hero-sp/onsen-'+slug(pl)+'.webp';h2.after(i,q);}
-        me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
+        me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));
         const ko=q('.tb-kotowari');if(ko)gyo(dl,'お肌のこと',ko.innerHTML);
         const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';
         /* その町の宿がならぶ、公式の案内（広告ではない）。町が変わるたびに入れかえる */
@@ -87,7 +90,7 @@
         $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});const y=()=>k.scrollIntoView({block:'start'});y();requestAnimationFrame(y);setTimeout(y,300);};
       const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo').parentNode);};setTimeout(m,350);};
       $('ipHoka').onclick=()=>{ga('hoka_no_machi',{machi:slug(pl)});tsugi();};
-      const dk=$('ipDoko');dk.querySelectorAll('button').forEach(x=>x.remove());
+      const dk=DK;dk.querySelectorAll('button').forEach(x=>x.remove());
       Object.keys(DOKO).concat('こだわらない').forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.setAttribute('aria-pressed',String((dokoYomu()||'こだわらない')===n));
         x.onclick=()=>{try{localStorage.setItem('yz_doko',n==='こだわらない'?'':n);}catch(e){}mita=[];ga('doko',{doko:n});tsugi();};dk.appendChild(x);});
       sec.hidden=false;

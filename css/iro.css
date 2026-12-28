@@ -634,3 +634,8 @@ html body #articleList{padding-top:0;}
 .ittou-src{word-break:keep-all;overflow-wrap:anywhere;}
 /* 答えの中の「」は、行の途中で折れてよい */
 html body .faq-body .ow,html body .faq-body .owx,html body .faq-body .owl{display:inline;}
+/* 診断の結果: 「どこから行く？」を行き方の下、湯の一言をお湯の欄に */
+#ippaku .ima3 .ip-doko{margin:16px 0 0;gap:8px;}#ippaku .ima3 dd p.chu{margin-top:8px;font-size:15px;line-height:1.8;color:#5a3e1a;}
+.michi-chu{display:block;margin-top:8px;font-size:15px;line-height:1.8;color:#5a3e1a;}
+/* 温泉地一覧（広い画面）: 検索の欄だけで1段目、札は2段目にそろえる */
+@media(min-width:801px){.filters .search-input.namae{margin-right:calc(100% - 480px);}}

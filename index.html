@@ -879,7 +879,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/ippaku.js?v=25"></script>
+<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=26"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -992,7 +992,7 @@ const CHI=[
   {"n":"熱海温泉","u":"onsen-atami.html","p":"静岡県","k":"a","s":["chloride"],"t":"将軍家が、樽につめて江戸城まで運ばせた湯です。","yo":[1,2,12],"j":35},
   {"n":"下呂温泉","u":"onsen-gero.html","p":"岐阜県","k":"a","s":["alkali","simple"],"t":"つるつるした肌ざわりといわれる湯。合掌造りの家も見られます。","yo":[1,2,3]},
   {"h":["acid"],"n":"万座温泉","u":"onsen-manza.html","p":"群馬県","k":"b","c":"milky","s":["sulfur","acid"],"t":"標高1,800mに湧く、乳白色の湯。夜は、星がよく見えます。","e":1,"yo":[1]},
-  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1,"yo":[1],"j":200},
+  {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1,"yo":[1],"j":330},
   {"h":["sulfur"],"n":"野沢温泉","u":"onsen-nozawa.html","p":"長野県","k":"a","s":["sulfur","sulfate"],"t":"村の人が守る13の外湯に、旅の人も入れます。春は、菜の花が咲きます。","yo":[1],"j":126},
   {"h":["sulfur"],"n":"十津川温泉郷","u":"onsen-totsukawa.html","p":"奈良県","k":"b","s":["sulfur","bicarb","chloride"],"t":"ひとつの村に、三つの温泉。冬の湖には、おしどりが来ます。","m":true,"yo":[1,2,12]},
   {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"湖のほとりで、春から秋は毎晩花火が上がります。","yo":[1,2,5,6,7,8,9,10,12]},
@@ -1183,7 +1183,7 @@ function displayResult(key,opt){
   document.getElementById('rPlaceLabel').textContent=PLACE[plObj.k];
   const plTxt=document.getElementById('rPlaceTxt');plTxt.innerHTML='';phr(plTxt,plObj.t);
   /* 行きたくなる一言と、確かめてほしいことは、行を分ける */
-  const chu=(!omo(plObj)?'泉質は、'+r.sense+'だけではありません。宿を選ぶとき、確かめてみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'透明な湯かどうかは、出かける前に宿へ確かめてくださいね。':'');
+  const chu=(!omo(plObj)?'泉質は、'+r.sense+'だけではありません。宿を選ぶとき、確かめてみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'透明な湯かどうかは、泊まる宿に確かめてくださいね。':'');
   if(chu){const cm=document.createElement('small');cm.style.cssText='display:block;margin-top:6px;font-size:15px;line-height:1.8;color:#5a3e1a;';phr(cm,chu);plTxt.appendChild(cm);}
   plTxt.querySelectorAll('span').forEach(x=>{x.style.display='inline-block';});
   const wake=opt.place?henji(k,plObj,opt,omo(plObj),r.sense):null;
