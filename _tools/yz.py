@@ -534,7 +534,7 @@ ONSEN_E = {
     "namari": "深い岩の湯",
     "natsuse": "渓谷のつり橋",
     "hijiori": "軒先にならぶ朝市",
-    "namerikawa": "滝と、一軒宿",
+    "namerikawa": "山奥の一軒宿",
     "semi": "岩かげの湯けむり",
     "aone": "雪の灯ろう",
     "nakanosawa": "窓辺のこけし",
