@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import socket
+import ssl
 import subprocess
 import sys
 import threading
@@ -36,8 +37,14 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 IISUGI = re.compile(r"治[るすりっ]|完治|効[くきい]|効果|効能|改善|予防|解消|殺菌|血行|血流|代謝|免疫|美肌|美白|若返|デトックス|"
                     r"絶対|完全に|必ず|誰でも|安全です|日本一|世界一|日本唯一|世界唯一|日本最古|日本初|東洋一|"
                     r"入浴してください|入らないでください|飲んでください|妊[娠婦]|乳幼児")
-HIMITSU = re.compile(r"ghp_\w{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|sk-[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY")
+HIMITSU = re.compile(r"gh[pousr]_\w{20,}|ya29\.[\w-]{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|sk-[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY")
 KOTOWARI = (401, 403, 429)
+# 安全の見回りで使う決まり。ここに無いものが見つかったら知らせる。わざと足したときは、ここにも足す
+SOTO = {"script": {"www.googletagmanager.com", "pagead2.googlesyndication.com"}, "link": {"fonts.googleapis.com", "fonts.gstatic.com", "yuzukan.net"},
+        "form": {"formspree.io"}, "iframe": {"www.youtube-nocookie.com", "www.youtube.com"}, "object": set(), "embed": set()}
+KAKU = {"yuzukan", "github-actions[bot]"}                      # master を更新してよい名前
+PAGES = {f"185.199.{n}.153" for n in (108, 109, 110, 111)}     # GitHub Pages の番地
+NOTTORI = re.compile(r"オンラインカジノ|オンカジ|ブックメーカー|入金不要ボーナス|slot\s?gacor|judi\s?online|situs\s?slot", re.I)
 GENGO = [("令和", 2019), ("平成", 1989), ("昭和", 1926), ("大正", 1912), ("明治", 1868)]
 
 
@@ -96,6 +103,7 @@ def aru(shu, v, t):
 
 
 _host = {}
+_saki = {}
 _lock = threading.Lock()
 
 
@@ -110,6 +118,7 @@ def toru(url):
                 u = urllib.parse.quote(html.unescape(url).split("#")[0], safe=":/?&=%+,;@~!$'()*[]")
                 r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "ja"}), timeout=20)
                 b, ct = r.read(12_000_000), r.headers.get("Content-Type", "")
+                _saki[url] = r.geturl()
                 break
             except urllib.error.HTTPError as ex:
                 if ex.code in (404, 410) or kai:
@@ -133,6 +142,64 @@ def toru(url):
         t = b.decode("utf-8", "ignore")
     t = re.sub(r"<style\b[\s\S]*?</style>", "", t)
     return 200, norm(html.unescape(re.sub(r"<[^>]+>", " ", t)))
+
+
+def nottori(u, t):
+    """リンク先が、賭けごとの宣伝や、関係のない外国のサイトに変わっていないか。"""
+    if len(NOTTORI.findall(t)) >= 2 and not re.search(r"違法|犯罪|依存症", t):
+        return "賭けごとの宣伝になっているかもしれない"
+    h = [urllib.parse.urlsplit(x).hostname or "" for x in (u, _saki.get(u, u))]
+    if h[0].split(".")[-2:] != h[1].split(".")[-2:] and len(t) > 500 and not re.search(r"[ぁ-んァ-ヶ]", t):
+        return f"日本語の無い別のサイト（{h[1]}）へ飛ぶ"
+    return ""
+
+
+def mimawari(ps):
+    """安全の見回り。おかしい所だけを返す。値は書かない。"""
+    ng = []
+    for p in ps:
+        for t, u in re.findall(r'<(script|iframe|form|link|object|embed)\b[^>]*?\s(?:src|href|action|data)="(?:https?:)?//([^/"]+)', yz.read(p)):
+            if u not in SOTO[t]:
+                ng.append(f"{p}: 知らない外のもの（{t} {u}）を読みこんでいる")
+    git = lambda *a: subprocess.run(["git", "-C", yz.ROOT, *a], capture_output=True, text=True)
+    for f in git("ls-files", "-z").stdout.split("\0"):
+        if re.search(r"\.(env|pem|key|p12)$|credential", f, re.I):
+            ng.append(f"{f}: 鍵のようなファイルがある")
+        elif re.search(r"\.(js|json|py|yml|css|txt|md|xml|html)$", f):
+            try:
+                if HIMITSU.search(open(os.path.join(yz.ROOT, f), encoding="utf-8", errors="ignore").read()):
+                    ng.append(f"{f}: 秘密の値が混じっている")
+            except OSError:
+                pass
+    if git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+        git("fetch", "-q", "--shallow-since=2 days ago", "origin", "master")   # 手元の全部入りの写しでは動かさない
+    # 2026-12-28 より前は、いまとちがう名前で更新していたので見ない
+    for n in sorted(set(git("log", f"--since={max(int(time.time()) - 172800, 1798383600)}", "--format=%an", "HEAD").stdout.split("\n")) - KAKU - {""}):
+        ng.append("知らない名前の人が、サイトを更新している")
+        break
+    try:
+        ip = {x[4][0] for x in socket.getaddrinfo("yuzukan.net", 443, socket.AF_INET)}
+        if not ip <= PAGES:
+            ng.append("yuzukan.net の行き先が、GitHub ではなくなっている")
+        with socket.create_connection(("yuzukan.net", 443), 15) as c, ssl.create_default_context().wrap_socket(c, server_hostname="yuzukan.net") as k:
+            hi = (ssl.cert_time_to_seconds(k.getpeercert()["notAfter"]) - time.time()) / 86400
+        if hi < 14:
+            ng.append(f"証明書が、あと{int(hi)}日で切れる")
+    except OSError as ex:
+        ng.append(f"yuzukan.net に安全につながらない（{type(ex).__name__}）")
+    # 本番のページが、GitHub に置いたものと同じか
+    for p in ("index.html", "tabi.html", "privacy.html"):
+        for kai in range(3):
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(f"https://yuzukan.net/{p}?t={int(time.time())}", headers={"User-Agent": UA}), timeout=20).read().decode("utf-8", "ignore")
+            except OSError:
+                r = None
+            if r == yz.read(p):
+                break
+            time.sleep(20)
+        else:
+            ng.append(f"{p}: 本番のページが、置いたものとちがう" if r is not None else f"{p}: 本番のページが開けない")
+    return ng
 
 
 TABI = "https://tabi.yuzukan.workers.dev/"
@@ -188,7 +255,7 @@ def main():
     maenet = mae.get("net")
     net = "--no-net" not in sys.argv and ("--net" in sys.argv or not maenet or (kyou - datetime.date.fromisoformat(maenet)).days >= 7)
     ps = [p for p in yz.pages() if p not in yz.NO_INDEX]
-    B, K, L = {}, {}, {}
+    B, K, L, X = {}, {}, {}, {}
     out = {"himitsu": [], "chigai": [], "iisugi": [], "kawatta": [], "kieta": [], "nai": [], "link": []}
     for p in ps:
         s = yz.read(p)
@@ -198,6 +265,7 @@ def main():
         B[p], K[p] = bun(t), kazu(t)
         L[p] = list(dict.fromkeys(html.unescape(u) for u in re.findall(r'<li[^>]*>(?:\s*<span[^>]*>[^<]*</span>)?\s*<a[^>]*href="(https?://[^"]+)"', s)
                                   if not re.search(r"a8\.net|yuzukan\.net", u)))
+        X[p] = {html.unescape(u) for u in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"', s) if not re.search(r"a8\.net|yuzukan\.net", u)} | set(L[p])
     # ページどうしの食いちがい（温泉地ページの表・一覧・湯ふだ）
     cards = json.loads(yz.read("_tools/cards.json"))
     for e in yz.onsen_entries():
@@ -222,9 +290,9 @@ def main():
             elif not hajime:
                 out["kawatta"].append(f"{p}: {x}")
     # 出典
-    link, att = {}, {}
+    link, att, nt = {}, {}, []
     if net:
-        us = sorted({u for v in L.values() for u in v})
+        us = sorted({u for v in X.values() for u in v})
         with cf.ThreadPoolExecutor(24) as ex:
             R = dict(zip(us, ex.map(toru, us)))
         ml = mae.get("link", {})
@@ -233,7 +301,9 @@ def main():
             link[u] = {"c": c, "n": n}
             # ページが無い・住所が無いは直すまで毎回出す。機械を断る返事（403 など）は数だけ。ほかは2回続いたときに1度だけ出す
             if c in (404, 410, "住所なし") or (n == 2 and c not in KOTOWARI):
-                out["link"].append(f"{c} {u}（{'、'.join(p for p in ps if u in L[p])}）")
+                out["link"].append(f"{c} {u}（{'、'.join(p for p in ps if u in X[p])}）")
+            if t and nottori(u, t):
+                nt.append(f"{'、'.join(p for p in ps if u in X[p])}: リンク先が{nottori(u, t)} {u}")
         for p in ps:
             T = " ".join(R[u][1] for u in L[p])
             yomenai = [u for u in L[p] if len(R[u][1]) < 200]
@@ -253,13 +323,14 @@ def main():
         link, att = mae.get("link", {}), mae.get("kazu", {})
     ls = subprocess.run([sys.executable, os.path.join(yz.ROOT, "_tools", "yz.py"), "lint"], capture_output=True, text=True).stdout.strip().split("\n")
     to, tb, tng = tabi(mae.get("tabi")) if "--no-net" not in sys.argv else (mae.get("tabi"), "見ていない", [])
+    mng = (mimawari(ps) if "--no-net" not in sys.argv else []) + nt
     D = [f"# ゆずかんの点検 {kyou}", "", f"- 見たページ: {len(ps)}（全ページ）",
          f"- 見た出典: {len(link)}本（うち、機械からは見られないもの {sum(v['c'] in KOTOWARI for v in link.values())}本）" if net else f"- 見た出典: なし（週に1回。前に開いたのは {maenet}）",
-         f"- 前回の点検: {mae.get('hi', 'なし（はじめて）')}", f"- 機械の検査: {ls[-1]}", f"- みんなの旅: {tb}", ""]
+         f"- 前回の点検: {mae.get('hi', 'なし（はじめて）')}", f"- 機械の検査: {ls[-1]}", f"- みんなの旅: {tb}", f"- 安全の見回り: {f'{len(mng)}件' if mng else '問題なし'}", ""]
     def sec(t, k, n, setsu=""):
         v = out[k]
         D.extend([f"## {t}: {len(v)}件", *([setsu] if setsu and v else []), *("- " + x[:220] for x in v[:n]), *([f"- ほか {len(v) - n}件"] if len(v) > n else []), ""])
-    er = [l for l in ls if l.startswith("エラー")] + ["ゆずかんくんの旅: " + x for x in tng]
+    er = [l for l in ls if l.startswith("エラー")] + ["ゆずかんくんの旅: " + x for x in tng] + ["安全: " + x for x in mng]
     if er:
         D += ["## 機械の検査のエラー", *("- " + l for l in er), ""]
     sec("秘密の値が混じっているページ", "himitsu", 20)
