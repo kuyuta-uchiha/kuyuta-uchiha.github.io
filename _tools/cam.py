@@ -24,7 +24,7 @@ def botan(yz, slug):
     for c in load(yz)["list"]:
         if c["slug"] == slug:
             return (f'      <p class="iki-yoyaku iki-cam"><a href="{e(c["u"])}" target="_blank" rel="noopener">公式カメラで、いまの様子を見る</a>'
-                    f'<small><span class="nwx">見えるのは、</span>{_ku(c["m"], "nwx")}<span class="nwx">です。</span><br><span class="nwx">{e(c["by"])}の</span><span class="nwx">ページが開きます。</span></small></p>\n')
+                    f'<small><span class="nwx">見えるのは、</span>{_ku(c["m"], "nwx")}<span class="nwx">です。</span><br><span class="nwx">{e(c["by"])}の</span><span class="nwx">ページが開きます。</span></small></p>\n      <p class="cam-hoka"><a href="kamera.html">ほかの町のカメラも見る</a></p>\n')
     return ""
 
 
@@ -32,9 +32,9 @@ def _li(c):
     ku = _ku(c["m"], "km-ku")
     h = f'<span class="km-ku">（{re.sub("(「[^」]*」)", r"<wbr>\1", e(c["h"]))}）</span>' if c["h"] else ""
     # 町の名前は温泉地のページへ、「カメラを見る」は公式のカメラへ
-    return (f'      <li><div class="km-r"><div class="km-t"><b><a class="km-y" href="onsen-{c["slug"]}.html">{e(c["n"])}</a><small>{e(c["p"])}</small></b><span class="km-m">{ku}</span>'
+    return (f'      <li{" data-e" if c.get("e") else ""}><div class="km-r"><div class="km-t"><b><a class="km-y" href="onsen-{c["slug"]}.html">{e(c["n"])}</a><small>{e(c["p"])}</small></b><span class="km-m">{ku}</span>'
             f'<small class="km-by"><span class="km-ku" data-by="{e(c["by"])}">{e(c["by"])}<wbr>のカメラ</span>{h}</small><a class="km-a" href="{e(c["u"])}" target="_blank" rel="noopener" data-h="{e(c["h"])}" aria-label="{e(c["n"])}のカメラを見る"><span class="km-go">カメラを見る</span></a></div>'
-            f'<img class="maru" src="img/kei/s-onsen-{c["slug"]}.svg" alt="" loading="lazy" width="84" height="84"></div></li>\n')
+            '</div></li>\n')
 
 
 def data(yz):
@@ -50,6 +50,9 @@ def data(yz):
 def build(yz):
     s, d = yz.read(F), data(yz)
     n = re.sub(r"<!--yz:cam-->.*?<!--/yz:cam-->", lambda _: "<!--yz:cam-->" + d + "<!--/yz:cam-->", s, flags=re.S)
+    L = {"@context": "https://schema.org", "@type": "ItemList", "name": "いまの温泉街を見られる公式カメラ", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": c["n"], "url": f"https://yuzukan.net/onsen-{c['slug']}.html"} for i, c in enumerate(load(yz)["list"], 1)]}
+    n = re.sub(r"<!--yz:camld-->.*?<!--/yz:camld-->", lambda _: '<!--yz:camld--><script type="application/ld+json">' + json.dumps(L, ensure_ascii=False, separators=(",", ":")) + "</script><!--/yz:camld-->", n, flags=re.S)
     if n != s:
         yz.write(F, n)
     return len(load(yz)["list"])

@@ -51,9 +51,9 @@
   },
   {
    "url": "onsen-hijiori.html",
-   "line": "春から秋まで、温泉街で毎朝「朝市」が開かれます。",
+   "line": "月山のふもと、銅山川に沿って旅館が並ぶ、湯の里です。",
    "src": "肘折温泉の公式サイト",
-   "src_url": "https://hijiori.jp/asaichi/"
+   "src_url": "https://hijiori.jp/about/"
   },
   {
    "url": "onsen-zao.html",
@@ -171,9 +171,9 @@
   },
   {
    "url": "onsen-toyako.html",
-   "line": "春から秋まで、湖に花火があがる温泉地です。",
-   "src": "洞爺湖温泉観光協会",
-   "src_url": "https://www.laketoya.com/event/fireworks/"
+   "line": "町のうしろに、20世紀だけで4回噴火した有珠山があります。",
+   "src": "気象庁",
+   "src_url": "https://www.data.jma.go.jp/vois/data/filing/souran/main/15_Usuzan.pdf"
   },
   {
    "url": "onsen-sounkyo.html",
@@ -183,9 +183,9 @@
   },
   {
    "url": "onsen-kurokawa.html",
-   "line": "冬の夜、川につるした約300個の竹の灯籠がともります。",
+   "line": "木の「入湯手形」で、好きな露天風呂を3つ選べます。",
    "src": "黒川温泉公式サイト",
-   "src_url": "https://www.kurokawaonsen.or.jp/schedule/"
+   "src_url": "https://www.kurokawaonsen.or.jp/faq/"
   },
   {
    "url": "onsen-obama.html",
@@ -219,9 +219,9 @@
   },
   {
    "url": "onsen-ibusuki.html",
-   "line": "12月下旬から2月上旬、町のあちこちに菜の花が咲きます。",
-   "src": "鹿児島県観光サイト",
-   "src_url": "https://www.kagoshima-kankou.com/feature/nanohana"
+   "line": "海岸に横になって、温かい砂をかけてもらえます。",
+   "src": "鹿児島県観光連盟",
+   "src_url": "https://www.kagoshima-kankou.com/guide/10663"
   },
   {
    "url": "onsen-ikaho.html",
@@ -255,9 +255,9 @@
   },
   {
    "url": "onsen-nyuto.html",
-   "line": "秋は、ブナの原生林が黄金色に染まります。",
-   "src": "田沢湖・角館観光協会",
-   "src_url": "https://tazawako-kakunodate.com/spots/15147/"
+   "line": "7つの宿があり、「湯めぐり帖」を手に湯をまわれます。",
+   "src": "休暇村乳頭温泉郷",
+   "src_url": "https://www.qkamura.or.jp/nyuto/free2/?p=43"
   },
   {
    "url": "onsen-shima.html",

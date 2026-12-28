@@ -23,7 +23,7 @@ def michi_gyo(v):
     lab = (v.get("toku") or {}).get("lab", "")
     w = (v.get("toku") or {}).get("t", "").split("。")[0]
     haba = re.search(r"^(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?(約\d+時間)から(\d+時間\d+分)です$", w)
-    m = re.match(r"(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?((?:約|最速約|最速)?(?:\d+時間)?(?:\d+分)?)です$", w) if len(re.findall(r"\d+(?:時間|分)(?:\d+分)?", w)) == 1 else None
+    m = re.match(r"(?:[^、]*?から)?([^、から]+?)まで(?:は|、).*?((?:約|最速約|最速|最短約|最短)?(?:\d+時間)?(?:\d+分)?)です$", w) if len(re.findall(r"\d+(?:時間|分)(?:\d+分)?", w)) == 1 else None
     if haba:
         g = (lab, haba[1], haba[2] + "〜" + haba[3])
     elif m and m[2]:

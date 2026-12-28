@@ -588,7 +588,7 @@ html body .art-cta{padding-top:72px;padding-bottom:72px;}html body .art-cta-in>.
 html body .tm-iri>.tm-iri-b{margin-top:22px;}html body .nigori.dn .dn-t{margin-bottom:12px;}html body .yu-hajime>li{padding-top:24px;padding-bottom:24px;}html body .art-body>.yu-h{margin-bottom:20px;}
 html body .art-section>.mikata{padding-top:28px;padding-bottom:28px;}html body .art-section .te-list>.te-item{margin-bottom:88px;}html body .te-item>.te-ttl{margin-bottom:22px;}html body .te-item>.te-txt{margin-top:22px;}html body .motto>details>summary{padding-top:25px;padding-bottom:25px;}
 /* 温泉地のページ */
-html body .tb-s>.tb-l{margin-bottom:28px;}html body .tb-s>.tb-kun{margin-top:60px;}html body .tb-s>.tb-kazu{margin-top:56px;}html body .tb-kazu>div{padding-top:28px;}@media(max-width:800px){html body .tb-kazu>div+div{margin-top:12px;}}html body .tb-kazu>div>span{margin-top:12px;}
+html body .tb-s>.tb-l{margin-bottom:28px;}html body .tb-s>.tb-kun{margin-top:60px;}html body .tb-s>.tb-kazu{margin-top:56px;}html body .tb-kazu>div{padding-top:28px;}@media(max-width:800px){html body .tb-kazu.naga>div+div{margin-top:12px;}}html body .tb-kazu>div>span{margin-top:12px;}
 html body .tb-s>.tb-aji{margin-top:72px;padding-top:32px;}html body .tb-aji>p:first-child{margin-bottom:20px;}html body .tb-aji>.tb-ajib{margin-top:20px;}
 html body .sq-card{padding-top:30px;padding-bottom:30px;}html body .sq-card>.sq-row{margin-bottom:34px;}html body .sq-row>.sq-k{margin-bottom:10px;}html body .sq-card>.yu-osu{margin-top:28px;padding-top:30px;}
 html body .yz-iki>.tb-michi{margin-bottom:56px;}html body .yz-iki>.iki-d{margin-bottom:96px;}html body .yz-iki .iki-yado .iki-yado-s{margin:12px 0 28px;}html body .iki-yado-l>.booking-link{padding-top:11px;padding-bottom:11px;}
@@ -639,3 +639,12 @@ html body .faq-body .ow,html body .faq-body .owx,html body .faq-body .owl{displa
 .michi-chu{display:block;margin-top:8px;font-size:15px;line-height:1.8;color:#5a3e1a;}
 /* 温泉地一覧（広い画面）: 検索の欄だけで1段目、札は2段目にそろえる */
 @media(min-width:801px){.filters .search-input.namae{margin-right:calc(100% - 480px);}}
+.ft-hoka li{display:grid;grid-template-columns:1fr 84px;column-gap:16px;align-items:center;}.ft-hoka li>.maru{grid-column:2;grid-row:1;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}.ft-hoka .ft-ku{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}html body .ft-hoka a.ft-yado{display:inline-block;margin-top:6px;padding:4px 0;font-size:16px;}
+/* よくある質問の頭を、ほかのページと同じ生成りの帯に。スマホでは「まず読みたい質問」を、検索欄のすぐ下へ（2026-12-29） */
+body:has(>.fq-hero)>.bread{background:#f7f1e8;}
+.fq-hero{background:#f7f1e8;border-bottom:1px solid rgba(28,16,8,.12);padding:16px 48px 48px;}.fq-hero-in{max-width:1040px;margin:0 auto;}
+.fq-hero h1{font-size:clamp(32px,4.4vw,48px);line-height:1.45;margin:0 0 16px;}.fq-hero .faq-sub{margin:0;font-size:17px;line-height:1.9;color:#5a3e1a;}
+@media(max-width:900px){.fq-hero{padding:12px 6vw 36px;}body:has(>.fq-hero)>.bread{padding-left:6vw;padding-right:6vw;}.faq-wrap:not(.x){display:flex;flex-direction:column;align-items:stretch;gap:0;padding-left:6vw;padding-right:6vw;}.faq-wrap>.faq-main,.faq-wrap>.sidebar{display:contents;}
+.faq-wrap .search-wrap{order:1;}.faq-wrap .popular-box{order:2;margin:0 0 40px;}.faq-wrap .cat-filters{order:3;}.faq-wrap #faqList{order:4;}.faq-wrap .booking-box{order:5;}.faq-refs{padding-left:6vw;padding-right:6vw;}}
+html body p.cam-hoka{margin:0 0 28px;font-size:16px;line-height:1.8;}html body p.cam-hoka a{display:inline-block;padding:4px 0;color:#1c1008;text-decoration:underline;text-underline-offset:5px;}
+@media(min-width:901px){html body .faq-wrap{max-width:1136px;}html body:has(>.fq-hero)>.bread{padding-left:max(48px,calc(50vw - 520px));}}

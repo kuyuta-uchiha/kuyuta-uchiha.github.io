@@ -8,7 +8,8 @@
    "by": "草津温泉観光協会",
    "u": "https://www.kusatsu-onsen.ne.jp/live/",
    "h": "",
-   "yoru": 1
+   "yoru": 1,
+   "e": 1
   },
   {
    "slug": "ikaho",
@@ -16,7 +17,8 @@
    "by": "渋川市",
    "u": "https://www.city.shibukawa.lg.jp/kankou/000357/000358/p000210.html",
    "h": "",
-   "yoru": 1
+   "yoru": 1,
+   "e": 1
   },
   {
    "slug": "nagato-yumoto",
@@ -24,7 +26,8 @@
    "by": "長門湯本温泉の公式サイト",
    "u": "https://yumotoonsen.com/topic/youtube/",
    "h": "朝7時から夜10時まで",
-   "yoru": 1
+   "yoru": 1,
+   "e": 1
   },
   {
    "slug": "yudanaka",
@@ -64,7 +67,8 @@
    "by": "蔵王温泉スキー場",
    "u": "https://zaomountainresort.com/live-camera/",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "e": 1
   },
   {
    "slug": "niseko",
@@ -80,7 +84,8 @@
    "by": "旭岳ロープウェイ",
    "u": "https://asahidake.hokkaido.jp/ja/",
    "h": "開いたページの中ほど",
-   "yoru": 0
+   "yoru": 0,
+   "e": 1
   },
   {
    "slug": "sounkyo",
@@ -96,7 +101,8 @@
    "by": "上富良野町",
    "u": "https://www.town.kamifurano.hokkaido.jp/index.php?id=1685",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "e": 1
   },
   {
    "slug": "nozawa",
@@ -152,7 +158,8 @@
    "by": "三好市",
    "u": "https://www.miyoshi.i-tokushima.jp/docs/4207.html",
    "h": "一覧の「かずら橋」",
-   "yoru": 0
+   "yoru": 0,
+   "e": 1
   },
   {
    "slug": "fukiage",
@@ -160,7 +167,9 @@
    "by": "日置市",
    "u": "https://www.city.hioki.kagoshima.jp/kouho/home/live-camera.html",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "e": 1
   }
- ]
+ ],
+ "_e": "e=1: 町の大きい絵が、カメラに映る景色と合う所。ページの先頭の1か所は、この中から選ぶ"
 }

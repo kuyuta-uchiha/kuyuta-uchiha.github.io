@@ -1255,6 +1255,19 @@ def nagai(t):
         return m[1] + re.sub(r"(^|>)([^<>]+)", lambda q: q[1] + re.sub(r"[^「」『』（）、。&][、。](?=[「『（])|[「『（]+(?:[^「」『』（）、。&]{1,8}[」』）]+[、。]?|[^「」『』（）、。&]{1,2})|(?:[0-9][0-9,.〜]*[^「」『』（）、。&0-9]?|[^「」『』（）、。&]{2})[」』）]+[、。]?", lambda r: f'<span class="owx">{r[0]}</span>', q[2]), m[2]) + m[3]
     t = re.sub(r"(<(p)(?: [^>]*)?>)((?:(?!</?(?:p|li|ul|div)\b)[\s\S])*?)(</\2>)", lambda m: kakko([m[0], m[1], m[3], m[4]]), t)
 
+    def wara(m):   # 長い段落の「4代将軍」「11世紀」「江戸」は、途中で折らない（2026-12-29）
+        if 'class="m"' in m[2] or len(re.sub(r"<[^>]+>", "", m[2])) <= 40:
+            return m[0]
+        d, o = 0, ""
+        for x in re.split(r"(<[^>]+>)", m[2]):
+            if x.startswith("<"):
+                d += (x.startswith("<span") or x.startswith("<a ")) - (x in ("</span>", "</a>"))
+            elif not d:
+                x = re.sub(r"[0-9]+代(?:将軍|目|藩主)|[0-9]+世紀|江戸(?:時代|のお城|城)?|年末年始|毎週[月火水木金土日]曜|花火|龍游", lambda r: f'<span class="owx">{r[0]}</span>', x)
+            o += x
+        return m[1] + o + m[3]
+    t = re.sub(r"(<p(?: [^>]*)?>)((?:(?!</?p\b)[\s\S])*?)(</p>)", wara, t)
+
     def sukima(m):   # 横に並べる箱（質問の見出し・関連リンク）の中に囲みがあると、ことばの間があく。囲みだけ外す（折り目の印は残す）
         x, mae = m[0], None
         while x != mae:
@@ -1487,6 +1500,12 @@ def lint():
     warns += w
     errs += lint_js(ps)
     for p in ps:
+        if "参考・出典" in (src := re.sub(r"<script.*?</script>|<style.*?</style>", "", read(p), flags=re.S)):   # 本文で名前を挙げた公の資料は、出典欄かリンクに置く（2026-12-29）
+            i_ = src.rindex("参考・出典")
+            txt = html.unescape(re.sub(r"<[^>]+>", "", src[:i_])).replace("が挙げているのは、日本温泉協会による", "").replace("が根拠に挙げているのは、日本温泉協会による", "")   # 又聞きだと分かる書き方は、よい
+            for na, saki in (("日本温泉協会", "spa.or.jp"), ("気象庁", "jma.go.jp"), ("観光庁", "mlit.go.jp"), ("環境省", "env.go.jp")):
+                if na in txt and na not in re.sub(r"<[^>]+>", "", src[i_:]) and saki not in src:
+                    errs.append(f"{p}: 本文に「{na}」とあるのに、出典欄に無い")
         if "<!--yz:iro-->" not in read(p):
             errs.append(f"{p}: 色の決まり（css/iro.css）を読みこんでいない。yz.py build を実行する")
     sm = read("sitemap.xml")
@@ -1612,7 +1631,7 @@ def lint():
                 (W if any(h in tail for h in HEDGE) else E)(f"効能の言い切り「{vt[max(0, m.start() - 12):m.end() + 8].strip()}」")
         if EMOJI.search(vt):
             E("絵文字がある")
-        if re.search(r"\\\d|\bundefined\b|\bNaN\b", re.sub(r"<[^>]*>", "", re.sub(r"<(script|style)\b.*?</\1>", "", s, flags=re.S))):
+        if re.search(r"\\[\dntr]|\bundefined\b|\bNaN\b", re.sub(r"<[^>]*>", "", re.sub(r"<(script|style)\b.*?</\1>", "", s, flags=re.S))):
             E("本文に、壊れた文字（\\1・undefined など）がある")
         for col in OLD_COLORS:
             if col in s:
