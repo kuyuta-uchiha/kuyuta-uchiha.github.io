@@ -1196,9 +1196,19 @@ def nagai(t):
         z = re.search(r"(?:ありません|ください|ましょう|あります|なります|できます|います|ました|ません|ですか|でした|です|ます)[。？]$", x) if N in m[2] else None   # 終わりのひとまとまりは短く（2026-12-28。長いと、最後の行だけ早く折れる）
         if z:
             k = z.start() if len(z[0]) > 3 else z.start() - 1
-            # ことばの頭まで戻す（「催／しです」「書／きます」「行わ／れます」と、ことばの途中で切らない。2026-12-28）
+            nd = re.search(r"(?:もの|こと|わけ|ところ)ではありません。$", x)   # 「するも／のではありません」と切らない            # ことばの頭まで戻す（「催／しです」「書／きます」「行わ／れます」と、ことばの途中で切らない。2026-12-28）
             g = re.search(r"(?:(?<![一-龥々])[一-龥々]{1,6}[ぁ-ん]{0,4}|[一-龥々]{1,2}[ぁ-ん]{1,4}|(?<=[をにはがもで、])[ぁ-ん]{2,5}|(?<![ァ-ヴー])[ァ-ヴー]{2,6})$", x[:z.start()])
-            if g and not re.search(r"[てで、。]$", g[0]) and len(x) - g.start() <= 9 and not z[0].startswith("ください"):
+            fuku = re.search(r"[一-龥々][いきぎしちびみりえけげせてねべめれ]$", x[:g.start()]) if g and re.match("[一-龥々]", g[0]) else None   # 「考え／出されました」「埋め／立てられました」と、組になった動詞の途中で切らない
+            while fuku and (m2 := re.search(r"[一-龥々][いきぎしちびみりえけげせてねべめれ]$", x[:fuku.start()])):   # 「引き／寄せ続けています」
+                fuku = m2
+            hojo = re.search(r"(?<=[てで])(?:おき|おい|い|み|しまい)$", x[:z.start()])   # 「決めて／おきましょう」
+            if nd:
+                k = nd.start()
+            elif hojo and g and len(x) - g.start() > 9:
+                k = hojo.start()
+            elif fuku and len(x) - fuku.start() <= 11:
+                k = fuku.start()
+            elif g and not re.search(r"[てで、。]$", g[0]) and len(x) - g.start() <= 9 and not z[0].startswith("ください"):
                 k = g.start()
                 if k and x[k-1] in "おご":
                     k -= 1

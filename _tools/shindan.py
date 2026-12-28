@@ -160,6 +160,12 @@ def ichinichi(yz, d):
         assert (moto in s) if moto.startswith("http") else (nz(moto) in nz(s)), f"shindan.json の yofuyu.{k}: 根拠「{moto}」がページに無い"
         assert 1 < len(mi) < 4 and len("".join(mi)) <= 18 and len(bun) <= 90, f"yofuyu.{k}: 長すぎる"
     out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1])), yoru_e(k, v)] + v[3:] for k, v in yf.items()}
+    ma = {k: v for k, v in d["matsu"].items() if k != "_note"}
+    for k, (a, b, na, moto) in ma.items():
+        s = re.sub(r"\s", "", _h.unescape(re.sub("<[^>]*>", "", yz.read(f"onsen-{k}.html") + json.dumps(t[k], ensure_ascii=False))))   # 見どころの文は組み立ての途中では外れているので、元の tabi.json も見る
+        g = lambda x: "{}月{}日".format(*map(int, x.split("-")[1:]))
+        assert moto in s and moto == f"{g(a)}から{g(b)}まで" and na.strip("「」") in s, f"shindan.json の matsu.{k}: ページと合わない"
+    out["_matsu"] = {k: v[:3] for k, v in ma.items()}
     out["_fuyuaji"], out["_iki"] = d["fuyuaji"], d["iki"]   # js/ippaku.js が読む
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 

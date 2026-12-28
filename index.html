@@ -552,7 +552,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
           <button class="share-btn" type="button" onclick="shareCopy()">コピー</button>
           <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
         </div>
-        <p class="res-disclaimer"><span style="display:inline-block">※この診断は、</span><span style="display:inline-block">泉質の特徴を</span><br><span style="display:inline-block">もとにした</span><span style="display:inline-block">参考情報です。</span><br><span style="display:inline-block">病気の診断や治療を</span><span style="display:inline-block">目的とするも<span class="owx">のではありません。</span></span></p>
+        <p class="res-disclaimer"><span style="display:inline-block">※この診断は、</span><span style="display:inline-block">泉質の特徴を</span><br><span style="display:inline-block">もとにした</span><span style="display:inline-block">参考情報です。</span><br><span style="display:inline-block">病気の診断や治療を</span><span style="display:inline-block">目的とする<span class="owx">ものではありません。</span></span></p>
         <img loading="lazy" src="img/yuzu-happy-mono.webp" alt="" width="640" height="640" style="width:120px;height:auto;display:block;margin:28px auto 16px;opacity:0;" id="yuzuHappy">
         <p class="res-disclaimer"><span style="display:inline-block">同じ答えでも、やり直すと</span><span style="display:inline-block">違う温泉地が出ることが<span class="owx">あります。</span></span></p>
         <button class="retry" onclick="restart();document.getElementById('shindan').scrollIntoView()">もう一度やってみる</button>
@@ -870,7 +870,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/ippaku.js?v=23"></script>
+<script src="/js/ippaku.js?v=24"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -1125,6 +1125,18 @@ function ichiDasu(p,mon,wake){
     const g=(d[p.u.slice(6,-5)]||[]).filter(x=>!x[2]||x[2].includes(mon));if(wake)g.unshift(['選んだわけ',wake]);if(!g.length)return;
     g.forEach(x=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=x[0];x[1].forEach(w=>{const s=document.createElement('span');s.textContent=w;b.appendChild(s);});el.append(a,b);});el.hidden=false;});
 }
+/* 選んだわけ。選んだ答えに、お湯と町で返事をする。町や泉質と実際に合っている答えだけを使う（点が2以上のもの。効き目は言わない） */
+const NARA=[{hada:['お肌に','ごほうびをあげたいなら、'],iyasu:['のんびり','いやされたいなら、'],hitori:['1人で静かに','すごしたいなら、'],poka:['芯から','ぽかぽかしたいなら、'],odoroki:['見たことのない','湯がいいなら、']},{milky:['白くにごる湯が','好きなら、']},{sulfur:['硫黄の香りが','好きなら、'],none:['においのない湯が','いいなら、']},{silky:['とろっとした感触が','好きなら、'],tingly:['ピリっとした刺激が','好きなら、'],warm:['温かさの続く湯が','いいなら、'],fresh:['さっぱりしたいなら、']}],
+  YUN={sulfur:['においで','「温泉に来た」と','わかる','硫黄泉'],alkali:['すべすべするとされる','アルカリ性の湯'],bicarb:['湯上がりの','肌ざわりを楽しむ','炭酸水素塩泉'],chloride:['ぬくもりの残りやすい','といわれる塩化物泉'],simple:['肌ざわりの','やわらかい','単純温泉'],acid:['口にすると','すっぱい','酸性泉'],iron:['空気にふれて','色が変わる','含鉄泉'],co2:['肌に','小さな泡がつく','二酸化炭素泉'],sulfate:['ゆっくりつかりたい','硫酸塩泉']};
+function henji(k,p,opt,omo,sense){
+  const ten=[0,2,3,1].map(i=>[i,(PT[i][A[i]]||{})[k]||0]).filter(x=>x[1]>1&&(NARA[x[0]]||{})[A[x[0]]]&&!(x[0]===1&&p.c!=='milky')&&!(k==='sulfate'&&x[0])),i=ten.length?(ten[0][0]===0?0:ten.sort((a,b)=>b[1]-a[1])[0][0]):-1,
+    tokoro=p.k===opt.place?(p.k==='a'?'観光も楽しめる':'静かに過ごせる'):'',iro=p.c&&p.c===opt.iro&&i!==1?{milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'}[p.c]+(tokoro?'で、':'に'):'';
+  const yu=x=>omo?x.slice(0,-1).concat(x[x.length-1]+'を。'):x.slice(0,-1).concat(x[x.length-1]+'も','ある所を。'),out=[];
+  if(A[0]==='oishii'&&umai(p))out.push(['おいしいものが','食べたいなら、','名物の待つ町を。']);
+  else if(i>=0)out.push(NARA[i][A[i]].concat(yu(YUN[k])));
+  if(tokoro||iro)out.push([iro,tokoro?tokoro+'町です。':'出会えます。'].filter(Boolean));
+  return out.length?out:[[sense+(omo?(/温泉$/.test(sense)?'':'の湯'):'も'),omo?'です。':'ある所です。']];
+}
 /* 長いことばは、かたまりの間でだけ折れるようにする（yzBun） */
 function phr(el,t){(t.match(/[^、。]+[、。]?/g)||[t]).forEach(w=>{const sp=document.createElement('span');if(w.length>11&&window.yzBun)yzBun(sp,w);else sp.textContent=w;el.appendChild(sp);});}
 function displayResult(key,opt){
@@ -1159,9 +1171,8 @@ function displayResult(key,opt){
   const chu=(!omo(plObj)?'泉質は、'+r.sense+'だけではありません。宿を選ぶとき、確かめてみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'湯の色は、出かける前に確かめてくださいね。':'');
   if(chu){const cm=document.createElement('small');cm.style.cssText='display:block;margin-top:6px;font-size:15px;line-height:1.8;color:#5a3e1a;';phr(cm,chu);plTxt.appendChild(cm);}
   plTxt.querySelectorAll('span').forEach(x=>{x.style.display='inline-block';});
-  // 選んだわけ。答えと実際に合っている所だけを言う
-  const MI={milky:'白くにごる湯',brown:'赤茶色の湯',green:'緑がかった湯'},wake=opt.place?[(plObj.k===opt.place?(plObj.k==='a'?'観光も楽しめる、':'静かに過ごせる、'):''),(plObj.c&&plObj.c===opt.iro?MI[plObj.c]:r.sense+(omo(plObj)?(/温泉$/.test(r.sense)?'':'の湯'):'もある所'))].filter(Boolean):null;
-  ichiDasu(plObj,mon,wake);
+  const wake=opt.place?henji(k,plObj,opt,omo(plObj),r.sense):null;
+  ichiDasu(plObj,mon,wake&&wake.flat());
   ippaku(plObj,{so:opt.hitoban?(opt.shizuka?['こちらの町は、','いかがですか。']:['今日の一湯は、','この町です。']):null,kimochi:opt.note&&A[0]?KIMOCHI[A[0]]:null,wake:wake,t:plObj.t,chu:chu,key:k,toi:toi,tsugi:()=>displayResult(k,Object.assign({},opt,{shizuka:1,machi:''}))});
   document.getElementById('rPlaceName').textContent=plObj.n;
   const pf=document.createElement('small');pf.style.cssText='display:inline-block;margin-left:10px;font-size:15px;font-weight:500;';pf.textContent=plObj.p;document.getElementById('rPlaceName').appendChild(pf);
@@ -1294,12 +1305,16 @@ if(navToggle&&hdrNav){
         const t=l.querySelector('span');t.textContent=x.t.replace(/<[^>]*>/g,'');kj.className='kj';kj.textContent='行ってみたい湯から';l.querySelector('a').append(kj);L[2].hidden=true;L[2].after(l);}
     }
     /* 選んだ町か、残した湯の話を、日替わりで1つだけ添える（冬は、冬の夜の話も入れる） */
+    const dasu=(l,ws)=>{const h=document.createElement('span'),b=document.createElement('b');h.className='nokoshi-hi';h.textContent=l;ws.filter(Boolean).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});p.append(h,b);};
     const w=km?[km]:r;if(w.length){
       const d=Math.floor((Date.now()+10800000)/86400000),x=w[d%w.length],k=x.u.slice(6,-5);
       ichiYomu().then(j=>{const t=new Date(),m=t.getMonth()+1,v=(j[k]||[]).filter(z=>z[0]!=='東京から'&&(!z[2]||z[2].includes(m))),f=(j._yofuyu||{})[k];
-        if(f&&(m===12||m<3)&&!f[3])v.push(['日が暮れたら',f[0]]);if(!v.length)return;
-        const z=v[Math.floor(d/w.length)%v.length],h=document.createElement('span');h.className='nokoshi-hi';h.textContent=(km?'':x.n+'、')+z[0];
-        const b=document.createElement('b');z[1].forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});p.append(h,b);});
+        if(f&&(m===12||m<3)&&!f[3])v.push(['日が暮れたら',f[0]]);
+        /* 日にちの決まった冬の催しがある湯は、「あと〇日で」を1日おきに。1週間を切ったら毎日（日にちは _tools/shindan.json の matsu） */
+        const hi=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),ev=w.map(y=>[y,(j._matsu||{})[y.u.slice(6,-5)]]).filter(y=>y[1]&&hi(y[1][1])>=0&&hi(y[1][0])<=60).sort((a,b)=>hi(a[1][0])-hi(b[1][0]))[0];
+        if(ev&&(d%2===0||Math.abs(hi(ev[1][0]))<8||!v.length)){const n=hi(ev[1][0]),o=ev[1][1].split('-');dasu(ev[0].n,n>0?[n===1?'あしたから、':'あと'+n+'日で、',ev[1][2]+(n===1?'です。':'が'),n===1?'':'始まります。']:['いま、',ev[1][2]+'の','季節です。',+o[1]+'月'+(+o[2])+'日まで。']);return;}
+        if(!v.length)return;
+        const z=v[Math.floor(d/w.length)%v.length];dasu((km?'':x.n+'、')+z[0],z[1]);});
     }
   }catch(e){}
 })();

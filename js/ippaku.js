@@ -32,13 +32,14 @@
       if(o.toi){const s=document.createElement('span');s.textContent=o.toi;wk.appendChild(s);}
       sc.innerHTML='';const h1=to.querySelector('h1');if(h1){h1.setAttribute('role','heading');h1.setAttribute('aria-level','2');}
       sc.appendChild(document.importNode(to,true));
+      {const e=sc.querySelector('.onsen-fig figcaption small');if(e)e.textContent='絵はイメージ';}   /* 湯の色の面は、この画面では出さない */
       /* 町の名前のすぐ下に、行くと決めるための数行 */
       const im=document.createElement('dl');im.className='ima3';
-      if(o.wake){const p=document.createElement('p');kata(p,o.wake);p.lastChild.insertAdjacentHTML('beforeend','<wbr><span class="np">です。</span>');p.lastChild.innerHTML=p.lastChild.innerHTML.replace('もある所','もある<wbr>所');
+      if(o.wake){const hen=o.wake.map(x=>{const p=document.createElement('p');kata(p,x);return p.outerHTML;}).join('');
         /* 町の一言は、点ごとでなく、文ごとに行を分ける。折れるのは助詞のあとだけ。かぎかっこと、点・丸の前では折らない */
         const wa=x=>x.replace(/([^こそあどお][をにはがでとへもてや]|[^こそあど]の)(?=[一-龥ァ-ヴ0-9])/g,'$1<wbr>').replace(/を(?=[ぁ-ん])/g,'を<wbr>');
         const bun=((o.t||'').match(/[^。]+。?/g)||[]).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでと]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
-        gyo(im,'選んだわけ',p.outerHTML+bun);}
+        gyo(im,'選んだわけ',hen+bun);}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',(ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML));
       const yu=q('.tb-kibun .tb-yu');if(yu)gyo(im,'お湯',yu.innerHTML);   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
