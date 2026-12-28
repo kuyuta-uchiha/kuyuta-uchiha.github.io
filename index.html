@@ -80,8 +80,10 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-michi{display:flex;flex-wrap:wrap;gap:0 clamp(8px,4.6vw,28px);margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f7f1e8;font-size:16px;font-weight:500;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+/* 写真（heroPic）は、届いてから、ぼわんと浮かび上がる（本人が好きな動き。消さない）。動画（heroBg）は、動き出してから写真の上に重ねる。先に出すと、最初のコマが来るまで暗転する */
 @keyframes heroBg{from{opacity:0;}to{opacity:1;}}
-.hero-bg{animation:heroBg .9s cubic-bezier(.455,.03,.515,.955) both;}
+#heroPic{opacity:0;}#heroPic.on{animation:heroBg .9s cubic-bezier(.455,.03,.515,.955) both;}
+#heroBg{opacity:.01;transition:opacity .8s;}#heroBg.on{opacity:1;}
 #hTitle{animation:heroUp .9s .3s cubic-bezier(.165,.84,.44,1) both;}
 #hQ{animation:heroUp .9s .5s cubic-bezier(.165,.84,.44,1) both;}
 #hCta,#hKyou{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
@@ -92,7 +94,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .yoru .hero-bg{filter:grayscale(22%) brightness(1.12);}.yoru #hero::after{background-color:rgba(247,241,232,.03);}
 @media(max-width:800px) and (orientation:portrait){.yoru .hero-bg{height:128%;top:-28%;bottom:auto;object-position:85% 50%;}}
 @media(min-width:1000px){.yoru .hero-yuzu,.asa .hero-yuzu{translate:min(9.5vw,150px) 0;}}
-@media(prefers-reduced-motion:reduce){.hero-bg,#hTitle,#hQ,#hCta,#hKyou{animation-duration:.01s;animation-delay:0s;}}
+@media(prefers-reduced-motion:reduce){#heroPic.on,#hTitle,#hQ,#hCta,#hKyou{animation-duration:.01s;animation-delay:0s;}}
 
 
 
@@ -409,8 +411,9 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
 </header>
 
 <section id="hero">
-  <video class="hero-bg" id="heroBg" data-src="img/hero-bg.mp4" preload="none" muted loop playsinline></video>
-  <script>(function(){var v=document.getElementById('heroBg');v.poster=yzPoster;v.dataset.src=yzHero+'.mp4';})();</script>
+  <script>(function(){var i=new Image();i.className='hero-bg';i.id='heroPic';i.alt='';i.fetchPriority='high';i.onload=function(){i.classList.add('on');};i.src=yzPoster;document.getElementById('hero').appendChild(i);})();</script>
+  <video class="hero-bg" id="heroBg" data-src="img/hero-bg.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
+  <script>document.getElementById('heroBg').dataset.src=yzHero+'.mp4';</script>
   <div class="hero-l">
     <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
     <h2 class="hero-sub" id="hSub">知ったら、もう<wbr class="m">戻れない。</h2>
@@ -868,8 +871,8 @@ const TRIVIA=[
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
-/* 主役の動画は、画面がそろってから読む。それまでは静止画（poster） */
-(()=>{const v=document.getElementById('heroBg'),sd=document.getElementById('shindan');const bg=()=>sd&&sd.classList.add('bg');v&&v.poster?setTimeout(bg,1800):bg();if(!v)return;const go=()=>{v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});};if(document.readyState==='complete')go();else addEventListener('load',go);})();
+/* 主役の動画は、画面がそろってから読む。それまでは静止画（heroPic）。最初のコマが出てから重ねるので、暗転しない */
+(()=>{const v=document.getElementById('heroBg'),sd=document.getElementById('shindan');const bg=()=>sd&&sd.classList.add('bg');v?setTimeout(bg,1800):bg();if(!v)return;const on=()=>{if(v.currentTime>.1){v.removeEventListener('timeupdate',on);v.classList.add('on');}};v.addEventListener('timeupdate',on);const go=()=>{v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});};if(document.readyState==='complete')go();else addEventListener('load',go);})();
 ScrollTrigger.create({start:'top -80',onEnter:()=>gsap.to('#hdr',{y:0,duration:.4,ease:'power2.out'}),onLeaveBack:()=>gsap.to('#hdr',{y:'-100%',duration:.3})});
 ScrollTrigger.create({trigger:'#shindan',start:'top 80%',once:true,onEnter:()=>{gsap.to('#shLead',{opacity:1,y:0,duration:.9,delay:.1,ease:'power3.out'});gsap.to('#quiz',{opacity:1,y:0,duration:.9,delay:.25,ease:'power3.out'});}});
 // Japan Interactive Map - d3.js版
