@@ -1,7 +1,7 @@
 """温泉地を集める記事（articles/○○.html）を作る。yz.py の build から呼ばれる。2026-12-28
 
   python3 _tools/atsume.py            データの検査だけをする（ページは作らない）
-  python3 _tools/atsume.py 下書き.json  下書き1本（items の中身1つ分）を検査する
+  python3 _tools/atsume.py 下書き.json  下書き1本（items の中身1つ分）を検査する。くらべる記事（hikaku.json の形）の下書きも見られる
 
 データは _tools/atsume.json の items。ひな形は _tools/atsume_template.html。
 行（gyou）の t（見どころ）と i（いつ・どんな）の数字は、その温泉地のページの本文にあるものだけ。組み立てのときに照合する。
@@ -82,6 +82,31 @@ def check(yz, it):
     return errs
 
 
+def kuraberu(yz, it):
+    """くらべる記事（hikaku.json の1つ分）の下書きの検査。数字が、2つの温泉地のページにあるかを見る。"""
+    import hikaku
+    need = ("slug", "a", "b", "title_feat", "catch", "desc", "lead", "checked", "points", "table", "table_note", "sections", "faq", "related", "refs")
+    errs = [f"{k} が無い" for k in need if not it.get(k)]
+    if errs:
+        return errs
+    errs = hikaku.check(yz, it)
+    h = {}
+    for s in "ab":
+        k = it[s]["url"][6:-5]
+        if not os.path.exists(os.path.join(yz.ROOT, it[s]["url"])):
+            return errs + [f"{it[s]['url']} が無い"]
+        h[s] = hon(yz, k)
+    KAZU = r"\d[\d,.]*(?:時間|℃|度|月(?:\d+日)?|日|分|円|か所|軒|m|年|本)?"
+    both = h["a"] + h["b"]
+    for r in it["table"]:
+        errs += [f"表の「{r[0]}」: 「{x}」が {it[s]['name']} のページに無い" for s, t in (("a", r[1]), ("b", r[2])) for x in re.findall(KAZU, t) if x not in h[s]]
+    bun = [it["lead"], it["desc"], *it["points"], *(p for s in it["sections"] for p in s["p"]), *(a for _, a in it["faq"])]
+    errs += [f"「{x}」が、どちらのページにも無い → {t[:40]}" for t in bun for x in re.findall(KAZU, t) if x not in both]
+    moto = html.unescape(yz.read(it["a"]["url"]) + yz.read(it["b"]["url"]))
+    errs += [f"出典が、どちらのページの出典にも無い: {u}" for _, u in it["refs"] if u not in moto]
+    return errs
+
+
 def article(yz, it, tpl):
     names = {o["url"][6:-5]: o["name"] for o in yz.onsen_entries()}
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
@@ -129,7 +154,7 @@ if __name__ == "__main__":
     d = json.load(open(sys.argv[1], encoding="utf-8")) if len(sys.argv) > 1 else {"items": load(yz)}
     ng = 0
     for it in d["items"] if "items" in d else [d]:
-        errs = check(yz, it)
+        errs = (kuraberu if "a" in it else check)(yz, it)
         ng += len(errs)
         print(f"{it.get('slug')}: " + ("合格" if not errs else f"{len(errs)}件\n" + "\n".join("  - " + x for x in errs)))
     sys.exit(1 if ng else 0)

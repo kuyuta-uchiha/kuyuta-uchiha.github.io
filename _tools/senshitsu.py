@@ -259,7 +259,7 @@ def build(yz):
     mato = lambda t: ('<small class="na">' + e(t.split(" — ")[0]) + "</small>" + mato(t.split(" — ")[1])) if t.count(" — ") == 1 and t.split(" — ")[0].endswith(("温泉", "温泉郷")) \
         else yz.phrase_title(e(t).replace("——", "——<wbr>").replace("— ", "—\u00a0<wbr>"))
     # 題名の絵の丸い切り抜き（img/maru/。_tools/maru.py が作る。絵の無い記事は手で描いた svg）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
-    KARI = {"beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza", **{it["slug"]: "onsen-" + it["hero"] for it in atsume.load(yz)}}   # くらべる記事と集める記事は、その温泉地の絵を使う
+    KARI = {**{h["slug"]: h["a"]["url"][:-5] for h in json.loads(yz.read("_tools/hikaku.json"))["items"] if isinstance(h["a"], dict) and h["a"].get("url")}, "beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza", **{it["slug"]: "onsen-" + it["hero"] for it in atsume.load(yz)}}   # くらべる記事と集める記事は、その温泉地の絵を使う
     def e_no(href):
         na = os.path.basename(href)[:-5]
         na = KARI.get(na, na)
