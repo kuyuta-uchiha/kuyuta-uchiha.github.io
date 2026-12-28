@@ -77,6 +77,9 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-q-sub{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.7;letter-spacing:.08em;margin:10px 0 28px;}
 .hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:#8a3a1a;color:#f7f1e8;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
 .hero-cta:hover{background:#a04420;}
+/* 先頭の2つめの入口（2026-12-28 本人。「マップすごろくが、わかりにくい。先頭あたりに」） */
+.hero-tabi{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:100%;max-width:380px;min-height:68px;margin-top:12px;padding:9px 18px;border:1px solid rgba(247,241,232,.75);border-radius:2px;background:rgba(28,16,8,.42);color:#f7f1e8;text-decoration:none;opacity:0;}.hero-tabi:hover{background:rgba(28,16,8,.62);}
+.hero-tabi svg{flex:none;fill:none;stroke:#f7f1e8;stroke-width:1.5;stroke-linecap:round;}.hero-tabi rect{fill:#1c1008;}.hero-tabi .i{fill:#f7f1e8;}.hero-tabi b{display:block;font-size:17px;font-weight:500;letter-spacing:.08em;line-height:1.6;}.hero-tabi small{display:block;font-size:15px;letter-spacing:.02em;line-height:1.6;}
 .hero-michi{display:flex;flex-wrap:wrap;gap:0 clamp(8px,4.6vw,28px);margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f7f1e8;font-size:16px;font-weight:500;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
@@ -86,7 +89,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #heroBg{opacity:.01;transition:opacity .8s;}#heroBg.on{opacity:1;}
 #hTitle{animation:heroUp .9s .3s cubic-bezier(.165,.84,.44,1) both;}
 #hQ{animation:heroUp .9s .5s cubic-bezier(.165,.84,.44,1) both;}
-#hCta,#hKyou{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
+#hCta,#hTabi,#hKyou{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
 /* 朝の湯（夜と同じ場所。朝日が右上に入るように寄せる） */
 .asa .hero-bg{filter:grayscale(20%) sepia(8%) brightness(1.32);}.asa #hero::after{background-color:rgba(247,241,232,.06);}
 @media(max-width:800px) and (orientation:portrait){.asa .hero-bg{object-position:85% 50%;}}
@@ -94,11 +97,11 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .yoru .hero-bg{filter:grayscale(22%) brightness(1.12);}.yoru #hero::after{background-color:rgba(247,241,232,.03);}
 @media(max-width:800px) and (orientation:portrait){.yoru .hero-bg{height:128%;top:-28%;bottom:auto;object-position:85% 50%;}}
 @media(min-width:1000px){.yoru .hero-yuzu,.asa .hero-yuzu{translate:min(9.5vw,150px) 0;}}
-html:not(.yoru):not(.asa) #hero .hero-title{text-shadow:0 0 2px rgba(28,30,22,.8),0 0 8px rgba(28,30,22,.75),0 0 26px rgba(28,30,22,.7);}
+html:not(.yoru):not(.asa) #hero .hero-title{text-shadow:0 0 2px rgba(28,30,22,.95),0 0 7px rgba(28,30,22,.9),0 0 18px rgba(28,30,22,.8),0 0 34px rgba(28,30,22,.6);}
 /* 昼だけ、幕をうすくしてお湯を見せる（2026-12-28 本人が了承）。朝と夜は前のまま */
 html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28,16,8,.48),rgba(28,16,8,.02) 70%);}
 @media(max-width:800px){html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(180deg,rgba(38,44,40,.1),rgba(38,44,40,.16) 20%,rgba(28,16,8,.04) 40%,rgba(28,16,8,.55) 75%,rgba(28,16,8,.6));}}
-@media(prefers-reduced-motion:reduce){#heroPic.on,#hTitle,#hQ,#hCta,#hKyou{animation-duration:.01s;animation-delay:0s;}}
+@media(prefers-reduced-motion:reduce){#heroPic.on,#hTitle,#hQ,#hCta,#hTabi,#hKyou{animation-duration:.01s;animation-delay:0s;}}
 
 
 
@@ -281,6 +284,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
   #hero::before{background:linear-gradient(180deg,rgba(28,16,8,.15) 30%,rgba(28,16,8,.72) 75%);}
   .hero-l{width:100%;box-sizing:border-box;padding:96px 24px 36px;}
   .hero-title{margin-bottom:180px;}
+  #hero .hero-yuzu{top:138px;bottom:auto;}
   .hero-q-main{font-size:clamp(20px,6.1vw,30px);}
   .hero-q-sub{margin:8px 0 22px;}
   #shindan{padding-top:56px;scroll-margin-top:-24px;}
@@ -426,7 +430,8 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
       <p class="hero-q-sub">気持ちとお湯の好みを<span class="owx">選ぶだけ。</span></p>
     </div>
     <a class="hero-cta" id="hCta" href="#shindan">診断をはじめる</a>
-    <p class="hero-michi" id="hKyou"><a class="hero-kyou" href="#today">今日の一湯</a><a class="hero-kyou" href="#kisetsu">今週末の行き先</a><a class="hero-kyou" href="onsen-list.html">温泉地一覧</a></p>
+    <a class="hero-tabi" id="hTabi" href="tabi.html" onclick="if(window.gtag)gtag('event','tabi_iriguchi',{doko:'hero'})"><svg viewBox="0 0 34 40" width="40" height="47" aria-hidden="true"><path d="M27 6L10 13L24 22L8 33" stroke-width="2" stroke-dasharray=".1 4"/><rect x="23" y="2" width="8" height="8" rx="1.2"/><rect x="6" y="9" width="8" height="8" rx="1.2"/><rect x="20" y="18" width="8" height="8" rx="1.2"/><rect class="i" x="4" y="29" width="8" height="8" rx="1.2"/></svg><span><b>ゆずかんくんの旅</b><small id="tabiIma">1日1回すすむ、温泉すごろく</small></span></a>
+    <p class="hero-michi" id="hKyou"><a class="hero-kyou" href="onsen-list.html">温泉地一覧</a></p>
   </div>
   <img class="hero-yuzu" src="img/yuzu-steam-mono.webp" alt="" loading="lazy">
 </section>
@@ -615,7 +620,6 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
     <a class="mame-link" id="mameLink" href="articles/#senshitsu"></a>
   </div>
   <!-- ゆずかんくんの旅の入口（2026-12-28）。旅の途中の人には、いまいる町を出す。トップにはゆずかんくんがもう1人いるので、絵は置かない -->
-  <p class="tabi-iri" id="tabiIri"><span id="tabiIma">ゆずかんくんが、<wbr>100か所を旅しています。</span><a href="tabi.html">いっしょに旅をする　→</a></p>
 </section>
 
 <section id="shumatsu">
@@ -1265,7 +1269,7 @@ function hitoban(u){const p=CHI.find(x=>x.u===u);if(!p)return false;ipTojiru();i
   displayResult((p.h||p.s)[0],{machi:u,hitoban:1});if(window.gtag)gtag('event','ittou_1paku',{machi:u.slice(6,-5)});
   let n=0;const t=setInterval(()=>{const s=document.getElementById('ippaku');if(!s.hidden||++n>40){clearInterval(t);if(!s.hidden)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});else location.href=u;}},100);return true;}
 {const t=ITTOU[Math.floor((Date.now()+10800000)/86400000)%ITTOU.length],b=document.getElementById('ittou1');
-  if(CHI.some(x=>x.u===t.u)){b.hidden=false;b.onclick=()=>hitoban(t.u);const h=document.querySelector('.hero-kyou');if(h)h.addEventListener('click',e=>{if(hitoban(t.u))e.preventDefault();});}}
+  if(CHI.some(x=>x.u===t.u)){b.hidden=false;b.onclick=()=>hitoban(t.u);}}
 function restart(){
   currentResultIdx=-1;A.length=0;ipTojiru();
   document.getElementById('res').classList.remove('show');
@@ -1298,7 +1302,7 @@ if(navToggle&&hdrNav){
 (function(){
   /* 「行ってみたい湯に残す」を押した湯があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
   try{
-    try{const o=JSON.parse(localStorage.getItem('yz_tabi')||'null'),x=o&&o.c&&CHI.find(y=>y.u==='onsen-'+o.u+'.html');if(x){const e=document.getElementById('tabiIma');e.textContent='ゆずかんくんは、';e.append(document.createElement('wbr'),'いま'+x.n+'にいます。');if(o.d===Math.floor((Date.now()+10800000)/86400000))e.nextElementSibling.textContent='旅のつづきを見る　→';else e.nextElementSibling.textContent='今日の旅ふだを引く　→';}}catch(e){}
+    try{const o=JSON.parse(localStorage.getItem('yz_tabi')||'null'),x=o&&o.c&&CHI.find(y=>y.u==='onsen-'+o.u+'.html');if(x)document.getElementById('tabiIma').textContent=o.d===Math.floor((Date.now()+10800000)/86400000)?x.n+'。つづきは、あした':x.n+'から、つづきを歩く';}catch(e){}
     const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]'),r=(Array.isArray(a)?a:[]).map(k=>CHI.find(x=>x.u==='onsen-'+k+'.html')).filter(Boolean),p=document.getElementById('nokoshi');
     /* 前に「ここにする」を押した町は、いちばん上に出す。下の日替わりの話も、その町の話にする */
     const km=CHI.find(x=>x.u==='onsen-'+localStorage.getItem('yz_kimeta')+'.html');

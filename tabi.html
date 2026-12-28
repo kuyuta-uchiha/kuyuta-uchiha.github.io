@@ -37,6 +37,7 @@
 @media(min-width:760px){.kt-map{margin:0;}.kt-map .o{height:440px;}.kt-map .mini{width:110px;height:119px;}}
 .kt-e{display:block;width:100%;height:auto;aspect-ratio:1100/678;object-fit:contain;margin:0 0 28px;}
 #ktShita>*,.kt-hiku .kt-ima,.kt-hiku h2,.kt-hiku .kt-p{transition:opacity .5s;}#ktShita.kt-aruki>:not(.kt-hiku){opacity:0;}#ktShita.kt-aruki .kt-ima,#ktShita.kt-aruki h2,#ktShita.kt-aruki .kt-p{display:none;}
+.kt-btn.tatamu{overflow:hidden;pointer-events:none;animation:kt-tatamu .45s ease-in-out both;}@keyframes kt-tatamu{to{min-height:0;height:0;padding-top:0;padding-bottom:0;margin-bottom:-16px;border-width:0;opacity:0;}}
 .kt .kt-btn[hidden]+.kt-hiku{margin-top:12px;}
 .kt h2.kt-n{margin:0;padding:0;border:0;font-size:26px;font-weight:500;letter-spacing:.06em;line-height:1.5;color:#1c1008;}
 .kt h2.kt-n:focus{outline:none;}
@@ -49,7 +50,15 @@
 .kt-hiku{display:flex;align-items:center;gap:24px;margin:28px 0;}
 .kt-fuda{flex:none;box-sizing:border-box;width:86px;height:132px;padding-top:20px;border:1.5px solid #1c1008;border-radius:6px;background:#f7f1e8;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:26px;font-weight:500;letter-spacing:.14em;color:#1c1008;position:relative;}
 .kt-fuda::before{content:"";position:absolute;top:10px;left:50%;width:9px;height:9px;margin-left:-6px;border:1.5px solid #1c1008;border-radius:50%;background:#fff;}
-.kt-fuda.ura{color:#7a6648;}.kt-fuda.mawaru{animation:kt-mawaru .8s ease-in-out;}@keyframes kt-mawaru{50%{transform:rotateY(90deg);}}
+.kt-fuda.ura{color:#7a6648;}
+/* 旅ふだの束。引くと、3枚が混ざり、1枚が上へ抜けて、返る（2026-12-28 本人「なんか動きが欲しい」） */
+.kt-taba{position:relative;flex:none;width:86px;height:132px;perspective:700px;}.kt-taba i{position:absolute;inset:0;opacity:0;font-style:normal;}
+.kt-taba.aru i{opacity:1;}.kt-taba.aru i:nth-child(1){transform:rotate(-5deg);}.kt-taba.aru i:nth-child(2){transform:rotate(4deg);}
+.kt-taba.hiku i:nth-child(1){animation:kt-maze1 2s ease-in-out both;}.kt-taba.hiku i:nth-child(2){animation:kt-maze2 2s ease-in-out both;}.kt-taba.hiku #ktFuda{animation:kt-nuku 2s ease-in-out both;}
+/* 右の札が大きく出て、いちばん前へ入れ替わる。左の札は少しだけ動く */
+@keyframes kt-maze1{0%,34%{opacity:1;transform:rotate(-5deg);}17%{opacity:1;transform:translateX(-13px) rotate(-7deg);}50%{opacity:1;transform:none;}66%,100%{opacity:0;transform:none;}}
+@keyframes kt-maze2{0%{opacity:1;transform:rotate(4deg);z-index:0;}17%{opacity:1;transform:translateX(74px) rotate(9deg);z-index:0;}17.1%{z-index:3;}36%,50%{opacity:1;transform:none;z-index:3;}66%,100%{opacity:0;transform:none;z-index:3;}}
+@keyframes kt-nuku{0%,36%{transform:none;}54%,58%{transform:translateY(-26px);}70%{transform:translateY(-26px) rotateY(90deg);}82%,86%{transform:translateY(-26px);}100%{transform:none;}}
 .kt .kt-hiku p{margin:0;}.kt .kt-ht{margin-top:8px!important;font-size:16px;line-height:1.8;color:#1c1008;}
 .kt-btn{display:block;width:100%;min-height:58px;padding:8px 16px;background:#1c1008;color:#fff;border:1.5px solid #1c1008;font-family:inherit;font-size:17px;font-weight:500;letter-spacing:.14em;cursor:pointer;}
 .kt .kt-asu{margin:0 0 28px;font-size:18px;font-weight:500;line-height:1.9;color:#1c1008;}
@@ -62,7 +71,7 @@
 .kt-fune .s{fill:none;stroke:#1c1008;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}.kt-fune .k{fill:#fff;}.kt-fune .u{stroke-width:1;opacity:.5;}
 .kt-fune .yu{fill:#e6dcc6;}.kt-fune .y{stroke:#5a3e1a;opacity:.55;animation:kt-yuge 5s ease-in-out infinite;}@keyframes kt-yuge{0%,100%{opacity:.15;}50%{opacity:.6;}}
 .kt .kt-ft{margin:0;text-align:center;font-size:17px;line-height:2;color:#1c1008;}.kt-ft small{display:block;font-size:15px;color:#5a3e1a;}
-@media(prefers-reduced-motion:reduce){.kt-fuda.mawaru,.kt-fune .y,.kt-map image{animation:none;}#ktShita>*,.kt-map .nn{transition:none;}}
+@media(prefers-reduced-motion:reduce){.kt-taba.hiku i,.kt-taba.hiku #ktFuda,.kt-btn.tatamu,.kt-fune .y,.kt-map image{animation:none;}#ktShita>*,.kt-map .nn{transition:none;}}
 </style>
 <link rel="stylesheet" href="/css/yomimono.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
@@ -92,7 +101,7 @@
   <div class="kt-map" id="ktMap" role="img" aria-label="日本地図"><svg class="o" id="ktO" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="ktL" vector-effect="non-scaling-stroke" fill="#f3ead9" stroke="#cdbfa6" stroke-linejoin="round"/><g id="ktG"></g></svg><svg class="mini" id="ktM" viewBox="0 0 1000 1091" aria-hidden="true"></svg><p class="kt-shu" id="ktShu"></p></div>
   <div id="ktShita">
     <button type="button" class="kt-btn" id="ktHiku">今日の旅ふだを引く</button>
-    <div class="kt-hiku"><div class="kt-fuda ura" id="ktFuda" aria-hidden="true">旅ふだ</div>
+    <div class="kt-hiku"><div class="kt-taba aru" id="ktTaba" aria-hidden="true"><i class="kt-fuda ura">旅ふだ</i><i class="kt-fuda ura">旅ふだ</i><div class="kt-fuda ura" id="ktFuda">旅ふだ</div></div>
       <div><p class="kt-ima" id="ktIma"></p><h2 class="kt-n" id="ktN" tabindex="-1"></h2><p class="kt-p" id="ktP"></p><p class="kt-ht" id="ktHt" role="status"></p></div></div>
     <div class="kt-owari" id="ktOwari" hidden></div>
     <p class="kt-asu" id="ktAsu" hidden></p>
@@ -212,9 +221,9 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
       :r===0?'<span class="kt-ku">'+f[0]+'に</span><span class="kt-ku">なりました。</span><small>次に引いた日から、湯がたまります。</small>'
       :'<span class="kt-ku">'+f[0]+'に、</span><span class="kt-ku">湯がたまってきました。</span><small>あと'+n+'日で、'+(j<3?FUNE[j+1][0]+'に。':'いっぱいです。')+'</small>';}
   function fuda(){const zumi=S.d===hi();
-    $('ktFuda').className='kt-fuda'+(zumi?'':' ura');$('ktFuda').textContent=zumi?HO[S.k]:'旅ふだ';
+    $('ktTaba').className='kt-taba'+(zumi?'':' aru');$('ktFuda').className='kt-fuda'+(zumi?'':' ura');$('ktFuda').textContent=zumi?HO[S.k]:'旅ふだ';
     $('ktHt').textContent=zumi?'今日は、'+HO[S.k]+'進みました':'';
-    $('ktHiku').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
+    $('ktHiku').classList.remove('tatamu');$('ktHiku').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
     const tsugi=ban(S.u)===MACHI.length-1;$('ktHiku').textContent=tsugi?(S.w+2)+'周めの旅ふだを引く':'今日の旅ふだを引く';
     if(zumi){const e=ban(S.u),t=[];for(let j=S.k-1;j>0;j--)t.push(MACHI[(e-j+MACHI.length)%MACHI.length][0]);
       $('ktAsu').innerHTML=nokoru?'<span class="kt-ku">'+(tsugi?(S.w+2)+'周めの旅は、':'つづきは、')+'</span><span class="kt-ku">あしたの朝6時から。</span>':'<span class="kt-ku">このブラウザでは、</span><span class="kt-ku">旅の記録を残せません。</span>';
@@ -230,11 +239,12 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     if(window.gtag)gtag('event','yufuda',{nichi:S.c});
     const im=new Image();im.src='img/hero-sp/onsen-'+S.u+'.webp';
     /* 地図を見せて、札を返し、出た数だけ歩いて、着いた町を見せる */
-    const F=$('ktFuda'),B=$('ktShita');B.classList.add('kt-aruki');$('ktHiku').hidden=true;$('ktHt').textContent='';
-    $('ktMap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
-    setTimeout(()=>{F.classList.add('mawaru');setTimeout(()=>{F.classList.remove('ura');F.textContent=HO[k];$('ktHt').textContent=HO[k]+'、進みます';},400);},500);
+    const F=$('ktFuda'),B=$('ktShita'),sizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;B.classList.add('kt-aruki');$('ktHiku').classList.add('tatamu');$('ktHt').textContent='';
+    $('ktMap').scrollIntoView({behavior:sizuka?'auto':'smooth',block:'start'});
+    /* 札が真横を向いた時（2秒の70%）に、数へ書きかえる */
+    setTimeout(()=>{$('ktTaba').className='kt-taba hiku';setTimeout(()=>{F.classList.remove('ura');F.textContent=HO[k];},sizuka?0:1400);setTimeout(()=>{$('ktHt').textContent=HO[k]+'、進みます';},sizuka?0:1750);},sizuka?0:350);
     setTimeout(()=>aruku(i-k,k,async()=>{if(im.decode)await Promise.race([im.decode().catch(()=>{}),new Promise(z=>setTimeout(z,2500))]);
-      machi();fuda();fune();B.classList.remove('kt-aruki');$('ktN').focus({preventScroll:true});}),1900);}
+      machi();fuda();fune();B.classList.remove('kt-aruki');$('ktN').focus({preventScroll:true});}),sizuka?500:2750);}
   $('ktHiku').onclick=hiku;
   $('ktNokosu').onclick=()=>{const a=iki(),i=a.indexOf(S.u);if(i>=0)a.splice(i,1);else a.unshift(S.u);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){}nokosuKaku();};
   MI.innerHTML='<path id="ktMl" fill="#d9c9ab"/><circle id="ktMk" r="44" fill="#1c1008"/>';
