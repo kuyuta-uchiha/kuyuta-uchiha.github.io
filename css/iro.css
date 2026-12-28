@@ -555,3 +555,5 @@ footer:has(.ft-links) .ft-copy{font-weight:400;letter-spacing:.04em;color:rgba(2
 @media(max-width:800px){.yz-footer nav,.art-footer nav,.ft-nav,footer .ft-links{gap:4px 22px;}.art-footer p,.yz-footer p,.ft-chu p,footer:has(.ft-links) .ft-copy{letter-spacing:0;}}
 @media(max-width:800px){.ichi-owari,.ichi-owari~.kisetsu{padding-left:6vw!important;padding-right:6vw!important;}}
 @media(max-width:800px){footer:has(.ft-links){padding-left:6vw!important;padding-right:6vw!important;}}@media(min-width:801px){.kisetsu .kisetsu-s{max-width:none;}}
+/* 一覧の、大きい線画の行。同じ形の行が続くので、ところどころで一息つく（2026-12-28。どの町かは _tools/yz.py の LIST_OO） */
+.oo-e{display:block;flex:0 0 100%;margin:14px 0 12px;}.oo-e img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;mix-blend-mode:multiply;}.oo-e small{display:block;max-width:440px;margin:4px auto 0;font-size:15px;font-weight:400;color:#5a3e1a;text-align:right;}

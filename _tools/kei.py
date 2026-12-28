@@ -5,6 +5,7 @@ tabi.json の kei（k=景色の型, t=下に出す言葉, moto=ページにあ�
 import json
 import math
 import random
+import re
 
 import mono
 import mono2
@@ -764,6 +765,11 @@ def sumi(s):
     return re.sub(r"<path[^>]*>", sen, re.sub(r"#[0-9a-fA-F]{6}\b", iro, s))
 
 
+def hoso(t):
+    """小さな丸の線を少し細くして、扉の線画に近づける（2026-12-28）"""
+    return re.sub(r'stroke-width="([\d.]+)"', lambda m: 'stroke-width="%s"' % _f(float(m[1]) * .78), t)
+
+
 def build(yz):
     """絵の無い温泉地の分だけ描く。絵が足された所の分は消す。"""
     import glob
@@ -776,7 +782,7 @@ def build(yz):
         if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")) and k not in yz.ONSEN_E_IMG:   # 本人の絵がある所は、小さな丸だけ
             assert k in mono2.CHIISA2, f"_tools/mono2.py に {k} の小さな丸が無い"
             aru.add(rel(k, True))
-            t = MARU.format(mono2.CHIISA2[k]())
+            t = hoso(MARU.format(mono2.CHIISA2[k]()))
             p = os.path.join(yz.ROOT, rel(k, True))
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
@@ -787,12 +793,14 @@ def build(yz):
             t = kaku(k, d[k], s)
             if not s:
                 t = sumi(t)
+            if s:
+                t = hoso(t)
             p = os.path.join(yz.ROOT, rel(k, s))
             if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
                 open(p, "w", encoding="utf-8").write(t)
     for r, f in [(f"img/kei/f-onsen-{k}.svg", f) for k, f in {**mono2.FUYU, **mono3.FUYU3}.items()] + [(f"img/kei/k-{k}.svg", f) for k, f in mono3.KIJI.items()]:   # 冬の記事だけの丸（f-）と、読みものの丸（k-）
         aru.add(r)
-        p, t = os.path.join(yz.ROOT, r), MARU.format(f())
+        p, t = os.path.join(yz.ROOT, r), hoso(MARU.format(f()))
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
             open(p, "w", encoding="utf-8").write(t)
     for p in glob.glob(os.path.join(yz.ROOT, "img/kei/*.svg")):

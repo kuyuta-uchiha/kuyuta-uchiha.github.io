@@ -182,9 +182,12 @@ def build_static_list():
             t = hito["chi"].get(slug, {}).get("t") or hito["hito"][slug]   # 診断と同じ一言
             c = hito["chi"].get(slug, {})
             pic = f'<img class="list-e maru" src="img/kei/s-onsen-{slug}.svg" alt="" loading="lazy" width="76" height="76">'   # 町のもの1つを、どこも同じ描き方で（_tools/mono.py・mono2.py）
+            oo = slug in LIST_OO   # 同じ形の行が長く続くので、ところどころ、扉の線画を大きく見せる
+            if oo:
+                pic = oo_e(slug)
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
-            rows += (f'<a class="list-row ari{" e" if pic else ""}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
+            rows += (f'<a class="list-row ari{" oo" if oo else " e"}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(mijika(e["type"])).replace("泉質は確認中", "泉質の記載なし").replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{"<br>".join(esc(x) for x in mj[slug]) if slug in mj else kire(t).replace("。<wbr>", "。<br>")}</span></a>')
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
@@ -466,6 +469,14 @@ def build_hero_figs():
 # 扉に絵を出さない町（2026-12-27。道具で描いた線画のうち、何の絵か伝わりにくいもの）。絵は img/hero/ に残してある。ここから名前を外して build すれば戻る
 E_NASHI = set()
 # 本人が作った絵に替えた町（2026-12-27 から）。「絵はイメージ」を付けない（湯船の形など、実物とちがうかもしれない絵は、ここに入れない）。小さな丸は前のまま
+LIST_OO = {"jozankei", "toyako", "hanamaki", "ginzan", "iizaka", "kinugawa", "kusatsu", "hakone", "wakura", "kakeyu", "yudanaka", "atami", "kinosaki", "nagato-yumoto", "kurokawa", "hitoyoshi", "ibusuki"}   # 一覧で、丸い絵のかわりに扉の線画を大きく見せる町（2026-12-28）
+
+
+def oo_e(slug, ne=""):
+    w, h = webp_info(os.path.join(ROOT, f"img/hero-sp/onsen-{slug}.webp"))[:2]
+    return f'<span class="oo-e"><img src="{ne}img/hero-sp/onsen-{slug}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"><small>絵はイメージ</small></span>'
+
+
 E_HONNIN = {"masutomi", "oigami", "shirahone", "wakura", "yugawara"}
 ONSEN_E = {
     "kusatsu": "湯畑",

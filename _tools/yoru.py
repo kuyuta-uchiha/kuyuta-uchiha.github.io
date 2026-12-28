@@ -131,6 +131,18 @@ def umi_tsuki():
     return waku(o + nami(206, 2, r))
 
 
+def suna_akari():   # 灯りに照らされた夜の砂浜と、波打ちぎわ（熱海）
+    o = _tsuki(62, 56, 12)
+    o += f'<path d="M0 104Q34 88 70 100T132 98L230 104V110H0Z" fill="#1c1008" opacity=".5"/><path d="M0 104Q34 88 70 100T132 98" fill="none" stroke="{USU}" stroke-width="1" opacity=".35"/>'
+    o += '<path d="M0 106H230V230H0Z" fill="#3a3a3a" opacity=".35"/>' + "".join(f'<path d="M{x} {y}q{w / 2} -4 {w} 0t{w} 0" fill="none" stroke="{USU}" stroke-width="1.2" stroke-linecap="round" opacity=".32"/>' for x, y, w in ((34, 118, 22), (120, 122, 26), (18, 134, 18), (84, 138, 24)))
+    hama = "M230 124Q168 130 132 156T36 196Q14 204 0 206V230H230Z"
+    o += f'<path d="{hama}" fill="#cdb384"/><path d="{hama}" fill="url(#h)" opacity=".9"/>'
+    o += f'<path d="M230 124Q168 130 132 156T36 196Q14 204 0 206" fill="none" stroke="{USU}" stroke-width="3.4" stroke-linecap="round" opacity=".95"/><path d="M226 116Q160 122 122 148T28 186" fill="none" stroke="{USU}" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>'
+    o += f'<path d="M206 176V66" stroke="{USU}" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><path d="M194 66H212" stroke="{USU}" stroke-width="5" stroke-linecap="round"/><path d="M194 70L64 206L230 196L212 70Z" fill="{AKARI}" opacity=".2"/>'
+    o += '<path d="M150 196q10 -4 20 0M108 212q9 -4 18 0M178 214q8 -3 16 0" fill="none" stroke="#7a6038" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>'
+    return waku(o)
+
+
 def machi_tsuki():
     r = random.Random(8)
     o = _tsuki(70, 52) + _hoshi(r, 15, 84, (70, 52))
@@ -201,5 +213,5 @@ def yuya():
 
 if __name__ == "__main__":
     for n, f in (("hanabi", hanabi), ("hotaru", hotaru), ("akari", akari), ("yuhi", yuhi),
-                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("machi-tsuki", machi_tsuki), ("irori", irori), ("danro", danro), ("yu-tsuki", yu_tsuki), ("yuya", yuya)):
+                 ("yama-hoshi", yama_hoshi), ("yama-tsuki", yama_tsuki), ("umi-tsuki", umi_tsuki), ("suna-akari", suna_akari), ("machi-tsuki", machi_tsuki), ("irori", irori), ("danro", danro), ("yu-tsuki", yu_tsuki), ("yuya", yuya)):
         open(os.path.join(ROOT, f"img/kei/y-{n}.svg"), "w").write(f())
