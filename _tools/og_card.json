@@ -906,6 +906,36 @@
 ],
 "img": "img/gotochi/tohoku.webp"
 },
+"kiji-kusatsu-manza-chigai": {
+"label": "くらべる",
+"name": "草津と万座",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-beppu-yufuin-chigai": {
+"label": "くらべる",
+"name": "別府と由布院",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-kusatsu-ikaho-chigai": {
+"label": "くらべる",
+"name": "草津と伊香保",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-onsen-sento-chigai": {
+"label": "湯のしくみ",
+"name": "温泉と銭湯の違い",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
+"kiji-umi-no-yu": {
+"label": "景色で選ぶ",
+"name": "海辺の温泉",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "kiji-yukata-kikata": {
 "label": "温泉の作法",
 "name": "浴衣の着方",
@@ -933,12 +963,6 @@
 "kiji-toji-yuzuyu": {
 "label": "温泉文化",
 "name": "ゆず湯の由来",
-"chips": [],
-"img": "img/yuzu-happy-mono.webp"
-},
-"kiji-onsen-sento-chigai": {
-"label": "湯のしくみ",
-"name": "温泉と銭湯の違い",
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
@@ -987,24 +1011,6 @@
 "kiji-hitori-onsen": {
 "label": "ひとりで選ぶ",
 "name": "ひとり旅の温泉",
-"chips": [],
-"img": "img/yuzu-happy-mono.webp"
-},
-"kiji-kusatsu-manza-chigai": {
-"label": "くらべる",
-"name": "草津と万座",
-"chips": [],
-"img": "img/yuzu-happy-mono.webp"
-},
-"kiji-kusatsu-ikaho-chigai": {
-"label": "くらべる",
-"name": "草津と伊香保",
-"chips": [],
-"img": "img/yuzu-happy-mono.webp"
-},
-"kiji-beppu-yufuin-chigai": {
-"label": "くらべる",
-"name": "別府と由布院",
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },

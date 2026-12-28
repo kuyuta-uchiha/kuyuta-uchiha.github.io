@@ -2,6 +2,11 @@
  "note": "お知らせ（news）と、トップの記事欄（articles。上から3本）。ここを直して yz.py build。ページには手で書かない",
  "news": [
   {
+   "date": "2026-12-28",
+   "title": "海をながめて過ごせる温泉地を、7か所集めた記事を足しました",
+   "url": "articles/umi-no-yu.html"
+  },
+  {
    "date": "2026-12-27",
    "title": "1人で泊まれる宿のある温泉地を、11か所集めた記事を足しました",
    "url": "articles/hitori-onsen.html"
@@ -78,6 +83,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2026-12-28",
+   "tag": "温泉地をえらぶ",
+   "title": "ぼんやり海を見たい週末に。海辺の7つの温泉地",
+   "url": "articles/umi-no-yu.html"
+  },
   {
    "date": "2026-12-27",
    "tag": "温泉地をえらぶ",

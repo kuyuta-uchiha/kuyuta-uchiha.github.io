@@ -6,6 +6,8 @@
 データは _tools/atsume.json の items。ひな形は _tools/atsume_template.html。
 行（gyou）の t（見どころ）と i（いつ・どんな）の数字は、その温泉地のページの本文にあるものだけ。組み立てのときに照合する。
 行き方は iki.json から写すので、書かない。
+すぐ古くなること（「2027年2月28日まで」「1月は4日が休み」など）は書かない。町のページにまかせ、「出かける前に公式の案内を見てください」とする。
+題名の数は「7か所」と書く（「7選」と書かない）。くらべる記事は「こういう日なら、こちら」と書き、どちらが上かは決めない。
 """
 import html
 import json
@@ -37,6 +39,10 @@ def check(yz, it):
     errs = [f"{k} が無い" for k in HITSUYOU if not it.get(k)]
     if errs:
         return errs
+    bun = json.dumps({k: v for k, v in it.items() if k not in ("date", "checked", "refs", "sections")}, ensure_ascii=False) + "".join(x["h"] + x["p"] + "".join(v["i"] + v["t"] for v in x["gyou"].values()) for x in it["sections"])
+    errs += [f"すぐ古くなる日にちがある: {x}" for x in re.findall(r"20\d\d年\d+月(?:\d+日)?", bun)]
+    if "選" in it["title"][-2:]:
+        errs.append("title の数は「○か所」と書く")
     names = {o["url"][6:-5]: o["name"] for o in yz.onsen_entries()}
     blob = json.dumps(it, ensure_ascii=False)
     errs += [f"効能を言い切る言葉がある: {w}" for w in yz.BANNED if w in blob] + [f"病名がある: {w}" for w in yz.DISEASE if w in blob]
@@ -107,6 +113,11 @@ def kuraberu(yz, it):
     return errs
 
 
+def oru(t):
+    """「、」の後ろだけで折れるように、かたまりに分ける（ことばの途中で折らない）"""
+    return "".join(f'<b class="ph">{e(x)}</b>' for x in re.findall(r"[^、]+、?", t))
+
+
 def article(yz, it, tpl):
     names = {o["url"][6:-5]: o["name"] for o in yz.onsen_entries()}
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
@@ -117,7 +128,7 @@ def article(yz, it, tpl):
                                                                                         enumerate((("トップ", yz.BASE_URL), ("読みもの", yz.BASE_URL + "articles/"), (it["name"], url)), 1)]}]
     P = lambda t: f'  <p class="art-p">{e(t)}</p>\n'
     body = ('<div class="art-points">\n  <p class="art-points-label">迷ったら</p>\n  <ul style="list-style:none;">\n'
-            + "".join(f'    <li>{e(t)}<br><a href="../onsen-{k}.html">{e(names[k])}</a></li>\n' for t, k in it["mayottara"]) + "  </ul>\n</div>\n" + P(it["intro"]).strip() + "\n")
+            + "".join(f'    <li>{oru(t)}<br><a href="../onsen-{k}.html">{e(names[k])}</a></li>\n' for t, k in it["mayottara"]) + "  </ul>\n</div>\n" + P(it["intro"]).strip() + "\n")
     for i, s in enumerate(it["sections"], 1):
         body += (f'<section class="art-section" id="s{i}">\n  <h2 class="art-h2">{e(s["h"])}</h2>\n{P(s["p"])}'
                  f'<!--yz:{it["key"]} {" ".join(s["gyou"])}--><!--/yz:{it["key"]}-->\n</section>\n')
