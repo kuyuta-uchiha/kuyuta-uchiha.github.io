@@ -239,9 +239,9 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 #today{background:var(--cream);padding:40px 10vw 40px;border-top:1px solid rgba(138,58,26,.12);scroll-margin-top:-24px;}
 /* 今日の一湯・クイズ・豆知識: 1つずつ白い札に入れて、区切りをはっきりさせる（2026-12-25 本人が絵を見て決定）。
    3つとも「名前 → 文 → 押す所1つ」の同じ形。押す所は同じ大きさの白いボタン。ゆずかんくんは置かない（すぐ上の写真にいるため） */
-.ittou,.kq{max-width:700px;margin:16px auto 0;padding:28px 32px 30px;box-sizing:border-box;background:#fff;border-radius:18px;}
+.ittou,.kq{max-width:800px;margin:16px auto 0;padding:28px 32px 30px;box-sizing:border-box;background:#fff;border-radius:18px;}
 .ittou{margin-top:0;}
-.nokoshi{max-width:700px;margin:0 auto 18px;font-size:16px;line-height:1.6;color:#5a3e1a;}
+.nokoshi{max-width:800px;margin:0 auto 18px;font-size:16px;line-height:1.6;color:#5a3e1a;}
 .nokoshi[hidden]{display:none;}
 .nokoshi-l{display:block;}
 .nokoshi-hi{display:block;margin-top:10px;font-size:15px;}
@@ -580,7 +580,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
 <section style="background:#fbf8f3;padding:44px 6vw 40px;">
   <!-- ふたりの診断の入口（2026-12-28）。診断の質問と結果の画面は変えない -->
   <p class="futari-iri"><span>だれかと行くなら、</span><a href="futari.html">ふたりの温泉診断　→</a></p>
-  <details style="max-width:720px;margin:0 auto;">
+  <details style="max-width:800px;margin:0 auto;">
     <summary style="font-size:15px;letter-spacing:.1em;color:#5a3e1a;cursor:pointer;list-style:none;user-select:none;">この診断ツールに<wbr class="m">ついて ▾</summary>
     <div style="margin-top:28px;display:grid;gap:28px;">
       <div>
@@ -811,7 +811,8 @@ const TRIVIA=[
   <div class="jmap-wrap">
     <div class="jmap-svg-wrap">
       <svg id="japanMap" viewBox="0 0 480 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日本地図。地域を選ぶと、その地域の温泉地が出ます">
-        <g id="regionsLayer"></g>
+        <clipPath id="jmapWaku"><rect width="480" height="500"/></clipPath>
+        <g id="regionsLayer" clip-path="url(#jmapWaku)"></g>
         <g id="hamonLayer" aria-hidden="true"></g>
       </svg>
     </div>
@@ -974,7 +975,7 @@ const TYPES={
   acid:{name:'刺激が好きなツウ派',ore:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'口にすると、すっぱいお湯。ヨーロッパではほとんど見られず、日本では各地で出会えます。酸性が強いと肌にしみることがあり、肌や粘膜が敏感な人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。',places:[{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'},{n:'玉川温泉',u:'onsen-tamagawa.html'}],sen:'sansei-sen',img:'img/result-acid.jpg'},
   iron:{name:'秘境の赤湯派',ore:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'湧いたときは透明でも、空気にふれると、鉄の色に変わっていくお湯です。',places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'毒沢鉱泉',u:'onsen-dokusawa.html'}],sen:'gantetsu-sen',img:'img/result-chloride.jpg'},
   co2:{name:'ほわほわ炭酸派',ore:'ほわほわ炭酸派',sense:'二酸化炭素泉',copy:'肌につく小さな泡。炭酸の湯の不思議を体験。',why:'入ると、全身に小さな炭酸の泡がつくお湯です。俗に「泡の湯」と呼ばれ、日本では比較的少ない泉質です。',places:[{n:'長湯温泉',u:'onsen-nagayu.html'},{n:'増富温泉',u:'onsen-masutomi.html'}],sen:'nisankatanso-sen',img:'img/result-simple.jpg'},
-  sulfate:{name:'旅疲れリセット派',ore:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'ガス灯のともる雪の町や、湯船の底から湯が湧く一軒宿で出会えるお湯です。',places:[{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'},{n:'法師温泉',u:'onsen-hoshi.html'}],sen:'ryusanen-sen',img:'img/result-sulfur.jpg'},
+  sulfate:{name:'旅疲れリセット派',ore:'旅疲れリセット派',sense:'硫酸塩泉',copy:'派手さはないのに、じっくりほどかれる感覚がある。',why:'湯にとけた、硫酸イオンが主役のお湯です。昔は「芒硝泉」や「石膏泉」とも呼ばれました。ガス灯のともる雪の町や、湯船の底から湯が湧く一軒宿で出会えます。',places:[{n:'銀山温泉',u:'onsen-ginzan.html'},{n:'箱根温泉',u:'onsen-hakone.html'},{n:'法師温泉',u:'onsen-hoshi.html'}],sen:'ryusanen-sen',img:'img/result-sulfur.jpg'},
 };
 // 診断の結果に出す温泉地。n 名前 u ページ p 都道府県 k 過ごし方 c 湯の色 s 当てはまる泉質 t 一言 m 泉質が3つ以上 y 冬に行きにくい月 z ぬるい湯が中心（12〜2月は先頭に出さない） e 食事になる名物が食べられる月（1 は一年中） yo 夜の場面が出る月（1 だけは一年中、0 は無し） j 東京から着くまでの楽さ（小さいほど楽） h 主な泉質（書いていなければ s と同じ）
 const CHI=[
@@ -1020,7 +1021,7 @@ const CHI=[
   {"h":["iron"],"n":"十勝岳温泉","u":"onsen-tokachidake.html","p":"北海道","k":"b","c":"brown","s":["acid","iron","sulfate"],"t":"標高1,280m、活火山の中腹。紅葉に雪が積もる、早い冬もあります。","m":true,"e":1,"yo":[1]},
   {"h":["chloride"],"n":"ニセコ温泉郷","u":"onsen-niseko.html","p":"北海道","k":"b","s":["sulfur","chloride","sulfate"],"t":"泉質の違う、5つの地区。湯の沼には、硫黄の球が浮かびます。","m":true,"yo":[1,2,12]},
   {"h":["bicarb"],"n":"支笏湖温泉","u":"onsen-shikotsu.html","p":"北海道","k":"b","s":["bicarb","chloride"],"t":"冬でもめったに凍らない、ヒメマスの湖。ほとりに宿が並びます。","yo":[1,2]},
-  {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」がある、混浴の湯です。","e":1,"yo":[1,2,12],"j":310},
+  {"h":["acid"],"n":"酸ヶ湯温泉","u":"onsen-sukayu.html","p":"青森県","k":"b","c":"milky","s":["sulfur","acid"],"t":"広さ160畳の「ヒバ千人風呂」は、混浴です。朝と夜の8時から9時は、女性だけの時間です。","e":1,"yo":[1,2,12],"j":310},
   {"h":["sulfur"],"n":"谷地温泉","u":"onsen-yachi.html","p":"青森県","k":"b","c":"milky","s":["sulfur","simple"],"t":"足元から湧く湯と、白くにごる湯。冬は、窓の外にテンが来ることも。","e":1,"yo":[1,2,12],"j":420},
   {"h":["iron"],"n":"不老ふ死温泉","u":"onsen-furofushi.html","p":"青森県","k":"b","c":"brown","s":["chloride","iron"],"t":"海辺の露天風呂で、赤褐色の湯につかれます。","e":1,"yo":[1]},
   {"h":["acid"],"n":"須川高原温泉","u":"onsen-sukawa.html","p":"岩手県","k":"b","s":["sulfur","acid","iron","sulfate"],"t":"標高1,126メートルの高原で、大露天風呂に入れます。冬は休業します。","m":true,"y":[11,12,1,2,3,4],"yo":[1],"j":274},
@@ -1182,7 +1183,7 @@ function displayResult(key,opt){
   document.getElementById('rPlaceLabel').textContent=PLACE[plObj.k];
   const plTxt=document.getElementById('rPlaceTxt');plTxt.innerHTML='';phr(plTxt,plObj.t);
   /* 行きたくなる一言と、確かめてほしいことは、行を分ける */
-  const chu=(!omo(plObj)?'泉質は、'+r.sense+'だけではありません。宿を選ぶとき、確かめてみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'湯の色は、出かける前に確かめてくださいね。':'');
+  const chu=(!omo(plObj)?'泉質は、'+r.sense+'だけではありません。宿を選ぶとき、確かめてみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'透明な湯かどうかは、出かける前に宿へ確かめてくださいね。':'');
   if(chu){const cm=document.createElement('small');cm.style.cssText='display:block;margin-top:6px;font-size:15px;line-height:1.8;color:#5a3e1a;';phr(cm,chu);plTxt.appendChild(cm);}
   plTxt.querySelectorAll('span').forEach(x=>{x.style.display='inline-block';});
   const wake=opt.place?henji(k,plObj,opt,omo(plObj),r.sense):null;

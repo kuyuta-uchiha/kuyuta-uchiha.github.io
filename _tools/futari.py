@@ -21,6 +21,11 @@ def data(yz):
     for k in KEYS:
         out += re.search(rf"^const {k}=.*?;$", s, re.S | re.M).group(0) + "\n"
     out += "const SENSE=" + yz.json.dumps(dict(re.findall(r"^  (\w+):\{name:'[^']*'.*?sense:'([^']*)'", s, re.M)), ensure_ascii=False, separators=(",", ":")) + ";\n"
+    # 行き方（温泉地のページと同じ元。_tools/iki.json）。[最寄りの駅から先, [東京などからの時間]]
+    import iki
+    ik = yz.json.loads(yz.read("_tools/iki.json"))
+    urls = re.findall(r'"u": ?"onsen-([\w-]+)\.html"', chi)
+    out += "const IKI=" + yz.json.dumps({f"onsen-{u}.html": [yz.kire(ik[u]["saki"])] + ([list(iki.michi_gyo(ik[u]))] if iki.michi_gyo(ik[u]) else []) for u in urls if ik.get(u, {}).get("saki")}, ensure_ascii=False, separators=(",", ":")) + ";\n"
     return out
 
 

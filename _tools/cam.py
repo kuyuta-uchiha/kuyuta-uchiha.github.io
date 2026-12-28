@@ -30,10 +30,11 @@ def botan(yz, slug):
 
 def _li(c):
     ku = _ku(c["m"], "km-ku")
-    h = f'<span class="km-ku">（{e(c["h"])}）</span>' if c["h"] else ""
-    return (f'      <li><a class="km-a" href="{e(c["u"])}" target="_blank" rel="noopener"><img class="maru" src="img/kei/s-onsen-{c["slug"]}.svg" alt="" loading="lazy" width="76" height="76">'
-            f'<span class="km-t"><b>{e(c["n"])}<small>{e(c["p"])}</small></b><span class="km-m">{ku}</span><small class="km-by"><span class="km-ku" data-by="{e(c["by"])}">{e(c["by"])}のカメラ</span>{h}</small><span class="km-go">カメラを見る</span></span></a>'
-            f'<a class="km-y" href="onsen-{c["slug"]}.html">{e(c["n"])}を読む</a></li>\n')
+    h = f'<span class="km-ku">（{re.sub("(「[^」]*」)", r"<wbr>\\1", e(c["h"]))}）</span>' if c["h"] else ""
+    # 町の名前は温泉地のページへ、「カメラを見る」は公式のカメラへ
+    return (f'      <li><div class="km-r"><div class="km-t"><b><a class="km-y" href="onsen-{c["slug"]}.html">{e(c["n"])}</a><small>{e(c["p"])}</small></b><span class="km-m">{ku}</span>'
+            f'<small class="km-by"><span class="km-ku" data-by="{e(c["by"])}">{e(c["by"])}<wbr>のカメラ</span>{h}</small><a class="km-a" href="{e(c["u"])}" target="_blank" rel="noopener" data-h="{e(c["h"])}" aria-label="{e(c["n"])}のカメラを見る"><span class="km-go">カメラを見る</span></a></div>'
+            f'<img class="maru" src="img/kei/s-onsen-{c["slug"]}.svg" alt="" loading="lazy" width="84" height="84"></div></li>\n')
 
 
 def data(yz):

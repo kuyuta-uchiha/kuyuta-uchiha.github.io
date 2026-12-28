@@ -253,9 +253,9 @@ html{scroll-padding-top:88px;}
 @media(max-width:900px){#hdrNav,#hdrNav.open{background:#f7f1e8!important;}#hdr:has(#hdrNav.open){background:#f7f1e8!important;}}
 /* パンくずの左はしを、本文の左はしにそろえる（広い画面） */
 @media(min-width:901px){body>.bread:has(~main.art-wrap){max-width:900px;margin:0 auto;padding-left:60px;padding-right:60px;box-sizing:border-box;}
-body>.bread:has(~.list-wrap){max-width:1200px;margin:0 auto;box-sizing:border-box;}}
+body>.bread:has(~.list-wrap){max-width:996px;margin:0 auto;box-sizing:border-box;}}
 /* 見出しの折り返し: ことばの途中で折らない（折ってよい所は yz.py build が <wbr class="m"> で入れる） */
-h2:has(wbr.m),h3:has(wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>wbr.m),div:has(>wbr.m),aside:has(>wbr.m),td:has(>wbr.m),th:has(>wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
+h2:has(wbr.m),h3:has(wbr.m),summary:has(>wbr.m),a:has(wbr.m),li:has(>wbr.m),p:has(>wbr.m),span:has(>wbr.m),div:has(>wbr.m),aside:has(>wbr.m),td:has(>wbr.m),th:has(>wbr.m){word-break:keep-all;overflow-wrap:anywhere;}
 /* 見出しの線は、温泉地ページと同じく上に1本だけ */
 .art-h2{border-bottom:0;padding-bottom:0;margin-bottom:28px;}
 .art-section{border-top:1px solid rgba(28,16,8,.08);padding-top:56px;}
@@ -610,4 +610,27 @@ html body .faq-list>.faq-item:first-child{padding-top:0;}
 @keyframes hamon{0%{transform:scale(.08);opacity:0;}2.5%{opacity:.6;}26%{transform:scale(1);opacity:0;}100%{transform:scale(1);opacity:0;}}
 @media(prefers-reduced-motion:reduce){.hamon{animation:none;opacity:.35;transform:scale(.4);}}
 /* 診断のすぐ下の「ふたりの温泉診断」の入口（2026-12-28） */
-.futari-iri{max-width:720px;margin:0 auto 40px;font-size:17px;line-height:2;color:#1c1008;}.futari-iri span{display:inline-block;margin-right:10px;}.futari-iri a{display:inline-block;font-size:16px;line-height:1.7;color:#1c1008;text-decoration:none;border-bottom:1px solid #1c1008;padding:4px 0 3px;}
+.futari-iri{max-width:800px;margin:0 auto 40px;font-size:17px;line-height:2;color:#1c1008;}.futari-iri span{display:inline-block;margin-right:10px;}.futari-iri a{display:inline-block;font-size:16px;line-height:1.7;color:#1c1008;text-decoration:none;border-bottom:1px solid #1c1008;padding:4px 0 3px;}
+/* 2026-12-29 ゆりこと原の見直し（温泉地・読みもの以外の26ページ） */
+/* よくある質問: 枠をやめて細い線に。節の見出しを大きく */
+html body .faq-section>details{border:0;border-bottom:1px solid rgba(28,16,8,.12);border-radius:0;margin-bottom:0;background:none;}
+html body .faq-section>details>summary{padding-left:0;padding-right:0;font-size:17px;line-height:1.7;}
+html body .faq-body{padding-left:0;padding-right:0;padding-bottom:28px;font-size:17px;line-height:2;word-break:normal;line-break:strict;text-wrap:wrap;}
+html body .faq-section>.faq-section-title{font-size:22px;letter-spacing:.05em;border-bottom:0;margin-bottom:8px;}
+.faq-refs{padding:40px 48px;}@media(max-width:800px){.faq-refs{padding:40px 20px;}}
+@media(min-width:801px){body:has(>.faq-wrap)>.bread{padding-left:max(48px,calc(50vw - 502px));}.faq-wrap~aside.disclaimer-bar{max-width:1100px!important;padding-left:48px!important;padding-right:420px!important;}}
+html body .disclaimer-bar{word-break:normal;line-break:strict;text-wrap:wrap;}
+/* 読みもの一覧・お知らせ（広い画面）: 題名と本文の左はしをそろえる */
+@media(min-width:801px){html body .page-hero-in{max-width:720px;}html body .page-hero~.art-body,html body .news-body{max-width:720px;padding-left:0;padding-right:0;}html body .page-hero~aside.disclaimer-bar{max-width:720px!important;padding-left:0!important;padding-right:0!important;}}
+html body #articleList{padding-top:0;}
+/* 源泉掛け流し: 表の見出しをぶつけない。注意書きの箱は生成り */
+@media(max-width:800px){.kw-table th:first-child,.kw-table td:first-child{width:3.9em;}html body .kw-table th,html body .kw-table td{padding-left:12px;padding-right:2px;}}
+.note-box{background:#f7f1e8;border:0;color:#1c1008;text-wrap:wrap;word-break:normal;line-break:strict;}.note-box strong,.note-box small{color:#1c1008!important;}.note-box a{text-decoration:underline;text-underline-offset:4px;}
+/* プライバシーポリシー・利用規約: 行の間をつめ、節の間をあける */
+.legal-wrap .legal-title{font-weight:500;}.legal-wrap h2{font-size:20px;font-weight:500;border-bottom:0;padding-bottom:0;margin:64px 0 16px;}.legal-wrap p,.legal-wrap li{line-height:2.1;}.legal-wrap li{margin-bottom:12px;}.legal-wrap .info-box{background:#f7f1e8;line-height:2.1;}
+/* 広い画面: 矢印を字からはなす。今週末の3つの線の高さをそろえる。一覧の大きな絵を左へ */
+@media(min-width:801px){.art-btn{gap:28px;}.km-btn{max-width:340px;}.kisetsu li a:has(img.maru){height:100%;justify-content:flex-start;}.oo-e img,.oo-e small{margin-left:0;}.oo-e small{text-align:left;}}
+.yu-docchi .yu-wake{margin:0 0 20px;font-size:16px;line-height:1.8;}.yu-docchi .yu-wake span{display:inline-block;}
+.ittou-src{word-break:keep-all;overflow-wrap:anywhere;}
+/* 答えの中の「」は、行の途中で折れてよい */
+html body .faq-body .ow,html body .faq-body .owx,html body .faq-body .owl{display:inline;}
