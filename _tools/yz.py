@@ -1612,6 +1612,8 @@ def lint():
                 (W if any(h in tail for h in HEDGE) else E)(f"効能の言い切り「{vt[max(0, m.start() - 12):m.end() + 8].strip()}」")
         if EMOJI.search(vt):
             E("絵文字がある")
+        if re.search(r"\\\d|\bundefined\b|\bNaN\b", re.sub(r"<[^>]*>", "", re.sub(r"<(script|style)\b.*?</\1>", "", s, flags=re.S))):
+            E("本文に、壊れた文字（\\1・undefined など）がある")
         for col in OLD_COLORS:
             if col in s:
                 E(f"旧配色 {col}")
