@@ -3,6 +3,11 @@
  "news": [
   {
    "date": "2026-12-28",
+   "title": "有馬と城崎をくらべる記事を足しました",
+   "url": "articles/arima-kinosaki-chigai.html"
+  },
+  {
+   "date": "2026-12-28",
    "title": "海をながめて過ごせる温泉地を、7か所集めた記事を足しました",
    "url": "articles/umi-no-yu.html"
   },
@@ -83,6 +88,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2026-12-28",
+   "tag": "くらべる",
+   "title": "有馬と城崎、週末はどちらへ",
+   "url": "articles/arima-kinosaki-chigai.html"
+  },
   {
    "date": "2026-12-28",
    "tag": "温泉地をえらぶ",

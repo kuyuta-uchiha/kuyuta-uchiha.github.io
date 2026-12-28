@@ -906,6 +906,12 @@
 ],
 "img": "img/gotochi/tohoku.webp"
 },
+"kiji-arima-kinosaki-chigai": {
+"label": "くらべる",
+"name": "有馬と城崎",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "kiji-kusatsu-manza-chigai": {
 "label": "くらべる",
 "name": "草津と万座",
