@@ -611,3 +611,5 @@ html body .faq-list>.faq-item:first-child{padding-top:0;}
 @media(prefers-reduced-motion:reduce){.hamon{animation:none;opacity:.35;transform:scale(.4);}}
 /* トップの「ゆずかんくんの旅」の入口（2026-12-28） */
 .tabi-iri{max-width:700px;margin:44px auto 0;font-size:17px;line-height:2;color:#1c1008;text-align:center;}.tabi-iri span{display:block;word-break:keep-all;}.tabi-iri a{display:inline-block;margin-top:10px;font-size:16px;line-height:1.7;color:#1c1008;text-decoration:none;border-bottom:1px solid #1c1008;padding:6px 0 3px;}
+/* 診断のすぐ下の「ふたりの温泉診断」の入口（2026-12-28） */
+.futari-iri{max-width:720px;margin:0 auto 40px;font-size:17px;line-height:2;color:#1c1008;}.futari-iri span{display:inline-block;margin-right:10px;}.futari-iri a{display:inline-block;font-size:16px;line-height:1.7;color:#1c1008;text-decoration:none;border-bottom:1px solid #1c1008;padding:4px 0 3px;}

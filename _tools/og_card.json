@@ -1122,6 +1122,12 @@
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
+"page-futari": {
+"label": "ふたりの",
+"name": "温泉診断",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "page-yuzukan-kun": {
 "label": "案内役",
 "name": "ゆずかんくん",
