@@ -612,6 +612,8 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
     <p class="mame-body" id="mameBody"></p>
     <a class="mame-link" id="mameLink" href="articles/#senshitsu"></a>
   </div>
+  <!-- ゆずかんくんの旅の入口（2026-12-28）。旅の途中の人には、いまいる町を出す。トップにはゆずかんくんがもう1人いるので、絵は置かない -->
+  <p class="tabi-iri" id="tabiIri"><span id="tabiIma">ゆずかんくんが、<wbr>100か所を旅しています。</span><a href="tabi.html">いっしょに旅をする　→</a></p>
 </section>
 
 <section id="shumatsu">
@@ -1293,6 +1295,7 @@ if(navToggle&&hdrNav){
 (function(){
   /* 「行ってみたい湯に残す」を押した湯があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
   try{
+    try{const o=JSON.parse(localStorage.getItem('yz_tabi')||'null'),x=o&&o.c&&CHI.find(y=>y.u==='onsen-'+o.u+'.html');if(x){const e=document.getElementById('tabiIma');e.textContent='ゆずかんくんは、';e.append(document.createElement('wbr'),'いま'+x.n+'にいます。');if(o.d===Math.floor((Date.now()+10800000)/86400000))e.nextElementSibling.textContent='旅のつづきを見る　→';else e.nextElementSibling.textContent='今日の旅ふだを引く　→';}}catch(e){}
     const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]'),r=(Array.isArray(a)?a:[]).map(k=>CHI.find(x=>x.u==='onsen-'+k+'.html')).filter(Boolean),p=document.getElementById('nokoshi');
     /* 前に「ここにする」を押した町は、いちばん上に出す。下の日替わりの話も、その町の話にする */
     const km=CHI.find(x=>x.u==='onsen-'+localStorage.getItem('yz_kimeta')+'.html');
