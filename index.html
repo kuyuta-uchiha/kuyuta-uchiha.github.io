@@ -803,6 +803,7 @@ const TRIVIA=[
     <div class="jmap-svg-wrap">
       <svg id="japanMap" viewBox="0 0 480 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日本地図。地域を選ぶと、その地域の温泉地が出ます">
         <g id="regionsLayer"></g>
+        <g id="hamonLayer" aria-hidden="true"></g>
       </svg>
     </div>
     <div class="jmap-panel" id="jmapPanel">
@@ -943,6 +944,12 @@ function initJapanMap(){
       pathEl.addEventListener('click',()=>jmapSelect(jmapKey[rName]));
     });
     jmapPaint();
+    /* 波紋。北から南へ、1か所ずつ順に広がる（2026-12-28 本人「波紋好きだった」で戻した。外さない。動きは css/iro.css の .hamon） */
+    const hl=document.getElementById('hamonLayer');
+    jmapData.slice().sort((a,b)=>b.lngLat[1]-a.lngLat[1]).forEach((d,i)=>{
+      const q=projection(d.lngLat);if(!q)return;
+      [['hamon-t',3],['hamon',34]].forEach(([k,r],j)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('class',k);c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1]);c.setAttribute('r',r);if(j)c.style.animationDelay=i*1.8+'s';hl.appendChild(c);});
+    });
   })
   .catch(e=>console.warn('Japan map load failed:',e));
 }
