@@ -104,7 +104,10 @@ def naosu1(yz, x):
     dame = [w for w in [*yz.BANNED, *yz.DISEASE] if w in new]
     if dame or yz.EMOJI.search(new):
         raise Dame(f"使わない言葉か絵文字がある: {dame} → {new[:40]}")
-    for f in x["files"]:
+    # 同じ文を使っている元データは、files に書いてなくても、いっしょに直す（片方だけ直すと、組み立てで元に戻るか、検査で止まる）
+    key = re.sub(r"\s", "", old)
+    files = list(dict.fromkeys(x["files"] + ([] if x.get("dai") else [m for m in sorted(MOTO) if key in re.sub(r"\s", "", TAG.sub("", yz.read(m)))])))
+    for f in files:
         if not ok_file(yz, f):
             raise Dame(f"自動では直さないファイル: {f}")
         raw = yz.read(f)
@@ -128,7 +131,7 @@ def naosu1(yz, x):
         if not n:
             raise Dame(f"{f} に、いまの文が無い → {old[:40]}")
         t = katazuke(t)
-        if kara(t) > kara(raw):
+        if kara(t) > kara(raw) or f.endswith(".json") and t.count('""') > raw.count('""'):
             raise Dame(f"{f}: 消すと、空の段落ができる → {old[:40]}")
         out[f] = t
     if not out:
