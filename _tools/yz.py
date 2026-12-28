@@ -1196,10 +1196,25 @@ def nagai(t):
         z = re.search(r"(?:ありません|ください|ましょう|あります|なります|できます|います|ました|ません|ですか|でした|です|ます)[。？]$", x) if N in m[2] else None   # 終わりのひとまとまりは短く（2026-12-28。長いと、最後の行だけ早く折れる）
         if z:
             k = z.start() if len(z[0]) > 3 else z.start() - 1
+            # ことばの頭まで戻す（「催／しです」「書／きます」「行わ／れます」と、ことばの途中で切らない。2026-12-28）
+            g = re.search(r"(?:(?<![一-龥々])[一-龥々]{1,6}[ぁ-ん]{0,4}|[一-龥々]{1,2}[ぁ-ん]{1,4}|(?<=[をにはがもで、])[ぁ-ん]{2,5}|(?<![ァ-ヴー])[ァ-ヴー]{2,6})$", x[:z.start()])
+            if g and not re.search(r"[てで、。]$", g[0]) and len(x) - g.start() <= 9 and not z[0].startswith("ください"):
+                k = g.start()
+                if k and x[k-1] in "おご":
+                    k -= 1
+            elif k < z.start() and re.search(r"[てで、。]$", x[:z.start()]):
+                k = z.start()
+            if 0 < k < z.start() and re.match(r"[ァ-ヴー]{2}", x[k-1:k+1]):   # カタカナのことばの途中では切らない（長いことばは、その後ろで切る）
+                k = z.start()
+            if k and x[k-1] in "0123456789" and not x[k].isdigit():   # 数と単位を分けない（「徒歩1分です」）
+                k -= 1
         else:
             n, w = (3, 6) if N in m[2] else (4, 10)   # 短い文は、ことばの途中で折らない
             k = [i for i in bunsetsu.wakeru(x) if n <= len(x) - i <= w and x[i] not in "のをにはがでとへもや"]
             k = k[-1] if k else x.rfind("、") + 1 if 3 <= len(x) - x.rfind("、") - 1 <= w else len(x) - (4 if N in m[2] else 6)
+        q = re.match(r"[ァ-ヴー]+", x[k:]) if k and re.match(r"[ァ-ヴー]", x[k-1]) else None   # カタカナのことばの途中（「ライトアッ／プされます」）は、その後ろで切る
+        if q and len(x) - k - q.end() >= 3:
+            k += q.end()
         while k > 0 and x[k] in "0123456789,.〜" and x[k-1] in "0123456789,.〜":   # 数の途中で分けない（「5,500円」）
             k -= 1
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]

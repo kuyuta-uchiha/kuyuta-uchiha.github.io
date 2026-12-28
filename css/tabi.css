@@ -64,7 +64,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-yoru h2,.tb-yoru p{color:inherit;}
 .tb-yoru::after{content:"";position:absolute;inset:180px 0 0;pointer-events:none;background:radial-gradient(ellipse min(420px,70%) 46% at 50% 78%,rgba(240,190,110,.17),transparent);}
 .tb-yoru-e{position:relative;display:flex;justify-content:center;padding:26px 0 84px;}
-.tb-yoru-g{position:relative;flex:none;display:block;}.tb-akari{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;}
+.tb-yoru-g{position:relative;flex:none;display:block;}.tb-akari{position:absolute;inset:0;width:100%;height:100%;overflow:visible;mix-blend-mode:screen;}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.tb-akari{animation:tomoru linear both;animation-timeline:view();animation-range:entry 60% cover 48%;}}}@keyframes tomoru{from{opacity:0;}to{opacity:1;}}
 .tb-yoru-e img{display:block;width:auto;height:clamp(290px,40svh,360px);filter:invert(1) sepia(.35) brightness(.92);mix-blend-mode:screen;}
 .tb-yoru-e span{position:absolute;right:28px;bottom:26px;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#d9c6ad;}
@@ -275,3 +275,11 @@ main.tabi .yu .tb-iro.hi{bottom:88px;}
 .tb-tobira .tb-chi{left:auto;right:20px;top:calc(64px + var(--yo,8) * var(--pi,18px));line-height:1.2;}
 .tb-tobira .tb-yomi,.tb-tobira .tb-chi{letter-spacing:calc(var(--pi,18px) - 15px);}
 @media(min-width:900px){.tb-tobira .tb-yomi,.tb-tobira .tb-chi{font-size:16px;letter-spacing:3px;}.tb-tobira .tb-chi{right:34px;top:calc(98px + var(--yo,8) * 19px);}}
+/* 夜の絵の題の下に、「絵はイメージ」を行を分けて置く */
+.tb-yoru-e span small{display:block;font-size:15px;letter-spacing:.04em;text-align:right;}.tb-yoru-e span{text-align:right;}
+/* 扉の線画の濃さをそろえる（絵は変えず、見え方だけ。線の暗さを測って、まん中の町に寄せた。2026-12-28）。夜の場面はそのまま */
+.tb-tobira .onsen-fig img[src*="-kusatsu."]{opacity:.68;}
+.tb-tobira .onsen-fig img:is([src*="-toyako."],[src*="-hoshi."]){opacity:.8;}
+.tb-tobira .onsen-fig img:is([src*="-hakone."],[src*="-dokusawa."],[src*="-ginzan."],[src*="-shibu."],[src*="-beppu."],[src*="-takeo."],[src*="-hijiori."]){opacity:.87;}
+/* 左右が四角く切れて見える絵は、はしをうすく消す */
+.tb-tobira .onsen-fig img:is([src*="-shibu."],[src*="-yuhira."],[src*="-sujiyu."],[src*="-awara."],[src*="-namari."]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
