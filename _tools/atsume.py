@@ -6,6 +6,7 @@
 データは _tools/atsume.json の items。ひな形は _tools/atsume_template.html。
 行（gyou）の t（見どころ）と i（いつ・どんな）の数字は、その温泉地のページの本文にあるものだけ。組み立てのときに照合する。
 行き方は iki.json から写すので、書かない。
+丸い絵は、その町の名物の絵になる。記事の話と合わないとき（花火の話に樽、など）は、行に e を足し、img/kei の y-○○ から選ぶ（y-hanabi 花火、y-ashiyu-umi 海辺の足湯、y-yuhi 夕日、y-akari 灯り など）。
 すぐ古くなること（「2027年2月28日まで」「1月は4日が休み」など）は書かない。町のページにまかせ、「出かける前に公式の案内を見てください」とする。
 題名の数は「7か所」と書く（「7選」と書かない）。くらべる記事は「こういう日なら、こちら」と書き、どちらが上かは決めない。
 """
@@ -79,6 +80,8 @@ def check(yz, it):
             if not v.get("moto") or re.sub(r"\s", "", v["moto"]) not in h:
                 errs.append(f"{k}: moto（根拠の文）が、その温泉地のページに無い → {v.get('moto', '')[:50]}")
             errs += [f"{k}: 「{x}」が、その温泉地のページに無い" for x in re.findall(KAZU, v["i"] + v["t"]) if x not in h]
+            if v.get("e") and not os.path.exists(os.path.join(yz.ROOT, "img/kei", v["e"] + ".svg")):
+                errs.append(f"{k}: 丸い絵 {v['e']} が、img/kei に無い")
             if len(v["t"]) > 40 or len(v["i"]) > 24:
                 errs.append(f"{k}: t は40字まで、i は24字まで（今 {len(v['t'])}字と {len(v['i'])}字）")
     # よくある質問と本文の数字も、載せた温泉地のどれかのページにあること（件数の数字は除く）

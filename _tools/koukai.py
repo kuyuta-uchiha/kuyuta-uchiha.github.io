@@ -18,7 +18,7 @@ import re
 import sys
 
 YOTEI = "_tools/yotei.json"
-MOTO = {f"_tools/{k}.json" for k in ("tabi", "iki", "sugoshi", "fuyu", "quiz")}
+MOTO = {f"_tools/{k}.json" for k in ("tabi", "iki", "sugoshi", "fuyu", "quiz", "atsume", "hikaku")}
 TAG = re.compile(r"<[^>]+>")
 
 
