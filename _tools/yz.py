@@ -537,7 +537,7 @@ ONSEN_E = {
     "namerikawa": "滝と、一軒宿",
     "semi": "岩かげの湯けむり",
     "aone": "雪の灯ろう",
-    "nakanosawa": "こけしの里",
+    "nakanosawa": "窓辺のこけし",
     "hinoemata": "村の歌舞伎の舞台",
     "takayu": "石段の上の薬師堂",
     "oigami": "吹割の滝",
