@@ -565,7 +565,7 @@ ONSEN_E = {
     "akiu": "秋保大滝",
     "asamushi": "足湯と、夕日の島",
     "kakeyu": "湯を教える鹿",
-    "sakunami": "川へおりる階段",
+    "sakunami": "階段の先の岩風呂",
     "shimobe": "川をながめるほうとう",
     "tsukioka": "和傘のあかりと足湯",
     "yudanaka": "湯に入るサル",
