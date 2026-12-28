@@ -257,7 +257,7 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 .ittou-1paku{display:block;width:100%;max-width:340px;box-sizing:border-box;font:inherit;font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#f7f1e8;border:1.5px solid var(--ink);border-radius:2px;min-height:56px;margin:18px 0 0;cursor:pointer;}
 .ittou-1paku[hidden]{display:none;}
 /* 2回目からは、一言とボタンが上の写真に出ているので、札では絵と、あしたの町だけにする */
-.mata .hero-title,.mata .hero-q,.mata .hero-kyou,.mata .hero-michi a{text-shadow:none;}.mata #ittou1,.mata #ittouLine,.mata #ittouSrc{display:none;}
+.mata .hero-title,.mata .hero-q,.mata .hero-kyou,.mata .hero-michi a{text-shadow:none;}.mata #ittou1,.mata #ittouLine{display:none;}
 .ittou-asu{font-size:17px;line-height:1.85;margin-top:14px;}.ittou-asu a{color:#1c1008;text-underline-offset:5px;}
 .ittou-1paku+.ittou-btn{margin-top:10px;}
 .ittou-btn,.kq-btn,.mame-link{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:54px;margin-top:18px;padding:8px 20px;box-sizing:border-box;background:#fff;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;}
@@ -595,11 +595,10 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(247,2
 <section id="today">
   <p class="nokoshi" id="nokoshi" hidden></p>
   <div class="ittou" id="ittou" hidden>
-    <h2 class="ittou-label">今日の一湯<small>毎日かわります</small></h2>
+    <h2 class="ittou-label">今日の一湯</h2>
     <img class="ittou-e" id="ittouE" alt="" width="780" height="480" hidden>
     <p class="ittou-name"><span id="ittouName"></span><small id="ittouPref"></small></p>
     <p class="ittou-line" id="ittouLine"></p>
-    <p class="ittou-src" id="ittouSrc"></p>
     <button type="button" class="ittou-1paku" id="ittou1" hidden>1泊2日の過ごし方を見る</button>
     <a class="ittou-btn" id="ittouBtn" href="onsen-list.html">町のページを読む　→</a>
   </div>
@@ -710,7 +709,7 @@ const ITTOU=[
       el.appendChild(s);});
   };
   $('ittouName').textContent=t.n;$('ittouPref').textContent=t.p;
-  yzBun($('ittouLine'),t.l);$('ittouSrc').textContent='参考: '+t.s;
+  yzBun($('ittouLine'),t.l);document.addEventListener('DOMContentLoaded',()=>{const c=$('ittouSrc');c.textContent='今日の一湯（'+t.n+'）の参考: '+t.s;c.hidden=false;});
   {const g=$('ittouE');g.src=t.e?'img/hero-sp/'+t.u.slice(0,-5)+'.webp':'img/kei/'+t.u.slice(0,-5)+'.svg';g.classList.toggle('maru',!t.e);g.loading='lazy';g.hidden=false;}
   const b=$('ittouBtn');b.href=t.u;b.setAttribute('aria-label',t.n+'のページを見る');
   b.addEventListener('click',()=>{if(window.gtag)gtag('event','ittou_click',{item_id:t.n});});
@@ -846,6 +845,7 @@ const TRIVIA=[
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;"><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">環境省 自然環境局長通知<wbr class="m"><span class="ow">（入浴の</span><wbr class="m">注意などの基準、<wbr class="m">平成26年）</a></li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;"><a href="https://www.env.go.jp/nature/onsen/pdf/2-5_p_14.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">環境省<wbr class="m"><span class="ow">「鉱泉分析法指針</span><wbr class="m"><span class="ow">（平成26年改訂）」PDF</span></a></li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;"><a href="https://www.spa.or.jp/onsen/501/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">日本温泉協会<wbr class="m"><span class="ow">「温泉の</span><wbr class="m">泉質のいろいろ」</a></li>
+      <li id="ittouSrc" style="font-size:15px;color:#5a3e1a;line-height:1.8;" hidden></li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;">温泉地ごとの<wbr class="m">出典は、<wbr class="m">それぞれの<wbr class="m">ページに<wbr class="m">載せています</li>
       <li style="font-size:15px;color:#5a3e1a;line-height:1.8;">豆知識は、<a href="articles/#senshitsu" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">泉質の解説</a>に出典つきで<wbr class="m">載せた<wbr class="m">内容から<wbr class="m">作っています</li>
     </ul>

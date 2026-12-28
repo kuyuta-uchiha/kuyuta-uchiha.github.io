@@ -557,3 +557,48 @@ footer:has(.ft-links) .ft-copy{font-weight:400;letter-spacing:.04em;color:rgba(2
 @media(max-width:800px){footer:has(.ft-links){padding-left:6vw!important;padding-right:6vw!important;}}@media(min-width:801px){.kisetsu .kisetsu-s{max-width:none;}}
 /* 一覧の、大きい線画の行。同じ形の行が続くので、ところどころで一息つく（2026-12-28。どの町かは _tools/yz.py の LIST_OO） */
 .oo-e{display:block;flex:0 0 100%;margin:14px 0 12px;}.oo-e img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;mix-blend-mode:multiply;}.oo-e small{display:block;max-width:440px;margin:4px auto 0;font-size:15px;font-weight:400;color:#5a3e1a;text-align:right;}
+/* ==== 余白（2026-12-28 本人「余白とるだけでモダンになる」「全画面でそう感じる」）====
+   文字を削らず、間をあける。考え方は1つ: かたまりの中は近く、かたまりとかたまりの間は、これまでの1.4〜1.6倍。
+   行の並び（一覧・表・質問・リンク）は、上下のあきを同じにする。 */
+/* トップ */
+#today{padding-top:72px;padding-bottom:72px;}#today .ittou,#today .kq{padding:44px 24px 56px;}
+#today .ittou-label{margin-bottom:28px;}#today .ittou-e{margin:0 auto 40px;}#today .ittou-name{margin-bottom:16px;}#today .ittou-line,#today .mame-body,#today .kq-q{line-height:2;}
+#today .ittou-1paku{margin-top:40px;}#today .ittou-btn,#today #kq .kq-btn,#today .mame-link{margin-top:28px;}#today .ittou-asu{margin-top:28px;}
+#today #ittou:not([hidden]):has(+#kq:not([hidden])),#today #kq:has(+#mame:not([hidden])){padding-bottom:60px;}#today #ittou+#kq,#today #kq+#mame{padding-top:0;}#today #ittou+#kq::before,#today #kq+#mame::before{margin-bottom:60px;}
+#shumatsu{padding-top:72px;padding-bottom:88px;}#ittouSrc{word-break:auto-phrase;text-wrap:pretty;}
+html body .kisetsu h3{margin-bottom:14px;}html body .kisetsu .kisetsu-s{margin-bottom:36px;}html body .kisetsu li a{padding:36px 0;}html body .kisetsu li b{margin-bottom:12px;}html body .kisetsu li a>span{line-height:1.9;}
+html body .kisetsu li .kj{margin-top:12px;}html body .kisetsu li .kj+.kj{margin-top:2px;}html body .kisetsu .kisetsu-m{margin-top:32px;}
+/* 一覧 */
+html body .list-atama{padding-bottom:40px;}html body .filters{margin-bottom:56px;}html body .region-block{margin-bottom:112px;}html body .region-hd{margin-bottom:32px;}html body .region-block .pref-sub{padding-top:64px;}html body .region-block .region-hd+.pref-sub,html body .region-block .ken-tobu+.pref-sub{padding-top:20px;}html body .region-block .pref-sub+.list-row.ari{padding-top:12px;}
+html body .list-row.ari{padding-top:30px;padding-bottom:30px;}html body .list-row .list-t{margin-top:12px;line-height:1.95;}
+html body .page-hero{padding-bottom:56px;}html body section.art-body:not(.art-hero),html body .page-hero~main.art-body{padding-top:64px;}html body .art-body>h2{margin-bottom:16px;}
+html body .art-body>a.art-item{padding-top:38px;padding-bottom:38px;}html body .art-item .art-item-desc{padding-top:14px;}
+/* 質問・クイズ */
+html body .faq-main>.cat-filters{margin-bottom:64px;}html body .faq-main .faq-section{margin-bottom:96px;}html body .faq-section>.faq-section-title{margin-bottom:28px;}html body .faq-section>details{margin-bottom:14px;}html body .faq-section>details>summary{padding-top:23px;padding-bottom:23px;}
+html body .faq-list>.faq-item{padding-top:40px;padding-bottom:40px;}html body .faq-item>.faq-q{margin-bottom:20px;}
+html body .qz-q{margin-bottom:16px;}html body .qz-choices{margin-top:28px;}html body .qz-choices>.qz-btn,html body .tb-s>.kq-c>button{padding-top:18px;padding-bottom:18px;}html body .qz-yu{margin-top:44px;}
+/* 読みもの */
+html body main.art-body{padding-top:60px;}html body .art-body>.art-points{padding-top:30px;padding-bottom:30px;margin-bottom:88px;}html body .art-points>li{padding-top:11px;padding-bottom:11px;}
+html body .art-body>.art-section{margin-bottom:88px;}html body .art-body>.art-section:not(:first-of-type){padding-top:80px;}html body .art-section>.art-h2{margin-bottom:40px;}
+html body .art-table td{padding-top:16px;padding-bottom:16px;}
+@media(max-width:800px){html body .art-table-3 td{padding-top:6px;padding-bottom:26px;}html body .art-table-3 td:first-child{padding-top:24px;padding-bottom:0;}}html body .hk-d>summary{padding-top:23px;padding-bottom:23px;}
+html body .nigori>li{padding-top:27px;padding-bottom:27px;}html body .sen-list>a{padding-top:14px;padding-bottom:14px;}
+html body .art-related{padding-top:64px;padding-bottom:64px;}html body .art-related-links>.art-related-link{padding-top:19px;padding-bottom:19px;}
+html body .art-cta{padding-top:72px;padding-bottom:72px;}html body .art-cta-in>.art-cta-title{margin-bottom:32px;}html body .art-refs{padding-top:56px!important;padding-bottom:56px!important;}html body .art-refs-label{margin-bottom:24px;}
+html body .tm-iri>.tm-iri-b{margin-top:22px;}html body .nigori.dn .dn-t{margin-bottom:12px;}html body .yu-hajime>li{padding-top:24px;padding-bottom:24px;}html body .art-body>.yu-h{margin-bottom:20px;}
+html body .art-section>.mikata{padding-top:28px;padding-bottom:28px;}html body .art-section .te-list>.te-item{margin-bottom:88px;}html body .te-item>.te-ttl{margin-bottom:22px;}html body .te-item>.te-txt{margin-top:22px;}html body .motto>details>summary{padding-top:25px;padding-bottom:25px;}
+/* 温泉地のページ */
+html body .tb-s>.tb-l{margin-bottom:28px;}html body .tb-s>.tb-kun{margin-top:60px;}html body .tb-s>.tb-kazu{margin-top:56px;}html body .tb-kazu>div{padding-top:28px;}@media(max-width:800px){html body .tb-kazu>div+div{margin-top:12px;}}html body .tb-kazu>div>span{margin-top:12px;}
+html body .tb-s>.tb-aji{margin-top:72px;padding-top:32px;}html body .tb-aji>p:first-child{margin-bottom:20px;}html body .tb-aji>.tb-ajib{margin-top:20px;}
+html body .sq-card{padding-top:30px;padding-bottom:30px;}html body .sq-card>.sq-row{margin-bottom:34px;}html body .sq-row>.sq-k{margin-bottom:10px;}html body .sq-card>.yu-osu{margin-top:28px;padding-top:30px;}
+html body .yz-iki>.tb-michi{margin-bottom:56px;}html body .yz-iki>.iki-d{margin-bottom:96px;}html body .yz-iki .iki-yado .iki-yado-s{margin:12px 0 28px;}html body .iki-yado-l>.booking-link{padding-top:11px;padding-bottom:11px;}
+html body .iki-yado>.iki-koko{margin-top:44px;padding-top:32px;}html body .iki-yado>.iki-yado-k{margin-top:28px;}html body .iki-yado-k>a{margin-top:14px;}html body .yz-iki>.booking-hoka{margin-top:32px;}
+html body .tb-motto .tb-d>summary{padding-top:22px;padding-bottom:22px;}
+@media(min-width:801px){#today .ittou,#today .kq{padding:56px 56px 64px;}}
+@media(min-width:801px){html body .art-table-3 td:first-child{white-space:nowrap;}}
+/* ゆりこの指摘（2026-12-28）: 夜の場面の前後はあきすぎ、泉質の札は詰まりすぎ、「今週末」の下のリンク3つは近くにまとめる */
+html body #shumatsu .kisetsu>.kisetsu-m{margin-top:4px;}
+@media(max-width:800px){#types .kan-grid{margin-top:44px;margin-bottom:40px;row-gap:48px;}
+html body .tb-hi:has(+.tb-yoru)>.tb-s:last-child{padding-bottom:36px;}html body .tabi>.tb-yoru:not(.asa)>.tb-s{padding-top:210px;}html body .tabi>.tb-yoru:not(.asa):not(:has(+.tb-yoru.asa)){padding-bottom:190px;}html body .tabi>.tb-yoru+.tb-s{padding-top:44px;}}
+/* 原の指摘（2026-12-28）: 見出しは、自分の中身のほうへ寄せる */
+html body .faq-list>.faq-item:first-child{padding-top:0;}
