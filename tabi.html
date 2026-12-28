@@ -27,18 +27,16 @@
 /* ゆずかんくんの旅（2026-12-28）。このページだけの部品。色と字は css/iro.css・css/yomimono.css */
 .kt [hidden]{display:none!important;}
 .kt-ima{margin:0 0 4px;font-size:16px!important;line-height:1.8;color:#5a3e1a;}
-.art-hero{padding-top:20px!important;padding-bottom:28px!important;}.art-body.kt{padding-top:0!important;}#ktShita{padding:20px 0 64px;}
-.kt-map{position:relative;margin:0 calc(50% - 50vw);background:#e9eeec;overflow:hidden;scroll-margin-top:64px;}.kt-map .o{display:block;width:100%;height:300px;}
+.art-hero{padding-top:14px!important;padding-bottom:20px!important;}.art-hero .art-hero-title{margin-bottom:12px!important;}.art-body.kt{padding-top:0!important;}#ktShita{padding:18px 0 64px;}
+.kt-map{position:relative;margin:0 calc(50% - 50vw);background:#e9eeec;overflow:hidden;scroll-margin-top:64px;}.kt-map .o{display:block;width:100%;height:250px;}
 .kt-map .mini{position:absolute;top:12px;right:12px;width:76px;height:82px;box-sizing:border-box;padding:5px;background:#f7f1e8;border:1px solid rgba(28,16,8,.16);}
 .kt .kt-shu{position:absolute;top:12px;left:12px;margin:0;padding:5px 12px;background:#f7f1e8;border:1px solid rgba(28,16,8,.16);font-size:16px;font-weight:500;line-height:1.6;letter-spacing:.06em;color:#1c1008;}
 .kt-map .n{font-family:inherit;font-weight:500;fill:#1c1008;stroke:#f3ead9;paint-order:stroke;stroke-linejoin:round;}.kt-map .nn{transition:opacity .4s;}
 /* 立ち止まっている間、ときどき小さく「ぴょこ」と跳ねる（2026-12-28 本人。「ふわふわ」は無し）。歩いている間は毎こま描き直すので、この動きは出ない */
 .kt-map image{transform-box:fill-box;animation:kt-pyoko 1.8s infinite;}@keyframes kt-pyoko{0%,22%,100%{transform:none;animation-timing-function:ease-out;}11%{transform:translateY(-9%);animation-timing-function:ease-in;}}
-@media(min-width:760px){.kt-map{margin:0;}.kt-map .o{height:440px;}.kt-map .mini{width:110px;height:119px;}}
+@media(min-width:760px){.kt-map{margin:0;}.kt-map .o{height:380px;}.kt-map .mini{width:110px;height:119px;}}
 .kt-e{display:block;width:100%;height:auto;aspect-ratio:1100/678;object-fit:contain;margin:0 0 28px;}
-#ktShita>*,.kt-hiku .kt-ima,.kt-hiku h2,.kt-hiku .kt-p{transition:opacity .5s;}#ktShita.kt-aruki>:not(.kt-hiku){opacity:0;}#ktShita.kt-aruki .kt-ima,#ktShita.kt-aruki h2,#ktShita.kt-aruki .kt-p{display:none;}
-.kt-btn.tatamu{overflow:hidden;pointer-events:none;animation:kt-tatamu .45s ease-in-out both;}@keyframes kt-tatamu{to{min-height:0;height:0;padding-top:0;padding-bottom:0;margin-bottom:-16px;border-width:0;opacity:0;}}
-.kt .kt-btn[hidden]+.kt-hiku{margin-top:12px;}
+#ktShita>*{transition:opacity .5s;}#ktShita.kt-aruki>:not(.kt-erabu){opacity:0;}
 .kt h2.kt-n{margin:0;padding:0;border:0;font-size:26px;font-weight:500;letter-spacing:.06em;line-height:1.5;color:#1c1008;}
 .kt h2.kt-n:focus{outline:none;}
 .kt .kt-p{margin:0;font-size:15px;color:#5a3e1a;}
@@ -50,21 +48,18 @@
 .kt-fuda{flex:none;box-sizing:border-box;width:86px;height:132px;padding-top:20px;border:1.5px solid #1c1008;border-radius:6px;background:#f7f1e8;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:26px;font-weight:500;letter-spacing:.14em;color:#1c1008;position:relative;}
 .kt-fuda::before{content:"";position:absolute;top:10px;left:50%;width:9px;height:9px;margin-left:-6px;border:1.5px solid #1c1008;border-radius:50%;background:#fff;}
 .kt-fuda.ura{color:#7a6648;}
-/* 旅ふだの束。引くと、3枚が混ざり、1枚が上へ抜けて、返る（2026-12-28 本人「なんか動きが欲しい」） */
-.kt-taba{position:relative;flex:none;width:86px;height:132px;perspective:700px;}.kt-taba i{position:absolute;inset:0;opacity:0;font-style:normal;}
-.kt-taba.aru i{opacity:1;}.kt-taba.aru i:nth-child(1){transform:rotate(-5deg);}.kt-taba.aru i:nth-child(2){transform:rotate(4deg);}
-.kt-taba.hiku i:nth-child(1){animation:kt-maze1 2s ease-in-out both;}.kt-taba.hiku i:nth-child(2){animation:kt-maze2 2s ease-in-out both;}.kt-taba.hiku #ktFuda{animation:kt-nuku 2s ease-in-out both;}
-/* 右の札が大きく出て、いちばん前へ入れ替わる。左の札は少しだけ動く */
-@keyframes kt-maze1{0%,34%{opacity:1;transform:rotate(-5deg);}17%{opacity:1;transform:translateX(-13px) rotate(-7deg);}50%{opacity:1;transform:none;}66%,100%{opacity:0;transform:none;}}
-@keyframes kt-maze2{0%{opacity:1;transform:rotate(4deg);z-index:0;}17%{opacity:1;transform:translateX(74px) rotate(9deg);z-index:0;}17.1%{z-index:3;}36%,50%{opacity:1;transform:none;z-index:3;}66%,100%{opacity:0;transform:none;z-index:3;}}
-@keyframes kt-nuku{0%,36%{transform:none;}54%,58%{transform:translateY(-26px);}70%{transform:translateY(-26px) rotateY(90deg);}82%,86%{transform:translateY(-26px);}100%{transform:none;}}
+/* 裏返しの札が3枚。中身は一歩・二歩・三歩がばらばら。好きな1枚を選ぶ（2026-12-28 本人の案） */
+.kt .kt-eb{margin:0 0 14px;font-size:17px;font-weight:500;line-height:1.7;text-align:center;color:#1c1008;}
+.kt-san{display:flex;justify-content:center;gap:20px;}.kt-san button{padding:0;border:0;background:none;font:inherit;border-radius:6px;cursor:pointer;perspective:700px;transition:opacity .5s,transform .25s;}.kt-san .kt-fuda{width:88px;height:122px;font-size:23px;}
+@media(hover:hover){.kt-san button:not(:disabled):hover{transform:translateY(-5px);}}.kt-san button:disabled{cursor:default;}
+.kt-san .kaesu{animation:kt-kaesu .8s ease-in-out both;}.kt-san .hoka{opacity:.62;}.kt-san .hoka .kaesu{animation-duration:.6s;}
+@keyframes kt-kaesu{50%{transform:translateY(-12px) rotateY(90deg);}100%{transform:none;}}
 .kt .kt-hiku p{margin:0;}.kt .kt-ht{margin-top:8px!important;font-size:16px;line-height:1.8;color:#1c1008;}
-.kt-btn{display:block;width:100%;min-height:58px;padding:8px 16px;background:#1c1008;color:#fff;border:1.5px solid #1c1008;font-family:inherit;font-size:17px;font-weight:500;letter-spacing:.14em;cursor:pointer;}
 .kt .kt-asu{margin:0 0 28px;font-size:18px;font-weight:500;line-height:1.9;color:#1c1008;}
 .kt .kt-ato{margin:0;padding:20px 22px;background:#f7f1e8;font-size:17px;line-height:2;color:#1c1008;}
 .kt-owari{margin:44px 0 48px;}.kt .kt-om{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.8;color:#1c1008;}.kt .kt-os{margin:0 0 24px;font-size:16px;line-height:1.9;color:#5a3e1a;}
 .kt-owari svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;}.kt-owari path{fill:none;stroke:#5a3e1a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}.kt-owari #ktOl{fill:#e6dcc6;stroke:none;}.kt-owari circle{fill:#1c1008;}
-@media(prefers-reduced-motion:reduce){.kt-taba.hiku i,.kt-taba.hiku #ktFuda,.kt-btn.tatamu,.kt-map image{animation:none;}#ktShita>*,.kt-map .nn{transition:none;}}
+@media(prefers-reduced-motion:reduce){.kt-san .kaesu,.kt-map image{animation:none;}#ktShita>*,.kt-map .nn{transition:none;}}
 </style>
 <link rel="stylesheet" href="/css/yomimono.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
@@ -93,9 +88,10 @@
   <div id="ktZen" hidden>
   <div class="kt-map" id="ktMap" role="img" aria-label="日本地図"><svg class="o" id="ktO" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="ktL" vector-effect="non-scaling-stroke" fill="#f3ead9" stroke="#cdbfa6" stroke-linejoin="round"/><g id="ktG"></g></svg><svg class="mini" id="ktM" viewBox="0 0 1000 1091" aria-hidden="true"></svg><p class="kt-shu" id="ktShu"></p></div>
   <div id="ktShita">
-    <button type="button" class="kt-btn" id="ktHiku">今日の旅ふだを引く</button>
-    <div class="kt-hiku"><div class="kt-taba aru" id="ktTaba" aria-hidden="true"><i class="kt-fuda ura">旅ふだ</i><i class="kt-fuda ura">旅ふだ</i><div class="kt-fuda ura" id="ktFuda">旅ふだ</div></div>
-      <div><p class="kt-ima" id="ktIma"></p><h2 class="kt-n" id="ktN" tabindex="-1"></h2><p class="kt-p" id="ktP"></p><p class="kt-ht" id="ktHt" role="status"></p></div></div>
+    <div class="kt-erabu" id="ktErabu"><p class="kt-eb" id="ktEb" role="status"></p>
+      <div class="kt-san" id="ktSan"><button type="button" aria-label="左の札を引く"><span class="kt-fuda ura">旅ふだ</span></button><button type="button" aria-label="まん中の札を引く"><span class="kt-fuda ura">旅ふだ</span></button><button type="button" aria-label="右の札を引く"><span class="kt-fuda ura">旅ふだ</span></button></div></div>
+    <div class="kt-hiku"><div class="kt-fuda" id="ktFuda" aria-hidden="true"></div>
+      <div><p class="kt-ima" id="ktIma"></p><h2 class="kt-n" id="ktN" tabindex="-1"></h2><p class="kt-p" id="ktP"></p><p class="kt-ht" id="ktHt"></p></div></div>
     <div class="kt-owari" id="ktOwari" hidden></div>
     <p class="kt-asu" id="ktAsu" hidden></p>
     <p class="kt-ato" id="ktAto" hidden></p>
@@ -142,7 +138,7 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   let S=null,nokoru=true;
   try{S=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
   if(!S||typeof S!=='object'||!MACHI.some(m=>m[0]===S.u))S={u:MACHI[0][0],d:0,k:0,c:0,w:0,m:[]};
-  S.c=+S.c||0;S.w=+S.w||0;S.s=+S.s||0;S.k=Math.min(3,Math.max(0,+S.k||0));S.m=(Array.isArray(S.m)?S.m:[]).filter(u=>MACHI.some(x=>x[0]===u));
+  S.c=+S.c||0;S.w=+S.w||0;S.s=+S.s||0;S.k=Math.min(3,Math.max(0,+S.k||0));S.f=Math.min(3,Math.max(0,+S.f||0));S.m=(Array.isArray(S.m)?S.m:[]).filter(u=>MACHI.some(x=>x[0]===u));
   const ban=u=>MACHI.findIndex(m=>m[0]===u),na=u=>MACHI[ban(u)],link=u=>'<a href='+JSON.stringify('onsen-'+u+'.html')+'>'+na(u)[2]+'</a>';
   const iki=()=>{try{const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
   function nokosuKaku(){$('ktNokosu').textContent=iki().includes(S.u)?'残しました':'行ってみたい湯に残す';}
@@ -180,39 +176,46 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     (function koma(t){if(t0===null)t0=t;const q=Math.min(1,(t-t0)/T),e=q<.5?2*q*q:1-2*(1-q)*(1-q),p=MACHI[a+j],r=MACHI[a+j+1],z=(j+e)/k;
       egaku(p[5]+(r[5]-p[5])*e,p[6]+(r[6]-p[6])*e,w0+(w1-w0)*z,a+j,false,Math.abs(Math.sin(q*Math.PI*3))*7);
       if(q>=1){j++;t0=t;mini(a+j);if(j>=k){chizu();return owari();}}requestAnimationFrame(koma);})(performance.now());}
+  /* 3枚を、ばらばらに置く */
+  let TE=[1,2,3];const SAN=[...$('ktSan').children];
+  function kubaru(){for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TE[i],TE[j]]=[TE[j],TE[i]];}
+    SAN.forEach(b=>{b.disabled=false;b.className='';const f=b.firstElementChild;f.className='kt-fuda ura';f.textContent='旅ふだ';});}
   function fuda(){const zumi=S.d===hi();
-    $('ktTaba').className='kt-taba'+(zumi?'':' aru');$('ktFuda').className='kt-fuda'+(zumi?'':' ura');$('ktFuda').textContent=zumi?HO[S.k]:'旅ふだ';
-    $('ktHt').textContent=zumi?'今日は、'+HO[S.k]+'進みました':'';
-    $('ktHiku').classList.remove('tatamu');$('ktHiku').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
-    const tsugi=ban(S.u)===MACHI.length-1;$('ktHiku').textContent=tsugi?(S.w+2)+'周めの旅ふだを引く':'今日の旅ふだを引く';
+    const tsugi=ban(S.u)===MACHI.length-1;$('ktFuda').hidden=!zumi;$('ktFuda').textContent=HO[S.f||S.k];
+    /* 終点が近くて、札の数より手前で止まった日もある */
+    $('ktHt').textContent=!zumi?'':S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
+    $('ktErabu').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
+    if(!zumi){$('ktEb').innerHTML=(tsugi?(S.w+2)+'周めの旅へ。<br>':'')+'<span class="kt-ku">好きな札を、</span><span class="kt-ku">1枚引いてください</span>';kubaru();}
     if(zumi){const e=ban(S.u),t=[];for(let j=S.k-1;j>0;j--)t.push(MACHI[(e-j+MACHI.length)%MACHI.length][0]);
       $('ktAsu').innerHTML=nokoru?'<span class="kt-ku">'+(tsugi?(S.w+2)+'周めの旅は、':'つづきは、')+'</span><span class="kt-ku">あしたの朝6時から。</span>':'<span class="kt-ku">このブラウザでは、</span><span class="kt-ku">旅の記録を残せません。</span>';
       $('ktAto').hidden=!t.length;$('ktAto').innerHTML='今日、通った町<br>'+t.map(link).join('、');}}
-  function hiku(){
+  function hiku(b){
     /* ほかの画面で先に引いていたら、そちらに合わせる */
     try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.d===hi()&&ban(o.u)>=0){S=Object.assign(S,o);machi();chizu();fuda();return;}}catch(e){}
     if(S.d===hi())return;
-    /* 終点は通りすぎない。のこりが少ないときは、のこりの数まで。終点にいるときは、次の周が始まる */
-    const noko=MACHI.length-1-ban(S.u),k=1+Math.floor(Math.random()*(noko?Math.min(3,noko):3)),i=ban(S.u)+k;$('ktHiku').disabled=true;
-    S.m=S.m.concat(S.u).slice(-6);if(i>=MACHI.length){S.w++;S.s=S.c;}S.u=MACHI[i%MACHI.length][0];S.k=k;S.d=hi();S.c++;
+    /* 終点は通りすぎない。終点にいるときは、次の周が始まる */
+    const n=SAN.indexOf(b),t=TE[n],noko=MACHI.length-1-ban(S.u),k=noko?Math.min(t,noko):t,i=ban(S.u)+k;SAN.forEach(x=>x.disabled=true);
+    S.m=S.m.concat(S.u).slice(-6);if(i>=MACHI.length){S.w++;S.s=S.c;}S.u=MACHI[i%MACHI.length][0];S.k=k;S.f=t;S.d=hi();S.c++;
     try{localStorage.setItem(K,JSON.stringify(S));}catch(e){nokoru=false;}
     if(window.gtag)gtag('event','yufuda',{nichi:S.c});
     const im=new Image();im.src='img/hero-sp/onsen-'+S.u+'.webp';
-    /* 地図を見せて、札を返し、出た数だけ歩いて、着いた町を見せる */
-    const F=$('ktFuda'),B=$('ktShita'),sizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;B.classList.add('kt-aruki');$('ktHiku').classList.add('tatamu');$('ktHt').textContent='';
+    /* 選んだ札が返る → ほかの2枚も返る → 出た数だけ歩く → 着いた町を見せる */
+    const B=$('ktShita'),sizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;B.classList.add('kt-aruki');
     $('ktMap').scrollIntoView({behavior:sizuka?'auto':'smooth',block:'start'});
-    /* 札が真横を向いた時（2秒の70%）に、数へ書きかえる */
-    setTimeout(()=>{$('ktTaba').className='kt-taba hiku';setTimeout(()=>{F.classList.remove('ura');F.textContent=HO[k];},sizuka?0:1400);setTimeout(()=>{$('ktHt').textContent=HO[k]+'、進みます';},sizuka?0:1750);},sizuka?0:350);
+    const kaesu=(x,v,d)=>{const f=x.firstElementChild;f.classList.add('kaesu');setTimeout(()=>{f.classList.remove('ura');f.textContent=HO[v];},sizuka?0:d);};
+    kaesu(b,t,400);
+    setTimeout(()=>SAN.forEach((x,m)=>{if(x!==b){x.classList.add('hoka');kaesu(x,TE[m],300);}}),sizuka?0:1050);
+    setTimeout(()=>{$('ktEb').textContent=k<t?'終点まで、進みます':HO[t]+'。'+k+'か所、進みます';},sizuka?0:850);
     setTimeout(()=>aruku(i-k,k,async()=>{if(im.decode)await Promise.race([im.decode().catch(()=>{}),new Promise(z=>setTimeout(z,2500))]);
-      machi();fuda();B.classList.remove('kt-aruki');$('ktN').focus({preventScroll:true});}),sizuka?500:2750);}
-  $('ktHiku').onclick=hiku;
+      machi();fuda();B.classList.remove('kt-aruki');$('ktN').focus({preventScroll:true});}),sizuka?900:2350);}
+  SAN.forEach(b=>b.onclick=()=>hiku(b));
   $('ktNokosu').onclick=()=>{const a=iki(),i=a.indexOf(S.u);if(i>=0)a.splice(i,1);else a.unshift(S.u);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){}nokosuKaku();};
   MI.innerHTML='<path id="ktMl" fill="#d9c9ab"/><circle id="ktMk" r="44" fill="#1c1008"/>';
   machi();fuda();$('ktZen').hidden=false;chizu();addEventListener('resize',chizu);
   /* 日本の形。読めなくても、道と町は出る */
   fetch('img/nihon.svg').then(r=>r.text()).then(t=>{const d=(t.match(/ d="([^"]+)"/)||[])[1];if(d){$('ktL').setAttribute('d',d);$('ktMl').setAttribute('d',d);if($('ktOl'))$('ktOl').setAttribute('d',d);}}).catch(()=>{});
   /* 開いたまま日をまたいだら、旅ふだを引けるように戻す */
-  let kyou=hi();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hi()!==kyou){kyou=hi();$('ktHiku').disabled=false;fuda();}});
+  let kyou=hi();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hi()!==kyou){kyou=hi();fuda();}});
 })();
 </script>
 </body>
