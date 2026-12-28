@@ -346,7 +346,7 @@ def ki6():
 
 ZU = {f"obi{i}": globals()[f"obi{i}"] for i in range(1, 11)}
 ZU.update({f"ki{i}": globals()[f"ki{i}"] for i in range(1, 7)})
-ZU.update({f"kai{i}": globals()[f"kai{i}"] for i in range(1, 8)})
+ZU.update({f"kai{i}": globals()[f"kai{i}"] for i in range(1, 5)})   # 片ばさみの1〜4番に使う。貝の口は動画にした（2026-12-28）
 ZU.update(kata=kata, erabu1=erabu1, erabu2=erabu2)
 
 
