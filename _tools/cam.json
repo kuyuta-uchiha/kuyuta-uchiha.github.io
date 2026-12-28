@@ -1,0 +1,166 @@
+{
+ "checked": "2026-12-28",
+ "memo": "公式カメラの一覧。映っていることを、その日に開いて確かめたものだけ。支笏湖（休暇村）は工事で停止中、道後温泉本館はメンテナンス中、別所温泉駅は開けないので入れていない",
+ "list": [
+  {
+   "slug": "kusatsu",
+   "m": "湯けむりの上がる、湯畑",
+   "by": "草津温泉観光協会",
+   "u": "https://www.kusatsu-onsen.ne.jp/live/",
+   "h": "",
+   "yoru": 1
+  },
+  {
+   "slug": "ikaho",
+   "m": "石段街",
+   "by": "渋川市",
+   "u": "https://www.city.shibukawa.lg.jp/kankou/000357/000358/p000210.html",
+   "h": "",
+   "yoru": 1
+  },
+  {
+   "slug": "nagato-yumoto",
+   "m": "川ぞいの、恩湯の前",
+   "by": "長門湯本温泉の公式サイト",
+   "u": "https://yumotoonsen.com/topic/youtube/",
+   "h": "朝7時から夜10時まで",
+   "yoru": 1
+  },
+  {
+   "slug": "yudanaka",
+   "m": "湯田中駅の前",
+   "by": "山ノ内町の公式観光サイト",
+   "u": "https://www.info-yamanouchi.net/livecam/",
+   "h": "",
+   "yoru": 1
+  },
+  {
+   "slug": "kurokawa",
+   "m": "旅館組合「風の舎」の前",
+   "by": "南小国町",
+   "u": "https://www.town.minamioguni.lg.jp/webcam/",
+   "h": "地図の6番を押す",
+   "yoru": 1
+  },
+  {
+   "slug": "yugawara",
+   "m": "波のよせる海岸",
+   "by": "湯河原町提供",
+   "u": "https://www.town.yugawara.kanagawa.jp/site/yugawara2211/",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "shibu",
+   "m": "野生のサルがくらす、地獄谷",
+   "by": "地獄谷野猿公苑",
+   "u": "https://jigokudani-yaenkoen.co.jp/livecam2/video.php",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "zao",
+   "m": "ゲレンデと、樹氷高原駅",
+   "by": "蔵王温泉スキー場",
+   "u": "https://zaomountainresort.com/live-camera/",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "niseko",
+   "m": "羊蹄山",
+   "by": "ニセコリゾート観光協会",
+   "u": "https://www.niseko-ta.jp/about/livecamera/",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "asahidake",
+   "m": "ロープウェイの駅から見る、旭岳",
+   "by": "旭岳ロープウェイ",
+   "u": "https://asahidake.hokkaido.jp/ja/",
+   "h": "開いたページの中ほど",
+   "yoru": 0
+  },
+  {
+   "slug": "sounkyo",
+   "m": "黒岳の山頂と、温泉街の方向",
+   "by": "黒岳ロープウェイ",
+   "u": "https://www.rinyu.co.jp/kurodake/",
+   "h": "開いたページの中ほど",
+   "yoru": 0
+  },
+  {
+   "slug": "tokachidake",
+   "m": "十勝岳温泉のまわりの山",
+   "by": "上富良野町",
+   "u": "https://www.town.kamifurano.hokkaido.jp/index.php?id=1685",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "nozawa",
+   "m": "スキー場のゲレンデ",
+   "by": "野沢温泉スキー場",
+   "u": "https://nozawaski.com/winter/course/livecam_map/",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "dokusawa",
+   "m": "諏訪湖。晴れた日は、遠くに富士山",
+   "by": "下諏訪観光協会",
+   "u": "https://shimosuwaonsen.jp/tourism/448/",
+   "h": "開いたページの下のほう",
+   "yoru": 0
+  },
+  {
+   "slug": "okuhida",
+   "m": "新穂高ロープウェイ",
+   "by": "新穂高ロープウェイ",
+   "u": "https://shinhotaka-ropeway.jp/",
+   "h": "開いたページの「ライブカメラ」",
+   "yoru": 0
+  },
+  {
+   "slug": "matsunoyama",
+   "m": "ブナの林「美人林」",
+   "by": "松之山ドットコム",
+   "u": "https://www.matsunoyama.com/live-camera",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "totsukawa",
+   "m": "谷瀬の吊り橋",
+   "by": "十津川村",
+   "u": "https://www.vill.totsukawa.lg.jp/livecamera/",
+   "h": "地図から選ぶ",
+   "yoru": 0
+  },
+  {
+   "slug": "ryujin",
+   "m": "護摩壇山のあたりの、山の道",
+   "by": "龍神観光協会",
+   "u": "https://www.ryujin-kanko.jp/access/livecamera/",
+   "h": "",
+   "yoru": 0
+  },
+  {
+   "slug": "iya",
+   "m": "つるで編んだ、かずら橋",
+   "by": "三好市",
+   "u": "https://www.miyoshi.i-tokushima.jp/docs/4207.html",
+   "h": "一覧の「かずら橋」",
+   "yoru": 0
+  },
+  {
+   "slug": "fukiage",
+   "m": "吹上浜",
+   "by": "日置市",
+   "u": "https://www.city.hioki.kagoshima.jp/kouho/home/live-camera.html",
+   "h": "",
+   "yoru": 0
+  }
+ ]
+}

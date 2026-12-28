@@ -1,0 +1,64 @@
+"""「いまの温泉街」（kamera.html）の一覧を、_tools/cam.json から作る。町のページのボタンは iki.py がここの botan を呼ぶ。
+
+カメラの映像や写真は、うちのページに写さない・埋めこまない。公式のページへのリンクだけにする。
+"""
+import json, re
+from html import escape as e
+
+F = "kamera.html"
+
+
+def load(yz):
+    d = json.loads(yz.read("_tools/cam.json"))
+    na = {x["url"][6:-5]: (x["name"], x["pref"]) for x in yz.onsen_entries()}
+    for c in d["list"]:
+        c["n"], c["p"] = na[c["slug"]]
+    return d
+
+
+def _ku(t, k):
+    return "".join(f'<span class="{k}">{e(x)}</span>' for x in re.findall(r"[^、。]+[、。]?", t))
+
+
+def botan(yz, slug):
+    for c in load(yz)["list"]:
+        if c["slug"] == slug:
+            return (f'      <p class="iki-yoyaku iki-cam"><a href="{e(c["u"])}" target="_blank" rel="noopener">公式カメラで、いまの様子を見る</a>'
+                    f'<small><span class="nwx">見えるのは、</span>{_ku(c["m"], "nwx")}<span class="nwx">です。</span><br><span class="nwx">{e(c["by"])}の</span><span class="nwx">ページが開きます。</span></small></p>\n')
+    return ""
+
+
+def _li(c):
+    ku = _ku(c["m"], "km-ku")
+    h = f'<span class="km-ku">（{e(c["h"])}）</span>' if c["h"] else ""
+    return (f'      <li><a class="km-a" href="{e(c["u"])}" target="_blank" rel="noopener"><img class="maru" src="img/kei/s-onsen-{c["slug"]}.svg" alt="" loading="lazy" width="76" height="76">'
+            f'<span class="km-t"><b>{e(c["n"])}<small>{e(c["p"])}</small></b><span class="km-m">{ku}</span><small class="km-by"><span class="km-ku" data-by="{e(c["by"])}">{e(c["by"])}のカメラ</span>{h}</small><span class="km-go">カメラを見る</span></span></a>'
+            f'<a class="km-y" href="onsen-{c["slug"]}.html">{e(c["n"])}を読む</a></li>\n')
+
+
+def data(yz):
+    d = load(yz)
+    y, m, a = map(int, d["checked"].split("-"))
+    out = "\n"
+    for i, t, k in (("kmYoru", ("夜も、", "明かりが見える町"), 1), ("kmHiru", ("昼に見たい、", "山と海と橋"), 0)):
+        out += (f'    <section class="km-g" id="{i}">\n      <h2><span class="km-ku">{t[0]}</span><span class="km-ku">{t[1]}</span></h2>\n      <ul class="km-l">\n'
+                + "".join(_li(c) for c in d["list"] if c["yoru"] == k) + "      </ul>\n    </section>\n")
+    return out + f'    <p class="km-hi">映っていることを確かめた日：{y}年{m}月{a}日</p>\n    '
+
+
+def build(yz):
+    s, d = yz.read(F), data(yz)
+    n = re.sub(r"<!--yz:cam-->.*?<!--/yz:cam-->", lambda _: "<!--yz:cam-->" + d + "<!--/yz:cam-->", s, flags=re.S)
+    if n != s:
+        yz.write(F, n)
+    return len(load(yz)["list"])
+
+
+def lint(yz):
+    er, L = [], load(yz)["list"]
+    s = yz.read(F)
+    er += [f"{F}: {c['n']} のカメラが一覧に無い（yz.py build を動かす）" for c in L if f'href="{e(c["u"])}"' not in s]
+    er += [f"{F}: {c['n']} のリンクが https でない" for c in L if not c["u"].startswith("https://")]
+    if len({c["slug"] for c in L}) != len(L):
+        er.append("_tools/cam.json: 同じ町が2回ある")
+    return er

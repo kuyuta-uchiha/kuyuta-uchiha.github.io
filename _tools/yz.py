@@ -922,7 +922,7 @@ def build_sitemap(hi):
             loc, pr, cf = p, "0.9", "weekly"
         elif p.startswith("onsen-"):
             loc, pr, cf = p, "0.7", "monthly"
-        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html", "quiz.html", "yumeguri.html", "tabi.html", "futari.html"):
+        elif p.startswith("articles/") or p in ("gensen-kakehagashi.html", "faq.html", "about.html", "quiz.html", "yumeguri.html", "tabi.html", "futari.html", "kamera.html"):
             loc, pr, cf = p, "0.8", "monthly"
         else:
             loc, pr, cf = p, "0.3", "yearly"
@@ -1299,6 +1299,8 @@ def build():
     print(f"build: ご当地のゆずかんくん {build_gotochi()} ページ（img/gotochi/ から）")
     build_title_breaks()
     print(f"build: 予約リンクのクリック計測 {build_yoyaku()} ページ")
+    import cam
+    print(f"build: いまの温泉街 {cam.build(sys.modules[__name__])} か所（kamera.html）")
     import futari
     print(f"build: ふたりの診断 {futari.build(sys.modules[__name__])} 温泉地（futari.html）")
     import kun_tabi
@@ -1467,6 +1469,8 @@ def lint():
     ps = pages()
     import card
     errs += card.lint(sys.modules[__name__])
+    import cam
+    errs += cam.lint(sys.modules[__name__])
     import futari
     errs += futari.lint(sys.modules[__name__])
     import kun_tabi

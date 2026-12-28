@@ -1128,6 +1128,12 @@
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
+"page-kamera": {
+"label": "のぞいてみる",
+"name": "いまの温泉街",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "page-yuzukan-kun": {
 "label": "案内役",
 "name": "ゆずかんくん",
