@@ -567,7 +567,7 @@ ONSEN_E = {
     "kakeyu": "湯を教える鹿",
     "sakunami": "川へおりる階段",
     "shimobe": "川をながめるほうとう",
-    "tsukioka": "和傘の町",
+    "tsukioka": "和傘のあかりと足湯",
     "yudanaka": "湯に入るサル",
     "dokusawa": "万治の石仏",
 })
