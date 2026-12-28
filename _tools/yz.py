@@ -513,7 +513,7 @@ ONSEN_E = {
     "totsukawa": "湖のおしどり",
     "toyako": "湖と、島と、花火",
     "jozankei": "湯を出すかっぱ",
-    "sounkyo": "氷の鳥居",
+    "sounkyo": "河原の氷の鳥居",
     "hanamaki": "雪の夜のランタン",
     "iizaka": "電車と共同浴場の町",
     "kinugawa": "渓谷を下る舟",
