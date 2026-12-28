@@ -527,7 +527,7 @@ ONSEN_E = {
     "asahidake": "山をのぞむ、秋の湯",
     "tokachidake": "山をながめる露天",
     "niseko": "森を映す沼",
-    "shikotsu": "古い鉄の橋",
+    "shikotsu": "湖のそばの鉄の橋",
     "yachi": "足もとから湧く湯",
     "sukawa": "雲海と、原の花",
     "amihara": "山の露天風呂",
