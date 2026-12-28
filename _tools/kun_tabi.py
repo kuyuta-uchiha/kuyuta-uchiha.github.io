@@ -1,6 +1,6 @@
 """「ゆずかんくんの旅」（tabi.html）の町の表を、温泉地一覧（onsen-list.html）から作る。手で書かない。
 
-並びは一覧と同じ（北から南）。町のひとことも一覧のもの。新しい事実をこのページだけに書かない。
+並びと地図の上の位置は _tools/michi.json（北から南への一本道）。地図は img/nihon.svg。町のひとことも一覧のもの。新しい事実をこのページだけに書かない。
 記録（localStorage の yz_tabi）は番号でなく町の名前（slug）で残すので、町を足しても旅は続く。
 """
 import json
@@ -16,7 +16,11 @@ def machi(yz):
         g = lambda c: re.search(rf'class="{c}">(.*?)</span>', b).group(1)
         t = [re.sub(r"<[^>]+>", "", x) for x in g("list-t").split("<br>")]
         out.append([m.group(1), m.group(2), re.sub(r"<[^>]+>", "", g("list-name")), re.sub(r"<[^>]+>", "", g("list-pref")), t])
-    return out
+    pos = {k: (x, y) for k, x, y, *_ in json.loads(yz.read("_tools/michi.json"))["R"]}
+    jun = list(pos)
+    # 位置の無い町は、旅の道に入れない（lint が知らせる）。m[5] m[6] 地図の上の位置、m[7] 地図に書く短い名前
+    out = sorted((m for m in out if m[0] in pos), key=lambda m: jun.index(m[0]))
+    return [m + [*pos[m[0]], re.sub("温泉郷|(?<!^)温泉$|鉱泉$", "", m[2]) or m[2]] for m in out]
 
 
 def build(yz):
@@ -28,5 +32,8 @@ def build(yz):
 
 
 def lint(yz):
+    n = len(yz.onsen_entries()) - len(machi(yz))
+    if n:
+        return [f"_tools/michi.json: 旅の道に入っていない温泉地が {n} か所ある（位置を足す）"]
     m = re.search(r"/\*yz:kuntabi\*/(.*?)/\*/yz:kuntabi\*/", yz.read(F), re.S)
     return [] if m and json.loads(m.group(1)) == machi(yz) else [f"{F}: 町の表が温泉地一覧とずれている（yz.py build を動かす）"]
