@@ -1,0 +1,75 @@
+# 自動で公開する係（_tools/koukai.py）。毎朝、日にちの来た直しを入れる。クラウドのAIが枝 claude/koukai-… に原稿を置いたら、受けとって公開する。
+# 検査（文・数字・出典・リンク・画面）を1つでも通らなければ、サイトには何も出さない。通らなかった原稿の枝は、そのまま残る。
+name: koukai
+on:
+  schedule:
+    - cron: "20 19 * * *" # 日本時間 4:20
+  push:
+    branches: ["claude/koukai-*"]
+  workflow_dispatch:
+permissions: {}
+concurrency: koukai
+jobs:
+  koukai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+      - name: 原稿か、日にちの来た直しを入れる
+        id: ire
+        env:
+          EDA: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: |
+          if [ -n "$EDA" ]; then
+            git fetch -q --depth 1 origin "refs/heads/$EDA"
+            git show FETCH_HEAD:koukai.json > "$RUNNER_TEMP/koukai.json"
+            python3 _tools/koukai.py uke "$RUNNER_TEMP/koukai.json"
+          else
+            python3 _tools/koukai.py yotei
+          fi
+      - name: 絵を撮る道具を入れる
+        if: steps.ire.outputs.bun != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm install --silent --no-audit --no-fund --ignore-scripts playwright-core@1.60.0
+          npx playwright-core install --with-deps webkit > "$RUNNER_TEMP/pw.log" 2>&1 || { tail -20 "$RUNNER_TEMP/pw.log"; exit 1; }
+      - name: 組み立てて、検査する
+        if: steps.ire.outputs.bun != ''
+        env:
+          PW: ${{ runner.temp }}/pw/node_modules/playwright-core
+          TZ: Asia/Tokyo
+        run: |
+          python3 _tools/yz.py build > /dev/null
+          python3 _tools/og.py
+          python3 _tools/yz.py all | tee "$RUNNER_TEMP/lint.txt" | tail -5
+          grep -q "エラー 0 " "$RUNNER_TEMP/lint.txt"
+          python3 _tools/koukai.py mita
+          git add -A
+          git diff --cached --name-only | tee "$RUNNER_TEMP/kawatta.txt"
+          if grep -vE '^(onsen-[a-z0-9-]+\.html|articles/[a-z0-9-]+\.html|index\.html|news\.html|quiz\.html|yumeguri\.html|sitemap\.xml|js/[a-z0-9-]+\.js|img/og/[a-z0-9-]+\.jpg|_tools/[a-z_]+\.json)$' "$RUNNER_TEMP/kawatta.txt"; then echo "思わぬファイルが変わった"; exit 1; fi
+          test "$(wc -l < "$RUNNER_TEMP/kawatta.txt")" -le 60
+          node _tools/gamen.js $(grep '\.html$' "$RUNNER_TEMP/kawatta.txt")
+      - name: 公開する
+        if: steps.ire.outputs.bun != ''
+        env:
+          BUN: ${{ steps.ire.outputs.bun }}
+          EDA: ${{ github.event_name == 'push' && github.ref_name || '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "自動の公開: $BUN"
+          git push -q origin HEAD:master
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
+          if [ -n "$EDA" ]; then git push -q origin --delete "refs/heads/$EDA"; fi
+          f=$(grep '\.html$' "$RUNNER_TEMP/kawatta.txt" | head -1)
+          for i in $(seq 1 30); do
+            sleep 15
+            if [ "$(curl -s "https://yuzukan.net/$f?$RANDOM" | md5sum)" = "$(md5sum < "$f")" ]; then echo "本番と一致 $f"; exit 0; fi
+          done
+          echo "本番にまだ出ていない"; exit 1
