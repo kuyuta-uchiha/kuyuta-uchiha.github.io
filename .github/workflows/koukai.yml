@@ -11,7 +11,7 @@ permissions: {}
 concurrency: koukai
 jobs:
   koukai:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # 画面を撮る道具が、これより新しいものに対応していない（2026-12-28）
     timeout-minutes: 20
     permissions:
       contents: write
