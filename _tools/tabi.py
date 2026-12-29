@@ -295,6 +295,9 @@ def _kasanari(yz, s, slug=""):
     m = re.search(r'(<section class="tb-s tb-mon">.*?<b></b>)(.*?)(<br><a href="/quiz.html">.*?</section>)', s, re.S)
     if not m:
         return s
+    if KOTAE.get(slug):   # 問題を差しかえたのに、返す一言が前の問題のまま、を止める（2026-12-29 湯河原で起きた）
+        toi = json.loads(re.search(r'class="tb-mon-q">(\[.*?\])</script>', m[0], re.S)[1])[0]
+        assert toi == KOTAE["_toi"].get(slug), f"{slug}: 町の1問が替わった。_tools/kotae.json の一言を新しい問題に合わせて書き直し、_toi も「{toi}」にする"
     nz = lambda t: re.sub(r"[\s、。・「」『』（）()]", "", html.unescape(re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", "", t)))
     j = s.find('>旅のしたく', m.end())
     shita = nz(s[m.end():j])
@@ -331,7 +334,7 @@ def _kasanari(yz, s, slug=""):
         ato = re.sub(r'<p class="tb-l">(?=' + re.escape(na) + ')', '<p class="tb-l" id="tsuzuki">', s[m.end():], count=1)
         if hito and slug in ("aone", "okudogo", "kinosaki"):   # 下の話に、答えより先の中身が無い町は、案内しない（2026-12-29）
             return s[:m.start()] + m[1] + _ori(yz, hito) + m[3] + s[m.end():]
-        if hito and slug in ("yugawara", "tsukioka", "yamanaka"):   # 答えの話は「この町の味」にある
+        if hito and slug in ("tsukioka", "yamanaka"):   # 答えの話は「この町の味」にある
             na, ato = "この町の味", s[m.end():].replace('<div class="tb-aji', '<div id="tsuzuki" class="tb-aji', 1)
         return s[:m.start()] + m[1] + _ori(yz, "".join(saki)) + '<br><a class="tsuzuki" href="#tsuzuki">' + _ori(yz, f"下の「{na}」で、つづきを読む") + "</a>" + m[3] + ato
     return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
