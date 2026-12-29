@@ -283,4 +283,4 @@ main.tabi .yu .tb-iro.hi{bottom:88px;}
 .tb-tobira .onsen-fig img:is([src*="-toyako."],[src*="-hoshi."]){opacity:.8;}
 .tb-tobira .onsen-fig img:is([src*="-hakone."],[src*="-dokusawa."],[src*="-ginzan."],[src*="-shibu."],[src*="-beppu."],[src*="-takeo."],[src*="-hijiori."]){opacity:.87;}
 /* 左右が四角く切れて見える絵は、はしをうすく消す */
-.tb-tobira .onsen-fig img:is([src*="-shibu."],[src*="-yuhira."],[src*="-sujiyu."],[src*="-awara."],[src*="-namari."]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+.tb-tobira .onsen-fig img:is([src*="-shibu."],[src*="-yuhira."],[src*="-sujiyu."],[src*="-awara."],[src*="-namari."],[src*="-ginzan."],[src*="-kinosaki."]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}

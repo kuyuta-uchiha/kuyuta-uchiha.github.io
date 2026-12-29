@@ -1213,7 +1213,7 @@ def nagai(t):
     t = re.sub(r"(<p(?: [^>]*)?>)((?:(?!</?p\b)[\s\S])*?)(</p>)", f, t)
     import bunsetsu
     N = "\u2063"   # 40字より長い段落の終わりの、かりの印（終わりに外す）
-    t = re.sub(r"<p( [^>]*)?>((?:(?!</?p\b)[\s\S])*?)</p>", lambda m: m[0] if re.search("lead|desc", m[1] or "") or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 40 else m[0][:-4].replace('<i class="tb-ma">', N + '<i class="tb-ma">') + N + "</p>", t)   # 段落の途中の一息（tb-ma）の手前も、終わりと同じ
+    t = re.sub(r"<p( [^>]*)?>((?:(?!</?p\b)[\s\S])*?)</p>", lambda m: m[0] if re.search("lead|desc", m[1] or "") or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 40 else m[0][:-4].replace('<i class="tb-ma">', N + '<i class="tb-ma">').replace('<span class="tb-chu">', N + '<span class="tb-chu">') + N + "</p>", t)   # 段落の途中の一息（tb-ma）の手前も、終わりと同じ
 
     def owari(m):   # 折り目の印の無い文は、最後のひとまとまりを折らない（最後の1〜2文字だけが次の行に落ちないように）
         x = m[1]
@@ -1269,7 +1269,7 @@ def nagai(t):
             k -= 1
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]
     t = re.sub(r'(<wbr class="m">)([^<>]{3,10}、)<wbr class="m">([^<>]{1,4}。)(</li>)', r'\1<span class="owx">\2\3</span>\4', t)
-    t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>|<span></span>)*\s*\u2063?(?:</(?:p|li)>|<i class=\"tb-ma\">))", owari, t).replace(N, "")
+    t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>|<span></span>)*\s*\u2063?(?:</(?:p|li)>|<i class=\"tb-ma\">|<span class=\"tb-chu\">))", owari, t).replace(N, "")
     t = re.sub(r"(?<=[^<>]{12})(ください|(?:[一-龥][ぁ-ん]?|し)ます|(?<!日)です)(</li>)", r'<span class="owx">\1</span>\2', t)
 
     def kakko(m):   # Safari は、折り目の印の無い文で、開きかっこのすぐ後ろを折ることがある（2026-12-27 全ページで48か所）

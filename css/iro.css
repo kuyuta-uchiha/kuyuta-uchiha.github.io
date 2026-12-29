@@ -722,3 +722,6 @@ html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:
 .tabi .tb-aji .tb-ajik,#ippaku .tb-ajik{margin:14px 0 0;font-size:15px;line-height:1.9;letter-spacing:0;color:#5a3e1a;}#ippaku .tb-aji.ari>.tb-ajik{grid-column:1/-1;}
 /* 決めたあとのまとめ。見出しの下に添える1文 */
 #ipKimeta dd .ip-soe{font-size:16px;line-height:1.85;font-weight:500;color:#5a3e1a;margin:6px 0 0;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}#ipKimeta dd .ip-soe .jk{font-style:normal;}
+.michi-a{display:inline-block;margin-top:6px;padding:4px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:5px;}
+.sen-hoka summary::after{content:"＋";margin-left:10px;display:inline-block;text-decoration:none;}.sen-hoka[open]>summary::after{content:"−";}
+.art-section .sen-hoka:not(.tb-d *)>summary{display:block;padding:10px 0;line-height:28px;}

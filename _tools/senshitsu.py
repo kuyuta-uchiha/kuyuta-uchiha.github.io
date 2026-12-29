@@ -90,7 +90,7 @@ def article(yz, data, it, onsens, tpl):
                 f'    <ul class="nigori">{gyo}</ul>\n'
                 + (f'    <details class="sen-hoka"><summary>ほかの{len(nokori)}か所の名前を見る</summary><div class="sen-list">{chips}</div></details>\n' if nokori else "")
                 + "".join(f'    <a class="sen-michi" href="{q}.html">{e(kura[q])}</a>\n' for q in it.get("kuraberu", []))
-                + f'    <a class="sen-michi" href="../onsen-list.html?type={e(name)}">{e(name)}の温泉地を、一覧からえらぶ</a>\n'
+                + f'    <a class="sen-michi" href="../onsen-list.html?type={e(name)}">{e(name)}の温泉地を、一覧から選ぶ</a>\n'
                 '    <p class="art-small">同じ温泉地でも、源泉や施設によって泉質は異なります。くわしくは各ページと、入浴先の温泉分析書をご確認ください。</p>')
     else:
         mine = (f'    <p class="art-p">ゆずかんには、泉質名に{e(name)}を含む温泉地の掲載が、まだありません。</p>\n'
