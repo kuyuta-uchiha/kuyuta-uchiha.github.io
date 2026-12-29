@@ -726,3 +726,5 @@ html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:
 .sen-hoka summary::after{content:"＋";margin-left:10px;display:inline-block;text-decoration:none;}.sen-hoka[open]>summary::after{content:"−";}
 .art-section .sen-hoka:not(.tb-d *)>summary{display:block;padding:10px 0;line-height:28px;}
 .nokoshi a.nokoshi-btn{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;max-width:420px;min-height:54px;margin:14px 0 6px;padding:8px 16px;background:#fff;border:1px solid #1c1008;font-size:17px;font-weight:500;text-decoration:none;}.nokoshi a.nokoshi-btn::after{content:"→";font-size:16px;}
+html body .yz-iki .iki-yado .iki-yado-s,#ipKimeta .iki-yado-s{color:#1c1008;font-weight:500;}#ippaku .tb-hi>.taberu:has(+.tb-s){padding-bottom:48px;}
+html body .tb-aji img[src*="/kei/a-"]{filter:sepia(.18) saturate(.78)!important;}

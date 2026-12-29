@@ -99,7 +99,7 @@ def esc(t):
 
 def kire(t):
     """短い文に、折ってよい所の印（<wbr>）を入れる。かなから漢字・カタカナ・数字に変わる所と、開きかっこの前。CSS の word-break:keep-all と組で使う"""
-    t = re.sub(r"(?<=[ぁ-ん])(?<![おご])(?=[一-龥々ァ-ヴ0-9「])", "<wbr>", esc(t))
+    t = re.sub(r"(?<=[ぁ-ん])(?<![おご])(?<!かくし(?=湯))(?<!にごり(?=湯))(?=[一-龥々ァ-ヴ0-9「])", "<wbr>", esc(t))
     t = re.sub(r"(?<=[一-龥々ァ-ヴー、。])(?=「)", "<wbr>", t)
     # 「氷の／鳥居が」のように、短い「〜の」のすぐ後ろでは折らない
     t = re.sub(r"(?:(?<=<wbr>)|(?<=[、。])|^)([^<、。]{1,3}の)<wbr>(?=[^<「]{1,5}(?:<wbr>|$))", r"\1", t)
@@ -981,7 +981,7 @@ def _midashi_ori(t, komaka=True):
         if not n or n in "、。？！」』）—―":
             continue
         if ch in "、。？！—" or n in "「『（" or (ch in "」』）" and False) \
-                or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9A-Za-z]", n) and i not in toji and ch not in "おごっ"):
+                or (re.match(r"[ぁ-ん]", ch) and re.match(r"[一-龥々ァ-ヴ0-9A-Za-z]", n) and i not in toji and ch not in "おごっ" and not (n == "湯" and out.endswith(("かくし", "にごり")))):
             out += '<wbr class="m">'
     # 14文字より長いかたまりは、「を」「ほうが」などの後ろでも折れるようにする
     out = '<wbr class="m">'.join(re.sub(r"(ほうが|を|には|では|とは|なら)(?=[ぁ-ん]{3})", r'\1<wbr class="m">', g) if len(g) > 9 else g for g in out.split('<wbr class="m">'))
@@ -1032,6 +1032,8 @@ def _owari(m):
     toji = {x.start() for x in MIDASHI_TOJI.finditer(q)}
     for i in range(len(q) - 5, max(len(q) - 10, 0), -1):
         a, b = q[i - 1], q[i]
+        if q[max(i - 3, 0):i + 1] in ("かくし湯", "にごり湯"):
+            continue
         if a in "、。」）" and b not in "、。」）" and not re.match(r"[ぁ-ん]", b) \
                 or re.match(r"[ぁ-ん]", a) and a not in "おごっ" and re.match(r"[一-龥々ァ-ヴ0-9「]", b) and (i - 1 not in toji or a in "をがは") \
                 or re.match(r"[をにはがもでとのつくりてういる]", a) and OWARI_KOTOBA.match(q, i) and not q[:i].endswith("たく"):
@@ -1045,6 +1047,8 @@ def _owari(m):
         if not t:
             return m[0]
         w = t[0]
+    if re.search("(?:かくし|にごり)$", q[:len(q) - len(w)]) and w[0] == "湯":   # 「かくし／湯」と割らない
+        w = q[len(q) - len(w) - 3:]
     while len(q) > len(w) and q[len(q) - len(w) - 1] in "（「『(":   # 始めのかっこだけを、前の行に残さない
         w = q[len(q) - len(w) - 1] + w
     return f'{m[1][:len(m[1]) - len(w)]}<span class="ow">{w}</span></p>' if 3 <= len(w) <= 10 and len(q) > len(w) else m[0]
@@ -1265,6 +1269,8 @@ def nagai(t):
         q = re.match(r"[ァ-ヴー]+", x[k:]) if k and re.match(r"[ァ-ヴー]", x[k-1]) else None   # カタカナのことばの途中（「ライトアッ／プされます」）は、その後ろで切る
         if q and len(x) - k - q.end() >= 3:
             k += q.end()
+        if k > 3 and x[k-3:k+1] in ("かくし湯", "にごり湯"):   # ことばの途中で分けない
+            k -= 3
         while k > 0 and x[k] in "0123456789,.〜" and x[k-1] in "0123456789,.〜":   # 数の途中で分けない（「5,500円」）
             k -= 1
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]

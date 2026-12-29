@@ -1,6 +1,7 @@
 """文を文節に分ける。長いかたまりの中にも、折ってよい所を足すために使う（yz._midashi_ori）。
 表 _tools/bunsetsu.json は BudouX 0.11.0（Copyright Google LLC、Apache License 2.0、https://github.com/google/budoux）の日本語の表をそのまま使っている。"""
 import json
+import re
 import os
 
 _M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bunsetsu.json"), encoding="utf-8"))
@@ -42,4 +43,5 @@ def _wakeru(t):
 
 def wakeru(t):
     """「なぜと／ろっと」を「なぜ／とろっと」に直す（「とろ」の前の「と」を、助詞と読みちがえるため）。"""
-    return sorted({i - 1 if i > 1 and t[i - 1] == "と" and t[i:i + 2] in ("ろっ", "ろみ", "ろり") else i for i in _wakeru(t)})
+    ko = {i for w in ("かくし湯", "にごり湯") for m in re.finditer(w, t) for i in range(m.start() + 1, m.end())}   # 途中で折らないことば
+    return sorted({i - 1 if i > 1 and t[i - 1] == "と" and t[i:i + 2] in ("ろっ", "ろみ", "ろり") else i for i in _wakeru(t)} - ko)

@@ -19,6 +19,15 @@ def manju(f, yuge=True, ura="#e9d8b8"):   # 皿に、まんじゅう3つ
     return SARA + m(0, -20) + m(-20, -6) + m(20, -6) + (YUGE(-14, -50) + YUGE(12, -52) if yuge else "")
 
 
+def warimanju(f):   # 1つは割って、あんを見せる
+    return (SARA + P("M-34 -8Q-35 -34 -14 -34Q7 -34 6 -8Q-14 -2 -34 -8Z", f) + P("M8 -8Q8 -32 27 -33Q37 -27 37 -8Q22 -2 8 -8Z", f) + P("M12 -10Q13 -26 27 -28Q32 -23 32 -10Q22 -6 12 -10Z", "#4a2f28", 1.2)
+            + YUGE(-16, -44) + YUGE(16, -46))
+
+
+def kamimanju(f):   # 紙に包んだ、できたての1つ
+    return (P("M-27 -24Q-28 -56 0 -56Q28 -56 27 -24Q0 -14 -27 -24Z", f) + P("M-34 -28L-22 2H22L34 -28L18 -20L6 -30L-8 -20L-20 -30Z", SHIRO) + YUGE(-12, -66) + YUGE(10, -68))
+
+
 def soba(f, w="#4b4438"):   # 器のそばと、はし
     return (wan(w, "#8a6a45") + "".join(P(f"M{x} {y}q7 -6 14 0t14 0t14 0", w=3.2, st=f) for x, y in ((-26, -30), (-20, -34), (-22, -27)))
             + C(20, -33, 5, "#7c8a56", 1) + P("M-44 -46L34 -40M-43 -42L35 -36", w=2.4, st="#7a4a30"))
@@ -200,7 +209,7 @@ def usagiyaki():
 
 
 E = {
-    "chamanju": lambda: manju("#a87443"), "shiromanju": lambda: manju("#f3e6cc", ura="#cbb48a"), "agemanju": lambda: manju("#b9742f"), "mankoban": lambda: manju("#8a5a35", False),
+    "chamanju": lambda: manju("#a87443"), "manju_yu": lambda: manju("#b8743a", False), "manju_kuro": lambda: manju("#5f3d26", False), "manju_wari": lambda: warimanju("#c58d45"), "manju_wari2": lambda: warimanju("#80522f"), "manju_kami": lambda: kamimanju("#b98a55"), "shiromanju": lambda: manju("#f3e6cc", ura="#cbb48a"), "agemanju": lambda: manju("#b9742f"), "mankoban": lambda: manju("#8a5a35", False),
     "yakimanju": lambda: mono2._yakiman(),
     "soba": lambda: soba("#a3937a"), "ageoroshi": lambda: soba("#a3937a") + O(-12, -36, 9, 5, "#5b4a5e", 1.3) + C(4, -36, 6, SHIRO, 1.3), "zaru": lambda: zaru("#a3937a"), "midorisoba": lambda: zaru("#93a070"),
     "ramen": ramen, "yakisoba": yakisoba, "kawara": kawara, "hoto": lambda: MONO["hoto"](),
@@ -218,12 +227,12 @@ E = {
     "dorayaki": lambda: yakigashi("#b9742f"), "imo": imo, "hobapan": hobapan, "uzumaki": uzumaki, "burger": burger, "korokke": korokke, "choux": choux, "yokan": yokan, "yubeshi": yubeshi, "niku": niku, "tsukemono": tsukemono, "monaka": monaka, "kinoko": kinoko, "usagimanju": lambda: MONO["usagi"](), "usagiyaki": usagiyaki,
 }
 # 町: 絵の種類。形が分からない品（修善寺の十三夜焼き、宇奈月の越路の旅まくら など）は書かない
-AJI = dict(x.split(":") for x in """kusatsu:chamanju noboribetsu:yakisoba yufuin:dorayaki hakone:amazake arima:senbei beppu:mushi nyuto:imonabe zao:touka nagayu:sakana ikaho:chamanju atami:chamanju gero:soft manza:niku shirahone:kayu
-nozawa:tsukemono totsukawa:yubeshi toyako:imo jozankei:chamanju sounkyo:ramen hanamaki:usagimanju iizaka:gyoza nasu:midorisoba kinugawa:chamanju yugawara:kibimochi okuhida:hobapan matsunoyama:tamago_cha misasa:tochimochi kinosaki:nodoguro
+AJI = dict(x.split(":") for x in """kusatsu:chamanju noboribetsu:yakisoba yufuin:dorayaki hakone:amazake arima:senbei beppu:mushi nyuto:imonabe zao:touka nagayu:sakana ikaho:manju_yu atami:manju_kami gero:soft manza:niku shirahone:kayu
+nozawa:tsukemono totsukawa:yubeshi toyako:imo jozankei:manju_wari sounkyo:ramen hanamaki:usagimanju iizaka:gyoza nasu:midorisoba kinugawa:manju_kuro yugawara:kibimochi okuhida:hobapan matsunoyama:tamago_cha misasa:tochimochi kinosaki:nodoguro
 shirahama:sakananabe dogo:dango kurokawa:shiratama ibusuki:tamagodon kirishima:tamago ureshino:yudofu unzen:senbei jigoku:onigiri masutomi:hoto asahidake:korokke tokachidake:niku niseko:choux shikotsu:yakizakana sukayu:soba yachi:sakana
 furofushi:magurodon amihara:yakko namari:nikunabe natsuse:kuri tamagawa:kiritanpo hijiori:sasamaki ginzan:ageoroshi namerikawa:daifuku semi:tamago naruko:kuridango aone:zaru nakanosawa:sasamaki hinoemata:zaru takayu:zaru shima:yakimanju hoshi:iwanazake
 oigami:tsukemono shiriaki:soft okukinu:tempura nakabusa:medama shibu:uzumaki bessho:shiromanju seki:sasazushi sakihana:bento yamashiro:softtama yamanaka:mankoban wakura:tamago awara:kinoko yunomi:tamago kawayu:mehari ryujin:burger
-yunotsu:mushi nagato-yumoto:kawara yuda:pafe iya:dengaku okudogo:taimeshi hirayama:kuri yamaga:monaka yuhira:ice sujiyu:tamago hitoyoshi:kurimeshi myoken:bento obama:mushi takeo:nikunabe akiu:ohagi asamushi:kurumimochi kakeyu:chamanju
+yunotsu:mushi nagato-yumoto:kawara yuda:pafe iya:dengaku okudogo:taimeshi hirayama:kuri yamaga:monaka yuhira:ice sujiyu:tamago hitoyoshi:kurimeshi myoken:bento obama:mushi takeo:nikunabe akiu:ohagi asamushi:kurumimochi kakeyu:manju_wari2
 sakunami:agemanju shimobe:hoto tsukioka:usagiyaki yudanaka:ringojiru dokusawa:yokan""".split())
 
 

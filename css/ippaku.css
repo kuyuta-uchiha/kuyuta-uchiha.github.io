@@ -10,7 +10,7 @@
 #ippaku dd{margin:0;font-size:18px;line-height:1.75;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
 #ippaku .ip-chu{margin:0;padding:0 max(6vw,calc(50vw - 292px)) 36px;background:#f7f1e8;font-size:15px;line-height:1.9;color:#5a3e1a}
 #ippaku .tb-hi{padding-top:1px}
-#ippaku .tb-aruku{padding-top:84px}
+#ippaku .tb-aruku{padding-top:84px}#ippaku .tb-aruku h2 .tb-r{display:block}
 #ippaku .tb-aji{margin-top:0;padding:0;border:0}
 #ippaku .tb-ajib span{display:inline-block}
 /* 診断の結果の名物は、前の大きさのまま（結果の画面の形は変えない） */
