@@ -31,7 +31,7 @@
 .km h2.km-n{margin:0 0 10px;padding:0;border:0;font-size:28px;font-weight:500;letter-spacing:.06em;line-height:1.6;color:#1c1008;}
 .km .km-p{margin:0 0 28px;font-size:17px;line-height:2;color:#1c1008;}
 .km-btn{display:flex;align-items:center;justify-content:space-between;border-radius:2px;box-sizing:border-box;width:100%;min-height:58px;padding:8px 20px;background:#1c1008;color:#fff!important;font-size:17px;font-weight:500;letter-spacing:.08em;line-height:1.6;text-decoration:none!important;}
-.km .km-doko{margin:14px 0 0;font-size:15px;}.km-ws{display:flex;flex-direction:column;}.km-ws.hiru #kmHiru{order:-1;}
+.km .km-doko{margin:14px 0 0;font-size:15px;}#kmMok{margin-top:34px;}.km-ws{display:flex;flex-direction:column;}.km-ws.hiru #kmHiru{order:-1;}
 .km-g{margin:0 0 88px;}.km .km-g h2{margin:0 0 16px;padding:0;border:0;font-size:22px;font-weight:500;line-height:1.7;color:#1c1008;}
 .km-l{list-style:none;margin:0;padding:0;}.km .km-l li{margin:0;padding:28px 0 24px;border-bottom:1px solid rgba(28,16,8,.14);}.km-l li::before{content:none!important;}
 .km-r{display:flex;align-items:center;gap:20px;}.km-r img{flex:none;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);margin-right:1px;}.km .km-a{color:#1c1008;text-decoration:none;border:0;}.km-ku{word-break:keep-all;overflow-wrap:anywhere;}
@@ -73,6 +73,7 @@
     <p class="km-p" id="kmP"></p>
     <a class="km-btn" id="kmB" href="https://www.kusatsu-onsen.ne.jp/live/" target="_blank" rel="noopener"><span>いまの様子を見る</span><span aria-hidden="true">→</span></a>
     <p class="km-s km-doko" id="kmD"></p>
+    <nav class="mokuji" id="kmMok" aria-label="このページの目次"><a href="#kmHiru">昼に見たい、山と海と橋へ</a><a href="#kmYoru">夜も、明かりが見える町へ</a></nav>
   </section>
   <div class="km-ws" id="kmWs"><!--yz:cam-->
     <section class="km-g" id="kmYoru">
@@ -140,7 +141,7 @@
   const $=i=>document.getElementById(i),ji=new Date().getHours(),yoru=ji>=17||ji<5,hi=Math.floor((Date.now()+10800000)/86400000);
   /* 開いたあと、どこを押すか・見るか */
   const oshi=h=>!h?'':/押す$/.test(h)?h.replace(/押す$/,'押してください。'):/選ぶ$/.test(h)?h.replace(/選ぶ$/,'選んでください。'):'カメラは、'+h+'です。';
-  $('kmWs').classList.toggle('hiru',!yoru);
+  $('kmWs').classList.toggle('hiru',!yoru);$('kmMok').children[yoru?1:0].remove();
   /* 長門湯本のカメラは、朝7時から夜10時まで */
   const L=[...document.querySelectorAll((yoru?'#kmYoru':'#kmHiru')+' li[data-e]')].filter(l=>!/nagato-yumoto/.test(l.innerHTML)||(ji>=7&&ji<22)),l=L[hi%L.length],a=l.querySelector('.km-a');
   $('kmE').src=l.querySelector('.km-y').getAttribute('href').replace(/^/,'img/hero-sp/').replace('.html','.webp');

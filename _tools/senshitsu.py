@@ -145,7 +145,7 @@ def article(yz, data, it, onsens, tpl):
 
 
 # 湯のしくみ（色・pH など、泉質をまたぐ読みもの）。記事一覧では「泉質の解説」のすぐ下に並べる
-SHIKUMI = {"onsen-sento-chigai.html", "senshitsu-kankaku.html", "hakudaku-riyu.html", "ph-toha.html"}
+SHIKUMI = {"onsen-sento-chigai.html", "senshitsu-kankaku.html", "hakudaku-riyu.html", "ph-toha.html", "gensen-kakehagashi.html"}
 
 
 # 泉質の解説から「湯のしくみ」の読みものへつなぐ1行（関係のある泉質だけ）
@@ -176,7 +176,8 @@ MIJIKA = {   # 一覧の説明が2行に収まらない所は、短い一言を�
     "近所の銭湯が": "近所の銭湯が、実は温泉ということもあります。", "温泉の成分表に": "温泉の成分表に書いてある「pH」って、何の数字？",
     "宿の案内でよく": "宿の案内でよく見る「源泉掛け流し」って何？", "いつか行ってみたい": "いつか行ってみたい、山の奥の秘湯。",
     "観光はお休み": "観光はお休みして、温泉に入って、休んで、また入る。", "冬至の日に": "江戸時代の本にも「柚湯」の名が残る、昔からの習わしです。",
-    "旅館で浴衣を": "旅館で浴衣を広げて、あれ、どっちが上だっけ。", "旅館の案内で": "旅館の案内で見かける「美人の湯」という言葉。"}
+    "旅館で浴衣を": "旅館で浴衣を広げて、あれ、どっちが上だっけ。", "旅館の案内で": "旅館の案内で見かける「美人の湯」という言葉。",
+    "画面を閉じて": "画面を閉じて、波の音を聞きたい日に。"}
 
 
 def mijikaku(t, n=50):
@@ -298,9 +299,12 @@ def build(yz):
         else:
             rest += item(href, "温泉の作法と文化", html.unescape(title), html.unescape(desc))
     # 行き先をさがす人のために、「温泉地をえらぶ」をいちばん上に置く
+    # 一覧が長いので、はじめに行きたい所へ飛べる目次を置く（2026-12-29）
+    mok = [("erabu", "温泉地をえらぶ")] + ([("shikumi", "湯のしくみ")] if shikumi else []) + ([("kuraberu", "温泉地をくらべる")] if kurabe else []) + [("bunka", "温泉の作法と文化"), ("senshitsu", "泉質の解説")]
+    mokuji = ('<nav class="mokuji art-body" aria-label="このページの目次">' + "".join(f'<a href="#{i}">{t}</a>' for i, t in mok) + "</nav>")
     block = (f'<section class="art-body" id="erabu" style="padding-bottom:0;">{h2("温泉地をえらぶ")}{erabu}</section>' + (f'<section class="art-body" id="shikumi" style="padding-bottom:0;">{h2("湯のしくみ")}{shikumi}</section>' if shikumi else "")
              + (f'<section class="art-body" id="kuraberu" style="padding-bottom:0;">{h2("温泉地をくらべる")}{kurabe}</section>' if kurabe else "")
-             + f'<section class="art-body" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
+             + f'<section class="art-body" id="bunka" style="padding-bottom:0;">{h2("温泉の作法と文化")}{rest}</section>'
              + f'<section class="art-body" id="senshitsu" style="padding-bottom:0;">{h2("泉質の解説")}{sens}</section>'
              f'<section class="art-body" style="padding-bottom:0;">{h2("温泉地の読みもの")}</section>')
     # 「温泉地の読みもの」は、各ページの題名と説明文から作る。手で書くと、ページを直したときに古い数字が残る
@@ -310,6 +314,7 @@ def build(yz):
         name, feat = html.unescape(re.search(r"<title>(.*?) \| ゆずかん</title>", s).group(1)).removesuffix("｜泉質と特徴").split("——", 1)
         chi += item(f"../onsen-{slug}.html", name, f"{name} — {feat}", "", True)
     idx = re.sub(r'(<main class="art-body" id="articleList">).*?(</main>)', lambda m: m.group(1) + chi + m.group(2), idx, flags=re.S)
+    idx = inject(idx, "mokuji", mokuji, "<!--tameshi-->")
     idx = inject(idx, "senlist", block, '<main class="art-body" id="articleList">')
     # 読みものの並びを、検索エンジンにも伝える（ページに出ている順）
     us = [u for u in dict.fromkeys(re.findall(r'<a [^>]*href="([a-z0-9-]+\.html)"', idx[idx.index("<h1"):])) if os.path.exists(os.path.join(yz.ROOT, "articles", u))]
