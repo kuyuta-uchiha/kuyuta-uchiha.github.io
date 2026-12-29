@@ -1318,7 +1318,7 @@ if(navToggle&&hdrNav){
     if(km){const l=document.createElement('span'),t=document.createElement('a');l.className='nokoshi-l';l.textContent='この前、選んだ町';t.href=km.u;t.textContent=km.n;p.append(l,t);p.hidden=false;}
     /* 「ここにする」のあとに旅の日にちを残した人には、あと何日かを出す（このブラウザの中だけ。yz_hi＝[町, 日にち]） */
     let tabiAto=null;if(km)try{const h=JSON.parse(localStorage.getItem('yz_hi')||'null');if(h&&'onsen-'+h[0]+'.html'===km.u&&/^\d{4}-\d\d-\d\d$/.test(h[1])){const t=new Date(),n=Math.round((new Date(h[1]+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n>-31)tabiAto=n;}}catch(e){}
-    if(tabiAto!==null){const n=tabiAto,b=document.createElement('b'),a=document.createElement('a');(n>3?['宿は、もう','決まりましたか。']:n>1?['行き方を、','見ておきましょう。']:n===1?['したくは、','できましたか。']:n===0?['気をつけて、','いってらっしゃい。']:n===-1&&new Date().getHours()<10?['今日は、','帰る日でしょうか。']:['おかえりなさい。','湯は、いかがでしたか。']).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});b.className='nokoshi-tabi';a.href=km.u+(n<0?'#hanko':n>3?'#yado':'#iki');a.textContent=n<0?'湯めぐり帳に、はんこを押す':n>3?'宿の欄を見る':'行き方を見る';p.append(b,a);}
+    if(tabiAto!==null){const n=tabiAto,b=document.createElement('b'),a=document.createElement('a');(n>3?['宿は、もう','決まりましたか。']:n>1?['行き方を、','見ておきましょう。']:n===1?['したくは、','できましたか。']:n===0?['気をつけて、','いってらっしゃい。']:n===-1&&new Date().getHours()<10?['今日は、','帰る日でしょうか。']:['おかえりなさい。','湯は、いかがでしたか。']).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});b.className='nokoshi-tabi';a.href=km.u+(n<0?'#hanko':n>3?'#yado':'#iki');a.className='nokoshi-btn';a.textContent=n<0?'湯めぐり帳に、はんこを押す':n>3?km.n+'の宿をさがす':km.n+'への行き方';p.append(b,a);}
     if(r.length){
       {const l=document.createElement('span');l.className='nokoshi-l';l.textContent='行ってみたい湯';p.append(l);}
       r.slice(0,3).forEach(x=>{const l=document.createElement('a');l.href=x.u;l.textContent=x.n;p.append(l);});
@@ -1349,7 +1349,7 @@ if(navToggle&&hdrNav){
         if(tabiAto===null&&ev&&hi(ev[1][0])>0&&!(d%2===0||hi(ev[1][0])<8||!v.length))tsuzuki([(km?'選んだ町':'残した湯')+'の','催しまで、','あと'+hi(ev[1][0])+'日。']);
         if(ev&&(d%2===0||Math.abs(hi(ev[1][0]))<8||!v.length)){const n=hi(ev[1][0]),o=ev[1][1].split('-');dasu(ev[0].n,n>0?[n===1?'あしたから、':'あと'+n+'日で、',ev[1][2]+(n===1?'です。':'が'),n===1?'':'始まります。']:['いま、',ev[1][2]+'の','季節です。',+o[1]+'月'+(+o[2])+'日まで。'],ev[0].u,ev[0].n,0,(j._f||[]).includes(ev[0].u.slice(6,-5))?'img/kei/f-'+ev[0].u.slice(0,-5)+'.svg':0);return;}
         if(!v.length)return;
-        const z=v[Math.floor(d/w.length)%v.length];dasu(km?z[0]:x.n+'、'+z[0],z[1],x.u,x.n,z[0]==='この町の味'&&(j._aji||{})[k],z[3]?0:undefined);});
+        const z=v[Math.floor(d/w.length)%v.length];dasu(tabiAto>0?'旅の楽しみ':km?z[0]:x.n+'、'+z[0],z[1],x.u,x.n,z[0]==='この町の味'&&(j._aji||{})[k],z[3]||(km&&!/^(この町の[話味]|歩いたら)$/.test(z[0]))?0:undefined);});
     }
   }catch(e){}
 })();

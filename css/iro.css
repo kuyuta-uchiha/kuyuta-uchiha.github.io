@@ -391,7 +391,7 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .art-item-title .ph,.art-item-title:not(:has(.ph)){text-decoration:underline;text-decoration-color:rgba(28,16,8,.45);text-decoration-thickness:1px;text-underline-offset:6px;}
 /* 行の中の丸い絵は、どのページも右に、84px、細い輪でそろえる */
 .yu-ikitai a:has(img){padding:18px 106px 18px 0;}.yu-ikitai a img{left:auto;right:1px;width:84px;height:84px;}.yu-ikitai a:has(img) small{margin-left:12px;}
-.yu-hajime li:has(img){position:relative;padding-right:104px;min-height:104px;grid-template-columns:1fr auto;}.yu-hajime img{position:absolute;right:1px;top:50%;margin:-42px 0 0;width:84px;height:84px;}.yu-hajime li:has(img) a,.yu-hajime li:has(img) span{grid-column:1;}
+.yu-hajime li:has(img){position:relative;padding-right:86px;min-height:104px;grid-template-columns:1fr auto;}.yu-hajime img{position:absolute;right:1px;top:50%;margin:-36px 0 0;width:72px;height:72px;}.yu-hajime li:has(img) a,.yu-hajime li:has(img) span{grid-column:1;}
 /* 診断のタイプのページの、黒いボタン */
 @media(max-width:640px){.art-btn{display:flex;width:100%;box-sizing:border-box;}}
 .list-row.ari .list-t{text-wrap:pretty;}
@@ -682,7 +682,7 @@ html body .yu-docchi .f a.yado{display:flex;justify-content:center;align-items:c
 .nokoshi-yomu{display:inline-block;margin-top:10px;padding:6px 0;font-size:16px;font-weight:500;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 html body .popular-link{display:flex;justify-content:space-between;align-items:center;gap:12px;}html body .popular-link::after{content:"→";flex:none;font-size:15px;color:#5a3e1a;}
 html body .tb-aji img{width:min(164px,46vw);}
-.nokoshi{overflow:hidden;}.nokoshi-e{float:right;width:84px;height:84px;margin:28px 2px 8px 16px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+.nokoshi{overflow:hidden;}.nokoshi-e{float:right;width:72px;height:72px;margin:28px 2px 8px 10px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
 .km-l>li.km-e{display:block;padding:8px 0 0;border:0;}
 .kt-miya{margin-top:44px;}
 .kt .kt-ms{margin:10px auto 0;max-width:17em;font-size:16px;line-height:1.8;text-align:left;color:#1c1008;}.kt .kt-ms:empty{display:none;}
@@ -725,3 +725,4 @@ html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:
 .michi-a{display:inline-block;margin-top:6px;padding:4px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:5px;}
 .sen-hoka summary::after{content:"＋";margin-left:10px;display:inline-block;text-decoration:none;}.sen-hoka[open]>summary::after{content:"−";}
 .art-section .sen-hoka:not(.tb-d *)>summary{display:block;padding:10px 0;line-height:28px;}
+.nokoshi a.nokoshi-btn{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;max-width:420px;min-height:54px;margin:14px 0 6px;padding:8px 16px;background:#fff;border:1px solid #1c1008;font-size:17px;font-weight:500;text-decoration:none;}.nokoshi a.nokoshi-btn::after{content:"→";font-size:16px;}
