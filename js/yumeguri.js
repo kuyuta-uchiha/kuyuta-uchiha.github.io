@@ -17,7 +17,7 @@ if(box){
   var me=box.getAttribute('data-yu'),b=box.querySelector('button'),t=box.querySelector('b'),m=box.querySelector('p span');
   var egaku=function(){var on=load().indexOf(me)>=0;box.classList.toggle('haitta',on);t.textContent=on?'この湯に入った':'この湯に入ったら';
     b.setAttribute('aria-label',on?'はんこを取り消す':'はんこを押す');
-    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>もう一度<wbr class="m">押すと、<wbr class="m">取り消せます。':'丸を押すと、<wbr class="m">はんこが<wbr class="m">湯めぐり帳に<wbr class="m">残ります。<wbr class="m">登録は<wbr class="m">いりません。';};
+    m.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳を見る</a>'+(document.getElementById('tsugi')?'<a href="#tsugi">つぎの一湯を見る</a>':'')+'丸をもう一度<wbr class="m">押すと、<wbr class="m">取り消せます。':'丸を押すと、<wbr class="m">はんこが<wbr class="m">湯めぐり帳に<wbr class="m">残ります。<wbr class="m">登録は<wbr class="m">いりません。';};
   b.addEventListener('click',function(){var a=load(),i=a.indexOf(me);if(i>=0)a.splice(i,1);else a.push(me);
     if(!save(a)){m.textContent='このブラウザでは、記録を残せませんでした。';return;}
     egaku();box.classList.remove('osu');if(i<0){void box.offsetWidth;box.classList.add('osu');kazoe('hanko_osu');}});
@@ -65,6 +65,15 @@ var cho=$('yuCho');
 if(cho){
   /* 残した湯の小さな丸い絵。その土地の絵がある所は切り抜き、無い所は丸窓の景色（どちらがあるかは build が書く） */
   var maru=function(u){return '<img src="img/kei/s-onsen-'+u+'.svg" alt="" width="76" height="76">';};
+  /* つぎの一湯。いちばん新しいはんこの町から、同じ泉質の湯と、まるでちがう湯を1つずつ。もう入った町は出さない（2026-12-29） */
+  var tb=0,tsugi=function(a){var T=window.__yut||{},B=$('yuTsugi'),yo=function(u){return YU.filter(function(y){return y[1]&&y[0]===u;})[0];},
+      moto=a.filter(function(u){var t=T[u];return t&&yo(u)&&[t[0],t[2]].some(function(v){return v&&a.indexOf(v)<0;});}).reverse();
+    if(!B)return;B.hidden=!moto.length;if(!moto.length)return;
+    var u=moto[tb%moto.length],t=T[u],H=T._h;$('yuTsugiT').innerHTML='<span>'+yo(u)[1]+'に</span><span>入ったあなたへ。</span>';
+    $('yuTsugiL').innerHTML=[[t[0],t[1]],[t[2],t[3]]].filter(function(v){return v[0]&&yo(v[0])&&a.indexOf(v[0])<0;}).map(function(v){var y=yo(v[0]);
+      return '<li><small class="yu-naze"><span>'+v[1].join('</span><span>')+'</span></small><a href="onsen-'+y[0]+'.html">'+maru(y[0])+'<span class="na">'+y[1]+'</span><small>'+y[2]+'</small>'+(H[y[0]]?'<em>'+H[y[0]]+'</em>':'')+'</a></li>';}).join('');
+    $('yuTsugiB').hidden=moto.length<2;if(moto.length>1)$('yuTsugiB').textContent=yo(moto[(tb+1)%moto.length])[1]+'からも選ぶ';};
+  if($('yuTsugiB'))$('yuTsugiB').onclick=function(){tb++;tsugi(load());kazoe('tsugi_kaeru');};
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
     cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
     if(l.length)for(var s=l.length;s<3||s%3;s++)cho.insertAdjacentHTML('beforeend','<li class="yu-kara" aria-hidden="true"><span class="yu-han"></span></li>');
@@ -72,6 +81,7 @@ if(cho){
     cho.hidden=false;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length&&!ikis().length;
     $('yuKazu').textContent=l.length;$('yuAto').textContent=l.length%3?'あと'+(3-l.length%3)+'つで、はんこが1列そろいます。':'はんこが、きれいに'+l.length/3+'列そろいました。';$('yuSu').hidden=!l.length;$('yuChiho').hidden=false;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;li.querySelector('s').hidden=!l.length;});
+    tsugi(a);
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean),hai=load(),mata=w.filter(function(y){return hai.indexOf(y[0])>=0;});
     /* もう入った湯は、消さずに「また行きたい湯」として下に分ける（2026-12-29） */
     w=w.filter(function(y){return hai.indexOf(y[0])<0;});var saku=w.length;w=w.concat(mata);

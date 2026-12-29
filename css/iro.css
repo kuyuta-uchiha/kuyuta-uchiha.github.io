@@ -686,3 +686,8 @@ html body .tb-aji img{width:min(164px,46vw);}
 .km-l>li.km-e{display:block;padding:8px 0 0;border:0;}
 .kt-miya{margin-top:44px;}
 .kt .kt-ms{margin:10px auto 0;max-width:17em;font-size:16px;line-height:1.8;text-align:left;color:#1c1008;}.kt .kt-ms:empty{display:none;}
+.tb-tsugi a+a{margin-top:32px;}.yu-tsugi{margin:0 0 72px;}.yu-tsugi h3{margin:0 0 8px;font-size:21px;font-weight:500;}.yu-tsugi .yu-wake{margin:0 0 24px;font-size:16px;line-height:1.8;}.yu-tsugi .yu-naze{display:block;padding-top:18px;font-size:15px;color:#5a3e1a;}.yu-tsugi .yu-naze span{display:inline-block;}
+html body .yu-tsugi .yu-ikitai a:has(img){padding-top:4px;min-height:98px;}
+.tb-tsugi small .owx{display:inline-block;}.tb-tsugi b{display:inline;}.tb-tsugi em{font-style:normal;font-size:15px;color:#5a3e1a;margin-left:12px;}.tb-tsugi i{display:block;margin-top:6px;}.yu-tsugi .yu-wake span{display:inline-block;}
+.haitta p a{padding:10px 0;}.haitta p a+a{margin-bottom:12px;}
+html body .tb-tsugi b{display:inline;}

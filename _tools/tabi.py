@@ -213,6 +213,41 @@ def _tsugi(yz, d, xs):
     return out
 
 
+# まるでちがう湯（2026-12-29。30案の17「次の一湯」）。その町の先頭の泉質 → すすめる泉質の順。[文に書く名前]
+CHIGAU = {"酸性泉": ["塩化物泉", "単純温泉", "炭酸水素塩泉"], "硫黄泉": ["塩化物泉", "単純温泉", "炭酸水素塩泉"], "塩化物泉": ["硫黄泉", "酸性泉", "単純温泉"],
+          "単純温泉": ["硫黄泉", "含鉄泉", "塩化物泉", "酸性泉"], "炭酸水素塩泉": ["硫黄泉", "酸性泉", "塩化物泉"], "硫酸塩泉": ["硫黄泉", "単純温泉", "酸性泉"],
+          "含鉄泉": ["単純温泉", "塩化物泉", "硫黄泉"], "放射能泉": ["塩化物泉", "硫黄泉", "単純温泉"]}
+YOBI = {"酸性泉": "酸性の湯", "硫黄泉": "硫黄の湯", "塩化物泉": "塩の湯", "含鉄泉": "鉄の湯", "放射能泉": "ラジウムの湯", "炭酸水素塩泉": "「美人の湯」と呼ばれる泉質"}
+# 行き先の湯の、いいところ。どれも泉質の解説（_tools/senshitsu.json）で使っている言い方。効き目は言い切らない
+YOSA = {"塩化物泉": ["ぬくもりが", "残りやすいといわれる、", "塩の湯へ"], "硫黄泉": ["卵のようなにおいで", "知られる、", "硫黄の湯へ"], "単純温泉": ["くせがなく、やわらかい、", "単純温泉へ"],
+        "酸性泉": ["ヨーロッパでは", "めずらしい、", "酸性の湯へ"], "含鉄泉": ["空気にふれて", "色が変わる、", "鉄の湯へ"], "炭酸水素塩泉": ["俗に「美人の湯」と", "呼ばれる湯へ"]}
+
+
+def _onaji(x, y):
+    """「草津と同じ、酸性の湯」。2つの町に共通する泉質のうち、先に書いてあるもの"""
+    f = lambda z: z["type"].replace("（", "・").replace("）", "").replace("他", "").split("・")
+    k = next((t for t in f(x) if t in f(y)), None)
+    na = re.sub("温泉郷|(?<!^)温泉$|鉱泉$", "", x["name"]) or x["name"]
+    return [na + "と同じ、", YOBI.get(k, k)] if k else ["ちがう泉質も、", "のぞいてみる"]
+
+
+def _chigau(yz, xs, tsugi):
+    """同じ泉質を1つも持たない町を、なるべく同じ地方から1つ。くらべた泉質の名前も返す（泉質が分からない町は、無し）"""
+    kata = lambda x: x["type"].replace("（", "・").replace("）", "").replace("他", "").split("・")
+    fuyu = {f"onsen-{k}.html" for k in json.loads(yz.read("_tools/shindan.json"))["fuyu"]}
+    out, tsukatta = {}, {}
+    for x in xs:
+        k = kata(x)
+        kou = [y for y in xs if y["url"] not in fuyu and y["url"] not in (x["url"], tsugi[x["url"]][0]["url"]) and "他" not in y["type"] and not set(kata(y)) & set(k)
+               and kata(y)[0] in CHIGAU.get(k[0], [])]
+        if not kou:
+            continue
+        y = min(kou, key=lambda y: (tsukatta.get(y["url"], 0) > 2, y["region"] != x["region"], CHIGAU[k[0]].index(kata(y)[0]), tsukatta.get(y["url"], 0), y["url"]))
+        tsukatta[y["url"]] = tsukatta.get(y["url"], 0) + 1
+        out[x["url"]] = (y, ["つぎは、"] + YOSA[kata(y)[0]])
+    return out
+
+
 def _tsuki(y, k, v):
     """夜の絵が無い町の、丸い小さな絵。見出しのことばに合うものだけを出す（絵は _tools/yoru.py）。合うものが無ければ、湯に映る月"""
     t = "".join(y["midashi"])
@@ -300,13 +335,20 @@ def _kasanari(yz, s, slug=""):
     return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
 
 
-def _tsugi_html(yz, d, y, onaji):
+def _tsugi_html(yz, d, x, y, onaji, ch=None):
+    a = _tsugi_a(yz, d, y, _onaji(x, y))
+    if ch:
+        a += _tsugi_a(yz, d, ch[0], ch[1])
+    return f'<section class="tb-s tb-tsugi" id="tsugi"><p class="tb-l">つぎの一湯</p>{a}</section>'
+
+
+def _tsugi_a(yz, d, y, small):
     k = y["url"][len("onsen-"):-len(".html")]
     p = f"img/kei/s-onsen-{k}.svg"
     h = (d[k].get("kei") or d[k].get("maru") or {}).get("h", "")   # 町のものの絵には、その絵の話を添える（扉の一言が絵と同じ話の所は、扉の一言）
     hito = _ori(yz, e(h)) if h else "".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"])
-    return (f'<section class="tb-s tb-tsugi"><p class="tb-l">つぎの一湯</p><a href="{y["url"]}"><img src="{p}" alt="" width="132" height="132" loading="lazy" decoding="async">'
-            f'<span><small>{"同じ泉質を、遠くの町で" if onaji else "ちがう泉質も、のぞいてみる"}</small><b>{e(y["name"])}</b><i{" class=h" if h else ""}>{hito}</i></span></a></section>')
+    return (f'<a href="{y["url"]}"><img src="{p}" alt="" width="132" height="132" loading="lazy" decoding="async">'
+            f'<span><small>{"".join(f'<span class="owx">{e(c)}</span>' for c in small)}</small><b>{e(y["name"])}</b><em>{e(y["pref"])}</em><i{" class=h" if h else ""}>{hito}</i></span></a>')
 
 
 def _mieru(yz, url, s):
@@ -335,6 +377,17 @@ def _mieru(yz, url, s):
 def kumu(yz):
     d, n = load(yz), 0
     tsugi, mon = _tsugi(yz, d, yz.onsen_entries()), _mon(yz)
+    chi = _chigau(yz, yz.onsen_entries(), tsugi)
+    # 湯めぐり帳の「つぎの一湯」に使う表（町 → [似た湯, そのわけ, ちがう湯, そのわけ]）
+    sl = lambda y: y["url"][len("onsen-"):-len(".html")]
+    moto = {x["url"]: x for x in yz.onsen_entries()}
+    hyo = {sl({"url": u}): [sl(v[0]), _onaji(moto[u], v[0])] + ([sl(chi[u][0]), chi[u][1]] if u in chi else []) for u, v in tsugi.items()}
+    # 丸い絵に合う一言（町のページの終わりと同じ文）
+    hyo["_h"] = {k: _ori(yz, e((d[k].get("kei") or d[k].get("maru") or {}).get("h", ""))) or "".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"]) for k in hyo}
+    ym = yz.read("yumeguri.html")
+    ym2 = re.sub(r"/\*yz:yut\*/.*?/\*/yz:yut\*/", lambda _: "/*yz:yut*/" + json.dumps(hyo, ensure_ascii=False, separators=(",", ":")) + "/*/yz:yut*/", ym, flags=re.S)
+    if ym2 != ym:
+        yz.write("yumeguri.html", ym2)
     for x in yz.onsen_entries():
         url, k = x["url"], x["url"][len("onsen-"):-len(".html")]
         s = yz.read(url)
@@ -348,7 +401,7 @@ def kumu(yz):
         assert m, f"{url}: 部品の外枠が、いつもの形でない"
         ue, shita = _buhin(m[2]), _buhin(m[4])
         ko = [m[1]] + ue + [m[3]] + shita
-        t = _narabe(yz, x, k, v, ko, len(ue)).replace("<!--mon-->", _mon_html(yz, mon.get(url)), 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, *tsugi[url]) + '\n<div class="tb-pan">', 1)
+        t = _narabe(yz, x, k, v, ko, len(ue)).replace("<!--mon-->", _mon_html(yz, mon.get(url)), 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, x, *tsugi[url], chi.get(url)) + '\n<div class="tb-pan">', 1)
         used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
