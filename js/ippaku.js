@@ -60,7 +60,7 @@
       const hi=document.createElement('div');hi.className='tb-hi';
       const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);const eru=c.querySelector('p[data-k]');c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(eru?x!==eru:i)x.remove();});hi.appendChild(c);}const mukashi=ts&&/昔の話/.test((ts.querySelector('.tb-l')||{}).textContent||'')&&hi.firstChild;
       const ar=q('.tb-aruku');if(aji){aji.remove();const ag=aji.querySelector("img");if(ag)ag.setAttribute("src",ag.getAttribute("src").split("#")[0]);}
-      if(ar&&ima('歩いたら'))hi.appendChild(document.importNode(ar,true));
+      if(ar&&(ima('歩いたら')||([12,1,2].includes(new Date().getMonth()+1)&&(ic._aruku||[]).includes(slug(pl)))))hi.appendChild(document.importNode(ar,true));
       if(aji&&!(jiki&&!fuyu)){const w=document.createElement('div');w.className='taberu';const l=aji.querySelector('p');if(l)l.textContent='おなかがすいたら';w.appendChild(document.importNode(aji,true));hi.appendChild(w);}
       if(mukashi&&hi.lastChild!==mukashi)hi.appendChild(mukashi);   /* 昔の話は、歩く楽しみのあと */
       sc.appendChild(hi);
@@ -89,7 +89,7 @@
         {const S=$('ipSc'),h2=x=>x&&x.querySelector('h2'),lb=x=>x&&(x.querySelector('.tb-l')||{}).textContent||'',ts=S.querySelector('.tb-hi>.tb-s:not(.tb-aruku)'),ar=S.querySelector('.tb-aruku'),ta=S.querySelector('.taberu b'),yo=S.querySelector('.tb-yoru:not(.asa)'),L=[];
           /* 歩く話と同じ食べものは、2行つづけない */const at=h2(ar)?h2(ar).textContent:'',kasa=ta&&((ta.textContent.match(/[一-龥ァ-ヴー]{2,}/g)||[]).some(w=>w!=='温泉'&&at.includes(w))||/くじらもち/.test(at));
           if(h2(ar))L.push(['歩いたら',h2(ar)]);if(ta&&!kasa)L.push(['おなかがすいたら',ta]);if(h2(yo))L.push([lb(yo).trim()||'日が暮れたら',h2(yo)]);
-          if(L.length<2&&h2(ts))L.unshift([lb(ts).trim(),h2(ts)]);
+          if(L.length<2&&h2(ts)&&!(L.length&&/昔の話/.test(lb(ts))))L.unshift([lb(ts).trim(),h2(ts)]);
           const yu=q('.tb-kibun .tb-yu');if(yu)gyo(dl,'お湯',yu.dataset.k?[yu.dataset.k]:yu.innerHTML);   /* 合うお湯で選んだので、お湯の話から */
           L.forEach(z=>{const h=z[1].cloneNode(true);h.querySelectorAll('br').forEach(x=>x.remove());gyo(dl,z[0],h.innerHTML);window.KIMETA.s.push(h.textContent.trim().replace(/。$/,''));});}
         me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));

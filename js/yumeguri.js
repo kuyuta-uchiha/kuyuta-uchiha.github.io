@@ -102,7 +102,7 @@ if(cho){
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};
       a.forEach(function(u){(S[u]||'').split('').forEach(function(i){ha[i]=(ha[i]||0)+1;});});k.forEach(function(u){(S[u]||'').split('').forEach(function(i){ik[i]=1;});});
-      var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta h'+Math.min(ha[i],3):ik[i]?'iki':'';var sm=e.querySelector('small');sm.dataset.z=sm.dataset.z||sm.textContent;sm.textContent=ha[i]?ha[i]<3?'あと'+(3-ha[i])+'か所':'いっぱい':sm.dataset.z;if(ha[i])nh++;else if(!ik[i])na.push(i);});
+      var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta h'+Math.min(ha[i],3):ik[i]?'iki':'';var sm=e.querySelector('small');sm.dataset.z=sm.dataset.z||sm.textContent;sm.textContent=ha[i]?ha[i]<3?'あと'+(3-ha[i])+'か所':'いっぱい':ik[i]?'残した湯':sm.dataset.z;if(ha[i])nh++;else if(!ik[i])na.push(i);});
       var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。','同じ泉質の湯に','3か所入ると、','丸がいっぱいになります。'].concat(Object.keys(ik).some(function(i){return !ha[i];})?['色のうすい丸は、','行ってみたい湯です。']:[]):k.length?['色のついた丸は、','行ってみたい湯の泉質です。','旅から帰って','はんこを押すと、','色がふえます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
       T.textContent='';bun.forEach(function(x){var s=document.createElement('span');s.textContent=x;T.appendChild(s);});
       if((nh||k.length)&&na.length){var d=Math.floor((Date.now()+32400000)/86400000),t=na[d%na.length],o=YU.filter(function(y){return y[1]&&(S[y[0]]||'').indexOf(t)>=0;}),y=o[d%o.length],s=document.createElement('span'),l=document.createElement('a');
