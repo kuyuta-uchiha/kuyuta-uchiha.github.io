@@ -44,9 +44,21 @@ document.querySelectorAll('.yu-iki').forEach(function(ip){
   bs.forEach(function(b,i){b.addEventListener('click',function(){var ok=i===q[1];
     bs.forEach(function(z){z.disabled=true;});bs[q[1]].classList.add('ok');siru(bs[q[1]],'正解');if(!ok)siru(b,'えらんだ答え');
     x.querySelector('b').textContent=ok?'正解です。':'ざんねん。';x.hidden=false;
-    if(ok)try{var h=5381,c=Array.from(q[0]);for(var n=0;n<c.length;n++)h=(h*33^c[n].codePointAt(0))>>>0;h=h.toString(36);var m=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');if(Array.isArray(m)&&m.indexOf(h)<0){m.push(h);localStorage.setItem('quiz_seikai',JSON.stringify(m));}}catch(e){}
+    if(ok)try{var h=5381,c=Array.from(q[0]);for(var n=0;n<c.length;n++)h=(h*33^c[n].codePointAt(0))>>>0;h=h.toString(36);var m=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');if(Array.isArray(m)&&m.indexOf(h)<0){m.push(h);localStorage.setItem('quiz_seikai',JSON.stringify(m));
+      /* クイズの湯船に湯がたまったことを、その場で知らせる */
+      var p=document.createElement('span');p.className='kq-tama';p.textContent='クイズの湯船に、湯がたまりました。いま'+m.length+'問ぶんです。';x.insertBefore(p,x.querySelector('a'));}}catch(e){}
     if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:1});});});
 });
+
+/* 温泉地のページは長いので、下へ進んだあと上へ戻し始めたら、右下に「行き方と宿」を出す（一覧の「えらび直す」と同じ動き。読んでいる文にかぶらない） */
+(function(){var i=document.getElementById('iki'),k=document.querySelector('.tb-kibun');if(!i||!k||!window.IntersectionObserver)return;
+  /* 止まって読みはじめたら、4秒で引っこむ */
+  var a=document.createElement('a'),mie=false,agari=false,y0=scrollY,tm=0,e=function(){a.hidden=mie||!agari||k.getBoundingClientRect().bottom>0;};
+  a.className='yz-ue';a.href='#iki';a.textContent='行き方と宿';a.hidden=true;document.body.appendChild(a);
+  addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-y0)<12)return;agari=y<y0;y0=y;e();clearTimeout(tm);tm=setTimeout(function(){if(document.activeElement!==a){agari=false;e();}},4000);},{passive:true});
+  new IntersectionObserver(function(x){mie=x[0].isIntersecting;e();}).observe(i);
+  a.addEventListener('click',function(){if(window.gtag)gtag('event','ue_iki');});
+})();
 
 /* 湯めぐり帳 */
 var cho=$('yuCho');
@@ -71,15 +83,17 @@ if(cho){
       sp=function(a){return a.map(function(x){return '<span>'+x+'</span>';}).join('');};
     if(D){D.hidden=p2.length<2;if(p2.length>1){var fuyu=/^(12|1|2)$/.test(new Date().getMonth()+1);
       /* 冬は、春や夏の話どうしでなく、冬の夜でくらべる */
-      var yoru=function(u){var v=K[u];return !v?['','']:fuyu&&v[3]&&v[5]&&v[5].length?[v[5],'']:[v[1],v[3]];};var gyo=function(t,f){var v=p2.map(function(y){return f(y[0]);});return v[0]&&v[1]?'<dt>'+t+'</dt><dd class="f"><p>'+v[0]+'</p><p>'+v[1]+'</p></dd>':'';};
+      var yoru=function(u){var v=K[u];return !v?['','']:fuyu&&v[3]&&v[5]&&v[5].length?[v[5],'']:[v[1],v[3]];};/* 「大分駅から豊後竹田駅へ60分、駅からバス30分」は、最後に乗る駅からの分だけにする（もう片方と、くらべ方をそろえる） */
+      var saigo=function(h){var m=h.replace(/<wbr[^>]*>/g,'').match(/^(?:.*から)?([^、から<>]+駅)(?:まで|へ).*?、駅から(.+)$/);return m?m[1]+'から、<wbr>'+m[2]:h;};
+      var gyo=function(t,f){var v=p2.map(function(y){return f(y[0]);});return v[0]&&v[1]?'<dt>'+t+'</dt><dd class="f"><p>'+v[0]+'</p><p>'+v[1]+'</p></dd>':'';};
       $('yuDocchiT').innerHTML='<p class="yu-wake"><span>新しく残した2つを、</span><span>ならべました。</span></p><div class="f">'+p2.map(function(y){return '<p>'+maru(y[0])+'<a href="onsen-'+y[0]+'.html">'+y[1]+'</a></p>';}).join('')+'</div><dl>'
-        +gyo('場所',function(u){return K[u]?K[u][4]:'';})+gyo(onajiD?'行き方':'近くの駅や空港から',function(u){return (onajiD&&M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>').replace(/([^>]{6,})駅まで/,'$1<wbr>駅まで');}))+'<span class="tsugi">':'<span class="tsugi">')+(K[u]?K[u][2]:'')+'</span>';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+(function(){var la=p2.map(function(y){return yoru(y[0])[1]||'日が暮れたら';}),onaji2=la[0]===la[1];return gyo(onaji2?la[0]:'そのあとは',function(u){return K[u]?(onaji2?'':'<small class="toki">'+(yoru(u)[1]||'日が暮れたら')+'</small>')+sp(yoru(u)[0]):'';});})()+'<dt>宿</dt><dd class="f">'+p2.map(function(y){return '<p><a class="yado" href="onsen-'+y[0]+'.html#yado">宿をさがす</a></p>';}).join('')+'</dd></dl>';}}
+        +gyo('場所',function(u){return K[u]?K[u][4]:'';})+gyo(onajiD?'行き方':'近くの駅や空港から',function(u){return (onajiD&&M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace(/([^>]{6,})駅まで/,'$1<wbr>駅まで');}))+'<span class="tsugi">':'<span class="tsugi">')+(K[u]?(onajiD&&M[u]?K[u][2]:saigo(K[u][2])):'')+'</span>';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+(function(){var la=p2.map(function(y){return yoru(y[0])[1]||'日が暮れたら';}),onaji2=la[0]===la[1];return gyo(onaji2?la[0]:'そのあとは',function(u){return K[u]?(onaji2?'':'<small class="toki">'+(yoru(u)[1]||'日が暮れたら')+'</small>')+sp(yoru(u)[0]):'';});})()+'<dt>宿</dt><dd class="f">'+p2.map(function(y){return '<p><a class="yado" href="onsen-'+y[0]+'.html#yado">宿をさがす</a></p>';}).join('')+'</dd></dl>';}}
     $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};
       a.forEach(function(u){(S[u]||'').split('').forEach(function(i){ha[i]=(ha[i]||0)+1;});});k.forEach(function(u){(S[u]||'').split('').forEach(function(i){ik[i]=1;});});
       var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta h'+Math.min(ha[i],3):ik[i]?'iki':'';if(ha[i])nh++;else if(!ik[i])na.push(i);});
-      var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。','同じ泉質の湯に','3か所入ると、','丸がいっぱいになります。'].concat(Object.keys(ik).some(function(i){return !ha[i];})?['色のうすい丸は、','行ってみたい湯です。']:[]):k.length?['行ってみたい湯の、','泉質の丸に湯が入りました。','入った湯に','はんこを押すと、','少しずつ満ちます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
+      var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。','同じ泉質の湯に','3か所入ると、','丸がいっぱいになります。'].concat(Object.keys(ik).some(function(i){return !ha[i];})?['色のうすい丸は、','行ってみたい湯です。']:[]):k.length?['色のついた丸は、','行ってみたい湯の泉質です。','旅から帰って','はんこを押すと、','色がふえます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
       T.textContent='';bun.forEach(function(x){var s=document.createElement('span');s.textContent=x;T.appendChild(s);});
       if((nh||k.length)&&na.length){var d=Math.floor((Date.now()+32400000)/86400000),t=na[d%na.length],o=YU.filter(function(y){return y[1]&&(S[y[0]]||'').indexOf(t)>=0;}),y=o[d%o.length],s=document.createElement('span'),l=document.createElement('a');
         s.className='yu-mada';l.href='onsen-'+y[0]+'.html';l.textContent=y[1];T.appendChild(s);s.textContent='まだ空の丸もあります。'+li[t].querySelector('a').firstChild.nextSibling.textContent+(li[t].querySelector('wbr')?li[t].querySelector('wbr').nextSibling.textContent:'')+'なら、';s.appendChild(l);s.appendChild(document.createTextNode('へ。'));}}

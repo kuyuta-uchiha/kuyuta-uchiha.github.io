@@ -79,8 +79,9 @@ def coppu(f):
     return P("M-20 -58H20L15 0H-15Z", "#f4f1e6") + P("M-18.500 -44H18.500L15 -2H-15Z", f, 1) + P("M6 -46L16 -74", w=3, st=SHIRO) + P("M6 -46L16 -74", w=1)
 
 
-def sakana():   # 塩焼き。串にさした川魚
-    return "".join(f'<g transform="translate({x} 0) rotate({a})">' + P("M0 4V-78", w=3, st="#9a7448") + P("M0 -8Q-15 -26 -9 -50Q-5 -64 0 -66Q5 -64 9 -50Q15 -26 0 -8L9 2H-9Z", "#a58f6a") + C(-3, -56, 1.8, "#2c211b") + P("M-7 -40q7 5 14 0M-8 -30q8 5 16 0", w=1.2) + "</g>" for x, a in ((-16, -10), (16, 8)))
+def sakana():   # 塩焼き。串にさした川魚を、皿に横たえる（2026-12-29 立てた形は、つるした魚に見えた）
+    return SARA + "".join(f'<g transform="translate({x} {y}) rotate({a})">' + P("M-44 2L46 -2", w=2.8, st="#9a7448") + P("M-34 0Q-26 -13 -4 -12Q14 -10 24 -2L36 -10L33 0L36 9L24 3Q12 11 -6 11Q-26 11 -34 0Z", "#b59a6c")
+                          + C(-25, -2.5, 1.9, "#2c211b") + P("M-17 -8q5 8 0 16M-6 -7l5 12M4 -7l5 11", w=1.6, st="#6d4b2c") + "</g>" for x, y, a in ((3, -31, -4), (-3, -13, -4)))
 
 
 def tempura():
@@ -234,7 +235,7 @@ def img(slug):
 
 def kaku(yz):
     for k in sorted(set(AJI.values())):
-        p, t = os.path.join(yz.ROOT, f"img/kei/a-{k}.svg"), kei.MARU.format(E[k]())
+        p, t = os.path.join(yz.ROOT, f"img/kei/a-{k}.svg"), kei.hoso(kei.hoso(kei.MARU.format(E[k]())))   # 町のページで大きく見せるので、線はさらに細く
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
             open(p, "w", encoding="utf-8").write(t)
 

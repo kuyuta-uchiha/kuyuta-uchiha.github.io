@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=27','/css/ippaku.css?v=13'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=28','/css/ippaku.css?v=13'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -57,10 +57,11 @@
         if(u){const w=document.createElement('div');w.className='ip-yu';const a=document.createElement('p'),b=document.createElement('p');a.textContent='あなたに合うお湯　'+(sn?sn.textContent.trim():'');b.innerHTML=y.innerHTML;w.append(a,b);sc.appendChild(w);}}
       if(o.chu&&!im.querySelector('.chu')){const c=document.createElement('p');c.className='ip-chu';phr(c,o.chu);sc.insertBefore(c,sc.lastChild);}
       const hi=document.createElement('div');hi.className='tb-hi';
-      const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(i)x.remove();});hi.appendChild(c);}
+      const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(i)x.remove();});hi.appendChild(c);}const mukashi=ts&&/昔の話/.test((ts.querySelector('.tb-l')||{}).textContent||'')&&hi.firstChild;
       const ar=q('.tb-aruku');if(aji){aji.remove();const ag=aji.querySelector("img");if(ag)ag.setAttribute("src",ag.getAttribute("src").split("#")[0]);}
       if(ar&&ima('歩いたら'))hi.appendChild(document.importNode(ar,true));
       if(aji&&!(jiki&&!fuyu)){const w=document.createElement('div');w.className='taberu';const l=aji.querySelector('p');if(l)l.textContent='おなかがすいたら';w.appendChild(document.importNode(aji,true));hi.appendChild(w);}
+      if(mukashi&&hi.lastChild!==mukashi)hi.appendChild(mukashi);   /* 昔の話は、歩く楽しみのあと */
       sc.appendChild(hi);
       const yo=q('.tb-yoru'),yl=yo&&yo.querySelector('.tb-l');if(yo&&(ima((yl&&yl.textContent.trim())||'日が暮れたら')||(slug(pl)==='ginzan'&&mon===12)))sc.appendChild(document.importNode(yo,true));
         /* 町のページの夜の話が夏・秋・朝などのとき、冬は、冬の夜の話を出す（朝の話があれば、その前に） */

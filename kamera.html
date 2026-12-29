@@ -143,12 +143,12 @@
   const oshi=h=>!h?'':/押す$/.test(h)?h.replace(/押す$/,'押してください。'):/選ぶ$/.test(h)?h.replace(/選ぶ$/,'選んでください。'):'カメラは、'+h+'です。';
   $('kmWs').classList.toggle('hiru',!yoru);$('kmMok').children[yoru?1:0].remove();
   /* 長門湯本のカメラは、朝7時から夜10時まで */
-  const L=[...document.querySelectorAll((yoru?'#kmYoru':'#kmHiru')+' li[data-e]')].filter(l=>!/nagato-yumoto/.test(l.innerHTML)||(ji>=7&&ji<22)),l=L[hi%L.length],a=l.querySelector('.km-a');
+  const L=[...document.querySelectorAll((yoru?'#kmYoru':'#kmHiru')+' li[data-e]')].filter(l=>(!/nagato-yumoto/.test(l.innerHTML)||(ji>=7&&ji<22))&&(!/asahidake/.test(l.innerHTML)||[8,9].includes(new Date().getMonth()))),l=L[hi%L.length],a=l.querySelector('.km-a');
   $('kmE').src=l.querySelector('.km-y').getAttribute('href').replace(/^/,'img/hero-sp/').replace('.html','.webp');
   $('kmS').textContent=yoru?'今夜、のぞくなら':'いま、のぞくなら';
   $('kmN').innerHTML=l.querySelector('.km-y').textContent;
   $('kmP').innerHTML='<span class="km-ku">見えるのは、</span>'+l.querySelector('.km-m').innerHTML.replace(/<\/span>$/,'です。</span>');
-  $('kmB').href=a.href;$('kmD').replaceChildren(...[l.querySelector('[data-by]').dataset.by.replace(/提供$/,'')+'のページが開きます。',oshi(a.dataset.h)].map(x=>{const e=document.createElement('span');e.style.display='block';e.textContent=x;return e;}));$('kmIchi').hidden=false;
+  $('kmB').href=a.href;$('kmD').replaceChildren(...[l.querySelector('[data-by]').dataset.by.replace(/提供$/,'')+'のページが開きます。',oshi(a.dataset.h)].map(x=>{const e=document.createElement('span');e.style.display='block';e.textContent=x;return e;}));$('kmIchi').hidden=false;l.hidden=true;
   document.querySelector('.km').addEventListener('click',e=>{const x=e.target.closest('a[target]');if(x&&window.gtag)gtag('event','kamera',{link_url:x.href});});
 })();
 </script>

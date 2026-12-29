@@ -394,15 +394,18 @@ def _narabe(yz, x, k, v, ko, nue):
     t = v["tsuku"]
     kazu = "".join(f'<div><b>{e(z["n"])}<small>{e(z["t"])}</small></b><span>{_ori(yz, e(z["s"]))}</span></div>' for z in t["kazu"])
     naga = " naga" if any(len(z["n"] + z["t"]) > 4 for z in t["kazu"]) else ""
-    o.append(f'<div class="tb-hi"><section class="tb-s"><p class="tb-l">{e(t["lab"])}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in t["midashi"]) + "</h2>"
+    # 名前の由来や昔の人の話の町（lab が「昔の話」）は、「歩いたら」を先に、話をあとに置く（どの町も同じ順にならないように。2026-12-29）
+    ato_ni = t["lab"] == "昔の話"
+    hanashi = (f'<section class="tb-s"><p class="tb-l">{e(t["lab"])}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in t["midashi"]) + "</h2>"
              + "".join(_dan(yz, b) for b in t["bun"])
              + (f'<div class="tb-kazu{naga}">{kazu}</div>' + (f'<p class="tb-kotowari">{e(t["kazu_chu"])}</p>' if t["kazu_chu"] else "") if kazu else "") + "</section>")
     # 歩いたら（過ごし方。文はもとのまま、縦書きの列と、段落の間だけを足す）
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
-    o.append(f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _chu(ko[a_p])))}'
+    aru = (f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _chu(ko[a_p])))}'
              + (f'<div class="tb-mado">{re.sub(r"<small>.*?</small>", "<small>絵はイメージ</small>", _maru(yz, k, v, x))}</div>' if MADO and k in yz.ONSEN_E_IMG else "")   # 線画を先頭に置いた町の、丸窓の絵と一言
-             + (f'<div class="tb-aji{" ari" if aji.img(k) else ""}"><p>この町の味</p>{aji.img(k)}<b>{_na(e(v["aji"]["n"])) or _ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section></div>")
+             + (f'<div class="tb-aji{" ari" if aji.img(k) else ""}"><p>この町の味</p>{aji.img(k)}<b>{_na(e(v["aji"]["n"])) or _ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section>")
+    o.append('<div class="tb-hi">' + (aru + hanashi if ato_ni else hanashi + aru) + "</div>")
     # 日が暮れたら
     if v["yoru"]:
         y = v["yoru"]

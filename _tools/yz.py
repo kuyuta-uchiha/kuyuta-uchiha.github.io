@@ -413,8 +413,8 @@ SHINDAN_HERO = {
 
 
 # 選ぶ記事の題名の下に置く、町の絵（絵のファイル, 添える名前）。その記事に載せている町だけ
-KIJI_E = {"articles/fuyu-onsen.html": ("onsen-ginzan", "銀山温泉"), "articles/nigoriyu.html": ("onsen-zao", "蔵王温泉"),
-          "articles/tokyo-2jikan.html": ("onsen-ikaho", "伊香保温泉"), "articles/hitori-onsen.html": ("onsen-shima", "四万温泉")}
+KIJI_E = {"articles/fuyu-onsen.html": ("onsen-ginzan", "銀山温泉"), "articles/nigoriyu.html": ("onsen-shirahone", "白骨温泉"),
+          "articles/tokyo-2jikan.html": ("onsen-iizaka", "飯坂温泉"), "articles/hitori-onsen.html": ("onsen-shima", "四万温泉")}
 
 
 def kiji_e(page):

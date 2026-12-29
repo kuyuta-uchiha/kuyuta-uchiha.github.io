@@ -227,7 +227,7 @@ def nigori(yz, rows):
                 m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
                 OO, oo = ' class="oo"', k in ("hakone", "ikaho", "nozawa", "okukinu")   # 同じ形の行が続くので、ところどころ、扉の線画を大きく見せる
                 return (f'<li{OO if oo else ""}>{yz.oo_e(k, "../") if oo else maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
-                        f'<p class="dn-t"><b>{e(m)}</b></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p><p class="dn-t dn-h">{e(a.removesuffix("駅"))}から{e(b)}まで。<wbr>{yz.kire(saki[k])}</p></li>')
+                        f'<p class="dn-t"><small class="dn-eki">{e(a.removesuffix("駅"))}から{e(b)}まで</small><b>{e(m)}</b></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p><p class="dn-t dn-h">{yz.kire(saki[k])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         import atsume
         atsu = {it["key"]: it for it in atsume.load(yz)}
