@@ -526,7 +526,7 @@ def _narabe(yz, x, k, v, ko, nue):
     return "\n".join(o)
 
 
-CHU = re.compile(r"閉まります|入れません|通れません|休みです")
+CHU = re.compile(r"足元に気をつけて|閉まります|入れません|通れません|休みです")
 
 
 def _chu(p):
