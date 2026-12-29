@@ -93,7 +93,18 @@
           if(h2(ar))L.push(['歩いたら',h2(ar)]);if(ta&&!kasa)L.push(['おなかがすいたら',ta]);if(h2(yo))L.push([lb(yo).trim()||'日が暮れたら',h2(yo)]);
           if(L.length<2&&h2(ts)&&!(L.length&&/昔の話/.test(lb(ts))))L.unshift([lb(ts).trim(),h2(ts)]);
           const yu=q('.tb-kibun .tb-yu');if(yu)gyo(dl,'お湯',yu.dataset.k?[yu.dataset.k]:yu.innerHTML);   /* 合うお湯で選んだので、お湯の話から */
-          L.forEach(z=>{const h=z[1].cloneNode(true);h.querySelectorAll('br').forEach(x=>x.remove());gyo(dl,z[0],h.innerHTML);window.KIMETA.s.push(h.textContent.trim().replace(/。$/,''));});}
+          L.forEach(z=>{const h=z[1].cloneNode(true);h.querySelectorAll('br').forEach(x=>x.remove());gyo(dl,z[0],h.innerHTML);window.KIMETA.s.push(h.textContent.trim().replace(/。$/,''));
+            /* 見出しだけだと、用語の並びに見える。その場面から、見出しと同じことばがいちばん多く入った文を1つ添える（食べものは、はじめの文）。
+               長い文・かっこの途中で切れた文・1文だけでは意味の通らない文（「…した侍。」など）・いまの季節でない文は出さない */
+            const ta1=z[1].tagName==='B',p=ta1?z[1].parentNode.querySelector('.tb-ajib'):z[1].parentNode.querySelector('p:not(.tb-l)'),g=new Date().getMonth()+1,ki={春:[3,4,5],桜:[3,4,5],初夏:[5,6],夏:[6,7,8],ホタル:[6],秋:[9,10,11],紅葉:[9,10,11],冬:[12,1,2],雪:[12,1,2]},
+              ko=[...new Set(h.textContent.match(/[一-龥ァ-ヴー]/g)||[])],ten=x=>!x?0:ta1?1:ko.filter(c=>x.includes(c)).length,
+              N=((p&&p.textContent.match(/[^。]+。/g))||[]).map(x=>x.trim()),
+              /* 読んで合わなかった町だけ、文を決めておく（空なら出さない） */
+              kime=({kusatsu:{'歩いたら':'鬼の茶釜','おなかがすいたら':''},tamagawa:{'おなかがすいたら':''},shirahama:{'おなかがすいたら':''},oigami:{'おなかがすいたら':''},ikaho:{'おなかがすいたら':''},tokachidake:{'おなかがすいたら':'横隔膜'},dogo:{'歩いたら':'空の散歩道','日が暮れたら':'赤いガラス'},hakone:{'日が暮れたら':''},sukayu:{'日が暮れたら':'女性だけの時間'},unazuki:{'歩いたら':'くろなぎ'},akiu:{'歩いたら':'秋保工芸の里'},ibusuki:{'おなかがすいたら':'源泉で作る温泉卵'}}[slug(pl)]||{})[z[0]],
+              t=kime!==undefined?kime&&N.find(x=>x.includes(kime))||'':N.filter(x=>x.length<=48&&/(です|ます|ました|でした|ません|だそう|そうです)。$/.test(x)&&!/^(その|この|そこ|ここ|また|ほか|どちら)/.test(x)&&x.split('（').length===x.split('）').length&&!Object.keys(ki).some(w=>x.includes(w)&&!ki[w].includes(g))).reduce((a,x)=>ten(x)>ten(a)?x:a,'');
+            if(t){const s=document.createElement('p');s.className='ip-soe';/* 折るのは、ことばの切れ目（助詞や読点のあと）だけ。短い「」と、終わりのことばは、途中で折らない */
+              const m=(t.match(/[一-龥ァ-ヴー々]*[ぁ-ん]+。$/)||[''])[0],o=m.length>12?m.slice(-6):m,jk=x=>{const w=document.createElement('i');w.className='jk';w.textContent=x;return w;};
+              t.slice(0,t.length-o.length).split(/(「[^」]{1,14}」[はがをにでとへのも]?)/).forEach((x,i)=>{if(i%2){s.append(document.createElement('wbr'),jk(x),document.createElement('wbr'));return;}x.replace(/([ぁ-ん、）])(?=[一-龥ァ-ヴ0-9])/g,'$1\n').split('\n').forEach((y,n)=>{if(n)s.append(document.createElement('wbr'));s.append(y);});});s.append(document.createElement('wbr'),jk(o));dl.lastElementChild.append(s);}});}
         me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(dl,x[0],x[1]));gyo(dl,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));
         const ko=[...d.querySelectorAll('.tb-kotowari')].find(x=>/避けるとされ/.test(x.textContent));/* 数字の但し書きも同じ形なので、お肌の断りだけを選ぶ */if(ko){gyo(dl,'お肌のこと',ko.innerHTML);dl.lastElementChild.className='ip-hada';}
         /* 旅の日にち。残すと、トップに「旅まで、あと〇日。」と出る（このブラウザの中だけ） */

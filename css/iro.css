@@ -720,3 +720,5 @@ html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:
 @media(min-width:901px){html body .region-block .pref-sub{top:88px;}}@media(min-width:901px) and (max-width:1023px){html body .region-block .pref-sub{position:static;}}
 /* 名物の店の時間と休みは、下に小さく（2026-12-29） */
 .tabi .tb-aji .tb-ajik,#ippaku .tb-ajik{margin:14px 0 0;font-size:15px;line-height:1.9;letter-spacing:0;color:#5a3e1a;}#ippaku .tb-aji.ari>.tb-ajik{grid-column:1/-1;}
+/* 決めたあとのまとめ。見出しの下に添える1文 */
+#ipKimeta dd .ip-soe{font-size:16px;line-height:1.85;font-weight:500;color:#5a3e1a;margin:6px 0 0;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}#ipKimeta dd .ip-soe .jk{font-style:normal;}
