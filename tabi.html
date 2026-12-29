@@ -55,6 +55,7 @@
 .kt-san .kaesu{animation:kt-kaesu .8s ease-in-out both;}.kt-san .hoka{opacity:.62;}.kt-san .hoka .kaesu{animation-duration:.6s;}
 @keyframes kt-kaesu{50%{transform:translateY(-12px) rotateY(90deg);}100%{transform:none;}}
 .kt .kt-hiku p{margin:0;}.kt .kt-ht{margin-top:8px!important;font-size:16px;line-height:1.8;color:#1c1008;}
+.kt .kt-kaeri{margin:0 0 32px;font-size:17px;line-height:1.9;text-align:center;color:#1c1008;}.kt .kt-kaeri b{display:block;margin:0 0 8px;font-size:22px;font-weight:500;letter-spacing:.05em;}.kt .kt-kaeri[hidden]{display:none;}
 .kt .kt-asu{margin:0 0 28px;font-size:18px;font-weight:500;line-height:1.9;color:#1c1008;}
 .kt .kt-ato{margin:0;padding:20px 22px;background:#f7f1e8;font-size:17px;line-height:2;color:#1c1008;}
 .kt-owari{margin:44px 0 48px;}.kt .kt-om{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.8;color:#1c1008;}.kt .kt-os{margin:0 0 24px;font-size:16px;line-height:1.9;color:#5a3e1a;}
@@ -88,7 +89,7 @@
   <div id="ktZen" hidden>
   <div class="kt-map" id="ktMap" role="img" aria-label="日本地図"><svg class="o" id="ktO" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="ktL" vector-effect="non-scaling-stroke" fill="#f3ead9" stroke="#cdbfa6" stroke-linejoin="round"/><g id="ktG"></g></svg><svg class="mini" id="ktM" viewBox="0 0 1000 1091" aria-hidden="true"></svg><p class="kt-shu" id="ktShu"></p></div>
   <div id="ktShita">
-    <div class="kt-erabu" id="ktErabu"><p class="kt-eb" id="ktEb" role="status"></p>
+    <div class="kt-erabu" id="ktErabu"><p class="kt-kaeri" id="ktKaeri" hidden></p><p class="kt-eb" id="ktEb" role="status"></p>
       <div class="kt-san" id="ktSan"><button type="button" aria-label="左の札を引く"><span class="kt-fuda ura">旅ふだ</span></button><button type="button" aria-label="まん中の札を引く"><span class="kt-fuda ura">旅ふだ</span></button><button type="button" aria-label="右の札を引く"><span class="kt-fuda ura">旅ふだ</span></button></div></div>
     <div class="kt-hiku"><div class="kt-fuda" id="ktFuda" aria-hidden="true"></div>
       <div><p class="kt-ima" id="ktIma"></p><h2 class="kt-n" id="ktN" tabindex="-1"></h2><p class="kt-p" id="ktP"></p><p class="kt-ht" id="ktHt"></p></div></div>
@@ -141,7 +142,9 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   async function ukeru(m){if(!UKE)throw 0;const c=new AbortController(),t=setTimeout(()=>c.abort(),m==='GET'?3000:6000);
     try{const r=await fetch(UKE,{method:m,signal:c.signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw 0;const o=await r.json();if(!MACHI[o.p])throw 0;return o;}finally{clearTimeout(t);}}
   function minna(o){M=o;let j=null;try{j=JSON.parse(localStorage.getItem(KM)||'null');}catch(e){}j=j&&typeof j==='object'?j:{};
-    S={u:MACHI[o.p][0],w:o.w,d:+j.d||0,k:+j.k||0,f:+j.f||0,c:+j.c||0,a:+j.a||0,s:0,m:[]};}
+    S={u:MACHI[o.p][0],w:o.w,d:+j.d||0,k:+j.k||0,f:+j.f||0,c:+j.c||0,a:+j.a||0,s:0,m:[],x:Number.isInteger(j.x)?j.x:+j.k?(+j.a||0)+(+j.k):null};}
+  /* 自分の札のあと、みんなが何か所進めたか。x は、自分が着いた所を1周めの出発から数えた番号（残すのは、このブラウザの中だけ） */
+  const ato=()=>{const n=M&&S.c&&S.x!==null?M.w*MACHI.length+M.p-S.x:-1;return n>=0?n:null;};
   let S=null,nokoru=true;
   try{S=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
   if(!S||typeof S!=='object'||!MACHI.some(m=>m[0]===S.u))S={u:MACHI[0][0],d:0,k:0,c:0,w:0,m:[]};
@@ -190,24 +193,26 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   function fuda(){const zumi=S.d===hi();
     const tsugi=ban(S.u)===MACHI.length-1;$('ktFuda').hidden=!zumi;$('ktFuda').textContent=HO[S.f||S.k];
     /* 終点が近くて、札の数より手前で止まった日もある */
-    $('ktHt').textContent=M?(zumi?'あなたの札で、'+S.k+'か所進みました':''):!zumi?(UKE?'いまは、あなただけの旅です':''):S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
+    $('ktHt').innerHTML=M?(zumi?'<span class="kt-ku">あなたの札で、</span><span class="kt-ku">'+S.k+'か所進みました</span>':''):!zumi?(UKE?'いまは、あなただけの旅です':''):S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
+    {const n=ato(),d=n===null?'':'<span class="kt-ku">あなたが'+MACHI[S.x%MACHI.length][2]+'まで</span><span class="kt-ku">進めたあと、</span><br><span class="kt-ku">みんなで'+n+'か所、</span><span class="kt-ku">進みました。</span>';
+      $('ktKaeri').hidden=zumi||n===null;$('ktKaeri').innerHTML='<b>おかえりなさい。</b>'+(n?d:'<span class="kt-ku">ゆずかんくんは、</span><span class="kt-ku">あなたが進めた町で</span><span class="kt-ku">待っていました。</span>');}
     $('ktErabu').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
     /* 終点に着いた日は、着いたことを先に見せて、次の周の札はそのあとに置く */
     if(!zumi&&tsugi&&!$('ktOwari').hidden)$('ktOwari').after($('ktErabu'));else $('ktShita').prepend($('ktErabu'));
-    if(!zumi){$('ktEb').innerHTML=(tsugi?(S.w+2)+'周めの旅へ。<br>':M&&M.n?'<span class="kt-ku">今日は、みんなで</span><span class="kt-ku">'+M.n+'回進みました。</span><br>':'')+'<span class="kt-ku">好きな札を、</span><span class="kt-ku">1枚引いてください</span>';kubaru();}
-    if(zumi){const e=M?S.a+S.k:ban(S.u),t=[];for(let j=S.k-1;j>0;j--)t.push(MACHI[(e-j+MACHI.length)%MACHI.length][0]);
-      $('ktAsu').innerHTML=M&&nokoru?'<span class="kt-ku">つづきは、</span><span class="kt-ku">つぎの人が進めます。</span><br><span class="kt-ku">つぎの札は、</span><span class="kt-ku">あしたの朝6時から。</span>':nokoru?'<span class="kt-ku">'+(tsugi?(S.w+2)+'周めの旅は、':'つづきは、')+'</span><span class="kt-ku">あしたの朝6時から。</span>':'<span class="kt-ku">このブラウザでは、</span><span class="kt-ku">旅の記録を残せません。</span>';
+    if(!zumi){$('ktEb').innerHTML=(tsugi?(S.w+2)+'周めの旅へ。<br>':ato()===0?'<span class="kt-ku">今日は、あなたの番です。</span><br>':ato()===null&&M&&M.n?'<span class="kt-ku">今日は、札が'+M.n+'枚</span><span class="kt-ku">引かれています。</span><br>':'')+'<span class="kt-ku">好きな札を、</span><span class="kt-ku">1枚引いてください</span>';kubaru();}
+    if(zumi){const e=M?S.a+S.k:ban(S.u),t=[];for(let j=S.k-1;j>(ato()?-1:0);j--)t.push(MACHI[(e-j+MACHI.length)%MACHI.length][0]);
+      $('ktAsu').innerHTML=M&&nokoru?(ato()?'<span class="kt-ku">あなたが'+MACHI[S.x%MACHI.length][2]+'まで</span><span class="kt-ku">進めたあと、</span><br><span class="kt-ku">みんなで'+ato()+'か所、</span><span class="kt-ku">進みました。</span>':'<span class="kt-ku">つづきは、</span><span class="kt-ku">つぎの人が進めます。</span>')+'<br><span class="kt-ku">つぎの札は、</span><span class="kt-ku">あしたの朝6時から。</span>':nokoru?'<span class="kt-ku">'+(tsugi?(S.w+2)+'周めの旅は、':'つづきは、')+'</span><span class="kt-ku">あしたの朝6時から。</span>':'<span class="kt-ku">このブラウザでは、</span><span class="kt-ku">旅の記録を残せません。</span>';
       $('ktAto').hidden=!t.length;$('ktAto').innerHTML='今日、通った町<br>'+t.map(link).join('、');}}
   async function hiku(b){
     if(S.d===hi())return;const n=SAN.indexOf(b);let t,k,i;
-    if(M){SAN.forEach(x=>x.disabled=true);let o;try{const j=JSON.parse(localStorage.getItem(KM)||'null');if(j&&j.d===hi()){minna(await ukeru('GET'));machi();chizu();fuda();return;}o=await ukeru('POST');}
+    if(M){SAN.forEach(x=>x.disabled=true);$('ktKaeri').hidden=true;let o;try{const j=JSON.parse(localStorage.getItem(KM)||'null');if(j&&j.d===hi()){minna(await ukeru('GET'));machi();chizu();fuda();return;}o=await ukeru('POST');}
       catch(e){$('ktEb').innerHTML='<span class="kt-ku">つながりませんでした。</span><span class="kt-ku">もう一度、引いてください</span>';SAN.forEach(x=>x.disabled=false);return;}
       if(!o.k){$('ktEb').innerHTML='<span class="kt-ku">今日は、ここまでです。</span><span class="kt-ku">つづきは、あしたの朝6時から</span>';return;}
       /* 開いてから引くまでに、ほかの人が進めていたら、その場所から歩く */
       if(o.a!==ban(S.u)){S.u=MACHI[o.a][0];chizu();}
       t=o.f;k=o.k;i=o.a+k;const x=TE.indexOf(t);[TE[n],TE[x]]=[TE[x],TE[n]];
-      const c=S.c+1;try{localStorage.setItem(KM,JSON.stringify({d:hi(),k,f:t,a:o.a,c}));}catch(e){nokoru=false;}
-      minna(o);Object.assign(S,{d:hi(),k,f:t,a:o.a,c});}
+      const c=S.c+1;try{localStorage.setItem(KM,JSON.stringify({d:hi(),k,f:t,a:o.a,c,x:o.w*MACHI.length+o.p}));}catch(e){nokoru=false;}
+      minna(o);Object.assign(S,{d:hi(),k,f:t,a:o.a,c,x:o.w*MACHI.length+o.p});}
     else{
     /* ほかの画面で先に引いていたら、そちらに合わせる */
     try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.d===hi()&&ban(o.u)>=0){S=Object.assign(S,o);machi();chizu();fuda();return;}}catch(e){}
