@@ -23,9 +23,9 @@ def machi(yz):
     # m[8] 名物の絵の名前（img/kei/a-〇.svg）、m[9] 名物の名前。旅の「おみやげ」に使う。元は aji.py と tabi.json（出典は町のページにある）
     import aji
     T = json.loads(yz.read("_tools/tabi.json"))
-    YOMI = {"shikotsu": "支笏湖チップという魚", "zao": "稲花餅（いがもち）"}   # 名前だけを出すので、読みにくいものに読みがなを付ける
+    YOMI = {"shikotsu": "チップという魚", "zao": "稲花餅（いがもち）"}   # 名前だけを出すので、読みにくいものに読みがなを付ける
     na = lambda k: YOMI.get(k) or re.sub(r"<[^>]+>", "", "".join((T.get(k, {}).get("aji") or {}).get("n", "")))
-    return [m + [*pos[m[0]], re.sub("温泉郷|(?<!^)温泉$|鉱泉$", "", m[2]) or m[2], aji.AJI.get(m[0], "") and aji.AJI[m[0]] + ".svg" + aji.yose(aji.AJI[m[0]]), na(m[0])] for m in out]
+    return [m + [*pos[m[0]], re.sub("温泉郷|(?<!^)温泉$|鉱泉$", "", m[2]) or m[2], aji.AJI.get(m[0], "") and aji.AJI[m[0]] + ".svg" + aji.yose(aji.AJI[m[0]]), na(m[0]), re.split(r"(?<=。)", (T.get(m[0], {}).get("aji") or {}).get("b", ""))[0]] for m in out]
 
 
 def build(yz):

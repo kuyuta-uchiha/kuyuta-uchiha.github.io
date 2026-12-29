@@ -39,14 +39,14 @@
       if(o.wake){const hen=o.wake.map(x=>{const p=document.createElement('p');kata(p,x);return p.outerHTML;}).join('');
         /* 町の一言は、点ごとでなく、文ごとに行を分ける。折れるのは助詞のあとだけ。かぎかっこと、点・丸の前では折らない */
         const wa=x=>x.replace(/([^こそあどお][をにはがでとへもてや]|[^こそあど]の)(?=[一-龥ァ-ヴ0-9])/g,'$1<wbr>').replace(/を(?=[ぁ-ん])/g,'を<wbr>');
-        const nz=x=>x.replace(/[\s、。「」]/g,''),tk=nz(to.textContent),kasanaru=b=>{const x=nz(b);let n=0;for(let i=0;i<x.length-3;i++)if(tk.includes(x.substr(i,4)))n++;return n>=3;};/* 縦書きの一言と同じ話は、2度言わない（2026-12-29） */
-        const bun=((o.t||'').match(/[^。]+。?/g)||[]).filter(b=>!kasanaru(b)).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでと]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
+        const nz=x=>x.replace(/[\s、。「」]/g,''),tk=nz(to.textContent),kasanaru=b=>{const x=nz(b);let n=0;for(let i=0;i<x.length-3;i++)if(tk.includes(x.substr(i,4)))n++;const kj=x.match(/[一-龥ァ-ヴ]/g)||[],on=kj.filter(c=>tk.includes(c)).length;return n>=3||on>=4&&on/kj.length>=.5;};/* 縦書きの一言と同じ話は、2度言わない（2026-12-29） */
+        const bun=((o.t||'').match(/[^。]+。?/g)||[]).filter(b=>!kasanaru(b)).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでとへ]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
         gyo(im,'選んだわけ',hen+bun);}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));
       /* 「どこから行く？」は、行き方のすぐ下（2026-12-29 ゆりこの指摘。行き方の欄が無い町では、決める所に置く） */
       {const h=im.lastElementChild,ari=h&&h.previousElementSibling&&h.previousElementSibling.textContent==='行き方';DK=DK||$('ipDoko');(ari?h:$('ipKiku')).appendChild(DK);}
-      const yu=q('.tb-kibun .tb-yu');if(yu){gyo(im,'お湯',yu.innerHTML);if(o.chu){const c=document.createElement('p');c.className='chu';phr(c,o.chu);im.lastElementChild.appendChild(c);}}   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
+      const yu=q('.tb-kibun .tb-yu');if(yu){gyo(im,'お湯',yu.dataset.k?[yu.dataset.k]:yu.innerHTML);if(o.chu){const c=document.createElement('p');c.className='chu';phr(c,o.chu);im.lastElementChild.appendChild(c);}}   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
       const jiki=pl.e&&pl.e.length&&!pl.e.includes(mon);
       if(fuyu){gyo(im,'冬の味',[fuyu[0]]);if(an)an.textContent=fuyu[0];if(ab){ab.textContent='';kata(ab,fuyu[1]);}}
       else if(an&&!jiki)gyo(im,'名物',[an.textContent]);
@@ -58,7 +58,7 @@
         if(u){const w=document.createElement('div');w.className='ip-yu';const a=document.createElement('p'),b=document.createElement('p');a.textContent='あなたに合うお湯　'+(sn?sn.textContent.trim():'');b.innerHTML=y.innerHTML;w.append(a,b);sc.appendChild(w);}}
       if(o.chu&&!im.querySelector('.chu')){const c=document.createElement('p');c.className='ip-chu';phr(c,o.chu);sc.insertBefore(c,sc.lastChild);}
       const hi=document.createElement('div');hi.className='tb-hi';
-      const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(i)x.remove();});hi.appendChild(c);}const mukashi=ts&&/昔の話/.test((ts.querySelector('.tb-l')||{}).textContent||'')&&hi.firstChild;
+      const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);const eru=c.querySelector('p[data-k]');c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(eru?x!==eru:i)x.remove();});hi.appendChild(c);}const mukashi=ts&&/昔の話/.test((ts.querySelector('.tb-l')||{}).textContent||'')&&hi.firstChild;
       const ar=q('.tb-aruku');if(aji){aji.remove();const ag=aji.querySelector("img");if(ag)ag.setAttribute("src",ag.getAttribute("src").split("#")[0]);}
       if(ar&&ima('歩いたら'))hi.appendChild(document.importNode(ar,true));
       if(aji&&!(jiki&&!fuyu)){const w=document.createElement('div');w.className='taberu';const l=aji.querySelector('p');if(l)l.textContent='おなかがすいたら';w.appendChild(document.importNode(aji,true));hi.appendChild(w);}

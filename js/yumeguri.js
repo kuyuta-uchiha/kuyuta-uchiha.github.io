@@ -46,7 +46,7 @@ document.querySelectorAll('.yu-iki').forEach(function(ip){
     x.querySelector('b').textContent=ok?'正解です。':'ざんねん。';x.hidden=false;
     if(ok)try{var h=5381,c=Array.from(q[0]);for(var n=0;n<c.length;n++)h=(h*33^c[n].codePointAt(0))>>>0;h=h.toString(36);var m=JSON.parse(localStorage.getItem('quiz_seikai')||'[]');if(Array.isArray(m)&&m.indexOf(h)<0){m.push(h);localStorage.setItem('quiz_seikai',JSON.stringify(m));
       /* クイズの湯船に湯がたまったことを、その場で知らせる */
-      var p=document.createElement('span');p.className='kq-tama';p.textContent='クイズのページの湯船に、湯がたまりました。いま'+m.length+'問ぶんです。';x.insertBefore(p,x.querySelector('a'));}}catch(e){}
+      var p=document.createElement('span');p.className='kq-tama';p.textContent='正解すると、クイズのページの湯船に、湯がたまっていきます。いま'+m.length+'問ぶんです。';x.insertBefore(p,x.querySelector('a'));}}catch(e){}
     if(window.gtag)gtag('event','quiz_answer',{correct:ok?1:0,quiz_count:1});});});
 });
 

@@ -3,7 +3,9 @@
    h は「1行め<br>2行め」の文、d は出発地（空なら何もしない） */
 window.yzMichi=function(h,d){
   var MOTO={'東京':'東京|新宿|上野|浅草|羽田|関東','名古屋':'名古屋','大阪':'新大阪|大阪','福岡':'博多|福岡','仙台':'仙台','札幌':'札幌'};
-  if(!h||!MOTO[d]||d==='東京')return h;
+  if(!h||d==='東京')return h;
+  /* 出発地を選んでいない人には、例だと分かるように（2026-12-29） */
+  if(!MOTO[d])return /^(?:<[^>]*>)*(?:東京|新宿|上野|浅草|羽田|新大阪|博多|札幌)から/.test(h)?'たとえば、<wbr>'+h:h;
   var T=function(x){return x.replace(/<[^>]*>/g,'');},hajime=new RegExp('^(?:'+MOTO[d]+')'),L=h.split(/<br\s*\/?>/),a=T(L[0]);
   if(hajime.test(a))return h;
   if(L.length>1&&/^(?:東京|新宿|上野|浅草|羽田|新大阪|博多|札幌)から/.test(a)){

@@ -292,6 +292,10 @@ def _kasanari(yz, s, slug=""):
         hito = KOTAE.get(slug)
         saki = [hito] if hito else saki
         ato = re.sub(r'<p class="tb-l">(?=' + re.escape(na) + ')', '<p class="tb-l" id="tsuzuki">', s[m.end():], count=1)
+        if hito and slug in ("aone", "okudogo", "kinosaki"):   # 下の話に、答えより先の中身が無い町は、案内しない（2026-12-29）
+            return s[:m.start()] + m[1] + _ori(yz, hito) + m[3] + s[m.end():]
+        if hito and slug in ("yugawara", "tsukioka", "yamanaka"):   # 答えの話は「この町の味」にある
+            na, ato = "この町の味", s[m.end():].replace('<div class="tb-aji', '<div id="tsuzuki" class="tb-aji', 1)
         return s[:m.start()] + m[1] + _ori(yz, "".join(saki)) + '<br><a class="tsuzuki" href="#tsuzuki">' + _ori(yz, f"下の「{na}」で、つづきを読む") + "</a>" + m[3] + ato
     return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
 
@@ -399,7 +403,7 @@ def _narabe(yz, x, k, v, ko, nue):
              + ("".join(P(i) for i in fig) or ("" if k in yz.E_NASHI else _maru(yz, k, v, x))) + "</div></div>")
     # 気分
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono + ("へ" if kono == name else ""))}。</span></h2>'
-             f'<p class="tb-yu">{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
+             f'<p class="tb-yu"{f""" data-k="{e(v["yu_k"])}" """.rstrip() if v.get("yu_k") else ""}>{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
              f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika)
              + '<p class="yu-iki tb-hayaku" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></section><!--mon-->')   # この場所に「この町から、1問」が入る（答えは、このあとの文で分かる）
     # 着いたら
@@ -409,7 +413,7 @@ def _narabe(yz, x, k, v, ko, nue):
     # 名前の由来や昔の人の話の町（lab が「昔の話」）は、「歩いたら」を先に、話をあとに置く（どの町も同じ順にならないように。2026-12-29）
     ato_ni = t["lab"] == "昔の話"
     hanashi = (f'<section class="tb-s"><p class="tb-l">{e(t["lab"])}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in t["midashi"]) + "</h2>"
-             + "".join(_dan(yz, b) for b in t["bun"])
+             + "".join(_dan(yz, b).replace("<p", "<p data-k", 1) if i and i == t.get("k") else _dan(yz, b) for i, b in enumerate(t["bun"]))
              + (f'<div class="tb-kazu{naga}">{kazu}</div>' + (f'<p class="tb-kotowari">{e(t["kazu_chu"])}</p>' if t["kazu_chu"] else "") if kazu else "") + "</section>")
     # 歩いたら（過ごし方。文はもとのまま、縦書きの列と、段落の間だけを足す）
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)

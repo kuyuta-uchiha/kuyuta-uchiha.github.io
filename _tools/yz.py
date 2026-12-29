@@ -1204,12 +1204,20 @@ def nagai(t):
     t = re.sub(r"(<p(?: [^>]*)?>)((?:(?!</?p\b)[\s\S])*?)(</p>)", f, t)
     import bunsetsu
     N = "\u2063"   # 40字より長い段落の終わりの、かりの印（終わりに外す）
-    t = re.sub(r"<p( [^>]*)?>((?:(?!</?p\b)[\s\S])*?)</p>", lambda m: m[0] if re.search("lead|desc", m[1] or "") or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 40 else m[0][:-4] + N + "</p>", t)
+    t = re.sub(r"<p( [^>]*)?>((?:(?!</?p\b)[\s\S])*?)</p>", lambda m: m[0] if re.search("lead|desc", m[1] or "") or len(html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()) <= 40 else m[0][:-4].replace('<i class="tb-ma">', N + '<i class="tb-ma">') + N + "</p>", t)   # 段落の途中の一息（tb-ma）の手前も、終わりと同じ
 
     def owari(m):   # 折り目の印の無い文は、最後のひとまとまりを折らない（最後の1〜2文字だけが次の行に落ちないように）
         x = m[1]
-        if "&" in x or len(x) < 8:
+        if "&" in x or len(x) < 4:
             return m[0]
+        if len(x) < 8:   # リンクやかっこの後ろの短い終わり（「にありま／す。」。2026-12-29）
+            k = len(x) - len(x.lstrip("をにはがでとの、"))
+            return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2] if len(x) - k > 2 else m[0]
+        if re.search(r"[）」][。]?$", x) and N in m[2]:   # かっこで終わる文は、かっこの中の最後のことばごと残す（「（宿の公式サ／イト）。」）
+            q = re.search(r"(?<![ァ-ヴー])[ァ-ヴー]{2,6}[）」][。]?$|(?<![一-龥々])[一-龥々]{1,6}(?:[ぁ-ん][一-龥々]{1,3})?[）」][。]?$", x)
+            q = [q.start()] if q and q.start() else [i for i in bunsetsu.wakeru(x) if 5 <= len(x) - i <= 10] or ([len(x) - 6] if len(x) > 16 else [])
+            if q and len(x) - q[-1] > 3:
+                return x[:q[-1]] + f'<span class="owx">{x[q[-1]:]}</span>' + m[2]
         z = re.search(r"(?:ありません|ください|ましょう|あります|なります|できます|います|ました|ません|ですか|でした|です|ます)[。？]$", x) if N in m[2] else None   # 終わりのひとまとまりは短く（2026-12-28。長いと、最後の行だけ早く折れる）
         if z:
             k = z.start() if len(z[0]) > 3 else z.start() - 1
@@ -1233,6 +1241,8 @@ def nagai(t):
                 k = z.start()
             if 0 < k < z.start() and re.match(r"[ァ-ヴー]{2}", x[k-1:k+1]):   # カタカナのことばの途中では切らない（長いことばは、その後ろで切る）
                 k = z.start()
+            if k > 2 and z[0].startswith("ます") and k == z.start() and re.match(r"[一-龥々][えけげせてねべめれ]", x[k-2:k]):   # 「待て／ます」
+                k -= 2
             if len(x) - k > 6 and not nd:   # 終わりは3〜6字。助詞や「て」のあとなら、ことばの切れ目なので、そこまで短くする（「場合が／あります」「守って／きました」。2026-12-29）
                 u = re.search(r"(?<=[がもをにはてで])(?:あり|なり|でき|いま|いき|きま|きて|つき|あた|くだ|ござ)[^ぁ-ん]*[ぁ-ん]{1,4}[。？]$", x[k+1:])
                 if u:
@@ -1250,7 +1260,8 @@ def nagai(t):
             k -= 1
         return x[:k] + f'<span class="owx">{x[k:]}</span>' + m[2]
     t = re.sub(r'(<wbr class="m">)([^<>]{3,10}、)<wbr class="m">([^<>]{1,4}。)(</li>)', r'\1<span class="owx">\2\3</span>\4', t)
-    t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>)?\s*\u2063?</(?:p|li)>)", owari, t).replace(N, "")
+    t = re.sub(r"(?<=>)([^<>\n]+[。？])((?:</span>|<span></span>)*\s*\u2063?(?:</(?:p|li)>|<i class=\"tb-ma\">))", owari, t).replace(N, "")
+    t = re.sub(r"(?<=[^<>]{12})(ください|(?:[一-龥][ぁ-ん]?|し)ます|(?<!日)です)(</li>)", r'<span class="owx">\1</span>\2', t)
 
     def kakko(m):   # Safari は、折り目の印の無い文で、開きかっこのすぐ後ろを折ることがある（2026-12-27 全ページで48か所）
         if 'class="m"' in m[2] or 'class="ow"' in m[2] or len(re.sub(r"<[^>]+>", "", m[2])) <= 30:

@@ -879,7 +879,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=28"></script>
+<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=29"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -1333,7 +1333,7 @@ if(navToggle&&hdrNav){
     if(!r.length&&!km)ichiYomu().then(j=>{const t=new Date(),n=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),
       x=Object.entries(j._matsu||{}).map(e=>[n(e[1][0]),CHI.find(c=>c.u==='onsen-'+e[0]+'.html'),e[1][2]]).filter(e=>e[1]&&e[0]>0&&e[0]<=60).sort((a,b)=>a[0]-b[0])[0],m=document.getElementById('mousugu');if(!x||!m)return;
       const l=document.createElement('a');l.href=x[1].u;l.textContent=x[1].n;[[l,'の'],[x[2]+(x[0]===1?'は、':'まで、')],[x[0]===1?'あしたから。':'あと'+x[0]+'日。']].forEach(w=>{const i=document.createElement('span');i.style.display='inline-block';i.append(...w);m.append(i);});m.hidden=false;}).catch(()=>{});
-    const dasu=(l,ws,u)=>{const h=document.createElement('span'),b=document.createElement('b');h.className='nokoshi-hi';h.textContent=l;ws.filter(Boolean).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});p.append(h,b);if(u){const a=document.createElement('a');a.className='nokoshi-yomu';a.href=u;a.textContent='つづきを読む';p.append(a);}};
+    const dasu=(l,ws,u,na,e)=>{const h=document.createElement('span'),b=document.createElement('b');h.className='nokoshi-hi';h.textContent=l;ws.filter(Boolean).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});p.append(h,b);if(u){const g=new Image(84,84);g.className='nokoshi-e';g.alt='';g.src=e?'img/kei/a-'+e+'.svg':'img/kei/s-'+u.slice(0,-5)+'.svg';h.before(g);const a=document.createElement('a');a.className='nokoshi-yomu';a.href=u;a.textContent=na+'を読む';p.append(a);}};
     const w=km?[km]:r;if(w.length){
       const d=Math.floor((Date.now()+10800000)/86400000),x=w[d%w.length],k=x.u.slice(6,-5);
       ichiYomu().then(j=>{const t=new Date(),m=t.getMonth()+1,v=(j[k]||[]).filter(z=>z[0]!=='東京から'&&(!z[2]||z[2].includes(m))),f=(j._yofuyu||{})[k];
@@ -1341,9 +1341,9 @@ if(navToggle&&hdrNav){
         /* 日にちの決まった冬の催しがある湯は、「あと〇日で」を1日おきに。1週間を切ったら毎日（日にちは _tools/shindan.json の matsu） */
         const hi=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),ev=w.map(y=>[y,(j._matsu||{})[y.u.slice(6,-5)]]).filter(y=>y[1]&&hi(y[1][1])>=0&&hi(y[1][0])<=60).sort((a,b)=>hi(a[1][0])-hi(b[1][0]))[0];
         if(ev&&hi(ev[1][0])>0&&!(d%2===0||hi(ev[1][0])<8||!v.length))tsuzuki([(km?'選んだ町':'残した湯')+'の','催しまで、','あと'+hi(ev[1][0])+'日。']);
-        if(ev&&(d%2===0||Math.abs(hi(ev[1][0]))<8||!v.length)){const n=hi(ev[1][0]),o=ev[1][1].split('-');dasu(ev[0].n,n>0?[n===1?'あしたから、':'あと'+n+'日で、',ev[1][2]+(n===1?'です。':'が'),n===1?'':'始まります。']:['いま、',ev[1][2]+'の','季節です。',+o[1]+'月'+(+o[2])+'日まで。'],ev[0].u);return;}
+        if(ev&&(d%2===0||Math.abs(hi(ev[1][0]))<8||!v.length)){const n=hi(ev[1][0]),o=ev[1][1].split('-');dasu(ev[0].n,n>0?[n===1?'あしたから、':'あと'+n+'日で、',ev[1][2]+(n===1?'です。':'が'),n===1?'':'始まります。']:['いま、',ev[1][2]+'の','季節です。',+o[1]+'月'+(+o[2])+'日まで。'],ev[0].u,ev[0].n);return;}
         if(!v.length)return;
-        const z=v[Math.floor(d/w.length)%v.length];dasu((km?'':x.n+'、')+z[0],z[1],x.u);});
+        const z=v[Math.floor(d/w.length)%v.length];dasu((km?'':x.n+'、')+z[0],z[1],x.u,x.n,z[0]==='この町の味'&&(j._aji||{})[k]);});
     }
   }catch(e){}
 })();

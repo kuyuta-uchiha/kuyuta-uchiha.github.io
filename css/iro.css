@@ -681,3 +681,8 @@ html body .yu-docchi .f a.yado{display:flex;justify-content:center;align-items:c
 .fq-hero .faq-sub{font-weight:500;}
 .nokoshi-yomu{display:inline-block;margin-top:10px;padding:6px 0;font-size:16px;font-weight:500;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 html body .popular-link{display:flex;justify-content:space-between;align-items:center;gap:12px;}html body .popular-link::after{content:"→";flex:none;font-size:15px;color:#5a3e1a;}
+html body .tb-aji img{width:min(164px,46vw);}
+.nokoshi{overflow:hidden;}.nokoshi-e{float:right;width:84px;height:84px;margin:28px 2px 8px 16px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+.km-l>li.km-e{display:block;padding:8px 0 0;border:0;}
+.kt-miya{margin-top:44px;}
+.kt .kt-ms{margin:10px auto 0;max-width:17em;font-size:16px;line-height:1.8;text-align:left;color:#1c1008;}.kt .kt-ms:empty{display:none;}

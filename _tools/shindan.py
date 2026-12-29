@@ -159,6 +159,8 @@ def ichinichi(yz, d):
         nz = lambda x: re.sub(r"\s", "", _h.unescape(re.sub("<[^>]*>", "", x)))
         assert (moto in s) if moto.startswith("http") else (nz(moto) in nz(s)), f"shindan.json の yofuyu.{k}: 根拠「{moto}」がページに無い"
         assert 1 < len(mi) < 4 and len("".join(mi)) <= 18 and len(bun) <= 90, f"yofuyu.{k}: 長すぎる"
+    import aji
+    out["_aji"] = {k: v for k, v in aji.AJI.items() if v}   # 2回目のトップで、町の味の話には、その食べものの絵を出す
     out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1])), yoru_e(k, v)] + v[3:] for k, v in yf.items()}
     ma = {k: v for k, v in d["matsu"].items() if k != "_note"}
     for k, (a, b, na, moto) in ma.items():

@@ -23,7 +23,7 @@ def _ku(t, k):
 def botan(yz, slug):
     for c in load(yz)["list"]:
         if c["slug"] == slug:
-            return (f'      <p class="iki-yoyaku iki-cam"><a href="{e(c["u"])}" target="_blank" rel="noopener">公式カメラで、いまの様子を見る</a>'
+            return (f'      <p class="iki-yoyaku iki-cam"><a href="{e(c["u"])}" target="_blank" rel="noopener"><span class="nwx">公式カメラで、</span><span class="nwx">いまの様子を見る</span></a>'
                     f'<small><span class="nwx">見えるのは、</span>{_ku(c["m"], "nwx")}<span class="nwx">です。</span><br><span class="nwx">{e(c["by"])}の</span><span class="nwx">ページが開きます。</span></small></p>\n      <p class="cam-hoka"><a href="kamera.html">ほかの町のカメラも見る</a></p>\n')
     return ""
 
@@ -43,7 +43,7 @@ def data(yz):
     out = "\n"
     for i, t, k in (("kmYoru", ("夜も、", "明かりが見える町"), 1), ("kmHiru", ("昼に見たい、", "山と海と橋"), 0)):
         out += (f'    <section class="km-g" id="{i}">\n      <h2><span class="km-ku">{t[0]}</span><span class="km-ku">{t[1]}</span></h2>\n      <ul class="km-l">\n'
-                + "".join(_li(c) for c in d["list"] if c["yoru"] == k) + "      </ul>\n    </section>\n")
+                + "".join((f'      <li class="km-e">{yz.oo_e(c["slug"])}</li>\n' if c["slug"] in ("kusatsu", "ryujin") else "") + _li(c) for c in d["list"] if c["yoru"] == k) + "      </ul>\n    </section>\n")
     return out + f'    <p class="km-hi">映っていることを確かめた日：{y}年{m}月{a}日</p>\n    '
 
 
