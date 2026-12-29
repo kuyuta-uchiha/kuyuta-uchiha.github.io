@@ -67,7 +67,7 @@ def article(yz, it, tpl):
     iku = "".join(f'      <a class="art-related-link" href="../{e(x["url"])}"><span>{e(x["name"])}へ行くなら</span><span class="art-related-link-arrow">→</span></a>\n' for x in (it["a"], it["b"]) if x.get("url"))
     iku = f'    <div class="hikaku-iku">\n{iku}    </div>\n' if iku else ""
     table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n' + hyou(it["table"][:kiri])
-             + (f'    <details class="sen-hoka hyou-ato"><summary>場所とお湯のことも、くらべる　＋</summary>\n{hyou(it["table"][kiri:])}    </details>\n' if it["table"][kiri:] else "") +
+             + (f'    <details class="sen-hoka hyou-ato"><summary>場所とお湯のことも、くらべる</summary>\n{hyou(it["table"][kiri:])}    </details>\n' if it["table"][kiri:] else "") +
              f'    <p class="art-small">{rich(it["table_note"])}</p>\n' + iku + "  </section>")
     secs = []
     for s in it.get("mae", []) + it["sections"]:

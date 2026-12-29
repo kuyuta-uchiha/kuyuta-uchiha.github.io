@@ -1150,7 +1150,7 @@ def tatamu(t, add):
         return t
     def f(m):
         n = m[1].count("<li")
-        return m[0] if n < 10 else f'<details class="sen-hoka refs-t"><summary>{n}件を見る　＋</summary>{m[1]}</details><!--/refs-t-->'
+        return m[0] if n < 10 else f'<details class="sen-hoka refs-t"><summary>{n}件を見る</summary>{m[1]}</details><!--/refs-t-->'
     return re.sub(r'(<ul class="art-refs-list">.*?</ul>)', f, t, flags=re.S)
 
 
@@ -1524,6 +1524,8 @@ def lint():
     errs += e
     warns += w
     errs += lint_js(ps)
+    # 開く見出しの「＋」は css が付ける。文にも書くと2つ並ぶ（2026-12-29）
+    errs += [f"{p}: 開く見出しの文に「＋」が書いてある（印は css が付ける）" for p in ps if re.search(r"<summary[^>]*>(?:(?!</summary>).)*[＋+](?:(?!</summary>).)*</summary>", read(p), re.S)]
     for p in ps:
         if "参考・出典" in (src := re.sub(r"<script.*?</script>|<style.*?</style>", "", read(p), flags=re.S)):   # 本文で名前を挙げた公の資料は、出典欄かリンクに置く（2026-12-29）
             i_ = src.rindex("参考・出典")
