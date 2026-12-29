@@ -13,6 +13,8 @@
 #ippaku .tb-aruku{padding-top:84px}
 #ippaku .tb-aji{margin-top:0;padding:0;border:0}
 #ippaku .tb-ajib span{display:inline-block}
+/* 診断の結果の名物は、前の大きさのまま（結果の画面の形は変えない） */
+#ippaku .tb-aji.ari{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-items:center}#ippaku .tb-aji.ari>p{grid-column:1/-1}#ippaku .tb-aji img{width:96px;height:96px;margin:6px 0 4px}
 #ippaku .taberu{padding:0 6vw 110px;max-width:640px;margin:0 auto}
 #ippaku .taberu .tb-aji b{font-size:28px;line-height:1.6}
 .ip-shita{max-width:640px;margin:0 auto;padding:96px 6vw 72px;scroll-margin-top:0}
@@ -65,11 +67,11 @@
 /* 町の扉から下まで、同じ生成りでつなぐ */
 #ippaku,#ippaku .tb-tobira,#ippaku .tb-tobira.e{background:#f7f1e8}
 /* 「ここにする」のあと、選んだ町の線画をもう一度出す */
-#ipKimeta .ip-e{display:block;width:100%;height:auto;margin:-10px 0 26px;mix-blend-mode:multiply;}
+#ipKimeta .ip-e{display:block;width:min(220px,58%);height:auto;margin:-14px 0 14px;mix-blend-mode:multiply;}
 /* 診断の結果では、夜のあとも生成りの地が続くので、白まで明けきらない */
 #ippaku .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa)){background:linear-gradient(to top,#f7f1e8 0,#e6ddd0 34px,#b9ada0 66px,#786c61 98px,#40352c 132px,rgba(28,16,8,0) 176px) bottom/100% 176px no-repeat,linear-gradient(#f7f1e8 0,#e6ddd0 34px,#b9ada0 72px,#786c61 108px,#40352c 144px,#1c1008 190px);}
 #ippaku{--ake:#f7f1e8;}
-#ipKimeta .ip-ei{margin:-18px 0 26px;font-size:15px;line-height:1.6;color:#5a3e1a;text-align:right;}
+#ipKimeta .ip-ei{margin:0 0 26px;font-size:15px;line-height:1.6;color:#5a3e1a;text-align:left;}
 /* 予約サイトは、1つの枠を線で分ける（温泉地のページと同じ） */
 #ipKimeta .rbook-row{gap:0;border:1px solid #8a3a1a;border-radius:2px}
 #ipKimeta .rbook-btn{border:0;border-radius:0;justify-content:space-between;padding:4px 18px;font-size:18px;font-weight:500}

@@ -215,9 +215,10 @@ aside.disclaimer-bar strong{font-weight:500!important;letter-spacing:.24em!impor
 .tb-kibun .chikamichi a{order:4;margin-top:44px;}
 .tb-kibun .yu-iki{order:5;}
 /* この町の味に、小さな丸い絵（aji.py） */
-.tb-aji.ari{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-items:center;}
-.tb-aji.ari>p{grid-column:1/-1;}
-.tb-aji img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);margin:6px 0 4px;}
+.tb-aji.ari{display:block;}
+/* 名物は、おなかが鳴る大きさで（2026-12-29。96px から） */
+.tb-aji img{display:block;width:min(208px,56vw);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);margin:26px auto 30px;}
+.tabi .tb-aji.ari b{font-size:24px;}
 /* 夜の場面のすぐ後に朝が来るときは、墨から明けていく（2026-12-27） */
 .tb-yoru:not(.asa)+.tb-yoru.asa{background:linear-gradient(#1c1008 0,#40352c 44px,#786c61 80px,#b9ada0 118px,#e6ddd0 160px,#f3e9dc 214px,#f7f1e8 calc(100% - 90px),var(--ake,#fff));}
 .tb-yoru:not(.asa)+.tb-yoru.asa .tb-s{padding-top:232px;}

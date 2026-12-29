@@ -3,6 +3,8 @@
 AJI に「町: 種類」を書く。E は種類ごとの絵。描き方は mono.py と同じ（足もとが (0,0)、高さ70くらい）。yz.py の build から kaku() を呼ぶ。"""
 import os
 
+import json
+
 import kei
 import mono
 import mono2
@@ -227,7 +229,7 @@ sakunami:agemanju shimobe:hoto tsukioka:usagiyaki yudanaka:ringojiru dokusawa:yo
 def img(slug):
     """町のページの「この町の味」に入れる絵。無い町は空"""
     k = AJI.get(slug)
-    return f'<img src="img/kei/a-{k}.svg" alt="" width="96" height="96" loading="lazy" decoding="async">' if k else ""
+    return f'<img src="img/kei/a-{k}.svg{yose(k)}" alt="" width="208" height="208" loading="lazy" decoding="async">' if k else ""
 
 
 def kaku(yz):
@@ -235,3 +237,10 @@ def kaku(yz):
         p, t = os.path.join(yz.ROOT, f"img/kei/a-{k}.svg"), kei.MARU.format(E[k]())
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
             open(p, "w", encoding="utf-8").write(t)
+
+
+def yose(k):
+    """丸の中で食べ物を大きく見せるための、切り取る所（#svgView）。絵のファイルは変えない。
+    元は _tools/aji_hako.json（[左, 上, 一辺]。食べ物の大きさから計算した。新しい絵で無いときは、全体を出す）"""
+    v = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "aji_hako.json"), encoding="utf-8")).get(k)
+    return f"#svgView(viewBox({v[0]},{v[1]},{v[2]},{v[2]}))" if v else ""

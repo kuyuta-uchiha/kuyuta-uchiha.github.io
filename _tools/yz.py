@@ -475,7 +475,7 @@ def build_hero_figs():
 # 温泉地ページの絵（img/hero/onsen-名前.webp）。何を描いた絵かを書く。絵の下に小さく出る
 # 扉に絵を出さない町（2026-12-27。道具で描いた線画のうち、何の絵か伝わりにくいもの）。絵は img/hero/ に残してある。ここから名前を外して build すれば戻る
 E_NASHI = set()
-# 本人が作った絵に替えた町（2026-12-27 から）。「絵はイメージ」を付けない（湯船の形など、実物とちがうかもしれない絵は、ここに入れない）。小さな丸は前のまま
+# 100か所とも、実景の写しではない絵。絵の下に必ず「絵はイメージ」と出す（2026-12-29 に全部そろえた）
 LIST_OO = {"jozankei", "toyako", "hanamaki", "ginzan", "iizaka", "kinugawa", "kusatsu", "hakone", "wakura", "kakeyu", "yudanaka", "atami", "kinosaki", "nagato-yumoto", "kurokawa", "hitoyoshi", "ibusuki"}   # 一覧で、丸い絵のかわりに扉の線画を大きく見せる町（2026-12-28）
 
 
@@ -484,7 +484,6 @@ def oo_e(slug, ne=""):
     return f'<span class="oo-e"><img src="{ne}img/hero-sp/onsen-{slug}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"><small>絵はイメージ</small></span>'
 
 
-E_HONNIN = {"masutomi", "oigami", "shirahone", "wakura", "yugawara"}
 ONSEN_E = {
     "kusatsu": "湯畑",
     "beppu": "湯けむり",
@@ -606,7 +605,7 @@ def build_onsen_figs():
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
-                   f'<figcaption>{what}{"<small>絵と色はイメージ</small>" if key in ONSEN_E_IMG and key not in E_HONNIN and key in iro_ari else "<small>絵はイメージ</small>" if key in ONSEN_E_IMG and key not in E_HONNIN else ""}</figcaption></figure><!--/yz:onsenfig-->\n')
+                   f'<figcaption>{what}{"<small>絵と色はイメージ</small>" if key in iro_ari else "<small>絵はイメージ</small>"}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
             n += 1
@@ -1234,6 +1233,10 @@ def nagai(t):
                 k = z.start()
             if 0 < k < z.start() and re.match(r"[ァ-ヴー]{2}", x[k-1:k+1]):   # カタカナのことばの途中では切らない（長いことばは、その後ろで切る）
                 k = z.start()
+            if len(x) - k > 6 and not nd:   # 終わりは3〜6字。助詞や「て」のあとなら、ことばの切れ目なので、そこまで短くする（「場合が／あります」「守って／きました」。2026-12-29）
+                u = re.search(r"(?<=[がもをにはてで])(?:あり|なり|でき|いま|いき|きま|きて|つき|あた|くだ|ござ)[^ぁ-ん]*[ぁ-ん]{1,4}[。？]$", x[k+1:])
+                if u:
+                    k += 1 + u.start()
             if k and x[k-1] in "0123456789" and not x[k].isdigit():   # 数と単位を分けない（「徒歩1分です」）
                 k -= 1
         else:

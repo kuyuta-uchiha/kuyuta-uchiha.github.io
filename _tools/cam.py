@@ -30,11 +30,11 @@ def botan(yz, slug):
 
 def _li(c):
     ku = _ku(c["m"], "km-ku")
-    h = f'<span class="km-ku">（{re.sub("(「[^」]*」)", r"<wbr>\1", e(c["h"]))}）</span>' if c["h"] else ""
+    h = f'<span class="km-ku">（{re.sub("(「[^」]*」)$", r"<wbr>\1", e(c["h"])) if not e(c["h"]).endswith("」") else re.sub("(「[^」]*」)$", r'<wbr><span class="owx">\1）</span>', e(c["h"]))}{"" if c["h"].endswith("」") else "）"}</span>' if c["h"] else ""
     # 町の名前は温泉地のページへ、「カメラを見る」は公式のカメラへ
     return (f'      <li{" data-e" if c.get("e") else ""}><div class="km-r"><div class="km-t"><b><a class="km-y" href="onsen-{c["slug"]}.html">{e(c["n"])}</a><small>{e(c["p"])}</small></b><span class="km-m">{ku}</span>'
             f'<small class="km-by"><span class="km-ku" data-by="{e(c["by"])}">{e(c["by"])}<wbr>のカメラ</span>{h}</small><a class="km-a" href="{e(c["u"])}" target="_blank" rel="noopener" data-h="{e(c["h"])}" aria-label="{e(c["n"])}のカメラを見る"><span class="km-go">カメラを見る</span></a></div>'
-            '</div></li>\n')
+            '</div></li>\n')   # 一覧には丸い絵を置かない（町の絵なので、カメラに映るものと合わない。2026-12-29 ゆりこの指摘）
 
 
 def data(yz):

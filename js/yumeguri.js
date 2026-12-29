@@ -60,17 +60,20 @@ if(cho){
     cho.hidden=false;$('yuKara').hidden=!!l.length;$('yuUtsushi').hidden=!l.length&&!ikis().length;
     $('yuKazu').textContent=l.length;$('yuAto').textContent=l.length%3?'あと'+(3-l.length%3)+'つで、はんこが1列そろいます。':'はんこが、きれいに'+l.length/3+'列そろいました。';$('yuSu').hidden=!l.length;$('yuChiho').hidden=false;
     [].forEach.call(document.querySelectorAll('#yuChiho li'),function(li){var p=li.getAttribute('data-p').split(' ');li.querySelector('b').textContent=l.filter(function(y){return p.indexOf(y[2])>=0;}).length;li.querySelector('s').hidden=!l.length;});
-    var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean);
-    var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y){return '<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+'<span class="na">'+y[1]+'</span><small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':'')+'</a></li>';}).join('');
+    var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean),hai=load(),mata=w.filter(function(y){return hai.indexOf(y[0])>=0;});
+    /* もう入った湯は、消さずに「また行きたい湯」として下に分ける（2026-12-29） */
+    w=w.filter(function(y){return hai.indexOf(y[0])<0;});var saku=w.length;w=w.concat(mata);
+    var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y,wi){return (wi===saku?'<li class="yu-mata">また行きたい湯</li>':'')+'<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+'<span class="na">'+y[1]+'</span><small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':(window.__yuk||{})[y[0]]?'<em class="yu-michi"><span>'+window.__yuk[y[0]][2]+'</span></em>':'')+'</a></li>';}).join('');
     /* 残した湯が2つ以上あれば、新しい2つを並べる。どちらが上かは決めない */
     var K=window.__yuk||{},D=$('yuDocchi'),p2=w.slice(0,2),
-      /* 行き方は、上の一覧と同じ文を出す（2026-12-29 ゆりこの指摘） */
+      /* 行き方は、上の一覧と同じ文を出す。出発する所がちがう2つは、くらべられないので、どちらも近くの駅や空港からの文だけにする（2026-12-29） */
+      deru=function(y){return M[y[0]]?M[y[0]][0].split('から')[0]:'';},onajiD=p2.length>1&&deru(p2[0])&&deru(p2[0])===deru(p2[1]),
       sp=function(a){return a.map(function(x){return '<span>'+x+'</span>';}).join('');};
     if(D){D.hidden=p2.length<2;if(p2.length>1){var fuyu=/^(12|1|2)$/.test(new Date().getMonth()+1);
       /* 冬は、春や夏の話どうしでなく、冬の夜でくらべる */
       var yoru=function(u){var v=K[u];return !v?['','']:fuyu&&v[3]&&v[5]&&v[5].length?[v[5],'']:[v[1],v[3]];};var gyo=function(t,f){var v=p2.map(function(y){return f(y[0]);});return v[0]&&v[1]?'<dt>'+t+'</dt><dd class="f"><p>'+v[0]+'</p><p>'+v[1]+'</p></dd>':'';};
       $('yuDocchiT').innerHTML='<p class="yu-wake"><span>新しく残した2つを、</span><span>ならべました。</span></p><div class="f">'+p2.map(function(y){return '<p>'+maru(y[0])+'<a href="onsen-'+y[0]+'.html">'+y[1]+'</a></p>';}).join('')+'</div><dl>'
-        +gyo('場所',function(u){return K[u]?K[u][4]:'';})+gyo('行き方',function(u){return (M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>').replace(/([^>]{6,})駅まで/,'$1<wbr>駅まで');}))+'<span class="tsugi">':'<span class="tsugi">')+(K[u]?K[u][2]:'')+'</span>';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+(function(){var la=p2.map(function(y){return yoru(y[0])[1]||'日が暮れたら';}),onaji2=la[0]===la[1];return gyo(onaji2?la[0]:'そのあとは',function(u){return K[u]?(onaji2?'':'<small class="toki">'+(yoru(u)[1]||'日が暮れたら')+'</small>')+sp(yoru(u)[0]):'';});})()+'</dl>';}}
+        +gyo('場所',function(u){return K[u]?K[u][4]:'';})+gyo(onajiD?'行き方':'近くの駅や空港から',function(u){return (onajiD&&M[u]?sp(M[u].map(function(x){return x.replace('から','から<wbr>').replace('〜','〜<wbr>').replace(/([^>]{6,})駅まで/,'$1<wbr>駅まで');}))+'<span class="tsugi">':'<span class="tsugi">')+(K[u]?K[u][2]:'')+'</span>';})+gyo('湯の種類',function(u){return K[u]?sp(K[u][0].map(function(x,i,a){return x+(i<a.length-1?'、':'');})):'';})+(function(){var la=p2.map(function(y){return yoru(y[0])[1]||'日が暮れたら';}),onaji2=la[0]===la[1];return gyo(onaji2?la[0]:'そのあとは',function(u){return K[u]?(onaji2?'':'<small class="toki">'+(yoru(u)[1]||'日が暮れたら')+'</small>')+sp(yoru(u)[0]):'';});})()+'</dl>';}}
     $('yuIkiKara').hidden=!!w.length;$('yuIki').hidden=!w.length;
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};

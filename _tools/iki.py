@@ -131,7 +131,7 @@ def build(yz):
         mg = michi_gyo(d)
         saki = d.get("saki", "")   # 駅から先（駅までの時間が無い所は、近くの駅からの行き方）。数字は行き方の文にあるものだけ
         assert saki and set(kazu(saki)) <= set(kazu(" ".join([d.get("densha", ""), d.get("kuruma", ""), d.get("chui", ""), (q or {}).get("t", "")]))), f"{slug}: iki.json の saki が無いか、数字が行き方の文に無い"
-        mj = f'<span class="chika-j">{mg[0] + mg[1] + mg[2] + "<br>" if mg else ""}{yz.kire(saki)}</span>'
+        mj = f'<span class="chika-j">{mg[0] + mg[1] + "<wbr><i class='jk'>" + mg[2] + "</i><br>" if mg else ""}{yz.kire(saki)}</span>'
         s = s.replace(k, k + f'    <!--yz:chika--><p class="chikamichi">{mj}{"<a href=%s>行き方を見る</a>" % chr(34).join(("", "#iki", "")) if rows_m else ""}<a href="#yado">宿をさがす</a></p><!--/yz:chika-->\n')
         # 見どころ・行き方で使った出典も、終わりの「参考・出典」にまとめる（もう載っているものは足さない）
         i = s.rindex("参考・出典</h")

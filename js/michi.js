@@ -10,7 +10,7 @@ window.yzMichi=function(h,d){
     var e=a.match(/[^、]+?(?:駅|空港)(?=まで)/g),x=e?e[e.length-1].replace(/^.*?から/,''):'',b=L[1],t=T(b);
     L.shift();
     if(x&&/^(?:駅|空港)/.test(t))L[0]=b.replace(/^(?:駅|空港)/,x);
-    else if(x&&/^特急をおりたら|^新宿から/.test(t))L[0]='降りる駅は、<wbr>'+x;
+    else if(x&&/^特急をおりたら|^特急で、そのまま|^新宿から/.test(t))L[0]='降りる駅は、<wbr>'+x;
     else if(x&&/^電車に乗りかえ/.test(t))L[0]=x+'で、<wbr>'+b;
     else if(x&&/^[^、から]+駅まで/.test(t))L[0]=x+'から、<wbr>'+b;
   }

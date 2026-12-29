@@ -37,8 +37,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--sage);background:whit
 textarea{min-height:160px;resize:vertical;line-height:1.9;}
 select{cursor:pointer;appearance:none;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.checkbox-group{display:flex;align-items:flex-start;gap:12px;cursor:pointer;}
-.checkbox-group input{width:18px;height:18px;accent-color:var(--sage);flex-shrink:0;margin-top:3px;}
+.checkbox-group{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer;}
+.checkbox-group input{width:24px;height:24px;accent-color:var(--sage);flex-shrink:0;margin:0;}
 .checkbox-group span{font-size:15px;line-height:1.9;color:var(--ink);}
 .checkbox-group a{color:var(--sage);text-decoration:none;}
 .submit-btn{display:inline-flex;align-items:center;gap:14px;padding:18px 48px;background:var(--sage);color:var(--cream);border:none;border-radius:60px;font-family:inherit;font-size:15px;letter-spacing:3px;font-weight:500;cursor:pointer;transition:all .25s;margin-top:8px;}
@@ -111,7 +111,7 @@ select{cursor:pointer;appearance:none;}
 <header class="art-hdr">
   <a class="art-hdr-logo" href="index.html">ゆずかん</a>
   <button class="nav-toggle" id="navToggle" aria-label="メニューを開く"><span></span><span></span><span></span></button>
-  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/#senshitsu">泉質の解説</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a></nav>
+  <nav id="hdrNav"><a href="index.html#shindan">泉質診断</a><a href="futari.html">ふたりの診断</a><a href="onsen-list.html">温泉地をさがす</a><a href="articles/">読みもの</a><a href="yumeguri.html">湯めぐり帳</a><a href="quiz.html">温泉クイズ</a><a href="tabi.html">ゆずかんくんの旅</a></nav>
 </header>
 <div class="bread"><a href="index.html">トップ</a><span>/</span>お問い合わせ</div>
 <section class="page-hero"><div class="page-hero-in">
@@ -148,7 +148,7 @@ select{cursor:pointer;appearance:none;}
   </div>
   <div class="done" id="doneArea">
     <h2>送信しました</h2>
-    <p>お問い合わせありがとうございます。<br>個人運営のため、返信にお時間をいただく<span class="owx">場合があります。</span></p>
+    <p>お問い合わせありがとうございます。<br>個人運営のため、返信にお時間をいただく場合が<span class="owx">あります。</span></p>
     <a class="done-back" href="index.html">← トップへ戻る</a>
   </div>
 </div>
@@ -179,7 +179,7 @@ var t=document.getElementById('navToggle');
 var n=document.getElementById('hdrNav');
 if(t&&n){t.addEventListener('click',function(){t.classList.toggle('open');n.classList.toggle('open');});}
 </script>
-<footer class="yz-footer"><nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="articles/">読みもの</a><a href="quiz.html">温泉クイズ</a><a href="yumeguri.html">湯めぐり帳</a><a href="about.html">ゆずかんについて</a><a href="yuzukan-kun.html">ゆずかんくん</a><a href="faq.html">よくある質問</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
+<footer class="yz-footer"><nav aria-label="フッター"><a href="index.html">トップ</a><a href="onsen-list.html">温泉地一覧</a><a href="index.html#shindan">泉質診断</a><a href="futari.html">ふたりの診断</a><a href="articles/">読みもの</a><a href="quiz.html">温泉クイズ</a><a href="yumeguri.html">湯めぐり帳</a><a href="tabi.html">ゆずかんくんの旅</a><a href="kamera.html">いまの温泉街</a><a href="about.html">ゆずかんについて</a><a href="yuzukan-kun.html">ゆずかんくん</a><a href="faq.html">よくある質問</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
   <p>本サイトは<wbr class="m">アフィリエイト広告を<wbr class="m"><span class="owx">利用しています。</span></p>
   <p>© 2026 ゆずかん</p></footer>
 </body>
