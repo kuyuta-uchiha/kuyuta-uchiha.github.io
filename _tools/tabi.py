@@ -418,7 +418,7 @@ def kumu(yz):
 def _narabe(yz, x, k, v, ko, nue):
     name = x["name"]
     mei = re.sub(r"温泉郷?$", "", name)
-    kono = name if "湯" in mei or mei == name else mei + "の湯"
+    kono = name if "湯" in mei or mei == name or k == "masutomi" else mei + "の湯"   # 増富の湯は、休業中の日帰り施設の名前
     P = lambda i, t=None: f"<!--tb:{i}-->{ko[i] if t is None else t}<!--/tb:{i}-->"
     cls = lambda i, c: re.match(r"(?:<!--[^>]*-->\s*)*<\w+[^>]*\b" + c, ko[i])
     ue = list(range(1, 1 + nue))
