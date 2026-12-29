@@ -257,7 +257,7 @@ def nigori(yz, rows):
                 return (f'<li{OO_L if K == "fuyu" and k in OOKII else ""}>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><span>{yz.kire(v["t"].rstrip("。") + "。")}</span></p><p class="fu-iki">{yz.kire(v["i"])}</p>'
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p>'
-                        + (f'<p class="fu-iki">{yz.kire(ik[k]["saki"])}</p>' if g and g[1].endswith("駅まで、") and re.match(r"[^、]{0,8}駅から", ik[k]["saki"]) else "") + "</li>")
+                        + (f'<p class="fu-iki">{yz.kire(ik[k]["saki"])}</p>' if g and g[1].endswith("駅まで、") and re.match(r"[^、]{0,8}駅から", ik[k]["saki"]) else "") + "</li>").replace(yz.kire("長崎駅から諫早駅まで約30分、駅からバス約80分"), yz.kire("長崎駅から諫早駅まで、約30分") + '</p><p class="fu-iki">' + yz.kire("諫早駅から、バスで約80分"))
             t = re.sub(rf"(<!--yz:{K} ([a-z -]+)-->).*?(<!--/yz:{K}-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
         kagi = "|".join(["densha", "fuyu", "hitori", *atsu])

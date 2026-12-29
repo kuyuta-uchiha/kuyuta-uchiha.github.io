@@ -27,7 +27,7 @@
 /* ゆずかんくんの旅（2026-12-28）。このページだけの部品。色と字は css/iro.css・css/yomimono.css */
 .kt [hidden]{display:none!important;}
 .kt-ima{margin:0 0 4px;font-size:16px!important;line-height:1.8;color:#5a3e1a;}
-.art-hero{padding-top:14px!important;padding-bottom:20px!important;}.art-hero .art-hero-title{margin-bottom:12px!important;}.art-body.kt{padding-top:0!important;}#ktShita{padding:18px 0 64px;}
+.art-hero{padding-top:36px!important;padding-bottom:20px!important;}.art-hero .art-hero-title{margin-bottom:12px!important;}.art-body.kt{padding-top:0!important;}#ktShita{padding:18px 0 64px;}
 .kt-map{position:relative;margin:0 calc(50% - 50vw);background:#e9eeec;overflow:hidden;scroll-margin-top:64px;}.kt-map .o{display:block;width:100%;height:250px;}
 .kt-map .mini{position:absolute;top:12px;right:12px;width:76px;height:82px;box-sizing:border-box;padding:5px;background:#f7f1e8;border:1px solid rgba(28,16,8,.16);}
 .kt .kt-shu{position:absolute;top:12px;left:12px;margin:0;padding:5px 12px;background:#f7f1e8;border:1px solid rgba(28,16,8,.16);font-size:16px;font-weight:500;line-height:1.6;letter-spacing:.06em;color:#1c1008;}
@@ -187,9 +187,9 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     const L=MACHI.map((m,j)=>[m,j]).filter(a=>miru(a[0])).sort((a,b)=>Math.abs(a[1]-i)-Math.abs(b[1]-i)),d=10*u;
     L.forEach(([m,j])=>{g+='<rect x="'+f(m[5]-d/2)+'" y="'+f(m[6]-d/2)+'" width="'+f(d)+'" height="'+f(d)+'" rx="'+f(1.5*u)+'" fill="'+(j<=i?'#5a3e1a':'#fff')+'" stroke="#5a3e1a" stroke-width="'+f(1.6*u)+'"/>';box.push([m[5]-d*.7,m[6]-d*.7,m[5]+d*.7,m[6]+d*.7]);});
     /* 名前。いまいる町は印のすぐそば（下・右・左の順）に必ず出し、ほかの町は重ならない所にだけ出す */
-    let t='';if(na)L.forEach(([m,j])=>{const s=j===i?16:15,tw=(m[7].length*(s+.5)+5)*u,th=20*u,X=m[5],Y=m[6],K=j===i?[[X-tw/2,Y+7*u],[X+7*u,Y+3*u],[X-7*u-tw,Y+3*u]]:[[X+10*u,Y-th/2],[X-10*u-tw,Y-th/2],[X-tw/2,Y+9*u],[X-tw/2,Y-9*u-th],[X+8*u,Y+6*u],[X-8*u-tw,Y+6*u]],
-        k=K.find(q=>q[0]>x0+3*u&&q[0]+tw<x0+w-3*u&&q[1]>y0+2*u&&q[1]+th<y0+h-2*u&&!at([q[0],q[1],q[0]+tw,q[1]+th]))||(j===i?K[0]:null);
-      if(!k)return;box.push([k[0],k[1],k[0]+tw,k[1]+th]);t+='<text class="n" x="'+f(k[0]+2.5*u)+'" y="'+f(k[1]+15.5*u)+'" font-size="'+f(s*u)+'" stroke-width="'+f(6*u)+'">'+m[7]+'</text>';});
+    let t='';const namae=box.slice(0,3),YK=j=>j===i?0:j>i&&j<i+4?1:2;if(na)L.slice().sort((a,b)=>YK(a[1])-YK(b[1])).forEach(([m,j])=>{const s=j===i?16:15,tw=(m[7].length*(s+.5)+5)*u,th=20*u,X=m[5],Y=m[6],K=j===i?[[X-tw/2,Y+7*u],[X+7*u,Y+3*u],[X-7*u-tw,Y+3*u]]:[[X+10*u,Y-th/2],[X-10*u-tw,Y-th/2],[X-tw/2,Y+9*u],[X-tw/2,Y-9*u-th],[X+8*u,Y+6*u],[X-8*u-tw,Y+6*u],[X+8*u,Y-th-4*u],[X-8*u-tw,Y-th-4*u],[X-tw*.2,Y+9*u],[X-tw*.8,Y+9*u],[X-tw*.2,Y-9*u-th],[X-tw*.8,Y-9*u-th],[X-12*u-tw,Y-5.5*u],[X+12*u,Y-5.5*u],[X-24*u-tw,Y-2*u],[X+24*u,Y-2*u],[X-12*u-tw,Y-th+4*u],[X+12*u,Y-th+4*u]],
+        k=K.find(q=>q[0]>x0+3*u&&q[0]+tw<x0+w-3*u&&q[1]>y0+2*u&&q[1]+th<y0+h-2*u&&!at([q[0],q[1],q[0]+tw,q[1]+th]))||(j===i?K[0]:null)||(YK(j)===1?K.find(q=>q[0]>x0+3*u&&q[0]+tw<x0+w-3*u&&q[1]>y0+2*u&&q[1]+th<y0+h-2*u&&!namae.some(b=>q[0]<b[2]&&q[0]+tw>b[0]&&q[1]<b[3]&&q[1]+th>b[1])):null);
+      if(!k)return;const kb=[k[0],k[1],k[0]+tw,k[1]+th];box.push(kb);namae.push(kb);t+='<text class="n" x="'+f(k[0]+2.5*u)+'" y="'+f(k[1]+15.5*u)+'" font-size="'+f(s*u)+'" stroke-width="'+f(6*u)+'">'+m[7]+'</text>';});
     G.innerHTML=g+'<g class="nn">'+t+'</g><image href='+JSON.stringify('img/gotochi/'+c[1]+'.webp')+' x="'+f(x-34*u)+'" y="'+f(y-(66+(hane||0))*u)+'" width="'+f(68*u)+'" height="'+f(68*u)+'"/>';}
   function mini(i){const c=MACHI[i];$('ktMk').setAttribute('cx',c[5]);$('ktMk').setAttribute('cy',c[6]);}
   function chizu(){const i=ban(S.u),m=MACHI[i];egaku(m[5],m[6],haba(i),i,true);mini(i);}
@@ -206,7 +206,7 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   function fuda(){const zumi=S.d===hi();
     const tsugi=ban(S.u)===MACHI.length-1;$('ktFuda').hidden=!zumi;$('ktFuda').textContent=HO[S.f||S.k];
     /* 終点が近くて、札の数より手前で止まった日もある */
-    $('ktHt').innerHTML=M?(zumi?'<span class="kt-ku">あなたの札で、</span><span class="kt-ku">'+S.k+'か所進みました</span>':''):!zumi?(UKE?'いまは、あなただけの旅です':''):S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
+    $('ktHt').innerHTML=M?(zumi?'<span class="kt-ku">あなたの札で、</span><span class="kt-ku">'+S.k+'か所進みました</span>':''):!zumi?(UKE?'いまは、ひとりで進めます':''):S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
     {const n=ato(),d=n===null?'':'<span class="kt-ku">あなたが'+MACHI[S.x%MACHI.length][2]+'まで</span><span class="kt-ku">進めたあと、</span><br><span class="kt-ku">みんなで'+n+'か所、</span><span class="kt-ku">進みました。</span>';
       $('ktKaeri').hidden=zumi||n===null;$('ktKaeri').innerHTML='<b>おかえりなさい。</b>'+(n?d:'<span class="kt-ku">ゆずかんくんは、</span><span class="kt-ku">あなたが進めた町で</span><span class="kt-ku">待っていました。</span>');}
     miyageKaku(zumi);

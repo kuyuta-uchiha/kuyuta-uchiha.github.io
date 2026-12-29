@@ -35,7 +35,17 @@ def michi_gyo(v):
         return None
     # 60分をこえる時間は「1時間15分」の形にそろえる
     ji = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda m: m[0] if int(m[1]) < 60 else f"{int(m[1]) // 60}時間" + (f"{int(m[1]) % 60}分" if int(m[1]) % 60 else ""), g[2])
-    return g[0], g[1] + "まで、", ji
+    return g[0], g[1] + "まで、", (_nori(v, g[2]) if g[1].endswith("駅") else "") + ji
+
+
+def _nori(v, ji):
+    """その時間を乗っていくもの（新幹線・特急）。乗りかえをふくむ時間には付けない（2026-12-29 ゆりこの指摘「何に乗るのかがない」）"""
+    t = (v.get("toku") or {}).get("t", "") + "。" + v.get("densha", "")
+    i = t.find(ji)
+    bun = t[t.rfind("。", 0, i) + 1:i] if i >= 0 else ""
+    if not bun or re.search(r"乗り(?:か|換)え|新幹線と|特急と|あわせて|バス", bun):
+        return ""
+    return "新幹線で" if "新幹線" in bun else "特急で" if "特急" in bun else ""
 
 
 def _bun(t):

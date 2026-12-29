@@ -53,17 +53,17 @@ def _oyunuma():   # 山のふもとの、熱い湯の沼。硫黄の黄色い球
             + P("M-78 10L-82 -12M-72 12L-70 -8M-66 12L-60 -4M72 14L68 -4M78 13L82 -8", w=2, st="#6b7a56") + yuge((-14, -40), (12, -40), (38, -40)))
 
 
-def _ami():   # 昔、湯に入らせないために張ったといわれる網
-    kui = lambda x: P(f"M{x - 5} 8V-78H{x + 5}V8Z", "#b98f58", 2)
-    ue = lambda x: -70 + 12 * (1 - (x / 66) ** 2)
-    o = ""
-    for i in range(-3, 4):   # ななめの糸
-        for m in (1, -1):
-            pts = [(x, -30 + m * (x - i * 26) * .9) for x in range(-66, 67, 2)]
-            pts = [(x, y) for x, y in pts if ue(x) <= y <= -2]
-            if len(pts) > 3:
-                o += P(f"M{pts[0][0]} {pts[0][1]:.1f}L{pts[-1][0]} {pts[-1][1]:.1f}", w=1.7, st="#8a6a45")
-    return (P("M-52 10Q-50 -12 -18 -12T30 -14Q56 -10 54 10Z", "#dbe9e6", 1.8) + yuge((-20, -84), (6, -86), (30, -84)) + o + P("M-66 -70Q0 -46 66 -70M-66 -2H66", w=3, st="#6b5a3c") + kui(-68) + kui(68))
+def _yama_roten():   # 山の露天風呂。むこうに山なみ、手前に岩で囲んだ湯（網張。2026-12-29、網の絵は金網に見えたので替えた）
+    iwa = lambda x, y, a, b, c="#b9b1a2": O(x, y, a, b, c, 1.8)
+    return (P("M-96 -46L-52 -84L-22 -58L16 -96L58 -60L96 -80V-30H-96Z", "#c9cdb8", 1.8) + P("M-96 -40Q-40 -56 0 -42T96 -44V-18H-96Z", "#dfe0c6", 1.6)
+            + O(0, 0, 72, 24, "#e6ecea", 1.8) + P("M-34 -4q9 -5 18 0t18 0M-4 8q9 -5 18 0t18 0", w=1.6, st="#8fa3a0") + yuge((-22, -22), (4, -26), (28, -20))
+            + iwa(-76, 2, 17, 13) + iwa(-50, 19, 20, 12, "#a9a192") + iwa(-14, 27, 21, 11) + iwa(26, 26, 20, 11, "#a9a192") + iwa(58, 15, 19, 13) + iwa(80, -4, 14, 11, "#a9a192"))
+
+
+def _jigoku_yuge():   # 雲仙地獄。白っぽい岩の間から、蒸気が立ちのぼる（枝の絵は、何の絵か分かりにくかった）
+    k = lambda x, y, h: P(f"M{x} {y}q-15 {-h * .28:.0f} -2 {-h * .5:.0f}t-2 {-h * .5:.0f}M{x + 13} {y}q-13 {-h * .24:.0f} -2 {-h * .42:.0f}t0 {-h * .42:.0f}", w=3, st="#9aa39f")
+    return (P("M-96 14Q-88 -20 -62 -22Q-48 -38 -26 -22Q-8 -16 -4 14Z", "#d9cfbb", 2) + P("M-12 14Q-6 -12 18 -16Q38 -34 60 -16Q88 -10 96 14Z", "#cbbfa8", 2)
+            + P("M-70 -2L-56 -10M-36 4L-24 -6M34 0L48 -8M66 4L76 -4", w=1.5, st="#8a7c64") + k(-46, -36, 58) + k(4, -14, 76) + k(46, -34, 54) + P("M-96 14H96", w=2))
 
 
 def _kudari():   # 渓谷を下る舟（鬼怒川）
@@ -80,7 +80,7 @@ def _kawayuka():   # 川の上に張り出した床（咲花）
             + P("M-22 -36H22L26 -26H-26Z", "#b9836b", 2) + P("M-8 -44H2V-37H-8Z", SHIRO, 1.6) + P("M36 -26V-84", w=2.6, st="#8a6a45") + P("M0 -70Q8 -98 36 -98T72 -70Q54 -78 36 -70Q18 -78 0 -70Z", "#a4512f", 2) + P("M36 -98Q28 -84 24 -73M36 -98Q46 -84 50 -73", w=1.4))
 
 
-mono.CHIISA.update({"manza": _manza, "niseko": _oyunuma, "amihara": _ami, "kinugawa": _kudari, "sakihana": _kawayuka})   # 丼・お皿に見えた丸と、つり橋・湯おけの似た丸を描き直した（2026-12-28）
+mono.CHIISA.update({"manza": _manza, "niseko": _oyunuma, "amihara": _yama_roten, "kinugawa": _kudari, "sakihana": _kawayuka})   # 丼・お皿に見えた丸と、つり橋・湯おけの似た丸を描き直した（2026-12-28）
 
 
 def _nagare():   # 樋から湯が注ぎ、あふれる
@@ -151,3 +151,5 @@ def _hitori():   # ひとり旅。湯のみが1つと、読みかけの本
 
 KIJI = {"hitori-onsen": _hitori, "gensen-kakehagashi": _nagare, "hiyu-toha": _yamamichi, "nyuyoku-manner": _kakeyu, "toji-toha": _toji, "yukata-kikata": _yukata, "tanjun-onsen": _tanjun, "enkabutsu-sen": _shio,
         "tansansuisoen-sen": _kagami, "ryusanen-sen": _kessho, "nisankatanso-sen": _tansan, "gantetsu-sen": _tetsu, "sansei-sen": _remon, "ganyouso-sen": _iro, "iou-sen": _tamago, "hoshano-sen": _ishi}
+import mono2
+mono2.CHIISA2["unzen"] = _jigoku_yuge

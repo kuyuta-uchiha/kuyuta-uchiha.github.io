@@ -189,7 +189,7 @@ small{font-size:15px;}
 .nigori li{position:relative;padding:18px 0;border-bottom:1px solid rgba(28,16,8,.12);}
 .nigori a{font-size:18px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
 .nigori li>a:first-of-type::after{content:"";position:absolute;inset:0;}
-.nigori small{font-size:15px;color:#5a3e1a;margin-left:12px;}
+.nigori small{font-weight:400;font-size:15px;color:#5a3e1a;margin-left:12px;}
 .nigori li:last-child{border-bottom:0;}
 .nigori p{font-size:16px;line-height:1.9;margin:4px 0 0;}
 .nigori li:has(>img){position:relative;min-height:120px;padding-right:104px;}

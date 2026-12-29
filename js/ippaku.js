@@ -39,7 +39,8 @@
       if(o.wake){const hen=o.wake.map(x=>{const p=document.createElement('p');kata(p,x);return p.outerHTML;}).join('');
         /* 町の一言は、点ごとでなく、文ごとに行を分ける。折れるのは助詞のあとだけ。かぎかっこと、点・丸の前では折らない */
         const wa=x=>x.replace(/([^こそあどお][をにはがでとへもてや]|[^こそあど]の)(?=[一-龥ァ-ヴ0-9])/g,'$1<wbr>').replace(/を(?=[ぁ-ん])/g,'を<wbr>');
-        const bun=((o.t||'').match(/[^。]+。?/g)||[]).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでと]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
+        const nz=x=>x.replace(/[\s、。「」]/g,''),tk=nz(to.textContent),kasanaru=b=>{const x=nz(b);let n=0;for(let i=0;i<x.length-3;i++)if(tk.includes(x.substr(i,4)))n++;return n>=3;};/* 縦書きの一言と同じ話は、2度言わない（2026-12-29） */
+        const bun=((o.t||'').match(/[^。]+。?/g)||[]).filter(b=>!kasanaru(b)).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでと]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
         gyo(im,'選んだわけ',hen+bun);}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));

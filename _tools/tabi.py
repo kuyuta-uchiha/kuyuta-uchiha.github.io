@@ -252,7 +252,10 @@ def _mon_html(yz, q):
             + f'<script type="application/json" class="tb-mon-q">{json.dumps([t, a], ensure_ascii=False)}</script></section>\n')
 
 
-def _kasanari(yz, s):
+KOTAE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kotae.json"), encoding="utf-8"))
+
+
+def _kasanari(yz, s, slug=""):
     """クイズの解説から、すぐ下の話にも書いてある文を外す（同じ話を2回読ませない。2026-12-27）。quiz.html の解説はそのまま。"""
     m = re.search(r'(<section class="tb-s tb-mon">.*?<b></b>)(.*?)(<br><a href="/quiz.html">.*?</section>)', s, re.S)
     if not m:
@@ -285,7 +288,11 @@ def _kasanari(yz, s):
         shita_b = [nz(x) for x in re.split(r"(?<=。)", re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", "", s[m.end():j])) if x.strip()]
         if any(sum(b.size for b in difflib.SequenceMatcher(None, nz(saki[0]), x, autojunk=False).get_matching_blocks() if b.size > 1) > .8 * len(nz(saki[0])) for x in shita_b):   # 同じ文を2回読ませない（2026-12-29）
             saki = []
-        nokori = saki + [f"この話は、下の「{na}」につづきます。"]
+        # その場で返す一言（_tools/kotae.json。ページの話から、丸写しでない1文を書く。2026-12-29）。つづきの話へは、押して行ける
+        hito = KOTAE.get(slug)
+        saki = [hito] if hito else saki
+        ato = re.sub(r'<p class="tb-l">(?=' + re.escape(na) + ')', '<p class="tb-l" id="tsuzuki">', s[m.end():], count=1)
+        return s[:m.start()] + m[1] + _ori(yz, "".join(saki)) + '<br><a class="tsuzuki" href="#tsuzuki">' + _ori(yz, f"下の「{na}」で、つづきを読む") + "</a>" + m[3] + ato
     return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
 
 
@@ -343,7 +350,7 @@ def kumu(yz):
         s = s[:a] + t + s[z:]
         s = s.replace("</head>", CSS + "</head>", 1)
         _mieru(yz, url, s)
-        s = _kasanari(yz, s)
+        s = _kasanari(yz, s, url[6:-5])
         yz.write(url, s)
         n += 1
     return n
