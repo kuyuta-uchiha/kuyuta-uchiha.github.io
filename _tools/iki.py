@@ -109,7 +109,7 @@ def build(yz):
         rows_m = rows or m
         # 予約サイトのほかに、町の公式の「宿の一覧」か、宿の公式サイト（広告ではない）
         y = d.get("yado")
-        koushiki = (f'        <p class="iki-yado-k"><b class="ph">宿を</b><b class="ph">見くらべるなら、</b><a href="{e(y[0])}" target="_blank" rel="noopener"><span>{e(y[1])}の<wbr><b class="ph">「宿の案内」</b></span></a></p>\n' if y and y[2] == "i"
+        koushiki = (f'        <p class="iki-yado-k"><b class="ph">この町の宿だけを</b><b class="ph">見くらべるなら、</b><a href="{e(y[0])}" target="_blank" rel="noopener"><span>{e(y[1])}の<wbr><b class="ph">「宿の案内」</b></span></a></p>\n' if y and y[2] == "i"
                     else f'        <p class="iki-yado-k"><a href="{e(y[0])}" target="_blank" rel="noopener">宿の公式サイトを見る</a></p>\n' if y else "")
         # 予約がいる時期のある町は、行き方の表のすぐ下に、公式の予約の案内への入り口を置く（広告ではない）
         yo = d.get("yoyaku")

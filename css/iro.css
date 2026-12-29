@@ -652,7 +652,7 @@ html body p.cam-hoka{margin:0 0 28px;font-size:16px;line-height:1.8;}html body p
 /* 長い一覧の目次（読みもの・いまの温泉街）。枠にせず、下線の文字だけ（2026-12-29） */
 .mokuji{display:flex;flex-wrap:wrap;gap:4px 26px;}.mokuji.art-body{padding-bottom:0!important;padding-top:26px!important;}.mokuji a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}.mokuji+*{scroll-margin-top:80px;}#erabu,#shikumi,#kuraberu,#bunka,#senshitsu,#kmYoru,#kmHiru{scroll-margin-top:72px;}
 /* 町のページの3つのボタンは、行き方と宿が主役。「行ってみたい湯に残す」は枠を外して静かに（2026-12-29） */
-.tabi .tb-kibun .yu-iki button{width:auto;min-height:44px;margin-top:6px;padding:0;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
+.tabi .tb-kibun .yu-iki button,.tabi .tb-nokosu .yu-iki button{width:auto;min-height:44px;margin-top:6px;padding:0;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 .yz-ue{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid rgba(28,16,8,.35);border-radius:3px;background:#fff;font-size:15px;color:#1c1008;text-decoration:none;}.yz-ue[hidden]{display:none;}
 /* 1問に答える前は、すぐ下の話（答え）が同じ画面に入らないよう、間をあける。答えると、そこに解説が入る（2026-12-29） */
 .tabi .tb-mon.tb-s:has(.kq-ex[hidden]){padding-bottom:200px;}.kq-tama{display:block;margin-top:6px;}
@@ -713,3 +713,8 @@ html body .tb-kibun ul{order:1;margin:-6px 0 22px;}html body .tb-kibun>.tb-yu,ht
 html body .art-main .iki-cam-ato{margin:36px 0 0;font-size:16px;line-height:1.8;color:#5a3e1a;}html body .art-main .iki-cam-ato small{display:block;font-size:15px;}html body .art-main .iki-cam-ato a{display:inline-block;padding:8px 0;color:#1c1008;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}html body .art-main p.cam-hoka{margin:4px 0 0;}
 html body .art-main .iki-cam-ato a span{display:inline;text-decoration:inherit;}
 .art-hero-fig figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
+.dn .fu-hi{margin:4px 0 2px;font-size:17px;font-weight:500;line-height:1.7;color:#1c1008;}
+.km a.km-n{color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
+/* 一覧を下へ進んでも、いまどの県かが分かるように、県の名前を上の帯のすぐ下に止める（2026-12-29） */
+html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:52px;padding-top:12px;padding-bottom:8px;background:#fff;}
+@media(min-width:901px){html body .region-block .pref-sub{top:88px;}}@media(min-width:901px) and (max-width:1023px){html body .region-block .pref-sub{position:static;}}
