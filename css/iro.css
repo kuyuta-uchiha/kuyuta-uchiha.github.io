@@ -697,3 +697,5 @@ html body .tb-tsugi b{display:inline;}
 .nokoshi a+.nokoshi-l{margin-top:22px;}
 #kmIchi .km-im{margin:-6px 0 34px;text-align:right;font-size:15px;}
 #ipKimeta dd.ip-hada,#ipKimeta dd.ip-hada *{font-size:15px;line-height:1.75;font-weight:500;color:#5a3e1a;}#ipKimeta dd.ip-hada span{display:inline;}#ipKimeta .res-share{margin:-14px 0 44px;}
+/* スマホのフッター：行ごとに数がばらつくので、左右2列にそろえる（2026-12-29 本人の希望） */
+@media(max-width:800px){html body footer nav[aria-label],html body footer .ft-links{display:grid!important;grid-template-columns:minmax(max-content,1fr) minmax(max-content,1fr);gap:2px 10px;justify-content:stretch;justify-items:start;max-width:none;margin:0 0 30px;padding:0;text-align:left;}html body footer nav[aria-label] a,html body footer .ft-links a{white-space:nowrap;margin:0;padding:0;}html body>footer,html body>footer .ft-chu,html body>footer p,html body footer .ft-copy{text-align:left;}}
