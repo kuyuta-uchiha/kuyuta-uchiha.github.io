@@ -673,7 +673,7 @@ html body .ng-iro a{text-decoration:underline;text-decoration-thickness:1px;text
 .km-go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 .ik-ako{margin:0!important;}dt.ik-ako{display:none;}html body dd.ik-ako details{margin:0;padding:0;border:0;border-top:1px solid rgba(28,16,8,.16);border-radius:0;background:none;}html body dd.ik-ako summary{padding:0;display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;list-style:none;font-weight:500;}dd.ik-ako summary::-webkit-details-marker{display:none;}dd.ik-ako summary::after{content:"＋";}dd.ik-ako details[open] summary::after{content:"−";}dd.ik-ako details[open]{padding-bottom:16px;}
 .kt-soko{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(28,16,8,.16);font-size:16px;font-weight:500;line-height:1.9;}.kt-soko .kt-ku{display:inline-block;}.kt-soko .kt-ku:first-child{font-size:15px;color:#5a3e1a;}
-.iki-nenmatsu{margin:28px 0 20px;padding:16px 18px;background:#f7f0e6;font-size:16px;font-weight:500;line-height:1.8;}
+.iki-nenmatsu{margin:28px 0 20px;font-size:16px;font-weight:400;line-height:1.9;color:#5a3e1a;}
 /* 4周めの直し（2026-12-29）: 1問の答えから、つづきの話へ。くらべたあとの宿は、ほかの町のボタンと同じ枠に。食べものの絵は、線画に近い静けさに */
 a.tsuzuki{display:inline-block;margin-top:6px;}#tsuzuki{scroll-margin-top:84px;}
 html body .yu-docchi .f a.yado{display:flex;justify-content:center;align-items:center;min-height:48px;padding:0 8px;border:1px solid #1c1008;text-decoration:none;font-weight:500;color:#1c1008;}
@@ -699,3 +699,11 @@ html body .tb-tsugi b{display:inline;}
 #ipKimeta dd.ip-hada,#ipKimeta dd.ip-hada *{font-size:15px;line-height:1.75;font-weight:500;color:#5a3e1a;}#ipKimeta dd.ip-hada span{display:inline;}#ipKimeta .res-share{margin:-14px 0 44px;}
 /* スマホのフッター：行ごとに数がばらつくので、左右2列にそろえる（2026-12-29 本人の希望） */
 @media(max-width:800px){html body footer nav[aria-label],html body footer .ft-links{display:grid!important;grid-template-columns:minmax(max-content,1fr) minmax(max-content,1fr);gap:2px 10px;justify-content:stretch;justify-items:start;max-width:none;margin:0 0 30px;padding:0;text-align:left;}html body footer nav[aria-label] a,html body footer .ft-links a{white-space:nowrap;margin:0;padding:0;}html body>footer,html body>footer .ft-chu,html body>footer p,html body footer .ft-copy{text-align:left;}}
+/* 押せない3行は、線を引かず余白で分ける（線があれば押せる。2026-12-29） */
+html body .tb-kibun li,html body .tb-kibun li:last-child{border:0;padding:9px 0;}html body .tb-kibun ul{margin:0 0 14px;}
+#ipKimeta .res-share .share-btn{min-width:44px;text-align:center;}#ipKimeta .ip-hi{margin:44px 0 40px;}
+@media(max-width:800px){.jmap-chip,.jmap-chip[aria-pressed="true"]{display:inline-block;text-align:left;}.jmap-chip small{margin-left:10px;}}
+/* 気分の3行を見出しのすぐ下に。そのあと、お湯の一言 → 行き方（2026-12-29） */
+html body .tb-kibun ul{order:1;margin:-6px 0 22px;}html body .tb-kibun>.tb-yu,html body .tb-kibun .chika-j{order:2;}html body .tb-kibun>.tb-yu{margin:0 0 22px;}html body .tb-kibun .chika-j{margin:0 0 34px;}
+/* 日にちを選ぶ前は、今日の日付を見せない（選んだように見えるため） */
+.ip-hi-b{position:relative;width:min(260px,100%);}.ip-hi-b.kara input:not(:focus){color:transparent;}.ip-hi-b.kara input:not(:focus)::-webkit-datetime-edit,.ip-hi-b.kara input:not(:focus)::-webkit-date-and-time-value{opacity:0;}.ip-hi-b.kara:not(:focus-within)::after{content:"日にちを選ぶ";position:absolute;left:15px;top:0;line-height:52px;font-size:18px;color:#1c1008;pointer-events:none;}

@@ -126,7 +126,7 @@ def _chui(x):
     y = {"onsen-naruko.html": "酸性泉と硫黄泉", "onsen-noboribetsu.html": "酸性泉と硫黄泉", "onsen-nyuto.html": "硫黄泉と、酸性の強い湯", "onsen-hakone.html": "硫黄泉と、酸性の強い湯",
          "onsen-dokusawa.html": "酸性の強い湯",
          "onsen-kurokawa.html": "硫黄をふくむ源泉もあります。硫黄泉", "onsen-shirahama.html": "硫黄をふくむ源泉もあります。硫黄泉"}.get(x.get("url"), y)
-    return f'<p class="tb-kotowari">{y}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。</p>'.replace('敏感な人と、','敏感な人と、<wbr class="m">').replace('肌の乾燥が','肌の<wbr class="m">乾燥が<wbr class="m">').replace('気になる高齢の','気になる<wbr class="m">高齢の<wbr class="m">').replace('人は、入浴を','人は、<wbr class="m">入浴を<wbr class="m">').replace('避けると','避けると<wbr class="m">').replace('います。気に','います。<wbr class="m">気に').replace('先に医師に相談','<wbr class="m">先に<wbr class="m">医師に<wbr class="m">相談') if y else ""
+    return f'<p class="tb-kotowari">{y}は、肌や粘膜が敏感な人と、肌の乾燥が気になる高齢の人は、入浴を避けるとされています。気になる人は、先に医師へご相談を。</p>'.replace('敏感な人と、','敏感な人と、<wbr class="m">').replace('肌の乾燥が','肌の<wbr class="m">乾燥が<wbr class="m">').replace('気になる高齢の','気になる<wbr class="m">高齢の<wbr class="m">').replace('人は、入浴を','人は、<wbr class="m">入浴を<wbr class="m">').replace('避けると','避けると<wbr class="m">').replace('います。気に','います。<wbr class="m">気に').replace('先に医師へご相談を。','<wbr class="m"><span class="nwx">先に医師へ</span><span class="nwx">ご相談を。</span>') if y else ""
 
 
 def _maru(yz, k, v, x):
@@ -305,6 +305,8 @@ def _kasanari(yz, s, slug=""):
         g = [x[i:i + 5] for i in range(len(x) - 4)]
         return any(x[i:i + 11] in shita for i in range(max(1, len(x) - 10))) or (g and sum(z in shita for z in g) / len(g) > .5)
     nokori = [x for x in bun if not onaji(x)]
+    if nokori and KOTAE.get(slug):   # 返す一言を書いた町は、いつもそれを出す（2026-12-29）
+        return s[:m.start()] + m[1] + _ori(yz, KOTAE[slug]) + m[3] + s[m.end():]
     if len(nokori) == len(bun):
         return s
     # 全部外れたら、どの話につづくかを、その節の名前で案内する
@@ -467,7 +469,7 @@ def _narabe(yz, x, k, v, ko, nue):
     ato_ni = t["lab"] == "昔の話"
     hanashi = (f'<section class="tb-s"><p class="tb-l">{e(t["lab"])}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in t["midashi"]) + "</h2>"
              + "".join(_dan(yz, b).replace("<p", "<p data-k", 1) if i and i == t.get("k") else _dan(yz, b) for i, b in enumerate(t["bun"]))
-             + (f'<div class="tb-kazu{naga}">{kazu}</div>' + (f'<p class="tb-kotowari">{e(t["kazu_chu"])}</p>' if t["kazu_chu"] else "") if kazu else "") + "</section>")
+             + ((_dan(yz, t["kazu_mae"]) if t.get("kazu_mae") else "") + f'<div class="tb-kazu{naga}">{kazu}</div>' + (f'<p class="tb-kotowari">{e(t["kazu_chu"])}</p>' if t["kazu_chu"] else "") if kazu else "") + "</section>")
     # 歩いたら（過ごし方。文はもとのまま、縦書きの列と、段落の間だけを足す）
     midashi = re.sub(r'(<h2[^>]*>)(.*?)(</h2>)', lambda m: m[1] + "".join(f'<span class="tb-r">{e(c)}</span>' for c in v["aruku"]) + m[3], ko[a_h].replace('<wbr class="m">', ""), flags=re.S)
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"

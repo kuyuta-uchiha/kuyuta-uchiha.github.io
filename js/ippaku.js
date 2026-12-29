@@ -5,8 +5,8 @@
   const ato=['.rother-places','.rnear','.res-disclaimer','#yuzuHappy','.retry'],kimeta=['.rbook-head','.rbook-s','.rbook-row','.riki','.res-share'];
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
-  let ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=28','/css/ippaku.css?v=14'].map(h=>new Promise((ok,ng)=>{
+  let HI=null,ban=0,hajime=true,mita=[];
+  function css(){return Promise.all(['/css/tabi.css?v=28','/css/ippaku.css?v=16'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -94,14 +94,17 @@
         /* 旅の日にち。残すと、トップに「旅まで、あと〇日。」と出る（このブラウザの中だけ） */
         {k.querySelectorAll('.ip-hi').forEach(x=>x.remove());const w=document.createElement('div'),l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('p'),t=new Date(),z=x=>String(x).padStart(2,'0'),kyou=t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate());
           w.className='ip-hi';l.textContent='いつ行きますか';l.htmlFor=i.id='ipHi';i.type='date';i.min=kyou;s.setAttribute('role','status');
-          const iu=()=>{s.textContent='';window.KIMETA.d=i.value;const n=i.value&&Math.round((new Date(i.value+'T00:00')-new Date(kyou+'T00:00'))/864e5);kata(s,!i.value?['まだ、選んでいません。','日にちを残すと、','トップに、','あと何日かが出ます。']:n>1?['旅まで、','あと'+n+'日。','トップにも出ます。']:n===1?['旅は、','あしたです。']:['今日が、','旅の日です。']);};
+          const b=document.createElement('div');b.className='ip-hi-b';
+          const iu=()=>{s.textContent='';b.classList.toggle('kara',!i.value);window.KIMETA.d=i.value;const n=i.value&&Math.round((new Date(i.value+'T00:00')-new Date(kyou+'T00:00'))/864e5);kata(s,!i.value?['選ぶと、','トップに、','あと何日かが出ます。']:n>1?['旅まで、','あと'+n+'日。','トップにも出ます。']:n===1?['旅は、','あしたです。']:['今日が、','旅の日です。']);};
           try{const h=JSON.parse(localStorage.getItem('yz_hi')||'null');if(h&&h[0]===slug(pl)&&h[1]>=kyou)i.value=h[1];}catch(e){}
           i.onchange=()=>{if(i.value&&i.value<kyou)i.value='';try{if(i.value){localStorage.setItem('yz_hi',JSON.stringify([slug(pl),i.value]));ga('tabi_no_hi',{machi:slug(pl)});}else localStorage.removeItem('yz_hi');}catch(e){s.textContent='このブラウザでは、日にちを残せませんでした。';return;}iu();};
-          iu();w.append(l,i,s);dl.after(w);const so=k.querySelector('.res-share');if(so)w.after(so);}   /* 送るボタンは、日にちのすぐ下 */
+          iu();b.append(i);w.append(l,b,s);dl.after(w);HI=w;}
+        /* 決めた人がいちばん先にしたいのは宿なので、1泊のまとめ → 宿 → 日にち → 送る、の順 */
         const a=$('ipYomu');a.href=pl.u;a.textContent=pl.n+'を、くわしく読む';
         /* その町の宿がならぶ、公式の案内（広告ではない）。町が変わるたびに入れかえる */
         k.querySelectorAll('.iki-yado-k,.ip-koko').forEach(x=>x.remove());const yk=q('.iki-yado-k'),rr=k.querySelector('.rbook-row');
         if(yk&&rr){const n=document.importNode(yk,true),w=document.createElement('p');w.className='ip-koko';w.textContent='ここからは、広告ではない、町の案内です。';rr.after(w,n);}
+        {const ri=k.querySelector('.riki'),so=k.querySelector('.res-share');if(ri)ri.before(HI);if(so)HI.after(so);}
         k.querySelectorAll('.rbook-row,.riki,.res-share').forEach(e=>{e.style.opacity=1;});
         $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});const y=()=>k.scrollIntoView({block:'start'});y();requestAnimationFrame(y);setTimeout(y,300);};
       const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo').parentNode);};setTimeout(m,350);};
