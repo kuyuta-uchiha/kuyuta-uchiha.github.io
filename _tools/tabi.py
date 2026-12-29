@@ -403,7 +403,7 @@ def kumu(yz):
         assert m, f"{url}: 部品の外枠が、いつもの形でない"
         ue, shita = _buhin(m[2]), _buhin(m[4])
         ko = [m[1]] + ue + [m[3]] + shita
-        t = _narabe(yz, x, k, v, ko, len(ue)).replace("<!--mon-->", _mon_html(yz, mon.get(url)), 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, x, *tsugi[url], chi.get(url)) + '\n<div class="tb-pan">', 1)
+        t = _narabe(yz, x, k, v, ko, len(ue)).replace("<!--mon-->", _mon_html(yz, mon.get(url)).replace("この町から、1問", "この宿から、1問" if url in ("onsen-yachi.html", "onsen-hoshi.html", "onsen-namerikawa.html", "onsen-natsuse.html", "onsen-nakabusa.html") else "この町から、1問"), 1).replace('<div class="tb-pan">', _tsugi_html(yz, d, x, *tsugi[url], chi.get(url)) + '\n<div class="tb-pan">', 1)
         used = sorted(int(i) for i in re.findall(r"<!--tb:(\d+)-->", t))
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
@@ -513,7 +513,7 @@ def _narabe(yz, x, k, v, ko, nue):
         nite.setdefault(u, t)
     nite = list(nite.values())
     o.append('<section class="tb-s tb-motto"><p class="tb-l">もっと知りたい人へ</p>'
-             + hiraku("まず知っておきたいこと", "短いまとめ", "".join(P(i) for i in loc + hito + lead + matome))
+             + hiraku("短いまとめ", "場所と、お湯のこと", "".join(P(i) for i in loc + hito + lead + matome))
              + hiraku("泉質と成分", yudai(yu) or "表と数字", mina(yu))
              + hiraku(mei + "の歴史" if mei != name else "歴史", next(iter(fukudai(reki)), ""), mina(reki))
              + hiraku("よくある質問", f"{q}つの答え", "".join(P(i, re.sub(r"(<summary>)([^<]{12,})(</summary>)", lambda m: m[1] + yz._midashi_ori(m[2]) + m[3], ko[i])) for i in ato["faq"]))

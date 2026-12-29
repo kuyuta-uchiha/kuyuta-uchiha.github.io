@@ -879,7 +879,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=31"></script>
+<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=33"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -970,7 +970,7 @@ const TYPES={
   sulfur:{name:'白濁の孤高派',ore:'白濁の孤高派',sense:'硫黄泉',copy:'においも、刺激も、全部ひっくるめて好きになる湯。',why:'ふわっと香る、あの卵のようなにおい。においで「温泉に来た」とわかるお湯です。肌や粘膜が敏感な人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。',places:[{n:'草津温泉',u:'onsen-kusatsu.html'},{n:'蔵王温泉',u:'onsen-zao.html'},{n:'奥鬼怒温泉郷',u:'onsen-okukinu.html'},{n:'万座温泉',u:'onsen-manza.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'}],sen:'iou-sen',img:'img/result-sulfur.jpg'},
   alkali:{name:'とろける系センシティブ派',ore:'とろける系|センシティブ派',sense:'アルカリ性単純温泉',copy:'お湯に包まれると、全部どうでもよくなる。',why:'単純温泉のなかでも、アルカリ性のお湯です。入ると、肌がすべすべする感触があるとされています。',places:[{n:'下呂温泉',u:'onsen-gero.html'},{n:'鬼怒川温泉',u:'onsen-kinugawa.html'},{n:'飯坂温泉',u:'onsen-iizaka.html'},{n:'鉛温泉',u:'onsen-namari.html'}],sen:'tanjun-onsen',img:'img/result-alkali.jpg'},
   bicarb:{name:'さっぱり美意識派',ore:'さっぱり美意識派',sense:'炭酸水素塩泉',copy:'湯上がりのあの感触が、また来させる。',why:'俗に「美人の湯」と呼ばれるお湯です。湯上がりの肌ざわりを楽しみに、出かけたくなります。',places:[{n:'嬉野温泉',u:'onsen-ureshino.html'},{n:'龍神温泉',u:'onsen-ryujin.html'},{n:'妙見温泉',u:'onsen-myoken.html'}],sen:'tansansuisoen-sen',img:'img/result-bicarb.jpg'},
-  chloride:{name:'芯からほかほか派',ore:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'海の水のように、塩分をふくむお湯です。湯の塩分が肌について、熱を逃がしにくくするそうです。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'},{n:'肘折温泉',u:'onsen-hijiori.html'}],sen:'enkabutsu-sen',img:'img/result-chloride.jpg'},
+  chloride:{name:'芯からほかほか派',ore:'芯からほかほか派',sense:'塩化物泉',copy:'湯上がりのぬくもりを、ゆっくり味わいたい。',why:'海の水のように、塩分をふくむお湯です。それが肌について、熱を逃がしにくくするそうです。',places:[{n:'登別温泉',u:'onsen-noboribetsu.html'},{n:'熱海温泉',u:'onsen-atami.html'},{n:'和倉温泉',u:'onsen-wakura.html'},{n:'肘折温泉',u:'onsen-hijiori.html'}],sen:'enkabutsu-sen',img:'img/result-chloride.jpg'},
   simple:{name:'湯の良さがわかる、旅人タイプ',ore:'湯の良さがわかる、|旅人タイプ',sense:'単純温泉',copy:'どんな温泉でも、あなたには似合う。それはたぶん、旅の才能。',why:'くせがなく、肌ざわりのやわらかいお湯です。肌への刺激が少ないといわれ、ゆっくりつかりたい日に合います。',places:[{n:'道後温泉',u:'onsen-dogo.html'},{n:'山中温泉',u:'onsen-yamanaka.html'},{n:'鹿教湯温泉',u:'onsen-kakeyu.html'}],sen:'tanjun-onsen',img:'img/result-simple.jpg'},
   acid:{name:'刺激が好きなツウ派',ore:'刺激が好きなツウ派',sense:'酸性泉',copy:'あのピリっとした感触が、たまらなく癖になる。',why:'口にすると、すっぱいお湯。ヨーロッパではほとんど見られず、日本では各地で出会えます。酸性が強いと肌にしみることがあり、肌や粘膜が敏感な人は、入浴を避けるとされています。気になる人は、先に医師に相談してください。',places:[{n:'蔵王温泉',u:'onsen-zao.html'},{n:'酸ヶ湯温泉',u:'onsen-sukayu.html'},{n:'玉川温泉',u:'onsen-tamagawa.html'}],sen:'sansei-sen',img:'img/result-acid.jpg'},
   iron:{name:'秘境の赤湯派',ore:'秘境の赤湯派',sense:'含鉄泉',copy:'あの赤い湯の色は、一度見たら忘れられない。',why:'湧いたときは透明でも、空気にふれると、鉄の色に変わっていくお湯です。',places:[{n:'有馬温泉',u:'onsen-arima.html'},{n:'不老ふ死温泉',u:'onsen-furofushi.html'},{n:'十勝岳温泉',u:'onsen-tokachidake.html'},{n:'毒沢鉱泉',u:'onsen-dokusawa.html'}],sen:'gantetsu-sen',img:'img/result-chloride.jpg'},
@@ -1340,7 +1340,7 @@ if(navToggle&&hdrNav){
     const w=km?[km]:r;if(w.length&&!(tabiAto<0&&tabiAto!==null)){
       const d=Math.floor((Date.now()+10800000)/86400000),x=w[d%w.length],k=x.u.slice(6,-5);
       ichiYomu().then(j=>{const t=new Date(),m=t.getMonth()+1,v=(j[k]||[]).filter(z=>z[0]!=='東京から'&&(!z[2]||z[2].includes(m))),f=(j._yofuyu||{})[k];
-        if(f&&(m===12||m<3)&&!f[3])v.push(['日が暮れたら',f[0],null,1]);
+        if(f&&(m===12||m<3)&&!f[3]&&!yzShogatsu(f[1]))v.push(['日が暮れたら',f[0],null,1]);
         /* 日にちの決まった冬の催しがある湯は、「あと〇日で」を1日おきに。1週間を切ったら毎日（日にちは _tools/shindan.json の matsu） */
         const hi=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),ev=w.map(y=>[y,(j._matsu||{})[y.u.slice(6,-5)]]).filter(y=>y[1]&&hi(y[1][1])>=0&&hi(y[1][0])<=60).sort((a,b)=>hi(a[1][0])-hi(b[1][0]))[0];
         if(tabiAto===null&&ev&&hi(ev[1][0])>0&&!(d%2===0||hi(ev[1][0])<8||!v.length))tsuzuki([(km?'選んだ町':'残した湯')+'の','催しまで、','あと'+hi(ev[1][0])+'日。']);

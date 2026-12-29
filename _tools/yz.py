@@ -460,7 +460,9 @@ def build_hero_figs():
             info = webp_info(os.path.join(ROOT, rel))
             wh = f' width="{info[0]}" height="{info[1]}"' if info else ""
             pre = "../" * p.count("/")
-            cap = (kiji_e(p) or ("", ""))[1]
+            cap = (kiji_e(p) or ("", ""))[1] or ("左が草津、右が万座" if "kusatsu-manza" in p else "")
+            mc = next((o["url"] for o in onsen_entries() if o["name"] == cap), "")   # 絵の町のページへ行けるように
+            cap = f'<a href="{pre}{mc}">{cap}</a>' if mc else cap
             fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}"{sp_srcset(pre, rel)} fetchpriority="high" alt=""{wh}'
                    f' decoding="async" style="max-width:100%;height:auto">{f"<figcaption>{cap}<br>絵はイメージ</figcaption>" if cap else ""}</figure><!--/yz:herofig-->')
             i = s2.index('<section class="art-hero">')
@@ -590,6 +592,11 @@ ONSEN_E = {
 })
 
 
+# 季節の景色を扉にした町は、いつ見られるかを絵の下に添える（ページに出典つきで時期が書いてあるものだけ。2026-12-29）
+E_TOKI = {"yugawara": "梅まつりは、2月から3月。", "toyako": "花火は、4月末から10月末。", "aone": "雪あかりは、2月のひと晩。",
+          "nagato-yumoto": "ホタルが舞うのは、初夏。", "sounkyo": "氷瀑まつりは、1月下旬から。", "yamaga": "灯籠まつりは、8月。"}
+
+
 def build_onsen_figs():
     """温泉地ページに img/hero/onsen-名前.webp があれば、題名と所在地のすぐ下へ入れる。無ければ外す。湯ふだを組んだあとに動かす。"""
     n = 0
@@ -605,7 +612,7 @@ def build_onsen_figs():
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
-                   f'<figcaption>{what}{"<small>絵と色はイメージ</small>" if key in iro_ari else "<small>絵はイメージ</small>"}</figcaption></figure><!--/yz:onsenfig-->\n')
+                   f'<figcaption>{what}{"<br>" + E_TOKI[key] if key in E_TOKI else ""}{"<small>絵と色はイメージ</small>" if key in iro_ari else "<small>絵はイメージ</small>"}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
             n += 1

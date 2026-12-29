@@ -67,6 +67,8 @@
       const yo=q('.tb-yoru'),yl=yo&&yo.querySelector('.tb-l');if(yo&&(ima((yl&&yl.textContent.trim())||'日が暮れたら')||(slug(pl)==='ginzan'&&mon===12)))sc.appendChild(document.importNode(yo,true));
         /* 町のページの夜の話が夏・秋・朝などのとき、冬は、冬の夜の話を出す（朝の話があれば、その前に） */
         let yf=(ic._yofuyu||{})[slug(pl)];if(yf&&yf[3]){const t=new Date(),z=x=>String(x).padStart(2,'0'),h=t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate());if(h<yf[3][0]||h>yf[3][1])yf=null;}
+        /* 年末年始は、町の湯の時間が変わる所が多い。閉まる時間や休みを書いた夜の場面は、12月28日から1月3日のあいだ出さない（泊まった宿の湯は別。2026-12-29） */
+        if(yf&&yzShogatsu(yf[1]))yf=null;
         const kure=yl&&/^(日が暮れたら|湯上がりに)$/.test(yl.textContent.trim())&&ima(yl.textContent.trim());
         if(yf&&(mon===12||mon<3)&&!kure){const n=document.createElement('section');n.className='tb-yoru';n.innerHTML='<div class="tb-s"><p class="tb-l">日が暮れたら</p><h2></h2><p></p></div><div class="tb-tsuki '+yf[2]+'" aria-hidden="true"></div>';
           yf[0].forEach((w,i)=>{const h=n.querySelector('h2'),x=document.createElement('span');x.className='tb-n';x.textContent=w;if(i)h.appendChild(document.createElement('br'));h.appendChild(x);});n.querySelector('h2+p').innerHTML=yf[1];
@@ -82,6 +84,7 @@
       $('ipKiku').hidden=false;$('ipKimeta').hidden=true;
       $('ipKoko').onclick=()=>{ga('kimeru',{machi:slug(pl),shindan_type:o.key});try{localStorage.setItem('yz_kimeta',slug(pl));}catch(e){}window.KIMETA={n:pl.n,u:pl.u,s:[]};
         const k=$('ipKimeta'),h2=k.querySelector('h2'),dl=k.querySelector('dl');h2.textContent=pl.n+'へ。';dl.innerHTML='';k.querySelectorAll('.ip-e,.ip-ei').forEach(x=>x.remove());if($('ipSc').querySelector('.onsen-fig')){const i=new Image();i.className='ip-e';i.alt='';i.decoding='async';const q=document.createElement('p');q.className='ip-ei';const fc=$('ipSc').querySelector('.onsen-fig figcaption');if(fc)q.innerHTML=fc.innerHTML;else q.textContent='絵はイメージ';i.onerror=()=>{i.remove();q.remove();};i.src='img/hero-sp/onsen-'+slug(pl)+'.webp';h2.after(i,q);}
+        {k.querySelectorAll('.ip-tobu').forEach(x=>x.remove());const w=document.createElement('div');w.className='ip-tobu';[['行き方を見る',()=>[...dl.querySelectorAll('dt')].find(x=>x.textContent==='行き方')],['宿をさがす',()=>k.querySelector('.rbook-head')]].forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=z[0];b.onclick=()=>{const x=z[1]();if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-96,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};w.append(b);});dl.before(w);}
         /* 決めたあとは、まず1泊を短く。上で見せた場面の見出しを、時間の順に3つまで（送る文にも同じものが入る） */
         {const S=$('ipSc'),h2=x=>x&&x.querySelector('h2'),lb=x=>x&&(x.querySelector('.tb-l')||{}).textContent||'',ts=S.querySelector('.tb-hi>.tb-s:not(.tb-aruku)'),ar=S.querySelector('.tb-aruku'),ta=S.querySelector('.taberu b'),yo=S.querySelector('.tb-yoru:not(.asa)'),L=[];
           /* 歩く話と同じ食べものは、2行つづけない */const at=h2(ar)?h2(ar).textContent:'',kasa=ta&&((ta.textContent.match(/[一-龥ァ-ヴー]{2,}/g)||[]).some(w=>w!=='温泉'&&at.includes(w))||/くじらもち/.test(at));

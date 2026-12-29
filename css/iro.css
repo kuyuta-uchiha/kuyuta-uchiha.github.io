@@ -667,13 +667,13 @@ html body:has(.tabi) header.art-hdr{border-bottom-color:rgba(28,16,8,.14)!import
 .dn .dn-t .dn-eki{display:block;margin:0 0 2px;font-size:15px;font-weight:500;line-height:1.6;color:#5a3e1a;}
 /* 町の1問。押す所だと分かるように、右はしに丸を置く（2026-12-29） */
 .kq-oshi{margin:0 0 14px;font-size:16px;line-height:1.7;color:#5a3e1a;}.tabi .tb-mon.tb-s>h2:has(+.kq-oshi){margin-bottom:12px;}.tb-mon:has(.kq-ex:not([hidden])) .kq-oshi{visibility:hidden;}
-.tb-mon .kq-c button:not(:disabled)::after{content:"";flex:none;width:16px;height:16px;border:1px solid rgba(28,16,8,.55);border-radius:50%;}
+.tb-mon .kq-c button:not(:disabled)::after,html body .qz-choices .qz-btn:not(:disabled)::after{content:"";flex:none;width:16px;height:16px;border:1px solid rgba(28,16,8,.55);border-radius:50%;}
 /* 押せる所の印をそろえる */
 html body .ng-iro a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
 .km-go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 .ik-ako{margin:0!important;}dt.ik-ako{display:none;}html body dd.ik-ako details{margin:0;padding:0;border:0;border-top:1px solid rgba(28,16,8,.16);border-radius:0;background:none;}html body dd.ik-ako summary{padding:0;display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;list-style:none;font-weight:500;}dd.ik-ako summary::-webkit-details-marker{display:none;}dd.ik-ako summary::after{content:"＋";}dd.ik-ako details[open] summary::after{content:"−";}dd.ik-ako details[open]{padding-bottom:16px;}
 .kt-soko{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(28,16,8,.16);font-size:16px;font-weight:500;line-height:1.9;}.kt-soko .kt-ku{display:inline-block;}.kt-soko .kt-ku:first-child{font-size:15px;color:#5a3e1a;}
-.iki-nenmatsu{margin:28px 0 20px;font-size:16px;font-weight:400;line-height:1.9;color:#5a3e1a;}
+html body .art-main p.iki-nenmatsu,.iki-nenmatsu{margin:28px 0 20px;font-size:16px;font-weight:400;line-height:1.9;color:#5a3e1a;}
 /* 4周めの直し（2026-12-29）: 1問の答えから、つづきの話へ。くらべたあとの宿は、ほかの町のボタンと同じ枠に。食べものの絵は、線画に近い静けさに */
 a.tsuzuki{display:inline-block;margin-top:6px;}#tsuzuki{scroll-margin-top:84px;}
 html body .yu-docchi .f a.yado{display:flex;justify-content:center;align-items:center;min-height:48px;padding:0 8px;border:1px solid #1c1008;text-decoration:none;font-weight:500;color:#1c1008;}
@@ -707,3 +707,9 @@ html body .tb-kibun li,html body .tb-kibun li:last-child{border:0;padding:9px 0;
 html body .tb-kibun ul{order:1;margin:-6px 0 22px;}html body .tb-kibun>.tb-yu,html body .tb-kibun .chika-j{order:2;}html body .tb-kibun>.tb-yu{margin:0 0 22px;}html body .tb-kibun .chika-j{margin:0 0 34px;}
 /* 日にちを選ぶ前は、今日の日付を見せない（選んだように見えるため） */
 .ip-hi-b{position:relative;width:min(260px,100%);}.ip-hi-b.kara input:not(:focus){color:transparent;}.ip-hi-b.kara input:not(:focus)::-webkit-datetime-edit,.ip-hi-b.kara input:not(:focus)::-webkit-date-and-time-value{opacity:0;}.ip-hi-b.kara:not(:focus-within)::after{content:"日にちを選ぶ";position:absolute;left:15px;top:0;line-height:52px;font-size:18px;color:#1c1008;pointer-events:none;}
+/* 決めた直後の画面に、次に押す所を2つ */
+.ip-tobu{display:flex;gap:10px;margin:0 0 34px;}.ip-tobu button{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 6px;border:1px solid #1c1008;border-radius:2px;background:#fff;color:#1c1008;font:inherit;font-size:16px;font-weight:500;cursor:pointer;}.ip-tobu button::after{content:'';width:7px;height:7px;margin:-4px 0 0 12px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);}
+/* カメラは、宿のあとに、下線の文字で */
+html body .art-main .iki-cam-ato{margin:36px 0 0;font-size:16px;line-height:1.8;color:#5a3e1a;}html body .art-main .iki-cam-ato small{display:block;font-size:15px;}html body .art-main .iki-cam-ato a{display:inline-block;padding:8px 0;color:#1c1008;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}html body .art-main p.cam-hoka{margin:4px 0 0;}
+html body .art-main .iki-cam-ato a span{display:inline;text-decoration:inherit;}
+.art-hero-fig figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}

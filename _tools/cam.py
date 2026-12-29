@@ -23,7 +23,7 @@ def _ku(t, k):
 def botan(yz, slug):
     for c in load(yz)["list"]:
         if c["slug"] == slug:
-            return (f'      <p class="iki-yoyaku iki-cam"><a href="{e(c["u"])}" target="_blank" rel="noopener"><span><span class="nwx">公式カメラで、</span><span class="nwx">いまの様子を見る</span></span></a>'
+            return (f'      <p class="iki-cam iki-cam-ato"><a href="{e(c["u"])}" target="_blank" rel="noopener"><span><span class="nwx">公式カメラで、</span><span class="nwx">いまの様子を見る</span></span></a>'
                     f'<small><span class="nwx">見えるのは、</span>{_ku(c["m"], "nwx")}<span class="nwx">です。</span><br><span class="nwx">{e(c["by"])}の</span><span class="nwx">ページが開きます。</span></small></p>\n      <p class="cam-hoka"><a href="kamera.html">ほかの町のカメラも見る</a></p>\n')
     return ""
 

@@ -36,7 +36,7 @@ def build(yz):
     for r in re.findall(r"'(\w+)'", re.search(r"const REGION_ORDER=\[(.*?)\]", src).group(1)):
         es = [e for e in ents.values() if e["region"] == r]
         if es:
-            li += f'<li data-p="{" ".join(sorted({e["pref"] for e in es}))}" class="a"><a href="onsen-list.html?region={r}"><span>{lab[r]}</span><span><s hidden><b>0</b>／</s>{len(es)}<small>か所</small><i aria-hidden="true">→</i></span></a></li>'
+            li += f'<li data-p="{" ".join(sorted({e["pref"] for e in es}))}" class="a"><a href="onsen-list.html?region={r}"><span>{lab[r]}</span><span><s hidden><b>0</b>／</s>全{len(es)}<small>か所</small><i aria-hidden="true">→</i></span></a></li>'
     p = yz.read("yumeguri.html")
     q = re.sub(r"(<!--yz:yuchiho-->).*?(<!--/yz:yuchiho-->)", lambda m: m[1] + li + m[2], p, flags=re.S)
     q = re.sub(r"(/\*yz:hitokoto\*/).*?(/\*/yz:hitokoto\*/)", lambda m: m[1] + hitokoto + m[2], q, flags=re.S)

@@ -22,3 +22,5 @@ window.yzMichi=function(h,d){
   if(hajime.test(T(L[0])))return L.join('<br>');
   return L.join('<br>')+'<br><small class="michi-chu">'+d+'からの時間は、<wbr>乗りかえ案内で<wbr>確かめてくださいね。</small>';
 };
+/* 年末年始に、閉まる時間や休みを書いた夜の話を出さないための印 */
+window.yzShogatsu=function(b){var t=new Date(),m=t.getMonth()+1,n=t.getDate();b=b.replace(/<[^>]*>/g,'');return(m===12&&n>27||m===1&&n<4)&&/時半?(?:まで|から)|休み/.test(b)&&!/泊まった/.test(b);};
