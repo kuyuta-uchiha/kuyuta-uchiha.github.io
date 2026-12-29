@@ -69,7 +69,7 @@ def article(yz, it, tpl):
     table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n' + hyou(it["table"][:kiri])
              + (f'    <details class="sen-hoka hyou-ato"><summary>場所とお湯のことも、くらべる</summary>\n{hyou(it["table"][kiri:])}    </details>\n' if it["table"][kiri:] else "") +
              f'    <p class="art-small">{rich(it["table_note"])}</p>\n' + iku + "  </section>")
-    secs = []
+    secs, motto = [], []
     for s in it.get("mae", []) + it["sections"]:
         body = P(s["p"])
         if s.get("note"):
@@ -78,6 +78,12 @@ def article(yz, it, tpl):
             body += "\n" + P(s["after"])
         if s.get("kuwashi"):   # 数字と出典の細かい話は、開くと読める形にする
             body += f'\n    <details class="sen-hoka"><summary>{e(s["kuwashi"][0])}</summary>\n{P(s["kuwashi"][1:])}\n    </details>'
+        if s.get("yuku"):   # 行き先。中身（丸い絵と一言）は shindan.py の nigori が先に入れるので、いまのページから写す
+            m = re.search(rf'<!--yz:yuku {s["yuku"]}-->.*?<!--/yz:yuku-->', yz.read(f"articles/{it['slug']}.html"), re.S)
+            body += "\n    " + (m[0] if m else f'<!--yz:yuku {s["yuku"]}--><!--/yz:yuku-->')
+        if s.get("motto"):   # 法律や分類の話は、ページの下の「もっと知りたい人へ」に畳む
+            motto.append(f'    <details class="sen-hoka"><summary>{e(s["h"])}</summary>\n{body}\n    </details>')
+            continue
         # 2つの温泉地をくらべる記事は、早見表と目安だけを開いておき、あとは見出しを押すと開く（寝る前に、文が長くて重くならないように）
         if it["a"].get("url") and s["h"] != "選ぶときの目安":
             ichi = s.get("hito") or re.split(r"(?<=。)", plain(s["p"][0]))[0]   # はじめの文が長い所は、短い一言（hito）を出す
@@ -86,6 +92,7 @@ def article(yz, it, tpl):
             secs.append(f'  <section class="art-section">\n    <h2 class="art-h2">{e(s["h"])}</h2>\n{body}\n  </section>')
     hiraku = [x for x in secs if x.startswith("  <details")]
     hk = [x for x in secs if x not in hiraku] + (['  <section class="art-section hk">\n    <p class="hk-l">もっとくわしく、くらべる</p>\n' + "\n".join(hiraku) + "\n  </section>"] if hiraku else [])
+    hk += ['  <section class="art-section">\n    <h2 class="art-h2">もっと知りたい人へ</h2>\n' + "\n".join(motto) + "\n  </section>"] if motto else []
     faq = "\n".join(f'      <div class="faq-item">\n        <p class="faq-q">{e(q)}</p>\n        <p class="faq-a">{e(ans)}</p>\n      </div>'
                     for q, ans in it["faq"])
     content = "\n\n".join(
