@@ -76,7 +76,8 @@ def build(yz):
         assert not m or kazu("".join(a + b for a, b in m) + d.get("hoka", "")) == kazu(d.get("densha", "")), f"{slug}: michi の数字が、行き方の文とちがう"
         # 「出かける前に」が長い町は、【見出し】で分けて書く。車の人、バスの人、施設ごとに、要る所だけ読める（2026-12-27）
         wake = lambda t, x: [(a, b) for a, b in re.findall(r"【(.+?)】([^【]+)", x)] or [(t, x)]
-        rows = "".join("".join(f"<dt>{a}</dt><dd>{_bun(b)}</dd>" for a, b in wake(t, d[k])) for k, t in (("densha", "電車とバス"), ("hoka", d.get("hoka_t", "ほかの行き方")), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and k != ("densha" if m else "hoka"))
+        gyo_ = lambda a, b: f'<dt class="ik-ako"></dt><dd class="ik-ako"><details><summary>{a[1:]}</summary>{_bun(b)}</details></dd>' if a[0] == "＋" else f"<dt>{a}</dt><dd>{_bun(b)}</dd>"
+        rows = "".join("".join(gyo_(a, b) for a, b in wake(t, d[k])) for k, t in (("densha", "電車とバス"), ("hoka", d.get("hoka_t", "ほかの行き方")), ("kuruma", "車"), ("chui", "出かける前に")) if d.get(k) and k != ("densha" if m else "hoka"))
         q = d.get("toku")
         toku = f'<dt>{e(q["lab"])}</dt><dd>{_bun(q["t"])}</dd>' if q else ""
         if toku and not m:   # 図が無い所は、下の表の1行目に入れる（線が二重にならない）

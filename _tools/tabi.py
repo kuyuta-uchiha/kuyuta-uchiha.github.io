@@ -246,7 +246,7 @@ def _mon_html(yz, q):
     if not q:
         return ""
     t, c, a, ex = q
-    return (f'<section class="tb-s tb-mon"><p class="tb-l">この町から、1問</p><h2>{_ori(yz, e(t))}</h2><div class="kq-c">'
+    return (f'<section class="tb-s tb-mon"><p class="tb-l">この町から、1問</p><h2>{_ori(yz, e(t))}</h2><p class="kq-oshi">1つ、えらんでください。</p><div class="kq-c">'
             + "".join(f'<button type="button"><span>{_ori(yz, e(x))}</span></button>' for x in c)
             + f'</div><p class="kq-ex" role="status" hidden><b></b>{_ori(yz, e(ex))}<br><a href="/quiz.html">温泉クイズを、もっと</a></p>'
             + f'<script type="application/json" class="tb-mon-q">{json.dumps([t, a], ensure_ascii=False)}</script></section>\n')
@@ -280,7 +280,12 @@ def _kasanari(yz, s):
         erabu = [nz(x) for x in re.findall(r"<button[^>]*>(.*?)</button>", m[0], re.S)]
         seikai = erabu[int(ans[1])] if ans and int(ans[1]) < len(erabu) else ""
         ari = [z for z in (re.sub(r"\s+", "", x) for x in bun) if len(z) <= 44 and len(seikai) > 1 and seikai in nz(z)]
-        nokori = (ari[:1] or bun[:1]) + [f"くわしい話は、この下の「{na}」で。"]
+        import difflib
+        saki = (ari[:1] or bun[:1])
+        shita_b = [nz(x) for x in re.split(r"(?<=。)", re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", "", s[m.end():j])) if x.strip()]
+        if any(sum(b.size for b in difflib.SequenceMatcher(None, nz(saki[0]), x, autojunk=False).get_matching_blocks() if b.size > 1) > .8 * len(nz(saki[0])) for x in shita_b):   # 同じ文を2回読ませない（2026-12-29）
+            saki = []
+        nokori = saki + [f"この話は、下の「{na}」につづきます。"]
     return s[:m.start()] + m[1] + _ori(yz, "".join(nokori)) + m[3] + s[m.end():]
 
 

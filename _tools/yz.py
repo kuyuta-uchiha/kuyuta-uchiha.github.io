@@ -462,7 +462,7 @@ def build_hero_figs():
             pre = "../" * p.count("/")
             cap = (kiji_e(p) or ("", ""))[1]
             fig = (f'\n  <!--yz:herofig--><figure class="art-hero-fig"><img src="{pre}{rel}"{sp_srcset(pre, rel)} fetchpriority="high" alt=""{wh}'
-                   f' decoding="async" style="max-width:100%;height:auto">{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure><!--/yz:herofig-->')
+                   f' decoding="async" style="max-width:100%;height:auto">{f"<figcaption>{cap}<br>絵はイメージ</figcaption>" if cap else ""}</figure><!--/yz:herofig-->')
             i = s2.index('<section class="art-hero">')
             j = s2.index("</section>", i)
             s2 = s2[:j].rstrip("\n") + fig + "\n" + s2[j:]

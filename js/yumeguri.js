@@ -118,4 +118,10 @@ if(cho){
     try{navigator.clipboard.writeText(u).then(ok,ng);}catch(e){ng();}});
   chomen();modosu();window.addEventListener('hashchange',modosu);window.addEventListener('pageshow',chomen);
 }
+/* 年末年始だけの一言。バスや共同浴場の時間が変わる所があるので、行き方の下に出す（12月26日〜1月4日。2026-12-29） */
+try{(function(){var p=document.querySelector('.iki-src'),d=new Date(Date.now()+324e5),m=d.getUTCMonth()+1,n=d.getUTCDate();
+  if(!p||!(m===12&&n>25||m===1&&n<5))return;
+  var a=document.createElement('p');a.className='iki-nenmatsu';
+  ['年末年始は、','バスの時刻や、','お湯の時間が','変わる所があります。','出かける日の朝に、','公式の案内を','見てくださいね。'].forEach(function(w){var x=document.createElement('span');x.textContent=w;x.style.display='inline-block';a.appendChild(x);});
+  p.parentNode.insertBefore(a,p);})();}catch(e){}
 })();
