@@ -718,3 +718,5 @@ html body .art-main .iki-cam-ato a span{display:inline;text-decoration:inherit;}
 /* 一覧を下へ進んでも、いまどの県かが分かるように、県の名前を上の帯のすぐ下に止める（2026-12-29） */
 html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:52px;padding-top:12px;padding-bottom:8px;background:#fff;}
 @media(min-width:901px){html body .region-block .pref-sub{top:88px;}}@media(min-width:901px) and (max-width:1023px){html body .region-block .pref-sub{position:static;}}
+/* 名物の店の時間と休みは、下に小さく（2026-12-29） */
+.tabi .tb-aji .tb-ajik,#ippaku .tb-ajik{margin:14px 0 0;font-size:15px;line-height:1.9;letter-spacing:0;color:#5a3e1a;}#ippaku .tb-aji.ari>.tb-ajik{grid-column:1/-1;}

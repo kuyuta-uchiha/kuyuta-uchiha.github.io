@@ -40,7 +40,7 @@
         /* 町の一言は、点ごとでなく、文ごとに行を分ける。折れるのは助詞のあとだけ。かぎかっこと、点・丸の前では折らない */
         const wa=x=>x.replace(/([^こそあどお][をにはがでとへもてや]|[^こそあど]の)(?=[一-龥ァ-ヴ0-9])/g,'$1<wbr>').replace(/を(?=[ぁ-ん])/g,'を<wbr>');
         const nz=x=>x.replace(/[\s、。「」]/g,''),tk=nz(to.textContent),kasanaru=b=>{const x=nz(b);let n=0;for(let i=0;i<x.length-3;i++)if(tk.includes(x.substr(i,4)))n++;const kj=x.match(/[一-龥ァ-ヴ]/g)||[],on=kj.filter(c=>tk.includes(c)).length;return n>=3||on>=4&&on/kj.length>=.5;};/* 縦書きの一言と同じ話は、2度言わない（2026-12-29） */
-        const bun=((o.t||'').match(/[^。]+。?/g)||[]).filter(b=>!kasanaru(b)).map(b=>'<p>'+b.split(/(「[^」]{1,10}」[はがをにのもでとへ]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
+        const bun=((o.t||'').match(/[^。]+。?/g)||[]).filter(b=>!kasanaru(b)).map(b=>'<p class="wk-t">'+b.split(/(「[^」]{1,10}」[はがをにのもでとへ]?[、。]?|[^、。」][、。])/).map((x,i)=>i%2?(x[0]==='「'?'<wbr>':'')+'<span class="np">'+x+'</span><wbr>':wa(x)).join('')+'</p>').join('');
         gyo(im,'選んだわけ',hen+bun);}
       const cj=q('.chika-j'),aji=q('.tb-aji'),an=aji&&aji.querySelector('b'),ab=aji&&aji.querySelector('.tb-ajib');
       gyo(im,'行き方',yzMichi((ic._iki||{})[slug(pl)]||(cj&&cj.innerHTML),dokoYomu()));
@@ -75,6 +75,8 @@
           const a=sc.lastChild;if(a.classList.contains('asa'))sc.insertBefore(n,a);else sc.appendChild(n);}
       /* 同じ食べものの話が、あとの場面にもあるときは、「おなかがすいたら」を出さない（「名物」の行に残る） */
       {const w=sc.querySelector('.taberu'),b=w&&w.querySelector('b'),nm=b&&b.textContent.replace(/^.*の(?=.{3})/,'');if(nm&&[...sc.querySelectorAll('.tb-yoru')].some(y=>y.textContent.includes(nm)))w.remove();}
+      /* 選んだわけのうち、すぐ下の場面で読める話（5文字以上つづけて同じ）は、上では言わない。「ここにする」までを近くする（2026-12-29） */
+      {const nz=x=>x.replace(/[\s、。「」]/g,''),st=[...sc.querySelectorAll('.tb-hi,.tb-yoru')].map(x=>nz(x.textContent)).join('｜');sc.querySelectorAll('.wk-t').forEach(p=>{const x=nz(p.textContent);for(let i=0;i<x.length-4;i++)if(st.includes(x.substr(i,5))){p.remove();break;}});}
       /* 夜の場面は、その時間の気分を先に。料金・受付・休みは、下に小さく（2026-12-27） */
       sc.querySelectorAll('.tb-yoru h2+p').forEach(p=>{const bun=p.innerHTML.match(/[^。]+。?/g)||[],ch=x=>/\d円|休み|受付|月\d+日まで/.test(x.replace(/<[^>]+>/g,'')),ko=bun.filter((x,i)=>i&&ch(x));
         if(!ko.length||bun.some(x=>(x.match(/<span/g)||[]).length!==(x.match(/<\/span/g)||[]).length))return;

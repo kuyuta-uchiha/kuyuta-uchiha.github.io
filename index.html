@@ -879,7 +879,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=37"></script>
+<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=38"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -995,7 +995,7 @@ const CHI=[
   {"h":["bicarb"],"n":"白骨温泉","u":"onsen-shirahone.html","p":"長野県","k":"b","c":"milky","s":["sulfur","bicarb"],"t":"空気にふれると、乳白色に変わる湯。名物は、温泉粥です。","e":1,"yo":[1],"j":330},
   {"h":["sulfur"],"n":"野沢温泉","u":"onsen-nozawa.html","p":"長野県","k":"a","s":["sulfur","sulfate"],"t":"村の人が守る13の外湯に、旅の人も入れます。春は、菜の花が咲きます。","yo":[1],"j":126},
   {"h":["sulfur"],"n":"十津川温泉郷","u":"onsen-totsukawa.html","p":"奈良県","k":"b","s":["sulfur","bicarb","chloride"],"t":"ひとつの村に、三つの温泉。冬の湖には、おしどりが来ます。","m":true,"yo":[1,2,12]},
-  {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"湖のほとりで、春から秋は毎晩花火が上がります。","yo":[1,2,5,6,7,8,9,10,12]},
+  {"n":"洞爺湖温泉","u":"onsen-toyako.html","p":"北海道","k":"a","s":["chloride"],"t":"活火山のとなり、湖のほとりの湯です。春から秋は、毎晩花火が上がります。","yo":[1,2,5,6,7,8,9,10,12]},
   {"n":"定山渓温泉","u":"onsen-jozankei.html","p":"北海道","k":"a","s":["chloride"],"t":"札幌の奥座敷と呼ばれる、渓谷の湯。手湯で、かっぱが待っています。","yo":[1,2]},
   {"n":"層雲峡温泉","u":"onsen-sounkyo.html","p":"北海道","k":"a","s":["simple"],"t":"断崖が続く、峡谷の温泉街。冬の河原には、氷の鳥居が立ちます。","e":1,"yo":[1,2]},
   {"h":["simple"],"n":"花巻温泉郷","u":"onsen-hanamaki.html","p":"岩手県","k":"a","s":["sulfur","alkali","bicarb","chloride","simple","sulfate"],"t":"宮沢賢治のふるさとの湯。おみやげは、うさぎのおまんじゅう。","m":true,"yo":[1,2,12],"j":360},
@@ -1028,7 +1028,7 @@ const CHI=[
   {"h":["simple"],"n":"網張温泉","u":"onsen-amihara.html","p":"岩手県","k":"b","c":"milky","s":["sulfur","simple"],"t":"田園を見わたす、にごり湯の露天風呂。冬は、湯の色がうすくなります。","yo":[1]},
   {"n":"鉛温泉","u":"onsen-namari.html","p":"岩手県","k":"b","s":["alkali","simple"],"t":"立ったまま、胸までつかる深い岩風呂。小説が書かれた部屋もあります。","e":1,"yo":[1,2,6,12],"j":330},
   {"n":"玉川温泉","u":"onsen-tamagawa.html","p":"秋田県","k":"b","s":["acid"],"t":"98℃の湯が噴き出す湯治場。冬は休業します。","e":1,"yo":[1,2,12],"j":305},
-  {"h":["chloride"],"n":"肘折温泉","u":"onsen-hijiori.html","p":"山形県","k":"b","s":["bicarb","chloride"],"t":"冬をのぞく毎朝、朝市が並ぶ山あいの湯です。","yo":[1,2,8,12],"j":295},
+  {"h":["chloride"],"n":"肘折温泉","u":"onsen-hijiori.html","p":"山形県","k":"b","s":["bicarb","chloride"],"t":"雪の深い、山あいの湯です。冬をのぞく毎朝、朝市が並びます。","yo":[1,2,8,12],"j":295},
   {"h":["chloride"],"n":"銀山温泉","u":"onsen-ginzan.html","p":"山形県","k":"a","s":["sulfur","chloride","sulfate"],"t":"夜はガス灯がともる、川沿いの木造旅館街です。","m":true,"e":1,"yo":[1,2],"j":230},
   {"h":["sulfur"],"n":"滑川温泉","u":"onsen-namerikawa.html","p":"山形県","k":"b","c":"milky","s":["sulfur","bicarb","sulfate"],"t":"山奥に、宿は一軒だけ。日によって色が変わる青白い湯です。冬は閉まります。","m":true,"y":[11,12,1,2,3,4],"yo":[0],"j":150},
   {"h":["chloride"],"n":"瀬見温泉","u":"onsen-semi.html","p":"山形県","k":"b","s":["chloride","sulfate"],"t":"弁慶の薙刀の話が残る、川沿いの静かな温泉街です。","yo":[1,2,12],"j":236},
@@ -1080,6 +1080,9 @@ const CHI=[
   {"h":["iron"],"n":"毒沢鉱泉","u":"onsen-dokusawa.html","p":"長野県","k":"b","c":"brown","s":["iron","sulfate"],"t":"温めると、赤茶色に変わる湯。諏訪の、万治の石仏の近くです。","yo":[1,2,12],"j":160},
 ];
 /*/yz:types*/
+/* 町の一言のうち、いまの季節に楽しめない文は出さない（12月に「春は、桜が咲きます」など）。ほかに文が無い町は、そのまま。休業や通行止めの知らせは、いつも出す（2026-12-29） */
+{const M=new Date().getMonth()+1,K=[[/冬をのぞく/,5,11],[/^冬は.*(休業|閉ま)/,1,12],[/^冬[はの]/,11,3],[/^早春は/,2,3],[/^春から秋は/,5,10],[/^春は/,3,5],[/^初夏は/,5,6],[/^二月の/,1,2],[/^紅葉に/,9,11]],ima=b=>{const r=K.find(x=>x[0].test(b));return !r||(r[1]<=r[2]?M>=r[1]&&M<=r[2]:M>=r[1]||M<=r[2]);};
+ CHI.forEach(p=>{const b=(p.t||'').match(/[^。]+。/g)||[],n=b.filter(ima);if(n.length)p.t=n.join('');});}
 const typeKeys=Object.keys(TYPES);
 let currentResultIdx=-1;
 const A=[];
@@ -1183,7 +1186,7 @@ function displayResult(key,opt){
   document.getElementById('rPlaceLabel').textContent=PLACE[plObj.k];
   const plTxt=document.getElementById('rPlaceTxt');plTxt.innerHTML='';phr(plTxt,plObj.t);
   /* 行きたくなる一言と、確かめてほしいことは、行を分ける */
-  const chu=(!omo(plObj)?'泉質は、'+r.sense+'だけではありません。宿を選ぶとき、確かめてみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'透明な湯かどうかは、泊まる宿に確かめてくださいね。':'');
+  const chu=(!omo(plObj)?'この町の湯は、'+r.sense+'だけではありません。宿を選ぶとき、泉質も見てみてくださいね。':plObj.m?'泉質は、宿や源泉で違うことがあります。':'')+(opt.iro==='clear'&&!plObj.c?'透明な湯かどうかは、泊まる宿に確かめてくださいね。':'');
   if(chu){const cm=document.createElement('small');cm.style.cssText='display:block;margin-top:6px;font-size:15px;line-height:1.8;color:#5a3e1a;';phr(cm,chu);plTxt.appendChild(cm);}
   plTxt.querySelectorAll('span').forEach(x=>{x.style.display='inline-block';});
   const wake=opt.place?henji(k,plObj,opt,omo(plObj),r.sense):null;

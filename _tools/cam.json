@@ -51,7 +51,8 @@
    "by": "湯河原町提供",
    "u": "https://www.town.yugawara.kanagawa.jp/site/yugawara2211/",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "g": "海"
   },
   {
    "slug": "shibu",
@@ -59,7 +60,8 @@
    "by": "地獄谷野猿公苑",
    "u": "https://jigokudani-yaenkoen.co.jp/livecam2/video.php",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "g": "森"
   },
   {
    "slug": "zao",
@@ -68,7 +70,8 @@
    "u": "https://zaomountainresort.com/live-camera/",
    "h": "",
    "yoru": 0,
-   "e": 1
+   "e": 1,
+   "g": "山"
   },
   {
    "slug": "niseko",
@@ -76,7 +79,8 @@
    "by": "ニセコリゾート観光協会",
    "u": "https://www.niseko-ta.jp/about/livecamera/",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "g": "山"
   },
   {
    "slug": "asahidake",
@@ -85,7 +89,8 @@
    "u": "https://asahidake.hokkaido.jp/ja/",
    "h": "開いたページの中ほど",
    "yoru": 0,
-   "e": 1
+   "e": 1,
+   "g": "山"
   },
   {
    "slug": "sounkyo",
@@ -93,7 +98,8 @@
    "by": "黒岳ロープウェイ",
    "u": "https://www.rinyu.co.jp/kurodake/",
    "h": "開いたページの中ほど",
-   "yoru": 0
+   "yoru": 0,
+   "g": "山"
   },
   {
    "slug": "tokachidake",
@@ -102,7 +108,8 @@
    "u": "https://www.town.kamifurano.hokkaido.jp/index.php?id=1685",
    "h": "",
    "yoru": 0,
-   "e": 1
+   "e": 1,
+   "g": "山"
   },
   {
    "slug": "nozawa",
@@ -110,7 +117,8 @@
    "by": "野沢温泉スキー場",
    "u": "https://nozawaski.com/winter/course/livecam_map/",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "g": "山"
   },
   {
    "slug": "dokusawa",
@@ -118,7 +126,8 @@
    "by": "下諏訪観光協会",
    "u": "https://shimosuwaonsen.jp/tourism/448/",
    "h": "開いたページの下のほう",
-   "yoru": 0
+   "yoru": 0,
+   "g": "海"
   },
   {
    "slug": "okuhida",
@@ -126,7 +135,8 @@
    "by": "新穂高ロープウェイ",
    "u": "https://shinhotaka-ropeway.jp/",
    "h": "開いたページの「ライブカメラ」",
-   "yoru": 0
+   "yoru": 0,
+   "g": "山"
   },
   {
    "slug": "matsunoyama",
@@ -134,7 +144,8 @@
    "by": "松之山ドットコム",
    "u": "https://www.matsunoyama.com/live-camera",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "g": "森"
   },
   {
    "slug": "totsukawa",
@@ -142,7 +153,8 @@
    "by": "十津川村",
    "u": "https://www.vill.totsukawa.lg.jp/livecamera/",
    "h": "地図から選ぶ",
-   "yoru": 0
+   "yoru": 0,
+   "g": "森"
   },
   {
    "slug": "ryujin",
@@ -150,7 +162,8 @@
    "by": "龍神観光協会",
    "u": "https://www.ryujin-kanko.jp/access/livecamera/",
    "h": "",
-   "yoru": 0
+   "yoru": 0,
+   "g": "森"
   },
   {
    "slug": "iya",
@@ -159,7 +172,8 @@
    "u": "https://www.miyoshi.i-tokushima.jp/docs/4207.html",
    "h": "一覧の「かずら橋」",
    "yoru": 0,
-   "e": 1
+   "e": 1,
+   "g": "森"
   },
   {
    "slug": "fukiage",
@@ -168,7 +182,8 @@
    "u": "https://www.city.hioki.kagoshima.jp/kouho/home/live-camera.html",
    "h": "",
    "yoru": 0,
-   "e": 1
+   "e": 1,
+   "g": "海"
   }
  ],
  "_e": "e=1: 町の大きい絵が、カメラに映る景色と合う所。ページの先頭の1か所は、この中から選ぶ"

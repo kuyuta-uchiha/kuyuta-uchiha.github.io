@@ -478,7 +478,7 @@ def _narabe(yz, x, k, v, ko, nue):
     assert _hazusu(midashi) == ko[a_h].replace('<wbr class="m">', ""), f"{k}: aruku が過ごし方の見出しとちがう（tabi.json を直す）"
     aru = (f'<section class="tb-s tb-aruku"><p class="tb-l">歩いたら</p>{P(a_h, midashi)}{P(a_p, _ori(yz, _chu(ko[a_p])))}'
              + (f'<div class="tb-mado">{re.sub(r"<small>.*?</small>", "<small>絵はイメージ</small>", _maru(yz, k, v, x))}</div>' if MADO and k in yz.ONSEN_E_IMG else "")   # 線画を先頭に置いた町の、丸窓の絵と一言
-             + (f'<div class="tb-aji{" ari" if aji.img(k) else ""}"><p>この町の味</p>{aji.img(k)}<b>{_na(e(v["aji"]["n"])) or _ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p></div>' if v.get("aji", {}).get("b") else "") + "</section>")
+             + (f'<div class="tb-aji{" ari" if aji.img(k) else ""}"><p>この町の味</p>{aji.img(k)}<b>{_na(e(v["aji"]["n"])) or _ori(yz, e(v["aji"]["n"]))}</b><p class="tb-ajib">{_ori(yz, _ma(e(v["aji"]["b"])))}</p>{f"""<p class="tb-ajik">{_ori(yz, _ma(e(v["aji"]["k"])))}</p>""" if v["aji"].get("k") else ""}</div>' if v.get("aji", {}).get("b") else "") + "</section>")
     o.append('<div class="tb-hi">' + (aru + hanashi if ato_ni else hanashi + aru) + "</div>")
     # 日が暮れたら
     if v["yoru"]:

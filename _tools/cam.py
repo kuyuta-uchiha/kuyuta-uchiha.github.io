@@ -42,8 +42,12 @@ def data(yz):
     y, m, a = map(int, d["checked"].split("-"))
     out = "\n"
     for i, t, k in (("kmYoru", ("夜も、", "明かりが見える町"), 1), ("kmHiru", ("昼に見たい、", "山と海と橋"), 0)):
-        out += (f'    <section class="km-g" id="{i}">\n      <h2><span class="km-ku">{t[0]}</span><span class="km-ku">{t[1]}</span></h2>\n      <ul class="km-l">\n'
-                + "".join((f'      <li class="km-e">{yz.oo_e(c["slug"])}</li>\n' if c["slug"] in ("kusatsu", "iya") else "") + _li(c) for c in d["list"] if c["yoru"] == k) + "      </ul>\n    </section>\n")
+        L = [c for c in d["list"] if c["yoru"] == k]
+        out += f'    <section class="km-g" id="{i}">\n      <h2><span class="km-ku">{t[0]}</span><span class="km-ku">{t[1]}</span></h2>\n'
+        for g, h in ((None, ""),) if k else (("山", "山をながめる"), ("海", "海と湖をながめる"), ("森", "橋と森、サルに会う")):   # 昼は、見たいものから選べるように分ける（2026-12-29）
+            M = sorted((c for c in L if c.get("g") == g), key=lambda c: c["slug"] != "iya")
+            out += (f'      <h3>{h}</h3>\n' if h else "") + '      <ul class="km-l">\n' + "".join((f'      <li class="km-e">{yz.oo_e(c["slug"])}</li>\n' if c["slug"] in ("kusatsu", "iya") else "") + _li(c) for c in M) + "      </ul>\n"
+        out += "    </section>\n"
     return out + f'    <p class="km-hi">映っていることを確かめた日：{y}年{m}月{a}日</p>\n    '
 
 
