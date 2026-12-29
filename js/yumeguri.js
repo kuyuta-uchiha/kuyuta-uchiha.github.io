@@ -85,7 +85,7 @@ if(cho){
     var k=ikis(),w=k.map(function(x){return YU.filter(function(y){return y[1]&&y[0]===x;})[0];}).filter(Boolean),hai=load(),mata=w.filter(function(y){return hai.indexOf(y[0])>=0;});
     /* もう入った湯は、消さずに「また行きたい湯」として下に分ける（2026-12-29） */
     w=w.filter(function(y){return hai.indexOf(y[0])<0;});var saku=w.length;w=w.concat(mata);
-    var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y,wi){return (wi===saku?'<li class="yu-mata">また行きたい湯</li>':'')+'<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+'<span class="na">'+y[1]+'</span><small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':(window.__yuk||{})[y[0]]?'<em class="yu-michi"><span>'+window.__yuk[y[0]][2]+'</span></em>':'')+'</a></li>';}).join('');
+    var H=window.__yuh||{},M=window.__yuj||{};$('yuIki').innerHTML=w.map(function(y,wi){return (wi===saku?'<li class="yu-mata">また行きたい湯</li>':'')+'<li><a href="onsen-'+y[0]+'.html">'+maru(y[0])+'<span class="na">'+y[1]+'</span><small>'+y[2]+'</small>'+(H[y[0]]?'<em><span>'+H[y[0]].join('</span><span>')+'</span></em>':'')+(M[y[0]]?'<em class="yu-michi"><span>'+M[y[0]].join('</span><span>')+'</span></em>':(window.__yuk||{})[y[0]]?'<em class="yu-michi"><span>'+window.__yuk[y[0]][2].replace(/(\d+〜\d+分)/g,'<span class="nwx">$1</span>')+'</span></em>':'')+'</a></li>';}).join('');
     /* 残した湯が2つ以上あれば、新しい2つを並べる。どちらが上かは決めない */
     var K=window.__yuk||{},D=$('yuDocchi'),p2=w.slice(0,2),
       /* 行き方は、上の一覧と同じ文を出す。出発する所がちがう2つは、くらべられないので、どちらも近くの駅や空港からの文だけにする（2026-12-29） */
@@ -102,11 +102,11 @@ if(cho){
     /* 泉質めぐり。その温泉地にある泉質の丸に、湯が満ちる（行ってみたい湯は少し、入った湯はたっぷり）。まだの泉質から、日替わりで1か所をすすめる */
     var S=window.__yus||{},T=$('yuSenT');if(T){var li=document.querySelectorAll('#yuSen li'),ha={},ik={};
       a.forEach(function(u){(S[u]||'').split('').forEach(function(i){ha[i]=(ha[i]||0)+1;});});k.forEach(function(u){(S[u]||'').split('').forEach(function(i){ik[i]=1;});});
-      var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta h'+Math.min(ha[i],3):ik[i]?'iki':'';if(ha[i])nh++;else if(!ik[i])na.push(i);});
+      var nh=0,na=[];[].forEach.call(li,function(e,i){e.className=ha[i]?'haitta h'+Math.min(ha[i],3):ik[i]?'iki':'';var sm=e.querySelector('small');sm.dataset.z=sm.dataset.z||sm.textContent;sm.textContent=ha[i]?ha[i]<3?'あと'+(3-ha[i])+'か所':'いっぱい':sm.dataset.z;if(ha[i])nh++;else if(!ik[i])na.push(i);});
       var bun=nh?['入った温泉地には、','9つのうち'+nh+'つの泉質が','ありました。','同じ泉質の湯に','3か所入ると、','丸がいっぱいになります。'].concat(Object.keys(ik).some(function(i){return !ha[i];})?['色のうすい丸は、','行ってみたい湯です。']:[]):k.length?['色のついた丸は、','行ってみたい湯の泉質です。','旅から帰って','はんこを押すと、','色がふえます。']:['ゆずかんの温泉地には、','9つの泉質があります。','湯を残すと、','その泉質の丸に','湯が満ちていきます。'];
       T.textContent='';bun.forEach(function(x){var s=document.createElement('span');s.textContent=x;T.appendChild(s);});
       if((nh||k.length)&&na.length){var d=Math.floor((Date.now()+32400000)/86400000),t=na[d%na.length],o=YU.filter(function(y){return y[1]&&(S[y[0]]||'').indexOf(t)>=0;}),y=o[d%o.length],s=document.createElement('span'),l=document.createElement('a');
-        s.className='yu-mada';l.href='onsen-'+y[0]+'.html';l.textContent=y[1];T.appendChild(s);s.textContent='まだ空の丸もあります。'+li[t].querySelector('a').firstChild.nextSibling.textContent+(li[t].querySelector('wbr')?li[t].querySelector('wbr').nextSibling.textContent:'')+'なら、';s.appendChild(l);s.appendChild(document.createTextNode('へ。'));}}
+        s.className='yu-mada';l.href='onsen-'+y[0]+'.html';l.textContent=y[1];T.appendChild(s);s.textContent='まだ空の丸もあります。';var sn=document.createElement('span');sn.style.display='inline-block';s.appendChild(sn);sn.textContent=li[t].querySelector('a').firstChild.nextSibling.textContent+(li[t].querySelector('wbr')?li[t].querySelector('wbr').nextSibling.textContent:'')+'なら、';s.appendChild(l);s.appendChild(document.createTextNode('へ。'));}}
     var g=new Date().getMonth(),ki=g<2||g>10?'winter':g<5?'spring':g<8?'summer':'autumn';
     [].forEach.call(document.querySelectorAll('.yu-hajime'),function(u){u.hidden=!!w.length||u.getAttribute('data-k')!==ki;});};
   [].forEach.call(document.querySelectorAll('.yu-hajime button'),function(b){b.addEventListener('click',function(){var a=ikis(),u=b.getAttribute('data-u');

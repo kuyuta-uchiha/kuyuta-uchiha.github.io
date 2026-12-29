@@ -160,6 +160,7 @@ def ichinichi(yz, d):
         assert (moto in s) if moto.startswith("http") else (nz(moto) in nz(s)), f"shindan.json の yofuyu.{k}: 根拠「{moto}」がページに無い"
         assert 1 < len(mi) < 4 and len("".join(mi)) <= 18 and len(bun) <= 90, f"yofuyu.{k}: 長すぎる"
     import aji
+    out["_f"] = [x[8:-4] for x in sorted(os.listdir(os.path.join(yz.ROOT, "img/kei"))) if x.startswith("f-onsen-")]   # 冬の丸い絵がある町
     out["_aji"] = {k: v for k, v in aji.AJI.items() if v}   # 2回目のトップで、町の味の話には、その食べものの絵を出す
     out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1])), yoru_e(k, v)] + v[3:] for k, v in yf.items()}
     ma = {k: v for k, v in d["matsu"].items() if k != "_note"}
@@ -254,9 +255,9 @@ def nigori(yz, rows):
                     e_ = e_.replace(f"/s-onsen-{k}.svg", f"/{v['e']}.svg")
                 if K == "fuyu" and os.path.exists(os.path.join(yz.ROOT, f"img/kei/f-onsen-{k}.svg")):   # 冬の景色のものを描いた丸
                     e_ = e_.replace("/s-onsen-", "/f-onsen-")
-                if K == "fuyu" and k in OOKII:
+                if K == "fuyu" and k in ("sounkyo", "zao"):
                     e_ = yz.oo_e(k, "../")
-                return (f'<li{OO_L if K == "fuyu" and k in OOKII else ""}>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                return (f'<li{OO_L if K == "fuyu" and k in ("sounkyo", "zao") else ""}>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><span>{yz.kire(v["t"].rstrip("。") + "。")}</span></p><p class="fu-iki">{yz.kire(v["i"])}</p>'
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p>'
                         + (f'<p class="fu-iki">{yz.kire(ik[k]["saki"])}</p>' if g and g[1].endswith("駅まで、") and re.match(r"[^、]{0,8}駅から", ik[k]["saki"]) else "") + "</li>").replace(yz.kire("長崎駅から諫早駅まで約30分、駅からバス約80分"), yz.kire("長崎駅から諫早駅まで、約30分") + '</p><p class="fu-iki">' + yz.kire("諫早駅から、バスで約80分"))

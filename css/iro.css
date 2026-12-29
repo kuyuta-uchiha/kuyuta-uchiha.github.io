@@ -691,3 +691,9 @@ html body .yu-tsugi .yu-ikitai a:has(img){padding-top:4px;min-height:98px;}
 .tb-tsugi small .owx{display:inline-block;}.tb-tsugi b{display:inline;}.tb-tsugi em{font-style:normal;font-size:15px;color:#5a3e1a;margin-left:12px;}.tb-tsugi i{display:block;margin-top:6px;}.yu-tsugi .yu-wake span{display:inline-block;}
 .haitta p a{padding:10px 0;}.haitta p a+a{margin-bottom:12px;}
 html body .tb-tsugi b{display:inline;}
+.ip-hi{margin:0 0 40px;padding:22px 0;border-top:1px solid rgba(28,16,8,.2);border-bottom:1px solid rgba(28,16,8,.2);}.ip-hi label{display:block;font-size:18px;font-weight:500;}.ip-hi input{box-sizing:border-box;display:block;width:min(260px,100%);min-height:52px;margin:12px 0;padding:0 14px;border:1px solid #1c1008;border-radius:0;background:#fff;color:#1c1008;font:inherit;font-size:18px;-webkit-appearance:none;appearance:none;}.ip-hi p{margin:0;font-size:16px;line-height:1.8;color:#5a3e1a;}.ip-hi p span{display:inline-block;}
+.nokoshi b.nokoshi-tabi{margin:6px 0 2px;font-size:21px;}
+.ip-hi input{line-height:50px;padding-top:0;padding-bottom:0;}.ip-hi input::-webkit-date-and-time-value{text-align:left;margin:0;line-height:50px;}
+.nokoshi a+.nokoshi-l{margin-top:22px;}
+#kmIchi .km-im{margin:-6px 0 34px;text-align:right;font-size:15px;}
+#ipKimeta dd.ip-hada,#ipKimeta dd.ip-hada *{font-size:15px;line-height:1.75;font-weight:500;color:#5a3e1a;}#ipKimeta dd.ip-hada span{display:inline;}#ipKimeta .res-share{margin:-14px 0 44px;}

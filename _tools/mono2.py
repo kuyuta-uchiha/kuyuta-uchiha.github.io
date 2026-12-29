@@ -270,4 +270,11 @@ def _ume():   # 熱海梅園。湯河原の枝とちがい、木を1本、引い
             + "".join(C(x, y, 5.4, "#fbf7ee", 1) + C(x, y, 1.8, "#c89a2e") for x, y in hana))
 
 
-FUYU = {"kurokawa": _takeakari, "kakeyu": _korito, "jozankei": _yukito, "atami": _ume, "sounkyo": _hyozo, "nozawa": _ski, "kawayu": _sennin, "gero": _hanabi, "awara": _yokan}
+def _hanaboro():   # 雲仙の、霧氷をイメージした灯り。白い枝の木に、灯りが3つ
+    ki = "M-5 34L-3 -6L-34 -34M-3 -6L-6 -40L-24 -66M-6 -40L10 -72M0 6L32 -22L30 -50M32 -22L54 -34M-19 -20L-44 -18M4 34L3 4"
+    return (P("M-78 34Q-30 24 6 28T78 34Z", "#f3f1ea", 2) + "".join(C(x, y, 17, "#f3dfae", 0) for x, y in ((-34, -34), (10, -72), (32, -22)))
+            + f'<path d="{ki}" fill="none" stroke="#4a3c2c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="{ki}" fill="none" stroke="#fbf9f3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+            + "".join(C(x, y, 6, "#e0a94a", 1.6) for x, y in ((-34, -34), (10, -72), (32, -22))))
+
+
+FUYU = {"unzen": _hanaboro, "kurokawa": _takeakari, "kakeyu": _korito, "jozankei": _yukito, "atami": _ume, "sounkyo": _hyozo, "nozawa": _ski, "kawayu": _sennin, "gero": _hanabi, "awara": _yokan}

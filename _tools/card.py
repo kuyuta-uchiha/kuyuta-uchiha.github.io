@@ -116,13 +116,13 @@ def check(slug, c, types):
 
 
 # 湯めぐり帳のはんこを押す所。湯ふだの一番下に置く。湯ふだがまだ無い温泉地のページには、これだけを枠つきで入れる
-BOX = '''      <div class="yu-osu%s" data-yu="%s" hidden>
+BOX = '''      <div class="yu-osu%s" id="hanko" data-yu="%s" hidden>
         <p><b>この湯に入ったら</b><span role="status"></span></p>
         <button type="button" aria-label="はんこを押す"><i aria-hidden="true"></i><span>押す</span></button>
       </div>
       <p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p>
 '''
-JS_LINE = '    <script src="js/yumeguri.js?v=37" defer></script>\n'
+JS_LINE = '    <script src="js/yumeguri.js?v=38" defer></script>\n'
 
 
 def _short(note):
