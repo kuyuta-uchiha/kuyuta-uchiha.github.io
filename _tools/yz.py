@@ -592,9 +592,11 @@ ONSEN_E = {
 })
 
 
-# 季節の景色を扉にした町は、いつ見られるかを絵の下に添える（ページに出典つきで時期が書いてあるものだけ。2026-12-29）
-E_TOKI = {"yugawara": "梅まつりは、2月から3月。", "toyako": "花火は、4月末から10月末。", "kurokawa": "ともるのは、冬です。",
-          "nagato-yumoto": "ホタルが舞うのは、初夏。", "sounkyo": "氷瀑まつりは、1月下旬から。", "yamaga": "灯籠まつりは、8月。"}
+# 季節の景色を扉にした町は、いつ見られるかを絵の下に添える（ページに出典つきで時期が書いてあるものだけ。2026-12-29）。絵の説明のかわりに出す（足すと3行になり、診断の結果で絵にかかる）
+E_TOKI = {"yugawara": "湯河原梅林の梅まつりは、2月から3月。", "toyako": "湖の花火は、4月末から10月末。", "kurokawa": "湯あかりがともるのは、冬です。",
+          "nagato-yumoto": "川べりにホタルが舞うのは、初夏。", "sounkyo": "氷瀑まつりは、1月下旬から。", "yamaga": "灯籠まつりは、8月。",
+          "niseko": "この沼へ行けるのは、春から秋。", "sakihana": "川の上の床は、4月から10月。", "asahidake": "紅葉は、9月中旬から。",
+          "hijiori": "軒先の朝市は、4月から11月。"}
 
 
 def build_onsen_figs():
@@ -612,7 +614,7 @@ def build_onsen_figs():
             what = ONSEN_E[key]
             w, h = webp_info(os.path.join(ROOT, rel))[:2]
             fig = (f'    <!--yz:onsenfig--><figure class="onsen-fig"><img src="{rel}"{sp_srcset("", rel)} alt="{what}の絵" width="{w}" height="{h}" decoding="async">'
-                   f'<figcaption>{what}{"<br>" + E_TOKI[key] if key in E_TOKI else ""}{"<small>絵と色はイメージ</small>" if key in iro_ari else "<small>絵はイメージ</small>"}</figcaption></figure><!--/yz:onsenfig-->\n')
+                   f'<figcaption>{E_TOKI.get(key, what)}{"<small>絵と色はイメージ</small>" if key in iro_ari else "<small>絵はイメージ</small>"}</figcaption></figure><!--/yz:onsenfig-->\n')
             m = re.search(r'    <p class="art-loc">.*?</p>\n', s2)
             s2 = s2[:m.end()] + fig + s2[m.end():]
             n += 1

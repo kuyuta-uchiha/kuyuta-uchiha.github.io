@@ -160,9 +160,14 @@ def ichinichi(yz, d):
         assert (moto in s) if moto.startswith("http") else (nz(moto) in nz(s)), f"shindan.json の yofuyu.{k}: 根拠「{moto}」がページに無い"
         assert 1 < len(mi) < 4 and len("".join(mi)) <= 18 and len(bun) <= 90, f"yofuyu.{k}: 長すぎる"
     import aji
-    # 扉の一言と同じ話でも、診断の結果には「歩いたら」を出す町（扉で気になったものに、どこで会えるかを言うため。冬に行ける所だけ。2026-12-29）
-    out["_aruku"] = d["fuyu_aruku"]
-    assert all(k in out for k in d["fuyu_aruku"])
+    # 扉の一言と同じ話でも、診断の結果には「歩いたら」を出す町（扉で気になったものに、どこで会えるかを言うため。2026-12-29）
+    out["_aruku"] = {k: v for k, v in d["aruku_dasu"].items() if k != "_note"}
+    out["_ajitsuki"] = {k: v for k, v in d["ajitsuki"].items() if k != "_note"}
+    out["_kotoba"] = {k: v[:2] for k, v in d["kotoba_kisetsu"].items() if k != "_note"}
+    assert all(k in t for q in ("_aruku", "_ajitsuki", "_kotoba") for k in out[q])
+    moto = "".join(yz.read(f"_tools/{q}.json") for q in ("tabi", "sugoshi", "quiz"))
+    for k, v in d["kotoba_kisetsu"].items():
+        assert k == "_note" or v[2] in moto, f"shindan.json の kotoba_kisetsu {k}: 根拠の文が、元のデータに無い"
     out["_f"] = [x[8:-4] for x in sorted(os.listdir(os.path.join(yz.ROOT, "img/kei"))) if x.startswith("f-onsen-")]   # 冬の丸い絵がある町
     out["_aji"] = {k: v for k, v in aji.AJI.items() if v}   # 2回目のトップで、町の味の話には、その食べものの絵を出す
     out["_yofuyu"] = {k: [v[0], re.sub(r"(夜の)<wbr[^>]*>(\d+時)|(?<!>)(夜の\d+時)", lambda m: f'<span class="nwx">{m[1] or ""}{m[2] or m[3]}</span>', yz.kire(v[1])), yoru_e(k, v)] + v[3:] for k, v in yf.items()}

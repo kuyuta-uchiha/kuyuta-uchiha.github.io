@@ -24,7 +24,7 @@ body:has(.tabi) header.art-hdr{border-bottom-color:transparent;}
 .tb-tobira .onsen-fig{position:absolute;left:0;right:0;bottom:62px;margin:0;max-width:none;display:flex;justify-content:center;}
 .tb-tobira .onsen-fig img{flex:none;width:auto;height:clamp(270px,38svh,340px);max-width:none;max-height:none;mix-blend-mode:multiply;}
 .tb-tobira .onsen-fig figcaption{position:absolute;right:28px;bottom:-42px;margin:0;font-size:15px;letter-spacing:.18em;line-height:1.6;color:#5a3e1a;}
-.tb-in::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:44px;background:#1c1008;}
+
 
 /* こんな気分の日に */
 .tb-kibun .tb-yu{margin:-8px 0 34px;line-height:2;}

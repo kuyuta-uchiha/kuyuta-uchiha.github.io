@@ -6,7 +6,7 @@
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let HI=null,ban=0,hajime=true,mita=[];
-  function css(){return Promise.all(['/css/tabi.css?v=28','/css/ippaku.css?v=16'].map(h=>new Promise((ok,ng)=>{
+  function css(){return Promise.all(['/css/tabi.css?v=30','/css/ippaku.css?v=16'].map(h=>new Promise((ok,ng)=>{
     if(document.querySelector('link[href="'+h+'"]'))return ok();
     const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=ok;l.onerror=ng;document.head.appendChild(l);})));}
   /* 予約・残す・送るは「ここにする」のあとへ、ほかの町ややり直しは、その下へ。1回だけ動かす */
@@ -24,7 +24,7 @@
     return Promise.all([fetch(pl.u).then(r=>{if(!r.ok)throw 0;return r.text();}),ichiYomu(),css()]).then(([t,ic])=>{
       if(b!==ban)return;
       const d=new DOMParser().parseFromString(t,'text/html'),q=x=>d.querySelector(x),me=ic[slug(pl)]||[],sc=$('ipSc');
-      const to=q('.tb-tobira');if(!to)throw 0;
+      const to=q('.tb-tobira');if(!to)throw 0;{const z=(ic._kotoba||{})[slug(pl)],e=to.querySelector('.tb-kotoba');if(z&&e&&z[0].includes(new Date().getMonth()+1))e.innerHTML=z[1].join('<br>');}
       const ima=l=>me.some(x=>x[0]===l&&(!x[2]||x[2].includes(mon))),fa=((ic._fuyuaji||{})[slug(pl)]||[]),fuyu=fa.length&&fa[2].includes(mon)?fa:null;
       d.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));d.querySelectorAll('script').forEach(x=>x.remove());
       const so=$('ipSo');so.innerHTML='';/* 「〇〇と答えたあなたに」が上に出ているときは、同じことを2度言わず、すぐ町を見せる */
@@ -47,7 +47,7 @@
       /* 「どこから行く？」は、行き方のすぐ下（2026-12-29 ゆりこの指摘。行き方の欄が無い町では、決める所に置く） */
       {const h=im.lastElementChild,ari=h&&h.previousElementSibling&&h.previousElementSibling.textContent==='行き方';DK=DK||$('ipDoko');(ari?h:$('ipKiku')).appendChild(DK);}
       const yu=q('.tb-kibun .tb-yu');if(yu){gyo(im,'お湯',yu.dataset.k?[yu.dataset.k]:yu.innerHTML);if(o.chu){const c=document.createElement('p');c.className='chu';phr(c,o.chu);im.lastElementChild.appendChild(c);}}   /* 源泉の熱さは、入る湯の温度と読みちがえるので出さない（2026-12-27） */
-      const jiki=pl.e&&pl.e.length&&!pl.e.includes(mon);
+      const jiki=(z=>z&&z.length&&!z.includes(mon))((ic._ajitsuki||{})[slug(pl)]||pl.e);
       if(fuyu){gyo(im,'冬の味',[fuyu[0]]);if(an)an.textContent=fuyu[0];if(ab){ab.textContent='';kata(ab,fuyu[1]);}}
       else if(an&&!jiki)gyo(im,'名物',[an.textContent]);
       me.filter(x=>x[0]==='行く前に').forEach(x=>gyo(im,x[0],x[1]));
@@ -60,7 +60,7 @@
       const hi=document.createElement('div');hi.className='tb-hi';
       const ts=q('.tb-hi>.tb-s:not(.tb-aruku)');if(ts){const c=document.importNode(ts,true);const eru=c.querySelector('p[data-k]');c.querySelectorAll('p:not(.tb-l)').forEach((x,i)=>{if(eru?x!==eru:i)x.remove();});hi.appendChild(c);}const mukashi=ts&&/昔の話/.test((ts.querySelector('.tb-l')||{}).textContent||'')&&hi.firstChild;
       const ar=q('.tb-aruku');if(aji){aji.remove();const ag=aji.querySelector("img");if(ag)ag.setAttribute("src",ag.getAttribute("src").split("#")[0]);}
-      if(ar&&(ima('歩いたら')||([12,1,2].includes(new Date().getMonth()+1)&&(ic._aruku||[]).includes(slug(pl)))))hi.appendChild(document.importNode(ar,true));
+      if(ar&&(ima('歩いたら')||(ar_=>ar_&&(!ar_.length||ar_.includes(mon)))((ic._aruku||{})[slug(pl)])))hi.appendChild(document.importNode(ar,true));
       if(aji&&!(jiki&&!fuyu)){const w=document.createElement('div');w.className='taberu';const l=aji.querySelector('p');if(l)l.textContent='おなかがすいたら';w.appendChild(document.importNode(aji,true));hi.appendChild(w);}
       if(mukashi&&hi.lastChild!==mukashi)hi.appendChild(mukashi);   /* 昔の話は、歩く楽しみのあと */
       sc.appendChild(hi);
