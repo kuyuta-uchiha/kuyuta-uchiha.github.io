@@ -1352,6 +1352,8 @@ def build():
     import card
     print(f"build: 湯ふだ {card.build(sys.modules[__name__])} ページ（_tools/cards.json から）")
     print(f"build: 温泉地の絵 {build_onsen_figs()} ページ（img/hero/onsen-*.webp から）")
+    import chuui
+    print(f"build: 混浴と冬の休みを書き足した記事 {chuui.build(sys.modules[__name__])} 本")
     print(f"build: 色の決まり {build_iro()} ページ（css/iro.css）")
     print("build: 一覧の掲載数 温泉地 %d・都道府県 %d" % build_counts())
     import og
