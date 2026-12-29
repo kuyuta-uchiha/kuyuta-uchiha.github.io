@@ -299,6 +299,15 @@ def _mieru(yz, url, s):
         return
     ue = nz(re.search(r"<title>(.*?)</title>", s, re.S)[1] + re.sub(r"(?s)<(script|style)\b.*?</\1>", "", s[s.index('<div class="bread">'):m.start()]))
     assert kotae not in ue, f"{url}: クイズの答え「{kotae}」が、クイズより上に見えている（_tools/quiz.json で machi の問題を替える）"
+    # 扉の一言と、問題のすぐ下の見出しに、答えの手がかり（問題文に無い4字以上の同じことば。漢数字と数字は同じとみなす）が無いか（2026-12-29。銀山・玉川・白骨・あわらで見えていた）
+    suji = lambda t: t.translate(str.maketrans("一二三四五六七八九", "123456789")).replace("十", "10")
+    toi = suji(nz(re.search(r"<h2>(.*?)</h2>", m[1], re.S)[1]))
+    shita = re.search(r'<p class="tb-l">[^<]*</p>\s*<h2[^>]*>(.*?)</h2>', s[m.end():], re.S)
+    midashi = suji("".join(nz(x) for x in re.findall(r'class="tb-kotoba"[^>]*>(.*?)</(?:p|div)>', s, re.S)) + "/" + (nz(shita[1]) if shita else ""))
+    k2 = suji(kotae)
+    te = [k2[a:a + 4] for a in range(len(k2) - 3) if k2[a:a + 4] in midashi and k2[a:a + 4] not in toi]
+    te += [z for z in re.findall(r"\d+[^\d]", k2) if z in midashi and z not in toi]
+    assert not te, f"{url}: クイズの答え「{kotae}」の手がかり「{te[0]}」が、扉の一言か、すぐ下の見出しに見えている"
 
 
 def kumu(yz):
