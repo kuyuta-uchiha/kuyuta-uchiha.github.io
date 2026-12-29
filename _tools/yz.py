@@ -1460,6 +1460,8 @@ def lint_js(ps):
     kazu = {}
     for code, p in seen.items():
         kazu[p] = kazu.get(p, 0) + len(re.findall(r"clipboard\.write", code))
+    # (?<=…) は、iOS 16.3 までの iPhone で読めず、そのプログラムが丸ごと動かなくなる
+    out += [f"{p}: 古い iPhone で動かなくなる書き方（正規表現の後読み）" for code, p in seen.items() if re.search(r"\(\?<[=!]", code)]
     out += [f"{p}: 頼まれていないコピーがある（clipboard.write が {n} か所）" for p, n in kazu.items() if n > yoi.get(p, 0)]
     return out
 

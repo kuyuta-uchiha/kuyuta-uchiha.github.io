@@ -138,7 +138,7 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   const $=i=>document.getElementById(i),K='yz_tabi',HO=['','一歩','二歩','三歩'];
   /* 日付は朝6時（日本時間）で切りかわる。トップの「今日の一湯」と同じ数え方 */
   const hi=()=>Math.floor((Date.now()+10800000)/86400000);
-  const ku=t=>t.map(x=>x.split(/(?<=、)/).map(y=>'<span>'+y+'</span>').join('')).join('<br>');
+  const ku=t=>t.map(x=>x.match(/[^、]*、|[^、]+/g).map(y=>'<span>'+y+'</span>').join('')).join('<br>');
   /* みんなで1人のゆずかんくんを進める受け口（Cloudflare。残すのは、いまの町・周・回数の数字だけ）。
      つながらないときは、これまでどおり、このブラウザの中だけの旅になる */
   const UKE='https://tabi.yuzukan.workers.dev/',KM='yz_minna';let M=null;

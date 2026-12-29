@@ -326,7 +326,7 @@ const kb=document.querySelectorAll('.filter-btn[data-k]'),sr=document.getElement
 kb.forEach(b=>b.addEventListener('click',()=>{kb.forEach(x=>x.classList.toggle('active',x===b));activeK=b.dataset.k;render();}));
 sr.addEventListener('change',()=>{activeRegion=sr.value;render();});
 st.addEventListener('change',()=>{activeType=st.value;render();});
-const tk=document.getElementById('selTokyo');document.querySelectorAll('#onsenList [data-e]').forEach(r=>{const t=document.createElement('span');t.className='list-tk';r.dataset.e.split(/(?<=、)/).forEach(x=>{const u=document.createElement('span');u.className='ow';u.textContent=x;t.append(u,document.createElement('wbr'));});r.querySelector('.list-t').append(t);});
+const tk=document.getElementById('selTokyo');document.querySelectorAll('#onsenList [data-e]').forEach(r=>{const t=document.createElement('span');t.className='list-tk';r.dataset.e.match(/[^、]*、|[^、]+/g).forEach(x=>{const u=document.createElement('span');u.className='ow';u.textContent=x;t.append(u,document.createElement('wbr'));});r.querySelector('.list-t').append(t);});
 tk.addEventListener('change',()=>{activeM=+tk.value||0;render();});
 const ck=document.getElementById('chikai'),ckS=()=>{const o=tk.value==='120';ck.classList.toggle('active',o);ck.setAttribute('aria-pressed',o);};ck.addEventListener('click',()=>{tk.value=tk.value==='120'?'all':'120';tk.dispatchEvent(new Event('change'));});tk.addEventListener('change',ckS);
 document.getElementById('searchInput').addEventListener('input',render);
