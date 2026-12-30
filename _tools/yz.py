@@ -779,20 +779,26 @@ def build_gotochi():
     return n
 
 
-YOYAKU_JS = ('<!--yz:yoyaku--><script>document.addEventListener("click",function(e){'
-             'var a=e.target.closest&&e.target.closest(\'a[href*="a8.net"]\');if(!a||!window.gtag)return;'
-             'gtag("event","yoyaku_click",{site:(a.textContent||"").trim().slice(0,20),page_path:location.pathname});'
-             '});</script><!--/yz:yoyaku-->')
+YOYAKU_JS = ('<!--yz:yoyaku--><script>(function(){'
+             'var P=location.pathname,mita={},ma=function(){var m=P.match(/^\\/onsen-([a-z-]+)\\.html$/)||(/^\\/(index\\.html)?$/.test(P)&&location.search.match(/[?&]machi=([a-z-]+)/));return m?m[1]:"";},'
+             'ok=function(n,o){if(!window.gtag)return;o.machi=ma();o.page_path=P;gtag("event",n,o);};'
+             'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href*="a8.net"]\');if(a)ok("yoyaku_click",{site:(a.textContent||"").trim().slice(0,20)});});'
+             'if(!window.IntersectionObserver)return;var t,O=new IntersectionObserver(function(l){l.forEach(function(x){clearTimeout(t);if(x.isIntersecting)t=setTimeout(function(){var m=ma();if(!mita["_"+m]){mita["_"+m]=1;ok("yado_mieta",{});}},1000);});},{threshold:.5});'
+             'document.querySelectorAll(".iki-yado-l,.rbook-row,.art-cta-btns").forEach(function(x){if(x.querySelector(\'a[href*="a8.net"]\'))O.observe(x);});'
+             '})();</script><!--/yz:yoyaku-->')
 YOYAKU_RE = re.compile(r"<!--yz:yoyaku-->.*?<!--/yz:yoyaku-->\n?", re.S)
 
 
 def build_yoyaku():
     """予約リンク（A8）のあるページに、クリックを GA4 のイベント yoyaku_click で数える短いスクリプトを入れる。
-    見た目は変えない。送るのは、押した予約サイトの名前とページの場所だけ。"""
+    宿の欄が1秒以上画面に入ったら yado_mieta も送る（同じ町は、1回開くごとに1度だけ）。押した率＝yoyaku_click ÷ yado_mieta。
+    見た目は変えない。送るのは、押した予約サイトの名前、町（machi。トップは診断で出た町）、ページの場所だけ。変えたら privacy.html も合わせる。"""
     n = 0
     for p in pages():
         s = read(p)
         body = YOYAKU_RE.sub("", s)
+        # 宿の欄の言葉は、ひらがなの「さがす」にそろえる（2026-12-30。「探す」と混ざっていた）
+        body = body.replace('の宿を探す<span class="pr-tag"', 'の宿をさがす<span class="pr-tag"').replace('class="booking-hoka">ほかの探し方', 'class="booking-hoka">ほかのさがし方')
         if "a8.net" in body and "</body>" in body:
             i = body.rindex("</body>")
             body = body[:i] + YOYAKU_JS + "\n" + body[i:]

@@ -729,3 +729,11 @@ html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:
 html body .yz-iki .iki-yado .iki-yado-s,#ipKimeta .iki-yado-s{color:#1c1008;font-weight:500;}#ippaku .tb-hi>.taberu:has(+.tb-s){padding-bottom:48px;}
 html body .tb-aji img[src*="/kei/a-"]{filter:sepia(.18) saturate(.78)!important;}
 html body .art-small+.art-p{margin-top:32px;}html body .art-small+.art-small{margin-top:16px;}
+/* 町が決まっていない記事の、宿の欄（掛け流し・温泉と銭湯）。2026-12-30 形は町のページの宿の欄と同じにする: 朱の枠1つを線で分ける。朱色は予約サイトへのボタンだけ */
+html body .art-cta-in>.art-cta-title:has(+.art-cta-mada){margin-bottom:14px;}
+.art-cta-in>.art-cta-mada{margin:0 0 30px;color:#5a3e1a;font-size:16px;line-height:1.8;}.art-cta-mada .nwx{display:block;}
+.art-cta-mada a{display:inline-block;padding:6px 0;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
+.art-cta-in>.art-cta-sub{margin:0 0 20px;color:#1c1008;font-weight:500;font-size:16px;line-height:1.8;}
+html body .art-cta-btns:has(>a[href*="a8.net"]){display:flex;flex-direction:column;gap:0;border:1px solid #8a3a1a;border-radius:2px;}
+html body .art-cta-btns>a[href*="a8.net"]{flex:none;min-width:0;min-height:58px;border:0;border-radius:0;background:#fff;color:#8a3a1a;font-size:18px;padding:11px 18px;}
+html body .art-cta-btns>a[href*="a8.net"]+a[href*="a8.net"]{border-top:1px solid rgba(138,58,26,.45);}

@@ -1318,6 +1318,8 @@ if(navToggle&&hdrNav){
     if(km){const l=document.createElement('span'),t=document.createElement('a');l.className='nokoshi-l';l.textContent='この前、選んだ町';t.href=km.u;t.textContent=km.n;p.append(l,t);p.hidden=false;}
     /* 「ここにする」のあとに旅の日にちを残した人には、あと何日かを出す（このブラウザの中だけ。yz_hi＝[町, 日にち]） */
     let tabiAto=null;if(km)try{const h=JSON.parse(localStorage.getItem('yz_hi')||'null');if(h&&'onsen-'+h[0]+'.html'===km.u&&/^\d{4}-\d\d-\d\d$/.test(h[1])){const t=new Date(),n=Math.round((new Date(h[1]+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n>-31)tabiAto=n;}}catch(e){}
+    /* 日にちを残していない人にも、選んだ町の宿への道を出す（日にちのある人は、下のボタンが日ごとに替わる） */
+    if(km&&tabiAto===null){const y=document.createElement('a');y.href=km.u+'#yado';y.textContent='宿をさがす';p.append(y);}
     if(tabiAto!==null){const n=tabiAto,b=document.createElement('b'),a=document.createElement('a');(n>3?['宿は、もう','決まりましたか。']:n>1?['行き方を、','見ておきましょう。']:n===1?['したくは、','できましたか。']:n===0?['気をつけて、','いってらっしゃい。']:n===-1&&new Date().getHours()<10?['今日は、','帰る日でしょうか。']:['おかえりなさい。','湯は、いかがでしたか。']).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});b.className='nokoshi-tabi';a.href=km.u+(n<0?'#hanko':n>3?'#yado':'#iki');a.className='nokoshi-btn';a.textContent=n<0?'湯めぐり帳に、はんこを押す':n>3?km.n+'の宿をさがす':km.n+'への行き方';p.append(b,a);}
     if(r.length){
       {const l=document.createElement('span');l.className='nokoshi-l';l.textContent='行ってみたい湯';p.append(l);}
@@ -1355,6 +1357,6 @@ if(navToggle&&hdrNav){
 })();
 </script>
 <script>(function(){var vs=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.play();});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){});}}else{e.target.pause();}});},{rootMargin:'200px'});vs.forEach(function(v){io.observe(v);});})();</script>
-<!--yz:yoyaku--><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="a8.net"]');if(!a||!window.gtag)return;gtag("event","yoyaku_click",{site:(a.textContent||"").trim().slice(0,20),page_path:location.pathname});});</script><!--/yz:yoyaku-->
+<!--yz:yoyaku--><script>(function(){var P=location.pathname,mita={},ma=function(){var m=P.match(/^\/onsen-([a-z-]+)\.html$/)||(/^\/(index\.html)?$/.test(P)&&location.search.match(/[?&]machi=([a-z-]+)/));return m?m[1]:"";},ok=function(n,o){if(!window.gtag)return;o.machi=ma();o.page_path=P;gtag("event",n,o);};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="a8.net"]');if(a)ok("yoyaku_click",{site:(a.textContent||"").trim().slice(0,20)});});if(!window.IntersectionObserver)return;var t,O=new IntersectionObserver(function(l){l.forEach(function(x){clearTimeout(t);if(x.isIntersecting)t=setTimeout(function(){var m=ma();if(!mita["_"+m]){mita["_"+m]=1;ok("yado_mieta",{});}},1000);});},{threshold:.5});document.querySelectorAll(".iki-yado-l,.rbook-row,.art-cta-btns").forEach(function(x){if(x.querySelector('a[href*="a8.net"]'))O.observe(x);});})();</script><!--/yz:yoyaku-->
 </body>
 </html>

@@ -66,7 +66,7 @@ def _date(d):
     return f"{y}年{int(m)}月{int(dd)}日"
 
 
-KOKO = '        <p class="iki-koko"><b class="ph">次の案内は、</b><b class="ph">広告ではありません。</b></p>\n'
+KOKO = '        <p class="iki-koko"><b class="ph">ここからは、</b><b class="ph">広告ではない案内です。</b></p>\n'
 
 
 def build(yz):
@@ -100,7 +100,7 @@ def build(yz):
         src = "<br>".join(f'<a href="{e(d[u])}" target="_blank" rel="noopener">{e(d[u + "_name"])}</a>' for u in ("src", "src2") if d.get(u))
         if q:
             src += "".join(f'<br><a href="{e(q[u])}" target="_blank" rel="noopener">{e(q[t])}</a>' for u, t in (("src", "name"), ("src2", "name2")) if q.get(u) and q[u] not in (d.get("src"), d.get("src2")))
-        # ゆこゆこネットも予約サイトなので「PR」の側に置く。「広告ではありません」の下は、町と宿の公式だけ
+        # ゆこゆこネットも予約サイトなので「PR」の側に置く。「広告ではない案内です」の下は、町と宿の公式だけ
         hk = re.sub(r"^<p[^>]*>|</p>$", "", hoka[0]) if hoka else ""
         hk = [x for x in hk.split("<br>") if x]
         yuko = "".join(f'        <p class="booking-hoka">{x}</p>\n' for x in hk if "yukoyuko" in x)

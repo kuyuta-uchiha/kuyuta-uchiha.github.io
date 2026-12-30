@@ -114,6 +114,10 @@ def article(yz, it, tpl):
     rep = {
         "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "a": e(a), "b": e(b), "catch": e(it["catch"]),
         "lead": e(it["lead"]), "content": content, "related": related, "booking": booking,
+        # 町の決まっていない記事では、予約サイトのトップで迷わないよう、さがし方と、町を決める道を添える
+        "cta_sub": "" if it["a"].get("url") else ('    <p class="art-cta-mada"><span class="nwx">町が決まっていないなら</span><a href="../index.html#shindan">5つの質問でさがす</a></p>\n'
+                                                  '    <p class="art-cta-sub"><span class="nwx">サイトが開いたら、</span><span class="nwx">行きたい町の名前で</span><span class="nwx">さがしてください。</span></p>\n'),
+        "cta_mada": "",
         "tag": e(it.get("tag", "温泉地をくらべる")), "cta": e(it.get("cta", f"{a}・{b}の宿をさがす")) + ("" if it["a"].get("url") else '<span class="pr-tag" title="広告">PR</span>'), "caveat": e(it.get("caveat", "道路とバスの情報は変わるため、出かける前に各出典でご確認ください。")), "checked": e(it["checked"]),
         "refs": "\n".join(f'      <li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in it["refs"]),
         "ld_article": ld({"@context": "https://schema.org", "@type": "Article", "headline": head, "description": it["desc"],
