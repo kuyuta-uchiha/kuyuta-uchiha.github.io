@@ -204,10 +204,11 @@ def _kashi(yz, k):
     if not d:
         return ""
     e = html.escape
-    ka = lambda t: re.sub(r"（[^）]*）。?", lambda m: f'<span class="tb-ka">{m[0]}</span>', e(t))   # かっこの中を、ことばの途中で折らない
+    # かっこの中と、18字までの文を、ことばの途中で折らない
+    ka = lambda t: "".join(f'<span class="tb-ka">{e(b)}</span>' if len(b) <= 18 or b[0] == "（" else e(b) for b in re.findall(r"（[^）]*）。?|[^。（]+。?", t))
     ban = {y["n"]: i for i, y in enumerate(d["yu"], 1)}
     haya = "".join(f'<li><a href="#kashi-{ban[n]}"><span>{e(t)}、</span><span>{e(n)}</span></a></li>' for t, n in d["haya"])
-    li = "".join(f'<li id="kashi-{ban[y["n"]]}"><h3>{e(y["n"])}<small>{e(y["b"])}</small></h3><p>{e(y["t"])}</p><dl><dt>お湯</dt><dd>{ka(y["y"])}</dd><dt>料金</dt><dd>{ka(y["r"])}</dd><dt>予約</dt><dd>{e(y["p"])}</dd></dl>'
+    li = "".join(f'<li id="kashi-{ban[y["n"]]}"><h3>{e(y["n"])}<small>{e(y["b"])}</small></h3><p>{e(y["t"])}</p><dl><dt>お湯</dt><dd>{ka(y["y"])}</dd><dt>料金</dt><dd>{ka(y["r"])}</dd><dt>予約</dt><dd>{ka(y["p"])}</dd></dl>'
                  f'<a href="{e(y["u"])}" target="_blank" rel="noopener">{e(y["n"])}の公式の案内</a></li>' for y in d["yu"])
     return ('<section class="tb-s tb-kashi" id="kashikiri"><p class="tb-l">日帰りで、貸切</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in d["midashi"])
             + f'</h2><ul class="tb-haya">{haya}</ul><ul class="tb-kashi-yu">{li}</ul><p class="tb-kotowari">料金と時間は、{e(d["hi"])}に施設の公式の案内で確かめました。変わることがあるので、出かける前にもご確認ください。</p></section>')
