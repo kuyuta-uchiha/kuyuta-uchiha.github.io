@@ -61,7 +61,9 @@
 .kt-miya{margin:8px 0 44px;padding:34px 22px 28px;background:#f4f6f5;text-align:center;}.kt-miya img{display:block;width:150px;height:150px;margin:18px auto 16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
 .kt .kt-ml{margin:0;font-size:16px;line-height:1.7;color:#403d3a;}.kt .kt-mn{margin:0;font-size:22px;font-weight:500;line-height:1.6;letter-spacing:.04em;color:#1c1008;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}.kt .kt-mc{margin:14px 0 0;font-size:16px;line-height:2;color:#1c1008;}.kt .kt-mc a{text-decoration:none!important;display:inline-block;padding:4px 0 2px;border-bottom:1px solid #1c1008;line-height:1.6;color:#1c1008;text-decoration:none;}
 .kt-owari{margin:44px 0 48px;}.kt .kt-om{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.8;color:#1c1008;}.kt .kt-os{margin:0 0 24px;font-size:16px;line-height:1.9;color:#403d3a;}
-.kt-owari svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;}.kt-owari path{fill:none;stroke:#403d3a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}.kt-owari #ktOl{fill:#e6dcc6;stroke:none;}.kt-owari circle{fill:#1c1008;}
+.kt-owari svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;}.kt-owari path{fill:none;stroke:#403d3a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}.kt-owari #ktOl{fill:#dfe4e1;stroke:none;}.kt-owari circle{fill:#1c1008;}
+.kt-atsu{margin:44px 0 48px;border:solid rgba(28,16,8,.12);border-width:1px 0;}.kt-atsu[hidden]{display:none;}.kt-atsu summary{display:flex;align-items:center;justify-content:space-between;min-height:64px;font-size:17px;cursor:pointer;list-style:none;}.kt-atsu summary::-webkit-details-marker{display:none;}.kt-atsu summary::after{content:"";width:9px;height:9px;margin:0 4px 5px 0;border:solid #1c1008;border-width:0 1px 1px 0;transform:rotate(45deg);}.kt-atsu[open] summary::after{margin-bottom:-5px;transform:rotate(225deg);}
+.kt-atsu ul{list-style:none;margin:0;padding:0;}.kt-atsu li{margin:0;padding:0;border-top:1px solid rgba(28,16,8,.12);}.kt-atsu li::before{content:none;}.kt-atsu a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding:20px 1px;color:#1c1008;text-decoration:none;}.kt-atsu b{display:block;font-size:19px;font-weight:500;line-height:1.6;}.kt-atsu small{display:block;margin-top:4px;font-size:15px;color:#403d3a;}.kt-atsu img{flex:none;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
 @media(prefers-reduced-motion:reduce){.kt-san .kaesu,.kt-map image{animation:none;}#ktShita>*,.kt-map .nn{transition:none;}}
 </style>
 <link rel="stylesheet" href="/css/yomimono.css">
@@ -102,6 +104,7 @@
     <div class="kt-link"><a id="ktYomu" href="onsen-list.html">この町を読む</a><button type="button" id="ktNokosu"></button></div>
     <p class="kt-asu" id="ktAsu" hidden></p>
     <p class="kt-ato" id="ktAto" hidden></p>
+    <details class="kt-atsu" id="miyage" hidden><summary id="ktAn"></summary><ul id="ktAl"></ul></details>
   </div>
   </div>
 </main>
@@ -162,8 +165,12 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     const a=miyage();if(!a.includes(m[0])){a.unshift(m[0]);try{localStorage.setItem(MK,JSON.stringify(a));}catch(e){}}
     const g=$('ktMe');g.hidden=!m[8];if(m[8])g.src='img/kei/a-'+m[8];$('ktMn').textContent=m[9];$('ktMs').textContent=m[10]||'';
     E.firstElementChild.textContent=(M&&ban(S.u)!==ban(m[0])?m[2]:'この町')+'の、おみやげ';
-    $('ktMc').innerHTML='<span class="kt-ku">おみやげは、'+(a.length)+'つになりました。</span><br><a href="yumeguri.html#miyage">ぜんぶ見る</a>';
+    $('ktMc').innerHTML='<span class="kt-ku">おみやげは、'+(a.length)+'つになりました。</span>';
     {const L=[1,2,3].map(x=>MACHI[ban(S.u)+x]).filter(x=>x&&x[9]),A=$('ktSoko');A.hidden=!L.length;A.innerHTML='<span class="kt-ku">この先で待つ、おみやげ</span><br>'+L.map(x=>(x[9].indexOf(x[7])?'<span class="kt-ku">'+x[7]+'の、</span>':'')+'<span class="kt-ku">'+x[9]+'</span>').join('<br>');}}
+  /* 集めたおみやげ。新しい順に、1行に1つ（2026-12-31、湯めぐり帳から移した） */
+  function atsumeKaku(){const a=miyage().map(na).filter(m=>m[9]),D=$('miyage');D.hidden=!a.length;$('ktAn').textContent='集めたおみやげ、'+a.length+'つ';
+    $('ktAl').replaceChildren(...a.map(m=>{const li=document.createElement('li'),l=document.createElement('a'),t=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small');
+      l.href='onsen-'+m[0]+'.html';b.textContent=m[9];s.textContent=m[2];t.append(b,s);l.append(t);if(m[8]){const g=document.createElement('img');g.src='img/kei/a-'+m[8];g.alt='';g.width=g.height=84;g.loading='lazy';l.append(g);}li.append(l);return li;}));}
   function nokosuKaku(){$('ktNokosu').textContent=iki().includes(S.u)?'残しました':'行ってみたい湯に残す';}
   function machi(){const i=ban(S.u),m=MACHI[i],n=MACHI.length-1-i;
     $('ktShu').textContent=(S.w+1)+'周め';$('ktIma').innerHTML='<span class="kt-ku">'+((M?!M.m&&!M.w:!S.c)?'ここから、出発します':n?'いま、ここにいます。</span><br><span class="kt-ku">終点の'+MACHI[MACHI.length-1][7]+'まで、あと'+n+'か所':'終点に、着きました')+'</span>';
@@ -216,7 +223,7 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     $('ktHt').innerHTML=M?(zumi?'<span class="kt-ku">あなたの札で、</span><span class="kt-ku">'+S.k+'か所進みました</span>':''):!zumi?(UKE?'<span class="kt-ku">いまは、みんなの旅に</span><span class="kt-ku">つながりません。</span><br><span class="kt-ku">ひとりでも、進めます。</span>':''):S.f>S.k?'終点で、止まりました':'今日は、'+S.k+'か所進みました';
     {const n=ato(),d=n===null?'':'<span class="kt-ku">あなたが'+MACHI[S.x%MACHI.length][2]+'まで</span><span class="kt-ku">進めたあと、</span><br><span class="kt-ku">みんなで'+n+'か所、</span><span class="kt-ku">進みました。</span>';
       $('ktKaeri').hidden=zumi||n===null;$('ktKaeri').innerHTML='<b>おかえりなさい。</b>'+(n?d:'<span class="kt-ku">ゆずかんくんは、</span><span class="kt-ku">あなたが進めた町で</span><span class="kt-ku">待っていました。</span>');}
-    miyageKaku(zumi);
+    miyageKaku(zumi);atsumeKaku();
     $('ktErabu').hidden=zumi;$('ktAsu').hidden=!zumi;$('ktAto').hidden=true;
     /* 終点に着いた日は、着いたことを先に見せて、次の周の札はそのあとに置く */
     if(!zumi&&tsugi&&!$('ktOwari').hidden)$('ktOwari').after($('ktErabu'));else $('ktShita').prepend($('ktErabu'));

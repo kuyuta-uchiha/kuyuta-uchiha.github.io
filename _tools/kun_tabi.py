@@ -33,11 +33,6 @@ def build(yz):
     n = re.sub(r"/\*yz:kuntabi\*/.*?/\*/yz:kuntabi\*/", lambda _: "/*yz:kuntabi*/" + json.dumps(L, ensure_ascii=False, separators=(",", ":")) + "/*/yz:kuntabi*/", s, flags=re.S)
     if n != s:
         yz.write(F, n)
-    # 湯めぐり帳の「旅のおみやげ」に使う表（町 → 名物の絵・名物の名前・町の名前）
-    y = yz.read("yumeguri.html")
-    n = re.sub(r"/\*yz:yumiya\*/.*?/\*/yz:yumiya\*/", lambda _: "/*yz:yumiya*/" + json.dumps({m[0]: [m[8], m[9], m[2]] for m in L if m[9]}, ensure_ascii=False, separators=(",", ":")) + "/*/yz:yumiya*/", y, flags=re.S)
-    if n != y:
-        yz.write("yumeguri.html", n)
     return len(L)
 
 

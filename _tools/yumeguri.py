@@ -57,7 +57,7 @@ def build(yz):
         rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">.*?<b>([^<]*).*?</b><span>(.*?)</span>', body, re.S)
         assert len(rows3) == 3, f"index.html の季節の行き先が3か所ない: {k}"
         haj += f'<ul class="yu-hajime" data-k="{k}" aria-label="{ki}" hidden>' + "".join(
-            f'<li><img src="img/kei/s-onsen-{u}.svg" alt="" loading="lazy" width="76" height="76"><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"
+            f'<li><a href="onsen-{u}.html">{n}</a><span>{t}</span><button type="button" data-u="{u}" aria-label="{n}を行ってみたい湯に残す">残す</button></li>' for u, n, t in rows3) + "</ul>"
     q = re.sub(r"(<!--yz:hajime-->).*?(<!--/yz:hajime-->)", lambda m: m[1] + haj + m[2], q, flags=re.S)
     # 泉質めぐり。その温泉地にある泉質（一覧の type から）。丸は9つで、入った湯・行ってみたい湯の分だけ湯が満ちる（動きは js/yumeguri.js）
     sen = [["単純温泉", "tanjun-onsen"], ["塩化物泉", "enkabutsu-sen"], ["炭酸水素塩泉", "tansansuisoen-sen"], ["硫酸塩泉", "ryusanen-sen"], ["二酸化炭素泉", "nisankatanso-sen"],

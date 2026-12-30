@@ -409,16 +409,6 @@ def kumu(yz):
     d, n = load(yz), 0
     tsugi, mon = _tsugi(yz, d, yz.onsen_entries()), _mon(yz)
     chi = _chigau(yz, yz.onsen_entries(), tsugi)
-    # 湯めぐり帳の「つぎの一湯」に使う表（町 → [似た湯, そのわけ, ちがう湯, そのわけ]）
-    sl = lambda y: y["url"][len("onsen-"):-len(".html")]
-    moto = {x["url"]: x for x in yz.onsen_entries()}
-    hyo = {sl({"url": u}): [sl(v[0]), _onaji(moto[u], v[0])] + ([sl(chi[u][0]), chi[u][1]] if u in chi else []) for u, v in tsugi.items()}
-    # 丸い絵に合う一言（町のページの終わりと同じ文）
-    hyo["_h"] = {k: _ori(yz, e((d[k].get("kei") or d[k].get("maru") or {}).get("h", ""))) or "".join(f"<span>{e(c)}</span>" for c in d[k]["kotoba"]) for k in hyo}
-    ym = yz.read("yumeguri.html")
-    ym2 = re.sub(r"/\*yz:yut\*/.*?/\*/yz:yut\*/", lambda _: "/*yz:yut*/" + json.dumps(hyo, ensure_ascii=False, separators=(",", ":")) + "/*/yz:yut*/", ym, flags=re.S)
-    if ym2 != ym:
-        yz.write("yumeguri.html", ym2)
     for x in yz.onsen_entries():
         url, k = x["url"], x["url"][len("onsen-"):-len(".html")]
         s = yz.read(url)
