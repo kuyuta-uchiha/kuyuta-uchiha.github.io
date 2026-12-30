@@ -942,6 +942,12 @@
 "chips": [],
 "img": "img/yuzu-happy-mono.webp"
 },
+"kiji-kashikiri-onsen": {
+"label": "日帰りで、貸切",
+"name": "貸切の湯",
+"chips": [],
+"img": "img/yuzu-happy-mono.webp"
+},
 "kiji-yukata-kikata": {
 "label": "温泉の作法",
 "name": "浴衣の着方",

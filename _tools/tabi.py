@@ -198,6 +198,13 @@ def michi(v):
     return f'<ol class="tb-michi">{out}</ol>'
 
 
+def _bun(e, t):
+    """文節の切れ目だけで折れるように <wbr> を入れる（css の word-break:keep-all と組で使う）"""
+    import bunsetsu
+    ks = [0] + [i for i in bunsetsu.wakeru(t) if t[i] not in "」』）。、・ー"] + [len(t)]
+    return "<wbr>".join(e(t[a:b]) for a, b in zip(ks, ks[1:]))
+
+
 def _kashi(yz, k):
     """日帰りで貸切にできるお湯（_tools/kashikiri.json にある町だけ）"""
     d = json.loads(yz.read("_tools/kashikiri.json")).get(k)
@@ -205,13 +212,16 @@ def _kashi(yz, k):
         return ""
     e = html.escape
     # かっこの中と、18字までの文を、ことばの途中で折らない
-    ka = lambda t: "".join(f'<span class="tb-ka">{e(b)}</span>' if len(b) <= 18 or b[0] == "（" else e(b) for b in re.findall(r"（[^）]*）。?|[^。（]+。?", t))
+    ori = lambda t: _bun(e, t)
+    ka = lambda t: "".join(f'<span class="tb-ka">{ori(b)}</span>' if len(b) <= 18 or b[0] == "（" else ori(b) for b in re.findall(r"（[^）]*）。?|[^。（]+。?", t))
+    den = lambda y: f'<br><a href="tel:{y["tel"].replace("-", "")}">{y["tel"]}</a>' if y.get("tel") else ""
+    sm = lambda y: f'<small>{e(y["b"])}</small>' if y["b"] else ""
     ban = {y["n"]: i for i, y in enumerate(d["yu"], 1)}
     haya = "".join(f'<li><a href="#kashi-{ban[n]}"><span>{e(t)}、</span><span>{e(n)}</span></a></li>' for t, n in d["haya"])
-    li = "".join(f'<li id="kashi-{ban[y["n"]]}"><h3>{e(y["n"])}<small>{e(y["b"])}</small></h3><p>{e(y["t"])}</p><dl><dt>お湯</dt><dd>{ka(y["y"])}</dd><dt>料金</dt><dd>{ka(y["r"])}</dd><dt>予約</dt><dd>{ka(y["p"])}</dd></dl>'
-                 f'<a href="{e(y["u"])}" target="_blank" rel="noopener">{e(y["n"])}の公式の案内</a></li>' for y in d["yu"])
+    li = "".join(f'<li id="kashi-{ban[y["n"]]}"><h3>{e(y["n"])}{sm(y)}</h3><p>{ori(y["t"])}</p><dl><dt>お湯</dt><dd>{ka(y["y"])}</dd><dt>料金</dt><dd>{ka(y["r"])}</dd><dt>予約</dt><dd>{ka(y["p"])}{den(y)}</dd></dl>'
+                 f'<a href="{e(y["u"])}" target="_blank" rel="noopener">{e(y["n"] + "の公式の案内" if "l" not in y else y["l"])}</a></li>' for y in d["yu"])
     return ('<section class="tb-s tb-kashi" id="kashikiri"><p class="tb-l">日帰りで、貸切</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in d["midashi"])
-            + f'</h2><ul class="tb-haya">{haya}</ul><ul class="tb-kashi-yu">{li}</ul><p class="tb-kotowari">料金と時間は、{e(d["hi"])}に施設の公式の案内で確かめました。変わることがあるので、出かける前にもご確認ください。</p></section>')
+            + '</h2>' + (f'<ul class="tb-haya">{haya}</ul>' if haya else "") + f'<ul class="tb-kashi-yu">{li}</ul><p class="tb-kotowari">料金と時間は、{e(d["hi"])}に{"施設や観光協会" if any("l" in y for y in d["yu"]) else "施設"}の公式の案内で確かめました。変わることがあるので、出かける前にもご確認ください。</p><p class="tb-hoka"><a href="articles/kashikiri-onsen.html">ほかの町の貸切も見る</a></p></section>')
 
 
 def _tsugi(yz, d, xs):

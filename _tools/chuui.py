@@ -48,7 +48,7 @@ def build(yz):
                 mita |= set(ks)
                 ko = [k for k in ks if k in konyoku and nai(k, "混浴")]
                 fu = [k for k in ks if k in FUYU and nai(k, "冬[^。]*(?:休|閉)")]
-                h = (f'<p class="art-small">{link(ko)}には、混浴の湯があります。時間や着るものの決まりは、それぞれのページで確かめられます。</p>' if ko else "") + (
+                h = (f'<p class="art-small">{link(ko)}には、{"貸切とは別に、" if "kashikiri" in p else ""}混浴の湯{"も" if "kashikiri" in p else "が"}あります。時間や着るものの決まりは、{"それぞれ" if len(ko) > 1 else "町"}のページで確かめられます。</p>' if ko else "") + (
                     f'<p class="art-small">{link(fu)}は、冬のあいだ休みます。</p>' if fu else "")
                 if h:
                     ireru.append((a + m.end() - len("</section>"), h))

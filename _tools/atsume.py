@@ -30,8 +30,8 @@ def load(yz):
 
 
 def hon(yz, k):
-    """その温泉地について、サイトに書いてある文を全部（ページの本文と、見どころ・行き方の元データ）。"""
-    d = [yz.read(f"onsen-{k}.html")] + [json.dumps(json.loads(yz.read(f"_tools/{f}.json")).get(k, ""), ensure_ascii=False) for f in ("tabi", "iki")]
+    """その温泉地について、サイトに書いてある文を全部（ページの本文と、見どころ・行き方・貸切の欄の元データ）。"""
+    d = [yz.read(f"onsen-{k}.html")] + [json.dumps(json.loads(yz.read(f"_tools/{f}.json")).get(k, ""), ensure_ascii=False) for f in ("tabi", "iki", "kashikiri")]
     return re.sub(r"<[^>]+>|\s", "", html.unescape(" ".join(d)))
 
 
@@ -79,10 +79,10 @@ def check(yz, it):
             zenbu += h
             if not v.get("moto") or re.sub(r"\s", "", v["moto"]) not in h:
                 errs.append(f"{k}: moto（根拠の文）が、その温泉地のページに無い → {v.get('moto', '')[:50]}")
-            errs += [f"{k}: 「{x}」が、その温泉地のページに無い" for x in re.findall(KAZU, v["i"] + v["t"]) if x not in h]
+            errs += [f"{k}: 「{x}」が、その温泉地のページに無い" for x in re.findall(KAZU, v["i"] + v["t"] + v.get("y", "") + v.get("m", "")) if x not in h]
             if v.get("e") and not os.path.exists(os.path.join(yz.ROOT, "img/kei", v["e"] + ".svg")):
                 errs.append(f"{k}: 丸い絵 {v['e']} が、img/kei に無い")
-            if len(v["t"]) > 40 or len(v["i"]) > 24:
+            if len(v["t"]) > 40 or max(len(v["i"]), len(v.get("y", "")), len(v.get("m", ""))) > 24:
                 errs.append(f"{k}: t は40字まで、i は24字まで（今 {len(v['t'])}字と {len(v['i'])}字）")
     # よくある質問と本文の数字も、載せた温泉地のどれかのページにあること（件数の数字は除く）
     kazu = {str(len(nora)), *(str(len(s["gyou"])) for s in it["sections"])}

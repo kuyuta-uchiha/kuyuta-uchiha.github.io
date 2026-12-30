@@ -2,6 +2,11 @@
  "note": "お知らせ（news）と、トップの記事欄（articles。上から3本）。ここを直して yz.py build。ページには手で書かない",
  "news": [
   {
+   "date": "2026-12-30",
+   "title": "日帰りで貸切のお風呂に入れる温泉地を、20か所集めた記事を足しました",
+   "url": "articles/kashikiri-onsen.html"
+  },
+  {
    "date": "2026-12-28",
    "title": "有馬と城崎をくらべる記事を足しました",
    "url": "articles/arima-kinosaki-chigai.html"
@@ -88,6 +93,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2026-12-30",
+   "tag": "温泉地をえらぶ",
+   "title": "人目を気にせず、日帰りで貸切の温泉20か所",
+   "url": "articles/kashikiri-onsen.html"
+  },
   {
    "date": "2026-12-28",
    "tag": "くらべる",

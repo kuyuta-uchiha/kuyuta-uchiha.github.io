@@ -294,6 +294,10 @@ main.tabi .yu .tb-iro.hi{bottom:88px;}
 .tb-kashi dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 9px;font-size:16px;line-height:1.9;}
 .tb-kashi dt{color:#5a3e1a;}
 .tb-kashi dd{margin:0;}
+.tb-kashi li p,.tb-kashi dd{word-break:keep-all;overflow-wrap:anywhere;}
+.tb-kashi dd a{padding:5px 0;}
+.tb-kashi .tb-hoka{margin:26px 0 0;}
+.tb-kashi .tb-hoka a{display:inline-block;padding:9px 0;font-size:18px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
 .tb-kashi li a{display:inline-block;padding:9px 0;font-size:16px;line-height:1.7;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
 .tb-s.tb-kashi>p.tb-kotowari{font-weight:400;}
 .tabi .tb-kashi .tb-haya{margin:0 0 44px;}

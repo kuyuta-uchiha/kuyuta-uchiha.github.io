@@ -258,6 +258,7 @@ def nigori(yz, rows):
                     assert x in hon, f"fuyu.json の {k}: 「{x}」がページに無い"
                 g = ikikata.michi_gyo(ik[k])
                 g = [] if g and "県まで" in "".join(g) else g   # 「山口県まで」では着く所がわからないので、駅からの1行にする
+                to = "#" + atsu[K]["to"] if atsu.get(K, {}).get("to") else ""   # 町のページの、その話の欄へ飛ばす
                 e_ = maru_e(yz, by[k]["u"])
                 if v.get("e"):   # 町の名物の絵が、記事の話と合わないとき（花火の話に、樽の絵など）
                     e_ = e_.replace(f"/s-onsen-{k}.svg", f"/{v['e']}.svg")
@@ -265,10 +266,12 @@ def nigori(yz, rows):
                     e_ = e_.replace("/s-onsen-", "/f-onsen-")
                 if K == "fuyu" and k in ("sounkyo", "zao"):
                     e_ = yz.oo_e(k, "../")
-                return (f'<li{OO_L if K == "fuyu" and k in ("sounkyo", "zao") else ""}>{e_}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                return (f'<li{OO_L if K == "fuyu" and k in ("sounkyo", "zao") else ""}>{e_}<a href="../{e(by[k]["u"])}{to}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><span>{yz.kire(v["t"].rstrip("。") + "。")}</span></p><p class="{"fu-hi" if K == "fuyu" else "fu-iki"}">{yz.kire(v["i"])}</p>'
+                        + (f'<p class="fu-iki">{yz.kire(v["y"])}</p>' if v.get("y") else "") +
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p>'
-                        + (f'<p class="fu-iki">{yz.kire(ik[k]["saki"])}</p>' if g and g[1].endswith("駅まで、") and re.match(r"[^、]{0,8}駅から", ik[k]["saki"]) else "") + "</li>").replace(yz.kire("長崎駅から諫早駅まで約30分、駅からバス約80分"), yz.kire("長崎駅から諫早駅まで、約30分") + '</p><p class="fu-iki">' + yz.kire("諫早駅から、バスで約80分"))
+                        + (f'<p class="fu-iki">{yz.kire(ik[k]["saki"])}</p>' if g and re.search("(?:駅|空港)まで、$", g[1]) and re.match(r"[^、]{0,8}(?:駅前?|空港)から", ik[k]["saki"]) else "")
+                        + (f'<p class="fu-iki">{yz.kire(v["m"])}</p>' if v.get("m") else "") + "</li>").replace(yz.kire("長崎駅から諫早駅まで約30分、駅からバス約80分"), yz.kire("長崎駅から諫早駅まで、約30分") + '</p><p class="fu-iki">' + yz.kire("諫早駅から、バスで約80分"))
             t = re.sub(rf"(<!--yz:{K} ([a-z -]+)-->).*?(<!--/yz:{K}-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(fuyu, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         # 温泉地を並べて選ぶ記事には、並びを機械にも伝える（ItemList）
         kagi = "|".join(["densha", "fuyu", "hitori", *atsu])
