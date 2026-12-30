@@ -164,9 +164,9 @@ def build_static_list():
     yomi = json.loads(read("_tools/yomi.json"))
     html, tobu = [], []
 
-    def ken(items):   # 20か所をこえる地方（東北・中部）は長いので、県へ飛べるようにする
+    def ken(items):   # 県が2つ以上ある地方は、どこも同じように県へ飛べるようにする（2026-12-30 本人の指摘。前は20か所をこえる地方だけだった）
         ps = list(dict.fromkeys(e["pref"] for e in items))
-        return "" if len(items) <= 20 else '<p class="ken-tobu">' + "".join(f'<a href="#k-{PREF_ORDER.index(p)}">{esc(p[:-1])}</a>' for p in ps) + "</p>"
+        return "" if len(ps) < 2 else '<p class="ken-tobu">' + "".join(f'<a href="#k-{PREF_ORDER.index(p)}">{esc(p[:-1])}</a>' for p in ps) + "</p>"
     mj = json.loads(read("_tools/list_mj.json"))   # 一覧だけの短い一言（スマホで2行に収める）
     for r in REGION_ORDER:
         items = sorted((e for e in ents if e["region"] == r), key=list_key)
