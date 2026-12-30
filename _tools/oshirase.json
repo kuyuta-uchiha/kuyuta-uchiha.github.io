@@ -2,6 +2,11 @@
  "note": "お知らせ（news）と、トップの記事欄（articles。上から3本）。ここを直して yz.py build。ページには手で書かない",
  "news": [
   {
+   "date": "2026-12-31",
+   "title": "足湯のある町10か所の記事を足しました",
+   "url": "articles/ashiyu-no-machi.html"
+  },
+  {
    "date": "2026-12-30",
    "title": "日帰りで貸切のお風呂に入れる温泉地を、20か所集めた記事を足しました",
    "url": "articles/kashikiri-onsen.html"
@@ -93,6 +98,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2026-12-31",
+   "tag": "温泉地をえらぶ",
+   "title": "靴をぬいで、足湯のある町へ",
+   "url": "articles/ashiyu-no-machi.html"
+  },
   {
    "date": "2026-12-30",
    "tag": "温泉地をえらぶ",
