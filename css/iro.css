@@ -425,7 +425,7 @@ img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],
 /* ページへ進むボタンは、左に字・右はしに矢印 */
 .kan-more{justify-content:space-between;padding-left:20px;padding-right:20px;}
 /* 一覧のご当地ゆずかんくんは、となりの丸い絵と同じ調子に */
-.region-kun{filter:sepia(.2) saturate(.55);mix-blend-mode:multiply;}
+.region-kun{filter:saturate(.6);mix-blend-mode:multiply;}
 .yz-iki dd .iki-b~.iki-b{color:#1c1008;}
 .art-hero-fig img[src*="-chigai"]{opacity:.72;}   /* くらべる記事の絵は線が濃いので、ほかの線画にそろえる */
 /* 駅からの時間は、行き先を選ぶときにいちばん見るので、墨色に */

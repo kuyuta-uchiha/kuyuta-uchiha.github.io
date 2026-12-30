@@ -46,12 +46,12 @@ def _taiko():
 
 
 def _iso():   # 波打ちぎわの、赤褐色の湯
-    return (C(38, -70, 13, "#e8a467") + P("M-80 -40H80V-14H-80Z", MIZU) + nami(-32, -70, 3, "#fffaf0") + nami(-24, 6, 3, "#fffaf0") + P("M-64 6Q-70 -14 -46 -16Q-30 -26 -8 -20Q16 -30 34 -20Q62 -20 62 0Q58 14 0 14T-64 6Z", "#7f786a")
+    return (C(38, -70, 13, "#e8a467") + P("M-80 -40H80V-14H-80Z", MIZU) + nami(-32, -70, 3, "#f8fbfa") + nami(-24, 6, 3, "#f8fbfa") + P("M-64 6Q-70 -14 -46 -16Q-30 -26 -8 -20Q16 -30 34 -20Q62 -20 62 0Q58 14 0 14T-64 6Z", "#7f786a")
             + O(-2, -2, 48, 11, "#b5673a") + P("M-28 -3q8 -4 16 0t16 0M6 3q7 -3 14 0", w=1.8, st="#dfa27c"))
 
 
 def _gassho():
-    return P("M-40 2V-14H40V2Z", "#eee3c8") + P("M-9 2V-12H9V2Z", "#8a6a45") + P("M-32 -10h12v8h-12ZM20 -10h12v8h-12Z", "#f1c778", 1.4) + P("M-58 -10L0 -92L58 -10L42 -13L0 -74L-42 -13Z", "#8a7350") + P("M-42 -13L0 -74L42 -13Z", "#d9c79f") + P("M-14 -26V-40H14V-26Z", "#f1c778", 1.4) + P("M0 -26V-40M-8 -48H8V-56H-8Z", w=1.4) + P("M-49 -23L-8 -81M49 -23L8 -81", w=1.1)
+    return P("M-40 2V-14H40V2Z", "#e1e4e3") + P("M-9 2V-12H9V2Z", "#8a6a45") + P("M-32 -10h12v8h-12ZM20 -10h12v8h-12Z", "#f1c778", 1.4) + P("M-58 -10L0 -92L58 -10L42 -13L0 -74L-42 -13Z", "#8a7350") + P("M-42 -13L0 -74L42 -13Z", "#d9c79f") + P("M-14 -26V-40H14V-26Z", "#f1c778", 1.4) + P("M0 -26V-40M-8 -48H8V-56H-8Z", w=1.4) + P("M-49 -23L-8 -81M49 -23L8 -81", w=1.1)
 
 
 def _gasutou():
@@ -81,7 +81,7 @@ def _ishidan():
 
 def _deko():
     def k(x, a):
-        return kushi(x, 4, 92, a, O(0, -72, 11, 10, "#e3c88e") + P("M-10 -57H10V-41H-10Z", "#f4eedd") + P("M-11 -37H11L6 -20H-6Z", "#8b877c") + P("M-9 -76q8 5 16 1M-9 -52h18M-9 -32h18", w=3.4, st="#8a4a2a"))
+        return kushi(x, 4, 92, a, O(0, -72, 11, 10, "#e3c88e") + P("M-10 -57H10V-41H-10Z", "#ecefee") + P("M-11 -37H11L6 -20H-6Z", "#8b877c") + P("M-9 -76q8 5 16 1M-9 -52h18M-9 -32h18", w=3.4, st="#8a4a2a"))
     return k(-26, -9) + k(2, 0) + k(30, 9) + P("M-44 8H52", w=3)
 
 
@@ -116,7 +116,7 @@ def _naruko():
 
 
 def _shirojika():
-    return (P("M-20 2V-30M-11 2V-28M18 2V-28M27 2V-30", w=5.4, st=INK) + P("M-20 2V-30M-11 2V-28M18 2V-28M27 2V-30", w=3, st="#f6f1e6") + P("M-28 -26Q-26 -46 -30 -62L-46 -58Q-50 -66 -34 -72Q-24 -78 -18 -68Q-14 -50 6 -48Q30 -46 32 -26Q0 -18 -28 -26Z", "#fbf8ef", 2)
+    return (P("M-20 2V-30M-11 2V-28M18 2V-28M27 2V-30", w=5.4, st=INK) + P("M-20 2V-30M-11 2V-28M18 2V-28M27 2V-30", w=3, st="#eff2f1") + P("M-28 -26Q-26 -46 -30 -62L-46 -58Q-50 -66 -34 -72Q-24 -78 -18 -68Q-14 -50 6 -48Q30 -46 32 -26Q0 -18 -28 -26Z", "#f6f9f8", 2)
             + P("M-26 -74Q-34 -92 -26 -104M-31 -88l-11 -7M-20 -74Q-14 -92 -4 -100M-15 -89l-1 -13", w=3.2) + C(-33, -65, 2.2, INK) + P("M32 -34q10 2 8 12", w=3, st="#d9d2c0") + yuge((56, -10), (-62, -8)))
 
 
@@ -132,7 +132,7 @@ def _nanohana():
 
 
 def _kayabuki():
-    return P("M-52 4V-20H52V4Z", "#eee3c8") + P("M-44 4V-16M-28 4V-16M28 4V-16M44 4V-16", w=2) + P("M-22 -16H22V4H-22Z", "#f1c778") + P("M-11 -16V4M0 -16V4M11 -16V4M-22 -6H22", w=1.3) + P("M-70 -16Q-46 -34 -30 -72H30Q46 -34 70 -16Q0 -26 -70 -16Z", "#a89063") + P("M-34 -72H34L28 -82H-28Z", "#6d5a3c") + P("M-44 -34L-24 -66M-24 -30L-12 -68M0 -28V-68M24 -30L12 -68M44 -34L24 -66", w=1.1) + P("M-70 8Q-30 0 0 6T70 8", w=3, st=MIDORI)
+    return P("M-52 4V-20H52V4Z", "#e1e4e3") + P("M-44 4V-16M-28 4V-16M28 4V-16M44 4V-16", w=2) + P("M-22 -16H22V4H-22Z", "#f1c778") + P("M-11 -16V4M0 -16V4M11 -16V4M-22 -6H22", w=1.3) + P("M-70 -16Q-46 -34 -30 -72H30Q46 -34 70 -16Q0 -26 -70 -16Z", "#a89063") + P("M-34 -72H34L28 -82H-28Z", "#6d5a3c") + P("M-44 -34L-24 -66M-24 -30L-12 -68M0 -28V-68M24 -30L12 -68M44 -34L24 -66", w=1.1) + P("M-70 8Q-30 0 0 6T70 8", w=3, st=MIDORI)
 
 
 def _yusenbei():   # ハートの形もある、湯せんぺい
@@ -146,7 +146,7 @@ def _yakiman():
 
 
 def _engetsu():   # 丸い穴の島
-    return C(0, -38, 10, "#f0a35e") + P("M-80 -10H80V14H-80Z", MIZU) + f'<path d="M-58 -8Q-60 -34 -40 -40Q-30 -66 -4 -68Q28 -70 38 -46Q56 -38 58 -8ZM0 -24A14 14 0 1 0 0 -52A14 14 0 1 0 0 -24Z" fill="#7d7a62" fill-rule="evenodd" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round"/>' + P("M-34 -42q4 -14 10 -12q2 -12 10 -8M14 -64q8 -8 12 2q8 0 8 10", w=3.4, st=MIDORI) + P("M-8 -4h16M-14 3h28M-6 9h12", w=2.6, st="#f6d2a2") + nami(2, -72, 2, "#fffaf0") + nami(4, 38, 2, "#fffaf0")
+    return C(0, -38, 10, "#f0a35e") + P("M-80 -10H80V14H-80Z", MIZU) + f'<path d="M-58 -8Q-60 -34 -40 -40Q-30 -66 -4 -68Q28 -70 38 -46Q56 -38 58 -8ZM0 -24A14 14 0 1 0 0 -52A14 14 0 1 0 0 -24Z" fill="#7d7a62" fill-rule="evenodd" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round"/>' + P("M-34 -42q4 -14 10 -12q2 -12 10 -8M14 -64q8 -8 12 2q8 0 8 10", w=3.4, st=MIDORI) + P("M-8 -4h16M-14 3h28M-6 9h12", w=2.6, st="#f6d2a2") + nami(2, -72, 2, "#f8fbfa") + nami(4, 38, 2, "#f8fbfa")
 
 
 def _take():
@@ -161,7 +161,7 @@ def _hiba():   # 木の、大きな湯船
 
 
 def _romon():
-    return (P("M-52 8V-20Q-52 -30 -42 -30H-16Q-14 -8 -16 8ZM52 8V-20Q52 -30 42 -30H16Q14 -8 16 8Z", "#f3ede0") + P("M-16 8V-12Q0 -36 16 -12V8Z", "#f1c778", 1.6) + P("M-46 -32H46V-38H-46Z", "#b5523a") + P("M-38 -38V-56H38V-38Z", "#e9dcc4") + "".join(P(f"M{x} -38V-56", w=4, st="#b5523a") for x in (-36, -18, 0, 18, 36))
+    return (P("M-52 8V-20Q-52 -30 -42 -30H-16Q-14 -8 -16 8ZM52 8V-20Q52 -30 42 -30H16Q14 -8 16 8Z", "#ebeeed") + P("M-16 8V-12Q0 -36 16 -12V8Z", "#f1c778", 1.6) + P("M-46 -32H46V-38H-46Z", "#b5523a") + P("M-38 -38V-56H38V-38Z", "#dbdedd") + "".join(P(f"M{x} -38V-56", w=4, st="#b5523a") for x in (-36, -18, 0, 18, 36))
             + P("M-62 -52Q-44 -58 -30 -78H30Q44 -58 62 -52Q0 -62 -62 -52Z", "#6b7a72") + P("M-32 -78H32L26 -86H-26Z", "#55625b") + P("M-30 -82l-8 -8M30 -82l8 -8", w=3))
 
 
@@ -178,7 +178,7 @@ def _toroko():
 def _muhyo_eda():   # 霧氷のついた枝を1本。粒を集めて描かない
     d = "M46 6Q18 -26 -36 -56M8 -34Q4 -58 16 -78M-10 -44Q-28 -38 -42 -24M28 -16Q34 -34 48 -42"
     yuki = "M34 -8Q14 -32 -30 -55M7 -40Q4 -60 14 -78M-14 -48Q-28 -44 -38 -34M29 -22Q34 -36 45 -43"
-    return P(d, w=4.4, st="#5b4331") + P(yuki, w=3.6, st="#fffdf6")   # 茶色の枝の上がわにだけ、白い霧氷
+    return P(d, w=4.4, st="#5b4331") + P(yuki, w=3.6, st="#fbfefd")   # 茶色の枝の上がわにだけ、白い霧氷
 
 
 def _hanaboro():
@@ -193,7 +193,7 @@ def _kobashi():   # 総ひのきの橋
 
 
 def _kinrin():   # 夕日に光る、魚のうろこ
-    return (P("M-74 -4H74V14H-74Z", MIZU) + nami(4, -62, 7, "#fffaf0") + '<g transform="translate(0 -46) rotate(-34)">' + P("M-44 0Q-20 -28 18 -14Q30 -10 34 -4L54 -20Q50 0 56 18L34 6Q14 24 -14 18Q-36 12 -44 0Z", "#e0a94a", 2) + P("M-24 -13Q-14 0 -22 14", w=2) + "".join(P(f"M{x} {y}q7 5 0 11", w=1.6, st="#a4702c") for x in (-10, 2, 14) for y in (-12, 0)) + P("M-4 -18Q6 -34 20 -14Z", "#c98a35", 1.6) + C(-32, -3, 2.8, INK) + "</g>"
+    return (P("M-74 -4H74V14H-74Z", MIZU) + nami(4, -62, 7, "#f8fbfa") + '<g transform="translate(0 -46) rotate(-34)">' + P("M-44 0Q-20 -28 18 -14Q30 -10 34 -4L54 -20Q50 0 56 18L34 6Q14 24 -14 18Q-36 12 -44 0Z", "#e0a94a", 2) + P("M-24 -13Q-14 0 -22 14", w=2) + "".join(P(f"M{x} {y}q7 5 0 11", w=1.6, st="#a4702c") for x in (-10, 2, 14) for y in (-12, 0)) + P("M-4 -18Q6 -34 20 -14Z", "#c98a35", 1.6) + C(-32, -3, 2.8, INK) + "</g>"
             + P("M-18 -14q-10 -8 -18 -6M22 -12q8 -10 18 -8M-6 -12v-8", w=2.6, st="#7fa39e") + yuge((-58, -14), (62, -14)))
 
 
@@ -202,7 +202,7 @@ def _chochin():
 
 
 def _yuzutsu():   # 湯筒でゆでる卵
-    return yuge((-34, -40), (34, -40)) + P("M0 -104V-66", w=2.4, st="#a4512f") + P("M-20 -30Q-24 -52 0 -68Q24 -52 20 -30Q0 -12 -20 -30Z", "#f2e8d0", 1.4) + tama(((-9, -34), (9, -34), (0, -46)), SHIRO) + P("M-20 -34Q0 -20 20 -34M-19 -46Q0 -34 19 -46M-10 -60L12 -22M10 -60L-12 -22", w=1.2, st="#a4512f") + P("M-48 12V-14H48V12Z", "#a39c8a") + P("M-54 -14H54V-22H-54Z", "#b9b19d") + P("M-20 -14V12M16 -14V12M-48 0H48", w=1.2) + O(0, -22, 32, 5, "#dfeae6", 1.4)
+    return yuge((-34, -40), (34, -40)) + P("M0 -104V-66", w=2.4, st="#a4512f") + P("M-20 -30Q-24 -52 0 -68Q24 -52 20 -30Q0 -12 -20 -30Z", "#e6e9e8", 1.4) + tama(((-9, -34), (9, -34), (0, -46)), SHIRO) + P("M-20 -34Q0 -20 20 -34M-19 -46Q0 -34 19 -46M-10 -60L12 -22M10 -60L-12 -22", w=1.2, st="#a4512f") + P("M-48 12V-14H48V12Z", "#a39c8a") + P("M-54 -14H54V-22H-54Z", "#b9b19d") + P("M-20 -14V12M16 -14V12M-48 0H48", w=1.2) + O(0, -22, 32, 5, "#dfeae6", 1.4)
 
 
 def _juhyo():
@@ -227,7 +227,7 @@ def _yuki(*p):
 
 def _takeakari():   # 川につるした、竹の丸い灯籠
     k = lambda x, y, r: C(x, y, r * 1.5, "#f8e3ad") + C(x, y, r, "#f3b85e", 1.8) + P(f"M{x - r} {y}Q{x} {y - r * .7:.0f} {x + r} {y}M{x - r} {y}Q{x} {y + r * .7:.0f} {x + r} {y}M{x} {y - r}Q{x - r * .8:.0f} {y} {x} {y + r}M{x} {y - r}Q{x + r * .8:.0f} {y} {x} {y + r}", w=1.8, st="#7a5a2c") + P(f"M{x} {y - r}V-98", w=1.6)
-    return P("M-78 -98Q0 -90 78 -98", w=2.6) + k(-38, -52, 17) + k(2, -36, 22) + k(42, -58, 15) + P("M-80 -2H80V14H-80Z", MIZU) + nami(5, -70, 8, "#fffaf0") + P("M-10 2h22M-44 9h14M36 9h14", w=3, st="#f3c878")
+    return P("M-78 -98Q0 -90 78 -98", w=2.6) + k(-38, -52, 17) + k(2, -36, 22) + k(42, -58, 15) + P("M-80 -2H80V14H-80Z", MIZU) + nami(5, -70, 8, "#f8fbfa") + P("M-10 2h22M-44 9h14M36 9h14", w=3, st="#f3c878")
 
 
 def _korito():   # 氷の灯ろう
@@ -250,7 +250,7 @@ def _sennin():   # 川の、大きな露天風呂
 
 def _hanabi():
     import math
-    return "".join("".join(P(f"M{x + r * .3 * math.cos(i * math.pi / 7):.1f} {y + r * .3 * math.sin(i * math.pi / 7):.1f}L{x + r * math.cos(i * math.pi / 7):.1f} {y + r * math.sin(i * math.pi / 7):.1f}", w=3, st=c) for i in range(14)) + C(x, y, r * .13, c) for x, y, r, c in ((-24, -70, 32, "#c9785a"), (34, -78, 25, "#d9a441"), (52, -34, 14, "#7f9aa0"))) + P("M-80 -12H80V14H-80Z", MIZU) + nami(-2, -72, 4, "#fffaf0") + nami(6, -10, 4, "#fffaf0") + P("M-30 -4h10M30 2h12", w=3, st="#e2a98f")
+    return "".join("".join(P(f"M{x + r * .3 * math.cos(i * math.pi / 7):.1f} {y + r * .3 * math.sin(i * math.pi / 7):.1f}L{x + r * math.cos(i * math.pi / 7):.1f} {y + r * math.sin(i * math.pi / 7):.1f}", w=3, st=c) for i in range(14)) + C(x, y, r * .13, c) for x, y, r, c in ((-24, -70, 32, "#c9785a"), (34, -78, 25, "#d9a441"), (52, -34, 14, "#7f9aa0"))) + P("M-80 -12H80V14H-80Z", MIZU) + nami(-2, -72, 4, "#f8fbfa") + nami(6, -10, 4, "#f8fbfa") + P("M-30 -4h10M30 2h12", w=3, st="#e2a98f")
 
 
 def _yokan():   # 冬の水ようかん
@@ -267,13 +267,13 @@ def _ume():   # 熱海梅園。湯河原の枝とちがい、木を1本、引い
     hana = ((-50, -66), (-30, -90), (4, -96), (30, -80), (50, -60), (-14, -66), (16, -58), (-60, -40), (58, -42), (-36, -52), (38, -46), (-4, -80))
     return (P("M-78 12Q-40 0 0 4T78 12Z", "#b9b68a", 2) + P("M-9 6Q-4 -18 -12 -34L-40 -56L-36 -60L-8 -42L-2 -72L4 -72L4 -42L38 -62L42 -57L10 -30Q8 -12 12 6Z", "#6d5a42", 2)
             + "".join(C(x, y, r, "#eebfc2" if i % 2 else "#e39da6", 1.4) for i, (x, y, r) in enumerate(fusa))
-            + "".join(C(x, y, 5.4, "#fbf7ee", 1) + C(x, y, 1.8, "#c89a2e") for x, y in hana))
+            + "".join(C(x, y, 5.4, "#f5f8f7", 1) + C(x, y, 1.8, "#c89a2e") for x, y in hana))
 
 
 def _hanaboro():   # 雲仙の、霧氷をイメージした灯り。白い枝の木に、灯りが3つ
     ki = "M-5 34L-3 -6L-34 -34M-3 -6L-6 -40L-24 -66M-6 -40L10 -72M0 6L32 -22L30 -50M32 -22L54 -34M-19 -20L-44 -18M4 34L3 4"
-    return (P("M-78 34Q-30 24 6 28T78 34Z", "#f3f1ea", 2) + "".join(C(x, y, 17, "#f3dfae", 0) for x, y in ((-34, -34), (10, -72), (32, -22)))
-            + f'<path d="{ki}" fill="none" stroke="#4a3c2c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="{ki}" fill="none" stroke="#fbf9f3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    return (P("M-78 34Q-30 24 6 28T78 34Z", "#eff2f1", 2) + "".join(C(x, y, 17, "#f3dfae", 0) for x, y in ((-34, -34), (10, -72), (32, -22)))
+            + f'<path d="{ki}" fill="none" stroke="#4a3c2c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="{ki}" fill="none" stroke="#f7faf9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
             + "".join(C(x, y, 6, "#e0a94a", 1.6) for x, y in ((-34, -34), (10, -72), (32, -22))))
 
 

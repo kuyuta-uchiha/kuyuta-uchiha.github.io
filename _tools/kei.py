@@ -12,8 +12,8 @@ import mono2
 import mono3
 import yori
 
-YU = {"hai": ("#dcdad3", "#aeaba1"), "shiro": ("#f4f2e8", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
-      "midori": ("#c6dfca", "#78a78b"), "sumi": ("#dfe9e4", "#a9c1bb"), "": ("#ece6d6", "#cbc3ae")}
+YU = {"hai": ("#d8dbda", "#aeaba1"), "shiro": ("#f0f3f2", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
+      "midori": ("#c6dfca", "#78a78b"), "sumi": ("#dfe9e4", "#a9c1bb"), "": ("#e4e7e6", "#cbc3ae")}
 INK = "#2b2118"
 
 
@@ -36,15 +36,15 @@ class E:
     def sora(s, a="", b=""):
         s.o.clear()
         if not a:
-            a, b = s.r.choice((("#f6eddd", "#e3d4ba"), ("#f3eee2", "#cdd3cd"), ("#f7e6d2", "#dfc0a4"), ("#f5efdf", "#d7d3bd")))
+            a, b = s.r.choice((("#ecefee", "#e3d4ba"), ("#ecefee", "#cdd3cd"), ("#e7eae9", "#dfc0a4"), ("#edf0ef", "#d7d3bd")))
         s.o.append(f'<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{b}"/><stop offset=".55" stop-color="{a}"/></linearGradient>'
                    f'<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{YU[s.yu][0]}"/><stop offset="1" stop-color="{YU[s.yu][1]}"/></linearGradient>'
-                   '<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eddd" stop-opacity="0"/><stop offset="1" stop-color="#f6eddd" stop-opacity=".85"/></linearGradient><filter id="b" filterUnits="userSpaceOnUse" x="-40" y="-80" width="480" height="540"><feGaussianBlur stdDeviation="6.5"/></filter></defs>'
+                   '<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecefee" stop-opacity="0"/><stop offset="1" stop-color="#ecefee" stop-opacity=".85"/></linearGradient><filter id="b" filterUnits="userSpaceOnUse" x="-40" y="-80" width="480" height="540"><feGaussianBlur stdDeviation="6.5"/></filter></defs>'
                    '<rect width="400" height="400" fill="url(#s)"/>')
 
     def hi(s, x, y, r=26):
         if not s.tsuki_nashi:
-            s.c(x, y, r, "#fbf5e9")
+            s.c(x, y, r, "#f3f6f5")
 
     def kiri(s, y, h=46):
         s.o.append(f'<rect y="{_f(y)}" width="400" height="{_f(h)}" fill="url(#k)"/>')
@@ -69,7 +69,7 @@ class E:
             top = [(a, b) for a, b in q if b < t + yuki]
             if len(top) > 3:
                 sita = [(a, b + (t + yuki - b) * (.55 if i % 2 else 1)) for i, (a, b) in enumerate(top[::3])][::-1]
-                s.p("M" + "L".join(f"{_f(a)} {_f(b)}" for a, b in top + sita) + "Z", "#fbf7ee")
+                s.p("M" + "L".join(f"{_f(a)} {_f(b)}" for a, b in top + sita) + "Z", "#f5f8f7")
         if sen:
             s.p(d, "none", INK, sen, .55)
         return q
@@ -104,25 +104,25 @@ class E:
             a, b = x + dx * m, y + h * dy
             s.p(f"M{_f(a - w / 2)} {_f(b + 5)}q{_f(w * .1)} -13 {_f(w * .34)} -10q{_f(w * .2)} -9 {_f(w * .36)} 0q{_f(w * .22)} 0 {_f(w * .3)} 10Z", "#3f4638")
 
-    def nami(s, y0, y1, n, st="#fbf7ee", op=.75):
+    def nami(s, y0, y1, n, st="#f5f8f7", op=.75):
         for _ in range(n):
             y = s.r.uniform(y0, y1)
             x, w = s.r.uniform(-10, 370), s.r.uniform(22, 70)
             s.p(f"M{_f(x)} {_f(y)}q{_f(w / 4)} -4 {_f(w / 2)} 0t{_f(w / 2)} 0", "none", st, 1.8, op)
 
     def taki(s, x, y0, y1, w=20):
-        s.p(f"M{_f(x - w * .4)} {_f(y0)}L{_f(x + w * .4)} {_f(y0)}Q{_f(x + w * .7)} {_f((y0 + y1) / 2)} {_f(x + w * .8)} {_f(y1)}L{_f(x - w * .8)} {_f(y1)}Q{_f(x - w * .6)} {_f((y0 + y1) / 2)} {_f(x - w * .4)} {_f(y0)}Z", "#fbf7ee")
+        s.p(f"M{_f(x - w * .4)} {_f(y0)}L{_f(x + w * .4)} {_f(y0)}Q{_f(x + w * .7)} {_f((y0 + y1) / 2)} {_f(x + w * .8)} {_f(y1)}L{_f(x - w * .8)} {_f(y1)}Q{_f(x - w * .6)} {_f((y0 + y1) / 2)} {_f(x - w * .4)} {_f(y0)}Z", "#f5f8f7")
         for i in (-.3, .05, .4):
             s.p(f"M{_f(x + w * i * .7)} {_f(y0 + 8 + 10 * abs(i))}Q{_f(x + w * i)} {_f((y0 + y1) / 2)} {_f(x + w * i * 1.4)} {_f(y1 - 14)}", "none", "#a9b3ad", 1.6, .8)
         for i in range(5):
-            s.c(x + (i - 2) * w * .5, y1 + s.r.uniform(-3, 4), w * .34, "#fbf7ee", .85)
+            s.c(x + (i - 2) * w * .5, y1 + s.r.uniform(-3, 4), w * .34, "#f5f8f7", .85)
 
     def kawa(s, x0, y0, x1, y1, w0, w1, m=40, fill="#d3dcd6"):
         """奥から手前へ、広がりながら曲がる川。"""
         a = (y0 + y1) / 2
         s.p(f"M{_f(x0 - w0)} {_f(y0)}C{_f(x0 - w0 + m)} {_f(a)} {_f(x1 - w1 - m)} {_f(a)} {_f(x1 - w1)} {_f(y1)}L{_f(x1 + w1)} {_f(y1)}C{_f(x1 + w1 - m * .6)} {_f(a)} {_f(x0 + w0 + m)} {_f(a)} {_f(x0 + w0)} {_f(y0)}Z", fill)
 
-    def ie(s, x, y, w, h, yane="#4a4034", kabe="#e9dcc4", akari=1):
+    def ie(s, x, y, w, h, yane="#4a4034", kabe="#dbdedd", akari=1):
         """切妻の家。"""
         s.p(f"M{_f(x)} {_f(y)}v{_f(-h)}h{_f(w)}v{_f(h)}Z", kabe)
         s.p(f"M{_f(x - w * .13)} {_f(y - h + 1)}L{_f(x + w * .14)} {_f(y - h - w * .3)}H{_f(x + w * .86)}L{_f(x + w * 1.13)} {_f(y - h + 1)}Z", yane)
@@ -146,7 +146,7 @@ class E:
         a = s.r.choice((-1, 1))
         d = f"M{_f(x)} {_f(y)}c{_f(9 * a)} {_f(-h * .13)} {_f(9 * a)} {_f(-h * .2)} 0 {_f(-h * .33)}s{_f(-9 * a)} {_f(-h * .2)} 0 {_f(-h * .33)}s{_f(8 * a)} {_f(-h * .18)} {_f(3 * a)} {_f(-h * .3)}"
         s.p(d, "none", INK, 4.4, .5)   # 湯けむりは、線画と同じ細い波の線。ぼかさない
-        s.p(d, "none", "#fffaf0", 2.6)
+        s.p(d, "none", "#f8fbfa", 2.6)
 
     def yubune(s, y=316):
         """手前の湯船。ふちと、湯の色と、波。"""
@@ -155,7 +155,7 @@ class E:
         s.p(f"M-10 {y + 13}Q200 {y - 13} 410 {y + 13}V410H-10Z", "url(#y)")
         s.p(f"M-10 {y + 13}Q200 {y - 13} 410 {y + 13}", "none", INK, 1.6, .7)
         for dx, dy, w in ((-52, 32, 74), (28, 44, 92), (-14, 60, 58)):
-            s.p(f"M{_f(200 + dx - w / 2)} {y + dy}q{_f(w / 4)} -5 {_f(w / 2)} 0t{_f(w / 2)} 0", "none", "#fffdf6", 2.4, .85)
+            s.p(f"M{_f(200 + dx - w / 2)} {y + dy}q{_f(w / 4)} -5 {_f(w / 2)} 0t{_f(w / 2)} 0", "none", "#fbfefd", 2.4, .85)
         for x in (104, 206, 300):
             s.r.uniform(-16, 16), s.r.uniform(80, 120), s.r.choice((-1, 1))   # 手前の湯けむりは、主役の体にかぶるので描かない。ほかの絵の並びを変えないよう、数だけ引く
 
@@ -176,7 +176,7 @@ def umi(g, a):
         g.nami(214, 222, 4)
     if "awa" in a:
         for x, y, r in ((112, 246, 5), (124, 236, 3.4), (102, 232, 2.6), (134, 250, 3), (118, 224, 2)):
-            g.c(x, y, r, "none", .95, "#fffdf6", 1.6)
+            g.c(x, y, r, "none", .95, "#fbfefd", 1.6)
     if "matsu" in a:
         g.p("M-10 252Q90 214 200 246T410 262V410H-10Z", "#e2d2b2")
         g.p("M-10 276Q110 244 230 272T410 284", "none", "#c8b48e", 1.8)
@@ -199,7 +199,7 @@ def umi(g, a):
         g.kemuri(398, 196, 80, .9, 12)
         for x, y, z in ((150, 262, 1), (214, 240, .7)):
             g.p(f"M{x} {y}q{30 * z} {9 * z} {62 * z} 0l{-9 * z} {13 * z}h{-44 * z}Z", "#5b4630", INK, 1.2)
-            g.p(f"M{x + 31 * z} {y + 2}v{-46 * z}M{x + 33 * z} {y - 42 * z}h{20 * z}v{32 * z}h{-20 * z}Z", "#f3e8d2", INK, 1.4)
+            g.p(f"M{x + 31 * z} {y + 2}v{-46 * z}M{x + 33 * z} {y - 42 * z}h{20 * z}v{32 * z}h{-20 * z}Z", "#e7eae9", INK, 1.4)
     if "yama" in a:
         g.yama([(-20, 200), (40, 168), (96, 196), (140, 226), (160, 330)], "#6d6a58", 400, .5)
 
@@ -238,7 +238,7 @@ def tani(g, a):
     g.kiri(190, 60)
     if "taki" in a:
         g.taki(204, 158, 252, 18)
-    g.kawa(204, 246, 196, 330, 12, 74, 26, "#7fb3bd" if "ao" in a else "#f1efe4" if "shiro" in a else "#d3dcd6")
+    g.kawa(204, 246, 196, 330, 12, 74, 26, "#7fb3bd" if "ao" in a else "#ecefee" if "shiro" in a else "#d3dcd6")
     g.nami(268, 304, 6)
     L = [(-20, 70 if k else 120), (54, 88 if k else 150), (104, 104 if k else 186), (134, 200), (150, 262), (120, 320)]
     R = [(420, 62 if k else 112), (346, 82 if k else 146), (300, 112 if k else 188), (268, 206), (256, 262), (288, 320)]
@@ -259,7 +259,7 @@ def tani(g, a):
             g.maru(x, y, g.r.uniform(8, 14), g.r.choice(("#b5673a", "#c98a45", "#a4512f", "#d2a45c", "#8d6a3c")))
     if "yuki" in a:
         for _ in range(60):
-            g.c(g.r.uniform(10, 390), g.r.uniform(30, 290), g.r.uniform(1.8, 4), "#fffdf6", .95)
+            g.c(g.r.uniform(10, 390), g.r.uniform(30, 290), g.r.uniform(1.8, 4), "#fbfefd", .95)
     if "tsurara" in a:   # 上の岩から下がる、氷柱
         g.p("M-10 -10H410V40Q360 62 300 40Q240 24 190 44T70 46Q30 60 -10 44Z", "#6f6a58")
         for i in range(17):
@@ -280,7 +280,7 @@ def tani(g, a):
         g.p("M-10 250Q90 236 210 246T410 252V340H-10Z", "#8b8473", INK, 1.4)
         for x, y, w, h in ((92, 266, 58, 11), (206, 262, 44, 9), (304, 268, 56, 12), (62, 296, 52, 13), (172, 294, 48, 13), (276, 300, 50, 13), (366, 298, 40, 12)):
             g.o.append(f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{h}" fill="#dcebe4" stroke="{INK}" stroke-width="1.6"/>')
-            g.p(f"M{x - w * .5} {y}q{_f(w * .25)} -4 {_f(w * .5)} 0t{_f(w * .5)} 0", "none", "#fffdf6", 1.8, .9)
+            g.p(f"M{x - w * .5} {y}q{_f(w * .25)} -4 {_f(w * .5)} 0t{_f(w * .5)} 0", "none", "#fbfefd", 1.8, .9)
         for x, y in ((92, 262), (206, 256), (304, 262), (172, 290)):
             g.kemuri(x, y, 78, .75, 17)
     if "yuge" in a:
@@ -311,7 +311,7 @@ def tani(g, a):
         d = "M268 176"
         for i in range(12):
             d += "l-6 0l0 10" if i % 1 == 0 else ""
-        g.p(d, "none", "#efe3cb", 3)
+        g.p(d, "none", "#e2e5e4", 3)
 
 
 def takiba(g, a):
@@ -324,7 +324,7 @@ def takiba(g, a):
         g.p("M92 170Q200 156 310 168L330 268Q200 286 74 268Z", "#5e5848")
         for i in range(8):
             x = 104 + i * 27
-            g.p(f"M{x} {166 + abs(i - 3.5)}q{g.r.randint(-9, 9)} 46 {_f((i - 3.5) * 5)} 104", "none", "#fbf7ee", g.r.choice((5, 8, 11)), .95)
+            g.p(f"M{x} {166 + abs(i - 3.5)}q{g.r.randint(-9, 9)} 46 {_f((i - 3.5) * 5)} 104", "none", "#f5f8f7", g.r.choice((5, 8, 11)), .95)
     elif "san" in a:
         g.yama([(-20, 132), (70, 124), (150, 136), (196, 150), (240, 136), (330, 122), (420, 134)], "#77715e", 330, .5, 1.3)
         for x, y0, y1, w in ((200, 144, 180, 22), (194, 188, 222, 32), (202, 230, 268, 42)):
@@ -339,7 +339,7 @@ def takiba(g, a):
         g.p("M96 120Q200 104 304 118L330 270Q200 286 70 270Z", "#3f3a31", INK, 1.4)
         for i in range(15):
             x = 106 + i * 14
-            g.p(f"M{x} {_f(122 - 6 * math.sin(math.pi * i / 14))}q{g.r.randint(-8, 8)} 70 {_f((i - 7) * 3)} 146", "none", "#fbf7ee", g.r.choice((2.4, 4, 6)), .92)
+            g.p(f"M{x} {_f(122 - 6 * math.sin(math.pi * i / 14))}q{g.r.randint(-8, 8)} 70 {_f((i - 7) * 3)} 146", "none", "#f5f8f7", g.r.choice((2.4, 4, 6)), .92)
     if "ao" in a:
         g.p("M184 118H208Q216 190 214 262H178Q178 190 184 118Z", "#8fcbd0", op=.55)
     w = "#93cdd2" if "ao" in a else "#cdd8d2"
@@ -358,7 +358,7 @@ def takiba(g, a):
                 x = 400 - x if m else x
                 k = g.r.uniform(9, 15)
                 g.p(f"M{_f(x)} {_f(y + k * 1.5)}v{_f(-k)}", "none", INK, 2)
-                c = g.r.choice(("#f6ebe4", "#e9bfb8", "#d99a97", "#f3dcd6"))
+                c = g.r.choice(("#ecefee", "#e9bfb8", "#d99a97", "#f3dcd6"))
                 for dx, dy in ((-.5, .1), (.5, .1), (0, -.45), (0, .2)):
                     g.c(x + dx * k, y + dy * k, k * .55, c)
         return
@@ -392,7 +392,7 @@ def kazan(g, a):
                 w = g.r.uniform(40, 78)
                 d += f"q{_f(w / 2)} {_f(-g.r.uniform(16, 30))} {_f(w)} 0"
                 x += w
-            g.p(d + "V340H-20Z", "#fbf6ea", op=o)
+            g.p(d + "V340H-20Z", "#f4f7f6", op=o)
     elif "uma" in a:
         g.p("M-10 246Q110 224 220 244T410 240V410H-10Z", "#a9a17c")
         g.p("M150 258q42 -9 92 0q-44 12 -92 0Z", "#cfdad4")
@@ -440,13 +440,13 @@ def yama(g, a):
             g.kemuri(x + w * .5, y - w * .8, 40, .8, 9)
     else:
         q = [(-20, 246), (100, 232), (200, 250), (300, 234), (420, 244)]
-        g.yama(q, "#ece4d3" if y else "#6a6452", 340, .3)
+        g.yama(q, "#e3e6e5" if y else "#6a6452", 340, .3)
         g.mori(0, 26, (28, 60), (0, 400), "#54503f" if y else "#3f3d30", lambda x: 262 + 10 * math.sin(x / 40))
         if y:
             for _ in range(34):
-                g.c(g.r.uniform(20, 380), g.r.uniform(40, 270), g.r.uniform(1.6, 3.4), "#fffdf6", .95)
+                g.c(g.r.uniform(20, 380), g.r.uniform(40, 270), g.r.uniform(1.6, 3.4), "#fbfefd", .95)
     if "gerende" in a:   # 雪の斜面と、すべった跡
-        g.p("M182 150Q196 136 214 148Q236 200 300 236Q340 256 352 292H52Q70 250 116 228Q160 200 182 150Z", "#fbf7ee")
+        g.p("M182 150Q196 136 214 148Q236 200 300 236Q340 256 352 292H52Q70 250 116 228Q160 200 182 150Z", "#f5f8f7")
         for d in ("M196 152q22 16 4 36t10 36t-26 60", "M202 152q-16 22 14 40t18 34t30 56"):
             g.p(d, "none", "#b3c0c0", 2.2)
         g.p("M96 262L188 148", "none", INK, 1.6)
@@ -470,7 +470,7 @@ def yama(g, a):
         for _ in range(74):
             t = g.r.random() ** .7
             x, y, k = g.r.uniform(-4, 404), 244 + t * 58, 1.6 + t * 3.4
-            c = g.r.choice(("#fbf7ee", "#e8c65c", "#c98fa0", "#fbf7ee"))
+            c = g.r.choice(("#f5f8f7", "#e8c65c", "#c98fa0", "#f5f8f7"))
             g.p(f"M{_f(x)} {_f(y)}v{_f(k * 2.4)}", "none", "#6e7a4c", 1.3)
             for dx, dy in ((-.7, 0), (.7, 0), (0, -.7), (0, .7)):
                 g.c(x + dx * k, y + dy * k, k * .55, c)
@@ -479,7 +479,7 @@ def yama(g, a):
     if "toro" in a:
         for x, y, r_ in ((70, 292, 11), (116, 284, 9), (158, 294, 12), (206, 284, 9), (250, 293, 12), (298, 284, 9), (340, 292, 11)):
             g.c(x, y - 4, r_ * 1.9, "#f6d68c", .4)
-            g.p(f"M{x - r_} {y + 6}q2 {-r_ * 2} {r_} {-r_ * 2}t{r_} {r_ * 2}Z", "#fffaf0", "#b9ad95", 1.2)
+            g.p(f"M{x - r_} {y + 6}q2 {-r_ * 2} {r_} {-r_ * 2}t{r_} {r_ * 2}Z", "#f8fbfa", "#b9ad95", 1.2)
             g.c(x, y - 2, r_ * .42, "#f1b95a")
             g.tomo.append((x, y - 3, r_ * .62, "#f7c96a"))
 
@@ -505,13 +505,13 @@ def kawa(g, a):
                 g.c(x + 9 + i * (w - 18) / 4, y + w * .28, w * .075, ("#6f8355", "#b8543a", "#e3d6a8")[i % 3])
             g.p(f"M{x - 3} {y + 3}L{x + 5} {_f(y - w * .24)}H{x + w - 5}L{x + w + 3} {y + 3}Z", c, INK, 1.2)
             for i in (1, 3):
-                g.p(f"M{_f(x + i * w / 5)} {_f(y - w * .24)}L{_f(x - 1 + i * w / 5)} {y + 3}h{_f(w / 5)}L{_f(x + (i + 1) * w / 5)} {_f(y - w * .24)}Z", "#f3e8d2")
+                g.p(f"M{_f(x + i * w / 5)} {_f(y - w * .24)}L{_f(x - 1 + i * w / 5)} {y + 3}h{_f(w / 5)}L{_f(x + (i + 1) * w / 5)} {_f(y - w * .24)}Z", "#e7eae9")
     elif "hiroi" in a:   # 木を置かず、川を広く
         g.p("M-10 262Q110 236 203 240T410 262V340H-10Z", "#c3d5d1")
         g.nami(250, 300, 14)
     elif "ganiyu" in a:   # 橋の下の、川の中の湯
         g.p("M96 276Q104 256 150 256T206 276Q198 296 150 296T96 276Z", "#8d8371", INK, 1.6)
-        g.p("M108 275Q116 263 150 263T194 275Q186 287 150 287T108 275Z", "#e6e2cf", INK, 1.2)
+        g.p("M108 275Q116 263 150 263T194 275Q186 287 150 287T108 275Z", "#dfe2e1", INK, 1.2)
         for x in (130, 150, 170):
             g.kemuri(x, 270, 54, .8, 11)
         for x, y, r in ((44, 236, 20), (76, 246, 15), (338, 238, 21), (372, 248, 17)):
@@ -594,7 +594,7 @@ def machi(g, a):
         g.hi(206, 86, 24)
     if y_:
         for _ in range(16):
-            g.c(g.r.uniform(30, 370), g.r.uniform(24, 130), g.r.uniform(1, 2.2), "#fbf5e9", .8)
+            g.c(g.r.uniform(30, 370), g.r.uniform(24, 130), g.r.uniform(1, 2.2), "#f3f6f5", .8)
     g.yama(g.ne(150, 18, 4), "#6f6454" if y_ else "#b9ac92", 320, .5)
     g.yama(g.ne(180, 12, 5), "#574d40" if y_ else "#8f856f", 320, .5)
     if "kajuen" in a:   # 果樹園の丘
@@ -633,7 +633,7 @@ def machi(g, a):
             g.p(f"M{_f(182 - t * 98)} {_f(206 + t * 118)}H{_f(224 + t * 92)}", "none", "#a8956f", 1.3)
         for x in (-.55, -.2, .2, .55):
             g.p(f"M{_f(203 + x * 34)} 202L{_f(200 + x * 226)} 330", "none", "#a8956f", 1.3)
-    kabe = "#b8a586" if y_ else "#e9dcc4"
+    kabe = "#b8a586" if y_ else "#dbdedd"
     yane = "#2f2821" if y_ else "#4a4034"
     if set(a) & {"yuya", "nikai", "karahafu", "kajuen"}:   # つきあたりに湯屋か丘。家なみは両わきの手前だけ
         if "kajuen" not in a:
@@ -702,7 +702,7 @@ def kaku(slug, v, chiisai=False):
     if "yoru" in a and k != "machi":
         g.sora("#9a8d7f", "#4d4238")
         for _ in range(26):
-            g.c(g.r.uniform(20, 380), g.r.uniform(16, 130), g.r.uniform(1, 2.2), "#fbf5e9", .85)
+            g.c(g.r.uniform(20, 380), g.r.uniform(16, 130), g.r.uniform(1, 2.2), "#f3f6f5", .85)
     elif m in ("hoshi", "hanabi"):   # 夜空
         g.sora("#9a8d7f", "#4d4238")   # 紺は浮くので、うすい墨色の夜
         g.tsuki_nashi = m == "hanabi"

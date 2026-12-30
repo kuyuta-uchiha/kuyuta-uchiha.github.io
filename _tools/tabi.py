@@ -506,7 +506,7 @@ def _narabe(yz, x, k, v, ko, nue):
             wh = re.search(r'width="\d+" height="\d+"', ko[fig[0]])[0]
             import akari
             pic = f'<div class="tb-yoru-e"><i class="tb-yoru-g"><img src="{src}" alt="" {wh} loading="lazy" decoding="async">{akari.svg(k)}</i><span>{cap}</span></div>'
-        o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
+        o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}{" aki" if "秋" in y.get("lab", "") else " haru" if "春" in y.get("lab", "") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
                  + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else _tsuki(y, k, v))}</section>")
     if _kashi(yz, k):
         o.append(_kashi(yz, k))
