@@ -284,3 +284,21 @@ main.tabi .yu .tb-iro.hi{bottom:88px;}
 .tb-tobira .onsen-fig img:is([src*="-hakone."],[src*="-dokusawa."],[src*="-ginzan."],[src*="-shibu."],[src*="-beppu."],[src*="-takeo."],[src*="-hijiori."]){opacity:.87;}
 /* 左右が四角く切れて見える絵は、はしをうすく消す */
 .tb-tobira .onsen-fig img:is([src*="-shibu."],[src*="-yuhira."],[src*="-sujiyu."],[src*="-awara."],[src*="-namari."],[src*="-ginzan."],[src*="-kinosaki."]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+/* 日帰りで貸切にできるお湯（_tools/kashikiri.json） */
+.tb-kashi ul{list-style:none;margin:0;padding:0;}
+.tb-kashi-yu li{scroll-margin-top:90px;padding:40px 0 31px;border-top:1px solid rgba(28,16,8,.2);}
+.tb-kashi-yu li:last-child{border-bottom:1px solid rgba(28,16,8,.2);}
+.tabi .tb-kashi h3{font-size:18px;font-weight:500;line-height:1.6;letter-spacing:.04em;margin:0 0 14px;padding:0;border:0;color:#1c1008;}
+.tb-kashi h3 small{font-size:15px;font-weight:400;letter-spacing:.08em;color:#5a3e1a;margin-left:14px;white-space:nowrap;}
+.tb-kashi li p{font-size:18px;line-height:2;margin:0 0 18px;}
+.tb-kashi dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 9px;font-size:16px;line-height:1.9;}
+.tb-kashi dt{color:#5a3e1a;}
+.tb-kashi dd{margin:0;}
+.tb-kashi li a{display:inline-block;padding:9px 0;font-size:16px;line-height:1.7;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
+.tb-s.tb-kashi>p.tb-kotowari{font-weight:400;}
+.tabi .tb-kashi .tb-haya{margin:0 0 44px;}
+.tb-haya a span{display:inline-block;}
+.tb-kashi .tb-haya a{font-size:18px;padding:6px 0;line-height:1.8;}
+.tb-ka{display:inline-block;}
+.tb-kashi .tb-haya a{text-decoration:none;}
+.tb-haya a span:last-child{text-decoration:underline;text-underline-offset:4px;}

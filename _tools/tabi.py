@@ -198,6 +198,21 @@ def michi(v):
     return f'<ol class="tb-michi">{out}</ol>'
 
 
+def _kashi(yz, k):
+    """日帰りで貸切にできるお湯（_tools/kashikiri.json にある町だけ）"""
+    d = json.loads(yz.read("_tools/kashikiri.json")).get(k)
+    if not d:
+        return ""
+    e = html.escape
+    ka = lambda t: re.sub(r"（[^）]*）。?", lambda m: f'<span class="tb-ka">{m[0]}</span>', e(t))   # かっこの中を、ことばの途中で折らない
+    ban = {y["n"]: i for i, y in enumerate(d["yu"], 1)}
+    haya = "".join(f'<li><a href="#kashi-{ban[n]}"><span>{e(t)}、</span><span>{e(n)}</span></a></li>' for t, n in d["haya"])
+    li = "".join(f'<li id="kashi-{ban[y["n"]]}"><h3>{e(y["n"])}<small>{e(y["b"])}</small></h3><p>{e(y["t"])}</p><dl><dt>お湯</dt><dd>{ka(y["y"])}</dd><dt>料金</dt><dd>{ka(y["r"])}</dd><dt>予約</dt><dd>{e(y["p"])}</dd></dl>'
+                 f'<a href="{e(y["u"])}" target="_blank" rel="noopener">{e(y["n"])}の公式の案内</a></li>' for y in d["yu"])
+    return ('<section class="tb-s tb-kashi" id="kashikiri"><p class="tb-l">日帰りで、貸切</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in d["midashi"])
+            + f'</h2><ul class="tb-haya">{haya}</ul><ul class="tb-kashi-yu">{li}</ul><p class="tb-kotowari">料金と時間は、{e(d["hi"])}に施設の公式の案内で確かめました。変わることがあるので、出かける前にもご確認ください。</p></section>')
+
+
 def _tsugi(yz, d, xs):
     """ページの終わりの「つぎの一湯」。同じ泉質で、別の地方の温泉地を1つ。どのページからも1回ずつ選ばれるように、離して選ぶ。"""
     out, tsukatta = {}, {}
@@ -492,6 +507,8 @@ def _narabe(yz, x, k, v, ko, nue):
             pic = f'<div class="tb-yoru-e"><i class="tb-yoru-g"><img src="{src}" alt="" {wh} loading="lazy" decoding="async">{akari.svg(k)}</i><span>{cap}</span></div>'
         o.append(f'<section class="tb-yoru{" e" if pic else ""}{" asa" if y.get("lab") else ""}"><div class="tb-s"><p class="tb-l">{e(y.get("lab") or "日が暮れたら")}</p><h2>' + "<br>".join(f'<span class="tb-n">{e(c)}</span>' for c in y["midashi"])
                  + f"</h2>{_dan(yz, y['bun'])}</div>{pic or ('' if y.get('lab') else _tsuki(y, k, v))}</section>")
+    if _kashi(yz, k):
+        o.append(_kashi(yz, k))
     if ato["visit"]:
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
     o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + _chui(x) + "</section>")
