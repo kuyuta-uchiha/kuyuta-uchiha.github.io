@@ -4,11 +4,11 @@
 .sq-card p,.sq-card ul{margin:0;padding:0;}
 .sq-card .sq-label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(28,16,8,.12);color:#1c1008;line-height:1.5;}
 .sq-card .sq-label b{font-size:23px;font-weight:700;letter-spacing:2px;}
-.sq-card .sq-label span{font-size:15px;letter-spacing:4px;color:#5a3e1a;}
-.sq-card .sq-none{font-size:15px;line-height:1.8;color:#5a3e1a;margin:0 0 22px;}
+.sq-card .sq-label span{font-size:15px;letter-spacing:4px;color:#403d3a;}
+.sq-card .sq-none{font-size:15px;line-height:1.8;color:#403d3a;margin:0 0 22px;}
 .sq-card .sq-none span{letter-spacing:2px;margin-right:10px;}
 .sq-card .sq-row{margin:0 0 22px;}
-.sq-card .sq-k{display:block;font-size:15px;color:#5a3e1a;letter-spacing:2px;line-height:1.6;margin-bottom:6px;}
+.sq-card .sq-k{display:block;font-size:15px;color:#403d3a;letter-spacing:2px;line-height:1.6;margin-bottom:6px;}
 .sq-card .sq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;list-style:none;}
 .sq-card .sq-chips li{margin:0;padding:0;list-style:none;}
 .sq-card .sq-chips li::before{content:none;}
@@ -17,14 +17,14 @@
 .sq-card .sq-v small{font-size:17px;font-weight:700;margin-left:2px;}
 .sq-card .sq-v{word-spacing:6px;}
 .sq-card .sq-v a{font-size:17px;font-weight:700;color:#1c1008;margin-left:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;}
-.sq-card .sq-n{display:block;font-size:15px;line-height:1.7;color:#5a3e1a;}
+.sq-card .sq-n{display:block;font-size:15px;line-height:1.7;color:#403d3a;}
 .sq-card .sq-scale{margin:12px 0 0;}
 .sq-card .sq-scale .seg{display:flex;gap:3px;height:8px;}
 .sq-card .sq-scale .seg i{display:block;background:rgba(28,16,8,.14);}
 .sq-card .sq-scale .seg i.on{background:#1c1008;}
 .sq-card .sq-scale .lbs{position:relative;height:24px;margin-top:4px;}
-.sq-card .sq-scale .lb{position:absolute;top:0;font-size:15px;line-height:1.6;color:#5a3e1a;white-space:nowrap;}
-.sq-card .sq-foot{border-top:1px solid rgba(28,16,8,.12);padding-top:14px;font-size:15px;line-height:1.8;color:#5a3e1a;}
+.sq-card .sq-scale .lb{position:absolute;top:0;font-size:15px;line-height:1.6;color:#403d3a;white-space:nowrap;}
+.sq-card .sq-foot{border-top:1px solid rgba(28,16,8,.12);padding-top:14px;font-size:15px;line-height:1.8;color:#403d3a;}
 .sq-card .sq-foot span{display:block;}
 .sq-card .sq-foot .dt{margin-top:6px;}
 .sq-card .sq-foot a{color:#1c1008;white-space:nowrap;display:inline-block;padding:8px 0 4px;text-decoration:underline;text-underline-offset:4px;}
@@ -33,7 +33,7 @@
 .yu-osu{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:18px;border-top:1px solid rgba(28,16,8,.12);}
 .yu-osu[hidden]{display:none;}
 .yu-osu.hitori{margin:28px 0 44px;padding:20px;border:1.5px solid rgba(28,16,8,.78);background:#fff;}
-.yu-osu p{margin:0;font-size:15px;line-height:1.7;color:#5a3e1a;}
+.yu-osu p{margin:0;font-size:15px;line-height:1.7;color:#403d3a;}
 .yu-osu p b{display:block;margin-bottom:4px;font-size:18px;line-height:1.6;color:#1c1008;}
 .yu-osu p span{display:block;}
 .yu-osu p a{display:table;padding:6px 0;font-size:16px;color:#1c1008;text-decoration:underline;text-underline-offset:4px;}
@@ -64,7 +64,7 @@
 /* 温泉地の絵（題名と湯ふだの間）。黒インクの線画だけ。枠や色は付けない */
 .onsen-fig{margin:8px 0 0;}
 .onsen-fig img{display:block;width:100%;height:auto;}
-.onsen-fig figcaption{margin-top:6px;font-size:15px;line-height:1.6;letter-spacing:2px;color:#5a3e1a;text-align:center;}
+.onsen-fig figcaption{margin-top:6px;font-size:15px;line-height:1.6;letter-spacing:2px;color:#403d3a;text-align:center;}
 .onsen-fig+.sq-card,.onsen-fig~.sq-card{margin-top:24px;}
 /* 泉質データの表の注（2026-12-25）。前は右はしの「備考」の列だった。パソコンでは本文の幅が約380pxなので、3列にすると1行に3〜4文字しか入らない。値の下に小さく置く */
 .art-main .td-note{display:block;margin-top:2px;font-size:15px;font-weight:400;line-height:1.8;color:var(--mist);}

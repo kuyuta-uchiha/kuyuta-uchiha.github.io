@@ -157,7 +157,7 @@ def build(yz):
         ls = links.get(en["url"], [])
         block = ""
         if ls:
-            block = ('<div class="yz-hikaku" style="margin-top:16px;padding:18px 22px;background:#f7f1e8;border-radius:2px;'
+            block = ('<div class="yz-hikaku" style="margin-top:16px;padding:18px 22px;background:#f4f6f5;border-radius:2px;'
                      'font-size:16px;line-height:2;color:#1c1008;">くらべて読む: '
                      + " ／ ".join(f'<a href="{e(u)}" {senshitsu.LINK}>{e(t)}</a>' for t, u in ls) + "</div>")
         senshitsu.put(yz, en["url"], senshitsu.inject(s, "hikaku", block, '<div class="ref-section"'))

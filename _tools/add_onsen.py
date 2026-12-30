@@ -17,7 +17,7 @@ GENERAL = "筋肉や関節の慢性的な痛み・こわばり、冷え性、疲
 REQUIRED = ["slug", "name", "addr", "pref", "region", "type", "type_list", "ph", "temp", "main_ion", "title_feat",
             "lead", "desc", "summary_points", "h2_1", "h3_1", "p1", "p2", "hint", "h3_2", "p3", "p_hist",
             "faqs", "refs", "related", "same_type", "copy"]
-LI = ('        <li><a href="{u}" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid '
+LI = ('        <li><a href="{u}" style="display:inline-block;padding:6px 14px;background:#f4f6f5;border:1px solid '
       'rgba(28,16,8,.25);border-radius:20px;text-decoration:none;color:#1c1008;font-size:15px;">{t}</a></li>\n')
 
 

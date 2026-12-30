@@ -166,15 +166,15 @@ def visit_block(v):
     fs = v.get("photos") or []   # 1枚めは感想の上に大きく、2枚めからは感想の下に2枚ずつ並べる
     fig = lambda f, st="": (f'<figure style="margin:0;{st}"><img src="{e(f["src"])}" alt="{e(f["alt"])}" width="1200" height="800" loading="lazy" '
                             'style="display:block;width:100%;height:auto;border-radius:2px;">'
-                            f'<figcaption style="font-size:15px;line-height:1.7;color:#5a3e1a;margin:8px 0 0;">{e(f["cap"])}</figcaption></figure>')
+                            f'<figcaption style="font-size:15px;line-height:1.7;color:#403d3a;margin:8px 0 0;">{e(f["cap"])}</figcaption></figure>')
     if fs:
         img = fig(fs[0], "margin:18px 0 24px;")
     shita = ('<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 0;">' + "".join(map(fig, fs[1:])) + "</div>") if fs[1:] else ""
     ps = "".join(f'<p style="font-size:17px;line-height:2;color:#1c1008;margin:0 0 10px;">{e(t)}</p>' for t in v["note"])
-    sub = f'<p style="font-size:15px;line-height:1.8;color:#5a3e1a;margin:6px 0 0;">{e(v["sub"])}</p>' if v.get("sub") else ""
-    return ('<div class="yz-visit" style="text-wrap:balance;margin:64px 0 0;padding:24px 26px;background:#f7f1e8;border-radius:12px;">'
+    sub = f'<p style="font-size:15px;line-height:1.8;color:#403d3a;margin:6px 0 0;">{e(v["sub"])}</p>' if v.get("sub") else ""
+    return ('<div class="yz-visit" style="text-wrap:balance;margin:64px 0 0;padding:24px 26px;background:#f4f6f5;border-radius:12px;">'
             '<p style="font-size:18px;font-weight:700;line-height:1.6;color:#1c1008;margin:0 0 4px;">作った人が、行ってきたよ</p>'
-            f'<p style="font-size:15px;line-height:1.8;color:#5a3e1a;margin:0 0 12px;">{e(v["place"])}{"（" + e(v["when"]) + "）" if v.get("when") else ""}</p>'
+            f'<p style="font-size:15px;line-height:1.8;color:#403d3a;margin:0 0 12px;">{e(v["place"])}{"（" + e(v["when"]) + "）" if v.get("when") else ""}</p>'
             f'{img}{ps}{sub}{shita}</div>')
 
 
@@ -251,7 +251,7 @@ def build(yz):
         s = yz.read(url)
         links = " ／ ".join(f'<a href="articles/{it["slug"]}.html" {LINK}>{e(it["name"])}とは</a>' for it in ms) \
             or f'<a href="articles/#senshitsu" {LINK}>泉質の解説を読む</a>'
-        t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f7f1e8;border-radius:2px;'
+        t = inject(s, "sen", '<div class="yz-sen" style="margin-top:56px;padding:18px 22px;background:#f4f6f5;border-radius:2px;'
                    f'font-size:16px;line-height:2;color:#1c1008;">泉質をくわしく: {links}{yomu(s, url)}</div>',
                    "<!--yz:hikaku-->" if "<!--yz:hikaku-->" in s else '<div class="ref-section"')
         t = inject(t, "visit", visit_block(visits[url]) if url in visits else "", '<div class="faq-section"')

@@ -26,12 +26,12 @@
 <style>
 /* ゆずかんくんの旅（2026-12-28）。このページだけの部品。色と字は css/iro.css・css/yomimono.css */
 .kt [hidden]{display:none!important;}
-.kt-ima{margin:0 0 4px;font-size:16px!important;line-height:1.8;color:#5a3e1a;}
+.kt-ima{margin:0 0 4px;font-size:16px!important;line-height:1.8;color:#403d3a;}
 .art-hero{padding-top:36px!important;padding-bottom:20px!important;}.art-hero .art-hero-title{margin-bottom:12px!important;}.art-body.kt{padding-top:0!important;}#ktShita{padding:18px 0 64px;}
 .kt-map{position:relative;margin:0 calc(50% - 50vw);background:#e9eeec;overflow:hidden;scroll-margin-top:64px;}.kt-map .o{display:block;width:100%;height:250px;}
-.kt-map .mini{position:absolute;top:12px;right:12px;width:76px;height:82px;box-sizing:border-box;padding:5px;background:#f7f1e8;border:1px solid rgba(28,16,8,.16);}
-.kt .kt-shu{position:absolute;top:12px;left:12px;margin:0;padding:5px 12px;background:#f7f1e8;border:1px solid rgba(28,16,8,.16);font-size:16px;font-weight:500;line-height:1.6;letter-spacing:.06em;color:#1c1008;}
-.kt-map .n{font-family:inherit;font-weight:500;fill:#1c1008;stroke:#f3ead9;paint-order:stroke;stroke-linejoin:round;}.kt-map .nn{transition:opacity .4s;}
+.kt-map .mini{position:absolute;top:12px;right:12px;width:76px;height:82px;box-sizing:border-box;padding:5px;background:#f4f6f5;border:1px solid rgba(28,16,8,.16);}
+.kt .kt-shu{position:absolute;top:12px;left:12px;margin:0;padding:5px 12px;background:#f4f6f5;border:1px solid rgba(28,16,8,.16);font-size:16px;font-weight:500;line-height:1.6;letter-spacing:.06em;color:#1c1008;}
+.kt-map .n{font-family:inherit;font-weight:500;fill:#1c1008;stroke:#ffffff;paint-order:stroke;stroke-linejoin:round;}.kt-map .nn{transition:opacity .4s;}
 /* 立ち止まっている間、ときどき小さく「ぴょこ」と跳ねる（2026-12-28 本人。「ふわふわ」は無し）。歩いている間は毎こま描き直すので、この動きは出ない */
 .kt-map image{transform-box:fill-box;animation:kt-pyoko 1.8s infinite;}@keyframes kt-pyoko{0%,22%,100%{transform:none;animation-timing-function:ease-out;}11%{transform:translateY(-9%);animation-timing-function:ease-in;}}
 .kt-map .mini[data-k=shita]{top:auto;bottom:12px;}.kt-map .mini[data-k=hidari]{top:auto;bottom:12px;right:auto;left:12px;}@media(min-width:760px){.kt-map{margin:0;}.kt-map .o{height:380px;}.kt-map .mini{width:110px;height:119px;}}
@@ -39,15 +39,15 @@
 #ktShita>*{transition:opacity .5s;}#ktShita.kt-aruki>:not(.kt-erabu){opacity:0;}
 .kt h2.kt-n{margin:0;padding:0;border:0;font-size:26px;font-weight:500;letter-spacing:.06em;line-height:1.5;color:#1c1008;}
 .kt h2.kt-n:focus{outline:none;}
-.kt .kt-p{margin:0;font-size:15px;color:#5a3e1a;}#ktErabu:not([hidden])+.kt-hiku{margin-top:52px;}
+.kt .kt-p{margin:0;font-size:15px;color:#403d3a;}#ktErabu:not([hidden])+.kt-hiku{margin-top:52px;}
 .kt .kt-t{margin:0 0 26px;font-size:18px;line-height:2.1;color:#1c1008;}.kt-t span,.kt-ku{display:inline-block;}
 .kt-link{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:baseline;font-size:16px;}
 .kt .kt-link a,.kt-link button{display:inline-block;padding:6px 0 3px;background:none;border:0;border-bottom:1px solid #1c1008;font:inherit;line-height:1.6;color:#1c1008;text-decoration:none;cursor:pointer;}
 .kt-e{margin-top:52px!important;}
 .kt-hiku{display:flex;align-items:center;gap:24px;margin:28px 0;}
-.kt-fuda{flex:none;box-sizing:border-box;width:86px;height:132px;padding-top:20px;border:1px solid #1c1008;border-radius:2px;background:#f7f1e8;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:26px;font-weight:500;letter-spacing:.14em;color:#1c1008;position:relative;}
+.kt-fuda{flex:none;box-sizing:border-box;width:86px;height:132px;padding-top:20px;border:1px solid #1c1008;border-radius:2px;background:#f4f6f5;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:26px;font-weight:500;letter-spacing:.14em;color:#1c1008;position:relative;}
 .kt-fuda::before{content:"";position:absolute;top:10px;left:50%;width:9px;height:9px;margin-left:-6px;border:1px solid #1c1008;border-radius:50%;background:#fff;}
-.kt-fuda.ura{color:#7a6648;}
+.kt-fuda.ura{color:#403d3a;}
 /* 裏返しの札が3枚。中身は一歩・二歩・三歩がばらばら。好きな1枚を選ぶ（2026-12-28 本人の案） */
 .kt .kt-eb{margin:0 0 14px;font-size:17px;font-weight:500;line-height:1.7;text-align:center;color:#1c1008;}
 .kt-san{display:flex;justify-content:center;gap:20px;}.kt-san button{padding:0;border:0;background:none;font:inherit;border-radius:2px;cursor:pointer;perspective:700px;transition:opacity .5s,transform .25s;}.kt-san .kt-fuda{width:88px;height:122px;font-size:23px;}
@@ -57,11 +57,11 @@
 .kt .kt-hiku p{margin:0;}.kt .kt-ht{margin-top:8px!important;font-size:16px;line-height:1.8;color:#1c1008;}
 .kt .kt-kaeri{margin:0 0 32px;font-size:17px;line-height:1.9;text-align:center;color:#1c1008;}.kt .kt-kaeri b{display:block;margin:0 0 8px;font-size:22px;font-weight:500;letter-spacing:.05em;}.kt .kt-kaeri[hidden]{display:none;}
 .kt .kt-asu{margin:56px 0 28px;font-size:18px;font-weight:500;line-height:1.9;color:#1c1008;}
-.kt .kt-ato{margin:0;padding:20px 22px;background:#f7f1e8;font-size:17px;line-height:2;color:#1c1008;}
-.kt-miya{margin:8px 0 44px;padding:34px 22px 28px;background:#f7f1e8;text-align:center;}.kt-miya img{display:block;width:150px;height:150px;margin:18px auto 16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
-.kt .kt-ml{margin:0;font-size:16px;line-height:1.7;color:#5a3e1a;}.kt .kt-mn{margin:0;font-size:22px;font-weight:500;line-height:1.6;letter-spacing:.04em;color:#1c1008;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}.kt .kt-mc{margin:14px 0 0;font-size:16px;line-height:2;color:#1c1008;}.kt .kt-mc a{text-decoration:none!important;display:inline-block;padding:4px 0 2px;border-bottom:1px solid #1c1008;line-height:1.6;color:#1c1008;text-decoration:none;}
-.kt-owari{margin:44px 0 48px;}.kt .kt-om{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.8;color:#1c1008;}.kt .kt-os{margin:0 0 24px;font-size:16px;line-height:1.9;color:#5a3e1a;}
-.kt-owari svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;}.kt-owari path{fill:none;stroke:#5a3e1a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}.kt-owari #ktOl{fill:#e6dcc6;stroke:none;}.kt-owari circle{fill:#1c1008;}
+.kt .kt-ato{margin:0;padding:20px 22px;background:#f4f6f5;font-size:17px;line-height:2;color:#1c1008;}
+.kt-miya{margin:8px 0 44px;padding:34px 22px 28px;background:#f4f6f5;text-align:center;}.kt-miya img{display:block;width:150px;height:150px;margin:18px auto 16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(28,16,8,.45);}
+.kt .kt-ml{margin:0;font-size:16px;line-height:1.7;color:#403d3a;}.kt .kt-mn{margin:0;font-size:22px;font-weight:500;line-height:1.6;letter-spacing:.04em;color:#1c1008;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}.kt .kt-mc{margin:14px 0 0;font-size:16px;line-height:2;color:#1c1008;}.kt .kt-mc a{text-decoration:none!important;display:inline-block;padding:4px 0 2px;border-bottom:1px solid #1c1008;line-height:1.6;color:#1c1008;text-decoration:none;}
+.kt-owari{margin:44px 0 48px;}.kt .kt-om{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.8;color:#1c1008;}.kt .kt-os{margin:0 0 24px;font-size:16px;line-height:1.9;color:#403d3a;}
+.kt-owari svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;}.kt-owari path{fill:none;stroke:#403d3a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}.kt-owari #ktOl{fill:#e6dcc6;stroke:none;}.kt-owari circle{fill:#1c1008;}
 @media(prefers-reduced-motion:reduce){.kt-san .kaesu,.kt-map image{animation:none;}#ktShita>*,.kt-map .nn{transition:none;}}
 </style>
 <link rel="stylesheet" href="/css/yomimono.css">
@@ -89,7 +89,7 @@
 <main class="art-body kt">
   <noscript><p class="art-p">この旅は、ブラウザの JavaScript を有効にすると<span class="owx">始まります。</span></p></noscript>
   <div id="ktZen" hidden>
-  <div class="kt-map" id="ktMap" role="img" aria-label="日本地図"><svg class="o" id="ktO" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="ktL" vector-effect="non-scaling-stroke" fill="#f3ead9" stroke="#cdbfa6" stroke-linejoin="round"/><g id="ktG"></g></svg><svg class="mini" id="ktM" viewBox="0 0 1000 1091" aria-hidden="true"></svg><p class="kt-shu" id="ktShu"></p></div>
+  <div class="kt-map" id="ktMap" role="img" aria-label="日本地図"><svg class="o" id="ktO" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="ktL" vector-effect="non-scaling-stroke" fill="#ffffff" stroke="#b9c2be" stroke-linejoin="round"/><g id="ktG"></g></svg><svg class="mini" id="ktM" viewBox="0 0 1000 1091" aria-hidden="true"></svg><p class="kt-shu" id="ktShu"></p></div>
   <div id="ktShita">
     <div class="kt-erabu" id="ktErabu"><p class="kt-kaeri" id="ktKaeri" hidden></p><p class="kt-eb" id="ktEb" role="status"></p>
       <div class="kt-san" id="ktSan"><button type="button" aria-label="左の札を引く"><span class="kt-fuda ura">旅ふだ</span></button><button type="button" aria-label="まん中の札を引く"><span class="kt-fuda ura">旅ふだ</span></button><button type="button" aria-label="右の札を引く"><span class="kt-fuda ura">旅ふだ</span></button></div><p class="kt-saki" id="ktSaki"></p></div>
@@ -181,8 +181,8 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   function egaku(x,y,w,i,na,hane){const u=w/W(),h=HH()*u,x0=x-w/2,y0=y-h*.56,f=n=>+n.toFixed(2),miru=m=>m[5]>x0+7*u&&m[5]<x0+w-7*u&&m[6]>y0+7*u&&m[6]<y0+h-7*u;
     O.setAttribute('viewBox',[x0,y0,w,h].map(f).join(' '));
     const c=MACHI[i],saki=na?[c].concat(MACHI.slice(i+1)):[[0,0,0,0,0,x,y]].concat(MACHI.slice(i+1)),ato=MACHI.slice(0,i+1).concat(na?[]:[[0,0,0,0,0,x,y]]);
-    let g='<path d="'+sen(ato)+'" fill="none" stroke="#5a3e1a" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
-      +(saki.length>1?'<path d="'+sen(saki)+'" fill="none" stroke="#5a3e1a" stroke-width="'+f(2.4*u)+'" stroke-dasharray="'+f(1.5*u)+' '+f(8*u)+'" stroke-linecap="round"/>':'');
+    let g='<path d="'+sen(ato)+'" fill="none" stroke="#403d3a" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
+      +(saki.length>1?'<path d="'+sen(saki)+'" fill="none" stroke="#403d3a" stroke-width="'+f(2.4*u)+'" stroke-dasharray="'+f(1.5*u)+' '+f(8*u)+'" stroke-linecap="round"/>':'');
     const mini=MI.clientWidth+16,mh=mini*1.12+10,KADO={ue:[x0+w-mini*u,y0],shita:[x0+w-mini*u,y0+h-mh*u],hidari:[x0,y0+h-mh*u]};
     /* 日本全体の小窓は、道と町の印にかからない角へ置く（立ち止まったときだけ移す） */
     if(na){const P=[];MACHI.forEach(m=>{for(let n=0;n<8;n++)P.push([m[5],m[6]]);});for(let j=0;j<MACHI.length-1;j++)for(let s=1;s<16;s++)P.push([MACHI[j][5]+(MACHI[j+1][5]-MACHI[j][5])*s/16,MACHI[j][6]+(MACHI[j+1][6]-MACHI[j][6])*s/16]);
@@ -190,7 +190,7 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     const KD=KADO[MI.dataset.k||'ue'],KX=na?[0,46,-46].reduce((a,b)=>{const n=d=>MACHI.reduce((s,m,j)=>s+(j!==i&&m[5]>x+(d-32)*u&&m[5]<x+(d+32)*u&&m[6]>y-76*u&&m[6]<y-6*u?(j>i&&j<i+4?1:0):0),0)+(x+(d-34)*u<x0||x+(d+34)*u>x0+w?20:0);return n(b)<n(a)?b:a;}):0,   /* 次に行く町の印が、ゆずかんくんの下にかくれるときは、横へよける */
       box=[[x+(KX-35)*u,y-80*u,x+(KX+35)*u,y-8*u],[KD[0],KD[1],KD[0]+mini*u,KD[1]+mh*u],[x0,y0,x0+($('ktShu').offsetWidth+18)*u,y0+($('ktShu').offsetHeight+16)*u]],at=b=>box.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
     const L=MACHI.map((m,j)=>[m,j]).filter(a=>miru(a[0])).sort((a,b)=>Math.abs(a[1]-i)-Math.abs(b[1]-i)),d=10*u;
-    const SH={};L.forEach(([m,j])=>{SH[j]='<rect x="'+f(m[5]-d/2)+'" y="'+f(m[6]-d/2)+'" width="'+f(d)+'" height="'+f(d)+'" rx="'+f(1.5*u)+'" fill="'+(j===i?'#5a3e1a':j<i?'#cbb894':'#fff')+'" stroke="'+(j<i?'#cbb894':'#5a3e1a')+'" stroke-width="'+f((j===i?4:1.6)*u)+'"/>';box.push([m[5]-d*.7,m[6]-d*.7,m[5]+d*.7,m[6]+d*.7]);});
+    const SH={};L.forEach(([m,j])=>{SH[j]='<rect x="'+f(m[5]-d/2)+'" y="'+f(m[6]-d/2)+'" width="'+f(d)+'" height="'+f(d)+'" rx="'+f(1.5*u)+'" fill="'+(j===i?'#403d3a':j<i?'#cbb894':'#fff')+'" stroke="'+(j<i?'#cbb894':'#403d3a')+'" stroke-width="'+f((j===i?4:1.6)*u)+'"/>';box.push([m[5]-d*.7,m[6]-d*.7,m[5]+d*.7,m[6]+d*.7]);});
     /* 名前。いまいる町は印のすぐそば（下・右・左の順）に必ず出し、ほかの町は重ならない所にだけ出す */
     let t='';const NA={},namae=box.slice(0,3),YK=j=>j===i?0:j>i&&j<i+4?1:2;if(na)L.filter(a=>a[1]>i-4).sort((a,b)=>YK(a[1])-YK(b[1])).forEach(([m,j])=>{   /* 通りすぎた町は、前の3つまで名前を出す */
       const s=j===i?16:15,tw=(m[7].length*(s+.5)+5)*u,th=20*u,X=m[5],Y=m[6],K=j===i?[[X-tw/2,Y+7*u],[X+7*u,Y+3*u],[X-7*u-tw,Y+3*u]]:[[X+10*u,Y-th/2],[X-10*u-tw,Y-th/2],[X-tw/2,Y+9*u],[X-tw/2,Y-9*u-th],[X+8*u,Y+6*u],[X-8*u-tw,Y+6*u],[X+8*u,Y-th-4*u],[X-8*u-tw,Y-th-4*u],[X-tw*.2,Y+9*u],[X-tw*.8,Y+9*u],[X-tw*.2,Y-9*u-th],[X-tw*.8,Y-9*u-th],[X-12*u-tw,Y-5.5*u],[X+12*u,Y-5.5*u],[X-24*u-tw,Y-2*u],[X+24*u,Y-2*u],[X-12*u-tw,Y-th+4*u],[X+12*u,Y-th+4*u]].concat(YK(j)===1?[[X-tw*.86,Y-9*u-th],[X-tw*.14,Y-9*u-th],[X-tw*.86,Y+9*u],[X-tw*.14,Y+9*u],[X-tw/2,Y-20*u-th],[X-tw/2,Y+20*u],[X+14*u,Y-th-12*u],[X-14*u-tw,Y-th-12*u],[X+14*u,Y+12*u],[X-14*u-tw,Y+12*u]]:[]),
@@ -255,7 +255,7 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
       machi();fuda();B.classList.remove('kt-aruki');$('ktN').focus({preventScroll:true});}),sizuka?900:2350);}
   SAN.forEach(b=>b.onclick=()=>hiku(b));
   $('ktNokosu').onclick=()=>{const a=iki(),i=a.indexOf(S.u);if(i>=0)a.splice(i,1);else a.unshift(S.u);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){}nokosuKaku();};
-  MI.innerHTML='<path id="ktMl" fill="#d9c9ab"/><circle id="ktMk" r="44" fill="#1c1008"/>';
+  MI.innerHTML='<path id="ktMl" fill="#b9c2be"/><circle id="ktMk" r="44" fill="#1c1008"/>';
   (async()=>{try{minna(await ukeru('GET'));}catch(e){}machi();fuda();$('ktZen').hidden=false;chizu();addEventListener('resize',chizu);})();
   /* 日本の形。読めなくても、道と町は出る */
   fetch('img/nihon.svg').then(r=>r.text()).then(t=>{const d=(t.match(/ d="([^"]+)"/)||[])[1];if(d){$('ktL').setAttribute('d',d);$('ktMl').setAttribute('d',d);if($('ktOl'))$('ktOl').setAttribute('d',d);}}).catch(()=>{});

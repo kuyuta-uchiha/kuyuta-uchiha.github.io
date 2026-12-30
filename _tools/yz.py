@@ -829,7 +829,7 @@ def build_iro():
 KANREN = re.compile(r'(<h3[^>]*>)([^<]*の温泉地)(</h3>\s*<ul[^>]*>)(.*?)(\n\s*</ul>)', re.S)
 
 
-KANREN_LI = ('\n        <li><a href="%s" style="display:inline-block;padding:6px 14px;background:#f7f1e8;border:1px solid rgba(28,16,8,.25);border-radius:20px;'
+KANREN_LI = ('\n        <li><a href="%s" style="display:inline-block;padding:6px 14px;background:#f4f6f5;border:1px solid rgba(28,16,8,.25);border-radius:20px;'
              'text-decoration:none;color:#1c1008;font-size:15px;">%s<span style="font-size:15px;background:rgba(28,16,8,.1);color:#1c1008;padding:2px 6px;'
              'border-radius:3px;margin-left:6px;">%s</span></a></li>')
 

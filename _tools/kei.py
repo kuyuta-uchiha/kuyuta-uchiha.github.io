@@ -685,7 +685,7 @@ KATA = {"umi": umi, "mizuumi": mizuumi, "tani": tani, "taki": takiba, "kazan": k
 
 
 # 小さな丸（一覧など）では、町のものに寄る。大きさは、ふつう 2.1 倍。町のものが景色の中にある所は、景色のほうを切り出す（左, 上, 幅）
-JIMEN = ('<rect width="400" height="400" fill="#f4ecdc"/><path d="M-10 318Q200 304 410 318V410H-10Z" fill="#e2d5bb"/>'
+JIMEN = ('<rect width="400" height="400" fill="#f4f6f5"/><path d="M-10 318Q200 304 410 318V410H-10Z" fill="#dfe4e1"/>'
          f'<path d="M-10 318Q200 304 410 318" fill="none" stroke="{INK}" stroke-width="3" opacity=".55"/>')
 YOKO, TATE = {}, {}   # 小さな丸での置き場所の直し
 MARU = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">' + JIMEN + '<g transform="translate(200 326) scale(2.45)">{}</g></svg>\n'

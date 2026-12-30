@@ -127,7 +127,7 @@ def normalize(path, label):
              f'<a href="{idx}">読みもの</a><span>/</span>{label}</nav>')
     s = s.replace("</header>", "</header>\n" + DISCLAIMER + "\n" + bread, 1)
     # しめの絵
-    s = re.sub(r'<div style="text-align:center;padding:48px 0 0;background:#f7f1e8;">\s*(<img[^>]*?)\s*style="[^"]*"\s*>\s*</div>',
+    s = re.sub(r'<div style="text-align:center;padding:48px 0 0;background:#f4f6f5;">\s*(<img[^>]*?)\s*style="[^"]*"\s*>\s*</div>',
                r'<div class="art-yuzu">\1></div>', s, flags=re.S)
     # 参考・出典を1つにまとめる
     refs = []

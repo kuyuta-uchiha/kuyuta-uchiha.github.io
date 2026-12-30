@@ -11,7 +11,7 @@ def rocks(lo, hi):
         x, y = 180 + 152 * math.cos(a), 178 + 70 * math.sin(a)
         if lo <= y < hi:
             rx, ry = 27 + 4 * math.sin(i * 2.3), 15 + 2 * math.cos(i * 1.7)
-            o += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#d6ccbc" stroke="#5a3e1a" stroke-width="1.3"/>'
+            o += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#d6ccbc" stroke="#403d3a" stroke-width="1.3"/>'
     return o
 
 peb = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.55:.1f}" fill="#ddd3c3" stroke="rgba(28,16,8,.4)" stroke-width="1.5"/>'
@@ -22,14 +22,14 @@ tsubu = "".join(f'<circle cx="{x}" cy="{y}" r="{rr}"/>' for x, y, rr in [(70, 17
 SVG = f'''<svg class="tm-zu" viewBox="0 84 360 186" role="button" tabindex="0" aria-label="露天風呂に入る、ゆずかんくん。左右の矢印キーでゆらすと、湯が空気にふれます">
 <defs><clipPath id="tmKubi"><path d="M160 100H480V306H455C400 352 240 352 185 306H160Z"/></clipPath><clipPath id="tmFuchi"><ellipse cx="180" cy="178" rx="132.5" ry="55.5"/></clipPath></defs>
 {rocks(0, 178)}
-<ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="#5a3e1a" stroke-width="1.3"/>
+<ellipse cx="180" cy="178" rx="134" ry="57" fill="#efe8dc" stroke="#403d3a" stroke-width="1.3"/>
 <g class="tm-soko">{peb}</g>
 <ellipse class="tm-yu" cx="180" cy="178" rx="132.5" ry="55.5" fill="#a8d3e6" fill-opacity=".38"/>
 <g class="tm-tsubu" clip-path="url(#tmFuchi)" opacity="0">{tsubu}</g>
 <g clip-path="url(#tmFuchi)"><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/><ellipse class="tm-wa" cx="262" cy="212" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="2" opacity="0"/></g>
 <g class="tm-yure"><g class="tm-puka"><g transform="translate(26.4 31.1) scale(.48)">{kao}
 <path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-<path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#5a3e1a" stroke-width="1.4" stroke-opacity=".6" stroke-linecap="round"/>
+<path d="M455 306C400 352 240 352 185 306" fill="none" stroke="#403d3a" stroke-width="1.4" stroke-opacity=".6" stroke-linecap="round"/>
 <path d="M492 314C440 380 200 380 148 314" fill="none" stroke="#fff" stroke-width="4.5" stroke-opacity=".75" stroke-linecap="round"/></g></g></g>
 <g class="tm-yaji" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="tm-yl"><path d="M74 186L64 196L74 206" stroke="#fff" stroke-width="8"/><path d="M74 186L64 196L74 206" stroke="{INK}" stroke-width="3.5"/></g><g class="tm-yr"><path d="M286 186L296 196L286 206" stroke="#fff" stroke-width="8"/><path d="M286 186L296 196L286 206" stroke="{INK}" stroke-width="3.5"/></g></g>
 {rocks(178, 999)}
@@ -60,7 +60,7 @@ NARABI = "\n      ".join([
 ])
 CSS = '''/*tameshi*/
 .tm{margin:8px auto 0;max-width:460px;}
-.tm-butai{background:#f7f1e8;border-radius:20px;padding:22px 8px 6px;-webkit-user-select:none;user-select:none;}
+.tm-butai{background:#f4f6f5;border-radius:20px;padding:22px 8px 6px;-webkit-user-select:none;user-select:none;}
 .tm-narabi{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;}
 .tm-narabi .tm-mono:nth-child(1),.tm-narabi .tm-mono:nth-child(6){transform:translateY(18px);}
 .tm-narabi .tm-mono:nth-child(2),.tm-narabi .tm-mono:nth-child(5){transform:translateY(6px);}
@@ -134,7 +134,7 @@ def iri(href, doko, cls=""):
     e = "".join(f'<span>{E[k]}</span>' for k in ["s", "fe", "yo", "pl", "ke", "doro"])
     return f'''<a class="tm-iri{cls}" href="{href}" onclick="if(window.gtag)gtag('event','yu_iriguchi',{{doko:'{doko}'}})"><span class="tm-iri-e" aria-hidden="true">{e}</span><span class="tm-iri-t">湯の色あそび</span><span class="tm-iri-d"><span>ひとつ入れて、ゆらすと、</span><span>湯の色が変わります。</span></span><span class="tm-iri-b">あそんでみる　→</span></a>'''
 IRI_CSS = '''/*tameshi*/
-.tm-iri{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px auto 0;max-width:460px;padding:28px 20px 30px;background:#f7f1e8;border-radius:20px;color:#1c1008;text-decoration:none;text-align:center;}
+.tm-iri{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px auto 0;max-width:460px;padding:28px 20px 30px;background:#f4f6f5;border-radius:20px;color:#1c1008;text-decoration:none;text-align:center;}
 .tm-iri-e{display:flex;justify-content:center;gap:10px;}
 .tm-iri-e span{display:block;width:36px;height:36px;}
 .tm-iri-e svg{display:block;width:36px;height:36px;overflow:visible;}
@@ -418,6 +418,6 @@ solo = imgs(HTML, lambda k: "data:image/webp;base64," + base64.b64encode(open(RO
 js = JS.replace("'../onsen-", "'https://yuzukan.net/onsen-").replace("'onsen-sento-chigai.html'", "'https://yuzukan.net/articles/onsen-sento-chigai.html'").replace("'ganyouso-sen.html'", "'https://yuzukan.net/articles/ganyouso-sen.html'")
 open(OUT, "w", encoding="utf-8").write(f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湯の色あそび（見本）</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>body{{margin:0;padding:28px 24px 60px;font-family:"Zen Maru Gothic",sans-serif;color:#1c1008;background:#fff;}}main{{max-width:640px;margin:0 auto;}}h1{{font-size:28px;margin:0 0 20px;}}.art-h2{{font-size:20px;font-weight:700;margin:0 0 20px;}}.art-note{{font-size:15px;line-height:1.9;color:#5a3e1a;margin:20px 0 0;}}
+<style>body{{margin:0;padding:28px 24px 60px;font-family:"Zen Maru Gothic",sans-serif;color:#1c1008;background:#fff;}}main{{max-width:640px;margin:0 auto;}}h1{{font-size:28px;margin:0 0 20px;}}.art-h2{{font-size:20px;font-weight:700;margin:0 0 20px;}}.art-note{{font-size:15px;line-height:1.9;color:#403d3a;margin:20px 0 0;}}
 {CSS}</style></head><body><main><h1>湯の色あそび</h1>{solo}</main>{js}</body></html>""")
 print("ok", len(head))

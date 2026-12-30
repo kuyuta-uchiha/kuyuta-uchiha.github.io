@@ -3,7 +3,7 @@
    文章の列の幅を変えるときは --col の1か所を直す。 */
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --bg:#ffffff;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#a08050;--mist:#5a3e1a;--deep:#1c1008;--cream:#f7f1e8;
+  --bg:#ffffff;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#6a6763;--mist:#403d3a;--deep:#1c1008;--cream:#f4f6f5;
   --col:720px;            /* 文章の列の幅（題名・本文・出典で共通） */
   --gutter:10vw;          /* 画面の左右の最小の余白 */
   --side:max(var(--gutter),calc((100% - var(--col)) / 2));
@@ -30,7 +30,7 @@ a:hover{text-decoration:underline;}
 .nav-onsen{font-weight:700;}
 
 /* 免責の帯とパンくず */
-.disclaimer-bar{background:#fdf8f0;border-bottom:1px solid #e8d8b0;padding-top:10px;padding-bottom:10px;font-size:15px;color:#6a5a3a;line-height:1.7;}
+.disclaimer-bar{background:#fafbfa;border-bottom:1px solid #d9dddb;padding-top:10px;padding-bottom:10px;font-size:15px;color:#403d3a;line-height:1.7;}
 .disclaimer-bar strong{color:#a03a1a;}
 .art-bread{background:var(--cream);padding-top:18px;padding-bottom:0;font-size:15px;color:var(--mist);line-height:1.7;}
 .art-bread a{color:var(--mist);}
@@ -51,7 +51,7 @@ a:hover{text-decoration:underline;}
 .art-hero-fig{margin:36px auto 0;max-width:720px;}
 .art-hero-fig img{display:block;width:100%;height:auto;mix-blend-mode:multiply;}
 .art-hero:has(.art-hero-fig){padding-bottom:5vh;}
-.art-hero-fig figcaption{margin-top:10px;font-size:15px;letter-spacing:.12em;color:#5a3e1a;text-align:right;}
+.art-hero-fig figcaption{margin-top:10px;font-size:15px;letter-spacing:.12em;color:#403d3a;text-align:right;}
 
 /* 本文 */
 .art-body{padding-top:10vh;padding-bottom:4vh;}
@@ -104,7 +104,7 @@ small{font-size:15px;}
 .kw-nav-in{display:flex;flex-wrap:wrap;gap:10px;}
 
 /* 関連リンク */
-.art-related{background:rgba(247,241,232,.5);padding-top:48px;padding-bottom:48px;border-top:1px solid rgba(28,16,8,.1);}
+.art-related{background:rgba(244,246,245,.5);padding-top:48px;padding-bottom:48px;border-top:1px solid rgba(28,16,8,.1);}
 .art-related-label{display:block;font-size:15px;letter-spacing:5px;color:var(--sage);margin-bottom:24px;}
 .art-related-links{display:flex;flex-direction:column;gap:12px;}
 .art-related-link{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid rgba(28,16,8,.15);border-radius:10px;color:var(--ink);font-size:16px;line-height:1.7;background:#fff;transition:border-color .2s,background .2s;}
@@ -114,10 +114,10 @@ small{font-size:15px;}
 /* 予約サイトへの案内（広告） */
 .art-cta{background:var(--deep);padding-top:6vh;padding-bottom:6vh;}
 .art-cta-title{font-size:18px;font-weight:700;color:var(--cream);margin-bottom:20px;}
-.art-cta-sub{font-size:15px;color:rgba(247,241,232,.75);margin-bottom:6px;}
+.art-cta-sub{font-size:15px;color:rgba(244,246,245,.75);margin-bottom:6px;}
 .pr-tag{display:inline-block;margin-left:10px;padding:0 7px;border:1px solid currentColor;border-radius:3px;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1.5;vertical-align:1px;}
 .art-cta-btns{display:flex;gap:14px;flex-wrap:wrap;}
-.art-cta-btns a{display:inline-flex;align-items:center;padding:14px 28px;border-radius:30px;font-size:16px;font-weight:700;color:var(--cream);border:1.5px solid rgba(247,241,232,.4);text-decoration:none;}
+.art-cta-btns a{display:inline-flex;align-items:center;padding:14px 28px;border-radius:30px;font-size:16px;font-weight:700;color:var(--cream);border:1.5px solid rgba(244,246,245,.4);text-decoration:none;}
 .art-cta-btns a:first-child{background:var(--sage);border-color:var(--sage);color:#fff;}
 .art-cta-btns a:hover{opacity:.85;text-decoration:none;}
 
@@ -145,8 +145,8 @@ small{font-size:15px;}
 /* フッター */
 .art-footer{background:var(--deep);padding:40px var(--gutter);text-align:center;}
 .art-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-bottom:18px;}
-.art-footer nav a{font-size:15px;color:rgba(247,241,232,.82);}
-.art-footer p{font-size:15px;color:rgba(247,241,232,.6);letter-spacing:2px;}
+.art-footer nav a{font-size:15px;color:rgba(244,246,245,.82);}
+.art-footer p{font-size:15px;color:rgba(244,246,245,.6);letter-spacing:2px;}
 
 /* 題名だけは、左端をそろえたまま右へ少し広げる（大きな文字が1文字だけ折り返すのを防ぐ） */
 @media(min-width:1100px){.art-hero-title{margin-right:-80px;}}
@@ -189,7 +189,7 @@ small{font-size:15px;}
 .nigori li{position:relative;padding:18px 0;border-bottom:1px solid rgba(28,16,8,.12);}
 .nigori a{font-size:18px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
 .nigori li>a:first-of-type::after{content:"";position:absolute;inset:0;}
-.nigori small{font-weight:400;font-size:15px;color:#5a3e1a;margin-left:12px;}
+.nigori small{font-weight:400;font-size:15px;color:#403d3a;margin-left:12px;}
 .nigori li:last-child{border-bottom:0;}
 .nigori p{font-size:16px;line-height:1.9;margin:4px 0 0;}
 .nigori li:has(>img){position:relative;min-height:120px;padding-right:104px;}
@@ -201,18 +201,18 @@ small{font-size:15px;}
 .hikaku-iku{display:grid;gap:12px;margin-top:24px;}
 .hikaku-iku .art-related-link{border-radius:0;justify-content:space-between;}
 .dn .dn-t{display:flex;flex-direction:column;margin:8px 0 6px;font-size:16px;line-height:1.75;}
-.dn .dn-t b{font-size:20px;font-weight:500;line-height:1.6;}.dn .dn-t>span{color:#5a3e1a;}.dn .dn-t>span:last-child{color:var(--ink);font-size:18px;font-weight:500;}.dn .fu-yu{font-size:15px;color:#5a3e1a;margin:0;}.dn .fu-iki{font-size:15px;color:#5a3e1a;margin:0;}
+.dn .dn-t b{font-size:20px;font-weight:500;line-height:1.6;}.dn .dn-t>span{color:#403d3a;}.dn .dn-t>span:last-child{color:var(--ink);font-size:18px;font-weight:500;}.dn .fu-yu{font-size:15px;color:#403d3a;margin:0;}.dn .fu-iki{font-size:15px;color:#403d3a;margin:0;}
 /* 湯の色で選ぶ記事: 丸い絵の下のほうに、その色の湯を張る */
 .nigori li:has(>.yu-e){position:relative;min-height:128px;padding-right:116px;}
 .yu-e{position:absolute;right:1px;top:50%;margin-top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(28,16,8,.45);--y:#eef2ec;}
-.yu-e{background:#f4ecdc;}.yu-e img{display:block;width:96px;height:96px;transform:translateY(-9px);}
+.yu-e{background:#f4f6f5;}.yu-e img{display:block;width:96px;height:96px;transform:translateY(-9px);}
 .yu-e::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-24px;height:46px;border-radius:50% 50% 0 0/22px 22px 0 0;background:var(--y);border-top:1.5px solid rgba(91,67,49,.75);}
 .yu-e.tetsu{--y:#b5673a;}.yu-e.midori{--y:#93bfa4;}.yu-e.hai{--y:#b9b6ae;}
 .art-p a.nw{white-space:nowrap;}
 /* 選ぶ記事の1行は、名前・時間・説明の3段に見えるように、字の種類をへらす */
-.dn .dn-t>span:last-child{font-size:16px;font-weight:400;color:#5a3e1a;}
-.dn li:has(.fu-yu) .dn-t b{order:2;font-size:15px;line-height:1.75;color:#5a3e1a;font-weight:400;margin-top:4px;}.dn li:has(.fu-yu) .dn-t>span:last-child{font-size:18px;font-weight:500;color:#1c1008;}.dn li:has(.fu-yu) .dn-t{margin-bottom:0;}
+.dn .dn-t>span:last-child{font-size:16px;font-weight:400;color:#403d3a;}
+.dn li:has(.fu-yu) .dn-t b{order:2;font-size:15px;line-height:1.75;color:#403d3a;font-weight:400;margin-top:4px;}.dn li:has(.fu-yu) .dn-t>span:last-child{font-size:18px;font-weight:500;color:#1c1008;}.dn li:has(.fu-yu) .dn-t{margin-bottom:0;}
 .dn .fu-yu,.dn .fu-iki{line-height:1.75;}
-.dn .dn-t{display:block;}.dn .dn-t b,.dn li:has(.fu-iki) .dn-t>span{display:block;}.dn .dn-t>span{font-size:15px;color:#5a3e1a;font-weight:400;}
+.dn .dn-t{display:block;}.dn .dn-t b,.dn li:has(.fu-iki) .dn-t>span{display:block;}.dn .dn-t>span{font-size:15px;color:#403d3a;font-weight:400;}
 .dn .dn-t>span:last-child{font-size:15px;}.dn li:has(.fu-iki) .dn-t>span:last-child{font-size:17px;font-weight:500;color:#1c1008;}.dn .fu-iki{font-weight:400;}
 .yu-e{width:84px;height:84px;margin-top:-42px;}.yu-e img{width:84px;height:84px;}.yu-e::after{height:40px;}

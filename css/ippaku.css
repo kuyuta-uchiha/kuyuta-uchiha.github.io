@@ -2,13 +2,13 @@
 #ippaku{background:#fff;overflow:hidden;color:#1c1008}
 #ippaku .so{max-width:640px;margin:0 auto;padding:72px 6vw 40px;scroll-margin-top:0}
 #ippaku .so p{font-size:21px;line-height:1.9;margin:0;font-weight:500}
-#ippaku .so p+p{font-size:16px;color:#5a3e1a;font-weight:400;margin-top:8px}
+#ippaku .so p+p{font-size:16px;color:#403d3a;font-weight:400;margin-top:8px}
 #ippaku .so span,#ippaku h2 span,#ippaku dd span,#ippaku .ip-chu span{display:inline-block}
-#ippaku .ima3{margin:0;padding:44px max(6vw,calc(50vw - 292px)) 40px;background:#f7f1e8;display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:start}
-#ippaku dt{font-size:15px;letter-spacing:.12em;color:#5a3e1a}
+#ippaku .ima3{margin:0;padding:44px max(6vw,calc(50vw - 292px)) 40px;background:#f4f6f5;display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:start}
+#ippaku dt{font-size:15px;letter-spacing:.12em;color:#403d3a}
 #ippaku .ima3 dt{white-space:nowrap;padding-top:4px}
 #ippaku dd{margin:0;font-size:18px;line-height:1.75;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
-#ippaku .ip-chu{margin:0;padding:0 max(6vw,calc(50vw - 292px)) 36px;background:#f7f1e8;font-size:15px;line-height:1.9;color:#5a3e1a}
+#ippaku .ip-chu{margin:0;padding:0 max(6vw,calc(50vw - 292px)) 36px;background:#f4f6f5;font-size:15px;line-height:1.9;color:#403d3a}
 #ippaku .tb-hi{padding-top:1px}
 #ippaku .tb-aruku{padding-top:84px}#ippaku .tb-aruku h2 .tb-r{display:block}
 #ippaku .tb-aji{margin-top:0;padding:0;border:0}
@@ -23,35 +23,35 @@
 .ip-shita h2{font-size:28px;font-weight:500;line-height:1.7;letter-spacing:.04em;margin:0 0 30px;outline:0}
 .ip-shita dl{margin:0 0 34px}.ip-shita dt{margin:18px 0 0}.ip-shita dd{margin:2px 0 0}
 #ippaku .k1,#ippaku .k2{display:block;width:100%;font:inherit;border:1px solid #1c1008;border-radius:2px;cursor:pointer;min-height:60px;padding:14px 10px;font-size:18px}
-#ippaku .k1{background:#1c1008;color:#f7f1e8;font-weight:700;letter-spacing:.12em}
+#ippaku .k1{background:#1c1008;color:#f4f6f5;font-weight:700;letter-spacing:.12em}
 #ippaku .k2{background:none;color:#1c1008;margin-top:12px}
 .ip-doko{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:34px 0 0;font-size:16px}
-.ip-doko span{flex-basis:100%;font-size:15px;letter-spacing:.06em;color:#5a3e1a}
+.ip-doko span{flex-basis:100%;font-size:15px;letter-spacing:.06em;color:#403d3a}
 .ip-doko button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:9px 1px 7px;min-height:44px;min-width:32px;cursor:pointer}
 .ip-doko button[aria-pressed=true]{border-bottom-color:#1c1008;font-weight:700}
 #ipYomu{color:#1c1008;font-size:17px;text-underline-offset:5px;display:inline-block;padding:10px 0}
 #ipAto{max-width:640px;margin:0 auto;padding:8px 6vw 88px;text-align:left}
-#ippaku .ip-saki{background:#f7f1e8;padding:4px max(6vw,calc(50vw - 292px)) 28px}
-#ippaku .ip-saki p{font-size:15px;line-height:1.8;color:#5a3e1a;margin:14px 0 0;text-align:center}
+#ippaku .ip-saki{background:#f4f6f5;padding:4px max(6vw,calc(50vw - 292px)) 28px}
+#ippaku .ip-saki p{font-size:15px;line-height:1.8;color:#403d3a;margin:14px 0 0;text-align:center}
 /* 「ここにする」のあとは、温泉地のページと同じ、角ばった静かな姿にする（2026-12-27） */
 #ipKimeta .rbook-btn,#ipKimeta .share-main,#ipKimeta .share-btn,#ipAto .retry{border-radius:2px;background:none;box-shadow:none}
 #ipKimeta .rbook-row{grid-template-columns:1fr;gap:10px;margin-bottom:0}
 #ipKimeta .rbook-btn{border:1px solid #8a3a1a;color:#8a3a1a;font-size:17px;letter-spacing:.04em;padding:4px 2px;white-space:nowrap;min-height:56px}
 #ipKimeta .share-main{border:1px solid #1c1008;color:#1c1008;min-height:56px;font-weight:500}
 #ipKimeta .share-btn{border:1px solid rgba(28,16,8,.35)}
-#ipKimeta .rbook-btn:active,#ipKimeta .share-main:active{background:#f7f1e8}
-#ipKimeta .ip-koko{font-size:15px;line-height:1.8;color:#5a3e1a;margin:26px 0 0;padding-top:20px;border-top:1px solid rgba(28,16,8,.2)}
-#ipKimeta .iki-yado-k{font-size:16px;line-height:1.9;color:#5a3e1a;margin:4px 0 26px}
+#ipKimeta .rbook-btn:active,#ipKimeta .share-main:active{background:#f4f6f5}
+#ipKimeta .ip-koko{font-size:15px;line-height:1.8;color:#403d3a;margin:26px 0 0;padding-top:20px;border-top:1px solid rgba(28,16,8,.2)}
+#ipKimeta .iki-yado-k{font-size:16px;line-height:1.9;color:#403d3a;margin:4px 0 26px}
 #ipKimeta .iki-yado-k a{border-radius:2px;color:#1c1008;text-decoration:none}
 #ipKimeta .riki{margin-top:22px}
 .ip-doko button{border:1px solid rgba(28,16,8,.3);border-radius:2px;padding:8px 14px}
 .ip-doko{gap:8px}
-.ip-doko button[aria-pressed=true]{background:#1c1008;border-color:#1c1008;color:#f7f1e8}
+.ip-doko button[aria-pressed=true]{background:#1c1008;border-color:#1c1008;color:#f4f6f5}
 /* お湯の説明（町と「ここにする」のあと） */
 #res .rwhy.ato{display:none}
-#ippaku .ip-yu{background:#f7f1e8;padding:32px max(6vw,calc(50vw - 292px)) 0}
+#ippaku .ip-yu{background:#f4f6f5;padding:32px max(6vw,calc(50vw - 292px)) 0}
 #shindan:has(.rwhy.ato){padding-bottom:44px}
-#ippaku .ip-yu p{margin:0;font-size:15px;letter-spacing:.06em;color:#5a3e1a}
+#ippaku .ip-yu p{margin:0;font-size:15px;letter-spacing:.06em;color:#403d3a}
 #ippaku .ip-yu p+p{margin-top:12px;font-size:17px;line-height:2;letter-spacing:0;color:#1c1008;word-break:keep-all;overflow-wrap:anywhere}
 #ippaku .so p[hidden]{display:none}
 #ippaku .so.mijikaku{padding-top:18px;padding-bottom:18px}#ippaku .so.mijikaku p+p{margin:0}
@@ -65,13 +65,13 @@
 #ipKimeta .share-msg{flex-basis:100%}
 #ippaku .ima3 dd,#ippaku .ima3 dd *{text-wrap:balance}
 /* 町の扉から下まで、同じ生成りでつなぐ */
-#ippaku,#ippaku .tb-tobira,#ippaku .tb-tobira.e{background:#f7f1e8}
+#ippaku,#ippaku .tb-tobira,#ippaku .tb-tobira.e{background:#f4f6f5}
 /* 「ここにする」のあと、選んだ町の線画をもう一度出す */
 #ipKimeta .ip-e{display:block;width:100%;height:auto;margin:-14px 0 14px;mix-blend-mode:multiply;}
 /* 診断の結果では、夜のあとも生成りの地が続くので、白まで明けきらない */
-#ippaku .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa)){background:linear-gradient(to top,#f7f1e8 0,#e6ddd0 34px,#b9ada0 66px,#786c61 98px,#40352c 132px,rgba(28,16,8,0) 176px) bottom/100% 176px no-repeat,linear-gradient(#f7f1e8 0,#e6ddd0 34px,#b9ada0 72px,#786c61 108px,#40352c 144px,#1c1008 190px);}
-#ippaku{--ake:#f7f1e8;}
-#ipKimeta .ip-ei{margin:0 0 26px;font-size:15px;line-height:1.6;color:#5a3e1a;text-align:left;}
+#ippaku .tb-yoru:not(.asa):not(:has(+.tb-yoru.asa)){background:linear-gradient(to top,#f4f6f5 0,#d3dadd 34px,#9caab0 66px,#5f6b72 98px,#332f2d 132px,rgba(28,16,8,0) 176px) bottom/100% 176px no-repeat,linear-gradient(#f4f6f5 0,#d3dadd 34px,#9caab0 72px,#5f6b72 108px,#332f2d 144px,#1c1008 190px);}
+#ippaku{--ake:#f4f6f5;}
+#ipKimeta .ip-ei{margin:0 0 26px;font-size:15px;line-height:1.6;color:#403d3a;text-align:left;}
 /* 予約サイトは、1つの枠を線で分ける（温泉地のページと同じ） */
 #ipKimeta .rbook-row{gap:0;border:1px solid #8a3a1a;border-radius:2px}
 #ipKimeta .rbook-btn{border:0;border-radius:0;justify-content:space-between;padding:4px 18px;font-size:18px;font-weight:500}
