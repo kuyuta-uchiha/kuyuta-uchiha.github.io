@@ -27,6 +27,11 @@
       "when": "夏",
       "note": [
         "たどり着くまでは、かなり大変。でも着いたら、そこは温泉天国だよ。"
+      ],
+      "photos": [
+        {"src": "img/visit/okukinu-ashiyu.webp", "cap": "足湯", "alt": "岩に囲まれた、青みどり色ににごる足湯。緑の草に日がさしている"},
+        {"src": "img/visit/okukinu-genkan.webp", "cap": "着いたところ", "alt": "山と青空を背にした、加仁湯の建物"},
+        {"src": "img/visit/okukinu-noren.webp", "cap": "お風呂ののれん", "alt": "石の壁にかかる、「ゆ」と染めた紺色ののれん"}
       ]
     },
     {
@@ -49,6 +54,11 @@
       "when": "夏と冬に、3回以上",
       "note": [
         "温かいお湯と冷たい鉱泉を、行ったり来たり。秘境すぎない、ちょうどいい宿なんだ。"
+      ],
+      "photos": [
+        {"src": "img/visit/dokusawa-chochin.webp", "cap": "階段の下の、大きな提灯", "alt": "木の階段の下に灯る、日本秘湯を守る会の提灯"},
+        {"src": "img/visit/dokusawa-iriguchi.webp", "cap": "お風呂の入口", "alt": "朝の光がさす、黒い板壁のお風呂の入口"},
+        {"src": "img/visit/dokusawa-yugohan.webp", "cap": "夕ごはん", "alt": "竹のかごに小鉢がならぶ、宿の夕ごはん"}
       ]
     },
     {
