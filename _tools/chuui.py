@@ -9,6 +9,7 @@ import re
 # 宿そのものが、冬のあいだ休む所（それぞれの温泉地ページに、時期と出典がある）
 FUYU = ("tamagawa", "sukawa", "namerikawa", "nakabusa")
 ICHIBU = {"amihara"}   # 冬に休むのは、一部の湯だけ
+TOKI = {"kusatsu"}   # 混浴は、週に1度の決まった時間だけ（西の河原露天風呂の金曜の夜）。町のページの質問に書いてあるので、記事の一言には出さない
 A, B = "<!--yz:chuui-->", "<!--/yz:chuui-->"
 
 
@@ -21,7 +22,7 @@ def build(yz):
     for en in yz.onsen_entries():
         k, t = en["url"][6:-5], moji(yz.read(en["url"]))
         na[k] = en["name"]
-        if "混浴" in t:
+        if "混浴" in t and k not in TOKI:
             konyoku.add(k)
         assert k in FUYU or k in ICHIBU or not re.search(r"冬は(?:お休み|休業|宿がお休み|休みです)", t), f"{k}: 冬に休むとあるのに、chuui.py の FUYU に無い"
     assert all(re.search("休業|休み|閉ま", moji(yz.read(f"onsen-{k}.html"))) for k in FUYU)

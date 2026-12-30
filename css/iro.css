@@ -737,3 +737,5 @@ html body .art-cta-in>.art-cta-title:has(+.art-cta-mada){margin-bottom:14px;}
 html body .art-cta-btns:has(>a[href*="a8.net"]){display:flex;flex-direction:column;gap:0;border:1px solid #8a3a1a;border-radius:2px;}
 html body .art-cta-btns>a[href*="a8.net"]{flex:none;min-width:0;min-height:58px;border:0;border-radius:0;background:#fff;color:#8a3a1a;font-size:18px;padding:11px 18px;}
 html body .art-cta-btns>a[href*="a8.net"]+a[href*="a8.net"]{border-top:1px solid rgba(138,58,26,.45);}
+/* 温泉地ページの質問の題: 長い題が、右はしの「＋」に重ならないように（2026-12-30。上の padding-right:0 が tabi.css の余白を消していた） */
+html body .tb-d .faq-section>details>summary{padding-right:48px;}
