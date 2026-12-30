@@ -269,9 +269,9 @@ def build(yz):
     # 題名の絵の丸い切り抜き（img/maru/。_tools/maru.py が作る。絵の無い記事は手で描いた svg）を小さく添える。題名の長い記事は、題名を狭めないよう、説明文の横に置く（class="art-item s"）
     KARI = {**{h["slug"]: h["a"]["url"][:-5] for h in json.loads(yz.read("_tools/hikaku.json"))["items"] if isinstance(h["a"], dict) and h["a"].get("url")}, "beppu-yufuin-chigai": "onsen-beppu", "kusatsu-ikaho-chigai": "onsen-ikaho", "kusatsu-manza-chigai": "onsen-manza", **{it["slug"]: "onsen-" + it["hero"] for it in atsume.load(yz)}}   # くらべる記事と集める記事は、その温泉地の絵を使う
     def e_no(href):
-        na = os.path.basename(href)[:-5]
-        na = KARI.get(na, na)
-        for f in (f"img/kei/k-{na}.svg", f"img/kei/s-{na}.svg"):   # 温泉地の小さな丸と同じ描き方の絵
+        moto = os.path.basename(href)[:-5]
+        na = KARI.get(moto, moto)
+        for f in (f"img/kei/k-{moto}.svg", f"img/kei/k-{na}.svg", f"img/kei/s-{na}.svg"):   # 温泉地の小さな丸と同じ描き方の絵
             if os.path.exists(os.path.join(yz.ROOT, f)):
                 return f'<img class="list-e maru" src="../{f}" alt="" width="84" height="84" loading="lazy" decoding="async">'
         for x in ("webp", "svg"):

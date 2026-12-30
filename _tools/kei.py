@@ -9,7 +9,7 @@ import re
 
 import mono
 import mono2
-import mono3
+import shirushi
 import yori
 
 YU = {"hai": ("#d8dbda", "#aeaba1"), "shiro": ("#f0f3f2", "#d5d6c6"), "aojiro": ("#e6efee", "#b5c8c9"), "tetsu": ("#cb8a55", "#93532a"),
@@ -771,39 +771,24 @@ def hoso(t):
 
 
 def build(yz):
-    """絵の無い温泉地の分だけ描く。絵が足された所の分は消す。"""
+    """丸窓の景色（onsen-*）は、絵の無い温泉地の分だけ描く。小さな丸（s-・f-・k-）は、どの町も shirushi.py の形ひとつの絵。"""
     import glob
     import os
     d = json.loads(yz.read("_tools/tabi.json"))
     os.makedirs(os.path.join(yz.ROOT, "img/kei"), exist_ok=True)
-    aru = set()
+    kaku_ = shirushi.subete()
     for x in yz.onsen_entries():
         k = x["url"][len("onsen-"):-len(".html")]
+        assert k in shirushi.E_, f"_tools/shirushi.py の E_ に {k} の丸い絵が無い"
         if os.path.exists(os.path.join(yz.ROOT, f"img/hero/onsen-{k}.webp")) and k not in yz.ONSEN_E_IMG:   # 本人の絵がある所は、小さな丸だけ
-            assert k in mono2.CHIISA2, f"_tools/mono2.py に {k} の小さな丸が無い"
-            aru.add(rel(k, True))
-            t = hoso(MARU.format(mono2.CHIISA2[k]()))
-            p = os.path.join(yz.ROOT, rel(k, True))
-            if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
-                open(p, "w", encoding="utf-8").write(t)
             continue
         assert d[k].get("kei"), f"tabi.json の {k} に kei（丸窓の景色）が無い"
-        for s in (False, True):
-            aru.add(rel(k, s))
-            t = kaku(k, d[k], s)
-            if not s:
-                t = sumi(t)
-            if s:
-                t = hoso(t)
-            p = os.path.join(yz.ROOT, rel(k, s))
-            if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
-                open(p, "w", encoding="utf-8").write(t)
-    for r, f in [(f"img/kei/f-onsen-{k}.svg", f) for k, f in {**mono2.FUYU, **mono3.FUYU3}.items()] + [(f"img/kei/k-{k}.svg", f) for k, f in mono3.KIJI.items()]:   # 冬の記事だけの丸（f-）と、読みものの丸（k-）
-        aru.add(r)
-        p, t = os.path.join(yz.ROOT, r), hoso(MARU.format(f()))
+        kaku_[rel(k)] = sumi(kaku(k, d[k]))
+    for r, t in kaku_.items():
+        p = os.path.join(yz.ROOT, r)
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != t:
             open(p, "w", encoding="utf-8").write(t)
     for p in glob.glob(os.path.join(yz.ROOT, "img/kei/*.svg")):
-        if os.path.relpath(p, yz.ROOT) not in aru and not os.path.basename(p).startswith(("y-", "a-")):   # y- は夜の絵（yoru.py）、a- は町の味の絵（aji.py）
+        if os.path.relpath(p, yz.ROOT) not in kaku_ and not os.path.basename(p).startswith(("y-", "a-")):   # y- は夜の絵（yoru.py）、a- は町の味の絵（aji.py）
             os.remove(p)
-    return sum("/s-" in a for a in aru)
+    return len(shirushi.E_)

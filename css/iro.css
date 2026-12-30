@@ -401,8 +401,8 @@ body{line-break:strict;}.art-notice a{text-decoration:underline;text-underline-o
 .list-row.ari{padding-left:0;}.list-row.ari .list-e.maru{right:1px;}.list-row.ari .list-type{font-size:15px;}
 /* クイズの解説と豆知識も、ことばの途中で折らない */
 .kq-ex,.tabi .tb-mon .kq-ex,.mame-body{word-break:keep-all;overflow-wrap:anywhere;}.mame-body{text-wrap:balance;}
-/* 丸い絵は、線画に寄せて色をおさえる。夜の絵はそのまま */
-img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="/kei/a-"],img[src*="img/maru/"]{filter:saturate(.55)!important;}.list-e[src*="nigoriyu"],img[src*="maru/nigoriyu"],.art-row img[src*="nigoriyu"]{filter:saturate(.75)!important;}
+/* 丸い絵は、描いた色のまま見せる（形ひとつ・色ひとつ。_tools/shirushi.py）。町の味の絵だけ、線画に寄せて少しおさえる */
+img[src*="/kei/s-"],img[src*="/kei/f-"],img[src*="/kei/k-"],img[src*="img/maru/"]{filter:none!important;}img[src*="/kei/a-"]{filter:saturate(.78)!important;}
 /* ページへ進むボタンは、左に字、右のはしに矢印 */
 .art-cta-btns a,.art-cta-btns a:first-child{justify-content:space-between;padding:6px 18px;}.art-cta-btns a::after{content:"→";}
 .art-related-link span:last-child{color:#1c1008;}
