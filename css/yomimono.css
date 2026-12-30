@@ -3,7 +3,7 @@
    文章の列の幅を変えるときは --col の1か所を直す。 */
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --bg:#ffffff;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#6a6763;--mist:#403d3a;--deep:#1c1008;--cream:#f4f6f5;
+  --bg:#ffffff;--ink:#1c1008;--sage:#1c1008;--sage-l:#6a6763;--mist:#403d3a;--deep:#1c1008;--cream:#f4f6f5;
   --col:720px;            /* 文章の列の幅（題名・本文・出典で共通） */
   --gutter:10vw;          /* 画面の左右の最小の余白 */
   --side:max(var(--gutter),calc((100% - var(--col)) / 2));

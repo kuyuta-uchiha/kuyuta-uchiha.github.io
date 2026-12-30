@@ -2,12 +2,12 @@
    朱色は「印」と「押してほしい大事な所」だけ: はんこ、予約のボタン、「診断する」ボタン、地図の点。
    例外: 「湯の色を、ためしてみる」の「家でまねをしない」の注意は、ふつうの赤い字 #d32f2f（2026-12-25 本人指示。安全の注意なので）。
    ほかは墨色。リンクは墨色＋下線で見分ける。入れるのは _tools/yz.py（<!--yz:iro--> の行は手で直さない）。 */
-:root{--shu:#8a3a1a;--sage:#1c1008;--sage-l:#6a6763;}
+:root{/* --shu は はんこだけ、--yu は「診断をはじめる」だけ（2026-12-31 本人が選んだ） */--shu:#8a3a1a;--yu:#2f6b66;--sage:#1c1008;--sage-l:#6a6763;}
 
 /* 朱色を残す所: 予約 */
-.booking-box{border-color:rgba(138,58,26,.2);}
-.booking-link{color:var(--shu);border-color:var(--shu);}
-.booking-primary,.rbook-btn{background:var(--shu);}
+.booking-box{border-color:rgba(28,16,8,.2);}
+.booking-link{color:var(--sage);border-color:var(--sage);}
+.booking-primary,.rbook-btn{background:var(--sage);}
 /* 黒い帯の上の予約ボタン: 墨色だと背景に沈むので、生成りの地に墨の字でそろえる */
 .art-cta-btns a,.art-cta-btns a:first-child{background:#f4f6f5;border-color:#f4f6f5;color:#1c1008;min-width:240px;justify-content:center;}
 
@@ -453,10 +453,10 @@ main p:has(>wbr.m):not(.sh-lead):not(.page-hero-lead):not(.art-hero-lead):not(.s
 /* 質問の字は、見出しより重くしない */
 .faq-q,.qz-q,.qz-res-head,.about-quote-title,.about-values-title{font-weight:500;}
 /* 予約サイトは、枠3つでなく、1つの枠を線で分ける。左に名前、右はしに矢印 */
-.iki-yado-l{gap:0;border:1px solid #8a3a1a;border-radius:2px;}
+.iki-yado-l{gap:0;border:1px solid #1c1008;border-radius:2px;}
 .iki-yado-l .booking-link,.tabi .iki-yado-l .booking-link{border:0;border-radius:0;justify-content:space-between;padding:6px 18px;font-size:18px;font-weight:500;}
-.iki-yado-l .booking-link+.booking-link{border-top:1px solid rgba(138,58,26,.45);}
-@media(min-width:601px){.iki-yado-l .booking-link+.booking-link{border-top:0;border-left:1px solid rgba(138,58,26,.45);}}
+.iki-yado-l .booking-link+.booking-link{border-top:1px solid rgba(28,16,8,.45);}
+@media(min-width:601px){.iki-yado-l .booking-link+.booking-link{border-top:0;border-left:1px solid rgba(28,16,8,.45);}}
 .iki-yado-l .booking-link::after,.iki-yado-k a::after,.yz-iki .iki-yoyaku a::after{content:"→";content:"→" / "";flex:none;margin-left:12px;}
 .iki-yado-k a,.yz-iki .iki-yoyaku a{justify-content:space-between;text-align:left;padding:8px 18px;}
 main .nigori li>p:not(.dn-t){text-wrap:balance;}
@@ -734,8 +734,8 @@ html body .art-cta-in>.art-cta-title:has(+.art-cta-mada){margin-bottom:14px;}
 .art-cta-in>.art-cta-mada{margin:0 0 30px;color:#403d3a;font-size:16px;line-height:1.8;}.art-cta-mada .nwx{display:block;}
 .art-cta-mada a{display:inline-block;padding:6px 0;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
 .art-cta-in>.art-cta-sub{margin:0 0 20px;color:#1c1008;font-weight:500;font-size:16px;line-height:1.8;}
-html body .art-cta-btns:has(>a[href*="a8.net"]){display:flex;flex-direction:column;gap:0;border:1px solid #8a3a1a;border-radius:2px;}
-html body .art-cta-btns>a[href*="a8.net"]{flex:none;min-width:0;min-height:58px;border:0;border-radius:0;background:#fff;color:#8a3a1a;font-size:18px;padding:11px 18px;}
-html body .art-cta-btns>a[href*="a8.net"]+a[href*="a8.net"]{border-top:1px solid rgba(138,58,26,.45);}
+html body .art-cta-btns:has(>a[href*="a8.net"]){display:flex;flex-direction:column;gap:0;border:1px solid #1c1008;border-radius:2px;}
+html body .art-cta-btns>a[href*="a8.net"]{flex:none;min-width:0;min-height:58px;border:0;border-radius:0;background:#fff;color:#1c1008;font-size:18px;padding:11px 18px;}
+html body .art-cta-btns>a[href*="a8.net"]+a[href*="a8.net"]{border-top:1px solid rgba(28,16,8,.45);}
 /* 温泉地ページの質問の題: 長い題が、右はしの「＋」に重ならないように（2026-12-30。上の padding-right:0 が tabi.css の余白を消していた） */
 html body .tb-d .faq-section>details>summary{padding-right:48px;}

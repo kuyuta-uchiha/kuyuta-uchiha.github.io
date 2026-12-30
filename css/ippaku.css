@@ -36,7 +36,7 @@
 /* 「ここにする」のあとは、温泉地のページと同じ、角ばった静かな姿にする（2026-12-27） */
 #ipKimeta .rbook-btn,#ipKimeta .share-main,#ipKimeta .share-btn,#ipAto .retry{border-radius:2px;background:none;box-shadow:none}
 #ipKimeta .rbook-row{grid-template-columns:1fr;gap:10px;margin-bottom:0}
-#ipKimeta .rbook-btn{border:1px solid #8a3a1a;color:#8a3a1a;font-size:17px;letter-spacing:.04em;padding:4px 2px;white-space:nowrap;min-height:56px}
+#ipKimeta .rbook-btn{border:1px solid #1c1008;color:#1c1008;font-size:17px;letter-spacing:.04em;padding:4px 2px;white-space:nowrap;min-height:56px}
 #ipKimeta .share-main{border:1px solid #1c1008;color:#1c1008;min-height:56px;font-weight:500}
 #ipKimeta .share-btn{border:1px solid rgba(28,16,8,.35)}
 #ipKimeta .rbook-btn:active,#ipKimeta .share-main:active{background:#f4f6f5}
@@ -73,9 +73,9 @@
 #ippaku{--ake:#f4f6f5;}
 #ipKimeta .ip-ei{margin:0 0 26px;font-size:15px;line-height:1.6;color:#403d3a;text-align:left;}
 /* 予約サイトは、1つの枠を線で分ける（温泉地のページと同じ） */
-#ipKimeta .rbook-row{gap:0;border:1px solid #8a3a1a;border-radius:2px}
+#ipKimeta .rbook-row{gap:0;border:1px solid #1c1008;border-radius:2px}
 #ipKimeta .rbook-btn{border:0;border-radius:0;justify-content:space-between;padding:4px 18px;font-size:18px;font-weight:500}
-#ipKimeta .rbook-btn+.rbook-btn{border-top:1px solid rgba(138,58,26,.45)}
+#ipKimeta .rbook-btn+.rbook-btn{border-top:1px solid rgba(28,16,8,.45)}
 #ipKimeta .rbook-btn::after{content:"→";content:"→" / ""}
 #ipKimeta .rbook-head{font-size:22px;font-weight:500;line-height:1.5}
 #ipKimeta .ip-ei small{display:block;font-size:15px}

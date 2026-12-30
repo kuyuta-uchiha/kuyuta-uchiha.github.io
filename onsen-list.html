@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"></noscript>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#ffffff;--bg2:#eceeed;--ink:#1c1008;--sage:#8a3a1a;--sage-l:#6a6763;--mist:#403d3a;--deep:#1c1008;--cream:#f4f6f5;}
+:root{--bg:#ffffff;--bg2:#eceeed;--ink:#1c1008;--sage:#1c1008;--sage-l:#6a6763;--mist:#403d3a;--deep:#1c1008;--cream:#f4f6f5;}
 body{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;background:var(--bg);color:var(--ink);line-height:2.1;font-size:18px;}
 header{background:rgba(244,246,245,.95);border-bottom:1px solid rgba(28,16,8,.06);padding:0 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
 .logo{display:flex;align-items:center;gap:12px;padding:16px 0;text-decoration:none;color:var(--ink);}
@@ -42,7 +42,7 @@ header{background:rgba(244,246,245,.95);border-bottom:1px solid rgba(28,16,8,.06
 .filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .filter-label{font-size:15px;letter-spacing:2px;color:var(--ink);margin-right:4px;white-space:nowrap;}
 .filter-btn{font-size:15px;padding:6px 16px;border:1px solid rgba(28,16,8,.15);border-radius:30px;background:none;font-family:inherit;color:var(--ink);cursor:pointer;transition:all .18s;}
-.filter-btn.active,.filter-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(138,58,26,.05);}
+.filter-btn.active,.filter-btn:hover{border-color:var(--sage);color:var(--sage);background:rgba(28,16,8,.05);}
 .search-box{margin-bottom:40px;}
 .search-input{width:100%;max-width:400px;padding:12px 20px;border:1px solid rgba(28,16,8,.15);border-radius:30px;font-family:inherit;font-size:15px;color:var(--ink);background:var(--bg2);outline:none;}
 .search-input:focus{border-color:var(--sage);}.filters .search-input.namae{display:block;width:100%;max-width:480px;min-height:48px;border-radius:3px;border-color:rgba(28,16,8,.35);font-size:16px;margin:0 0 14px;padding:10px 14px;box-sizing:border-box;-webkit-appearance:none;appearance:none;}
@@ -58,7 +58,7 @@ header{background:rgba(244,246,245,.95);border-bottom:1px solid rgba(28,16,8,.06
 /* 地方ごとのゆずかんくん（ご当地）。白い地の絵を、下の地の色になじませる */
 .region-kun{width:72px;height:72px;flex:none;align-self:center;margin:-10px -4px -6px 0;mix-blend-mode:multiply;}
 .list-row{display:flex;align-items:baseline;gap:0;padding:16px 4px;border-bottom:1px solid rgba(28,16,8,.06);text-decoration:none;color:var(--ink);transition:color .15s;}
-.list-row:hover{color:var(--sage);background:rgba(138,58,26,.02);}
+.list-row:hover{color:var(--sage);background:rgba(28,16,8,.02);}
 .list-row.coming-soon{opacity:.45;pointer-events:none;}
 .list-name{font-size:17px;font-weight:700;min-width:150px;flex-shrink:0;}
 .list-pref{display:none;}
