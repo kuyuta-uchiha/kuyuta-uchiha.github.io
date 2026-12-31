@@ -24,7 +24,7 @@ KIJI = {"yukata-kikata": ["温泉の作法", "浴衣の着方"], "nyuyoku-manner
         "beppu-yufuin-chigai": ["くらべる", "別府と由布院"]}
 # 記事のほかのページ
 PAGE = {"index.html": ["いまの気分で", "温泉さがし"], "about.html": ["このサイトの", "ゆずかんについて"], "news.html": ["ゆずかんの", "お知らせ"],
-        "onsen-list.html": ["全国100か所", "温泉地一覧"], "quiz.html": ["遊ぶ", "温泉クイズ"], "yumeguri.html": ["残す", "湯めぐり帳"], "tabi.html": ["ゆずかんくんの", "湯めぐりの旅"], "futari.html": ["ふたりの", "温泉診断"], "kamera.html": ["のぞいてみる", "いまの温泉街"],
+        "onsen-list.html": ["全国100か所", "温泉地一覧"], "quiz.html": ["遊ぶ", "温泉クイズ"], "yumeguri.html": ["残す", "湯めぐり帳"], "tabi.html": ["100か所の湯へ", "ゆずかん旅"], "futari.html": ["ふたりの", "温泉診断"], "kamera.html": ["のぞいてみる", "いまの温泉街"],
         "yuzukan-kun.html": ["案内役", "ゆずかんくん"], "faq.html": ["温泉の", "よくある質問"], "articles/index.html": ["温泉の", "読みもの"],
         "gensen-kakehagashi.html": ["湯のしくみ", "源泉掛け流し"]}
 

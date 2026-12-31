@@ -1,4 +1,4 @@
-"""「ゆずかんくんの旅」（tabi.html）の町の表を、温泉地一覧（onsen-list.html）から作る。手で書かない。
+"""「ゆずかん旅」（tabi.html）の町の表を、温泉地一覧（onsen-list.html）から作る。手で書かない。
 
 並びと地図の上の位置は _tools/michi.json（北から南への一本道）。地図は img/nihon.svg。町のひとことも一覧のもの。新しい事実をこのページだけに書かない。
 記録（localStorage の yz_tabi）は番号でなく町の名前（slug）で残すので、町を足しても旅は続く。

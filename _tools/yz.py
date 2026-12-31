@@ -1354,7 +1354,7 @@ def build():
     import futari
     print(f"build: ふたりの診断 {futari.build(sys.modules[__name__])} 温泉地（futari.html）")
     import kun_tabi
-    print(f"build: ゆずかんくんの旅 {kun_tabi.build(sys.modules[__name__])} 温泉地（tabi.html）")
+    print(f"build: ゆずかん旅 {kun_tabi.build(sys.modules[__name__])} 温泉地（tabi.html）")
     import yumeguri
     print(f"build: 湯めぐり帳 {yumeguri.build(sys.modules[__name__])} 温泉地")
     import card

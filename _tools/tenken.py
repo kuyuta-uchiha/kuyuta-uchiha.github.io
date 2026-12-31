@@ -330,7 +330,7 @@ def main():
     def sec(t, k, n, setsu=""):
         v = out[k]
         D.extend([f"## {t}: {len(v)}件", *([setsu] if setsu and v else []), *("- " + x[:220] for x in v[:n]), *([f"- ほか {len(v) - n}件"] if len(v) > n else []), ""])
-    er = [l for l in ls if l.startswith("エラー")] + ["ゆずかんくんの旅: " + x for x in tng] + ["安全: " + x for x in mng]
+    er = [l for l in ls if l.startswith("エラー")] + ["ゆずかん旅: " + x for x in tng] + ["安全: " + x for x in mng]
     if er:
         D += ["## 機械の検査のエラー", *("- " + l for l in er), ""]
     sec("秘密の値が混じっているページ", "himitsu", 20)
