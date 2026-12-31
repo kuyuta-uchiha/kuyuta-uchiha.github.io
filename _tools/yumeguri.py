@@ -77,6 +77,10 @@ def build(yz):
 def lint(yz):
     order = json.load(open(ORDER, encoding="utf-8"))
     errs = []
+    moji = set(open(os.path.join(HERE, "chomen_moji.txt"), encoding="utf-8").read().strip())
+    tari = set("".join(e["name"] for e in yz.onsen_entries())) - moji
+    if tari:
+        errs.append(f"fonts/yuji-syuku-chomen.woff2 に無い字: {''.join(sorted(tari))}（_tools/chomen_moji.txt に足して、Google Fonts の Yuji Syuku を text= 付きで取り直す）")
     if len(set(order)) != len(order):
         errs.append("yumeguri_order.json: 同じ温泉地が2回ある")
     # 公開した日の100件の並びの見張り。変わると、配った写しのリンクが別の温泉地を指す

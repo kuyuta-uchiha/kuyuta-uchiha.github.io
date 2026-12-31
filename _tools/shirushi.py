@@ -267,7 +267,22 @@ def svg(slug, moto=E_):
             + (sai(moto[slug](), round(200 * (1 - z), 1), round(200 * (1 - z), 1), z) if moto is E_ and (z := OOKISA.get(slug)) else moto[slug]()) + "</svg>\n")
 
 
+def shu(t):
+    """町の丸い絵を、朱1色のはんこにする（img/kei/h-onsen-*.svg。湯めぐり帳と、温泉地ページのはんこ）。濃い所は朱のまま、明るい所はうすい朱、白は白"""
+    import re
+
+    def iro(m):
+        h = m[0][1:]
+        h = "".join(c * 2 for c in h) if len(h) == 3 else h
+        l = sum(int(h[i:i + 2], 16) / 255 * k for i, k in ((0, .2126), (2, .7152), (4, .0722)))
+        if l > .93:
+            return "#fff"
+        a = 1 if l < .45 else .72 if l < .62 else .5
+        return "#%02x%02x%02x" % tuple(round(255 - (255 - x) * a) for x in (0x8a, 0x3a, 0x1a))
+    return re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", iro, t)
+
+
 def subete():
     """書き出す丸い絵の全部（置き場所 → 中身）。"""
-    return {**{f"img/kei/s-onsen-{k}.svg": svg(k) for k in E_}, **{f"img/kei/f-onsen-{k}.svg": svg(k, FUYU) for k in FUYU},
+    return {**{f"img/kei/s-onsen-{k}.svg": svg(k) for k in E_}, **{f"img/kei/h-onsen-{k}.svg": shu(svg(k)) for k in E_}, **{f"img/kei/f-onsen-{k}.svg": svg(k, FUYU) for k in FUYU},
             **{f"img/kei/k-{k}.svg": svg(k, KIJI) for k in KIJI}, **{f"img/maru/{k}.svg": svg(k, MARU) for k in MARU}}
