@@ -76,7 +76,7 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-q-main span{display:inline-block;}
 .hero-q-sub{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.7;letter-spacing:.08em;margin:10px 0 28px;}
 .hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:var(--yu);color:#fff;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
-.hero-cta:hover{background:#a04420;}
+@media(hover:hover){.hero-cta:hover{background:#26574f;}}
 /* 先頭の2つめの入口（2026-12-28 本人。「マップすごろくが、わかりにくい。先頭あたりに」） */
 .hero-tabi{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:100%;max-width:380px;min-height:68px;margin-top:12px;padding:9px 18px;border:1px solid rgba(244,246,245,.75);border-radius:2px;background:rgba(28,16,8,.42);color:#f4f6f5;text-decoration:none;opacity:0;}.hero-tabi:hover{background:rgba(28,16,8,.62);}
 .hero-tabi svg{flex:none;fill:none;stroke:#f4f6f5;stroke-width:1.5;stroke-linecap:round;}.hero-tabi rect{fill:#1c1008;}.hero-tabi .i{fill:#f4f6f5;}.hero-tabi b{display:block;font-size:17px;font-weight:500;letter-spacing:.08em;line-height:1.6;}.hero-tabi small{display:block;font-size:15px;letter-spacing:.02em;line-height:1.6;}
@@ -180,7 +180,7 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 .rtabi dd span{display:inline-block;}
 .rplace-name{font-size:26px;font-weight:700;color:var(--ink);}
 .rplace-link{font-size:15px;padding:14px 28px;background:var(--sage);border-radius:40px;text-decoration:none;color:var(--cream);transition:background .2s;white-space:nowrap;letter-spacing:.5px;}
-.rplace-link:hover{background:#7a2a12;}
+@media(hover:hover){.rplace-link:hover{background:#403d3a;}}
 .rplace-block{margin-bottom:10px;}
 .rplace-block[hidden]{display:none;}
 .riki{margin:0 0 26px;font-size:16px;line-height:1.7;color:#403d3a;}
@@ -202,10 +202,10 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 .rbook-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;opacity:0;}
 /* 結果の画面のボタンは、すべて同じ大きさ（2列のます目、高さ54px）にそろえる */
 .rbook-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;text-align:center;background:var(--sage);color:var(--cream);text-decoration:none;border-radius:40px;padding:4px 8px;font-size:15px;line-height:1.4;letter-spacing:.5px;transition:background .2s;}
-.rbook-btn:hover{background:#7a2a12;}
+@media(hover:hover){.rbook-btn:hover{background:#403d3a;}}
 .res-share{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin-bottom:28px;opacity:0;}
 .share-main{grid-column:1/-1;min-height:60px;font-family:inherit;font-size:18px;font-weight:700;letter-spacing:2px;border:none;border-radius:40px;background:var(--sage);color:var(--cream);cursor:pointer;transition:background .2s;}
-.share-main:hover{background:#7a2a12;}
+@media(hover:hover){.share-main:hover{background:#403d3a;}}
 .share-btn{box-sizing:border-box;width:100%;min-height:48px;font-family:inherit;font-size:15px;line-height:1.4;border-radius:40px;padding:4px 8px;cursor:pointer;transition:all .2s;letter-spacing:.5px;background:transparent;border:1.5px solid rgba(28,16,8,.3);color:var(--ink);}
 .share-btn:hover{border-color:var(--sage);color:var(--sage);}
 .share-msg{grid-column:1/-1;font-size:15px;color:var(--sage);min-height:24px;margin:0;}
@@ -225,7 +225,7 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 .jmap-moto a{color:inherit;}
 .jmap-moto span{display:inline-block;}
 .jmap-region{fill:#c3ccc8;stroke:#f4f6f5;stroke-width:2.5;cursor:pointer;transition:fill .22s;stroke-linejoin:round;}
-.jmap-region:hover,.jmap-region.active{fill:#c49a80;}
+.jmap-region.active{fill:#7f9aa2;}@media(hover:hover){.jmap-region:hover{fill:#7f9aa2;}}
 .jmap-panel{color:var(--ink);padding-top:8px;}
 .jmap-panel-hint{font-size:17px;font-weight:500;color:var(--ink);margin-bottom:14px;}
 .jmap-card{background:rgba(244,246,245,.15);border:1px solid rgba(28,16,8,.2);border-radius:0;padding:18px 20px;margin-bottom:12px;text-decoration:none;display:block;transition:all .22s;}

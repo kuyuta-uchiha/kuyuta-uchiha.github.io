@@ -677,7 +677,7 @@ html body .art-main p.iki-nenmatsu,.iki-nenmatsu{margin:28px 0 20px;font-size:16
 /* 4周めの直し（2026-12-29）: 1問の答えから、つづきの話へ。くらべたあとの宿は、ほかの町のボタンと同じ枠に。食べものの絵は、線画に近い静けさに */
 a.tsuzuki{display:inline-block;margin-top:6px;}#tsuzuki{scroll-margin-top:84px;}
 html body .yu-docchi .f a.yado{display:flex;justify-content:center;align-items:center;min-height:48px;padding:0 8px;border:1px solid #1c1008;text-decoration:none;font-weight:500;color:#1c1008;}
-.tb-aji img[src*="/kei/a-"]{opacity:.82;}
+
 .fq-hero .faq-sub{font-weight:500;}
 .nokoshi-yomu{display:inline-block;margin-top:10px;padding:6px 0;font-size:16px;font-weight:500;color:#1c1008;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 html body .popular-link{display:flex;justify-content:space-between;align-items:center;gap:12px;}html body .popular-link::after{content:"→";flex:none;font-size:15px;color:#403d3a;}
@@ -727,7 +727,7 @@ html body .region-block .pref-sub{position:sticky;top:72px;z-index:1;margin-top:
 .art-section .sen-hoka:not(.tb-d *)>summary{display:block;padding:10px 0;line-height:28px;}
 .nokoshi a.nokoshi-btn{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;max-width:420px;min-height:54px;margin:14px 0 6px;padding:8px 16px;background:#fff;border:1px solid #1c1008;font-size:17px;font-weight:500;text-decoration:none;}.nokoshi a.nokoshi-btn::after{content:"→";font-size:16px;}
 html body .yz-iki .iki-yado .iki-yado-s,#ipKimeta .iki-yado-s{color:#1c1008;font-weight:500;}#ippaku .tb-hi>.taberu:has(+.tb-s){padding-bottom:48px;}
-html body .tb-aji img[src*="/kei/a-"]{filter:saturate(.78)!important;}
+html body .tb-aji img[src*="/kei/a-"]{filter:none!important;opacity:1;}
 html body .art-small+.art-p{margin-top:32px;}html body .art-small+.art-small{margin-top:16px;}
 /* 町が決まっていない記事の、宿の欄（掛け流し・温泉と銭湯）。2026-12-30 形は町のページの宿の欄と同じにする: 朱の枠1つを線で分ける。朱色は予約サイトへのボタンだけ */
 html body .art-cta-in>.art-cta-title:has(+.art-cta-mada){margin-bottom:14px;}
