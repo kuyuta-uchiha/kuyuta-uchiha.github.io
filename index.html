@@ -73,12 +73,12 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-sub{display:none;}
 /* 「温泉診断」は、のれん（2026-12-31 本人が見本から選んだ）。ゆっくりゆれて、押すと開いて診断へ入る */
 /* 先頭の3つの入口（2026-12-31 本人が見本 A・B・C から B）。箱を置かず、筆文字を景色の上に。3つとも同じ形 */
-.hero-mitsu{position:relative;border-top:1px solid rgba(255,255,255,.6);display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:380px;margin:0;opacity:0;}
-.hero-mitsu a{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:26px 0 6px;color:#fff;text-decoration:none;text-shadow:0 0 3px rgba(20,22,18,.75),0 0 14px rgba(20,22,18,.8);transition:opacity .2s;-webkit-tap-highlight-color:transparent;}
-.hero-mitsu a+a{border-left:1px solid rgba(255,255,255,.6);}.hero-mitsu a:active{opacity:.6;}
+.hero-mitsu{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:380px;margin:0;opacity:0;}
+.hero-mitsu a{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:10px 0 6px;color:#fff;text-decoration:none;text-shadow:0 0 3px rgba(20,22,18,.75),0 0 14px rgba(20,22,18,.8);transition:opacity .2s;-webkit-tap-highlight-color:transparent;}
+.hero-mitsu a:active{opacity:.6;}
 .hero-mitsu b{height:200px;writing-mode:vertical-rl;font:400 35px/1 'Yuji Syuku',serif;letter-spacing:.1em;white-space:nowrap;}
-/* ゆずかんくんは、線のまん中に1人だけ腰かける（足が線の下に出る。同日、本人が見本 1・2・3 から 2） */
-.hero-mitsu>img{position:absolute;left:50%;bottom:100%;width:96px;height:auto;margin:0 0 -11px -48px;pointer-events:none;background:radial-gradient(closest-side at 50% 58%,rgba(20,20,16,.62) 45%,transparent);}
+/* ゆずかんくんは、まん中の字の頭に1人だけ座る（同日、本人が見本 1・2・3 から 2。そのあと「線いらない」で、横と縦の線を外した） */
+.hero-mitsu>img{position:absolute;left:50%;bottom:100%;width:96px;height:auto;margin:0 0 -6px -48px;pointer-events:none;background:radial-gradient(closest-side at 50% 58%,rgba(20,20,16,.62) 45%,transparent);}
 .hero-mitsu small{font-size:15px;font-weight:500;line-height:1.7;letter-spacing:0;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.85);}
 .hero-mitsu a:hover,.hero-mitsu a:focus,.hero-mitsu a:active{color:#fff;}@media(hover:hover){.hero-mitsu a:hover{opacity:.75;}}
 @media(max-width:350px){.hero-mitsu small{letter-spacing:-.05em;}}@media(min-width:801px){.hero-mitsu{width:384px;max-width:none;margin-top:84px;}}
