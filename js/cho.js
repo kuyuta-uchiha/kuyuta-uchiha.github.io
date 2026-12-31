@@ -15,7 +15,7 @@ var kaku=function(p){var y=p.u&&mi(p.u),e=y?'<img class="ch-e" src="img/hero-sp/
   if(p.t==='shiro')return '<div class="ch-p ch-shiro"><p><span>'+(C.load().filter(mi).length?'つぎ':'はじめ')+'の湯の、</span><span>白いページです。</span></p><button type="button" class="ch-erabu">はんこを押す</button></div>';
   var na='<h3 class="ch-na" style="--n:'+Array.from(y[1]).length+'"><a href="onsen-'+p.u+'.html" draggable="false">'+y[1]+'</a></h3><p class="ch-ken">'+y[2]+'</p>';
   var h=C.hi()[p.u];
-  return '<div class="ch-p ch-yu">'+e+na+'<label class="ch-hi'+(h?'':' nashi')+'">'+(hizuke(h)||'日付を書く')+'<input type="date" max="'+kyou()+'" value="'+(h||'')+'" aria-label="'+y[1]+'に入った日"></label><span class="ch-in" style="background-image:url(img/kei/h-onsen-'+p.u+'.svg)"></span><p class="ch-kaku" aria-hidden="true">入湯</p></div>';};
+  return '<div class="ch-p ch-yu">'+e+na+'<label class="ch-hi'+(h?'':' nashi')+'">'+(hizuke(h)||'日付を書く')+'<input type="date" max="'+kyou()+'" value="'+(h||'')+'" aria-label="'+y[1]+'に入った日"></label><span class="ch-in"></span><p class="ch-kaku" aria-hidden="true">入湯</p></div>';};
 var hameru=function(p,k){var d=document.createElement('div');d.innerHTML=kaku(p);var x=d.firstChild;x.classList.add(k);hon.appendChild(x);return x;};
 var shirase=function(){var p=P[i],n=P.filter(function(x){return x.t==='yu';}).length,y=p.u&&mi(p.u);
   $('chMae').disabled=i===0;$('chTsugi').disabled=i===P.length-1;$('chTsugi').textContent=i?'めくる':'ひらく';$('chMae').textContent=i===1?'とじる':'もどる';$('chIro').hidden=i!==0;$('chSetsu').hidden=i!==0||n>0;$('chKesu').hidden=p.t!=='yu';

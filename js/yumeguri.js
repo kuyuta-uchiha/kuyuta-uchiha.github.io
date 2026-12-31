@@ -22,7 +22,6 @@ function dec(t){if(!/^1[A-Za-z0-9_-]+$/.test(t))return [];try{var r=atob(t.slice
 var box=document.querySelector('.yu-osu');
 if(box){
   var me=box.getAttribute('data-yu'),b=box.querySelector('button'),t=box.querySelector('b'),m=box.querySelector('p span');
-  box.querySelector('button i').style.backgroundImage='url(img/kei/h-onsen-'+me+'.svg)';
   var egaku=function(){var on=load().indexOf(me)>=0;box.classList.toggle('haitta',on);t.textContent=on?'この湯に入った':'この湯に入ったら';
     b.setAttribute('aria-label',on?'はんこを取り消す':'はんこを押す');
     m.innerHTML=on?'<a href="yumeguri.html#p='+me+'">湯めぐり帳を見る</a>'+(document.getElementById('tsugi')?'<a href="#tsugi">つぎの一湯を見る</a>':'')+'丸をもう一度<wbr class="m">押すと、<wbr class="m">取り消せます。':'丸を押すと、<wbr class="m">はんこが<wbr class="m">湯めぐり帳に<wbr class="m">残ります。<wbr class="m">登録は<wbr class="m">いりません。';};
@@ -59,7 +58,7 @@ if(box){
 var cho=$('yuCho');
 if(cho){
   var chomen=function(){var a=load(),l=YU.filter(function(y){return y[1]&&a.indexOf(y[0])>=0;});
-    cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html" data-u="'+y[0]+'"><span class="yu-han" aria-hidden="true" style="background-image:url(img/kei/h-onsen-'+y[0]+'.svg)"></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
+    cho.innerHTML=l.map(function(y){return '<li><a href="onsen-'+y[0]+'.html" data-u="'+y[0]+'"><span class="yu-han" aria-hidden="true"><i></i></span>'+y[1]+'<small>'+y[2]+'</small></a></li>';}).join('');
     cho.hidden=$('yuUtsushi').hidden=!l.length;$('yuKara').hidden=!!l.length;
     $('yuKazu').textContent=l.length;$('yuSu').hidden=!l.length;};
   var kawatta=function(){window.dispatchEvent(new Event('yu-kawatta'));};window.yuCho={YU:YU,load:load,save:save,hi:hi,hiKaku:hiKaku,kazoe:kazoe,chomen:function(){chomen();}};

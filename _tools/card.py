@@ -14,7 +14,7 @@ ZONES = [(0, 3, "酸性"), (3, 6, "弱酸性"), (6, 7.5, "中性"), (7.5, 8.5, "
 HITO = re.compile(r"[ \t]*<!--yz:hito-->.*?<!--/yz:hito-->\n?", re.S)
 LEAD = re.compile(r'<p class="art-lead">.*?</p>\n', re.S)   # 書き出し。湯ふだは、このすぐ下に置く（景色が先、数字はあと）
 BLOCK = re.compile(r"\n?[ \t]*<!--yz:card-->.*?<!--/yz:card-->\n?", re.S)
-CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=8">\n'
+CSS_LINE = '<!--yz:cardcss--><link rel="stylesheet" href="/css/card.css?v=9">\n'
 CSS_RE = re.compile(r"<!--yz:cardcss-->[^\n]*\n")
 KINKI = "https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf"
 LOC = re.compile(r'<p class="art-loc">[^<]*</p>\n')
@@ -121,7 +121,7 @@ BOX = '''      <div class="yu-osu%s" id="hanko" data-yu="%s" hidden>
         <button type="button" aria-label="はんこを押す"><i aria-hidden="true"></i><span>押す</span></button>
       </div>
 '''
-JS_LINE = '    <script src="js/yumeguri.js?v=46" defer></script>\n'
+JS_LINE = '    <script src="js/yumeguri.js?v=47" defer></script>\n'
 
 
 def _short(note):
