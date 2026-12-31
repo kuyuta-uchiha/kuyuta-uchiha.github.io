@@ -3,6 +3,11 @@
  "news": [
   {
    "date": "2026-12-31",
+   "title": "美肌の湯のしくみと、肌ざわりで選ぶ温泉地の記事を足しました",
+   "url": "articles/bihada-no-yu.html"
+  },
+  {
+   "date": "2026-12-31",
    "title": "足湯のある町10か所の記事を足しました",
    "url": "articles/ashiyu-no-machi.html"
   },
@@ -98,6 +103,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2026-12-31",
+   "tag": "温泉地をえらぶ",
+   "title": "美肌の湯は、なぜすべすべ？",
+   "url": "articles/bihada-no-yu.html"
+  },
   {
    "date": "2026-12-31",
    "tag": "温泉地をえらぶ",

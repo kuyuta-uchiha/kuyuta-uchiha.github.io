@@ -8,6 +8,7 @@
 行き方は iki.json から写すので、書かない。
 丸い絵は、その町の名物の絵になる。記事の話と合わないとき（花火の話に樽、など）は、行に e を足し、img/kei の y-○○ から選ぶ（y-hanabi 花火、y-ashiyu-umi 海辺の足湯、y-yuhi 夕日、y-akari 灯り など）。
 すぐ古くなること（「2027年2月28日まで」「1月は4日が休み」など）は書かない。町のページにまかせ、「出かける前に公式の案内を見てください」とする。
+町の一覧の前と後ろに、読む節を置ける（yomi。at は mae か ato、id、h、p は文の並び、li は [見出し, 文, 丸い絵の名前（無ければ省く）] の並び、p2 は並びのあとの文）。ここの数字は組み立てでは照合しないので、moto に「だれの、どの資料のどの文か」を必ず書く。
 題名の数は「7か所」と書く（「7選」と書かない）。くらべる記事は「こういう日なら、こちら」と書き、どちらが上かは決めない。
 """
 import html
@@ -57,6 +58,10 @@ def check(yz, it):
         errs.append(f"title は34字まで（今 {len(it['title'])}字）")
     if len(it["h1"]) != 2 or len(it["mayottara"]) != 3 or not 2 <= len(it["sections"]) <= 5 or len(it["faq"]) < 3 or len(it["related"]) < 3:
         errs.append("h1 は2行、mayottara は3つ、sections は2〜5、faq と related は3つ以上")
+    for y in it.get("yomi", []):
+        if y.get("at") not in ("mae", "ato") or not all(y.get(k) for k in ("id", "h", "p", "moto")):
+            errs.append(f"yomi の {y.get('h')}: at（mae か ato）・id・h・p・moto が要る")
+        errs += [f"yomi の絵 {x[2]} が、img/kei に無い" for x in y.get("li", []) if len(x) > 2 and not os.path.exists(os.path.join(yz.ROOT, "img/kei", x[2] + ".svg"))]
     nora = [k for s in it["sections"] for k in s["gyou"]]
     if len(nora) != len(set(nora)):
         errs.append("同じ温泉地が2回出ている")
@@ -132,9 +137,21 @@ def article(yz, it, tpl):
     P = lambda t: f'  <p class="art-p">{e(t)}</p>\n'
     body = ('<div class="art-points">\n  <p class="art-points-label">迷ったら</p>\n  <ul style="list-style:none;">\n'
             + "".join(f'    <li>{oru(t)}<br><a href="../onsen-{k}.html">{e(names[k])}</a></li>\n' for t, k in it["mayottara"]) + "  </ul>\n</div>\n" + P(it["intro"]).strip() + "\n")
+
+    def kana(s):   # {嬉野|うれしの} を、ふりがなにする
+        return re.sub(r"\{([^|{}]+)\|([^|{}]+)\}", r"<ruby>\1<rt>\2</rt></ruby>", s)
+
+    def yomi(at):
+        return "".join(f'<section class="art-section" id="{y["id"]}">\n  <h2 class="art-h2">{e(y["h"])}</h2>\n' + "".join(map(P, y["p"]))
+                       + ('<ul class="yomi">' + "".join("<li>" + (f'<img src="../img/kei/{x[2]}.svg" alt="" width="84" height="84" loading="lazy" decoding="async">' if len(x) > 2 else "")
+                                                               + f'<h3>{e(x[0])}</h3><p class="art-p">{kana(e(x[1]))}</p></li>' for x in y["li"]) + "</ul>\n" if y.get("li") else "")
+                       + "".join(map(P, y.get("p2", []))) + "</section>\n" for y in it.get("yomi", []) if y["at"] == at)
+
+    body += yomi("mae")
     for i, s in enumerate(it["sections"], 1):
         body += (f'<section class="art-section" id="s{i}">\n  <h2 class="art-h2">{e(s["h"])}</h2>\n{P(s["p"])}'
                  f'<!--yz:{it["key"]} {" ".join(s["gyou"])}--><!--/yz:{it["key"]}-->\n</section>\n')
+    body += yomi("ato")
     body += ('<section class="art-section" id="yu">\n  <h2 class="art-h2">気分から、湯を選ぶ</h2>\n  <p class="art-p">行き先がまだ決まらない日は、いまの気分から選べます。</p>\n'
              '  <p style="margin-top:20px;"><a class="art-btn" href="../index.html#shindan">5つの質問で診断する</a></p>\n</section>\n'
              '<section class="art-section">\n  <h2 class="art-h2">よくある質問</h2>\n  <div class="faq-list">\n'
