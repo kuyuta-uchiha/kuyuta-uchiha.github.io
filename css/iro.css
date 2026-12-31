@@ -743,3 +743,5 @@ html body .tb-d .faq-section>details>summary{padding-right:48px;}
 html body .tm-iri>.tm-iri-b{width:100%;max-width:340px;}
 /* 題の帯の下に線は引かない（どのページも、平らな白磁の帯だけ。2027-01-01 統一の見直し） */
 html body .art-hero,html body .fq-hero,html body .page-hero{border-bottom:0;}
+/* 温泉地一覧の「いまは冬休み」の印（その月だけ出す。朱色は使わない。2027-01-01） */
+.list-fuyu{order:3;flex:0 0 100%;margin-top:6px;}.list-fuyu[hidden]{display:none;}.list-fuyu span{display:inline-block;padding:1px 10px;border:1px solid rgba(28,16,8,.35);border-radius:2px;font-size:15px;line-height:1.7;font-weight:400;color:#1c1008;}

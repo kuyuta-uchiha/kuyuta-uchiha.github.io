@@ -189,7 +189,7 @@ def build_static_list():
                 pic = oo_e(slug)
             # 泉質でしぼるときは、解説ページと同じ数え方（表の泉質名に含むものも入れる）
             y = e["type"] + "".join("・" + k["name"] for k in keys if k["name"] not in e["type"] and any(x in senshitsu.onsen_cell(sys.modules[__name__], e["url"]) for x in k["keys"]))
-            rows += (f'<a class="list-row ari{" oo" if oo else " e"}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>'
+            rows += (f'<a class="list-row ari{" oo" if oo else " e"}" href="{e["url"]}" data-r="{r}" data-y="{esc(y)}" data-k="{c.get("k", "")}" data-s="{yomi["onsen"][slug]} {yomi["ken"][e["pref"]]}"{tokyo(slug, ikikata.get(slug, {}))}>{pic}<span class="list-name">{esc(e["name"])}</span>{list_fuyu(slug, hito)}'
                      f'<span class="list-pref">{esc(e["pref"])}</span><span class="list-type">{esc(mijika(e["type"])).replace("泉質は確認中", "泉質の記載なし").replace("・", "・<wbr>")}</span>'
                      f'<span class="list-arrow">→</span><span class="list-t">{"<br>".join(esc(x) for x in mj[slug]) if slug in mj else kire(t).replace("。<wbr>", "。<br>")}</span></a>')
         tobu.append(f'<a href="#r-{r}">{"<wbr>".join(re.split("(?<=・)", REGION_LABEL[r]))}<small>{len(items)}</small></a>')
@@ -480,6 +480,20 @@ def build_hero_figs():
 # 扉に絵を出さない町（2026-12-27。道具で描いた線画のうち、何の絵か伝わりにくいもの）。絵は img/hero/ に残してある。ここから名前を外して build すれば戻る
 E_NASHI = set()
 # 100か所とも、実景の写しではない絵。絵の下に必ず「絵はイメージ」と出す（2026-12-29 に全部そろえた）
+# 温泉地一覧の「いまは冬休み」の印（2027-01-01。本人「印」）。その月だけ、画面の側で出す。月は shindan.json の fuyu（無い町は、ここに書いた月）。言葉の根拠は、その町のページ
+LIST_FUYU = {"sukawa": ("いまは冬休み", "休業", None), "namerikawa": ("いまは冬休み", "休業", None), "nakabusa": ("いまは道が閉鎖中", "閉鎖", None),
+             "tamagawa": ("いまは一部が冬休み", "新玉川温泉は冬も営業", [12, 1, 2, 3, 4])}
+
+
+def list_fuyu(slug, hito):
+    if slug not in LIST_FUYU:
+        return ""
+    t, konkyo, tsuki = LIST_FUYU[slug]
+    tsuki = tsuki or hito["fuyu"][slug]
+    assert konkyo in re.sub(r"<[^>]+>", "", read(f"onsen-{slug}.html")), f"{slug}: 冬の印の根拠「{konkyo}」がページに無い"
+    return f'<span class="list-fuyu" data-m="{",".join(map(str, tsuki))}" hidden><span>{t}</span></span>'
+
+
 LIST_OO = {"jozankei", "toyako", "hanamaki", "ginzan", "iizaka", "kinugawa", "kusatsu", "hakone", "wakura", "kakeyu", "yudanaka", "atami", "kinosaki", "nagato-yumoto", "kurokawa", "hitoyoshi", "ibusuki"}   # 一覧で、丸い絵のかわりに扉の線画を大きく見せる町（2026-12-28）
 
 

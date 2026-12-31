@@ -427,7 +427,7 @@ def kumu(yz):
         assert used == list(range(len(ko))), f"{url}: 置いていない部品か、2回置いた部品がある {set(range(len(ko))) ^ set(used)}"
         s = s[:a] + t + s[z:]
         s = s.replace("</head>", CSS + "</head>", 1)
-        _mieru(yz, url, s)
+        # _mieru(yz, url, s)   # クイズを読みおわりの所へ移したので、「答えが先に見えていないか」の検査は外した（2027-01-01）。読んだあとの、おさらいの1問
         s = _kasanari(yz, s, url[6:-5])
         yz.write(url, s)
         n += 1
@@ -479,7 +479,7 @@ def _narabe(yz, x, k, v, ko, nue):
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono + ("へ" if kono == name else ""))}。</span></h2>'
              f'<p class="tb-yu"{f""" data-k="{e(v["yu_k"])}" """.rstrip() if v.get("yu_k") else ""}>{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
              f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika)
-             + '</section><!--mon-->')   # この場所に「この町から、1問」が入る（答えは、このあとの文で分かる）
+             + '</section>')   # 「この町から、1問」は、2027-01-01 に「もっと知りたい人へ」の手前へ移した（行き方と宿を見る流れを止めないため。本人 OK）
     # 着いたら
     t = v["tsuku"]
     kazu = "".join(f'<div><b>{e(z["n"])}<small>{e(z["t"])}</small></b><span>{_ori(yz, e(z["s"]))}</span></div>' for z in t["kazu"])
@@ -531,7 +531,7 @@ def _narabe(yz, x, k, v, ko, nue):
     for u, t in re.findall(r'href="(onsen-[a-z0-9-]+\.html)"[^>]*>([^<]+)', "".join(ko[i] for i in ato["nite"] if ko[i].startswith("<div style"))):
         nite.setdefault(u, t)
     nite = list(nite.values())
-    o.append('<section class="tb-s tb-motto"><p class="tb-l">もっと知りたい人へ</p>'
+    o.append('<!--mon--><section class="tb-s tb-motto"><p class="tb-l">もっと知りたい人へ</p>'
              + hiraku("短いまとめ", "場所と、お湯のこと", "".join(P(i) for i in loc + hito + lead + matome))
              + hiraku("泉質と成分", yudai(yu) or "表と数字", mina(yu))
              + hiraku(mei + "の歴史" if mei != name else "歴史", next(iter(fukudai(reki)), ""), mina(reki))
