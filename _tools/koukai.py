@@ -104,6 +104,8 @@ def naosu1(yz, x):
     dame = [w for w in [*yz.BANNED, *yz.DISEASE] if w in new]
     if dame or yz.EMOJI.search(new):
         raise Dame(f"使わない言葉か絵文字がある: {dame} → {new[:40]}")
+    if yz.DEDOKORO.search(new):
+        raise Dame(f"文中に出どころを書いている。事実をそのまま言うか「といわれます」にする → {new[:40]}")
     # 同じ文を使っている元データは、files に書いてなくても、いっしょに直す（片方だけ直すと、組み立てで元に戻るか、検査で止まる）
     key = re.sub(r"\s", "", old)
     files = list(dict.fromkeys(x["files"] + ([] if x.get("dai") else [m for m in sorted(MOTO) if key in re.sub(r"\s", "", TAG.sub("", yz.read(m)))])))
