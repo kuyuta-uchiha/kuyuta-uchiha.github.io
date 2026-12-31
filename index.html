@@ -71,11 +71,19 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-en{display:none;}
 .hero-title{text-shadow:0 0 3px rgba(28,16,8,.55),0 1px 12px rgba(28,16,8,.75);font-size:clamp(26px,3vw,42px);font-weight:400;line-height:1.05;color:#f4f6f5;margin-bottom:44px;opacity:0;white-space:nowrap;font-family:'Yuji Syuku',serif;letter-spacing:12px;}
 .hero-sub{display:none;}
-.hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:var(--yu);color:#fff;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
-@media(hover:hover){.hero-cta:hover{background:#26574f;}}
+/* 「診断をはじめる」は、のれん（2026-12-31 本人が見本から選んだ）。ゆっくりゆれて、押すと開いて診断へ入る */
+.hero-cta{display:block;position:relative;box-sizing:border-box;width:100%;max-width:380px;height:104px;margin-bottom:6px;color:#fff;text-decoration:none;font-size:20px;font-weight:500;letter-spacing:.2em;text-indent:.2em;text-align:center;line-height:1.6;-webkit-tap-highlight-color:transparent;opacity:0;}
+.hero-cta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--yu);transition:fill .25s;}.hero-cta span{position:absolute;left:0;right:0;top:17px;}
+.hero-cta .nuno path{transform-box:fill-box;transform-origin:50% 0;animation:noren 4.6s ease-in-out infinite alternate;transition:transform .42s cubic-bezier(.3,.7,.3,1);}
+.hero-cta .nuno path:nth-child(2){animation-delay:-1.1s;}.hero-cta .nuno path:nth-child(3){animation-delay:-2.3s;}.hero-cta .nuno path:nth-child(4){animation-delay:-3.4s;}
+@keyframes noren{from{transform:skewX(-1.6deg);}to{transform:skewX(1.6deg);}}
+.hero-cta.aku .nuno path{animation:none;transform-origin:0 0;transform:skewX(-10deg) scaleX(.93);}.hero-cta.aku .nuno path:nth-child(2){transform:skewX(-20deg) scaleX(.84);}.hero-cta.aku .nuno path:nth-child(3){transform-origin:100% 0;transform:skewX(20deg) scaleX(.84);}.hero-cta.aku .nuno path:nth-child(4){transform-origin:100% 0;transform:skewX(10deg) scaleX(.93);}
+.hero-cta .nuno{fill:url(#norenG);}.hero-cta stop{stop-color:var(--yu);}.hero-cta .suso{stop-color:#26574f;}
+@media(hover:hover){.hero-cta:hover svg{fill:#26574f;}.hero-cta:hover stop{stop-color:#26574f;}}
+@media(prefers-reduced-motion:reduce){.hero-cta .nuno path{animation:none;}}
 /* 先頭の2つめの入口（2026-12-28 本人。「マップすごろくが、わかりにくい。先頭あたりに」） */
 .hero-tabi{display:flex;align-items:center;gap:16px;box-sizing:border-box;width:100%;max-width:380px;min-height:68px;margin-top:12px;padding:9px 18px;border:1px solid rgba(244,246,245,.75);border-radius:2px;background:rgba(28,16,8,.42);color:#f4f6f5;text-decoration:none;opacity:0;}.hero-tabi:hover{background:rgba(28,16,8,.62);}
-.hero-tabi svg{flex:none;fill:none;stroke:#f4f6f5;stroke-width:1.5;stroke-linecap:round;}.hero-tabi rect{fill:#1c1008;}.hero-tabi .i{fill:#f4f6f5;}.hero-tabi b{display:block;font-size:17px;font-weight:500;letter-spacing:.08em;line-height:1.6;}.hero-tabi small{display:block;font-size:15px;letter-spacing:.02em;line-height:1.6;}
+.hero-tabi svg{flex:none;fill:none;stroke:#f4f6f5;stroke-width:1.5;stroke-linecap:round;}.hero-tabi rect{fill:#1c1008;}.hero-tabi .i{fill:#f4f6f5;}.hero-tabi b{display:block;font-size:17px;font-weight:500;letter-spacing:.08em;line-height:1.6;}.hero-tabi small{display:block;font-size:15px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:.02em;line-height:1.6;}
 .hero-michi{display:flex;flex-wrap:wrap;gap:0 clamp(8px,4.6vw,28px);margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f4f6f5;font-size:16px;font-weight:500;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
@@ -419,7 +427,8 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
     <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
     <h2 class="hero-sub" id="hSub">知ったら、もう<wbr class="m">戻れない。</h2>
     <p class="sr-only">今のあなたに合う温泉が、5問で<span class="owx">わかります。</span></p><!-- 目に見えることばは置かない（2026-12-31 本人。景色を見せる） -->
-    <a class="hero-cta" id="hCta" href="#shindan">診断をはじめる</a>
+    <a class="hero-cta" id="hCta" href="#shindan"><svg viewBox="0 0 342 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="norenG" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="102"><stop offset="0"/><stop offset="1" class="suso"/></linearGradient></defs><path d="M8 5H334V60H8Z"/><g class="nuno"><path d="M8 58H88.500L85 97Q48 103 10 98Z"/><path d="M89.500 58H170.500L167 97Q130 103 94 98Z"/><path d="M171.500 58H252.500L248 98Q211 103 175 97Z"/><path d="M253.500 58H334L332 98Q294 103 257 97Z"/></g><path d="M1.500 5H340.500" fill="none" stroke="#f4f6f5" stroke-width="3" stroke-linecap="round"/></svg><span>診断をはじめる</span></a>
+    <script>/* のれんが開いてから、診断へ下りる */document.getElementById('hCta').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();var c=this;c.classList.add('aku');setTimeout(function(){history.pushState(null,'','#shindan');document.getElementById('shindan').scrollIntoView({behavior:'smooth'});},380);setTimeout(function(){c.classList.remove('aku');},1500);});</script>
     <a class="hero-tabi" id="hTabi" href="tabi.html" onclick="if(window.gtag)gtag('event','tabi_iriguchi',{doko:'hero'})"><svg viewBox="0 0 34 40" width="40" height="47" aria-hidden="true"><path d="M27 6L10 13L24 22L8 33" stroke-width="2" stroke-dasharray=".1 4"/><rect x="23" y="2" width="8" height="8" rx="1.2"/><rect x="6" y="9" width="8" height="8" rx="1.2"/><rect x="20" y="18" width="8" height="8" rx="1.2"/><rect class="i" x="4" y="29" width="8" height="8" rx="1.2"/></svg><span><b>ゆずかんくんの旅</b><small id="tabiIma">みんなで進める、温泉すごろく</small></span></a>
     <p class="hero-michi" id="hKyou"><a class="hero-kyou" href="onsen-list.html">温泉地一覧</a></p>
   </div>
