@@ -379,20 +379,20 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
 .ittou-btn,.mame-link{display:inline-flex;width:auto;min-height:44px;margin-top:10px;padding:6px 0;border:0;background:none;color:#1c1008;font-size:16px;letter-spacing:.04em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}.ittou-btn:hover,.mame-link:hover{background:none;color:#1c1008;}
 /* 話の変わり目の扉（2026-12-31 本人「視覚的に移り変わりが分かりにくい」「ただ線を引けばいいとかじゃない」→ 見本 C の絵の扉に、湯の色のグラデーション）。
    線画は本人の絵。地は話ごとに色のちがうお湯で、上と下は白へとける。区切りの線は引かない */
-#shindan,#today,#shumatsu,#map-teaser,#types,#articles{--yoko:10vw;padding:0 var(--yoko) 72px!important;background:#fff!important;border-top:0!important;}
+#shindan,#today,#shumatsu,#map-teaser,#types,#articles{--yoko:10vw;padding:0 var(--yoko) 160px!important;background:#fff!important;border-top:0!important;}#today{padding-bottom:96px!important;}
 #shindan{padding-bottom:40px!important;scroll-margin-top:-16px!important;}#shindan::before{display:none;}
-.tobira{display:flex;align-items:center;justify-content:center;margin:0 0 36px;padding:96px 0 0;}
+.tobira{display:flex;align-items:center;justify-content:center;margin:0 0 56px;padding:160px 0 0;}
 .tobira h2{margin:0;font-size:44px;font-weight:500;line-height:1.4;letter-spacing:.06em;text-indent:.06em;color:#1c1008;white-space:nowrap;}
 #today .ittou-label{font-size:20px;letter-spacing:.06em;}#today .ittou-e:not(.maru){margin-bottom:8px;}.ittou-im{max-width:300px;margin:0 auto 32px;text-align:right;font-size:15px;line-height:1.7;color:#403d3a;}.ittou-im[hidden]{display:none;}
-#today,#map-teaser{background:#f4f6f5!important;}#today .ittou-e{mix-blend-mode:multiply;}#types{padding-bottom:0!important;}#types .sen-in>div.shitsu-men{max-width:none;margin:0 calc(-1*var(--yoko));padding:0 var(--yoko) 72px;background:#f4f6f5;}.shitsu-men>:not(.tobira){max-width:1100px;margin-left:auto;margin-right:auto;}
-.eizo{position:relative;display:flex;align-items:center;justify-content:center;height:420px;margin:0 calc(-1*var(--yoko)) 40px;overflow:hidden;background:#fff;}.eizo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;filter:grayscale(.55);}@media(max-width:800px){.eizo{height:270px;margin-bottom:32px;}}
+#today,#map-teaser{background:#f4f6f5!important;}#today .ittou-e{mix-blend-mode:multiply;}#types{padding-bottom:0!important;}#types .sen-in>div.shitsu-men{max-width:none;margin:0 calc(-1*var(--yoko));padding:0 var(--yoko) 160px;background:#f4f6f5;}.shitsu-men>:not(.tobira){max-width:1100px;margin-left:auto;margin-right:auto;}
+.eizo{position:relative;display:flex;align-items:center;justify-content:center;height:420px;margin:0 calc(-1*var(--yoko)) 64px;overflow:hidden;background:#fff;}.eizo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:grayscale(.3);}@media(max-width:800px){.eizo{height:270px;margin-bottom:48px;}}
 /* 2027-01-01 トップは、題も中身もまん中にそろえる（行が並ぶ一覧だけ、柱の中で左） */
 .futari-iri,.futari-iri~details>summary,.jmap-moto,#shindan .qn,#shindan .qt,#today .ittou,#today .kq,#kisetsu,#asobi .tm-iri,#types .sec-lead{text-align:center!important;}#kisetsu ul{text-align:left;}#today .ittou-1paku,.sagasu-hoka,#asobi .tm-iri>*{margin-left:auto!important;margin-right:auto!important;}#asobi .tm-iri{align-items:center!important;}#map-teaser .sec-head,#types .sec-head,#articles .sec-head{justify-content:center!important;}#articles .art-in{max-width:800px;}.futari-iri{justify-content:center;}#today #kq::before{content:none!important;}@media(max-width:800px){.jmap-panel-hint{text-align:center;}}#types .shitsu-men>a.kan-more{display:flex;width:auto;max-width:361px;margin-left:auto;margin-right:auto;}
-#shindan .tobira{padding-top:64px;margin-bottom:28px;}#shindan:has(.res.show) .tobira{display:none;}#shindan:has(.res.show){padding-top:28px!important;}
-#kisetsu h3,#asobi .tm-iri-t{display:none;}.kisetsu ul>li,.kisetsu ul>li>a{min-width:0;}#types .sen-in{max-width:none;}#types .sen-in>:not(.tobira){max-width:1100px;margin-left:auto;margin-right:auto;}#asobi{margin-top:0;margin-bottom:72px;}
+#shindan .tobira{padding-top:120px;margin-bottom:40px;}#shindan:has(.res.show) .tobira{display:none;}#shindan:has(.res.show){padding-top:28px!important;}
+#kisetsu h3,#asobi .tm-iri-t{display:none;}.kisetsu ul>li,.kisetsu ul>li>a{min-width:0;}#types .sen-in{max-width:none;}#types .sen-in>:not(.tobira){max-width:1100px;margin-left:auto;margin-right:auto;}#asobi{margin-top:0;margin-bottom:160px;}
 #map-teaser .sec-head,#types .sec-head,#articles .sec-head{justify-content:flex-end;}
 #today .ittou,#today .kq{background:none!important;padding-left:0!important;padding-right:0!important;padding-top:0!important;}
-@media(max-width:800px){#shindan,#today,#shumatsu,#map-teaser,#types,#articles{--yoko:6vw;}.tobira{padding-top:72px;margin-bottom:28px;}.tobira h2{font-size:30px;}#shindan .tobira{padding-top:52px;margin-bottom:20px;}}
+@media(max-width:800px){#shindan,#today,#shumatsu,#map-teaser,#types,#articles{--yoko:6vw;}.tobira{padding-top:112px;margin-bottom:40px;}#today,#shumatsu,#map-teaser,#articles{padding-bottom:112px!important;}#today{padding-bottom:56px!important;}#types .sen-in>div.shitsu-men{padding-bottom:112px;}#asobi{margin-bottom:112px;}.tobira h2{font-size:30px;}#shindan .tobira{padding-top:88px;margin-bottom:28px;}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
