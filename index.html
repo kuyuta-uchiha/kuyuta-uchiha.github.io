@@ -71,10 +71,6 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-en{display:none;}
 .hero-title{text-shadow:0 0 3px rgba(28,16,8,.55),0 1px 12px rgba(28,16,8,.75);font-size:clamp(26px,3vw,42px);font-weight:400;line-height:1.05;color:#f4f6f5;margin-bottom:44px;opacity:0;white-space:nowrap;font-family:'Yuji Syuku',serif;letter-spacing:12px;}
 .hero-sub{display:none;}
-.hero-q{color:#fff;opacity:0;text-shadow:0 1px 8px rgba(28,16,8,.7);}
-.hero-q-main{font-size:clamp(21px,3vw,40px);font-weight:400;line-height:1.8;letter-spacing:.09em;}
-.hero-q-main span{display:inline-block;}
-.hero-q-sub{font-size:clamp(16px,1.3vw,18px);font-weight:500;line-height:1.7;letter-spacing:.08em;margin:10px 0 28px;}
 .hero-cta{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:380px;min-height:58px;border-radius:2px;background:var(--yu);color:#fff;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.2em;transition:background .25s;opacity:0;}
 @media(hover:hover){.hero-cta:hover{background:#26574f;}}
 /* 先頭の2つめの入口（2026-12-28 本人。「マップすごろくが、わかりにくい。先頭あたりに」） */
@@ -88,7 +84,6 @@ nav a.nav-onsen:hover{color:var(--ink);}
 #heroPic{opacity:0;}#heroPic.on{animation:heroBg .9s cubic-bezier(.455,.03,.515,.955) both;}
 #heroBg{opacity:.01;transition:opacity .8s;}#heroBg.on{opacity:1;}
 #hTitle{animation:heroUp .9s .3s cubic-bezier(.165,.84,.44,1) both;}
-#hQ{animation:heroUp .9s .5s cubic-bezier(.165,.84,.44,1) both;}
 #hCta,#hTabi,#hKyou{animation:heroUp .8s .8s cubic-bezier(.165,.84,.44,1) both;}
 /* 朝の湯（夜と同じ場所。朝日が右上に入るように寄せる） */
 .asa .hero-bg{filter:grayscale(20%) brightness(1.32);}.asa #hero::after{background-color:rgba(244,246,245,.06);}
@@ -101,7 +96,7 @@ html:not(.yoru):not(.asa) #hero .hero-title{text-shadow:0 0 2px rgba(28,30,22,.9
 /* 昼だけ、幕をうすくしてお湯を見せる（2026-12-28 本人が了承）。朝と夜は前のまま */
 html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28,16,8,.48),rgba(28,16,8,.02) 70%);}
 @media(max-width:800px){html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(180deg,rgba(38,44,40,.1),rgba(38,44,40,.16) 20%,rgba(28,16,8,.04) 40%,rgba(28,16,8,.55) 75%,rgba(28,16,8,.6));}}
-@media(prefers-reduced-motion:reduce){#heroPic.on,#hTitle,#hQ,#hCta,#hTabi,#hKyou{animation-duration:.01s;animation-delay:0s;}}
+@media(prefers-reduced-motion:reduce){#heroPic.on,#hTitle,#hCta,#hTabi,#hKyou{animation-duration:.01s;animation-delay:0s;}}
 
 
 
@@ -259,7 +254,7 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 .ittou-src{font-size:15px;color:var(--mist);line-height:1.7;margin-top:2px;}
 .ittou-1paku{display:block;width:100%;max-width:340px;box-sizing:border-box;font:inherit;font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#f4f6f5;border:1.5px solid var(--ink);border-radius:2px;min-height:56px;margin:18px 0 0;cursor:pointer;}
 .ittou-1paku[hidden]{display:none;}
-.mata .hero-title,.mata .hero-q,.mata .hero-kyou,.mata .hero-michi a{text-shadow:none;}
+.mata .hero-title,.mata .hero-kyou,.mata .hero-michi a{text-shadow:none;}
 .ittou-asu{font-size:17px;line-height:1.85;margin-top:14px;}.ittou-asu a{color:#1c1008;text-underline-offset:5px;}
 .ittou-1paku+.ittou-btn{margin-top:10px;}
 .ittou-btn,.kq-btn,.mame-link{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:54px;margin-top:18px;padding:8px 20px;box-sizing:border-box;background:#fff;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;}
@@ -279,13 +274,12 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
 .ft-chu{max-width:1100px;margin:0 auto;font-size:15px;line-height:2;color:rgba(244,246,245,.72);text-align:center;}
 .ft-chu p{margin:0 0 8px;}
 @media(max-width:800px){
-  #hero{min-height:600px;align-items:flex-end;}
+  #hero{min-height:540px;align-items:flex-end;}
   #hero::before{background:linear-gradient(180deg,rgba(28,16,8,.15) 30%,rgba(28,16,8,.72) 75%);}
   .hero-l{width:100%;box-sizing:border-box;padding:96px 24px 36px;}
-  .hero-title{margin-bottom:180px;}
+  .hero-title{margin-bottom:auto;padding-bottom:140px;}
+  .hero-l{min-height:100vh;min-height:100svh;justify-content:flex-start;}
   #hero .hero-yuzu{top:138px;bottom:auto;}
-  .hero-q-main{font-size:clamp(20px,6.1vw,30px);}
-  .hero-q-sub{margin:8px 0 22px;}
   #shindan{padding-top:56px;scroll-margin-top:-24px;}
   .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
   #hdr{padding:0 6vw;min-height:73px;box-sizing:border-box;flex-wrap:wrap;} .logo-name{white-space:nowrap;}
@@ -424,10 +418,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
   <div class="hero-l">
     <h1 class="hero-title" id="hTitle">ゆずかん<span class="sr-only"> — 温泉泉質診断・全国の温泉地情報</span></h1>
     <h2 class="hero-sub" id="hSub">知ったら、もう<wbr class="m">戻れない。</h2>
-    <div class="hero-q" id="hQ">
-      <p class="hero-q-main"><span>今のあなたに合う温泉、</span><span>5問で<span class="owx">わかります。</span></span></p>
-      <p class="hero-q-sub">気持ちとお湯の好みを<span class="owx">選ぶだけ。</span></p>
-    </div>
+    <p class="sr-only">今のあなたに合う温泉が、5問で<span class="owx">わかります。</span></p><!-- 目に見えることばは置かない（2026-12-31 本人。景色を見せる） -->
     <a class="hero-cta" id="hCta" href="#shindan">診断をはじめる</a>
     <a class="hero-tabi" id="hTabi" href="tabi.html" onclick="if(window.gtag)gtag('event','tabi_iriguchi',{doko:'hero'})"><svg viewBox="0 0 34 40" width="40" height="47" aria-hidden="true"><path d="M27 6L10 13L24 22L8 33" stroke-width="2" stroke-dasharray=".1 4"/><rect x="23" y="2" width="8" height="8" rx="1.2"/><rect x="6" y="9" width="8" height="8" rx="1.2"/><rect x="20" y="18" width="8" height="8" rx="1.2"/><rect class="i" x="4" y="29" width="8" height="8" rx="1.2"/></svg><span><b>ゆずかんくんの旅</b><small id="tabiIma">みんなで進める、温泉すごろく</small></span></a>
     <p class="hero-michi" id="hKyou"><a class="hero-kyou" href="onsen-list.html">温泉地一覧</a></p>
@@ -723,8 +714,6 @@ const ITTOU=[
   /* 前の日までに来たことのある人には、今日の一湯・クイズ・豆知識を、診断より先に出す（はじめての人は、診断が先のまま） */
   try{const n=new Date(),h=n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(),m=localStorage.getItem('yz_kita'),v=sessionStorage.getItem('yz_mata');
     if((m&&m!==h)||v){sessionStorage.setItem('yz_mata','1');if(!/[?&](type|machi)=/.test(location.search)&&location.hash!=='#shindan'){$('shindan').before($('today'));document.documentElement.classList.add('mata');
-      /* 2回目からは、先頭のことばを「おかえりなさい。」に。町の名前は出さない（後ろの景色がその町に見えるため）。ボタンは診断のまま */
-      const q=$('hQ').children;q[0].innerHTML='';['おかえりなさい。','今日は、どんなお湯に？'].forEach(x=>{const w=document.createElement('span');w.textContent=x;q[0].appendChild(w);});
       const n=ITTOU[(ITTOU.indexOf(t)+1)%ITTOU.length],pa=document.createElement('p'),la=document.createElement('a');pa.className='ittou-asu';pa.textContent='あしたは、';la.href=n.u;la.textContent=n.n;pa.append(la,'です。');const pl=document.createElement('span');pl.style.display='block';yzBun(pl,n.l);pa.append(pl);$('ittouBtn').after(pa);}}
     localStorage.setItem('yz_kita',h);}catch(x){}
 })();
@@ -1318,6 +1307,8 @@ if(navToggle&&hdrNav){
     if(km){const l=document.createElement('span'),t=document.createElement('a');l.className='nokoshi-l';l.textContent='この前、選んだ町';t.href=km.u;t.textContent=km.n;p.append(l,t);p.hidden=false;}
     /* 「ここにする」のあとに旅の日にちを残した人には、あと何日かを出す（このブラウザの中だけ。yz_hi＝[町, 日にち]） */
     let tabiAto=null;if(km)try{const h=JSON.parse(localStorage.getItem('yz_hi')||'null');if(h&&'onsen-'+h[0]+'.html'===km.u&&/^\d{4}-\d\d-\d\d$/.test(h[1])){const t=new Date(),n=Math.round((new Date(h[1]+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n>-31)tabiAto=n;}}catch(e){}
+    /* 旅の日にちのある人には、「この前、選んだ町」の代わりに、あと何日かを出す */
+    if(tabiAto!==null&&tabiAto>=0)p.querySelector('.nokoshi-l').textContent=tabiAto>1?'旅まで、あと'+tabiAto+'日':tabiAto?'旅は、あした':'旅は、今日';
     /* 日にちを残していない人にも、選んだ町の宿への道を出す（日にちのある人は、下のボタンが日ごとに替わる） */
     if(km&&tabiAto===null){const y=document.createElement('a');y.href=km.u+'#yado';y.textContent='宿をさがす';p.append(y);}
     if(tabiAto!==null){const n=tabiAto,b=document.createElement('b'),a=document.createElement('a');(n>3?['宿は、もう','決まりましたか。']:n>1?['行き方を、','見ておきましょう。']:n===1?['したくは、','できましたか。']:n===0?['気をつけて、','いってらっしゃい。']:n===-1&&new Date().getHours()<10?['今日は、','帰る日でしょうか。']:['おかえりなさい。','湯は、いかがでしたか。']).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});b.className='nokoshi-tabi';a.href=km.u+(n<0?'#hanko':n>3?'#yado':'#iki');a.className='nokoshi-btn';a.textContent=n<0?'湯めぐり帳に、はんこを押す':n>3?km.n+'の宿をさがす':km.n+'への行き方';p.append(b,a);}
@@ -1333,9 +1324,6 @@ if(navToggle&&hdrNav){
         const b=l.querySelector('b'),pr=document.createElement('small');pr.className='kp';pr.textContent=x.p;b.textContent=x.n;b.append(pr);
         const t=l.querySelector('span');t.textContent=x.t.replace(/<[^>]*>/g,'');kj.className='kj';kj.textContent='残していた湯です';l.querySelector('a').append(kj);ichiYomu().then(j=>{const v=(j[k.replace('onsen-','')]||[]).find(z=>z[0]==='東京から');if(!v)return;const e=document.createElement('small');e.className='kj';['東京から'].concat(v[1]).forEach(w=>{const i=document.createElement('span');i.style.display='inline-block';i.textContent=w;e.append(i);});kj.after(e);}).catch(()=>{});L[2].hidden=true;L[2].after(l);}
     }
-    /* 2回目からの先頭の小さな1行を、その人の続きにする。町の名前は出さない（後ろの景色がその町に見えるため）。入口は足さない */
-    const tsuzuki=ws=>{const q=document.querySelector('#hQ .hero-q-sub');if(!q||!document.documentElement.classList.contains('mata'))return;q.innerHTML='';ws.forEach(x=>{const i=document.createElement('span');i.style.display='inline-block';i.textContent=x;q.append(i);});};
-    if(tabiAto!==null&&tabiAto>=0)tsuzuki(tabiAto>1?[km.n+'への旅まで、','あと'+tabiAto+'日。']:tabiAto?[km.n+'への旅は、','あしたです。']:['今日が、','旅の日です。']);else if(km)tsuzuki(['この前選んだ町の、','今日の話が、下にあります。']);else if(r.length)tsuzuki(['行ってみたい湯が、',r.length+'つ。','今日の話が、下にあります。']);
     /* 選んだ町か、残した湯の話を、日替わりで1つだけ添える（冬は、冬の夜の話も入れる） */
     /* 何も残していない人には、いちばん早く始まる冬の催しを、季節の欄の下に1行（_tools/shindan.json の matsu） */
     if(!r.length&&!km)ichiYomu().then(j=>{const t=new Date(),n=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),
@@ -1348,7 +1336,6 @@ if(navToggle&&hdrNav){
         if(f&&(m===12||m<3)&&!f[3]&&!yzShogatsu(f[1]))v.push(['日が暮れたら',f[0],null,1]);
         /* 日にちの決まった冬の催しがある湯は、「あと〇日で」を1日おきに。1週間を切ったら毎日（日にちは _tools/shindan.json の matsu） */
         const hi=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),ev=w.map(y=>[y,(j._matsu||{})[y.u.slice(6,-5)]]).filter(y=>y[1]&&hi(y[1][1])>=0&&hi(y[1][0])<=60).sort((a,b)=>hi(a[1][0])-hi(b[1][0]))[0];
-        if(tabiAto===null&&ev&&hi(ev[1][0])>0&&!(d%2===0||hi(ev[1][0])<8||!v.length))tsuzuki([(km?'選んだ町':'残した湯')+'の','催しまで、','あと'+hi(ev[1][0])+'日。']);
         if(ev&&(d%2===0||Math.abs(hi(ev[1][0]))<8||!v.length)){const n=hi(ev[1][0]),o=ev[1][1].split('-');dasu(ev[0].n,n>0?[n===1?'あしたから、':'あと'+n+'日で、',ev[1][2]+(n===1?'です。':'が'),n===1?'':'始まります。']:['いま、',ev[1][2]+'の','季節です。',+o[1]+'月'+(+o[2])+'日まで。'],ev[0].u,ev[0].n,0,(j._f||[]).includes(ev[0].u.slice(6,-5))?'img/kei/f-'+ev[0].u.slice(0,-5)+'.svg':0);return;}
         if(!v.length)return;
         const z=v[Math.floor(d/w.length)%v.length];dasu(tabiAto>0?'旅の楽しみ':km?z[0]:x.n+'、'+z[0],z[1],x.u,x.n,z[0]==='この町の味'&&(j._aji||{})[k],z[3]||(km&&!/^(この町の[話味]|歩いたら)$/.test(z[0]))?0:undefined);});
