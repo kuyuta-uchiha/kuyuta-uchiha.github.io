@@ -1,10 +1,10 @@
-# ゆずかんの点検 2026-12-31
+# ゆずかんの点検 2027-01-01
 
-- 見たページ: 156（全ページ）
+- 見たページ: 157（全ページ）
 - 見た出典: なし（週に1回。前に開いたのは 2026-12-26）
-- 前回の点検: 2026-12-30
-- 機械の検査: lint: 157 ページ / エラー 0 / 注意 1
-- みんなの旅: 1周め・7か所め・朝6時から2回
+- 前回の点検: 2026-12-31
+- 機械の検査: lint: 158 ページ / エラー 0 / 注意 1
+- みんなの旅: 1周め・8か所め・朝6時から0回
 - 安全の見回り: 問題なし
 
 ## 秘密の値が混じっているページ: 0件
@@ -15,127 +15,175 @@
 
 ## ページどうしの食いちがい: 0件
 
-## 言いすぎかもしれない文: 0件
+## 言いすぎかもしれない文: 47件
+引っかかった言葉を [ ] に入れた。だめとは限らない。読んで決める。
+- articles/bihada-no-yu.html: [美肌] 美肌の湯は、なぜすべすべ？ しくみと、肌で選ぶ温泉9か所 | ゆずかん
+- articles/bihada-no-yu.html: [美肌] 「美肌の湯」は、泉質の名前ではなく、呼び名です。
+- articles/bihada-no-yu.html: [美肌] 日本三大美肌の湯は、どこ？
+- articles/bihada-no-yu.html: [美肌] 日本三大美肌の湯
+- articles/bihada-no-yu.html: [美肌] 美肌の湯とは、どんな泉質ですか？
+- articles/index.html: [美肌] 美肌の湯は、なぜすべすべ？ しくみと、肌で選ぶ温泉9か所
+- articles/kusatsu-manza-chigai.html: [日本一] 草津は「自然湧出量日本一」とうたわれ、「泉質主義」が根拠に挙げているのは、日本温泉協会による1995年の統計です。
+- articles/kusatsu-manza-chigai.html: [日本一] 万座の湯は、「日本一ともいわれる高濃度の硫黄泉」とも、「日本屈指の硫黄含有量」「日本有数の硫黄含有量」ともいわれます。
+- articles/toji-toha.html: [効果] 「転地効果」など、温泉地全体での療養の効果は、まだ十分に把握できていません。
+- index.html: [美肌] 2026.12.31美肌の湯は、なぜすべすべ？2026.12.31靴をぬいで、足湯のある町へ2026.12.30日帰りで入れる貸切風呂・家族風呂の温泉20か所
+- news.html: [美肌] 2026.12.31美肌の湯のしくみと、肌ざわりで選ぶ温泉地の記事を足しました2026.12.31足湯のある町10か所の記事を足しました2026.12.30日帰りで貸切のお風呂に入れる温泉地を、20か所集めた記事を足しました2026.12.28有馬と城崎をくらべる記事を足しました2026.12.28海をながめて過ごせる温泉地を、7か所集めた記事を足しました2026.12.271人で泊まれる宿のある温泉地を
+- onsen-atami.html: [美肌] あわせて読む: 湯治とは ／ 東京から2時間の温泉 ／ 冬に行きたい温泉 ／ 美肌の湯 ／ 海が見える湯 ／ 日帰りの貸切風呂
+- onsen-beppu.html: [日本一] 源泉の数も、湧き出す湯の量も、「日本一」とうたわれています。
+- onsen-beppu.html: [日本最古] 血の池地獄は、「日本最古の天然地獄」といわれます。
+- onsen-dogo.html: [日本最古] 道後温泉は「日本最古といわれる温泉」で、いくつもの言い伝えがあります。
+- onsen-dogo.html: [日本最古] 「約3000年の歴史を誇り、日本最古といわれる」温泉です。
+- onsen-gero.html: [効果] つるつるした肌ざわりは、アルカリ性特有の石けん効果によるものといわれます。
+- onsen-gero.html: [美肌] あわせて読む: 冬に行きたい温泉 ／ 美肌の湯 ／ 日帰りの貸切風呂
+- onsen-kinugawa.html: [美肌] あわせて読む: 東京から2時間の温泉 ／ 美肌の湯
+- onsen-kusatsu.html: [日本一] 自然に湧き出す湯の量は毎分32,300リットル以上で、「自然湧出量日本一」とうたわれています。
+- onsen-manza.html: [日本一] 「日本一ともいわれる高濃度の硫黄泉」「日本屈指の硫黄含有量」とうたわれています。
+- onsen-nakanosawa.html: [日本一] 「単一の自然湧出量では、日本一級の湧出量」といわれます。
+- onsen-nakanosawa.html: [日本一] 沼尻元湯は、「単一の自然湧出量では、日本一級の湧出量（毎分13,400リットル）」といわれます。
+- onsen-namari.html: [日本一] 床の岩盤から湯が直接湧くため、入浴者は深さ約125cmの浴槽に立ったまま浸かる——「日本一深い天然自噴岩風呂」とうたわれる湯です。
+- onsen-namari.html: [日本一] 「日本一深い天然自噴岩風呂」とうたわれています。
+- onsen-obama.html: [日本一] 「熱量は日本一」とうたわれています（源泉の温度を100度とする案内もあります）。
+- onsen-obama.html: [日本一] 「日本一長い足湯」といわれます。
+- onsen-obama.html: [日本一] 町には30か所の源泉があり、「熱量は日本一」とうたわれています。
+- onsen-obama.html: [美肌] あわせて読む: 湯治とは ／ 美肌の湯 ／ 足湯のある町 ／ 海が見える湯 ／ 日帰りの貸切風呂
+- onsen-ryujin.html: [美肌] あわせて読む: 湯治とは ／ 美肌の湯
+- onsen-shikotsu.html: [日本一] 周囲は約40.3キロメートルで、水質が、11年つづけて日本一に選ばれたこともあります。
+- onsen-shikotsu.html: [美肌] あわせて読む: 美肌の湯
+- onsen-shima.html: [日本最古] 日本最古の湯宿建築といわれます。
+- onsen-shima.html: [日本最古] 日本最古の湯宿建築といわれているよ
+- onsen-shima.html: [日本最古] 「日本最古の木造湯宿建築」といわれます。
+- onsen-sujiyu.html: [日本一] 「日本一のうたせ湯」の異名があります。
+- onsen-sujiyu.html: [日本一] 筋湯温泉は、昔から「日本一のうたせ湯」といわれます。
+- onsen-tamagawa.html: [日本一] 「日本一の強酸性」といわれ、一か所から毎分9千リットルという湧出量も「日本一」とうたわれています。
+- onsen-tamagawa.html: [日本一] 源泉の大噴の湯はpH1.2で、「日本一の強酸性」とうたわれています。
+- onsen-tamagawa.html: [日本一] 一か所から毎分9千リットルが湧き、「日本一」とうたわれています。
+- onsen-totsukawa.html: [日本一] 村としては日本一の広さといわれます。
+- onsen-totsukawa.html: [日本一] このバスは、高速道路を使わない路線では日本一の長さといわれます。
+- onsen-ureshino.html: [美肌] 島根の斐乃上温泉、栃木の喜連川温泉とならぶ「日本三大美肌の湯」のひとつといわれます。
+- onsen-ureshino.html: [美肌] あわせて読む: 温泉と銭湯の違い ／ 美肌の湯 ／ 日帰りの貸切風呂
+- onsen-yamaga.html: [美肌] あわせて読む: 源泉掛け流しとは ／ 温泉と銭湯の違い ／ 美肌の湯 ／ 日帰りの貸切風呂
+- onsen-yuda.html: [美肌] あわせて読む: 源泉掛け流しとは ／ ひとりで行きたい温泉 ／ 美肌の湯 ／ 足湯のある町
+- onsen-yudanaka.html: [効き] 650年ごろの発見と伝わり、若さを保ちたいと願う人びとが集まったといわれます（効き目を約束するものではありません）。
 
-## 前回から変わった文: 1196件
-- articles/ashiyu-no-machi.html: 靴をぬいで、ひと休み。
-- articles/ashiyu-no-machi.html: 足湯のある町10か所 | ゆずかん
-- articles/ashiyu-no-machi.html: 靴をぬぐだけの、ひと休み。
-- articles/ashiyu-no-machi.html: 町歩きの途中で、足だけ温泉につかります。
-- articles/ashiyu-no-machi.html: 駅に着いて、すぐ座りたい日。
-- articles/ashiyu-no-machi.html: 海をながめて、のんびりしたい日。
-- articles/ashiyu-no-machi.html: 夜の灯りを見たい日。
-- articles/ashiyu-no-machi.html: 着がえずに入れる足湯がある町を集めました。
-- articles/ashiyu-no-machi.html: タオルを1枚持っていくと安心です。
-- articles/ashiyu-no-machi.html: 駅に着いたら、まず足湯
-- articles/ashiyu-no-machi.html: 電車の旅でも寄りやすい、駅の近くの足湯です。
-- articles/ashiyu-no-machi.html: 浅虫温泉青森県駅を出てすぐの無料の足湯に、寄り道できます。
-- articles/ashiyu-no-machi.html: 夕方は、浜で夕日が見られる
-- articles/ashiyu-no-machi.html: 湯田中温泉長野県電車を待つあいだに、足湯で温まれます。
-- articles/ashiyu-no-machi.html: 駅前の足湯は、ふだん22時30分まで
-- articles/ashiyu-no-machi.html: 宇奈月温泉富山県駅のホームで足湯。
-- articles/ashiyu-no-machi.html: すぐ前に電車が並ぶことも。
-- articles/ashiyu-no-machi.html: 峡谷へ行くトロッコは、冬は運休
-- articles/ashiyu-no-machi.html: 駅から、電車に乗りかえて約25分
-- articles/ashiyu-no-machi.html: 海や川を、ながめながら
-- articles/ashiyu-no-machi.html: 景色が主役の足湯です。
-- articles/ashiyu-no-machi.html: 和倉は地震の影響で、休んでいる宿があります。
-- articles/ashiyu-no-machi.html: 小浜温泉長崎県夕日の町の、海沿い105メートルの足湯です。
-- articles/ashiyu-no-machi.html: 第3水曜と荒れた日はお休み
-- articles/ashiyu-no-machi.html: 和倉温泉石川県七尾湾を見わたしながら、無料でひと休み。
-- articles/ashiyu-no-machi.html: 大雪の注意報が出た日はお休み
-- articles/ashiyu-no-machi.html: 登別温泉北海道沼からあふれた湯の川が、無料の足湯に。
-- articles/ashiyu-no-machi.html: 冬は大湯沼の駐車場が閉鎖。
-- articles/ashiyu-no-machi.html: 新千歳空港から、直行バスで約1時間10分
-- articles/ashiyu-no-machi.html: 町歩きの、ひと休みに
-- articles/ashiyu-no-machi.html: 歩き疲れたら、腰をおろして温まります。
-- articles/ashiyu-no-machi.html: 修善寺温泉静岡県竹林のある町で、無料の「河原湯」か「杉の湯」へ。
-- articles/ashiyu-no-machi.html: 名所の「独鈷の湯」は足湯できません
-- articles/ashiyu-no-machi.html: 湯田温泉山口県足を湯につけたまま、ういろうのパフェを。
-- articles/ashiyu-no-machi.html: 第1・第3水曜は休み
-- articles/ashiyu-no-machi.html: 日が暮れてからの楽しみ
-- articles/ashiyu-no-machi.html: 灯りがともる足湯です。
-- articles/ashiyu-no-machi.html: 出かける時間も、楽しみのうちです。
-- articles/ashiyu-no-machi.html: 月岡温泉新潟県足湯「湯足美」で、やわらかな灯りをながめます。
-- articles/ashiyu-no-machi.html: 日が暮れると、和傘に灯り
-- articles/ashiyu-no-machi.html: あわら温泉福井県ステンドグラスの明かりを、足を温めながら。
-- articles/ashiyu-no-machi.html: 夜は足湯がライトアップ
-- articles/ashiyu-no-machi.html: 無料で入れる足湯はありますか？
-- articles/ashiyu-no-machi.html: 浅虫の駅前、湯田中駅の足湯、小浜、和倉、登別の大湯沼川、修善寺の河原湯と杉の湯は、無料です。
-- articles/ashiyu-no-machi.html: 何時まで入れますか？
-- articles/ashiyu-no-machi.html: 小浜は、4月から10月は19時、11月から3月は18時までです。
-- articles/ashiyu-no-machi.html: 和倉は夕方に閉まります。
-- articles/ashiyu-no-machi.html: 湯田中の楓の湯の足湯は、ふだん22時30分までです。
-- articles/ashiyu-no-machi.html: ほかは、出かける前に公式の案内を見てください。
-- articles/ashiyu-no-machi.html: 冬に気をつけることはありますか？
-- articles/ashiyu-no-machi.html: 登別の大湯沼の駐車場は、冬は閉まります。
-- articles/ashiyu-no-machi.html: 足湯へ行けるかは、出かける前に公式の案内で確かめてください。
-- articles/ashiyu-no-machi.html: 宇奈月のトロッコ電車は、冬は運休です。
-- articles/ashiyu-no-machi.html: 和倉の足湯は、大雪の注意報や警報が出た日はお休みです。
-- articles/ashiyu-no-machi.html: 小浜は、荒れた天気の日も休みます。
-- articles/ashiyu-no-machi.html: タオルは必要ですか？
-- articles/ashiyu-no-machi.html: 和倉の足湯へは、タオルを1枚持って出かけましょう。
-- articles/ashiyu-no-machi.html: ほかの町でも、1枚あると安心です。
-- articles/gantetsu-sen.html: 時間や着るものの決まりは、町のページで確かめられます。
-- articles/hakudaku-riyu.html: 白骨温泉、網張温泉には、混浴の湯があります。
-- articles/hitori-onsen.html: 時間や着るものの決まりは、町のページで確かめられます。
-- articles/hiyu-toha.html: 乳頭温泉郷、酸ヶ湯温泉、鉛温泉、滑川温泉、白骨温泉、中房温泉、妙見温泉には、混浴の湯があります。
-- articles/hoshano-sen.html: 時間や着るものの決まりは、町のページで確かめられます。
-- articles/index.html: 靴をぬいで、ひと休み。
-- articles/index.html: 足湯のある町10か所
-- articles/index.html: 週末は、がんばらずに温まりたい。
-- articles/index.html: 着がえずに座れる足湯のある町を10か所集めました。
-- articles/index.html: 人目を気にせず、日帰りで貸切の温泉20か所
-- articles/index.html: だれにも気をつかわず、ふたりで、家族で、ゆっくり入りたい日に。
-- articles/iou-sen.html: 乳頭温泉郷、白骨温泉、地獄温泉、酸ヶ湯温泉、網張温泉、滑川温泉、奥鬼怒温泉郷、中房温泉には、混浴の湯があります。
-- articles/kashikiri-onsen.html: 人目を気にせず、日帰りで貸切の温泉20か所 | ゆずかん
-- articles/kashikiri-onsen.html: だれも来ない、ふたりの湯
-- articles/kashikiri-onsen.html: 泊まらなくても、貸切のお風呂に入れる町を集めました。
-- articles/kashikiri-onsen.html: めずらしい青い湯に、入ってみたい日。
-- articles/kashikiri-onsen.html: お風呂で、いっしょに笑いたい日。
-- articles/kashikiri-onsen.html: 東京から近い町が、いい日。
-- articles/kashikiri-onsen.html: 日帰りで貸切にできることを、施設や観光協会の公式の案内で確かめた町だけをのせました。
-- articles/kashikiri-onsen.html: 並びは順位ではありません。
-- articles/kashikiri-onsen.html: 町のページでは、ほかの施設も見られます。
-- articles/kashikiri-onsen.html: めずらしいお湯を、ふたりじめ
-- articles/kashikiri-onsen.html: 色や泡など、お湯そのものを楽しみたい日に。
-- articles/kashikiri-onsen.html: 有馬温泉兵庫県鉄と塩をふくむ金泉に、7階の露天風呂で。
-- articles/kashikiri-onsen.html: 散策のとちゅうに。
-- articles/kashikiri-onsen.html: 花結び、2人で8,800円
-- articles/kashikiri-onsen.html: 空きは、当日に確認
-- articles/kashikiri-onsen.html: 箱根温泉神奈川県大涌谷から引いた、白いにごり湯。
-- articles/kashikiri-onsen.html: 仙石原の露天風呂です。
-- articles/kashikiri-onsen.html: マウントビュー箱根、2人で3,500円から
-- articles/kashikiri-onsen.html: 予約はいりません
-- articles/kashikiri-onsen.html: 箱根湯本駅から、バスで約20〜25分
-- articles/kashikiri-onsen.html: 由布院温泉大分県とろりとした、青みのある湯。
-- articles/kashikiri-onsen.html: 青の見え方は、日によって変わります。
-- articles/kashikiri-onsen.html: ゆふいん泰葉、1室2,300円から
-- articles/kashikiri-onsen.html: 予約はできません
-- articles/kashikiri-onsen.html: 大分空港から、直通バスで約55分
-- articles/kashikiri-onsen.html: 長湯温泉大分県炭酸の泡がつく32度の湯と、42度の湯に、かわるがわる。
-- articles/kashikiri-onsen.html: ラムネ温泉館、1室3,000円
-- articles/kashikiri-onsen.html: 大分駅から豊後竹田駅へ60〜70分、駅からバス30〜45分
-- articles/kashikiri-onsen.html: 草津温泉群馬県湯畑源泉のかけ流し。
-- articles/kashikiri-onsen.html: お昼の12時から入れる、小さな宿です。
-- articles/kashikiri-onsen.html: 湯元館、2人で2,400円
-- articles/kashikiri-onsen.html: 空きは、電話で確認
-- articles/kashikiri-onsen.html: 長湯温泉には、貸切とは別に、混浴の湯もあります。
-- articles/kashikiri-onsen.html: 時間や着るものの決まりは、町のページで確かめられます。
-- articles/kashikiri-onsen.html: やさしい湯ざわりに、ひたる
-- articles/kashikiri-onsen.html: とろり、つるつる。
-- articles/kashikiri-onsen.html: 湯ざわりで選ぶ4つの町です。
-- articles/kashikiri-onsen.html: 平山温泉熊本県とろみのある湯。
-- articles/kashikiri-onsen.html: 「猫のいる温泉」と名のる、家族風呂だけの湯です。
-- articles/kashikiri-onsen.html: 湯処 風月、1室2,200円から
-- articles/kashikiri-onsen.html: 新大牟田駅から、バスで約15分、乗りかえて約30分
-- articles/kashikiri-onsen.html: 嬉野温泉佐賀県化粧水のような、とろとろの湯。
-- articles/kashikiri-onsen.html: お茶や豆腐の店をめぐる日に。
-- articles/kashikiri-onsen.html: 百年の湯、2人で3,320円から
-- articles/kashikiri-onsen.html: 博多駅から、乗りかえて約60分
-- articles/kashikiri-onsen.html: 武雄温泉佐賀県江戸時代に、領主のためにつくられた、大理石のお風呂です。
-- articles/kashikiri-onsen.html: 殿様湯、1室3,800円から
-- articles/kashikiri-onsen.html: 博多駅から特急で約1時間、駅から歩いて約10分
-- articles/kashikiri-onsen.html: 下呂温泉岐阜県つるつるした湯。
-- articles/kashikiri-onsen.html: 飛騨川のほとりに、露天風呂が7つあります。
-- ほか 1076件
+## 前回から変わった文: 1090件
+- articles/ashiyu-no-machi.html: 足湯のある温泉の町10か所——靴をぬいで、ひと休み | ゆずかん
+- articles/beppu-yufuin-chigai.html: そのうち7種類が市内で確認されています。
+- articles/beppu-yufuin-chigai.html: 全体的に、アルカリ性や弱アルカリ性の単純温泉が多い所です。
+- articles/beppu-yufuin-chigai.html: 場所によっては塩化物泉などもあり、時間がたつと青や白ににごる湯もあります。
+- articles/beppu-yufuin-chigai.html: 昭和30〜40年代の別府では、多くの施設が建てられていました。
+- articles/beppu-yufuin-chigai.html: 温泉は「由布院温泉」、まわりの温泉も含めた全体は「湯布院温泉郷」と書き分けられます。
+- articles/bihada-no-yu.html: お肌に、ごほうびの湯。
+- articles/bihada-no-yu.html: すべすべになるわけを知って、町を選びます。
+- articles/bihada-no-yu.html: つるつるの手ざわりを、試したい日。
+- articles/bihada-no-yu.html: 母と、おいしいものも楽しみたい日。
+- articles/bihada-no-yu.html: 湯上がりまで、ぽかぽかでいたい日。
+- articles/bihada-no-yu.html: なぜすべすべになるのかがわかると、自分の肌に合う町を選びやすくなります。
+- articles/bihada-no-yu.html: なぜ、お湯ですべすべに？
+- articles/bihada-no-yu.html: すべすべや、ぽかぽかのわけは、おもに4つあります。
+- articles/bihada-no-yu.html: はじめの3つは、お湯の成分によって変わります。
+- articles/bihada-no-yu.html: 皮脂が、落ちやすくなる
+- articles/bihada-no-yu.html: 重曹をふくむ湯は、皮脂を浮かせて、落としやすくするといわれます。
+- articles/bihada-no-yu.html: アルカリ性の湯がつるつるするのも、せっけんに似た働きのためといわれます。
+- articles/bihada-no-yu.html: 角質が、やわらかくなる
+- articles/bihada-no-yu.html: 角質は、肌のいちばん外側です。
+- articles/bihada-no-yu.html: 重曹をふくむ湯には、ここをやわらかくする働きがあるとされています。
+- articles/bihada-no-yu.html: 塩分が、湯冷めをふせぐ
+- articles/bihada-no-yu.html: 塩をふくむ湯に入ると、肌に塩分が付いて、体の温かさが続きやすくなります。
+- articles/bihada-no-yu.html: すべすべというより、湯上がりの心地よさにつながります。
+- articles/bihada-no-yu.html: 肌が、水をふくむ
+- articles/bihada-no-yu.html: お湯につかると、肌の水分は増えます。
+- articles/bihada-no-yu.html: でも、上がると早めに減っていきます。
+- articles/bihada-no-yu.html: 40度のお湯で20〜40代の女性14人の腕を調べた研究では、15分後に入る前と同じくらいに戻り、30分後には、入る前より減っていました。
+- articles/bihada-no-yu.html: すべすべのわけとしてよく挙げられるのは、「落とす」と「やわらかくする」です。
+- articles/bihada-no-yu.html: 皮脂も落ちるので、そのままにすると乾きやすくなります。
+- articles/bihada-no-yu.html: 上がったら、10分のうちに保湿するのがこつです。
+- articles/bihada-no-yu.html: お湯が、肌そのものを作りかえるわけではありません。
+- articles/bihada-no-yu.html: 感じ方にも、個人差があります。
+- articles/bihada-no-yu.html: つるつる、すべすべの湯
+- articles/bihada-no-yu.html: アルカリ性の単純温泉がわく町です。
+- articles/bihada-no-yu.html: 刺激がおだやかで、はじめての人にも向いています。
+- articles/bihada-no-yu.html: 下呂温泉岐阜県石けんのような、とろり感。
+- articles/bihada-no-yu.html: 湯のあとは河原の足湯へ。
+- articles/bihada-no-yu.html: 日帰り湯の白鷺乃湯は大人470円、朝10時から
+- articles/bihada-no-yu.html: 山鹿温泉熊本県木造の「さくら湯」で、絹のような肌ざわりを。
+- articles/bihada-no-yu.html: さくら湯は、毎月第3水曜がお休み
+- articles/bihada-no-yu.html: 鬼怒川温泉栃木県特急でそのまま着く、なめらかな渓谷の湯。
+- articles/bihada-no-yu.html: 川下りの船は、冬はお休みです
+- articles/bihada-no-yu.html: 湯田温泉山口県白い狐の町の、肌になじむやわらかな湯。
+- articles/bihada-no-yu.html: 日帰り湯こんこんパークは大人800円、朝6時から
+- articles/bihada-no-yu.html: 「美人の湯」と呼ばれる、重曹の湯
+- articles/bihada-no-yu.html: 角質をやわらかくするとされる、炭酸水素塩泉の町です。
+- articles/bihada-no-yu.html: 嬉野温泉佐賀県絹のような湯のあとは、とろとろの温泉豆腐。
+- articles/bihada-no-yu.html: 公衆浴場シーボルトの湯は大人450円、朝6時から
+- articles/bihada-no-yu.html: 龍神温泉和歌山県紀州の殿様も通った、山あいの湯。
+- articles/bihada-no-yu.html: 冬の夜は、高野山からの道が通れません
+- articles/bihada-no-yu.html: 紀伊田辺駅から、バスで約1時間20分
+- articles/bihada-no-yu.html: 支笏湖温泉北海道冬もめったに凍らない湖のほとりで、重曹と塩の湯に。
+- articles/bihada-no-yu.html: 湖の氷のまつりは、冬だけのお楽しみ
+- articles/bihada-no-yu.html: 千歳駅から、バスで約45分
+- articles/bihada-no-yu.html: 湯上がりも、ぽかぽかの塩の湯
+- articles/bihada-no-yu.html: 塩分をふくみ、湯冷めしにくいといわれます。
+- articles/bihada-no-yu.html: 寒い季節や、冷えやすい人の旅に。
+- articles/bihada-no-yu.html: 熱海温泉静岡県東京から新幹線ですぐ。
+- articles/bihada-no-yu.html: 海の町で、芯から温まる。
+- articles/bihada-no-yu.html: 熱い湯もあります。
+- articles/bihada-no-yu.html: 入る前に手で確かめて
+- articles/bihada-no-yu.html: 小浜温泉長崎県塩をふくむ湯で温まる、海に沈む夕日の町です。
+- articles/bihada-no-yu.html: 湯けむりの上がる源泉には、さわらないで
+- articles/bihada-no-yu.html: よく似た呼び名が、2つあります。
+- articles/bihada-no-yu.html: 佐賀県の嬉野うれしの温泉、島根県の斐乃上ひのかみ温泉、栃木県の喜連川きつれがわ温泉。
+- articles/bihada-no-yu.html: 和歌山県の龍神りゅうじん温泉、群馬県の川中かわなか温泉、島根県の湯の川ゆのかわ温泉。
+- articles/bihada-no-yu.html: どちらも、国が決めた順位ではありません。
+- articles/bihada-no-yu.html: 6つとも、弱アルカリ性かアルカリ性の湯とされています。
+- articles/bihada-no-yu.html: 喜連川の湯は、硫黄をふくみます。
+- articles/bihada-no-yu.html: 肌が敏感な人は、入る前に泉質を確かめてください。
+- articles/bihada-no-yu.html: 肌に合わせて、入り方を変える
+- articles/bihada-no-yu.html: 同じ湯でも、肌や体の調子によって、合う入り方が違います。
+- articles/bihada-no-yu.html: 迷ったら、刺激のおだやかな単純温泉を。
+- articles/bihada-no-yu.html: 上の「つるつる、すべすべの湯」の4つの町がそうです。
+- articles/bihada-no-yu.html: 酸性泉と硫黄泉は、肌への刺激が強いので避けてください。
+- articles/bihada-no-yu.html: 気になるときは、入る前に医師に相談を。
+- articles/bihada-no-yu.html: 乾燥が気になってきた人
+- articles/bihada-no-yu.html: はじめは3〜10分で上がります。
+- articles/bihada-no-yu.html: 長くつかるより、上がったあとの保湿を早めに。
+- articles/bihada-no-yu.html: 化粧水やクリームは、脱衣所まで持っていくと安心です。
+- articles/bihada-no-yu.html: お母さんやおばあちゃんと行く人
+- articles/bihada-no-yu.html: 42度以上の熱い湯は、年配の人や、高血圧、心臓病、脳卒中の経験のある人は避けてください。
+- articles/bihada-no-yu.html: 年配で肌の乾燥が強い人は、酸性泉と硫黄泉も避けます。
+- articles/bihada-no-yu.html: 持病があるときは、先に医師に相談を。
+- articles/bihada-no-yu.html: 宿には、泉質と湯の温度を聞いておきましょう。
+- articles/bihada-no-yu.html: 決まった定義はありません。
+- articles/bihada-no-yu.html: そう呼ばれることが多いのは、アルカリ性の湯と、重曹をふくむ炭酸水素塩泉です。
+- articles/bihada-no-yu.html: 炭酸水素塩泉は、俗に「美人の湯」と呼ばれます。
+- articles/bihada-no-yu.html: 上がるとき、シャワーで流したほうがいいですか？
+- articles/bihada-no-yu.html: ふつうは流さず、タオルでふきとります。
+- articles/bihada-no-yu.html: 肌の敏感な人は、酸性泉と硫黄泉を避けてください。
+- articles/bihada-no-yu.html: 刺激の強い湯に入って肌が気になるときは、温水で流しましょう。
+- articles/bihada-no-yu.html: 長く入るほど、すべすべになりますか？
+- articles/bihada-no-yu.html: 長湯はおすすめできません。
+- articles/bihada-no-yu.html: はじめは3〜10分、慣れてきたら15〜20分までが目安です。
+- articles/bihada-no-yu.html: 上がったら水分をとり、早めに保湿してください。
+- articles/bihada-no-yu.html: 日帰りで入れる所はありますか？
+- articles/bihada-no-yu.html: 下呂の白鷺乃湯、山鹿のさくら湯、嬉野のシーボルトの湯、湯田のこんこんパークは、日帰りで入れます。
+- articles/bihada-no-yu.html: 休みの日はそれぞれ違うので、出かける前に公式の案内を見てください。
+- articles/enkabutsu-sen.html: 湯冷めしにくいといわれるのは、皮膚に付いた塩分が保温につながるためとされています。
+- articles/enkabutsu-sen.html: たとえば、静岡県の熱海温泉、石川県の片山津温泉が、塩化物泉です。
+- articles/enkabutsu-sen.html: 強塩泉は、近年の大深度掘削による油田塩水様地下水の採取に伴って、増えてきた泉質です。
+- articles/enkabutsu-sen.html: 温泉診断では、5つの質問から自分に合う泉質のタイプを調べられます。
+- articles/enkabutsu-sen.html: 皮膚に塩分が付くことが、保温につながるとされています。
+- articles/enkabutsu-sen.html: 飲用すると塩辛く、塩分が濃い場合やマグネシウムが多い場合は苦く感じられます。
+- articles/fuyu-onsen.html: 冬のおすすめ温泉15か所——雪あかり、かに、梅の咲く町 | ゆずかん
+- articles/gantetsu-sen.html: 空気に触れると、金色に変わります。
+- articles/gantetsu-sen.html: たとえば、兵庫県の有馬温泉が、含鉄泉です。
+- articles/gantetsu-sen.html: 総鉄イオン（鉄（Ⅱ）イオンと鉄（Ⅲ）イオンの合計）を20mg/kg以上含む温泉は、特殊成分を含む療養泉に分類されます。
+- articles/gantetsu-sen.html: 含鉄泉は、陰イオンによって炭酸水素塩型と硫酸塩型に分けられます。
+- articles/gantetsu-sen.html: 温泉診断では、5つの質問から自分に合う泉質のタイプを調べられます。
+- articles/gantetsu-sen.html: 湧出して空気に触れると鉄の酸化が進み、赤褐色になります。
+- articles/ganyouso-sen.html: 日本は、よう素の主要生産国でもあります。
+- articles/ganyouso-sen.html: たとえば、秋田県の強首温泉、東京都の前野原温泉が、含よう素泉です。
+- articles/ganyouso-sen.html: 甲状腺機能亢進症のある人は、飲む量によって、含よう素泉を飲むのを避ける場合（禁忌症）にあたるとされています。
+- articles/ganyouso-sen.html: 飲む前に、医師に相談してください。
+- articles/ganyouso-sen.html: よう化物イオンを10mg/kg以上含む温泉は、特殊成分を含む療養泉に分類されます。
+- articles/ganyouso-sen.html: たとえば「含よう素－ナトリウム－塩化物泉」です。
+- articles/ganyouso-sen.html: 温泉診断では、5つの質問から自分に合う泉質のタイプを調べられます。
+- ほか 970件
