@@ -78,10 +78,10 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-mitsu a:active{opacity:.6;}
 .hero-mitsu b{height:200px;writing-mode:vertical-rl;font:400 35px/1 'Yuji Syuku',serif;letter-spacing:.1em;white-space:nowrap;}
 /* ゆずかんくんは、まん中の字の頭に1人だけ座る（同日、本人が見本 1・2・3 から 2。そのあと「線いらない」で、横と縦の線を外した） */
-.hero-mitsu>img{position:absolute;left:50%;bottom:100%;width:96px;height:auto;margin:0 0 -6px -48px;pointer-events:none;background:radial-gradient(closest-side at 50% 58%,rgba(20,20,16,.62) 45%,transparent);}
+.hero-mitsu>img{position:absolute;left:50%;bottom:100%;width:60px;height:auto;margin:0 0 -4px -30px;pointer-events:none;background:radial-gradient(closest-side at 50% 58%,rgba(20,20,16,.62) 45%,transparent);}
 .hero-mitsu small{font-size:15px;font-weight:500;line-height:1.7;letter-spacing:0;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.85);}
 .hero-mitsu a:hover,.hero-mitsu a:focus,.hero-mitsu a:active{color:#fff;}@media(hover:hover){.hero-mitsu a:hover{opacity:.75;}}
-@media(max-width:350px){.hero-mitsu small{letter-spacing:-.05em;}}@media(min-width:801px){.hero-mitsu{width:384px;max-width:none;margin-top:84px;}}
+@media(max-width:350px){.hero-mitsu small{letter-spacing:-.05em;}}@media(min-width:801px){.hero-mitsu{width:384px;max-width:none;margin-top:44px;}}
 .hero-michi{display:flex;flex-wrap:wrap;gap:0 clamp(8px,4.6vw,28px);margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f4f6f5;font-size:16px;font-weight:500;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
