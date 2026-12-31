@@ -1,4 +1,4 @@
-"""泉質診断の9タイプを、1つのデータ（_tools/shindan.json）から作る。yz.py の build から呼ばれる。
+"""温泉診断の9タイプを、1つのデータ（_tools/shindan.json）から作る。yz.py の build から呼ばれる。
 
 - index.html の TYPES（/*yz:types*/ と /*/yz:types*/ の間）を作り直す
 - shindan/キー.html（結果を共有するときの着地ページ。noindex）を作り直す
@@ -299,9 +299,9 @@ def page(yz, t, types, tpl, refs, sen_names):
     hito = json.loads(yz.read("_tools/shindan.json"))["chi"]
     prefs = {o["url"]: o["pref"] for o in yz.onsen_entries()}
     rep = {
-        "title": e(f"「{t['name']}」に合う温泉は？ {t['sense']}タイプ｜温泉泉質診断 | ゆずかん"),
-        "og_title": e(f"温泉泉質診断の結果は「{t['name']}」（{t['sense']}タイプ）でした"),
-        "desc": e(f"{t['copy']} そんなあなたに合いそうなのは、{'、'.join(p['n'] for p in t['places'])}。5つの質問に答えるだけの温泉泉質診断です。友だちや家族は、どのタイプでしょう。"),
+        "title": e(f"「{t['name']}」に合う温泉は？ {t['sense']}タイプ｜温泉診断 | ゆずかん"),
+        "og_title": e(f"温泉診断の結果は「{t['name']}」（{t['sense']}タイプ）でした"),
+        "desc": e(f"{t['copy']} そんなあなたに合いそうなのは、{'、'.join(p['n'] for p in t['places'])}。5つの質問に答えるだけの温泉診断です。友だちや家族は、どのタイプでしょう。"),
         "key": t["key"], "name": e(t["name"]), "name_ori": e(t["name"]).replace("系", "系<wbr>").replace("好きな", "好きな<wbr>").replace("わかる、", "わかる、<wbr>"), "sense": e(t["sense"]), "copy": "".join(f"<span>{e(x)}</span>" for x in re.findall("[^、。]+[、。]?", t["copy"])), "why": e(t["why"]),
         "sen": t["sen"], "sen_name": e(sen_names[t["sen"]]),
         "places": "".join(f'<li>{maru_e(yz, p["u"])}<a href="../{e(p["u"])}">{e(p["n"])}</a><small>{e(prefs[p["u"]])}</small><p>{yz.kire(hito[p["u"][6:-5]]["t"])}</p></li>' for p in t["places"]),

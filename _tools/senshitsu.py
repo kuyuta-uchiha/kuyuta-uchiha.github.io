@@ -113,7 +113,7 @@ def article(yz, data, it, onsens, tpl):
         f'    <h2 class="art-h2">{e(name)}の基準</h2>\n{P(it["def"])}\n{table}\n    <h2 class="art-h2">泉質名の読み方</h2>\n{P(it["names"])}\n    <h2 class="art-h2">適応症のこと</h2>\n{P([seido])}\n    </details>\n  </section>',
         sec("ほかの泉質", '    <p class="art-p">療養泉の泉質は、掲示用の名前で10種類に分けられます。</p>\n'
             f'    <div class="sen-list">{others}</div>\n'
-            '    <p class="art-small"><a href="../index.html#shindan">泉質診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),
+            '    <p class="art-small"><a href="../index.html#shindan">温泉診断</a>では、5つの質問から自分に合う泉質のタイプを調べられます。</p>'),
         sec("よくある質問", '    <div class="faq-list">\n' + faq + "\n    </div>"),
     ])
     headline = it["title"]

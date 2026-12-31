@@ -38,7 +38,7 @@ NOTICE = ('<div class="art-notice">温泉や施設の決まりは、場所によ
 def menu(r, a):
     """上のメニュー。全ページ同じ7つ（2026-12-26 に8つから6つへ。2026-12-29 に「ふたりの診断」と「ゆずかんくんの旅」を足し、同じページへ行く「泉質の解説」は「読みもの」にまとめた。8つ以上にしない）"""
     idx = a if a else "./"
-    return (f'<a href="{r}index.html#shindan">泉質診断</a><a href="{r}futari.html">ふたりの診断</a><a href="{r}onsen-list.html">温泉地をさがす</a>'
+    return (f'<a href="{r}index.html#shindan">温泉診断</a><a href="{r}futari.html">ふたりの診断</a><a href="{r}onsen-list.html">温泉地をさがす</a>'
             f'<a href="{idx}">読みもの</a>'
             f'<a href="{r}yumeguri.html">湯めぐり帳</a><a href="{r}quiz.html">温泉クイズ</a><a href="{r}tabi.html">ゆずかんくんの旅</a>')
 
@@ -54,7 +54,7 @@ def header(r, a):
 def footer(r, a):
     idx = a if a else "./"
     return ('<footer class="art-footer">\n  <nav aria-label="フッター">'
-            f'<a href="{r}index.html">トップ</a><a href="{r}onsen-list.html">温泉地一覧</a><a href="{r}index.html#shindan">泉質診断</a><a href="{r}futari.html">ふたりの診断</a>'
+            f'<a href="{r}index.html">トップ</a><a href="{r}onsen-list.html">温泉地一覧</a><a href="{r}index.html#shindan">温泉診断</a><a href="{r}futari.html">ふたりの診断</a>'
             f'<a href="{idx}">読みもの</a><a href="{r}quiz.html">温泉クイズ</a><a href="{r}yumeguri.html">湯めぐり帳</a><a href="{r}tabi.html">ゆずかんくんの旅</a><a href="{r}kamera.html">いまの温泉街</a><a href="{r}about.html">ゆずかんについて</a><a href="{r}yuzukan-kun.html">ゆずかんくん</a><a href="{r}faq.html">よくある質問</a>'
             f'<a href="{r}contact.html">お問い合わせ</a><a href="{r}privacy.html">プライバシーポリシー</a>'
             f'<a href="{r}terms.html">利用規約</a></nav>\n  <p>© 2026 ゆずかん</p>\n</footer>')
