@@ -26,17 +26,6 @@ def build(yz):
     out = DATA_RE.sub(lambda m: "/*yz:yu*/" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "/*/yz:yu*/", js)
     if out != js:
         yz.write("js/yumeguri.js", out)
-    p = q = yz.read("yumeguri.html")
-    # まだはんこの無い人の帳面に、いまの季節の3か所のページを見せる（トップの「季節に行きたい温泉」と同じ町。動きは js/cho.js）
-    haj = ""
-    for k, body in re.findall(r'<div data-k="(\w+)"[^>]*>(.*?)</ul>(?:<p class="kisetsu-m">.*?</p>)?</div>', yz.read("index.html"), re.S):
-        body = re.sub(r"<li[^>]* hidden>.*?</li>", "", body, flags=re.S)   # 冬は週替わり。はじめに見せる3か所だけを写す
-        rows3 = re.findall(r'<a href="onsen-([\w-]+)\.html">', body)
-        assert len(rows3) == 3, f"index.html の季節の行き先が3か所ない: {k}"
-        haj += "".join(f'<i data-k="{k}" data-u="{u}"></i>' for u in rows3)
-    q = re.sub(r"(<!--yz:hajime-->).*?(<!--/yz:hajime-->)", lambda m: m[1] + haj + m[2], q, flags=re.S)
-    if p != q:
-        yz.write("yumeguri.html", q)
     return len(order)
 
 

@@ -6,23 +6,20 @@ var mi=function(u){return C.YU.filter(function(y){return y[1]&&y[0]===u;})[0];};
 var kan=function(n){var k='〇一二三四五六七八九';return n<10?k[n]:(n<20?'':k[Math.floor(n/10)])+'十'+(n%10?k[n%10]:'');};
 var hizuke=function(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?m[1].split('').map(function(c){return '〇一二三四五六七八九'[+c];}).join('')+'年　'+kan(+m[2])+'月'+kan(+m[3])+'日':'';};
 var kyou=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);};
-/* ページの順: 表紙 → 入った湯（日付の古い順） → 白いページ（「行ってみたい湯」のページは 2026-12-31 に外した） */
-var narabe=function(){var hi=C.hi(),a=C.load().filter(mi),g=new Date().getMonth(),ki=g<2||g>10?'winter':g<5?'spring':g<8?'summer':'autumn';
+/* ページの順: 表紙 → 入った湯（日付の古い順） → 白いページ。押していない町のページは作らない（2026-12-31 本人「なんで別府とかは表示されるの？」。行ってみたい湯のページと、季節の見本3ページを外した） */
+var narabe=function(){var hi=C.hi(),a=C.load().filter(mi);
   a=a.map(function(u,n){return [u,hi[u]||'',n];}).sort(function(x,y){return x[1]<y[1]?-1:x[1]>y[1]?1:x[2]-y[2];}).map(function(x){return x[0];});
-  /* まだ何も無い人には、いまの季節の3か所のページを見せる */
-  var s=a.length?[]:[].map.call(document.querySelectorAll('#yuHajime i[data-k="'+ki+'"]'),function(b){return b.dataset.u;}).filter(mi);
-  P=[{t:'hyo'}].concat(a.map(function(u){return {t:'yu',u:u};}),s.map(function(u){return {t:'mada',u:u,s:1};}),[{t:'shiro'}]);};
+  P=[{t:'hyo'}].concat(a.map(function(u){return {t:'yu',u:u};}),[{t:'shiro'}]);};
 var kaku=function(p){var y=p.u&&mi(p.u),e=y?'<img class="ch-e" src="img/hero-sp/onsen-'+p.u+'.webp" alt="" draggable="false">':'';
   if(p.t==='hyo')return '<div class="ch-p ch-hyo"><p class="ch-dai">湯めぐり帳</p><img src="img/yuzu-steam-mono.webp" alt="" draggable="false"></div>';
   if(p.t==='shiro')return '<div class="ch-p ch-shiro"><p><span>'+(C.load().filter(mi).length?'つぎ':'はじめ')+'の湯の、</span><span>白いページです。</span></p><button type="button" class="ch-erabu">はんこを押す</button></div>';
   var na='<h3 class="ch-na" style="--n:'+Array.from(y[1]).length+'"><a href="onsen-'+p.u+'.html" draggable="false">'+y[1]+'</a></h3><p class="ch-ken">'+y[2]+'</p>';
-  if(p.t==='mada')return '<div class="ch-p ch-mada">'+e+na+'<button type="button" class="ch-osu" aria-label="'+y[1]+'に入ったので、はんこを押す">入ったら<br>押す</button></div>';
   var h=C.hi()[p.u];
   return '<div class="ch-p ch-yu">'+e+na+'<label class="ch-hi'+(h?'':' nashi')+'">'+(hizuke(h)||'日付を書く')+'<input type="date" max="'+kyou()+'" value="'+(h||'')+'" aria-label="'+y[1]+'に入った日"></label><span class="ch-in" style="background-image:url(img/kei/h-onsen-'+p.u+'.svg)"></span><p class="ch-kaku" aria-hidden="true">入湯</p></div>';};
 var hameru=function(p,k){var d=document.createElement('div');d.innerHTML=kaku(p);var x=d.firstChild;x.classList.add(k);hon.appendChild(x);return x;};
 var shirase=function(){var p=P[i],n=P.filter(function(x){return x.t==='yu';}).length,y=p.u&&mi(p.u);
   $('chMae').disabled=i===0;$('chTsugi').disabled=i===P.length-1;$('chTsugi').textContent=i?'めくる':'ひらく';$('chMae').textContent=i===1?'とじる':'もどる';$('chIro').hidden=i!==0;$('chSetsu').hidden=i!==0||n>0;$('chKesu').hidden=p.t!=='yu';
-  $('chIma').innerHTML=p.t==='hyo'?(n?'<b>'+n+'</b>湯':''):p.t==='yu'?i+'／'+n:p.t==='mada'?'この季節の湯':'';
+  $('chIma').innerHTML=p.t==='hyo'?(n?'<b>'+n+'</b>湯':''):p.t==='yu'?i+'／'+n:'';
   $('chYomi').textContent=p.t==='hyo'?'表紙':y?y[1]+'のページ':'白いページ';};
 var egaku=function(){hon.querySelectorAll('.ch-p').forEach(function(x){x.remove();});ue=hameru(P[i],'ch-ue');shirase();
   /* となりのページの絵を、先に読んでおく */
@@ -45,7 +42,6 @@ var osu=function(u){var a=C.load();if(a.indexOf(u)<0)a.push(u);if(!C.save(a)){$(
   d.onclick=function(){var n=ue&&ue.querySelector('.ch-hi input');if(!n)return;try{if(n.showPicker){n.showPicker();return;}}catch(x){}n.focus();n.click();};
   b.onclick=function(){C.save(C.load().filter(function(x){return x!==u;}));C.hiKaku(u,'');C.chomen();if(!hiraku(u)){i=0;egaku();}m.textContent='';};return true;};
 hon.addEventListener('click',function(e){var p=P[i];
-  if(e.target.closest('.ch-osu')){osu(p.u);return;}
   if(e.target.closest('.ch-erabu')){erabu();return;}
   var d=e.target.closest('.ch-hi');if(d){var n=d.querySelector('input');try{if(n.showPicker)n.showPicker();}catch(x){}return;}
   if(e.target.closest('a,button'))return;var r=hon.getBoundingClientRect();iku(i===0||e.clientX-r.left>r.width*.4?1:-1);});
