@@ -73,13 +73,15 @@ nav a.nav-onsen:hover{color:var(--ink);}
 .hero-sub{display:none;}
 /* 「温泉診断」は、のれん（2026-12-31 本人が見本から選んだ）。ゆっくりゆれて、押すと開いて診断へ入る */
 /* 先頭の3つの入口（2026-12-31 本人が見本 A・B・C から B）。箱を置かず、筆文字を景色の上に。3つとも同じ形 */
-.hero-mitsu{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:380px;margin:0;opacity:0;}
-.hero-mitsu a{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:8px 0 6px;color:#fff;text-decoration:none;text-shadow:0 0 3px rgba(20,22,18,.75),0 0 14px rgba(20,22,18,.8);transition:opacity .2s;-webkit-tap-highlight-color:transparent;}
+.hero-mitsu{position:relative;border-top:1px solid rgba(255,255,255,.6);display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:380px;margin:0;opacity:0;}
+.hero-mitsu a{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:26px 0 6px;color:#fff;text-decoration:none;text-shadow:0 0 3px rgba(20,22,18,.75),0 0 14px rgba(20,22,18,.8);transition:opacity .2s;-webkit-tap-highlight-color:transparent;}
 .hero-mitsu a+a{border-left:1px solid rgba(255,255,255,.6);}.hero-mitsu a:active{opacity:.6;}
 .hero-mitsu b{height:200px;writing-mode:vertical-rl;font:400 35px/1 'Yuji Syuku',serif;letter-spacing:.1em;white-space:nowrap;}
+/* ゆずかんくんは、線のまん中に1人だけ腰かける（足が線の下に出る。同日、本人が見本 1・2・3 から 2） */
+.hero-mitsu>img{position:absolute;left:50%;bottom:100%;width:96px;height:auto;margin:0 0 -11px -48px;pointer-events:none;background:radial-gradient(closest-side at 50% 58%,rgba(20,20,16,.62) 45%,transparent);}
 .hero-mitsu small{font-size:15px;font-weight:500;line-height:1.7;letter-spacing:0;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.85);}
 .hero-mitsu a:hover,.hero-mitsu a:focus,.hero-mitsu a:active{color:#fff;}@media(hover:hover){.hero-mitsu a:hover{opacity:.75;}}
-@media(max-width:350px){.hero-mitsu small{letter-spacing:-.05em;}}@media(min-width:801px){.hero-mitsu{width:384px;max-width:none;}}
+@media(max-width:350px){.hero-mitsu small{letter-spacing:-.05em;}}@media(min-width:801px){.hero-mitsu{width:384px;max-width:none;margin-top:84px;}}
 .hero-michi{display:flex;flex-wrap:wrap;gap:0 clamp(8px,4.6vw,28px);margin:0;align-self:flex-start;}.hero-kyou{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#f4f6f5;font-size:16px;font-weight:500;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-shadow:0 1px 8px rgba(28,16,8,.7);}
 /* 主役の画面は、写真 → 題名 → 誘い文句 → ボタン の順に出る。CSS だけで動かす（動きの道具の読みこみを待つと、出るのが遅れるため） */
 @keyframes heroUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
@@ -95,7 +97,6 @@ nav a.nav-onsen:hover{color:var(--ink);}
 /* 夜の湯（灯りの色を残す。スマホでは、灯りが題名と文のあいだに来るように寄せる） */
 .yoru .hero-bg{filter:grayscale(22%) brightness(1.12);}.yoru #hero::after{background-color:rgba(244,246,245,.03);}
 @media(max-width:800px) and (orientation:portrait){.yoru .hero-bg{height:128%;top:-28%;bottom:auto;object-position:85% 50%;}}
-@media(min-width:1000px){.yoru .hero-yuzu,.asa .hero-yuzu{translate:min(9.5vw,150px) 0;}}
 html:not(.yoru):not(.asa) #hero .hero-title{text-shadow:0 0 2px rgba(28,30,22,.8),0 0 12px rgba(28,30,22,.6),0 0 36px rgba(28,30,22,.5);}
 /* 昼だけ、幕をうすくしてお湯を見せる（2026-12-28 本人が了承）。朝と夜は前のまま */
 html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28,16,8,.48),rgba(28,16,8,.02) 70%);}
@@ -280,10 +281,10 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
 @media(max-width:800px){
   #hero{min-height:540px;align-items:flex-end;}
   #hero::before{background:linear-gradient(180deg,rgba(28,16,8,.15) 30%,rgba(28,16,8,.72) 75%);}
+  .yoru #hero::before{background:linear-gradient(180deg,rgba(20,12,6,.1) 48%,rgba(20,12,6,.86) 66%,rgba(20,12,6,.9) 82%,rgba(20,12,6,.8));}
   .hero-l{width:100%;box-sizing:border-box;padding:96px 24px 36px;}
-  .hero-title{margin-bottom:auto;padding-bottom:140px;}
+  .hero-title{margin-bottom:auto;padding-bottom:118px;}
   .hero-l{min-height:100vh;min-height:100svh;justify-content:flex-start;}
-  #hero .hero-yuzu{top:138px;bottom:auto;}
   #shindan{padding-top:56px;scroll-margin-top:-24px;}
   .jmap-wrap{grid-template-columns:1fr;gap:20px;padding:0;}
   #hdr{padding:0 6vw;min-height:73px;box-sizing:border-box;flex-wrap:wrap;} .logo-name{white-space:nowrap;}
@@ -310,8 +311,6 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
 .disclaimer-bar{background:#fafbfa;border-bottom:1px solid #d9dddb;padding:10px 48px;font-size:15px;color:#403d3a;line-height:1.6;}
 .disclaimer-bar strong{color:#a03a1a;}
 @media(max-width:900px){.disclaimer-bar{padding:10px 20px;}}
-.hero-yuzu{position:absolute;bottom:0;right:6vw;width:320px;z-index:3;pointer-events:none;filter:invert(1);mix-blend-mode:screen;opacity:.92;}/* 白い地を消して、線だけにする。写真の上に貼った絵に見えないように */
-@media(max-width:800px){.hero-yuzu{width:clamp(140px,40vw,160px);right:4px;bottom:305px;}}
 /* 見出し（地図・泉質・記事・お知らせで共通） */
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;margin:0 auto 20px;max-width:1100px;}
 .sec-head h2{font-size:28px;font-weight:500;color:var(--ink);letter-spacing:1px;line-height:1.4;}
@@ -424,13 +423,13 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
     <h2 class="hero-sub" id="hSub">知ったら、もう<wbr class="m">戻れない。</h2>
     <p class="sr-only">今のあなたに合う温泉が、5問で<span class="owx">わかります。</span></p><!-- 目に見えることばは置かない（2026-12-31 本人。景色を見せる） -->
     <nav class="hero-mitsu" id="hMitsu" aria-label="はじめる">
+      <img src="img/yuzu-suwaru.png" alt="" width="208" height="246">
       <a href="#shindan" onclick="if(window.gtag)gtag('event','top_iriguchi',{doko:'shindan'})"><b>温泉診断</b><small>5問でわかる</small></a>
       <a href="tabi.html" onclick="if(window.gtag)gtag('event','tabi_iriguchi',{doko:'hero'})"><b>ゆずかん旅</b><small id="tabiIma">すごろく</small></a>
       <a href="yumeguri.html" onclick="if(window.gtag)gtag('event','top_iriguchi',{doko:'yumeguri'})"><b>湯めぐり帳</b><small id="choIma">はんこ集め</small></a>
     </nav>
     <p class="hero-michi" id="hKyou"><a class="hero-kyou" href="onsen-list.html">温泉地一覧</a></p>
   </div>
-  <img class="hero-yuzu" src="img/yuzu-steam-mono.webp" alt="" loading="lazy">
 </section>
 
 <section id="shindan">
