@@ -68,6 +68,8 @@ jobs:
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
           if [ -n "$EDA" ]; then git push -q origin --delete "refs/heads/$EDA"; fi
           f=$(grep '\.html$' "$RUNNER_TEMP/kawatta.txt" | head -1)
+          # 予約だけの日は、変わったページが無い。本番と見くらべるものが無いので、ここで終わる（2027-01-01、空振りで失敗と出た）
+          if [ -z "$f" ]; then echo "ページの変更なし。本番との見くらべは不要"; exit 0; fi
           for i in $(seq 1 30); do
             sleep 15
             if [ "$(curl -s "https://yuzukan.net/$f?$RANDOM" | md5sum)" = "$(md5sum < "$f")" ]; then echo "本番と一致 $f"; exit 0; fi
