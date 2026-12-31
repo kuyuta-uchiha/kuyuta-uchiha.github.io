@@ -2,7 +2,7 @@
    読めなかったときは、これまでの結果のカードがそのまま残る。見た目は css/ippaku.css と css/tabi.css */
 (function(){
   const $=i=>document.getElementById(i),ga=(n,p)=>{if(window.gtag)gtag('event',n,p);};
-  const ato=['.rother-places','.rnear','.res-disclaimer','#yuzuHappy','.retry'],kimeta=['.rbook-head','.rbook-s','.rbook-row','.riki','.res-share'];
+  const ato=['.rother-places','.rnear','.res-disclaimer','#yuzuHappy','.retry'],kimeta=['.rbook-head','.rbook-s','.rbook-row','.res-share'];
   const kata=(el,ws)=>ws.forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);});
   const slug=p=>p.u.slice(6,-5),yuku=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   let HI=null,ban=0,hajime=true,mita=[];
@@ -123,8 +123,8 @@
         /* その町の宿がならぶ、公式の案内（広告ではない）。町が変わるたびに入れかえる */
         k.querySelectorAll('.iki-yado-k,.ip-koko').forEach(x=>x.remove());const yk=q('.iki-yado-k'),rr=k.querySelector('.rbook-row');
         if(yk&&rr){const n=document.importNode(yk,true),w=document.createElement('p');w.className='ip-koko';w.textContent='次の案内は、広告ではありません。';rr.after(w,n);}
-        {const ri=k.querySelector('.riki'),so=k.querySelector('.res-share');if(ri)ri.before(HI);if(so)HI.after(so);}
-        k.querySelectorAll('.rbook-row,.riki,.res-share').forEach(e=>{e.style.opacity=1;});
+        {const so=k.querySelector('.res-share');if(so)so.before(HI);}
+        k.querySelectorAll('.rbook-row,.res-share').forEach(e=>{e.style.opacity=1;});
         $('ipKiku').hidden=true;k.hidden=false;h2.focus({preventScroll:true});const y=()=>k.scrollIntoView({block:'start'});y();requestAnimationFrame(y);setTimeout(y,300);};
       const tsugi=()=>{o.tsugi();const c=ban;const m=()=>{if(c===ban)yuku($('ipSo').parentNode);};setTimeout(m,350);};
       $('ipHoka').onclick=()=>{ga('hoka_no_machi',{machi:slug(pl)});tsugi();};

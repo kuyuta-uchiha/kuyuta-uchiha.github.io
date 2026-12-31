@@ -479,7 +479,7 @@ def _narabe(yz, x, k, v, ko, nue):
     o.append(f'<section class="tb-s tb-kibun"><p class="tb-l">この湯が合うのは</p><h2><span class="tb-n">こんな気分の日に、</span><br><span class="tb-n">{e(kono + ("へ" if kono == name else ""))}。</span></h2>'
              f'<p class="tb-yu"{f""" data-k="{e(v["yu_k"])}" """.rstrip() if v.get("yu_k") else ""}>{_ori(yz, e(v["yu"]))}</p><ul>' + "".join(f"<li>{_orif(r)}</li>" for r in v["kibun"]) + "</ul>"
              f'<div class="tb-kun">{kun}<p>{_orif(v["kun"])}</p></div>' + "".join(P(i) for i in chika)
-             + '<p class="yu-iki tb-hayaku" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></section><!--mon-->')   # この場所に「この町から、1問」が入る（答えは、このあとの文で分かる）
+             + '</section><!--mon-->')   # この場所に「この町から、1問」が入る（答えは、このあとの文で分かる）
     # 着いたら
     t = v["tsuku"]
     kazu = "".join(f'<div><b>{e(z["n"])}<small>{e(z["t"])}</small></b><span>{_ori(yz, e(z["s"]))}</span></div>' for z in t["kazu"])
@@ -514,8 +514,6 @@ def _narabe(yz, x, k, v, ko, nue):
         o.append('<div class="tb-s tb-visit">' + "".join(P(i, naoshi(ko[i], "p")) for i in ato["visit"]) + "</div>")
     o.append(f'<section class="tb-s tb-fuda"><p class="tb-l">{e(kono)}を、数字で見ると</p>' + "".join(P(i) for i in fuda) + _chui(x) + "</section>")
     o.append('<div class="tb-s tb-shitaku art-main"><p class="tb-l">旅のしたく</p>' + "".join(P(i, naoshi(naoshi(ko[i], "dd"), 'span class="iki-b"')) for i in ato["iki"]) + "</div>")
-    # 行き方と宿を見たあとに、残す所（はんこの下にも同じボタンがある。動きは js/yumeguri.js）
-    o.append('<div class="tb-s tb-nokosu"><p class="yu-iki" hidden><button type="button" aria-pressed="false">行ってみたい湯に残す</button><span role="status"></span></p></div>')
     # もっと知りたい人へ
     def hiraku(t, sub, naka):
         return (f'<details class="tb-d"><summary><span>{e(t)}' + (f"<small>{e(sub)}</small>" if sub else "") + f'</span></summary><div class="art-main">{naka}</div></details>') if naka else ""

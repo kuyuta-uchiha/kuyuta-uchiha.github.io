@@ -183,9 +183,6 @@ html:not(.yoru):not(.asa) #hero::before{background:linear-gradient(90deg,rgba(28
 @media(hover:hover){.rplace-link:hover{background:#403d3a;}}
 .rplace-block{margin-bottom:10px;}
 .rplace-block[hidden]{display:none;}
-.riki{margin:0 0 26px;font-size:16px;line-height:1.7;color:#403d3a;}
-.riki button{font:inherit;color:#1c1008;background:none;border:1px solid rgba(28,16,8,.55);border-radius:2px;min-height:48px;padding:0 18px;margin-right:14px;cursor:pointer;}
-.riki a{color:#1c1008;}
 .rother-places{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;opacity:0;}
 .rnote{font-size:16px;color:#403d3a;line-height:1.9;margin:0 0 16px;opacity:0;}
 .rnear{margin:0 0 32px;padding-top:20px;border-top:1px solid rgba(28,16,8,.14);opacity:0;}
@@ -548,7 +545,6 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
           </div>
           <a class="rplace-link" id="rPlaceLink" href="#">詳しく見る →</a>
         </div>
-        <p class="riki"><button type="button" id="rIki" aria-pressed="false">行ってみたい湯に残す</button><span id="rIkiT" role="status"></span></p>
         <p class="rbook-head"><span id="rBookH">宿をさがす</span><span class="pr-tag" title="広告">PR</span></p>
         <p class="rbook-s"><b class="ph">サイトが開いたら、</b><b class="ph">「<span id="rBookNa">温泉地の名前</span>」で</b><b class="ph">さがしてください。</b></p>
         <div class="rbook-row" id="rBookRow">
@@ -896,7 +892,7 @@ const TRIVIA=[
 </footer>
 
 <!-- 動きの道具は、画面が出てから読む（head に置くと、読み終わるまで画面が真っ白になる）。地図の道具（d3・topojson）は initJapanMap が、地図が近づいたときに読む -->
-<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=40"></script>
+<script src="/js/michi.js"></script><script src="/js/ippaku.js?v=41"></script>
 <script fetchpriority="low" src="/js/gsap.min.js?v=3.12.2"></script>
 <script fetchpriority="low" src="/js/ScrollTrigger.min.js?v=3.12.2"></script>
 <script>
@@ -1212,10 +1208,6 @@ function displayResult(key,opt){
   document.getElementById('rPlaceName').textContent=plObj.n;
   const pf=document.createElement('small');pf.style.cssText='display:inline-block;margin-left:10px;font-size:15px;font-weight:500;';pf.textContent=plObj.p;document.getElementById('rPlaceName').appendChild(pf);
   const plLink=document.getElementById('rPlaceLink');if(plLink)plLink.href=plObj.u;
-  /* 出た湯を、その場で残す（温泉地のページの「行ってみたい湯に残す」と同じ所。このブラウザの中だけ） */
-  {const ib=document.getElementById('rIki'),it=document.getElementById('rIkiT'),iu=plObj.u.slice(6,-5),yomu=()=>{try{const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
-    const ka=()=>{const on=yomu().includes(iu);ib.textContent=on?'行ってみたい湯から外す':'行ってみたい湯に残す';ib.setAttribute('aria-pressed',on);it.innerHTML=on?'<a href="yumeguri.html">湯めぐり帳</a>に残しました。':'';};
-    ib.onclick=()=>{const a=yomu(),i=a.indexOf(iu);if(i>=0)a.splice(i,1);else a.unshift(iu);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){it.textContent='このブラウザでは、記録を残せませんでした。';return;}ka();if(i<0&&window.gtag)gtag('event','iki_nokosu');};ka();}
   const otherEl=document.getElementById('rOtherPlaces');
   if(otherEl){otherEl.innerHTML='';
     // 出た温泉地と同じ地方を先に。同じ地方の中では、毎回ちがう順
@@ -1321,13 +1313,14 @@ if(navToggle&&hdrNav){
   });
 }
 (function(){
-  /* 「行ってみたい湯に残す」を押した湯があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
+  /* 前に「ここにする」を押した町があるときだけ、上に1行出す（記録はこのブラウザの中だけ） */
   try{
     try{const o=JSON.parse(localStorage.getItem('yz_minna')||'null'),ti=document.getElementById('tabiIma');if(o&&o.c){
       ti.textContent=o.d===Math.floor((Date.now()+10800000)/86400000)?'また、あした':'すごろく';
     }}catch(e){}
     try{const y=JSON.parse(localStorage.getItem('yumeguri1')||'[]');if(Array.isArray(y)&&y.length)document.getElementById('choIma').textContent='いま、'+y.length+'湯';}catch(e){}
-    const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]'),r=(Array.isArray(a)?a:[]).map(k=>CHI.find(x=>x.u==='onsen-'+k+'.html')).filter(Boolean),p=document.getElementById('nokoshi');
+    /* 残した湯の一覧は 2026-12-31 に外した。r は、いつも空 */
+    const r=[],p=document.getElementById('nokoshi');
     /* 前に「ここにする」を押した町は、いちばん上に出す。下の日替わりの話も、その町の話にする */
     const km=CHI.find(x=>x.u==='onsen-'+localStorage.getItem('yz_kimeta')+'.html');
     if(km){const l=document.createElement('span'),t=document.createElement('a');l.className='nokoshi-l';l.textContent='この前、選んだ町';t.href=km.u;t.textContent=km.n;p.append(l,t);p.hidden=false;}
@@ -1338,18 +1331,6 @@ if(navToggle&&hdrNav){
     /* 日にちを残していない人にも、選んだ町の宿への道を出す（日にちのある人は、下のボタンが日ごとに替わる） */
     if(km&&tabiAto===null){const y=document.createElement('a');y.href=km.u+'#yado';y.textContent='宿をさがす';p.append(y);}
     if(tabiAto!==null){const n=tabiAto,b=document.createElement('b'),a=document.createElement('a');(n>3?['宿は、もう','決まりましたか。']:n>1?['行き方を、','見ておきましょう。']:n===1?['したくは、','できましたか。']:n===0?['気をつけて、','いってらっしゃい。']:n===-1&&new Date().getHours()<10?['今日は、','帰る日でしょうか。']:['おかえりなさい。','湯は、いかがでしたか。']).forEach(q=>{const i=document.createElement('i');i.textContent=q;b.append(i);});b.className='nokoshi-tabi';a.href=km.u+(n<0?'#hanko':n>3?'#yado':'#iki');a.className='nokoshi-btn';a.textContent=n<0?'湯めぐり帳に、はんこを押す':n>3?km.n+'の宿をさがす':km.n+'への行き方';p.append(b,a);}
-    if(r.length){
-      {const l=document.createElement('span');l.className='nokoshi-l';l.textContent='行ってみたい湯';p.append(l);}
-      r.slice(0,3).forEach(x=>{const l=document.createElement('a');l.href=x.u;l.textContent=x.n;p.append(l);});
-      if(a.length>3){const l=document.createElement('a');l.href='yumeguri.html';l.textContent='ぜんぶ見る';p.append(l);}
-      p.hidden=false;
-      /* 「今週末、行くなら」の3つめを、残した湯に替える（いま休みの湯と、もう出ている湯は選ばない。残した湯が2つ以上なら、週ごとに替わる） */
-      const mo=new Date().getMonth()+1,L=[...document.querySelectorAll('#kisetsu>div:not([hidden]) li:not([hidden])')],go=r.filter(x=>!(x.y||[]).includes(mo)&&!L.some(l=>l.querySelector('a').getAttribute('href')===x.u));
-      if(go.length&&L.length===3){const x=go[Math.floor((Date.now()/864e5+3)/7)%go.length],l=L[2].cloneNode(true),k=x.u.slice(0,-5),g=l.querySelector('img'),kj=document.createElement('small');
-        l.querySelectorAll('.kj').forEach(e=>e.remove());l.querySelector('a').href=x.u;g.src='img/kei/s-'+k+'.svg';
-        const b=l.querySelector('b'),pr=document.createElement('small');pr.className='kp';pr.textContent=x.p;b.textContent=x.n;b.append(pr);
-        const t=l.querySelector('span');t.textContent=x.t.replace(/<[^>]*>/g,'');kj.className='kj';kj.textContent='残していた湯です';l.querySelector('a').append(kj);ichiYomu().then(j=>{const v=(j[k.replace('onsen-','')]||[]).find(z=>z[0]==='東京から');if(!v)return;const e=document.createElement('small');e.className='kj';['東京から'].concat(v[1]).forEach(w=>{const i=document.createElement('span');i.style.display='inline-block';i.textContent=w;e.append(i);});kj.after(e);}).catch(()=>{});L[2].hidden=true;L[2].after(l);}
-    }
     /* 選んだ町か、残した湯の話を、日替わりで1つだけ添える（冬は、冬の夜の話も入れる） */
     /* 何も残していない人には、いちばん早く始まる冬の催しを、季節の欄の下に1行（_tools/shindan.json の matsu） */
     if(!r.length&&!km)ichiYomu().then(j=>{const t=new Date(),n=s=>Math.round((new Date(s+'T00:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),

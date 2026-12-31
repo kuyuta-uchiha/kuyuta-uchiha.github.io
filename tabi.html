@@ -102,7 +102,7 @@
     <p class="kt-im">絵はイメージ</p>
     <p class="kt-t" id="ktT"></p>
     <div class="kt-miya" id="ktMiya" hidden><p class="kt-ml">この町の、おみやげ</p><img id="ktMe" alt="" width="150" height="150"><p class="kt-mn" id="ktMn"></p><p class="kt-ms" id="ktMs"></p><p class="kt-mc" id="ktMc"></p><p class="kt-soko" id="ktSoko" hidden></p></div>
-    <div class="kt-link"><a id="ktYomu" href="onsen-list.html">この町を読む</a><button type="button" id="ktNokosu"></button></div>
+    <div class="kt-link"><a id="ktYomu" href="onsen-list.html">この町を読む</a></div>
     <p class="kt-asu" id="ktAsu" hidden></p>
     <p class="kt-ato" id="ktAto" hidden></p>
     <details class="kt-atsu" id="miyage" hidden><summary id="ktAn"></summary><ul id="ktAl"></ul></details>
@@ -157,7 +157,6 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   if(!S||typeof S!=='object'||!MACHI.some(m=>m[0]===S.u))S={u:MACHI[0][0],d:0,k:0,c:0,w:0,m:[]};
   S.c=+S.c||0;S.w=+S.w||0;S.s=+S.s||0;S.k=Math.min(3,Math.max(0,+S.k||0));S.f=Math.min(3,Math.max(0,+S.f||0));S.m=(Array.isArray(S.m)?S.m:[]).filter(u=>MACHI.some(x=>x[0]===u));
   const ban=u=>MACHI.findIndex(m=>m[0]===u),na=u=>MACHI[ban(u)],link=u=>'<a href='+JSON.stringify('onsen-'+u+'.html')+'>'+na(u)[2]+'</a>';
-  const iki=()=>{try{const a=JSON.parse(localStorage.getItem('yumeguri_iki')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
   /* おみやげ。自分の札で着いた町の名物を、1日に1つ集める。残すのは、このブラウザの中だけ（yz_miyage） */
   const MK='yz_miyage',miyage=()=>{try{const a=JSON.parse(localStorage.getItem(MK)||'[]');return Array.isArray(a)?a.filter(u=>ban(u)>=0):[];}catch(e){return [];}};
   /* 自分の札で着いた町。みんなの旅では、いまの町とはちがうことがある */
@@ -172,11 +171,10 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
   function atsumeKaku(){const a=miyage().map(na).filter(m=>m[9]),D=$('miyage');D.hidden=!a.length;$('ktAn').textContent='集めたおみやげ、'+a.length+'つ';
     $('ktAl').replaceChildren(...a.map(m=>{const li=document.createElement('li'),l=document.createElement('a'),t=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small');
       l.href='onsen-'+m[0]+'.html';b.textContent=m[9];s.textContent=m[2];t.append(b,s);l.append(t);if(m[8]){const g=document.createElement('img');g.src='img/kei/a-'+m[8];g.alt='';g.width=g.height=84;g.loading='lazy';l.append(g);}li.append(l);return li;}));}
-  function nokosuKaku(){$('ktNokosu').textContent=iki().includes(S.u)?'残しました':'行ってみたい湯に残す';}
   function machi(){const i=ban(S.u),m=MACHI[i],n=MACHI.length-1-i;
     $('ktShu').textContent=(S.w+1)+'周め';$('ktIma').innerHTML='<span class="kt-ku">'+((M?!M.m&&!M.w:!S.c)?'ここから、出発します':n?'いま、ここにいます。</span><br><span class="kt-ku">終点の'+MACHI[MACHI.length-1][7]+'まで、あと'+n+'か所':'終点に、着きました')+'</span>';
     $('ktE').src='img/hero-sp/onsen-'+m[0]+'.webp';$('ktN').textContent=m[2];$('ktP').textContent=m[3]===m[2]?'':m[3];$('ktT').innerHTML=ku(m[4]);
-    $('ktYomu').href='onsen-'+m[0]+'.html';nokosuKaku();owari(M?MACHI.length-1:i,M?M.g===hi():!n);$('ktMap').setAttribute('aria-label','日本地図。'+(S.w+1)+'周め。ゆずかんくんは、'+m[3]+'の'+m[2]+'にいます');}
+    $('ktYomu').href='onsen-'+m[0]+'.html';owari(M?MACHI.length-1:i,M?M.g===hi():!n);$('ktMap').setAttribute('aria-label','日本地図。'+(S.w+1)+'周め。ゆずかんくんは、'+m[3]+'の'+m[2]+'にいます');}
   /* 終点に着いたら、歩いてきた道を日本地図1枚で見せる（町の印は出さない。点の集まりに見えるため） */
   function owari(i,on){const E=$('ktOwari');E.hidden=!on;if(!on)return;const a=MACHI[0],z=MACHI[i];
     E.innerHTML='<p class="kt-om">'+(M?(M.gw%10?'<span class="kt-ku">今日、みんなで</span><span class="kt-ku">指宿まで歩きました。</span>':'<span class="kt-ku">みんなで、</span><span class="kt-ku">'+M.gw+'周しました。</span>'):'<span class="kt-ku">北海道から指宿まで、</span><span class="kt-ku">歩きました。</span>')+'</p><p class="kt-os"><span class="kt-ku">'+(M?M.gw+'周めは、旅ふだ'+M.l+'枚の旅でした。':'旅ふだ、'+(S.c-S.s)+'枚の旅でした。')+'</span></p><svg viewBox="44 1 1131 1092" role="img" aria-label="層雲峡から指宿まで、歩いてきた道"><path id="ktOl" d="'+($('ktL').getAttribute('d')||'')+'"/><path d="'+sen(MACHI)+'"/><circle cx="'+a[5]+'" cy="'+a[6]+'" r="8"/><circle cx="'+z[5]+'" cy="'+z[6]+'" r="8"/></svg>';}
@@ -262,7 +260,6 @@ const MACHI=/*yz:kuntabi*/[["sounkyo","hokkaido","層雲峡温泉","北海道",[
     setTimeout(()=>aruku(i-k,k,async()=>{if(im.decode)await Promise.race([im.decode().catch(()=>{}),new Promise(z=>setTimeout(z,2500))]);
       machi();fuda();B.classList.remove('kt-aruki');$('ktN').focus({preventScroll:true});}),sizuka?900:2350);}
   SAN.forEach(b=>b.onclick=()=>hiku(b));
-  $('ktNokosu').onclick=()=>{const a=iki(),i=a.indexOf(S.u);if(i>=0)a.splice(i,1);else a.unshift(S.u);try{localStorage.setItem('yumeguri_iki',JSON.stringify(a));}catch(e){}nokosuKaku();};
   MI.innerHTML='<path id="ktMl" fill="#b9c2be"/><circle id="ktMk" r="44" fill="#1c1008"/>';
   (async()=>{try{minna(await ukeru('GET'));}catch(e){}machi();fuda();$('ktZen').hidden=false;chizu();addEventListener('resize',chizu);})();
   /* 日本の形。読めなくても、道と町は出る */
