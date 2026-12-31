@@ -37,7 +37,7 @@
 .ch-shiro a{position:absolute;left:12%;right:10%;top:62%;display:flex;align-items:center;justify-content:center;min-height:54px;border:1px solid #1c1008;color:#1c1008;text-decoration:none;font-size:17px;font-weight:500;}
 /* めくる */
 .ch-nav{display:grid;grid-template-columns:88px 1fr 88px;align-items:center;width:min(322px,calc(100vw - 48px));margin:32px auto 0;}
-.ch-nav button{min-height:48px;padding:0;border:0;background:none;color:#1c1008;font:500 17px/1.5 'Zen Maru Gothic',sans-serif;cursor:pointer;}.ch-nav button:disabled{visibility:hidden;}
+.ch-nav button{min-height:48px;padding:0;border:0;background:none;color:#1c1008;font:500 17px/1.5 'Zen Maru Gothic',sans-serif;cursor:pointer;}.ch-nav button:disabled{visibility:hidden;}.ch-nav button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}
 .ch-nav #chMae{text-align:left;}.ch-nav #chTsugi{text-align:right;}.ch-nav #chMae::before{content:"← ";}.ch-nav #chTsugi::after{content:" →";}
 .ch-setsu{margin:18px 0 0;text-align:center;font-size:17px;line-height:1.8;}.ch-setsu span{display:inline-block;}
 .yu-ikitai li:not(.yu-mata){position:relative;}.yu-ikitai .yu-hazu{position:absolute;right:0;bottom:8px;width:88px;min-height:44px;padding:0;border:0;background:none;color:#403d3a;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:5px;cursor:pointer;}

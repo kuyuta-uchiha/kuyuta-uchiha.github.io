@@ -288,7 +288,7 @@ def build(yz):
         if g and not ga:
             return f'<a class="art-item s" href="{href}"><p class="art-item-title">{oru(mato(title))}</p><div class="yoko">{d}{g}</div></a>'
         return f'<a class="art-item{" e" if g else ""}" href="{href}"><p class="art-item-title">{oru(mato(title))}</p>{d}{g}</a>'
-    h2 = lambda t: f'<h2 style="font-size:22px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
+    h2 = lambda t: f'<h2 style="font-size:24px;font-weight:500;letter-spacing:2px;margin-bottom:4px;">{t}</h2>'
     sens = "".join(item(f"{it['slug']}.html", "泉質を知る", f"{it['name']}とは", it["desc"], True) for it in items)
     slugs = {it["slug"] + ".html" for it in items} | {"index.html", "yu-no-iro.html"}   # 湯の色あそびは、いちばん上に大きな入口がある
     rest = kurabe = shikumi = erabu = ""

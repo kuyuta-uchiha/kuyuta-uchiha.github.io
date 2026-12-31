@@ -739,3 +739,5 @@ html body .art-cta-btns>a[href*="a8.net"]{flex:none;min-width:0;min-height:58px;
 html body .art-cta-btns>a[href*="a8.net"]+a[href*="a8.net"]{border-top:1px solid rgba(28,16,8,.45);}
 /* 温泉地ページの質問の題: 長い題が、右はしの「＋」に重ならないように（2026-12-30。上の padding-right:0 が tabi.css の余白を消していた） */
 html body .tb-d .faq-section>details>summary{padding-right:48px;}
+/* 黒いボタンは横いっぱい（2026-12-31 統一）。「あそんでみる」だけ短かった */
+html body .tm-iri>.tm-iri-b{width:100%;max-width:340px;}
