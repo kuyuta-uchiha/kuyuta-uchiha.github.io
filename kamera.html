@@ -155,6 +155,8 @@
   /* 長門湯本のカメラは、朝7時から夜10時まで */
   const L=[...document.querySelectorAll((yoru?'#kmYoru':'#kmHiru')+' li[data-e]')].filter(l=>(!/nagato-yumoto/.test(l.innerHTML)||(ji>=7&&ji<22))&&(!/asahidake/.test(l.innerHTML)||[8,9].includes(new Date().getMonth()))),l=L[hi%L.length],a=l.querySelector('.km-a');
   $('kmE').src=l.querySelector('.km-n').getAttribute('href').replace(/^/,'img/hero-sp/').replace('.html','.webp');
+  /* 上の絵と同じ絵は、下の一覧では出さない（同じ絵が1ページに2回出ないように。2027-01-01） */
+  document.querySelectorAll('.km-e img').forEach(g=>{if(g.getAttribute('src')===$('kmE').getAttribute('src'))g.closest('.km-e').style.display='none';});
   $('kmS').textContent=yoru?'今夜、のぞくなら':'いま、のぞくなら';
   $('kmN').innerHTML=l.querySelector('.km-n').textContent;
   $('kmP').innerHTML='<span class="km-ku">見えるのは、</span>'+l.querySelector('.km-m').innerHTML.replace(/<\/span>$/,'です。</span>');

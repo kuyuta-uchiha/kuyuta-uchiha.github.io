@@ -388,11 +388,11 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
 .eizo{position:relative;display:flex;align-items:center;justify-content:center;height:420px;margin:0 calc(-1*var(--yoko)) 64px;overflow:hidden;background:#fff;}.eizo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:grayscale(.3);}@media(max-width:800px){.eizo{height:270px;margin-bottom:48px;}}
 /* 2027-01-01 トップは、題も中身もまん中にそろえる（行が並ぶ一覧だけ、柱の中で左） */
 .futari-iri,.futari-iri~details>summary,.jmap-moto,#shindan .qn,#shindan .qt,#today .ittou,#today .nokoshi,#today .kq,#kisetsu,#asobi .tm-iri,#types .sec-lead{text-align:center!important;}#kisetsu ul{text-align:left;}#today .ittou-1paku,.sagasu-hoka,#asobi .tm-iri>*{margin-left:auto!important;margin-right:auto!important;}#asobi .tm-iri{align-items:center!important;}#map-teaser .sec-head,#types .sec-head,#articles .sec-head{justify-content:center!important;}#articles .art-in{max-width:800px;}.futari-iri{justify-content:center;}#today #kq::before{content:none!important;}@media(max-width:800px){.jmap-panel-hint{text-align:center;}}#types .shitsu-men>a.kan-more{display:flex;width:auto;max-width:361px;margin-left:auto;margin-right:auto;}
-#shindan .tobira{padding-top:120px;margin-bottom:40px;}#shindan:has(.res.show) .tobira{display:none;}#shindan:has(.res.show){padding-top:28px!important;}
+#shindan .tobira{padding-top:120px;margin-bottom:40px;}.shindan-ato{padding-bottom:150px!important;}#shindan:has(.res.show) .tobira{display:none;}#shindan:has(.res.show){padding-top:28px!important;}
 #kisetsu h3,#asobi .tm-iri-t{display:none;}.kisetsu ul>li,.kisetsu ul>li>a{min-width:0;}#types .sen-in{max-width:none;}#types .sen-in>:not(.tobira){max-width:1100px;margin-left:auto;margin-right:auto;}#asobi{margin-top:0;margin-bottom:160px;}
 #map-teaser .sec-head,#types .sec-head,#articles .sec-head{justify-content:flex-end;}
 #today .ittou,#today .kq{background:none!important;padding-left:0!important;padding-right:0!important;padding-top:0!important;}
-@media(max-width:800px){#shindan,#today,#shumatsu,#map-teaser,#types,#articles{--yoko:6vw;}.tobira{padding-top:112px;margin-bottom:40px;}#today,#shumatsu,#map-teaser,#articles{padding-bottom:112px!important;}#today{padding-bottom:56px!important;}#types .sen-in>div.shitsu-men{padding-bottom:112px;}#asobi{margin-bottom:112px;}.tobira h2{font-size:30px;}#shindan .tobira{padding-top:88px;margin-bottom:28px;}}
+@media(max-width:800px){#shindan,#today,#shumatsu,#map-teaser,#types,#articles{--yoko:6vw;}.tobira{padding-top:112px;margin-bottom:40px;}#today,#shumatsu,#map-teaser,#articles{padding-bottom:112px!important;}#today{padding-bottom:56px!important;}#types .sen-in>div.shitsu-men{padding-bottom:112px;}#asobi{margin-bottom:112px;}.tobira h2{font-size:30px;}#shindan .tobira{padding-top:88px;margin-bottom:28px;}.shindan-ato{padding-bottom:102px!important;}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBK9D4LMJ1"></script>
@@ -586,7 +586,7 @@ footer{background:var(--ink);padding:40px 24px;border-top:1.5px solid rgba(244,2
   <div id="ipAto"></div>
 </section>
 
-<section style="background:#fff;padding:44px 6vw 40px;">
+<section class="shindan-ato" style="background:#fff;padding:44px 6vw 40px;">
   <!-- ふたりの診断の入口（2026-12-28）。診断の質問と結果の画面は変えない -->
   <p class="futari-iri"><span>だれかと行くなら、</span><a href="futari.html">ふたりの温泉診断　→</a></p>
   <details style="max-width:800px;margin:0 auto;">

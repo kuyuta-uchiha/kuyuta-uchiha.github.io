@@ -741,3 +741,5 @@ html body .art-cta-btns>a[href*="a8.net"]+a[href*="a8.net"]{border-top:1px solid
 html body .tb-d .faq-section>details>summary{padding-right:48px;}
 /* 黒いボタンは横いっぱい（2026-12-31 統一）。「あそんでみる」だけ短かった */
 html body .tm-iri>.tm-iri-b{width:100%;max-width:340px;}
+/* 題の帯の下に線は引かない（どのページも、平らな白磁の帯だけ。2027-01-01 統一の見直し） */
+html body .art-hero,html body .fq-hero,html body .page-hero{border-bottom:0;}

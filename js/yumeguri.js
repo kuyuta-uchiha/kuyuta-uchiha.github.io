@@ -47,10 +47,12 @@ if(box){
 /* 温泉地のページは長いので、下へ進んだあと上へ戻し始めたら、右下に「行き方と宿」を出す（一覧の「えらび直す」と同じ動き。読んでいる文にかぶらない） */
 (function(){var i=document.getElementById('iki'),k=document.querySelector('.tb-kibun');if(!i||!k||!window.IntersectionObserver)return;
   /* 止まって読みはじめたら、4秒で引っこむ */
-  var a=document.createElement('a'),mie=false,agari=false,y0=scrollY,tm=0,e=function(){a.hidden=mie||!agari||k.getBoundingClientRect().bottom>0;};
+  var a=document.createElement('a'),mie=false,fm=false,agari=false,y0=scrollY,tm=0,ft=document.querySelector('footer'),e=function(){a.hidden=mie||fm||!agari||k.getBoundingClientRect().bottom>0;};
   a.className='yz-ue';a.href='#iki';a.textContent='行き方と宿';a.hidden=true;document.body.appendChild(a);
   addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-y0)<12)return;agari=y<y0;y0=y;e();clearTimeout(tm);tm=setTimeout(function(){if(document.activeElement!==a){agari=false;e();}},4000);},{passive:true});
   new IntersectionObserver(function(x){mie=x[0].isIntersecting;e();}).observe(i);
+  /* いちばん下のフッターが見えている間は出さない（黒い地の上に白い札が残らないように） */
+  if(ft)new IntersectionObserver(function(x){fm=x[0].isIntersecting;e();}).observe(ft);
   a.addEventListener('click',function(){if(window.gtag)gtag('event','ue_iki');});
 })();
 
