@@ -52,3 +52,5 @@
 .yu-mihon .yu-han{border:2px dashed #1c1008;opacity:.6;transform:none;}.yu-mihon .yu-han i{display:none;}
 @media(min-width:801px){.ch{--w:clamp(260px,calc((100vh - 235px)/1.74),360px);padding-top:36px;}.ch-nav{width:360px;}}
 @media(prefers-reduced-motion:reduce){.ch-ue.mekuru,.ch-ue.modosu,.ch-in.osu{animation-duration:.01s;}}
+/* 入った湯のページの下に出る「このはんこを消す」（2026-12-31 本人「消し方がわからん」） */
+.ch-kesu{margin:6px auto 0;text-align:center;}.ch-kesu button{min-height:44px;padding:0 8px;border:0;background:none;color:#403d3a;font:400 15px/1.5 'Zen Maru Gothic',sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer;}.ch-kesu button[hidden]{display:none;}.ch-kesu:has(button[hidden]){display:none;}

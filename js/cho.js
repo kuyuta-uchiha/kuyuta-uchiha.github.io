@@ -21,7 +21,7 @@ var kaku=function(p){var y=p.u&&mi(p.u),e=y?'<img class="ch-e" src="img/hero-sp/
   return '<div class="ch-p ch-yu">'+e+na+'<label class="ch-hi'+(h?'':' nashi')+'">'+(hizuke(h)||'日付を書く')+'<input type="date" max="'+kyou()+'" value="'+(h||'')+'" aria-label="'+y[1]+'に入った日"></label><span class="ch-in" style="background-image:url(img/kei/h-onsen-'+p.u+'.svg)"></span><p class="ch-kaku" aria-hidden="true">入湯</p></div>';};
 var hameru=function(p,k){var d=document.createElement('div');d.innerHTML=kaku(p);var x=d.firstChild;x.classList.add(k);hon.appendChild(x);return x;};
 var shirase=function(){var p=P[i],n=P.filter(function(x){return x.t==='yu';}).length,y=p.u&&mi(p.u);
-  $('chMae').disabled=i===0;$('chTsugi').disabled=i===P.length-1;$('chTsugi').textContent=i?'めくる':'ひらく';$('chMae').textContent=i===1?'とじる':'もどる';$('chIro').hidden=i!==0;$('chSetsu').hidden=i!==0||n>0;
+  $('chMae').disabled=i===0;$('chTsugi').disabled=i===P.length-1;$('chTsugi').textContent=i?'めくる':'ひらく';$('chMae').textContent=i===1?'とじる':'もどる';$('chIro').hidden=i!==0;$('chSetsu').hidden=i!==0||n>0;$('chKesu').hidden=p.t!=='yu';
   $('chIma').innerHTML=p.t==='hyo'?(n?'<b>'+n+'</b>湯':''):p.t==='yu'?i+'／'+n:p.t==='mada'?(p.s?'この季節の湯':'行ってみたい湯'):'';
   $('chYomi').textContent=p.t==='hyo'?'表紙':y?y[1]+'のページ':'白いページ';};
 var egaku=function(){hon.querySelectorAll('.ch-p').forEach(function(x){x.remove();});ue=hameru(P[i],'ch-ue');shirase();
@@ -45,6 +45,12 @@ hon.addEventListener('click',function(e){var p=P[i];
   var d=e.target.closest('.ch-hi');if(d){var n=d.querySelector('input');try{if(n.showPicker)n.showPicker();}catch(x){}return;}
   if(e.target.closest('a,button'))return;var r=hon.getBoundingClientRect();iku(i===0||e.clientX-r.left>r.width*.4?1:-1);});
 hon.addEventListener('change',function(e){if(e.target.type!=='date')return;var u=P[i].u,v=e.target.value;C.hiKaku(u,v&&v<=kyou()?v:'');hiraku(u);});
+/* 入った湯のはんこを消す。押しまちがえたときのために、戻すボタンを出す */
+$('chKesu').onclick=function(){var p=P[i];if(!p||p.t!=='yu')return;var u=p.u,y=mi(u),h=C.hi()[u]||'';
+  if(!C.save(C.load().filter(function(x){return x!==u;}))){$('chMsg').textContent='このブラウザでは、記録を変えられませんでした。';return;}
+  C.hiKaku(u,'');C.kazoe('hanko_kesu');C.chomen();if(!hiraku(u)){narabe();i=Math.min(i,P.length-1);egaku();}
+  var m=$('chMsg'),b=document.createElement('button');m.textContent=y[1]+'のはんこを消しました。';b.type='button';b.textContent='戻す';m.appendChild(b);
+  b.onclick=function(){var a=C.load();if(a.indexOf(u)<0)a.push(u);C.save(a);C.hiKaku(u,h);C.chomen();hiraku(u);m.textContent='';};};
 /* 表紙の色 */
 var iro=function(k){if(!IRO[k])k='kon';ne.dataset.iro=k;ne.style.setProperty('--hy',IRO[k][1]);[].forEach.call($('chIro').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k);});};
 Object.keys(IRO).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label','表紙を'+IRO[k][0]+'にする');b.innerHTML='<i style="background:'+IRO[k][1]+'"></i>';
