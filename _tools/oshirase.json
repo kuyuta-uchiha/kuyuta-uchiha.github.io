@@ -2,6 +2,11 @@
  "note": "お知らせ（news）と、トップの記事欄（articles。上から3本）。ここを直して yz.py build。ページには手で書かない",
  "news": [
   {
+   "date": "2027-01-01",
+   "title": "入湯税のしくみと、町ごとの金額の記事を足しました",
+   "url": "articles/nyutozei-toha.html"
+  },
+  {
    "date": "2026-12-31",
    "title": "美肌の湯のしくみと、肌ざわりで選ぶ温泉地の記事を足しました",
    "url": "articles/bihada-no-yu.html"
@@ -103,6 +108,12 @@
   }
  ],
  "articles": [
+  {
+   "date": "2027-01-01",
+   "tag": "旅のしたく",
+   "title": "入湯税とは？いくら・なぜ払うか",
+   "url": "articles/nyutozei-toha.html"
+  },
   {
    "date": "2026-12-31",
    "tag": "温泉地をえらぶ",

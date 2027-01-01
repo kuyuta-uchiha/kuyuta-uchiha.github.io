@@ -17,7 +17,7 @@ HIKAE = "_tools/og_card.json"
 # 記事のカード: 小さい見出し・大きい題
 KIJI = {"yukata-kikata": ["温泉の作法", "浴衣の着方"], "nyuyoku-manner": ["温泉の作法", "入浴マナー"],
         "toji-toha": ["温泉文化", "湯治とは"], "hiyu-toha": ["温泉文化", "秘湯とは"],
-        "toji-yuzuyu": ["温泉文化", "ゆず湯の由来"], "onsen-sento-chigai": ["湯のしくみ", "温泉と銭湯の違い"],
+        "toji-yuzuyu": ["温泉文化", "ゆず湯の由来"], "onsen-sento-chigai": ["湯のしくみ", "温泉と銭湯の違い"], "nyutozei-toha": ["旅のしたく", "入湯税とは"],
         "hakudaku-riyu": ["湯のしくみ", "白い湯のひみつ"], "ph-toha": ["湯のしくみ", "pHって何？"],
         "senshitsu-kankaku": ["湯のしくみ", "感触で知る泉質"], "yu-no-iro": ["遊ぶ", "湯の色あそび"], "nigoriyu": ["湯の色で選ぶ", "にごり湯の温泉地"], "tokyo-2jikan": ["時間で選ぶ", "東京から2時間の湯"], "fuyu-onsen": ["季節で選ぶ", "冬に行きたい温泉"], "hitori-onsen": ["ひとりで選ぶ", "ひとり旅の温泉"],
         "kusatsu-manza-chigai": ["くらべる", "草津と万座"], "kusatsu-ikaho-chigai": ["くらべる", "草津と伊香保"],

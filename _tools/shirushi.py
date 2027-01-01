@@ -217,6 +217,7 @@ FUYU = {
 
 # 読みものの丸（k-*）
 KIJI = {
+    "nyutozei-toha": lambda: yuge((160, 200, 240), 78, 64) + C(200, 236, 84, AKARI) + C(200, 236, 60, W) + C(200, 236, 46, AKARI),
     "bihada-no-yu": lambda: F(SHIZUKU, AO) + S("M146 232Q150 272 186 284", 12, W) + hoshi(286, 128, 40, AKARI) + hoshi(106, 142, 24, AKARI),
     "bihada-yama": lambda: F("M70 300L150 142L204 236L250 172L330 300Z", MIDORI) + yuge((206, 250), 74, 70),
     "bihada-shinkansen": lambda: F("M330 132V250H96Q70 250 78 228Q104 158 202 136Q214 132 232 132Z", KOORI) + F("M150 184Q176 162 212 156V184Z", SUMI) + R(236, 158, 34, 28, W, 6) + R(284, 158, 34, 28, W, 6) + S("M86 222H330", 12, AO, ' style="stroke-linecap:butt"') + S("M76 284H324", 13, SUMI),

@@ -48,7 +48,7 @@ def check(yz, it):
         errs.append("faq は3問以上")
     if len(it["refs"]) < 4 or not all(u.startswith("http") for _, u in it["refs"]):
         errs.append("refs は4件以上、URLつき")
-    if any(len(r) != 3 for r in it["table"]):
+    if any(len(r) != 3 for r in it["table"]) or any(len(r) not in (2, 3) for s in it["sections"] for r in s.get("hyou", [])[1:]):
         errs.append("table は [項目, A, B] の3列")
     return errs
 
@@ -68,10 +68,17 @@ def article(yz, it, tpl):
     iku = f'    <div class="hikaku-iku">\n{iku}    </div>\n' if iku else ""
     table = ('  <section class="art-section">\n    <h2 class="art-h2">早見表</h2>\n' + hyou(it["table"][:kiri])
              + (f'    <details class="sen-hoka hyou-ato"><summary>場所とお湯のことも、くらべる</summary>\n{hyou(it["table"][kiri:])}    </details>\n' if it["table"][kiri:] else "") +
-             f'    <p class="art-small">{rich(it["table_note"])}</p>\n' + iku + "  </section>")
+             (f'    <p class="art-small">{rich(it["table_note"])}</p>\n' if it["table_note"] else "") + iku + "  </section>")
     secs, motto = [], []
     for s in it.get("mae", []) + it["sections"]:
         body = P(s["p"])
+        if s.get("hyou"):   # 節の中の小さな表（町ごとの金額など）。1行めが見出し。2列か3列
+            hd, *rows = s["hyou"]
+            body += ('\n    <table class="art-table art-table-3" role="table">\n' + ('      <thead role="rowgroup"><tr role="row">' + "".join(f'<th role="columnheader">{e(x)}</th>' for x in hd) + "</tr></thead>\n" if hd else "")   # 見出しの行が空なら、見出しなし
+                     + '      <tbody role="rowgroup">\n' + "\n".join(f'        <tr role="row"><td role="rowheader">{rich(r[0])}</td>' + "".join(f'<td role="cell">{masu(x)}</td>' for x in r[1:]) + "</tr>" for r in rows)
+                     + "\n      </tbody>\n    </table>")
+            if s.get("hyou_note"):
+                body += f'\n    <p class="art-small">{rich(s["hyou_note"])}</p>'
         if s.get("note"):
             body += f'\n    <div class="art-note">{rich(s["note"])}</div>'
         if s.get("after"):
@@ -107,12 +114,13 @@ def article(yz, it, tpl):
     booking = f'<a href="{e(JALAN)}" {sp}>じゃらん</a><a href="{e(RAKUTEN)}" {sp}>楽天トラベル</a>'
     if it["a"].get("url"):   # 温泉地をくらべる記事は、それぞれの町の宿の欄へ送る（予約サイト3つと、公式の宿の案内がある）
         booking = "".join(f'<a href="../{e(x["url"])}#yado">{e(x["name"])}の宿をさがす</a>' for x in (it["a"], it["b"]))
-    head = f"{a}と{b}の違い——{it['title_feat']}"
+    name = it.get("name", f"{a}と{b}の違い")   # パンくずと大きな見出し。「〜とは」の記事は name と title を書く
+    head = it.get("title") or f"{a}と{b}の違い——{it['title_feat']}"
     url = f"{yz.BASE_URL}articles/{it['slug']}.html"
     iso = "-".join(f"{int(x):02d}" for x in re.findall(r"\d+", it["checked"]))
     ld = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
     rep = {
-        "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "a": e(a), "b": e(b), "catch": e(it["catch"]),
+        "title": e(head + " | ゆずかん"), "desc": e(it["desc"]), "slug": it["slug"], "name": e(name), "catch": e(it["catch"]),
         "lead": e(it["lead"]), "content": content, "related": related, "booking": booking,
         # 町の決まっていない記事では、予約サイトのトップで迷わないよう、さがし方と、町を決める道を添える
         "cta_sub": "" if it["a"].get("url") else ('    <p class="art-cta-mada"><span class="nwx">町が決まっていないなら</span><a href="../index.html#shindan">5つの質問でさがす</a></p>\n'
@@ -128,7 +136,7 @@ def article(yz, it, tpl):
         "ld_bread": ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "トップ", "item": yz.BASE_URL},
             {"@type": "ListItem", "position": 2, "name": "読みもの", "item": yz.BASE_URL + "articles/"},
-            {"@type": "ListItem", "position": 3, "name": f"{a}と{b}の違い", "item": url}]}),
+            {"@type": "ListItem", "position": 3, "name": name, "item": url}]}),
         "ld_faq": ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in it["faq"]]}),
     }
