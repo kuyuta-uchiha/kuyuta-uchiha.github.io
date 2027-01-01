@@ -1,189 +1,217 @@
-# ゆずかんの点検 2027-01-01
+# ゆずかんの点検 2027-01-02
 
-- 見たページ: 157（全ページ）
-- 見た出典: なし（週に1回。前に開いたのは 2026-12-26）
-- 前回の点検: 2026-12-31
-- 機械の検査: lint: 158 ページ / エラー 0 / 注意 1
-- みんなの旅: 1周め・8か所め・朝6時から0回
+- 見たページ: 158（全ページ）
+- 見た出典: 1464本（うち、機械からは見られないもの 42本）
+- 前回の点検: 2027-01-01
+- 機械の検査: lint: 159 ページ / エラー 0 / 注意 1
+- みんなの旅: 1周め・10か所め・朝6時から0回
 - 安全の見回り: 問題なし
 
 ## 秘密の値が混じっているページ: 0件
 
-## 開けない出典: 0件
+## 開けない出典: 9件
+404・410・住所なしは、読者も開けない。
+- 404 https://www.city.ureshino.lg.jp/kanko/（onsen-ureshino.html）
+- 404 https://www.city.ureshino.lg.jp/kanko/map.html（onsen-ureshino.html）
+- 404 https://www.city.ureshino.lg.jp/sangyo/keikaku/_32538.html（onsen-ureshino.html）
+- 404 https://www.hitou.or.jp/provider/654（onsen-sukawa.html）
+- 404 https://www.hitou.or.jp/provider/671（onsen-naruko.html）
+- 404 https://www.hitou.or.jp/provider/723（onsen-iya.html）
+- 404 https://www.hitou.or.jp/provider/739（onsen-namerikawa.html）
+- 404 https://www.hitou.or.jp/provider/detail?providerId=723（onsen-iya.html）
+- 404 https://www.hitou.or.jp/provider/detail?providerId=739（onsen-namerikawa.html）
 
 ## 出典から消えた数字: 0件
 
 ## ページどうしの食いちがい: 0件
 
-## 言いすぎかもしれない文: 47件
+## 言いすぎかもしれない文: 2件
 引っかかった言葉を [ ] に入れた。だめとは限らない。読んで決める。
-- articles/bihada-no-yu.html: [美肌] 美肌の湯は、なぜすべすべ？ しくみと、肌で選ぶ温泉9か所 | ゆずかん
-- articles/bihada-no-yu.html: [美肌] 「美肌の湯」は、泉質の名前ではなく、呼び名です。
-- articles/bihada-no-yu.html: [美肌] 日本三大美肌の湯は、どこ？
-- articles/bihada-no-yu.html: [美肌] 日本三大美肌の湯
-- articles/bihada-no-yu.html: [美肌] 美肌の湯とは、どんな泉質ですか？
-- articles/index.html: [美肌] 美肌の湯は、なぜすべすべ？ しくみと、肌で選ぶ温泉9か所
-- articles/kusatsu-manza-chigai.html: [日本一] 草津は「自然湧出量日本一」とうたわれ、「泉質主義」が根拠に挙げているのは、日本温泉協会による1995年の統計です。
-- articles/kusatsu-manza-chigai.html: [日本一] 万座の湯は、「日本一ともいわれる高濃度の硫黄泉」とも、「日本屈指の硫黄含有量」「日本有数の硫黄含有量」ともいわれます。
-- articles/toji-toha.html: [効果] 「転地効果」など、温泉地全体での療養の効果は、まだ十分に把握できていません。
-- index.html: [美肌] 2026.12.31美肌の湯は、なぜすべすべ？2026.12.31靴をぬいで、足湯のある町へ2026.12.30日帰りで入れる貸切風呂・家族風呂の温泉20か所
-- news.html: [美肌] 2026.12.31美肌の湯のしくみと、肌ざわりで選ぶ温泉地の記事を足しました2026.12.31足湯のある町10か所の記事を足しました2026.12.30日帰りで貸切のお風呂に入れる温泉地を、20か所集めた記事を足しました2026.12.28有馬と城崎をくらべる記事を足しました2026.12.28海をながめて過ごせる温泉地を、7か所集めた記事を足しました2026.12.271人で泊まれる宿のある温泉地を
-- onsen-atami.html: [美肌] あわせて読む: 湯治とは ／ 東京から2時間の温泉 ／ 冬に行きたい温泉 ／ 美肌の湯 ／ 海が見える湯 ／ 日帰りの貸切風呂
-- onsen-beppu.html: [日本一] 源泉の数も、湧き出す湯の量も、「日本一」とうたわれています。
-- onsen-beppu.html: [日本最古] 血の池地獄は、「日本最古の天然地獄」といわれます。
-- onsen-dogo.html: [日本最古] 道後温泉は「日本最古といわれる温泉」で、いくつもの言い伝えがあります。
-- onsen-dogo.html: [日本最古] 「約3000年の歴史を誇り、日本最古といわれる」温泉です。
-- onsen-gero.html: [効果] つるつるした肌ざわりは、アルカリ性特有の石けん効果によるものといわれます。
-- onsen-gero.html: [美肌] あわせて読む: 冬に行きたい温泉 ／ 美肌の湯 ／ 日帰りの貸切風呂
-- onsen-kinugawa.html: [美肌] あわせて読む: 東京から2時間の温泉 ／ 美肌の湯
-- onsen-kusatsu.html: [日本一] 自然に湧き出す湯の量は毎分32,300リットル以上で、「自然湧出量日本一」とうたわれています。
-- onsen-manza.html: [日本一] 「日本一ともいわれる高濃度の硫黄泉」「日本屈指の硫黄含有量」とうたわれています。
-- onsen-nakanosawa.html: [日本一] 「単一の自然湧出量では、日本一級の湧出量」といわれます。
-- onsen-nakanosawa.html: [日本一] 沼尻元湯は、「単一の自然湧出量では、日本一級の湧出量（毎分13,400リットル）」といわれます。
-- onsen-namari.html: [日本一] 床の岩盤から湯が直接湧くため、入浴者は深さ約125cmの浴槽に立ったまま浸かる——「日本一深い天然自噴岩風呂」とうたわれる湯です。
-- onsen-namari.html: [日本一] 「日本一深い天然自噴岩風呂」とうたわれています。
-- onsen-obama.html: [日本一] 「熱量は日本一」とうたわれています（源泉の温度を100度とする案内もあります）。
-- onsen-obama.html: [日本一] 「日本一長い足湯」といわれます。
-- onsen-obama.html: [日本一] 町には30か所の源泉があり、「熱量は日本一」とうたわれています。
-- onsen-obama.html: [美肌] あわせて読む: 湯治とは ／ 美肌の湯 ／ 足湯のある町 ／ 海が見える湯 ／ 日帰りの貸切風呂
-- onsen-ryujin.html: [美肌] あわせて読む: 湯治とは ／ 美肌の湯
-- onsen-shikotsu.html: [日本一] 周囲は約40.3キロメートルで、水質が、11年つづけて日本一に選ばれたこともあります。
-- onsen-shikotsu.html: [美肌] あわせて読む: 美肌の湯
-- onsen-shima.html: [日本最古] 日本最古の湯宿建築といわれます。
-- onsen-shima.html: [日本最古] 日本最古の湯宿建築といわれているよ
-- onsen-shima.html: [日本最古] 「日本最古の木造湯宿建築」といわれます。
-- onsen-sujiyu.html: [日本一] 「日本一のうたせ湯」の異名があります。
-- onsen-sujiyu.html: [日本一] 筋湯温泉は、昔から「日本一のうたせ湯」といわれます。
-- onsen-tamagawa.html: [日本一] 「日本一の強酸性」といわれ、一か所から毎分9千リットルという湧出量も「日本一」とうたわれています。
-- onsen-tamagawa.html: [日本一] 源泉の大噴の湯はpH1.2で、「日本一の強酸性」とうたわれています。
-- onsen-tamagawa.html: [日本一] 一か所から毎分9千リットルが湧き、「日本一」とうたわれています。
-- onsen-totsukawa.html: [日本一] 村としては日本一の広さといわれます。
-- onsen-totsukawa.html: [日本一] このバスは、高速道路を使わない路線では日本一の長さといわれます。
-- onsen-ureshino.html: [美肌] 島根の斐乃上温泉、栃木の喜連川温泉とならぶ「日本三大美肌の湯」のひとつといわれます。
-- onsen-ureshino.html: [美肌] あわせて読む: 温泉と銭湯の違い ／ 美肌の湯 ／ 日帰りの貸切風呂
-- onsen-yamaga.html: [美肌] あわせて読む: 源泉掛け流しとは ／ 温泉と銭湯の違い ／ 美肌の湯 ／ 日帰りの貸切風呂
-- onsen-yuda.html: [美肌] あわせて読む: 源泉掛け流しとは ／ ひとりで行きたい温泉 ／ 美肌の湯 ／ 足湯のある町
-- onsen-yudanaka.html: [効き] 650年ごろの発見と伝わり、若さを保ちたいと願う人びとが集まったといわれます（効き目を約束するものではありません）。
+- index.html: [美肌] 2027.01.01入湯税とは？いくら・なぜ払うか2026.12.31美肌の湯は、なぜすべすべ？2026.12.31靴をぬいで、足湯のある町へ
+- news.html: [美肌] 2027.01.01入湯税のしくみと、町ごとの金額の記事を足しました2026.12.31美肌の湯のしくみと、肌ざわりで選ぶ温泉地の記事を足しました2026.12.31足湯のある町10か所の記事を足しました2026.12.30日帰りで貸切のお風呂に入れる温泉地を、20か所集めた記事を足しました2026.12.28有馬と城崎をくらべる記事を足しました2026.12.28海をながめて過ごせる温泉地を、7か所集め
 
-## 前回から変わった文: 1090件
-- articles/ashiyu-no-machi.html: 足湯のある温泉の町10か所——靴をぬいで、ひと休み | ゆずかん
-- articles/beppu-yufuin-chigai.html: そのうち7種類が市内で確認されています。
-- articles/beppu-yufuin-chigai.html: 全体的に、アルカリ性や弱アルカリ性の単純温泉が多い所です。
-- articles/beppu-yufuin-chigai.html: 場所によっては塩化物泉などもあり、時間がたつと青や白ににごる湯もあります。
-- articles/beppu-yufuin-chigai.html: 昭和30〜40年代の別府では、多くの施設が建てられていました。
-- articles/beppu-yufuin-chigai.html: 温泉は「由布院温泉」、まわりの温泉も含めた全体は「湯布院温泉郷」と書き分けられます。
-- articles/bihada-no-yu.html: お肌に、ごほうびの湯。
-- articles/bihada-no-yu.html: すべすべになるわけを知って、町を選びます。
-- articles/bihada-no-yu.html: つるつるの手ざわりを、試したい日。
-- articles/bihada-no-yu.html: 母と、おいしいものも楽しみたい日。
-- articles/bihada-no-yu.html: 湯上がりまで、ぽかぽかでいたい日。
-- articles/bihada-no-yu.html: なぜすべすべになるのかがわかると、自分の肌に合う町を選びやすくなります。
-- articles/bihada-no-yu.html: なぜ、お湯ですべすべに？
-- articles/bihada-no-yu.html: すべすべや、ぽかぽかのわけは、おもに4つあります。
-- articles/bihada-no-yu.html: はじめの3つは、お湯の成分によって変わります。
-- articles/bihada-no-yu.html: 皮脂が、落ちやすくなる
-- articles/bihada-no-yu.html: 重曹をふくむ湯は、皮脂を浮かせて、落としやすくするといわれます。
-- articles/bihada-no-yu.html: アルカリ性の湯がつるつるするのも、せっけんに似た働きのためといわれます。
-- articles/bihada-no-yu.html: 角質が、やわらかくなる
-- articles/bihada-no-yu.html: 角質は、肌のいちばん外側です。
-- articles/bihada-no-yu.html: 重曹をふくむ湯には、ここをやわらかくする働きがあるとされています。
-- articles/bihada-no-yu.html: 塩分が、湯冷めをふせぐ
-- articles/bihada-no-yu.html: 塩をふくむ湯に入ると、肌に塩分が付いて、体の温かさが続きやすくなります。
-- articles/bihada-no-yu.html: すべすべというより、湯上がりの心地よさにつながります。
-- articles/bihada-no-yu.html: 肌が、水をふくむ
-- articles/bihada-no-yu.html: お湯につかると、肌の水分は増えます。
-- articles/bihada-no-yu.html: でも、上がると早めに減っていきます。
-- articles/bihada-no-yu.html: 40度のお湯で20〜40代の女性14人の腕を調べた研究では、15分後に入る前と同じくらいに戻り、30分後には、入る前より減っていました。
-- articles/bihada-no-yu.html: すべすべのわけとしてよく挙げられるのは、「落とす」と「やわらかくする」です。
-- articles/bihada-no-yu.html: 皮脂も落ちるので、そのままにすると乾きやすくなります。
-- articles/bihada-no-yu.html: 上がったら、10分のうちに保湿するのがこつです。
-- articles/bihada-no-yu.html: お湯が、肌そのものを作りかえるわけではありません。
-- articles/bihada-no-yu.html: 感じ方にも、個人差があります。
-- articles/bihada-no-yu.html: つるつる、すべすべの湯
-- articles/bihada-no-yu.html: アルカリ性の単純温泉がわく町です。
-- articles/bihada-no-yu.html: 刺激がおだやかで、はじめての人にも向いています。
-- articles/bihada-no-yu.html: 下呂温泉岐阜県石けんのような、とろり感。
-- articles/bihada-no-yu.html: 湯のあとは河原の足湯へ。
-- articles/bihada-no-yu.html: 日帰り湯の白鷺乃湯は大人470円、朝10時から
-- articles/bihada-no-yu.html: 山鹿温泉熊本県木造の「さくら湯」で、絹のような肌ざわりを。
-- articles/bihada-no-yu.html: さくら湯は、毎月第3水曜がお休み
-- articles/bihada-no-yu.html: 鬼怒川温泉栃木県特急でそのまま着く、なめらかな渓谷の湯。
-- articles/bihada-no-yu.html: 川下りの船は、冬はお休みです
-- articles/bihada-no-yu.html: 湯田温泉山口県白い狐の町の、肌になじむやわらかな湯。
-- articles/bihada-no-yu.html: 日帰り湯こんこんパークは大人800円、朝6時から
-- articles/bihada-no-yu.html: 「美人の湯」と呼ばれる、重曹の湯
-- articles/bihada-no-yu.html: 角質をやわらかくするとされる、炭酸水素塩泉の町です。
-- articles/bihada-no-yu.html: 嬉野温泉佐賀県絹のような湯のあとは、とろとろの温泉豆腐。
-- articles/bihada-no-yu.html: 公衆浴場シーボルトの湯は大人450円、朝6時から
-- articles/bihada-no-yu.html: 龍神温泉和歌山県紀州の殿様も通った、山あいの湯。
-- articles/bihada-no-yu.html: 冬の夜は、高野山からの道が通れません
-- articles/bihada-no-yu.html: 紀伊田辺駅から、バスで約1時間20分
-- articles/bihada-no-yu.html: 支笏湖温泉北海道冬もめったに凍らない湖のほとりで、重曹と塩の湯に。
-- articles/bihada-no-yu.html: 湖の氷のまつりは、冬だけのお楽しみ
-- articles/bihada-no-yu.html: 千歳駅から、バスで約45分
-- articles/bihada-no-yu.html: 湯上がりも、ぽかぽかの塩の湯
-- articles/bihada-no-yu.html: 塩分をふくみ、湯冷めしにくいといわれます。
-- articles/bihada-no-yu.html: 寒い季節や、冷えやすい人の旅に。
-- articles/bihada-no-yu.html: 熱海温泉静岡県東京から新幹線ですぐ。
-- articles/bihada-no-yu.html: 海の町で、芯から温まる。
-- articles/bihada-no-yu.html: 熱い湯もあります。
-- articles/bihada-no-yu.html: 入る前に手で確かめて
-- articles/bihada-no-yu.html: 小浜温泉長崎県塩をふくむ湯で温まる、海に沈む夕日の町です。
-- articles/bihada-no-yu.html: 湯けむりの上がる源泉には、さわらないで
-- articles/bihada-no-yu.html: よく似た呼び名が、2つあります。
-- articles/bihada-no-yu.html: 佐賀県の嬉野うれしの温泉、島根県の斐乃上ひのかみ温泉、栃木県の喜連川きつれがわ温泉。
-- articles/bihada-no-yu.html: 和歌山県の龍神りゅうじん温泉、群馬県の川中かわなか温泉、島根県の湯の川ゆのかわ温泉。
-- articles/bihada-no-yu.html: どちらも、国が決めた順位ではありません。
-- articles/bihada-no-yu.html: 6つとも、弱アルカリ性かアルカリ性の湯とされています。
-- articles/bihada-no-yu.html: 喜連川の湯は、硫黄をふくみます。
-- articles/bihada-no-yu.html: 肌が敏感な人は、入る前に泉質を確かめてください。
-- articles/bihada-no-yu.html: 肌に合わせて、入り方を変える
-- articles/bihada-no-yu.html: 同じ湯でも、肌や体の調子によって、合う入り方が違います。
-- articles/bihada-no-yu.html: 迷ったら、刺激のおだやかな単純温泉を。
-- articles/bihada-no-yu.html: 上の「つるつる、すべすべの湯」の4つの町がそうです。
-- articles/bihada-no-yu.html: 酸性泉と硫黄泉は、肌への刺激が強いので避けてください。
-- articles/bihada-no-yu.html: 気になるときは、入る前に医師に相談を。
-- articles/bihada-no-yu.html: 乾燥が気になってきた人
-- articles/bihada-no-yu.html: はじめは3〜10分で上がります。
-- articles/bihada-no-yu.html: 長くつかるより、上がったあとの保湿を早めに。
-- articles/bihada-no-yu.html: 化粧水やクリームは、脱衣所まで持っていくと安心です。
-- articles/bihada-no-yu.html: お母さんやおばあちゃんと行く人
-- articles/bihada-no-yu.html: 42度以上の熱い湯は、年配の人や、高血圧、心臓病、脳卒中の経験のある人は避けてください。
-- articles/bihada-no-yu.html: 年配で肌の乾燥が強い人は、酸性泉と硫黄泉も避けます。
-- articles/bihada-no-yu.html: 持病があるときは、先に医師に相談を。
-- articles/bihada-no-yu.html: 宿には、泉質と湯の温度を聞いておきましょう。
-- articles/bihada-no-yu.html: 決まった定義はありません。
-- articles/bihada-no-yu.html: そう呼ばれることが多いのは、アルカリ性の湯と、重曹をふくむ炭酸水素塩泉です。
-- articles/bihada-no-yu.html: 炭酸水素塩泉は、俗に「美人の湯」と呼ばれます。
-- articles/bihada-no-yu.html: 上がるとき、シャワーで流したほうがいいですか？
-- articles/bihada-no-yu.html: ふつうは流さず、タオルでふきとります。
-- articles/bihada-no-yu.html: 肌の敏感な人は、酸性泉と硫黄泉を避けてください。
-- articles/bihada-no-yu.html: 刺激の強い湯に入って肌が気になるときは、温水で流しましょう。
-- articles/bihada-no-yu.html: 長く入るほど、すべすべになりますか？
-- articles/bihada-no-yu.html: 長湯はおすすめできません。
-- articles/bihada-no-yu.html: はじめは3〜10分、慣れてきたら15〜20分までが目安です。
-- articles/bihada-no-yu.html: 上がったら水分をとり、早めに保湿してください。
-- articles/bihada-no-yu.html: 日帰りで入れる所はありますか？
-- articles/bihada-no-yu.html: 下呂の白鷺乃湯、山鹿のさくら湯、嬉野のシーボルトの湯、湯田のこんこんパークは、日帰りで入れます。
-- articles/bihada-no-yu.html: 休みの日はそれぞれ違うので、出かける前に公式の案内を見てください。
-- articles/enkabutsu-sen.html: 湯冷めしにくいといわれるのは、皮膚に付いた塩分が保温につながるためとされています。
-- articles/enkabutsu-sen.html: たとえば、静岡県の熱海温泉、石川県の片山津温泉が、塩化物泉です。
-- articles/enkabutsu-sen.html: 強塩泉は、近年の大深度掘削による油田塩水様地下水の採取に伴って、増えてきた泉質です。
-- articles/enkabutsu-sen.html: 温泉診断では、5つの質問から自分に合う泉質のタイプを調べられます。
-- articles/enkabutsu-sen.html: 皮膚に塩分が付くことが、保温につながるとされています。
-- articles/enkabutsu-sen.html: 飲用すると塩辛く、塩分が濃い場合やマグネシウムが多い場合は苦く感じられます。
-- articles/fuyu-onsen.html: 冬のおすすめ温泉15か所——雪あかり、かに、梅の咲く町 | ゆずかん
-- articles/gantetsu-sen.html: 空気に触れると、金色に変わります。
-- articles/gantetsu-sen.html: たとえば、兵庫県の有馬温泉が、含鉄泉です。
-- articles/gantetsu-sen.html: 総鉄イオン（鉄（Ⅱ）イオンと鉄（Ⅲ）イオンの合計）を20mg/kg以上含む温泉は、特殊成分を含む療養泉に分類されます。
-- articles/gantetsu-sen.html: 含鉄泉は、陰イオンによって炭酸水素塩型と硫酸塩型に分けられます。
-- articles/gantetsu-sen.html: 温泉診断では、5つの質問から自分に合う泉質のタイプを調べられます。
-- articles/gantetsu-sen.html: 湧出して空気に触れると鉄の酸化が進み、赤褐色になります。
-- articles/ganyouso-sen.html: 日本は、よう素の主要生産国でもあります。
-- articles/ganyouso-sen.html: たとえば、秋田県の強首温泉、東京都の前野原温泉が、含よう素泉です。
-- articles/ganyouso-sen.html: 甲状腺機能亢進症のある人は、飲む量によって、含よう素泉を飲むのを避ける場合（禁忌症）にあたるとされています。
-- articles/ganyouso-sen.html: 飲む前に、医師に相談してください。
-- articles/ganyouso-sen.html: よう化物イオンを10mg/kg以上含む温泉は、特殊成分を含む療養泉に分類されます。
-- articles/ganyouso-sen.html: たとえば「含よう素－ナトリウム－塩化物泉」です。
-- articles/ganyouso-sen.html: 温泉診断では、5つの質問から自分に合う泉質のタイプを調べられます。
-- ほか 970件
+## 前回から変わった文: 172件
+- articles/fuyu-onsen.html: 層雲峡温泉北海道河原に並ぶ氷の像が、夜は明かりに照らされます。
+- articles/fuyu-onsen.html: 蔵王温泉山形県冬の山で遊んだら、白くにごる湯へ。
+- articles/index.html: 入湯税とは？いくら・なぜ払うか、宿泊税との違い
+- articles/index.html: 宿の会計で見かける入湯税。
+- articles/index.html: 何のお金で、いくらかかるのでしょう。
+- articles/kashikiri-onsen.html: 何分くらい、入れますか？
+- articles/kashikiri-onsen.html: 町のページにのせた貸切風呂では、60分がいちばん多く、45分と50分がつづきます。
+- articles/kashikiri-onsen.html: 90分や120分の所もあります。
+- articles/kashikiri-onsen.html: 終わりの時間は、次の人の始まりの時間です。
+- articles/kashikiri-onsen.html: 着がえの分を見こんで、少し早めに上がると安心です。
+- articles/kashikiri-onsen.html: 何人まで、いっしょに入れますか？
+- articles/kashikiri-onsen.html: 上限は施設ごとに違います。
+- articles/kashikiri-onsen.html: 由布院のゆふいん泰葉は2人まで、武雄の殿様湯は5人までです。
+- articles/kashikiri-onsen.html: 年齢の決まりがある所もあります。
+- articles/kashikiri-onsen.html: 小さなお子さんと行くときは、予約のときに確かめてください。
+- articles/nyutozei-toha.html: 入湯税とは？いくら・なぜ払うか、宿泊税との違い | ゆずかん
+- articles/nyutozei-toha.html: 温泉に入ると、かかる税金。
+- articles/nyutozei-toha.html: 標準は、1人1日150円。
+- articles/nyutozei-toha.html: 金額も、かからない条件も、町によって違います。
+- articles/nyutozei-toha.html: 入湯税は、温泉に入った人が、その町に納める税金です。
+- articles/nyutozei-toha.html: 読み方は「にゅうとうぜい」。
+- articles/nyutozei-toha.html: 標準は1人1日150円。
+- articles/nyutozei-toha.html: 金額と、かからない条件は、町によって違います。
+- articles/nyutozei-toha.html: 宿泊料とは別の項目です。
+- articles/nyutozei-toha.html: 宿泊税のある町では、ふつう両方かかります。
+- articles/nyutozei-toha.html: 温泉のある市町村
+- articles/nyutozei-toha.html: 取り入れた自治体だけ
+- articles/nyutozei-toha.html: 標準は1人1日150円
+- articles/nyutozei-toha.html: 自治体ごとに違う
+- articles/nyutozei-toha.html: かかることがある
+- articles/nyutozei-toha.html: 宿や日帰りの施設
+- articles/nyutozei-toha.html: 入湯税とは、温泉のある町に納める税金
+- articles/nyutozei-toha.html: 入湯税は、温泉のある市町村が、温泉に入った人にかける税金です。
+- articles/nyutozei-toha.html: 標準の金額は、1人1日150円と法律で決まっています。
+- articles/nyutozei-toha.html: 払う相手は、宿や日帰りの施設です。
+- articles/nyutozei-toha.html: 料金といっしょに預かって、まとめて町に納めるしくみになっています。
+- articles/nyutozei-toha.html: だから、旅の人が役所へ行くことはありません。
+- articles/nyutozei-toha.html: なぜ払う？ 何に使われる？
+- articles/nyutozei-toha.html: 使いみちは、法律で決まっています。
+- articles/nyutozei-toha.html: ごみ処理などの環境と衛生の施設、源泉を守る施設、消防の施設、そして観光の振興です。
+- articles/nyutozei-toha.html: 湯けむりの町を、次に来る人のために保つお金。
+- articles/nyutozei-toha.html: そう思うと、会計の1行が少し違って見えます。
+- articles/nyutozei-toha.html: いくら？ 町ごとの金額
+- articles/nyutozei-toha.html: 150円は、あくまで標準です。
+- articles/nyutozei-toha.html: 町ごとに、違う金額を決めることができます。
+- articles/nyutozei-toha.html: 泊まる人と日帰りの人で、金額を分けている町もあります。
+- articles/nyutozei-toha.html: 下の表は、1人が1泊したときと、日帰りのときの金額です。
+- articles/nyutozei-toha.html: 宿泊料金が6,000円以下は100円、こえると150円
+- articles/nyutozei-toha.html: 宿泊料金が4,000円以下は100円、こえると250円
+- articles/nyutozei-toha.html: 料金の合計で決まる
+- articles/nyutozei-toha.html: 2027年1月1日に、それぞれの市と町の案内で確かめた金額です。
+- articles/nyutozei-toha.html: 草津町と由布市の宿泊料金は、消費税をのぞいた金額で見ます。
+- articles/nyutozei-toha.html: 由布市の日帰りは、利用料金が400円以上のときの金額です。
+- articles/nyutozei-toha.html: 別府市は、宿泊と飲食の合計が6,001円から50,000円なら250円です。
+- articles/nyutozei-toha.html: くわしい決め方は、下の「もっと知りたい人へ」にのせています。
+- articles/nyutozei-toha.html: 金額は、変わることがあります。
+- articles/nyutozei-toha.html: 泊まる人の入湯税は、登別市で2020年4月に150円から300円へ。
+- articles/nyutozei-toha.html: 由布市では、宿泊料金が4,000円をこえるとき、2024年10月に150円から250円へ変わりました。
+- articles/nyutozei-toha.html: 日帰りや子どもは、かからないことも
+- articles/nyutozei-toha.html: 日帰りの温泉でも、入湯税はかかることがあります。
+- articles/nyutozei-toha.html: ただ、上の表のように、泊まるときより安い町が多くあります。
+- articles/nyutozei-toha.html: 利用料金が安いときは、かからない町もあります。
+- articles/nyutozei-toha.html: 熱海市は1,000円以下、下呂市も1,000円以下、神戸市は1,200円未満の日帰りが、その例です。
+- articles/nyutozei-toha.html: 下呂市と神戸市は、消費税をのぞいた金額で見ます。
+- articles/nyutozei-toha.html: 子どもの扱いも、町によって違います。
+- articles/nyutozei-toha.html: 神戸市は7歳未満、別府市は12歳未満、黒川温泉のある南小国町は15歳未満なら、かかりません。
+- articles/nyutozei-toha.html: 銭湯で入る温泉にはかからない、と決めている市や区もあります。
+- articles/nyutozei-toha.html: くわしくは温泉と銭湯の違いにまとめています。
+- articles/nyutozei-toha.html: 宿の値段を見るときのこつ
+- articles/nyutozei-toha.html: 入湯税は、宿泊料とは別の項目です。
+- articles/nyutozei-toha.html: 予約の画面の値段に入っているかは、画面の説明か宿で確かめてください。
+- articles/nyutozei-toha.html: 見る所は3つです。
+- articles/nyutozei-toha.html: 入湯税が値段に入っているか。
+- articles/nyutozei-toha.html: 宿泊税のある町かどうか。
+- articles/nyutozei-toha.html: そして、予約の確認画面に出る合計の金額です。
+- articles/nyutozei-toha.html: たとえば熱海市に1泊すると、入湯税150円と宿泊税200円で、大人1人あわせて350円。
+- articles/nyutozei-toha.html: 大人2人なら700円です。
+- articles/nyutozei-toha.html: 大きな金額ではありませんが、先に知っておくと、会計であわてずにすみます。
+- articles/nyutozei-toha.html: 貸切風呂の料金は、貸切風呂のある温泉地にまとめています。
+- articles/nyutozei-toha.html: 宿泊税は、泊まることにかかる別の税金
+- articles/nyutozei-toha.html: 宿泊税は、泊まることにかかる税金です。
+- articles/nyutozei-toha.html: 全国どこでもかかるわけではなく、取り入れた自治体だけにあります。
+- articles/nyutozei-toha.html: 温泉地では、熱海市が2025年4月から1人1泊200円。
+- articles/nyutozei-toha.html: 下呂市は2025年10月から、素泊まりの料金が5,000円未満なら100円、5,000円以上なら200円です。
+- articles/nyutozei-toha.html: 入湯税とは別の税金なので、熱海市や下呂市の温泉宿に泊まると、ふつうは両方かかります。
+- articles/nyutozei-toha.html: 小学生までの子どもは、どちらの市でも、両方ともかかりません。
+- articles/nyutozei-toha.html: 入湯税に、消費税はかかる？
+- articles/nyutozei-toha.html: 宿が、入湯税の金額を領収書などで分けて示し、帳簿でも分けているときは、入湯税に消費税はかかりません。
+- articles/nyutozei-toha.html: 分けていないときは、消費税のかかる金額にふくまれます。
+- articles/nyutozei-toha.html: 別府市は、料金の合計で決まる
+- articles/nyutozei-toha.html: 別府市は、泊まりと日帰りを分けません。
+- articles/nyutozei-toha.html: 1人1日の宿泊と飲食の合計で、入湯税が決まります。
+- articles/nyutozei-toha.html: 合計は、税別の金額です。
+- articles/nyutozei-toha.html: 1,500円未満
+- articles/nyutozei-toha.html: 1,500円から2,000円
+- articles/nyutozei-toha.html: 2,001円から4,500円
+- articles/nyutozei-toha.html: 4,501円から6,000円
+- articles/nyutozei-toha.html: 6,001円から50,000円
+- articles/nyutozei-toha.html: 50,001円以上
+- articles/nyutozei-toha.html: 7泊8日以上の滞在や、娯楽施設のある所では、別の金額になります。
+- articles/nyutozei-toha.html: 入湯税は、宿の値段にふくまれていますか？
+- articles/nyutozei-toha.html: 値段に入っているかは、予約の画面の説明か宿で確かめてください。
+- articles/nyutozei-toha.html: 日帰りの温泉でも、かかりますか？
+- articles/nyutozei-toha.html: かかることがあります。
+- articles/nyutozei-toha.html: 箱根町は50円、神戸市は75円です。
+- articles/nyutozei-toha.html: 子どもにも、かかりますか？
+- articles/nyutozei-toha.html: 町によって違います。
+- articles/nyutozei-toha.html: 神戸市は7歳未満、別府市は12歳未満なら、かかりません。
+- articles/nyutozei-toha.html: 入湯税と宿泊税は、両方かかりますか？
+- articles/nyutozei-toha.html: 宿泊税のある町の温泉宿に泊まると、ふつうは両方かかります。
+- articles/nyutozei-toha.html: 熱海市に1泊すると、入湯税150円と宿泊税200円で、大人1人350円です。
+- articles/nyutozei-toha.html: 入湯税は、何に使われますか？
+- articles/nyutozei-toha.html: ごみ処理などの環境と衛生の施設、源泉を守る施設、消防の施設、観光の振興に使うと、法律で決まっています。
+- articles/onsen-sento-chigai.html: 町ごとの金額は、入湯税とはにまとめています。
+- articles/tokyo-2jikan.html: 箱根温泉神奈川県新宿から箱根湯本駅まで最速1時間15分
+- articles/tokyo-2jikan.html: 伊香保温泉群馬県東京から渋川駅まで約1時間30分
+- articles/tokyo-2jikan.html: 野沢温泉長野県東京から飯山駅まで最速1時間41分
+- articles/tokyo-2jikan.html: 奥鬼怒温泉郷栃木県浅草から鬼怒川温泉駅まで約2時間
+- index.html: 夜の露天の音を聞く →YouTube・3時間
+- onsen-amihara.html: 下の「もっと知りたい人へ」で、つづきを読む
+- ほか 52件
+
+## 出典に見つからない数字: 全部で 113件、新しいもの 96件
+本や、画像だけのページが出典のこともある。
+- articles/bihada-no-yu.html: 円450（読めない出典あり）
+- articles/bihada-no-yu.html: 円800（読めない出典あり）
+- articles/bihada-no-yu.html: 時刻6:00（読めない出典あり）
+- articles/kashikiri-onsen.html: 円2400
+- articles/kashikiri-onsen.html: 円3320
+- articles/kashikiri-onsen.html: 円4400
+- articles/kashikiri-onsen.html: 円5200
+- articles/kashikiri-onsen.html: 円5420
+- articles/kashikiri-onsen.html: 円6500
+- articles/kashikiri-onsen.html: 円6800
+- articles/kashikiri-onsen.html: 円7150
+- articles/kashikiri-onsen.html: 円8800
+- articles/nigoriyu.html: 時刻8:00
+- articles/nigoriyu.html: 時刻9:00
+- articles/nyutozei-toha.html: 円350（読めない出典あり）
+- articles/nyutozei-toha.html: 円700（読めない出典あり）
+- articles/toji-toha.html: 円560
+- index.html: 時刻8:00
+- kamera.html: 時刻10:00
+- kamera.html: 時刻7:00
+- onsen-akiu.html: 円7150（読めない出典あり）
+- onsen-akiu.html: 時刻4:00（読めない出典あり）
+- onsen-akiu.html: 時刻7:30（読めない出典あり）
+- onsen-akiu.html: 時刻8:00（読めない出典あり）
+- onsen-amihara.html: 時刻10:00（読めない出典あり）
+- onsen-amihara.html: 時刻14:00（読めない出典あり）
+- onsen-amihara.html: 時刻15:00（読めない出典あり）
+- onsen-amihara.html: 時刻17:00（読めない出典あり）
+- onsen-aone.html: 時刻20:00
+- onsen-aone.html: 時刻20:30
+- onsen-aone.html: 時刻21:00
+- onsen-aone.html: 時刻7:00
+- onsen-arima.html: 円10050（読めない出典あり）
+- onsen-arima.html: 円13350（読めない出典あり）
+- onsen-arima.html: 円16150（読めない出典あり）
+- onsen-arima.html: 円8800（読めない出典あり）
+- onsen-arima.html: 時刻12:00（読めない出典あり）
+- onsen-asahidake.html: 時刻15:40
+- onsen-atami.html: 円6500（読めない出典あり）
+- onsen-beppu.html: 時刻9:30（読めない出典あり）
+- onsen-dogo.html: 円5420
+- onsen-furofushi.html: pH6.14
+- onsen-gero.html: 円6800
+- onsen-hakone.html: 円10400（読めない出典あり）
+- onsen-hakone.html: 円11400（読めない出典あり）
+- onsen-hakone.html: 円7760（読めない出典あり）
+- onsen-hinoemata.html: ℃64
+- onsen-hinoemata.html: 時刻10:00
+- onsen-hinoemata.html: 時刻14:20
+- onsen-hoshi.html: 円1500
+- onsen-iizaka.html: 時刻8:40
+- onsen-ikaho.html: 円5200
+- onsen-kinosaki.html: pH7.28（読めない出典あり）
+- onsen-kirishima.html: 円2400（読めない出典あり）
+- onsen-kirishima.html: 年1484（読めない出典あり）
+- onsen-kirishima.html: 年1715（読めない出典あり）
+- onsen-kurokawa.html: 円3300
+- onsen-kusatsu.html: 円2400（読めない出典あり）
+- onsen-kusatsu.html: 円6300（読めない出典あり）
+- onsen-list.html: 時刻6:00
