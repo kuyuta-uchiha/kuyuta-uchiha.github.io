@@ -214,8 +214,7 @@ def gyo(yz, t):
     return "<br>".join(yz.kire(x + "。") for x in t.split("。") if x)
 
 
-# 同じ形の行が続く記事で、ところどころ扉の線画を大きく見せる町（2026-12-29。長い一覧の息つぎ）
-OOKII, OO_L = ("sukayu", "takayu", "shirahama", "kakeyu"), ' class="oo"'
+# 温泉地がならぶ所は、どの行も丸い絵にそろえる。大きな線画をところどころに混ぜない（2027-01-01 本人「ところどころ、画像が入っちゃってる」）
 
 
 def nigori(yz, rows):
@@ -230,7 +229,7 @@ def nigori(yz, rows):
         s = yz.read("articles/" + f) if f.endswith(".html") else ""
         # /shiro・/tetsu などが付いた組は、丸い絵にその色の湯を張る
         t = re.sub(r"(<!--yz:yuku ([a-z0-9 -]+?)(?: /([a-z]+))?-->).*?(<!--/yz:yuku-->)", lambda m: m[1] + f'<ul class="nigori{" yu" if m[3] else ""}">' + "".join(
-            f'<li{OO_L if m[3] and k in OOKII else ""}>{yz.oo_e(k, "../") if m[3] and k in OOKII else yu_e(yz, by[k]["u"], m[3]) if m[3] else maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{gyo(yz, by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[4], s, flags=re.S)
+            f'<li>{yu_e(yz, by[k]["u"], m[3]) if m[3] else maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small><p>{gyo(yz, by[k]["t"])}</p></li>' for k in m[2].split()) + "</ul>" + m[4], s, flags=re.S)
         if "<!--yz:densha " in t:   # 「東京から2時間」の記事。乗る駅・おりる駅・時間は iki.json から写す
             iki, saki = json.loads(yz.read("_tools/iki.json")), json.loads(yz.read("_tools/densha.json"))
 
@@ -240,8 +239,7 @@ def nigori(yz, rows):
                     assert x in iki[k]["densha"], f"densha.json の {k}: 「{x}」が iki.json の行き方に無い"
                 # 60分をこえる時間は、書き方をそろえる（75分 → 1時間15分）
                 m = re.sub(r"(?<![時間\d])(\d{2,3})分", lambda q: q[0] if int(q[1]) < 60 else f"{int(q[1]) // 60}時間" + (f"{int(q[1]) % 60}分" if int(q[1]) % 60 else ""), m)
-                OO, oo = ' class="oo"', k in ("hakone", "ikaho", "nozawa", "okukinu")   # 同じ形の行が続くので、ところどころ、扉の線画を大きく見せる
-                return (f'<li{OO if oo else ""}>{yz.oo_e(k, "../") if oo else maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                return (f'<li>{maru_e(yz, by[k]["u"])}<a href="../{e(by[k]["u"])}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><small class="dn-eki">{e(a.removesuffix("駅"))}から{e(b)}まで</small><b>{e(m)}</b></p><p>{gyo(yz, saki["_hito"].get(k) or [x for x in by[k]["t"].split("。") if x][-1])}</p><p class="dn-t dn-h">{yz.kire(saki[k])}</p></li>')
             t = re.sub(r"(<!--yz:densha ([a-z -]+)-->).*?(<!--/yz:densha-->)", lambda m: m[1] + '<ul class="nigori dn">' + "".join(map(gyou, m[2].split())) + "</ul>" + m[3], t, flags=re.S)
         import atsume
@@ -264,9 +262,7 @@ def nigori(yz, rows):
                     e_ = e_.replace(f"/s-onsen-{k}.svg", f"/{v['e']}.svg")
                 if K == "fuyu" and os.path.exists(os.path.join(yz.ROOT, f"img/kei/f-onsen-{k}.svg")):   # 冬の景色のものを描いた丸
                     e_ = e_.replace("/s-onsen-", "/f-onsen-")
-                if K == "fuyu" and k in ("sounkyo", "zao"):
-                    e_ = yz.oo_e(k, "../")
-                return (f'<li{OO_L if K == "fuyu" and k in ("sounkyo", "zao") else ""}>{e_}<a href="../{e(by[k]["u"])}{to}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
+                return (f'<li>{e_}<a href="../{e(by[k]["u"])}{to}">{e(by[k]["n"])}</a><small>{e(by[k]["p"])}</small>'
                         f'<p class="dn-t"><span>{yz.kire(v["t"].rstrip("。") + "。")}</span></p><p class="{"fu-hi" if K == "fuyu" else "fu-iki"}">{yz.kire(v["i"])}</p>'
                         + (f'<p class="fu-iki">{yz.kire(v["y"])}</p>' if v.get("y") else "") +
                         f'<p class="fu-iki">{yz.kire("".join(g)) if g else yz.kire(ik[k]["saki"])}</p>'

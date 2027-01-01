@@ -494,7 +494,7 @@ def list_fuyu(slug, hito):
     return f'<span class="list-fuyu" data-m="{",".join(map(str, tsuki))}" hidden><span>{t}</span></span>'
 
 
-LIST_OO = {"jozankei", "toyako", "hanamaki", "ginzan", "iizaka", "kinugawa", "kusatsu", "hakone", "wakura", "kakeyu", "yudanaka", "atami", "kinosaki", "nagato-yumoto", "kurokawa", "hitoyoshi", "ibusuki"}   # 一覧で、丸い絵のかわりに扉の線画を大きく見せる町（2026-12-28）
+LIST_OO = set()   # 一覧は、100か所とも丸い絵にそろえる（2027-01-01 本人「ところどころ、画像が入っちゃってる」。2026-12-28 から17か所だけ大きな線画にしていたのをやめた）。大きな線画は、町のページにある
 
 
 def oo_e(slug, ne=""):
